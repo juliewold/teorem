@@ -8,65 +8,53 @@
   overflow: hidden;
   color: var(--theme-text, #28232d);
 }
-
 .flashcard-session-dialog[open] {
   display: flex;
   flex-direction: column;
 }
-
 .flashcard-session-dialog::backdrop {
   background: rgb(26 20 31 / 45%);
 }
-
 .flashcard-session-dialog .folder-modal-header {
   margin: 0;
   padding: 1rem 1.25rem 0.9rem;
   border-bottom: 1px solid var(--theme-border, #e7deef);
 }
-
 .flashcard-session-dialog .folder-modal-label {
   color: var(--theme-accent, #8564a8);
   font-size: 0.8rem;
 }
-
 .flashcard-session-dialog .folder-modal-header h2 {
   margin: 0.15rem 0 0;
   font-size: 1.2rem;
 }
-
 .flashcard-session-form {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
   min-height: 0;
 }
-
 .flashcard-session-body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
   padding: 0 1.25rem;
 }
-
 .flashcard-session-section {
   padding: 0.85rem 0;
 }
-
 .flashcard-session-section + .flashcard-session-section {
   border-top: 1px solid var(--theme-border, #e7deef);
 }
-
 .flashcard-session-dialog fieldset {
   min-width: 0;
   margin: 0;
   padding: 0;
   border: 0;
 }
-
 .flashcard-session-dialog fieldset + fieldset {
   margin-top: 0.75rem;
 }
-
 .flashcard-session-dialog legend {
   margin-bottom: 0.4rem;
   padding: 0;
@@ -75,48 +63,40 @@
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-
 /* Two equal columns for the settings: category and answer method, then length and order. */
 .flashcard-session-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem 1.25rem;
 }
-
 .flashcard-session-dialog .flashcard-session-pair > fieldset {
   margin: 0;
 }
-
 .flashcard-session-options {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
-
 .flashcard-session-options-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-
 .flashcard-session-options-topics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-
 .flashcard-session-option {
   position: relative;
   display: flex;
   min-width: 0;
   cursor: pointer;
 }
-
 .flashcard-session-option input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
 }
-
 .flashcard-session-option > span {
   display: flex;
   flex: 1 1 auto;
@@ -130,7 +110,6 @@
   line-height: 1.25;
   text-align: center;
 }
-
 .flashcard-session-option input:checked + span {
   border-color: var(--theme-accent, #7352a5);
   box-shadow: inset 0 0 0 1px var(--theme-accent, #7352a5);
@@ -138,50 +117,41 @@
   color: var(--theme-accent, #7352a5);
   font-weight: 700;
 }
-
 .flashcard-session-option input:focus-visible + span {
   outline: 2px solid var(--theme-accent, #7352a5);
   outline-offset: 2px;
 }
-
 .flashcard-session-option input:disabled + span {
   opacity: 0.45;
   cursor: not-allowed;
 }
-
 /* The two settings columns: the choices in each column sit on one line, so headings and buttons line up. */
 .flashcard-session-pair .flashcard-session-options {
   flex-wrap: nowrap;
 }
-
 .flashcard-session-pair .flashcard-session-option > span {
   flex: 0 1 auto;
   white-space: nowrap;
 }
-
 /* A tema row: name on the left, number of cards on the right, in the same place for every tema. */
 .flashcard-session-topic > span {
   justify-content: space-between;
   gap: 0.6rem;
   text-align: left;
 }
-
 .flashcard-session-topic-name {
   min-width: 0;
   overflow-wrap: anywhere;
 }
-
 .flashcard-session-count {
   flex: 0 0 auto;
   color: var(--theme-muted, #6b6578);
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
 }
-
 .flashcard-session-option input:checked + span .flashcard-session-count {
   color: var(--theme-accent, #7352a5);
 }
-
 .flashcard-session-footer {
   display: flex;
   flex: 0 0 auto;
@@ -191,14 +161,12 @@
   padding: 0.85rem 1.25rem 1rem;
   border-top: 1px solid var(--theme-border, #e7deef);
 }
-
 .flashcard-session-status {
   min-width: 0;
   margin: 0;
   color: var(--theme-muted, #6b6578);
   font-size: 0.9rem;
 }
-
 .flashcard-session-dialog .flashcard-session-start {
   flex: 0 0 auto;
   min-height: 2.75rem;
@@ -207,51 +175,39 @@
   font-size: 1rem;
   font-weight: 600;
 }
-
 .flashcard-session-dialog .flashcard-session-start:disabled {
   border-color: var(--theme-border, #e7deef);
   background: var(--theme-border, #e7deef);
   color: var(--theme-muted, #6b6578);
   cursor: not-allowed;
 }
-
-@media (max-width: 640px) {
-  .flashcard-session-dialog {
+@media (max-width: 640px){.flashcard-session-dialog {
     width: min(calc(100% - 1rem), 46rem);
     max-height: calc(100dvh - 1rem);
   }
-
-  .flashcard-session-pair {
+.flashcard-session-pair {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .flashcard-session-pair .flashcard-session-options {
+.flashcard-session-pair .flashcard-session-options {
     flex-wrap: wrap;
   }
-
-  .flashcard-session-dialog .flashcard-session-pair > fieldset + fieldset {
+.flashcard-session-dialog .flashcard-session-pair > fieldset + fieldset {
     margin-top: 0.75rem;
   }
-
-  .flashcard-session-options-topics {
+.flashcard-session-options-topics {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .flashcard-session-footer {
+.flashcard-session-footer {
     flex-wrap: wrap;
   }
-
-  .flashcard-session-status {
+.flashcard-session-status {
     flex: 1 1 100%;
   }
-
-  .flashcard-session-dialog .flashcard-session-start {
+.flashcard-session-dialog .flashcard-session-start {
     flex: 1 1 100%;
   }
 }
-
-@media (max-width: 480px) {
-  .flashcard-session-options-grid {
+@media (max-width: 480px){.flashcard-session-options-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

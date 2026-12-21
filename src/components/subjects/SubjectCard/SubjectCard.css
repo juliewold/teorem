@@ -23,12 +23,10 @@
     transform 0.2s ease,
     box-shadow 0.2s ease;
 }
-
 .subject-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.07);
 }
-
 .subject-card-icon {
   display: inline-flex;
   align-items: center;
@@ -44,7 +42,6 @@
   background: #f3f4f6;
   color: #6b7280;
 }
-
 .subject-card .subject-code {
   margin: 0 0 8px;
 
@@ -53,14 +50,12 @@
 
   color: #6b7280;
 }
-
 .subject-card h3 {
   margin: 0;
 
   font-size: 1.1rem;
   line-height: 1.35;
 }
-
 .subject-year {
   margin: auto 0 0;
 
@@ -69,7 +64,6 @@
   color: #6b7280;
   font-size: 0.9rem;
 }
-
 /* Purple */
 
 .subject-card-purple {
@@ -78,16 +72,13 @@
   --subject-soft: #f3ecff;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-purple .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-purple .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Pink */
 
 .subject-card-pink {
@@ -96,16 +87,13 @@
   --subject-soft: #fff0f5;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-pink .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-pink .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Green */
 
 .subject-card-green {
@@ -114,16 +102,13 @@
   --subject-soft: #eefaf1;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-green .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-green .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Blue */
 
 .subject-card-blue {
@@ -132,16 +117,13 @@
   --subject-soft: #eef6ff;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-blue .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-blue .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Orange */
 
 .subject-card-orange {
@@ -150,16 +132,13 @@
   --subject-soft: #fff7ed;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-orange .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-orange .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Teal */
 
 .subject-card-teal {
@@ -168,16 +147,13 @@
   --subject-soft: #f0fdfa;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-teal .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-teal .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Red */
 
 .subject-card-red {
@@ -186,16 +162,13 @@
   --subject-soft: #fff1f2;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-red .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-red .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Yellow */
 
 .subject-card-yellow {
@@ -204,16 +177,13 @@
   --subject-soft: #fefce8;
   border-left-color: var(--subject-accent);
 }
-
 .subject-card-yellow .subject-code {
   color: var(--subject-text);
 }
-
 .subject-card-yellow .subject-card-icon {
   background: var(--subject-soft);
   color: var(--subject-text);
 }
-
 /* Default */
 
 .subject-card-default {
@@ -222,40 +192,32 @@
   --subject-soft: #f3f4f6;
   border-left-color: var(--subject-accent);
 }
-
 /* Unavailable subjects: muted like unavailable feature cards, lock icon, no hover effect. */
 :is(.subject-card-unavailable, .subject-feature-card-empty) { cursor: not-allowed; }
-
 .subject-card.subject-card-unavailable {
   background: color-mix(in srgb, var(--theme-surface, #ffffff) 93%, #000000);
   border-left-color: var(--theme-border, #d1d5db);
   border-style: dashed;
   box-shadow: none;
 }
-
 [data-theme="dark"] .subject-card.subject-card-unavailable {
   background: color-mix(in srgb, var(--theme-surface, #231e2e) 72%, #000000);
 }
-
 .subject-card.subject-card-unavailable:hover {
   transform: none;
   box-shadow: none;
 }
-
 .subject-card.subject-card-unavailable .subject-card-icon {
   background: color-mix(in srgb, var(--theme-muted, #6b7280) 12%, transparent);
   color: var(--theme-muted, #6b7280);
 }
-
 .subject-card.subject-card-unavailable .subject-code,
 .subject-card.subject-card-unavailable .subject-year {
   color: var(--theme-muted, #6b7280);
 }
-
 .subject-card.subject-card-unavailable h3 {
   color: var(--theme-muted, #6b7280);
 }
-
 .subject-card.subject-card-unavailable > .subject-card-lock {
   position: absolute;
   top: 18px;

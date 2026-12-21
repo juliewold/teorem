@@ -43,9 +43,7 @@
 .lp-anim-vars .is-rejected { opacity: .5; text-decoration: line-through; }
 .lp-anim-table td.is-changed { color: var(--app-accent, #7c3aed); font-weight: 700; background: var(--app-soft, #f3edfa); }
 .lp-graph-stage { display: grid; align-content: start; gap: 12px; }
-@media (max-width: 860px) {
-  .lp-anim { grid-template-columns: 1fr; }
+@media (max-width: 860px){.lp-anim { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .lp-cell, .lp-progress-fill, .lp-part { transition: none; }
+@media (prefers-reduced-motion: reduce){.lp-cell{ transition: none; }
 }

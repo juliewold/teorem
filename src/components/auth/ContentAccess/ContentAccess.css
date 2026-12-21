@@ -7,7 +7,6 @@
   background: var(--theme-surface, white);
   color: inherit;
 }
-
 .content-access-dialog::backdrop { background: rgb(15 10 25 / 55%); }
 .content-access-dialog .auth-page { display: block; width: 100%; min-height: 0; padding: 0; }
 .content-access-dialog .auth-card { box-shadow: none; }

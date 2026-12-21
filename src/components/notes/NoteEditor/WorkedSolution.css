@@ -6,7 +6,6 @@
   border-left: 3px solid var(--line, #d6d3d1);
   border-radius: 10px;
 }
-
 .note-worked-solution-body > :first-child {
   margin-top: 0;
 }

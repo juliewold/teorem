@@ -5,7 +5,6 @@
   position: relative;
   min-width: 0;
 }
-
 .fl-root .lec-menu-summary {
   display: flex;
   align-items: center;
@@ -17,35 +16,27 @@
   cursor: pointer;
   list-style: none;
 }
-
 .fl-root .lec-menu-summary::-webkit-details-marker { display: none; }
-
 .fl-root .lec-menu-summary:hover .lec-menu-title { color: var(--app-accent); }
-
 .fl-root .lec-menu-summary:focus-visible,
 .fl-root .lec-menu-list a:focus-visible,
 .fl-root .lec-item:focus-visible {
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
-
 .fl-root .lec-menu-summary svg {
   flex-shrink: 0;
   color: var(--muted);
   transition: transform 0.15s ease;
 }
-
 .fl-root .lec-menu[open] .lec-menu-summary svg { transform: rotate(180deg); }
-
 .fl-root .lec-menu-text { display: grid; gap: 3px; min-width: 0; }
-
 .fl-root .lec-menu-heading {
   color: var(--muted);
   font-size: 0.85rem;
   font-weight: 500;
   line-height: 1.3;
 }
-
 .fl-root .lec-menu-title {
   color: var(--fg);
   font-size: 1.02rem;
@@ -53,7 +44,6 @@
   line-height: 1.3;
   overflow-wrap: break-word;
 }
-
 .fl-root .lec-menu-list {
   position: absolute;
   top: 100%;
@@ -73,7 +63,6 @@
   background: var(--surface);
   box-shadow: 0 12px 28px color-mix(in srgb, #000 16%, transparent);
 }
-
 .fl-root .lec-menu-list a {
   display: grid;
   gap: 2px;
@@ -82,13 +71,9 @@
   color: var(--fg);
   text-decoration: none;
 }
-
 .fl-root .lec-menu-list a:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-
 .fl-root .lec-menu-list a[aria-current="true"] { background: var(--app-soft); }
-
 .fl-root .lec-menu-list a[aria-current="true"] .lec-menu-title { font-weight: 700; }
-
 /* The overview is the first row of the navigation, styled like a theme row: no frame, the icon sits where the
    status circles are, and the current row gets the same soft background. It is pulled out like the theme list. */
 .fl-root .lec-overview {
@@ -106,24 +91,19 @@
   line-height: 1.3;
   text-decoration: none;
 }
-
 .fl-root .lec-overview svg {
   flex: 0 0 16px;
   color: var(--app-accent);
 }
-
 .fl-root .lec-overview:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-
 .fl-root .lec-overview:focus-visible {
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
-
 .fl-root .lec-overview.is-current {
   background: var(--app-soft);
   color: var(--app-accent);
 }
-
 /* Small label above the theme list, so the list reads as a section of the panel. */
 .fl-root .lec-section-label {
   margin: 0;
@@ -133,14 +113,12 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
-
 /* Theme list: no numbers and no frames. The list is pulled out to the panel edge so the status circles line up with the headings. */
 /* The scroll area is pulled out by 8px on each side, so the active highlight is not clipped and the dots line up with the headings. */
 .fl-root .lec-scroll {
   margin: 0 -8px;
   padding-bottom: 8px;
 }
-
 .fl-root .lec-list {
   display: grid;
   gap: 0;
@@ -148,7 +126,6 @@
   padding: 0;
   list-style: none;
 }
-
 .fl-root .lec-item {
   display: flex;
   align-items: center;
@@ -161,9 +138,7 @@
   line-height: 1.3;
   text-decoration: none;
 }
-
 .fl-root .lec-item:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-
 /* The active theme uses Teorem's sidebar pattern: soft lilac background and accent text. */
 .fl-root .lec-item.is-current {
   background: var(--app-soft);
@@ -232,3 +207,4 @@
   color: var(--muted);
   font-size: 0.88rem;
 }
+

@@ -3,20 +3,16 @@
   margin: 0 auto;
   padding: 0 16px;
 }
-
 .terms-section {
   margin-top: 28px;
 }
-
 .terms-section h2 {
   margin: 0 0 10px;
   font-size: 1.2rem;
 }
-
 .terms-section p {
   line-height: 1.6;
 }
-
 .terms-section a {
   text-decoration: underline;
 }

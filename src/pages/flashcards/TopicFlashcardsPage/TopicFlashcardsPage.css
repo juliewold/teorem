@@ -4,13 +4,11 @@
   margin-top: 1.5rem;
   min-width: 0;
 }
-
 .flashcard-tema-group h3 {
   margin: 0 0 0.75rem;
   font-size: 1rem;
   color: var(--theme-muted, #746d79);
 }
-
 /* Same cards as in practice, stacked. */
 .flashcard-tema-item {
   display: grid;
@@ -18,7 +16,6 @@
   margin-bottom: 1.25rem;
   min-width: 0;
 }
-
 .flashcard-tema-item .flashcard-practice-card {
   margin-top: 0;
 }

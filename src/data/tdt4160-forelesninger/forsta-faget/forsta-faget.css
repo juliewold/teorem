@@ -4,9 +4,7 @@
 .fl-root .forsta-faget h3 { margin-bottom: 10px; }
 .fl-root .forsta-faget p { line-height: 1.55; }
 .fl-root .forsta-merk { color: var(--muted); font-size: 0.92rem; margin: 8px 0 0; }
-
 .fl-root .forsta-figur { margin: 0; min-width: 0; }
-
 /* Figur og tekst side om side. Tekst til venstre, figur til høyre. */
 .fl-root .forsta-to-kol {
   display: grid;
@@ -17,7 +15,6 @@
 .fl-root .forsta-to-kol > div { min-width: 0; }
 .fl-root .forsta-liste { margin: 0; padding-left: 1.2em; }
 .fl-root .forsta-liste li { margin-bottom: 6px; }
-
 /* Temaene: én rad per tema, med tekst til venstre og liten figur til høyre. */
 .fl-root .forsta-tema {
   display: grid;
@@ -59,7 +56,6 @@
 /* De små figurene i temaene og idéene fyller kolonnen, slik at tekst i figuren ikke blir for liten. */
 .fl-root .forsta-tema-figur svg,
 .fl-root .forsta-ide svg { max-width: min(100%, 420px) !important; }
-
 /* De fire idéene i et 2x2-rutenett. */
 .fl-root .forsta-ideer-tittel { margin-top: 28px; }
 .fl-root .forsta-ideer {
@@ -80,16 +76,12 @@
 .fl-root .forsta-ide h4 { margin: 0; }
 .fl-root .forsta-ide p { margin: 0; }
 .fl-root .forsta-ide .forsta-figur { margin-top: auto; }
-
 /* Samlebåndssteget med samme oppsett som F4 og F6: 5 trinn på én rad, og figur og forklaring side om side. */
 .fl-root .forsta-datasti .t4160-datasti-trinn { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-@media (min-width: 900px) {
-  .fl-root .forsta-datasti .t4160-datasti-hoved { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 18px; }
-  .fl-root .forsta-datasti .t4160-datasti-venstre { position: sticky; top: 176px; }
+@media (min-width: 900px){.fl-root .forsta-datasti .t4160-datasti-hoved { grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 18px; }
+.fl-root .forsta-datasti .t4160-datasti-venstre { position: sticky; top: 176px; }
 }
-
-@media (max-width: 900px) {
-  .fl-root .forsta-to-kol,
+@media (max-width: 900px){.fl-root .forsta-to-kol,
   .fl-root .forsta-tema { grid-template-columns: minmax(0, 1fr); }
-  .fl-root .forsta-ideer { grid-template-columns: minmax(0, 1fr); }
+.fl-root .forsta-ideer { grid-template-columns: minmax(0, 1fr); }
 }

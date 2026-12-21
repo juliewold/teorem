@@ -9,13 +9,11 @@
   padding: 0;
   font-size: 0.9rem;
 }
-
 .lecture-topic-progress .resource-completed {
   min-height: 32px;
   margin: 0;
   gap: 0.5rem;
 }
-
 .lecture-topic-rating {
   display: flex;
   flex-wrap: wrap;
@@ -24,11 +22,9 @@
   color: var(--muted);
   font-weight: 500;
 }
-
 .fl-root .lecture-topic-progress .stars {
   gap: 0;
 }
-
 .fl-root .lecture-topic-progress .stars button {
   align-items: center;
   justify-content: center;
@@ -40,59 +36,24 @@
   color: var(--rating-color, var(--rating-empty));
   font-size: 1.25rem;
 }
-
 .lecture-topic-progress [aria-disabled="true"] {
   cursor: wait;
 }
-
 .lecture-progress-error {
   flex-basis: 100%;
   color: var(--red);
 }
-
-.fl-root a.lecture-topic-link {
-  gap: 0.4rem;
-  background: var(--surface);
-  color: var(--fg);
-}
-
 .fl-root a.lecture-topic-link[data-rated] {
   background: color-mix(in srgb, var(--rating-color) 28%, var(--surface));
 }
-
 :root[data-theme="dark"] .fl-root a.lecture-topic-link[data-rated] {
   background: color-mix(in srgb, var(--rating-color) 23%, var(--surface));
 }
-
 .fl-root a.lecture-topic-link[aria-current="page"] {
   border-color: var(--purple);
   box-shadow: inset 0 0 0 1px var(--purple);
   font-weight: 700;
 }
-
-.fl-root .lecture-topic-link svg {
-  flex-shrink: 0;
-}
-
-.lecture-topic-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-  gap: 0.5rem;
-  margin-block-end: 1rem;
-}
-
-.fl-root .lecture-topic-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.5rem 0.75rem;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
 .fl-root .lecture-topic-card:hover {
   border-color: var(--accent);
 }

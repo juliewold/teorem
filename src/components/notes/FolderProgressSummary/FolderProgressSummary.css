@@ -8,7 +8,6 @@
   font-size: 0.84rem;
   font-weight: 500;
 }
-
 .folder-progress-bar {
   display: block;
   height: 6px;
@@ -16,7 +15,6 @@
   border-radius: 999px;
   background: var(--theme-surface-raised, #ebe5f2);
 }
-
 .folder-progress-fill {
   display: block;
   height: 100%;
@@ -24,7 +22,6 @@
   background: var(--folder-tone, #8564a8);
   transition: width 0.3s ease;
 }
-
 .folder-progress-meta {
   display: flex;
   flex-wrap: wrap;
@@ -32,7 +29,6 @@
   justify-content: space-between;
   gap: 4px 12px;
 }
-
 .folder-progress-stars {
   display: inline-flex;
   align-items: center;

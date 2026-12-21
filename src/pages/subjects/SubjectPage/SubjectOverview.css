@@ -12,7 +12,6 @@
   --orange: #ea6a0c;
   --red: #c81e1e;
 }
-
 [data-theme="dark"] .subject-overview {
   --blue: #7fb0ff;
   --teal: #5ee0d2;
@@ -20,7 +19,6 @@
   --orange: #ffb07a;
   --red: #ff8f8f;
 }
-
 /* Sidehode */
 
 .subject-overview-head {
@@ -31,16 +29,13 @@
   padding-bottom: 16px;
   border-bottom: 1px solid var(--theme-border, #ece7f5);
 }
-
 .subject-overview-title { min-width: 0; }
-
 .subject-overview-title h1 {
   margin: 2px 0 0;
   font-size: 2.1rem;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
-
 .subject-overview-title .subject-description {
   max-width: 66ch;
   margin: 6px 0 0;
@@ -48,20 +43,17 @@
   font-size: 0.95rem;
   line-height: 1.5;
 }
-
 .subject-overview-actions {
   display: grid;
   justify-items: end;
   gap: 10px;
   width: min(280px, 100%);
 }
-
 .subject-overview-progress {
   display: grid;
   gap: 4px;
   width: 100%;
 }
-
 .subject-overview-progress-row {
   display: flex;
   align-items: baseline;
@@ -69,35 +61,29 @@
   color: var(--theme-muted, #6b7280);
   font-size: 0.95rem;
 }
-
 .subject-overview-progress-row strong {
   color: var(--theme-text, #211a32);
   font-size: 1.05rem;
   font-variant-numeric: tabular-nums;
 }
-
 .subject-overview-progress-bar {
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
   background: var(--theme-soft, #ece6f7);
 }
-
 .subject-overview-progress-bar span {
   display: block;
   height: 100%;
   border-radius: inherit;
   background: var(--theme-accent, #7c3aed);
 }
-
 .subject-overview-progress-link {
   color: var(--theme-muted, #6b7280);
   font-size: 0.82rem;
   text-decoration: none;
 }
-
 .subject-overview-progress-link:hover { text-decoration: underline; }
-
 .subject-overview-resume {
   display: inline-flex;
   align-items: center;
@@ -114,27 +100,22 @@
   text-decoration: none;
   transition: filter 0.2s ease, transform 0.2s ease;
 }
-
 /* In dark mode the accent is light, so the label takes the dark background colour for contrast. */
 [data-theme="dark"] .subject-overview-resume { color: var(--app-background, #191520); }
-
 .subject-overview-resume:hover { filter: brightness(1.06); }
 .subject-overview-resume:active { transform: translateY(1px); }
 .subject-overview-resume:focus-visible {
   outline: 2px solid var(--theme-accent, #7c3aed);
   outline-offset: 3px;
 }
-
 .subject-overview-save {
   grid-column: 1;
   margin: 0;
 }
-
 .subject-overview-save .logged-out-primary-button {
   min-height: 40px;
   gap: 6px;
 }
-
 /* Hoveddel */
 
 .subject-overview-body {
@@ -142,25 +123,21 @@
   gap: 48px;
   margin-top: 28px;
 }
-
 .subject-overview-body.is-split {
   grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
   align-items: start;
 }
-
 /* Ressurskolonnen følger med når innholdsfortegnelsen er lang. */
 .subject-overview-body.is-split .subject-resources {
   position: sticky;
   top: 88px;
 }
-
 /* Overskriftene i begge spalter har samme høyde og avstand, så innholdet starter på samme linje. */
 .subject-resources h2 {
   margin: 0;
   font-size: 1.2rem;
   line-height: 1.25;
 }
-
 /* To like store ressurskort i bredden. En ressurs alene får halv bredde, så kortene har samme størrelse i alle fag. */
 .subject-resources-grid {
   display: grid;
@@ -168,19 +145,16 @@
   gap: 12px;
   margin-top: 10px;
 }
-
 .subject-overview-later-list {
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
 }
-
 .subject-resources-later {
   margin-top: 14px;
   padding-top: 10px;
   border-top: 1px solid var(--theme-border, #ece7f5);
 }
-
 .subject-overview-later-toggle {
   display: inline-flex;
   align-items: center;
@@ -193,41 +167,28 @@
   font-size: 0.95rem;
   cursor: pointer;
 }
-
 .subject-overview-later-toggle:hover { color: var(--theme-text, #211a32); }
-
 .subject-overview-later-toggle:focus-visible {
   outline: 2px solid var(--theme-accent, #7c3aed);
   outline-offset: 2px;
   border-radius: 4px;
 }
-
 .subject-overview-later-toggle svg {
   transition: transform 0.2s ease;
 }
-
 .subject-overview-later-toggle svg.is-open { transform: rotate(180deg); }
-
-
-/* Smale skjermer: innholdsfortegnelsen først, deretter ressursene */
-
-@media (max-width: 900px) {
-  .subject-overview-head {
+@media (max-width: 900px){.subject-overview-head {
     grid-template-columns: minmax(0, 1fr);
   }
-
-  .subject-overview-actions {
+.subject-overview-actions {
     justify-items: stretch;
     width: 100%;
   }
-
-  .subject-overview-body.is-split {
+.subject-overview-body.is-split {
     grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
-
-  .subject-overview-body.is-split .subject-resources { position: static; }
-
-  /* Under innholdet er det plass til flere ressurskort i bredden. */
+.subject-overview-body.is-split .subject-resources { position: static; }
+/* Under innholdet er det plass til flere ressurskort i bredden. */
   .subject-resources-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }

@@ -16,7 +16,6 @@
   --t8-tree: #4ade80; --t8-back: #f87171; --t8-fwd: #c4b5fd; --t8-cross: #facc15;
   --t8-k1: #a5b4fc; --t8-k2: #bef264; --t8-k3: #5eead4; --t8-k4: #f9a8d4; --t8-k5: #e0b07a; --t8-k6: #cbd5e1;
 }
-
 .lec8-sim { container-type: inline-size; }
 .sim8-grid {
   display: grid;
@@ -44,12 +43,9 @@
   color: #1c1917;
 }
 .lec8-node-values td span { min-width: 30px; border: 2px solid; border-radius: 8px; }
-@container (min-width: 700px) {
-  .sim8-grid { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); }
+@container (min-width: 700px){.sim8-grid { grid-template-columns: minmax(0, 1.5fr) minmax(300px, 1fr); }
 }
-@container (min-width: 920px) {
-  .lec8-figure-values { grid-template-columns: minmax(0, 1fr) auto; }
+@container (min-width: 920px){.lec8-figure-values { grid-template-columns: minmax(0, 1fr) auto; }
 }
-@container (min-width: 495px) and (max-width: 699px) {
-  .lec8-figure-values { grid-template-columns: minmax(0, 1fr) auto; }
+@container (min-width: 495px) and (max-width: 699px){.lec8-figure-values { grid-template-columns: minmax(0, 1fr) auto; }
 }
