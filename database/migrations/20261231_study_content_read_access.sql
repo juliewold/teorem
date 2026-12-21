@@ -12,7 +12,8 @@
 --
 -- Exam attempts: start, get, save answer and self-assessment require the feature of the exam reference ('exams' for PDF exams, 'exam_bank' for bank sets). Listing attempts requires the subject. Submitting and
 -- finishing an attempt stay open so a student can always close their own attempt. The exam bank RPCs (get_exam_bank_solution, check_exam_bank_answer) are
--- NOT gated here: exam_bank cards carry no subject column and most are not in exam_sets (see README).
+-- Exam bank cards: each card has an explicit subject row (exam_bank_card_subjects, from the subject registry).
+-- check_exam_bank_answer and get_exam_bank_solution require the card's exam_bank feature.
 
 BEGIN;
 
@@ -504,6 +505,511 @@ BEGIN
     RAISE EXCEPTION 'Eksamenen har ingen oppgaver' USING ERRCODE = 'P0001';
   END IF;
   RETURN v_attempt;
+END $function$;
+
+
+-- 5. Exam bank card subjects. The subject of each bank card is stored explicitly, one row per card.
+-- Source: getExamCards() in src/data/tdt4120-forelesninger/registry.ts. The 387 ids below equal the
+-- card ids in the registry and in exam_bank_keys. A card without a row is readable by administrators only,
+-- so a new card must be added here (and to the registry) before students can practise it.
+CREATE TABLE IF NOT EXISTS public.exam_bank_card_subjects (
+  card_id text PRIMARY KEY REFERENCES public.exam_bank_keys(card_id) ON DELETE CASCADE,
+  subject_id text NOT NULL CHECK (subject_id <> '')
+);
+ALTER TABLE public.exam_bank_card_subjects ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.exam_bank_card_subjects FROM PUBLIC, anon, authenticated;
+
+INSERT INTO public.exam_bank_card_subjects (card_id, subject_id) VALUES
+  ('e16d-14', 'tdt4120'),
+  ('e16d-15', 'tdt4120'),
+  ('e16d-16', 'tdt4120'),
+  ('e16d-2', 'tdt4120'),
+  ('e16d-20', 'tdt4120'),
+  ('e16d-4', 'tdt4120'),
+  ('e16d-5', 'tdt4120'),
+  ('e16d-8', 'tdt4120'),
+  ('e17a-10', 'tdt4120'),
+  ('e17a-4', 'tdt4120'),
+  ('e17a-5', 'tdt4120'),
+  ('e17a-6', 'tdt4120'),
+  ('e17a-7', 'tdt4120'),
+  ('e17a-8', 'tdt4120'),
+  ('e17a-9', 'tdt4120'),
+  ('e17d-1a', 'tdt4120'),
+  ('e17d-1b', 'tdt4120'),
+  ('e17d-1e', 'tdt4120'),
+  ('e17d-1f', 'tdt4120'),
+  ('e17d-4', 'tdt4120'),
+  ('e17d-5b', 'tdt4120'),
+  ('e17d-5c', 'tdt4120'),
+  ('e17d-c', 'tdt4120'),
+  ('e18a-12', 'tdt4120'),
+  ('e18a-18', 'tdt4120'),
+  ('e18a-4', 'tdt4120'),
+  ('e18a-5', 'tdt4120'),
+  ('e18a-6', 'tdt4120'),
+  ('e18d-10', 'tdt4120'),
+  ('e18d-11', 'tdt4120'),
+  ('e18d-2', 'tdt4120'),
+  ('e18d-5', 'tdt4120'),
+  ('e18d-8', 'tdt4120'),
+  ('e19a-11', 'tdt4120'),
+  ('e19a-3', 'tdt4120'),
+  ('e19a-5', 'tdt4120'),
+  ('e19a-6', 'tdt4120'),
+  ('e19a-9', 'tdt4120'),
+  ('e19a-gl', 'tdt4120'),
+  ('e19n-1', 'tdt4120'),
+  ('e19n-13', 'tdt4120'),
+  ('e19n-14', 'tdt4120'),
+  ('e19n-17', 'tdt4120'),
+  ('e19n-4', 'tdt4120'),
+  ('e19n-5', 'tdt4120'),
+  ('e19n-6', 'tdt4120'),
+  ('e20a-1', 'tdt4120'),
+  ('e20a-4', 'tdt4120'),
+  ('e20n-1', 'tdt4120'),
+  ('e20n-8', 'tdt4120'),
+  ('e21a-2', 'tdt4120'),
+  ('e21a-4', 'tdt4120'),
+  ('e21a-6', 'tdt4120'),
+  ('e21a-7', 'tdt4120'),
+  ('e21a-9', 'tdt4120'),
+  ('e21d-2', 'tdt4120'),
+  ('e21d-3', 'tdt4120'),
+  ('e21d-7', 'tdt4120'),
+  ('e21d-8', 'tdt4120'),
+  ('e22a-4', 'tdt4120'),
+  ('e22a-5', 'tdt4120'),
+  ('e22a-8', 'tdt4120'),
+  ('e22a-9', 'tdt4120'),
+  ('e22d-1', 'tdt4120'),
+  ('e22d-10', 'tdt4120'),
+  ('e22d-11', 'tdt4120'),
+  ('e22d-12', 'tdt4120'),
+  ('e22d-13', 'tdt4120'),
+  ('e22d-14', 'tdt4120'),
+  ('e22d-15', 'tdt4120'),
+  ('e22d-17', 'tdt4120'),
+  ('e22d-19', 'tdt4120'),
+  ('e22d-2', 'tdt4120'),
+  ('e22d-20', 'tdt4120'),
+  ('e22d-3', 'tdt4120'),
+  ('e22d-4', 'tdt4120'),
+  ('e22d-5', 'tdt4120'),
+  ('e22d-6', 'tdt4120'),
+  ('e22d-7', 'tdt4120'),
+  ('e22d-8', 'tdt4120'),
+  ('e23a-1', 'tdt4120'),
+  ('e23a-12', 'tdt4120'),
+  ('e23a-13', 'tdt4120'),
+  ('e23a-14', 'tdt4120'),
+  ('e23a-15', 'tdt4120'),
+  ('e23a-16', 'tdt4120'),
+  ('e23a-17', 'tdt4120'),
+  ('e23a-18', 'tdt4120'),
+  ('e23a-19', 'tdt4120'),
+  ('e23a-20', 'tdt4120'),
+  ('e23a-3', 'tdt4120'),
+  ('e23a-4', 'tdt4120'),
+  ('e23a-6', 'tdt4120'),
+  ('e23a-8', 'tdt4120'),
+  ('e23a-9', 'tdt4120'),
+  ('e23d-10', 'tdt4120'),
+  ('e23d-11', 'tdt4120'),
+  ('e23d-12', 'tdt4120'),
+  ('e23d-1a', 'tdt4120'),
+  ('e23d-1b', 'tdt4120'),
+  ('e23d-1e', 'tdt4120'),
+  ('e23d-3a', 'tdt4120'),
+  ('e23d-3b', 'tdt4120'),
+  ('e23d-4', 'tdt4120'),
+  ('e23d-5', 'tdt4120'),
+  ('e23d-6', 'tdt4120'),
+  ('e23d-8', 'tdt4120'),
+  ('e23d-9', 'tdt4120'),
+  ('e23d-9a', 'tdt4120'),
+  ('e24a-1', 'tdt4120'),
+  ('e24a-10', 'tdt4120'),
+  ('e24a-11', 'tdt4120'),
+  ('e24a-12', 'tdt4120'),
+  ('e24a-14', 'tdt4120'),
+  ('e24a-15', 'tdt4120'),
+  ('e24a-18', 'tdt4120'),
+  ('e24a-2', 'tdt4120'),
+  ('e24a-3', 'tdt4120'),
+  ('e24a-4', 'tdt4120'),
+  ('e24a-5', 'tdt4120'),
+  ('e24a-6', 'tdt4120'),
+  ('e24a-7', 'tdt4120'),
+  ('e24a-8', 'tdt4120'),
+  ('e24a-9', 'tdt4120'),
+  ('e24a-ab', 'tdt4120'),
+  ('e24d-1', 'tdt4120'),
+  ('e24d-10', 'tdt4120'),
+  ('e24d-11', 'tdt4120'),
+  ('e24d-12', 'tdt4120'),
+  ('e24d-13', 'tdt4120'),
+  ('e24d-16', 'tdt4120'),
+  ('e24d-18', 'tdt4120'),
+  ('e24d-19', 'tdt4120'),
+  ('e24d-2', 'tdt4120'),
+  ('e24d-20', 'tdt4120'),
+  ('e24d-3', 'tdt4120'),
+  ('e24d-4', 'tdt4120'),
+  ('e24d-5', 'tdt4120'),
+  ('e24d-6', 'tdt4120'),
+  ('e24d-7', 'tdt4120'),
+  ('e24d-8', 'tdt4120'),
+  ('e24d-9', 'tdt4120'),
+  ('e25a-1', 'tdt4120'),
+  ('e25a-12', 'tdt4120'),
+  ('e25a-4', 'tdt4120'),
+  ('e25a-5', 'tdt4120'),
+  ('e25a-7', 'tdt4120'),
+  ('e25d-1', 'tdt4120'),
+  ('e25d-10', 'tdt4120'),
+  ('e25d-11', 'tdt4120'),
+  ('e25d-12', 'tdt4120'),
+  ('e25d-13', 'tdt4120'),
+  ('e25d-14', 'tdt4120'),
+  ('e25d-15', 'tdt4120'),
+  ('e25d-16', 'tdt4120'),
+  ('e25d-17', 'tdt4120'),
+  ('e25d-19', 'tdt4120'),
+  ('e25d-2', 'tdt4120'),
+  ('e25d-20', 'tdt4120'),
+  ('e25d-3', 'tdt4120'),
+  ('e25d-4', 'tdt4120'),
+  ('e25d-5', 'tdt4120'),
+  ('e25d-6', 'tdt4120'),
+  ('e25d-7', 'tdt4120'),
+  ('e25d-8', 'tdt4120'),
+  ('e25d-9', 'tdt4120'),
+  ('e26a-1', 'tdt4120'),
+  ('e26a-10', 'tdt4120'),
+  ('e26a-11', 'tdt4120'),
+  ('e26a-12', 'tdt4120'),
+  ('e26a-13', 'tdt4120'),
+  ('e26a-14', 'tdt4120'),
+  ('e26a-15', 'tdt4120'),
+  ('e26a-16', 'tdt4120'),
+  ('e26a-17', 'tdt4120'),
+  ('e26a-18', 'tdt4120'),
+  ('e26a-19', 'tdt4120'),
+  ('e26a-2', 'tdt4120'),
+  ('e26a-20', 'tdt4120'),
+  ('e26a-3', 'tdt4120'),
+  ('e26a-4', 'tdt4120'),
+  ('e26a-5', 'tdt4120'),
+  ('e26a-6', 'tdt4120'),
+  ('e26a-7', 'tdt4120'),
+  ('e26a-8', 'tdt4120'),
+  ('e26a-9', 'tdt4120'),
+  ('o10-10', 'tdt4120'),
+  ('o10-11', 'tdt4120'),
+  ('o10-12', 'tdt4120'),
+  ('o10-13', 'tdt4120'),
+  ('o10-2', 'tdt4120'),
+  ('o10-3', 'tdt4120'),
+  ('o10-4', 'tdt4120'),
+  ('o10-5', 'tdt4120'),
+  ('o10-6', 'tdt4120'),
+  ('o10-7', 'tdt4120'),
+  ('o10-8', 'tdt4120'),
+  ('o10-9', 'tdt4120'),
+  ('o11-10', 'tdt4120'),
+  ('o11-11', 'tdt4120'),
+  ('o11-12', 'tdt4120'),
+  ('o11-2', 'tdt4120'),
+  ('o11-3', 'tdt4120'),
+  ('o11-4', 'tdt4120'),
+  ('o11-5', 'tdt4120'),
+  ('o11-6', 'tdt4120'),
+  ('o11-7', 'tdt4120'),
+  ('o11-8', 'tdt4120'),
+  ('o12-10', 'tdt4120'),
+  ('o12-11', 'tdt4120'),
+  ('o12-12', 'tdt4120'),
+  ('o12-13', 'tdt4120'),
+  ('o12-14', 'tdt4120'),
+  ('o12-15', 'tdt4120'),
+  ('o12-16', 'tdt4120'),
+  ('o12-18', 'tdt4120'),
+  ('o12-19', 'tdt4120'),
+  ('o12-2', 'tdt4120'),
+  ('o12-20', 'tdt4120'),
+  ('o12-3', 'tdt4120'),
+  ('o12-4', 'tdt4120'),
+  ('o12-5', 'tdt4120'),
+  ('o12-6', 'tdt4120'),
+  ('o12-7', 'tdt4120'),
+  ('o12-8', 'tdt4120'),
+  ('o12-9', 'tdt4120'),
+  ('o2a-13', 'tdt4120'),
+  ('o2a-14', 'tdt4120'),
+  ('o2a-16', 'tdt4120'),
+  ('o2a-21', 'tdt4120'),
+  ('o2a-5', 'tdt4120'),
+  ('o2a-6', 'tdt4120'),
+  ('o2a-7', 'tdt4120'),
+  ('o2a-9', 'tdt4120'),
+  ('o2b-2', 'tdt4120'),
+  ('o2b-3', 'tdt4120'),
+  ('o2b-4', 'tdt4120'),
+  ('o2b-6', 'tdt4120'),
+  ('o2b-7', 'tdt4120'),
+  ('o2b-9', 'tdt4120'),
+  ('o3-10', 'tdt4120'),
+  ('o3-12', 'tdt4120'),
+  ('o3-13', 'tdt4120'),
+  ('o3-14', 'tdt4120'),
+  ('o3-15', 'tdt4120'),
+  ('o3-16', 'tdt4120'),
+  ('o3-17', 'tdt4120'),
+  ('o3-18', 'tdt4120'),
+  ('o3-19', 'tdt4120'),
+  ('o3-2', 'tdt4120'),
+  ('o3-20', 'tdt4120'),
+  ('o3-21', 'tdt4120'),
+  ('o3-22', 'tdt4120'),
+  ('o3-3', 'tdt4120'),
+  ('o3-4', 'tdt4120'),
+  ('o3-5', 'tdt4120'),
+  ('o3-6', 'tdt4120'),
+  ('o3-7', 'tdt4120'),
+  ('o3-8', 'tdt4120'),
+  ('o4-10', 'tdt4120'),
+  ('o4-12', 'tdt4120'),
+  ('o4-13', 'tdt4120'),
+  ('o4-14', 'tdt4120'),
+  ('o4-15', 'tdt4120'),
+  ('o4-16', 'tdt4120'),
+  ('o4-18', 'tdt4120'),
+  ('o4-2', 'tdt4120'),
+  ('o4-20', 'tdt4120'),
+  ('o4-21', 'tdt4120'),
+  ('o4-22', 'tdt4120'),
+  ('o4-3', 'tdt4120'),
+  ('o4-4', 'tdt4120'),
+  ('o4-5', 'tdt4120'),
+  ('o4-6', 'tdt4120'),
+  ('o4-7', 'tdt4120'),
+  ('o4-8', 'tdt4120'),
+  ('o4-9', 'tdt4120'),
+  ('o5-10', 'tdt4120'),
+  ('o5-11', 'tdt4120'),
+  ('o5-12', 'tdt4120'),
+  ('o5-13', 'tdt4120'),
+  ('o5-14', 'tdt4120'),
+  ('o5-15', 'tdt4120'),
+  ('o5-19', 'tdt4120'),
+  ('o5-2', 'tdt4120'),
+  ('o5-21', 'tdt4120'),
+  ('o5-22', 'tdt4120'),
+  ('o5-3', 'tdt4120'),
+  ('o5-6', 'tdt4120'),
+  ('o5-7', 'tdt4120'),
+  ('o5-8', 'tdt4120'),
+  ('o5-9', 'tdt4120'),
+  ('o6-10', 'tdt4120'),
+  ('o6-11', 'tdt4120'),
+  ('o6-12', 'tdt4120'),
+  ('o6-13', 'tdt4120'),
+  ('o6-14', 'tdt4120'),
+  ('o6-17', 'tdt4120'),
+  ('o6-18', 'tdt4120'),
+  ('o6-19', 'tdt4120'),
+  ('o6-2', 'tdt4120'),
+  ('o6-3', 'tdt4120'),
+  ('o6-4', 'tdt4120'),
+  ('o6-5', 'tdt4120'),
+  ('o6-6', 'tdt4120'),
+  ('o6-8', 'tdt4120'),
+  ('o6-9', 'tdt4120'),
+  ('o7-10', 'tdt4120'),
+  ('o7-11', 'tdt4120'),
+  ('o7-12', 'tdt4120'),
+  ('o7-13', 'tdt4120'),
+  ('o7-14', 'tdt4120'),
+  ('o7-15', 'tdt4120'),
+  ('o7-16', 'tdt4120'),
+  ('o7-17', 'tdt4120'),
+  ('o7-18', 'tdt4120'),
+  ('o7-2', 'tdt4120'),
+  ('o7-20', 'tdt4120'),
+  ('o7-21', 'tdt4120'),
+  ('o7-3', 'tdt4120'),
+  ('o7-4', 'tdt4120'),
+  ('o7-5', 'tdt4120'),
+  ('o7-6', 'tdt4120'),
+  ('o7-7', 'tdt4120'),
+  ('o7-8', 'tdt4120'),
+  ('o7-9', 'tdt4120'),
+  ('o8-10', 'tdt4120'),
+  ('o8-11', 'tdt4120'),
+  ('o8-12', 'tdt4120'),
+  ('o8-13', 'tdt4120'),
+  ('o8-14', 'tdt4120'),
+  ('o8-15', 'tdt4120'),
+  ('o8-16', 'tdt4120'),
+  ('o8-17', 'tdt4120'),
+  ('o8-18', 'tdt4120'),
+  ('o8-19', 'tdt4120'),
+  ('o8-20', 'tdt4120'),
+  ('o8-23', 'tdt4120'),
+  ('o8-24', 'tdt4120'),
+  ('o8-4', 'tdt4120'),
+  ('o8-5', 'tdt4120'),
+  ('o8-7', 'tdt4120'),
+  ('o8-8', 'tdt4120'),
+  ('o9-11', 'tdt4120'),
+  ('o9-12', 'tdt4120'),
+  ('o9-16', 'tdt4120'),
+  ('o9-18', 'tdt4120'),
+  ('o9-2', 'tdt4120'),
+  ('o9-3', 'tdt4120'),
+  ('o9-4', 'tdt4120'),
+  ('o9-5', 'tdt4120'),
+  ('o9-6', 'tdt4120'),
+  ('o9-7', 'tdt4120'),
+  ('o9-8', 'tdt4120'),
+  ('ov1-12', 'tdt4120'),
+  ('ov1-13', 'tdt4120'),
+  ('ov1-14', 'tdt4120'),
+  ('ov1-15', 'tdt4120'),
+  ('ov1-16', 'tdt4120'),
+  ('ov1-17', 'tdt4120'),
+  ('ov1-18', 'tdt4120'),
+  ('ov1-19', 'tdt4120'),
+  ('ov1-2', 'tdt4120'),
+  ('ov1-20', 'tdt4120'),
+  ('ov1-21', 'tdt4120'),
+  ('ov1-3', 'tdt4120'),
+  ('ov1-4', 'tdt4120'),
+  ('ov1-5', 'tdt4120'),
+  ('ov1-6', 'tdt4120'),
+  ('ov1-7', 'tdt4120'),
+  ('ov1-9', 'tdt4120'),
+  ('ov13-12', 'tdt4120'),
+  ('ov13-14', 'tdt4120'),
+  ('ov13-15', 'tdt4120'),
+  ('ov13-16', 'tdt4120'),
+  ('ov13-17', 'tdt4120'),
+  ('ov13-18', 'tdt4120'),
+  ('ov13-19', 'tdt4120'),
+  ('ov13-2', 'tdt4120'),
+  ('ov13-20', 'tdt4120'),
+  ('ov13-21', 'tdt4120'),
+  ('ov13-3', 'tdt4120'),
+  ('ov13-4', 'tdt4120'),
+  ('ov13-5', 'tdt4120'),
+  ('ov13-6', 'tdt4120'),
+  ('ov13-7', 'tdt4120'),
+  ('ov13-9', 'tdt4120')
+ON CONFLICT (card_id) DO UPDATE SET subject_id = EXCLUDED.subject_id;
+
+-- The migration fails if a bank card has no subject, or if a set card belongs to another subject than its set.
+DO $check$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM public.exam_bank_keys AS k
+    WHERE NOT EXISTS (SELECT 1 FROM public.exam_bank_card_subjects AS m WHERE m.card_id = k.card_id)
+  ) THEN
+    RAISE EXCEPTION 'Exam bank cards without a subject mapping';
+  END IF;
+  IF EXISTS (
+    SELECT 1
+    FROM public.exam_bank_set_cards AS sc
+    JOIN public.exam_sets AS s ON s.ref = sc.exam_ref
+    JOIN public.exam_bank_card_subjects AS m ON m.card_id = sc.card_id
+    WHERE m.subject_id <> s.subject_id
+  ) THEN
+    RAISE EXCEPTION 'Exam bank set card belongs to another subject than its set';
+  END IF;
+END
+$check$;
+
+-- A card is readable when its subject's exam bank feature is published (admins: always).
+CREATE OR REPLACE FUNCTION study_access.can_read_bank_card(p_card_id text)
+RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = '' AS $$
+  SELECT CASE
+    WHEN NOT EXISTS (SELECT 1 FROM public.exam_bank_card_subjects AS c WHERE c.card_id = p_card_id)
+      THEN public.can_manage_note_folders()
+    ELSE study_access.can_read_feature(
+      (SELECT c.subject_id FROM public.exam_bank_card_subjects AS c WHERE c.card_id = p_card_id),
+      'exam_bank'
+    )
+  END
+$$;
+REVOKE ALL ON FUNCTION study_access.can_read_bank_card(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION study_access.can_read_bank_card(text) TO authenticated;
+
+-- 6. Answer check and solution: the key and the solution are only returned for cards the caller may read.
+CREATE OR REPLACE FUNCTION public.check_exam_bank_answer(p_card_id text, p_choices integer[])
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  uid uuid := auth.uid();
+  v_key smallint[];
+  v_count smallint;
+  v_chosen smallint[];
+  v_sorted smallint[];
+BEGIN
+  IF uid IS NULL THEN
+    RAISE EXCEPTION 'Du må være innlogget' USING ERRCODE = '42501';
+  END IF;
+  IF NOT study_access.can_read_bank_card(p_card_id) THEN
+    RAISE EXCEPTION 'Eksamen er ikke tilgjengelig' USING ERRCODE = '42501';
+  END IF;
+  IF public.exam_bank_task_locked(uid, p_card_id) THEN
+    RAISE EXCEPTION 'Svaret vises først etter innlevering' USING ERRCODE = '42501';
+  END IF;
+  SELECT k.correct_choices, k.option_count INTO v_key, v_count
+    FROM public.exam_bank_keys k WHERE k.card_id = p_card_id;
+  IF v_key IS NULL THEN
+    RAISE EXCEPTION 'Fasit mangler for oppgaven' USING ERRCODE = 'P0001';
+  END IF;
+  IF p_choices IS NULL OR cardinality(p_choices) > 9
+     OR EXISTS (SELECT 1 FROM unnest(p_choices) AS c WHERE c < 0 OR c >= v_count) THEN
+    RAISE EXCEPTION 'Ugyldig svar' USING ERRCODE = '22023';
+  END IF;
+  v_chosen := ARRAY(SELECT DISTINCT c::smallint FROM unnest(p_choices) AS c ORDER BY 1);
+  v_sorted := ARRAY(SELECT DISTINCT x FROM unnest(v_key) AS x ORDER BY x);
+  RETURN jsonb_build_object(
+    'correct', v_chosen = v_sorted,
+    'correctChoices', to_jsonb(v_sorted)
+  );
+END $function$;
+
+CREATE OR REPLACE FUNCTION public.get_exam_bank_solution(p_card_id text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  uid uuid := auth.uid();
+  v_solution jsonb;
+BEGIN
+  IF uid IS NULL THEN
+    RAISE EXCEPTION 'Du må være innlogget' USING ERRCODE = '42501';
+  END IF;
+  IF NOT study_access.can_read_bank_card(p_card_id) THEN
+    RAISE EXCEPTION 'Eksamen er ikke tilgjengelig' USING ERRCODE = '42501';
+  END IF;
+  IF public.exam_bank_task_locked(uid, p_card_id) THEN
+    RAISE EXCEPTION 'Løsningsforslaget vises først etter innlevering' USING ERRCODE = '42501';
+  END IF;
+  SELECT s.solution INTO v_solution FROM public.exam_bank_solutions s WHERE s.card_id = p_card_id;
+  IF v_solution IS NULL THEN
+    RAISE EXCEPTION 'Fant ikke løsningsforslaget' USING ERRCODE = 'P0002';
+  END IF;
+  RETURN v_solution;
 END $function$;
 
 

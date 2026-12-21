@@ -419,4 +419,66 @@ BEGIN
 END $function$;
 
 
+-- Exam bank: restore the answer check and solution without the card subject gate, then drop the mapping.
+CREATE OR REPLACE FUNCTION public.check_exam_bank_answer(p_card_id text, p_choices integer[])
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  uid uuid := auth.uid();
+  v_key smallint[];
+  v_count smallint;
+  v_chosen smallint[];
+  v_sorted smallint[];
+BEGIN
+  IF uid IS NULL THEN
+    RAISE EXCEPTION 'Du må være innlogget' USING ERRCODE = '42501';
+  END IF;
+  IF public.exam_bank_task_locked(uid, p_card_id) THEN
+    RAISE EXCEPTION 'Svaret vises først etter innlevering' USING ERRCODE = '42501';
+  END IF;
+  SELECT k.correct_choices, k.option_count INTO v_key, v_count
+    FROM public.exam_bank_keys k WHERE k.card_id = p_card_id;
+  IF v_key IS NULL THEN
+    RAISE EXCEPTION 'Fasit mangler for oppgaven' USING ERRCODE = 'P0001';
+  END IF;
+  IF p_choices IS NULL OR cardinality(p_choices) > 9
+     OR EXISTS (SELECT 1 FROM unnest(p_choices) AS c WHERE c < 0 OR c >= v_count) THEN
+    RAISE EXCEPTION 'Ugyldig svar' USING ERRCODE = '22023';
+  END IF;
+  v_chosen := ARRAY(SELECT DISTINCT c::smallint FROM unnest(p_choices) AS c ORDER BY 1);
+  v_sorted := ARRAY(SELECT DISTINCT x FROM unnest(v_key) AS x ORDER BY x);
+  RETURN jsonb_build_object(
+    'correct', v_chosen = v_sorted,
+    'correctChoices', to_jsonb(v_sorted)
+  );
+END $function$;
+CREATE OR REPLACE FUNCTION public.get_exam_bank_solution(p_card_id text)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+DECLARE
+  uid uuid := auth.uid();
+  v_solution jsonb;
+BEGIN
+  IF uid IS NULL THEN
+    RAISE EXCEPTION 'Du må være innlogget' USING ERRCODE = '42501';
+  END IF;
+  IF public.exam_bank_task_locked(uid, p_card_id) THEN
+    RAISE EXCEPTION 'Løsningsforslaget vises først etter innlevering' USING ERRCODE = '42501';
+  END IF;
+  SELECT s.solution INTO v_solution FROM public.exam_bank_solutions s WHERE s.card_id = p_card_id;
+  IF v_solution IS NULL THEN
+    RAISE EXCEPTION 'Fant ikke løsningsforslaget' USING ERRCODE = 'P0002';
+  END IF;
+  RETURN v_solution;
+END $function$;
+
+DROP FUNCTION IF EXISTS study_access.can_read_bank_card(text);
+DROP TABLE IF EXISTS public.exam_bank_card_subjects;
+
 COMMIT;
