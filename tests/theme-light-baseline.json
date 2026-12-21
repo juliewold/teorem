@@ -42,7 +42,6 @@
   "src/pages/auth/LoginPage/LoginPage.css": "073e3250b099301ad1044d149042d3450cc0db159151434dc969d53c7bd71a88",
   "src/pages/exams/ExamOverviewPage/ExamOverviewPage.css": "9decccc4205003da3d81ef8d3a4cee83b9fecbaf453ee5b6ae25806149706984",
   "src/pages/exams/ExamViewerPage/ExamViewerPage.css": "4262a3a7d54c055515c736adc53c6d2fb643b877cbdfde1b8a56fb447a7db72d",
-  "src/pages/exams/ExamsPage/ExamsPage.css": "075be3d67ad5992f4927b9dd9846581b8529b0f0c762ab172d5cac58febb37b4",
   "src/pages/flashcards/AllFlashcardsPage/AllFlashcardsPage.css": "5437ba36c52a6ba8ad31999bda0b8c3aeacec35287f80884a3f479ef4464bad0",
   "src/pages/flashcards/FlashcardsPage/FlashcardsPage.css": "0fc0a16d40ec1042dd9d923d991ac9561871972d1ac156af5f956694b7389caa",
   "src/pages/home/HomePage/HomePage.css": "c47fd3c41af3c8b578550fede7bc673e5e38d5bd963b7977f75363062f624e99",
