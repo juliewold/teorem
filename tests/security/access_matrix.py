@@ -178,7 +178,7 @@ def seed(user_a, user_b, admin_id):
       INSERT INTO public.concepts (id, title, body) VALUES ('00000000-0000-0000-0000-00000000a005','Synthetic concept','definition');
       INSERT INTO public.flashcards (id, subject_id, body) VALUES ('00000000-0000-0000-0000-00000000a006','tdt4120','card');
       INSERT INTO public.exams (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a007','tdt4120','exam');
-      INSERT INTO public.pdfs (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a008','tdt4120','pdf');
+      INSERT INTO public.pdfs (id, subject_id, title, category, file_path) VALUES ('00000000-0000-0000-0000-00000000a008','tdt4120','pdf','forelesning','synthetic/seed.pdf');
       INSERT INTO public.progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A progress'),(gen_random_uuid(),'{user_b}','B progress');
       INSERT INTO public.favorites (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A favorite'),(gen_random_uuid(),'{user_b}','B favorite');
       INSERT INTO public.book_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A book'),(gen_random_uuid(),'{user_b}','B book');
@@ -191,7 +191,7 @@ def seed(user_a, user_b, admin_id):
       INSERT INTO public.exam_task_notes (exam_id, task_label, note_id) VALUES ('00000000-0000-0000-0000-00000000a007','T1','00000000-0000-0000-0000-00000000a004');
       INSERT INTO public.calendar_events (id, title) VALUES ('00000000-0000-0000-0000-00000000a010','Synthetic calendar event');
       INSERT INTO public.subject_publications (subject_id, is_published) VALUES ('tdt4120', true);
-      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', true);
+      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', true), ('tdt4120','pdfs', true);
       INSERT INTO public.topic_introductions (id, topic_id, title) VALUES ('00000000-0000-0000-0000-00000000a011','00000000-0000-0000-0000-00000000a001','intro');
       INSERT INTO public.videos (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a012','tdt4120','video');
       INSERT INTO public.flashcard_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_b}','B flashcard progress');
