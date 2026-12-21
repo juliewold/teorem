@@ -1,12 +1,3 @@
-:root {
-  --app-surface: #fff;
-  --app-background: #fbf7ff;
-  --app-text: #211c30;
-  --app-muted: #756b83;
-  --app-border: #ece6f3;
-  --app-soft: #f3edfc;
-  --app-accent: #7c3aed;
-}
 .app-workspace { min-width: 0; }
 /* Page content fills the first screen, so the footer sits below the fold and only shows when scrolling. */
 .app-page { min-height: calc(100dvh - 76px); }
