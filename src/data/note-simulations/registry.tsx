@@ -72,7 +72,7 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     description: "Eksamensoppgaver som vises med svar og løsningsforslag. Oppgavene velges med id i notatet.",
     Component: lazy(() => Promise.all([
       import("../tdt4120-forelesninger/registry"),
-      import("../tdt4120-forelesninger/shared/felles-komponenter"),
+      import("../tdt4120-forelesninger/shared/felles-eksamen"),
     ]).then(([, module]) => ({
       default: function ExamSectionFromNote(props: SimulationProps) {
         return <module.ExamSection ids={(props.ids as string[]) ?? []} title={props.title as string | undefined} lecture={undefined} />;
@@ -133,7 +133,7 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     // The exam cards are provided by the course registry, so that module must load first.
     Component: lazy(() => Promise.all([
       import("../tdt4120-forelesninger/registry"),
-      import("../tdt4120-forelesninger/shared/felles-komponenter"),
+      import("../tdt4120-forelesninger/shared/felles-eksamen"),
     ]).then(([, module]) => ({
       default: function ExamTask() {
         return <module.ExamSection ids={["e19a-5"]} title="Eksamensoppgave: august 2019, oppgave 5" lecture={null} />;

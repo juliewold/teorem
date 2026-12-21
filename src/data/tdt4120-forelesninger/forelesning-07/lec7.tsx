@@ -1,5 +1,6 @@
 // @ts-nocheck
-import { ExamSection, RuntimeDerivation, rt } from "../shared/felles-komponenter";
+import { RuntimeDerivation, rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";

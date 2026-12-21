@@ -5,7 +5,8 @@
 //
 // Oppbygging per tema: ett problem i én setning, så figur eller begrep, så kall og simulering,
 // så kjøretid i tabell. Korrekthet og utregninger står i sammenleggbare bokser (Eks).
-import { ExamSection, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
+import { RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimHeight, SimMaxHeapify, SimPriorityQueue } from "./lec5-simuleringer";
 import { SimInorder, SimTreeSucc } from "./lec5-gjennomgang-sim";
 import { TreeConcepts, BinaryCompare, PointerRepresentation, FirstChildNextSibling, BstProperty } from "./lec5-trebegreper";

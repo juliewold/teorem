@@ -245,7 +245,7 @@ Disse avvikene må vurderes før de aktuelle forelesningene endres.
 - **Synkronisering:** etter at en node er ferdig, vises den ferdige noden i variabelpanelet og den gule boksen, og forelder settes først etter det.
 - **Prioritetskø (H9)** har ingen offisiell pseudokode. Høyre kolonne viser prioritetskøen som en liste i kodevinduets stil.
 - **Statiske figurer:** de fire kanttypene vises som små figurer med kantens farge. Intuisjonsfiguren for SCC viser en ring og én node utenfor.
-- **Oppgavefigurer** i kort vises med `figure`-feltet i kortet (`felles-komponenter.tsx`), med samme noder og kanter som originalen.
+- **Oppgavefigurer** i kort vises med `figure`-feltet i kortet (`felles-eksamen.tsx`), med samme noder og kanter som originalen.
 - **Algoritmebanken:** lange pseudolinjer brytes (`pre-wrap`), og oppføringer kan bruke forelesningens variabelfarger (`pal`).
 
 ## 14. Erfaringer fra forelesning 9

@@ -1,6 +1,6 @@
 // @ts-nocheck
 import * as React from "react";
-import { ExamSection } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { rtc11, VCOL11 } from "./lec11-farger";
 import { SimFloyd, SimFwPath, SimTransClosure } from "./lec11-sim";
 import { GrafMatrisFig, StiFig, NegSyklusFig, KFig, TrekantFig } from "./lec11-figurer";

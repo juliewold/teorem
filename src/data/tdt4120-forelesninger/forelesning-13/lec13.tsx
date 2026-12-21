@@ -5,7 +5,8 @@
 // Kilde for pseudokode og figurer: forelesningslysarkene for forelesning 13 (242 lysark). VERIFY-pseudokoden er lysark 89 og 115, søk er lysark 173–178.
 // Lysark 115 sjekker ikke at stien er enkel. Vår utvidelse for det står merket i N13_VERIFY_LONG.
 // HAS-LONG-PATH er en svart boks i lysark 59–70. Vi bruker bare at den svarer riktig.
-import { ExamSection, rt } from "../shared/felles-komponenter";
+import { rt } from "../shared/felles-komponenter";
+import { ExamSection } from "../shared/felles-eksamen";
 import { N13KisteSim, N13UniversalSim, N13TersklingSim } from "./lec13-animasjoner";
 import { Sim13, Graf13 } from "./lec13-sim";
 import {

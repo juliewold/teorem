@@ -24,7 +24,7 @@ test("exam bank card files carry no solution fields", async () => {
 });
 
 test("the client grades and loads solutions only through the server functions", async () => {
-  const components = await readFile("src/data/tdt4120-forelesninger/shared/felles-komponenter.tsx", "utf8");
+  const components = await readFile("src/data/tdt4120-forelesninger/shared/felles-eksamen.tsx", "utf8");
   assert.doesNotMatch(components, /\.ok\b/);
   assert.match(components, /checkBankAnswer/);
   assert.match(components, /BankSolution/);
@@ -36,7 +36,7 @@ test("solutions are not cached in the client, so the server lock applies to ever
 });
 
 test("exam card state is keyed by card and signed-in user", async () => {
-  const components = await readFile("src/data/tdt4120-forelesninger/shared/felles-komponenter.tsx", "utf8");
+  const components = await readFile("src/data/tdt4120-forelesninger/shared/felles-eksamen.tsx", "utf8");
   assert.match(components, /useExamCardKey\(props\.card\)/);
   assert.match(components, /key=\{key\}/);
 });

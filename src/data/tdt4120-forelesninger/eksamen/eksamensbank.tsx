@@ -5,7 +5,7 @@ import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
 import { orderFlashcardsForPractice, type PracticeOrder } from "../../../services/study/flashcardPracticeOrder";
 import { flashcardStatusFilterLabels as labels } from "../../../services/study/flashcardProgressStats";
-import { ExamCard } from "../shared/felles-komponenter";
+import { ExamCard } from "../shared/felles-eksamen";
 import { getExamCards, getLectures } from "../shared/registry-hook";
 import { FL_BASE } from "../routes";
 import { ExamBankDialog } from "./ExamBankDialog";
