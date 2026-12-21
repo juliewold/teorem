@@ -5,7 +5,7 @@
 // som verktøy for Kruskal, så Kruskal og Prim, sammenligningen, øving 9 og eksamensrepetisjonen.
 // Pseudokodene og kjøretidsargumentene følger lysarkene for forelesning 9. Definisjonene og argumentene følger CLRS 19.1, 19.3, 21.1 og 21.2.
 import * as React from "react";
-import { rt } from "../shared/felles-komponenter";
+import { rt, Maa } from "../shared/felles-komponenter";
 import { ExamSection } from "../shared/felles-eksamen";
 import { SimDisjoint, DSKomprimering, SimGeneric, SimKruskal, SimPrim, SpenntreFig, KortVsMinFig, SammenlignFig, BytteFig } from "./lec9-sim";
 import { SimConnComp } from "./lec9-conncomp-sim";
@@ -22,15 +22,6 @@ function Fordyp({ tittel, children }) {
 }
 
 // Hva du må kunne, og hvorfor. Den første linjen leser du alltid.
-function Maa({ kunne, hvorfor }) {
-  return (
-    <div className="rule">
-      <b>Må kunne:</b> {rt(kunne)}
-      <div className="muted" style={{ fontSize: 14, marginTop: 2 }}><b>Hvorfor:</b> {rt(hvorfor)}</div>
-    </div>
-  );
-}
-
 export const LECTURE9 = {
   no: "9", title: "Minimale spenntrær (ordinært eksamenspensum)", themes: [
     {

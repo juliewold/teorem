@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { RuntimeDerivation } from "../shared/felles-komponenter";
+import { RuntimeDerivation, Maa, Fordyp } from "../shared/felles-komponenter";
 import { ExamSection } from "../shared/felles-eksamen";
 import { NodeVerdier, TabellBoks, rt8 as rt } from "./lec8-farger";
 import "./lec8.css";
@@ -11,22 +11,7 @@ import { LectureFold } from "../../../components/lecture/LectureContent/LectureC
 // Én graf går gjennom forelesningen: A–F. Pseudokodene er lysarkenes. Forklaringene er korte, og figurene bærer innholdet.
 
 // Sammenleggbar boks: innholdet er lukket til leseren åpner den.
-function Fordyp({ tittel, children }) {
-  return (
-    <LectureFold title={rt(tittel)}>{children}</LectureFold>
-  );
-}
-
 // Hva du må kunne, og hvorfor. Den første linjen leser du alltid.
-function Maa({ kunne, hvorfor }) {
-  return (
-    <div className="rule">
-      <b>Må kunne:</b> {rt(kunne)}
-      <div className="muted" style={{ fontSize: 14, marginTop: 2 }}><b>Hvorfor:</b> {rt(hvorfor)}</div>
-    </div>
-  );
-}
-
 export function GrafNabo() {
   const hi = (a, b) => a === "A" && b === "C";
   const nodes = EX_V.map(id => ({ id, x: EX_POS[id][0], y: EX_POS[id][1], label: id, state: "w", tag: id === "A" ? "start" : undefined }));

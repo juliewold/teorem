@@ -1,5 +1,5 @@
 // @ts-nocheck
-import { RuntimeDerivation, rt } from "../shared/felles-komponenter";
+import { RuntimeDerivation, rt, Maa, Fordyp } from "../shared/felles-komponenter";
 import { ExamSection } from "../shared/felles-eksamen";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { SimFraksjonell } from "./lec7-simuleringer";
@@ -22,22 +22,7 @@ import { LectureFold } from "../../../components/lecture/LectureContent/LectureC
 // som forklarer hvorfor hvert valg er riktig. Bare formelle bevis og utledninger står i sammenleggbare bokser.
 
 // Sammenleggbar boks: bare for utledninger og formelle bevis. Intuisjonen står alltid synlig.
-function Fordyp({ tittel, children }) {
-  return (
-    <LectureFold title={rt(tittel)}>{children}</LectureFold>
-  );
-}
-
 // Hva du må kunne, og hvorfor. Den første linjen leser du alltid.
-function Maa({ kunne, hvorfor }) {
-  return (
-    <div className="rule">
-      <b>Må kunne:</b> {rt(kunne)}
-      <div className="muted" style={{ fontSize: 14, marginTop: 2 }}><b>Hvorfor:</b> {rt(hvorfor)}</div>
-    </div>
-  );
-}
-
 // Eksamenstrikset for temaet: hvordan du kjenner igjen oppgaven.
 function Trikset({ children }) {
   return <div className="rule"><b>Eksamenstrikset:</b> {rt(children)}</div>;
