@@ -13,7 +13,7 @@ const load = async (path, rewrite = code => code) => {
 
 const progressModule = await load("services/study/flashcardProgressStats");
 const { buildExamBank, countExamLevels, examCardId } = await import(await load(
-  "data/tdt4120-forelesninger/eksamen/examBankData",
+  "components/exams/examBank/examBankData",
   code => code.replace("../../../services/study/flashcardProgressStats", progressModule),
 ));
 const { examBankStorage } = await import(await load("data/tdt4120-forelesninger/eksamen/examBankSession"));

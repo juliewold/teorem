@@ -1,20 +1,29 @@
 // Flashcards are grouped by the tema and undertema they are linked to in the database.
-import { runtimeStudyMetadata } from "../../data/flashcards/tdt4120StudyPlan.ts";
-import { COURSE_LECTURES } from "../../data/tdt4120-forelesninger/lectureIndex.ts";
+// This file knows no course. A subject that seeds cards with a study plan supplies the plan as `study`
+// (see flashcardStudy in services/subjects/subjectConfig.ts), so the shared pages do not import course data.
+
+/** Where a seeded card belongs in its subject's study plan. */
+export type FlashcardStudyInfo = {
+  /** The lecture the card belongs to, such as "1" or "2a". */
+  lecture: string;
+  /** The title of that lecture, which is also the name of its tema. */
+  lectureTitle?: string;
+  /** The card's place in the study plan, in curriculum order. */
+  rank: number;
+};
 
 type Topic = { id: string; name: string; sortOrder: number };
-type Card = { id: string; topicId: string; topicName: string; topicOrder?: number };
+type Card = { id: string; topicId: string; topicName: string; topicOrder?: number; study?: FlashcardStudyInfo };
 
 /**
- * Seeded TDT4120 cards were saved without a link. Until the database has one for them, their
+ * Seeded cards were saved without a link. Until the database has one for them, their
  * lecture decides the tema. A link in the database always wins.
  */
 export const withTopics = <Value extends Card>(cards: readonly Value[], topics: readonly Topic[]): Value[] =>
   cards.map((card) => {
     if (card.topicId) return card;
-    const lecture = runtimeStudyMetadata.get(card.id)?.lecture;
-    const title = COURSE_LECTURES.find(({ no }) => no === lecture)?.title;
-    const topic = topics.find(({ name }) => name === title);
+    const title = card.study?.lectureTitle;
+    const topic = title === undefined ? undefined : topics.find(({ name }) => name === title);
     return topic
       ? { ...card, topicId: topic.id, topicName: topic.name, topicOrder: topic.sortOrder }
       : card;
@@ -25,8 +34,7 @@ type OrderedCard = Card & { subtopicOrder?: number; createdAt: string };
 /** Curriculum order: tema, then the study plan inside it, then cards added later in admin. */
 export const compareCurriculumOrder = (first: OrderedCard, second: OrderedCard): number =>
   (first.topicOrder ?? Infinity) - (second.topicOrder ?? Infinity) ||
-  (runtimeStudyMetadata.get(first.id)?.rank ?? Infinity) -
-    (runtimeStudyMetadata.get(second.id)?.rank ?? Infinity) ||
+  (first.study?.rank ?? Infinity) - (second.study?.rank ?? Infinity) ||
   (first.subtopicOrder ?? Infinity) - (second.subtopicOrder ?? Infinity) ||
   first.createdAt.localeCompare(second.createdAt) ||
   first.id.localeCompare(second.id);

@@ -5,8 +5,8 @@
 import * as React from "react";
 import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
 import { AsymFig } from "./felles-asymptotisk-figur";
-import { examQuestionNumber } from "../eksamen/examBankData";
-import { ExamBankRating } from "../eksamen/examBankProgress";
+import { examQuestionNumber } from "../../../components/exams/examBank/examBankData";
+import { ExamBankRating } from "../../../components/exams/examBank/examBankProgress";
 import { getExamCards } from "./registry-hook";
 import { checkBankAnswer, getBankSolution } from "../eksamen/examBankServer";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";

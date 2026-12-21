@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { flashcardStatusFilterLabels as labels, type FlashcardLevelCounts } from "../../../services/study/flashcardProgressStats";
 import type { PracticeOrder } from "../../../services/study/flashcardPracticeOrder";
-import { levels, type ExamLevel } from "./examBankData";
+import { levels, type ExamLevel } from "../../../components/exams/examBank/examBankData";
 import "../../../components/notes/FolderCard/FolderCard.css";
 import "../../../components/flashcards/FlashcardSessionDialog/FlashcardSessionDialog.css";
 

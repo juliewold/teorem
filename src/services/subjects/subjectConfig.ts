@@ -1,3 +1,5 @@
+import type { FlashcardStudyInfo } from "../study/flashcardTopics";
+
 /**
  * The settings that differ between courses. A new course is added here, not by adding its id to
  * components or services. Each key is optional, and a course without a key gets the default behaviour.
@@ -9,10 +11,12 @@
 export type SubjectConfig = {
   /** Lecture content is bundled in the app, not stored in the database. Old tema pages redirect. */
   staticLectures?: boolean;
-  /** The course has a lecture module under /fag/<id>/forelesninger. */
+  /**
+   * The course has a lecture module under /fag/<id>/forelesninger. The module is the folder
+   * src/data/<id>-forelesninger (its pages and lecture list are loaded on demand, see services/subjects/lectureApps.ts).
+   * A test keeps this flag and the folders in step.
+   */
   lectureModule?: boolean;
-  /** Which lecture module renders the course's lectures. */
-  lectureApp?: "tdt4120" | "tdt4160";
   /** Flashcards are practised in drill mode. */
   drillFlashcards?: boolean;
   /** Temaer without flashcards are hidden, and cards without a tema get their own row. */
@@ -26,6 +30,11 @@ export type SubjectConfig = {
    * Loaded on demand, so the study plan data is not imported by this file.
    */
   inactiveFlashcards?: () => Promise<ReadonlySet<string>>;
+  /**
+   * Where the seeded flashcards belong in the course's study plan (lecture, tema and order).
+   * Loaded on demand, like inactiveFlashcards. Cards without an entry are ordered by the database alone.
+   */
+  flashcardStudy?: () => Promise<ReadonlyMap<string, FlashcardStudyInfo>>;
   /** The course has questions in src/data/practiceQuestions. Keep in step with that data (see tests). */
   practiceQuestions?: boolean;
   /** Topic groups on the practice page. */
@@ -46,17 +55,16 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
   tdt4120: {
     staticLectures: true,
     lectureModule: true,
-    lectureApp: "tdt4120",
     drillFlashcards: true,
     hideEmptyTopics: true,
     learningAids: { slugPrefix: "runtime-" },
     algorithmBankSegment: "alg",
     inactiveFlashcards: () => import("../../data/flashcards/tdt4120StudyPlan.ts").then(module => module.inactiveTdt4120CardIds),
+    flashcardStudy: () => import("../../data/flashcards/tdt4120StudyPlan.ts").then(module => module.tdt4120StudyInfo),
     exams: { bank: true },
   },
   tdt4160: {
     lectureModule: true,
-    lectureApp: "tdt4160",
     exams: { lecturePageSets: true },
   },
   tma4412: {
@@ -93,6 +101,12 @@ export const SUBJECT_CONFIG: Readonly<Record<string, SubjectConfig>> = {
 /** The inactive flashcard ids for a course, or undefined when it has none. */
 export async function loadInactiveFlashcardIds(subjectId: string): Promise<ReadonlySet<string> | undefined> {
   const load = subjectConfig(subjectId).inactiveFlashcards;
+  return load ? load() : undefined;
+}
+
+/** The study plan of a course's flashcards, or undefined when the course has none. */
+export async function loadFlashcardStudy(subjectId: string): Promise<ReadonlyMap<string, FlashcardStudyInfo> | undefined> {
+  const load = subjectConfig(subjectId).flashcardStudy;
   return load ? load() : undefined;
 }
 

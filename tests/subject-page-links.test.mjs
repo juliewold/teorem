@@ -7,15 +7,15 @@ import { test } from "node:test";
 const read = path => readFile(new URL(`../src/${path}`, import.meta.url), "utf8");
 
 test("the TDT4160 pages linked from the subject page keep their keys", async () => {
-  const [forstaFaget, pensum, exams, hook, page] = await Promise.all([
+  const [forstaFaget, pensum, exams, lectureList, page] = await Promise.all([
     read("data/tdt4160-forelesninger/forsta-faget/forsta-faget.tsx"),
     read("data/tdt4160-forelesninger/pensum/pensumoppsummering.tsx"),
     read("data/tdt4160-forelesninger/eksamen/felles/eksamenssett.ts"),
-    read("hooks/useSubjectPensum.ts"),
+    read("data/tdt4160-forelesninger/pensum.ts"),
     read("pages/subjects/SubjectPage/SubjectPage.tsx"),
   ]);
   assert.match(forstaFaget, /export const FORSTA_FAGET_KEY = "forsta-faget";/);
-  assert.match(hook, /path: "forelesninger\/forsta-faget"/);
+  assert.match(lectureList, /path: "forelesninger\/forsta-faget"/);
   assert.match(pensum, /export const PENSUM_KEY = "pensum";/);
   assert.match(exams, /export const EKSAMENSBANK_KEY = "eksamen";/);
   // The exam resource is one feature for every subject, so the lecture module no longer links a separate bank.
@@ -26,7 +26,7 @@ test("the TDT4160 pages linked from the subject page keep their keys", async () 
 test("the old lecture overview address leads to the subject page", async () => {
   const source = await read("pages/subjects/ForelesningerPage/ForelesningerPage.tsx");
   assert.match(source, /if \(!segment\) return <Navigate to=\{`\/fag\/\$\{subjectId\}\$\{search\}`\} replace \/>;/);
-  assert.match(source, /if \(!app\) return <Navigate to=\{`\/fag\/\$\{subjectId\}`\} replace \/>;/);
+  assert.match(source, /if \(!available \|\| !subjectId\) return <Navigate to=\{`\/fag\/\$\{subjectId\}`\} replace \/>;/);
 });
 
 test("lecture pages and pages in the lecture module go back to the subject page", async () => {

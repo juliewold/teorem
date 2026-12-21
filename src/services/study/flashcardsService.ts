@@ -1,5 +1,6 @@
-import { loadInactiveFlashcardIds, notInList } from "../subjects/subjectConfig";
+import { loadFlashcardStudy, loadInactiveFlashcardIds, notInList } from "../subjects/subjectConfig";
 import { supabase } from "../../lib/supabase";
+import type { FlashcardStudyInfo } from "./flashcardTopics";
 
 export type DatabaseFlashcard = {
   id: string;
@@ -31,6 +32,8 @@ export type DatabaseFlashcard = {
   /** Three wrong answers. Only set for multiple-choice cards. */
   distractors: string[];
   createdAt: string;
+  /** The card's place in its subject's study plan, when the subject has one (see flashcardStudy). */
+  study?: FlashcardStudyInfo;
 };
 
 export type FlashcardFields = {
@@ -123,13 +126,18 @@ export async function getFlashcardsBySubject(
     .eq("subject_id", subjectId);
   const inactiveIds = await loadInactiveFlashcardIds(subjectId);
   if (inactiveIds && !includeInactive) query.not("id", "in", notInList(inactiveIds));
+  const study = await loadFlashcardStudy(subjectId);
   const { data, error } = await query.order("created_at", { ascending: true });
 
   if (error) {
     throw error;
   }
 
-  return ((data ?? []) as unknown as FlashcardRow[]).map(toDatabaseFlashcard);
+  return ((data ?? []) as unknown as FlashcardRow[]).map((row) => {
+    const card = toDatabaseFlashcard(row);
+    const info = study?.get(card.id);
+    return info ? { ...card, study: info } : card;
+  });
 }
 
 export async function getAllFlashcards(): Promise<DatabaseFlashcard[]> {

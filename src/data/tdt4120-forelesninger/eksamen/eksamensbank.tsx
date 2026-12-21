@@ -9,10 +9,11 @@ import { ExamCard } from "../shared/felles-eksamen";
 import { getExamCards, getLectures } from "../shared/registry-hook";
 import { FL_BASE } from "../routes";
 import { ExamBankDialog } from "./ExamBankDialog";
-import { buildExamBank, countExamLevels, examCardId, examMonth, levels, type ExamBankCard, type ExamBankLecture, type ExamCardEntry, type ExamLevel } from "./examBankData";
-import { ExamBankRating, useExamBankProgress } from "./examBankProgress";
+import { buildExamBank, countExamLevels, examCardId, examMonth, levels, type ExamBankCard, type ExamBankLecture, type ExamCardEntry, type ExamLevel } from "../../../components/exams/examBank/examBankData";
+import { ExamBankRating } from "../../../components/exams/examBank/examBankProgress";
+import { useExamBankProgress } from "../../../components/exams/examBank/examBankContext";
 import { examBankStorage } from "./examBankSession";
-import "./examBank.css";
+import "../../../components/exams/examBank/examBank.css";
 
 const base = FL_BASE.slice(1) + "/bank";
 let bank: ReturnType<typeof buildExamBank> | undefined;

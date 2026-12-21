@@ -1,9 +1,10 @@
 // Generates src/data/lectureOutlines.ts: the themes of each lecture, without the lecture content itself.
+// Each lecture module (src/data/<id>-forelesninger/outline.ts) supplies its own themes.
 // The subject page uses it for its table of contents, so it does not have to load every lecture module.
 //
 // Run after changing the themes of a lecture:   npm run outlines
 // Check that the file is current (used by tests): node scripts/generate-lecture-outlines.mjs --check
-import { readFile, writeFile } from "node:fs/promises";
+import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
@@ -26,49 +27,22 @@ const server = await createServer({
 
 let outlines;
 try {
-  const tdt4120 = await server.ssrLoadModule("/src/data/tdt4120-forelesninger/registry.ts");
-
-  // TDT4120 shows the theme number (nummer, otherwise the ID). Themes with numbered: false have no number.
-  const lectures4120 = Object.fromEntries(Object.entries(tdt4120.getLectures()).map(([no, lecture]) => [
-    no,
-    (lecture.themes ?? []).map(theme => ({
-      id: theme.id,
-      label: theme.numbered === false ? "" : String(theme.nummer ?? theme.id),
-      title: theme.title,
-    })),
-  ]));
-
-  // TDT4160 themes carry the learning-goal code as label (several themes can share 5.1), so the outline numbers
-  // them in order instead, as in TDT4120. Themes without a label, such as the summary, get no number.
-  // The lecture page lists the themes of each lecture in its CONTENT map, which is not exported.
-  // The order is read from that map, and the themes themselves from the forelesning-*/temaer.ts files.
-  const home = await readFile(new URL("../src/data/tdt4160-forelesninger/forside-oppstart.tsx", import.meta.url), "utf8");
-  const themesByName = {};
-  for (const match of home.matchAll(/from "\.\/(forelesning-[\w-]+)\/temaer"/g)) {
-    Object.assign(themesByName, await server.ssrLoadModule(`/src/data/tdt4160-forelesninger/${match[1]}/temaer.ts`));
+  // Every lecture module, src/data/<id>-forelesninger, has an outline.ts. Its folder name is the subject id, so a new
+  // lecture module needs no change here.
+  const context = {
+    load: path => server.ssrLoadModule(`/src/data/${path}`),
+    read: path => readFile(new URL(`../src/data/${path}`, import.meta.url), "utf8"),
+  };
+  const modules = (await readdir(new URL("../src/data/", import.meta.url))).filter(name => name.endsWith("-forelesninger")).sort();
+  outlines = {};
+  for (const dir of modules) {
+    const { lectureOutline } = await server.ssrLoadModule(`/src/data/${dir}/outline.ts`);
+    outlines[dir.replace(/-forelesninger$/, "")] = await lectureOutline(context);
   }
-  const contentBlock = home.match(/const CONTENT[^=]*= \{([\s\S]*?)\n\};/)?.[1];
-  if (!contentBlock) throw new Error("Could not find the CONTENT map in the TDT4160 lecture page.");
-  const lectures4160 = Object.fromEntries([...contentBlock.matchAll(/^\s*(\w+): \{ themes: \[([^\]]*)\]/gm)].map(([, key, names]) => [
-    key,
-    numberInOrder(names.split(",").map(name => name.trim()).filter(Boolean).map(name => {
-      const theme = themesByName[name];
-      if (!theme) throw new Error(`Theme ${name} in TDT4160 ${key} was not found.`);
-      return theme;
-    })),
-  ]));
-
-  outlines = { tdt4120: lectures4120, tdt4160: lectures4160 };
 } finally {
   await server.close();
 }
 
-function numberInOrder(themes) {
-  let number = 0;
-  return themes.map(theme => ({ id: theme.id, label: theme.label ? String(++number) : "", title: theme.title }));
-}
-
-// One theme per line, so a change to a lecture shows up as a small diff.
 function format(subjects) {
   const lecture = themes => `[\n${themes.map(theme => `      ${JSON.stringify(theme)},`).join("\n")}\n    ]`;
   const subject = lectures => `{\n${Object.entries(lectures).map(([key, themes]) => `    ${JSON.stringify(key)}: ${lecture(themes)},`).join("\n")}\n  }`;

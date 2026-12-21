@@ -14,8 +14,7 @@ import { subjects } from "../../../data/subjects";
 import { getSubjectFeatures } from "../../../data/subjectFeatures";
 import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
-import { hasStaticLectures } from "../../../services/subjects/subjectContent";
-import { subjectConfig } from "../../../services/subjects/subjectConfig";
+import { hasLectureModule, hasStaticLectures } from "../../../services/subjects/subjectContent";
 import { useSubjectPensum } from "../../../hooks/useSubjectPensum";
 import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
@@ -91,9 +90,8 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const resourceFeatures = features.filter(feature => feature.id !== "curriculum");
   // Pages in the lecture module follow the pensum's visibility. The exam resource ("Eksamen") is one feature
   // for every subject, so the lecture module only contributes the pensum summary.
-  const lectureApp = subjectConfig(subjectId).lectureApp;
   const summaryItems = !curriculumVisible ? []
-    : hasStaticLectures(subjectId) || lectureApp === "tdt4160"
+    : hasStaticLectures(subjectId) || hasLectureModule(subjectId)
       ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true }]
       : [];
   const resources = [...resourceFeatures.filter(feature => feature.published), ...summaryItems]

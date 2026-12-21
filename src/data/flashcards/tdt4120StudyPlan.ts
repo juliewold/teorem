@@ -1,5 +1,7 @@
 // Metadata for existing TDT4120 cards. The list follows the course lecture order.
 import type { FlashcardPriority } from "../../services/study/flashcardPracticeOrder";
+import type { FlashcardStudyInfo } from "../../services/study/flashcardTopics.ts";
+import { COURSE_LECTURES } from "../tdt4120-forelesninger/lectureIndex.ts";
 import { theoryCards } from "./tdt4120TheoryCards.ts";
 
 export const runtimeStudyPlan = [
@@ -211,6 +213,12 @@ export const inactiveTdt4120CardIds: ReadonlySet<string> = new Set<string>(
   runtimeStudyPlan.map(([id]): string => id).filter((id) => !activeTdt4120CardIds.includes(id)),
 );
 
-export const runtimeStudyMetadata = new Map(
-  studyPlan.map(([id, lecture, priority], rank) => [id as string, { lecture, priority, rank }] as const),
+// What the flashcard pages need to order the seeded cards: the tema (the lecture's title) and the place in the study plan.
+// The subject configuration loads it on demand (flashcardStudy), so the shared flashcard code does not import this file.
+export const tdt4120StudyInfo: ReadonlyMap<string, FlashcardStudyInfo> = new Map(
+  studyPlan.map(([id, lecture], rank) => [id as string, {
+    lecture,
+    lectureTitle: COURSE_LECTURES.find(({ no }) => no === lecture)?.title,
+    rank,
+  }] as const),
 );
