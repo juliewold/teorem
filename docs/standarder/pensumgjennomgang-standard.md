@@ -87,6 +87,6 @@ Feltene følger typen `Lesson`:
 
 - Faglig innhold, pedagogisk rekkefølge og valg av eksempler. Dette bestemmes i fagets egen standard.
 - Fagspesifikke simuleringer. De ligger i fagets mappe og følger fagets visuelle standard.
-- Stilen på figurene. Det finnes to figurbiblioteker med ulike farger. `components/flashcards/FlashcardPlot/tdt4160FigureKit.tsx`
+- Stilen på figurene. Det finnes to figurbiblioteker med ulike farger. `data/tdt4160-forelesninger/flashcards/tdt4160FigureKit.tsx`
   bruker fargene fra fagets palett. `data/curriculum/lessons/figureKit.tsx` bruker CSS-klassene `lf-*`. Begge er lovlige,
   og de følger de visuelle standardene i sine fag.
