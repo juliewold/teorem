@@ -47,3 +47,10 @@ test("notes on exam bank cards do not state the answer, so the answer is only re
     assert.doesNotMatch(source, /note: "[^"\n]*(Fasit:|Løsningsforslaget:)/, `${file} has a note that states the answer`);
   }
 });
+
+test("data export includes every personal exam table", async () => {
+  const source = await readFile("src/services/account/accountDataExportService.ts", "utf8");
+  for (const table of ["exam_bank_progress", "exam_task_progress", "exam_attempts", "exam_attempt_tasks", "exam_attempt_answers"]) {
+    assert.match(source, new RegExp(`["']${table}["']`), `export misses ${table}`);
+  }
+});
