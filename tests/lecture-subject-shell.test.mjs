@@ -44,7 +44,7 @@ test("every lecture module folder has its page, lecture list and shared forside"
   const modules = readdirSync(dataDir).filter((name) => name.endsWith("-forelesninger"));
   assert.ok(modules.length >= 2, "the lecture modules are found");
   for (const dir of modules) {
-    for (const file of ["lectureApp.tsx", "pensum.ts", "forside-oppstart.tsx"]) {
+    for (const file of ["lectureApp.tsx", "pensum.ts", "outline.ts", "forside-oppstart.tsx"]) {
       assert.ok(existsSync(new URL(`${dir}/${file}`, dataDir)), `${dir}/${file} exists`);
     }
   }
