@@ -8,7 +8,7 @@ import { LectureLayout } from "../../components/lecture/LectureLayout/LectureLay
 import { useLectureSidebarOpen } from "../../components/lecture/LectureLayout/useLectureSidebarOpen";
 import { LectureTopicFooter } from "../../components/lecture/LectureTopicFooter/LectureTopicFooter";
 import { useLectureTopicProgress } from "../../components/progress/LectureTopicProgress/useLectureTopicProgress";
-import { progressKey, temaIndex } from "../tdt4120-forelesninger/temaNavigasjon";
+import { progressKey, temaIndex } from "../../components/lecture/LectureTopicPage/temaNavigasjon";
 import { COURSE_LECTURES, VISIBLE_LECTURES, type LectureInfo } from "./lectureIndex";
 import { laeringsmalForTema } from "./laeringsmal";
 import { LectureOverviewHeader, LectureTopicGoals } from "../../components/lecture/LectureOverview/LectureOverview";

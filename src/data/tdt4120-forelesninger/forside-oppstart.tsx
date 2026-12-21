@@ -13,7 +13,7 @@ import { FL_BASE, SUBJECT_ID } from "./routes";
 
 // The subject page is the table of contents for the lectures, so the back link goes there.
 const SUBJECT_HREF = "#/fag/tdt4120";
-import { progressKey, temaIndex, temaNummer } from "./temaNavigasjon";
+import { progressKey, temaIndex, temaNummer } from "../../components/lecture/LectureTopicPage/temaNavigasjon";
 import { getLectures } from "./registry";
 import { mathifyRoot } from "./shared/felles-komponenter";
 import { ExamBank } from "./eksamen/eksamensbank";

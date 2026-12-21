@@ -3,7 +3,7 @@
 import { getLectures } from "./registry";
 import { LAERINGSMAL_PER_FORELESNING } from "./laeringsmal";
 import { FL_BASE } from "./routes";
-import { temaNummer } from "./temaNavigasjon";
+import { temaNummer } from "../../components/lecture/LectureTopicPage/temaNavigasjon";
 import { COURSE_LECTURES } from "./lectureIndex";
 import {
   LectureGoalList, LectureOverviewFigure, LectureOverviewHeader, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections,

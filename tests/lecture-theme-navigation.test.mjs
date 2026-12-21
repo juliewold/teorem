@@ -36,7 +36,7 @@ function parseThemes(source) {
   return themes;
 }
 
-const { temaIndex, progressKey } = await loadTsModule("temaNavigasjon.ts");
+const { temaIndex, progressKey } = await loadTsModule("../../components/lecture/LectureTopicPage/temaNavigasjon.ts");
 
 test("temaIndex finds a theme by id, not by its position in the list", () => {
   // Lenge lå forelesning 10 med ID-ene 1, 2, 4, 3, 5 …: ID 3 står på posisjon 4 (indeks 3), ikke på indeks 2.
