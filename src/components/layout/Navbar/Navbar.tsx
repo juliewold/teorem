@@ -10,7 +10,7 @@ import { GlobalSearch } from "../../search/GlobalSearch/GlobalSearch";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { useTheme } from "../../../hooks/useTheme";
 import { subjects } from "../../../data/subjects";
-import "../../subjects/SemesterSubjects/SemesterSubjects.css";
+import "./SemesterSubjects.css";
 
 const mainLinks = [
   { to: "/min-side", label: "Mine fag", icon: House },

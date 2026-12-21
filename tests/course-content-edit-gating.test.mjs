@@ -37,7 +37,7 @@ test("ExamNotesPanel gates note linking and creation on canEditCourseContent", (
 });
 
 test("the admin subject structure page hides its write controls when editing is off", () => {
-  const source = read("src/pages/admin/AdminVideoStructurePage/AdminSubjectStructurePage.tsx");
+  const source = read("src/pages/admin/AdminSubjectStructurePage/AdminSubjectStructurePage.tsx");
   assert.match(source, /COURSE_CONTENT_EDITABLE/);
   assert.match(source, /COURSE_CONTENT_EDITABLE && \(\s*<button\s+type="button"\s+onClick=\{openCreateTopicForm\}/);
 });
