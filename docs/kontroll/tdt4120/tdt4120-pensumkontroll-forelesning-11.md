@@ -1,6 +1,6 @@
 # Pensumkontroll: forelesning 11 (Korteste vei fra alle til alle)
 
-Standarden for arbeidet står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md`.
+Standarden for arbeidet står i `docs/standarder/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/standarder/visuell-standard-simulering.md`.
 
 ## Kilder
 
@@ -42,7 +42,7 @@ Statiske figurer: graf og vektmatrise W (tema 1), sti fra 1 til 2 (tema 1), i, j
 
 ## Kontroller
 
-- **Geometrisk kontroll i nettleseren**, på alle steg: tekst (vekter og node-tall) på en kant, tekst på en node, kant gjennom en node eller en ring, og tekst mot tekst. Ingen funn i de endelige figurene. Skriptet ligger ikke i repoet. Metoden er beskrevet i `docs/visuell-standard-simulering.md`, avsnitt 18.
+- **Geometrisk kontroll i nettleseren**, på alle steg: tekst (vekter og node-tall) på en kant, tekst på en node, kant gjennom en node eller en ring, og tekst mot tekst. Ingen funn i de endelige figurene. Skriptet ligger ikke i repoet. Metoden er beskrevet i `docs/standarder/visuell-standard-simulering.md`, avsnitt 18.
 - **Visuell kontroll i nettleseren:**
   - Floyd-Warshall: Mac 1440 × 900 i lys og mørk modus, liggende iPad 1180 × 820 i mørk modus, og 375 px.
   - Print: Mac i lys modus og liggende iPad i mørk modus.

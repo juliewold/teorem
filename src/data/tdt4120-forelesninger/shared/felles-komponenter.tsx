@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { LectureFold, SimPlayLabel } from "../../../components/lecture/LectureContent/LectureContent";

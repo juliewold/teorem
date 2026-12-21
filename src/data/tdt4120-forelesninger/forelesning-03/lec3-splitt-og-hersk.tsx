@@ -1,4 +1,4 @@
-// Tema 2 og 6 ligger i lec3-rekurrenser.tsx. Se docs/tdt4120-forelesninger.md.
+// Tema 2 og 6 ligger i lec3-rekurrenser.tsx. Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";

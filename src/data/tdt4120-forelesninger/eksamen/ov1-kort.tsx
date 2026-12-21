@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 // ---------- Øving 1 som kort i samme format som eksamenskortene ----------
 // Oppgavene er fra øving 1 (INGInious). Fasit er fra løsningsforslaget lf-01 på Drive.

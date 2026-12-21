@@ -11,7 +11,7 @@ import { FigurAlu32, FigurAluKontroll, FigurBnegate, FigurEnBitAlu, FigurFixedPo
 import { SimAluKontroll, SimDivisjon, SimEnBitAlu, SimFlerbitAdder, SimMultiplikasjon, SimSimd } from "./lec5-sim";
 
 // Forelesning 5: aritmetisk-logisk enhet (ALU). Eksamen styrer innholdet, og figurene forklarer kretsen steg for steg.
-// Rollefargene er de samme som i forelesning 3 og 4 (docs/tdt4160-pedagogisk-standard.md).
+// Rollefargene er de samme som i forelesning 3 og 4 (docs/standarder/tdt4160-pedagogisk-standard.md).
 
 function Mal({ children }: { children: ReactNode }) {
   return <div className="t4160-mal-rad">{children}</div>;

@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // Temaene følger lysarkene: problem, telle steg, induksjon, Insertion-Sort, asymptotisk notasjon, øving og repetisjon.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { GUL_BOKS } from "../shared/felles-gul-boks";

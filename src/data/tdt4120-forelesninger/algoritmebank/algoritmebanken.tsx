@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { isOrdinaryExamCard } from "../../../components/exams/examBank/examBankData";
 import { LVL } from "./levels";

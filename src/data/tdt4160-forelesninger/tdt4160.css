@@ -61,7 +61,7 @@
 .fl-root .t4160-regcelle.is-endret { color: var(--fg); font-weight: 700; }
 .fl-root .t4160-regcelle.is-endret span { color: var(--fg); }
 .fl-root .t4160-kode td code { white-space: normal; word-break: break-all; }
-/* ---- Visuell standard for forelesning 3 (se docs/tdt4160-pedagogisk-standard.md). Gjelder bare de visuelle komponentene. ---- */
+/* ---- Visuell standard for forelesning 3 (se docs/standarder/tdt4160-pedagogisk-standard.md). Gjelder bare de visuelle komponentene. ---- */
 .fl-root .t4160-visuell h3 { margin-top: 18px; }
 .fl-root .t4160-chip { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px; border-radius: 6px; color: var(--fg); font-size: 0.82rem; font-weight: 700; font-family: ui-monospace, monospace; white-space: nowrap; }
 .fl-root .t4160-legende { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px 14px; list-style: none; padding: 10px 12px; margin: 8px 0 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }

@@ -46,4 +46,4 @@ originalkilden. Tekstuttrekk fra PDF kan miste eksponenter og symboler.
   innlogging ved designgjennomgang.
 - Oppdater pensumkontrollen når læringsmål, kildegrunnlag eller kjente avvik
   endres. Bruk den [visuelle standarden](visuell-standard-simulering.md) og
-  [moduloversikten](tdt4120-forelesninger.md) ved endring av komponenter.
+  [moduloversikten](../fag/tdt4120-forelesninger.md) ved endring av komponenter.

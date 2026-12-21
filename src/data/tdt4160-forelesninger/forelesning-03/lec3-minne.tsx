@@ -3,7 +3,7 @@ import { rolleFarge } from "./riscv";
 import { rolleStil } from "./lec3-farger";
 import { SimIntro } from "../shared/simulering";
 
-// Minnekartet, stakken og heapen. Fargene følger fargeregelen i docs/tdt4160-pedagogisk-standard.md.
+// Minnekartet, stakken og heapen. Fargene følger fargeregelen i docs/standarder/tdt4160-pedagogisk-standard.md.
 
 // ---- Minnekartet (figur 2.13) ----
 // Adressene står til venstre, pekerne til høyre, og segmentene i midten. Ingen tekst går utenfor sin plass.

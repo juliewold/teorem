@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_22D, SRC_23A, SRC_23D, SRC_24A, SRC_25D, SRC_26A } from "./lec1-eksamenskort";
 import { FigEksamen2023, FigEksamen2025 } from "../forelesning-12/lec12-oppgavefigurer";

@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { MstPseudo, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../shared/felles-eksamen";

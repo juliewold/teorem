@@ -6,7 +6,7 @@ Intern arbeidsindeks. Den brukes til å knytte formelbokoppslag til temasidene i
 
 **Pensum:** «Pensum» står for pensumstatus fra [NTNU-pensumsiden](https://wiki.math.ntnu.no/tma4240/2026h/pensum) og emnematrisa. «Ikke pensum» betyr at stoffet ikke står i pensum, og da skal det ikke brukes som eksamensgrunnlag. Hypergeometrisk fordeling er ikke pensum (5.3). Wilcoxon og χ²-tester er heller ikke pensum.
 
-**Temaer:** Temanumrene er rekkefølgen i [pensumkartleggingen](tma4240-pensumdekning.md).
+**Temaer:** Temanumrene er rekkefølgen i [pensumkartleggingen](../kontroll/tma4240/tma4240-pensumdekning.md).
 
 ## 1. Oversikt over sidene
 
@@ -245,7 +245,7 @@ Dette er ikke i formelboka, og det må du forstå eller huske selv:
 ## 5. Status
 
 - [x] Alle 39 sider lest visuelt og registrert med sidetall.
-- [x] Pensumstatus for hver side er koblet til [pensumkartleggingen](tma4240-pensumdekning.md).
+- [x] Pensumstatus for hver side er koblet til [pensumkartleggingen](../kontroll/tma4240/tma4240-pensumdekning.md).
 - [ ] Typiske eksamensoppgaver er ikke verifisert mot eksamenspapirene, som ligger på Google Disk og ikke er lest. Oppgavehenvisninger i temasidene er basert på STACK-forsøk, innleveringer og tidligere arbeid med eksamen aug 2026.
 - [ ] Lærebokkapitlene er ikke lest. Forklaringene er basert på pensum, formelboka og forelesningsnotatene.
 - [x] Pensumpunktene 9.10 (KI for andel) og 9.12 (KI for σ²) er verifisert mot læreboka Walpole 9. utgave.

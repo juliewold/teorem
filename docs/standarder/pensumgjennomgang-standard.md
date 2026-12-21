@@ -20,7 +20,7 @@ Tester i `tests/pensumgjennomgang-structure.test.mjs` sjekker de delene som kan 
 | Format | Brukes når | Plassering | Innhold |
 |---|---|---|---|
 | A: Lesson | Pensumområdet skrives som sammenhengende notat | `src/data/curriculum/lessons/<fagkode>/<unitId>.ts` | Ett `Lesson`-objekt per pensumområde |
-| B: Forelesningsmodul | Faget har en side for hver forelesning og tema | `src/data/<fagkode>-forelesninger/` | Se [nytt fag](nytt-fag.md) |
+| B: Forelesningsmodul | Faget har en side for hver forelesning og tema | `src/data/<fagkode>-forelesninger/` | Se [nytt fag](../fag/nytt-fag.md) |
 
 Et fag kan ha begge formatene. Velg format per pensumområde.
 
@@ -42,7 +42,7 @@ Et fag kan ha begge formatene. Velg format per pensumområde.
    kan miste eksponenter og symboler, så formler kontrolleres visuelt.
 8. **Gjennomgangsdato.** Feltet `reviewed` settes når innholdet er kontrollert mot kildene.
 9. **Fagspesifikt ligger i fagets mappe.** Felles komponenter ligger i `shared/` eller `components/`. Se
-   [nytt fag](nytt-fag.md).
+   [nytt fag](../fag/nytt-fag.md).
 
 ## Format A: Lesson
 
@@ -81,7 +81,7 @@ Feltene følger typen `Lesson`:
 2. Kjør `npm run outlines` og `npm test`.
 3. Kontroller siden i nettleseren med vanlig innlogging.
 
-**Format B, nytt fag:** følg [nytt fag](nytt-fag.md).
+**Format B, nytt fag:** følg [nytt fag](../fag/nytt-fag.md).
 
 ## Hva standarden ikke bestemmer
 

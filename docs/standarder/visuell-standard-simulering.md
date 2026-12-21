@@ -1,7 +1,7 @@
 # Visuell standard for algoritmesimuleringer
 
 Dette er den visuelle standarden for alle simuleringer i TDT4120-forelesningene. Pedagogiske regler står i
-`docs/tdt4120-pedagogisk-standard.md`.
+`docs/standarder/tdt4120-pedagogisk-standard.md`.
 
 **Referansen** er Insertion-Sort i forelesning 1 (tema 4), `forelesning-01/lec1-insertion-sim.tsx`. Den åpnes på den faktiske
 nettsiden før arbeidet starter. Standarden gjelder alle senere simuleringer. Hver algoritme får likevel en visualisering som

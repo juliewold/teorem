@@ -1,4 +1,4 @@
-// The structure of the pensumgjennomganger, as docs/pensumgjennomgang-standard.md describes it.
+// The structure of the pensumgjennomganger, as docs/standarder/pensumgjennomgang-standard.md describes it.
 // Lesson files are checked as text, because the lesson modules import figure components that Node cannot load.
 import { test } from "node:test";
 import assert from "node:assert/strict";

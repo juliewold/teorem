@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { AlgoPlayer, CL2, StartArray } from "../shared/felles-simuleringer-clrs";
 import { CL } from "../shared/felles-farger";

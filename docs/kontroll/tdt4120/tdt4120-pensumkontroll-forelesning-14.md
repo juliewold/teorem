@@ -2,7 +2,7 @@
 
 Temaene følger foreleserens inndeling i lysarkene.
 
-Standarden står i `docs/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/visuell-standard-simulering.md` (avsnitt 24 og 27).
+Standarden står i `docs/standarder/tdt4120-pedagogisk-standard.md`. Den visuelle standarden står i `docs/standarder/visuell-standard-simulering.md` (avsnitt 24 og 27).
 
 ## Struktur
 

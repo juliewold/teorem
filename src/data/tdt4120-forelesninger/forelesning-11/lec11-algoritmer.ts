@@ -1,6 +1,6 @@
 // @ts-nocheck
 // Forelesning 11: algoritmene som simuleringene bruker. Tidslinjene genereres herfra, slik at pseudokode,
-// matriser, variabelpanel og gul boks viser samme tilstand (docs/tdt4120-pedagogisk-standard.md, prinsipp 10).
+// matriser, variabelpanel og gul boks viser samme tilstand (docs/standarder/tdt4120-pedagogisk-standard.md, prinsipp 10).
 // Pseudokodene er lysarkenes (forelesn11_kort): FLOYD-WARSHALL' (én tabell, s. 407), PRINT-ALL-PAIRS-SHORTEST-PATH
 // (s. 413–415) og TRANSITIVE-CLOSURE' (s. 65). Eksemplene er lysarkets egne: grafen for Floyd-Warshall (s. 407 og 433)
 // og grafen for transitiv lukning (s. 65).

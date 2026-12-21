@@ -11,4 +11,4 @@
 
 ## TDT4160 lecture content
 
-- Follow the pedagogical standard in [docs/tdt4160-pedagogisk-standard.md](docs/tdt4160-pedagogisk-standard.md) for every TDT4160 lecture: exam-driven order, the seven-part topic structure, the three knowledge types and the reference-card rules.
+- Follow the pedagogical standard in [docs/standarder/tdt4160-pedagogisk-standard.md](docs/standarder/tdt4160-pedagogisk-standard.md) for every TDT4160 lecture: exam-driven order, the seven-part topic structure, the three knowledge types and the reference-card rules.

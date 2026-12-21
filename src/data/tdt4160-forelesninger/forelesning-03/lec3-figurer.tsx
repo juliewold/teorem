@@ -9,7 +9,7 @@ export function KodeLinje({ linje }: { linje: string }) {
   );
 }
 
-// Figurer for forelesning 3. Fargene følger fargeregelen i docs/tdt4160-pedagogisk-standard.md: samme rolle, samme farge.
+// Figurer for forelesning 3. Fargene følger fargeregelen i docs/standarder/tdt4160-pedagogisk-standard.md: samme rolle, samme farge.
 
 const LEGENDE: Array<{ rolle: string; navn: string; hva: string }> = [
   { rolle: "opcode", navn: "opcode", hva: "hvilken instruksjon" },

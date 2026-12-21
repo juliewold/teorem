@@ -1,4 +1,4 @@
-// Se docs/tdt4120-forelesninger.md.
+// Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_23D, SRC_24D } from "./lec1-eksamenskort";
 import { medTemaNummer11 } from "./lec11-kort";

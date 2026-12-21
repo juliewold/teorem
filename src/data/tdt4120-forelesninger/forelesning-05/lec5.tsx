@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Forelesning 5: Rotfestede trestrukturer (ordinært eksamenspensum). Standarden: docs/tdt4120-pedagogisk-standard.md.
+// Forelesning 5: Rotfestede trestrukturer (ordinært eksamenspensum). Standarden: docs/standarder/tdt4120-pedagogisk-standard.md.
 // Pensum: Innledningene til del III og V, kap. 6 (Heapsort), kap. 10.3 (rotfestede trær), kap. 12 (binære søketrær).
 // Læringsmål E1–E6 (pensumheftet s. 7), med Z1–Z10 som gjelder alle forelesninger.
 //
