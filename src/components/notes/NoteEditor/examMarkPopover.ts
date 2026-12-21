@@ -118,7 +118,7 @@ function showExamMarkPopover(mark: HTMLElement, isPinned: boolean) {
   positionPopover();
 }
 
-export function hideExamMarkPopover() {
+function hideExamMarkPopover() {
   if (popover) popover.hidden = true;
   activeMark = null;
   pinned = false;

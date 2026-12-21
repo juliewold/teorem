@@ -97,26 +97,6 @@ export async function getNoteFoldersBySubject(
   return sortNoteFolders(((data ?? []) as NoteFolderRow[]).map(mapNoteFolder));
 }
 
-export async function getNoteFolderById(
-  id: string,
-): Promise<NoteFolder | null> {
-  const { data, error } = await supabase
-    .from("note_folders")
-    .select(noteFolderSelect)
-    .eq("id", id)
-    .maybeSingle();
-
-  if (error) {
-    throw error;
-  }
-
-  if (!data) {
-    return null;
-  }
-
-  return mapNoteFolder(data as NoteFolderRow);
-}
-
 export async function createNoteFolder(
   subjectId: string,
   name: string,

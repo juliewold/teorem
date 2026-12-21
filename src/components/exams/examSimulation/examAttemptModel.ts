@@ -93,6 +93,3 @@ export function choiceLetter(index: string): string {
 }
 
 // Oppgavenes tilstand i navigasjonen. Markering vises i tillegg til besvart/ubesvart.
-export function taskNavState(task: TaskAnswerView): "answered" | "unanswered" {
-  return isAnswered(task) ? "answered" : "unanswered";
-}

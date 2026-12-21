@@ -3,7 +3,7 @@ import {
   type StoredPracticeAnswer,
 } from "./practiceStorage";
 
-export const getLatestAnswersByQuestion = (
+const getLatestAnswersByQuestion = (
   subjectId: string,
 ) => {
   const sessions =
@@ -45,8 +45,3 @@ export const getIncorrectQuestionIds = (
     .map((answer) => answer.questionId);
 };
 
-export const getIncorrectQuestionCount = (
-  subjectId: string,
-) => {
-  return getIncorrectQuestionIds(subjectId).length;
-};

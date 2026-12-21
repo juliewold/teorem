@@ -25,52 +25,6 @@ export type DatabaseBook = {
   chapters: DatabaseBookChapter[];
 };
 
-export async function getBookBySubject(
-  subjectId: string,
-): Promise<DatabaseBook | null> {
-  const { data: bookData, error: bookError } = await supabase
-    .from("books")
-    .select("id, subject_id, slug, title, short_title, sort_order")
-    .eq("subject_id", subjectId)
-    .order("sort_order", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-
-  if (bookError) {
-    throw bookError;
-  }
-
-  if (!bookData) {
-    return null;
-  }
-
-  const { data: chapterData, error: chapterError } = await supabase
-    .from("book_chapters")
-    .select("id, title, start_page, end_page, sort_order")
-    .eq("book_id", bookData.id)
-    .order("sort_order", { ascending: true });
-
-  if (chapterError) {
-    throw chapterError;
-  }
-
-  return {
-    id: bookData.id,
-    subjectId: bookData.subject_id,
-    slug: bookData.slug,
-    title: bookData.title,
-    shortTitle: bookData.short_title,
-    sortOrder: bookData.sort_order,
-    chapters: (chapterData ?? []).map((chapter) => ({
-      id: chapter.id,
-      title: chapter.title,
-      startPage: chapter.start_page,
-      endPage: chapter.end_page,
-      sortOrder: chapter.sort_order,
-    })),
-  };
-}
-
 export async function getBookTasksByChapter(
   chapterId: string,
 ): Promise<DatabaseBookTask[]> {

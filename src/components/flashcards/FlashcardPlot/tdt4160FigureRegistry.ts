@@ -133,5 +133,3 @@ export const tdt4160Figures: Record<string, ComponentType> = {
   "t4160-adresse:virtuell-navn": med(Adresse, "virtuell-navn"),
 };
 
-/** Every figure key the admin can choose from, in the order the registry lists them. */
-export const TDT4160_FIGURE_KEYS: readonly string[] = Object.keys(tdt4160Figures);

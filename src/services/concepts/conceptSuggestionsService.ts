@@ -118,15 +118,3 @@ export async function updateConceptSuggestionStatus(
   }
 }
 
-export async function deleteConceptSuggestion(
-  suggestionId: string,
-): Promise<void> {
-  const { error } = await supabase
-    .from("concept_suggestions")
-    .delete()
-    .eq("id", suggestionId);
-
-  if (error) {
-    throw error;
-  }
-}

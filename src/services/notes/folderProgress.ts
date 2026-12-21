@@ -14,7 +14,7 @@ export type FolderProgress = {
 
 // Same key as the one NotePage and the folder note cards use, so a note's progress
 // is shared by every folder that contains it.
-export const getNoteResourceId = (subjectId: string, slug: string): string =>
+const getNoteResourceId = (subjectId: string, slug: string): string =>
   `note-${subjectId}-database-${slug}`;
 
 export const getFolderProgressById = (

@@ -10,10 +10,10 @@ export const hasStaticLectures = (subjectId: string) => subjectConfig(subjectId)
 // redirect old tema pages, so the database topics of a subject stay reachable while its module is built.
 export const hasLectureModule = (subjectId: string) => subjectConfig(subjectId).lectureModule === true;
 
-export const hasCurriculumContent = (subjectId: string) =>
+const hasCurriculumContent = (subjectId: string) =>
   getCurriculumConfig(subjectId) !== undefined;
 
-export const hasPracticeQuestions = (subjectId: string) =>
+const hasPracticeQuestions = (subjectId: string) =>
   subjectConfig(subjectId).practiceQuestions === true;
 
 export const hasStaticSubjectContent = (subjectId: string) =>

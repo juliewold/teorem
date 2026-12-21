@@ -59,19 +59,6 @@ export async function getExamsBySubject(
   return (data ?? []).map(mapDatabaseExam);
 }
 
-export async function getAllExams(): Promise<DatabaseExam[]> {
-  const { data, error } = await supabase
-    .from("exams")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    throw error;
-  }
-
-  return (data ?? []).map(mapDatabaseExam);
-}
-
 export async function createExam(
   subjectId: string,
   title: string,
@@ -139,7 +126,7 @@ export async function deleteExam(id: string): Promise<void> {
 }
 
 // Egen funksjon for iPad-PDF-en, så den kan oppdateres uten å sende de andre filene på nytt.
-export async function setExamMySolutionFilePath(
+async function setExamMySolutionFilePath(
   id: string,
   mySolutionFilePath: string,
 ): Promise<void> {
@@ -154,7 +141,7 @@ export async function setExamMySolutionFilePath(
 }
 
 // Laster opp en ny iPad-PDF til samme bucket og mappe som eksamensfilene. Eksisterende filer slettes ikke.
-export async function uploadExamMySolutionPdf(
+async function uploadExamMySolutionPdf(
   exam: { subjectId: string; year: number; semester: string },
   file: File,
 ): Promise<string> {

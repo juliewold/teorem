@@ -73,7 +73,7 @@ const BANK_COVERAGE: Record<BankCoverage, Tag> = {
 const COMPLETE_COVERAGE: Tag = { label: "Komplett dekning", tone: "complete" };
 
 // Kontinuasjonseksamen er august i Teorem-banken. Andre ordinære eksamener er november eller desember.
-export function isContinuationSemester(semester: string): boolean {
+function isContinuationSemester(semester: string): boolean {
   return /kont/i.test(semester);
 }
 

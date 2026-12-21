@@ -23,7 +23,7 @@ type ConceptExtractionResponse = {
   candidates: ConceptCandidate[];
 };
 
-export class InvalidConceptResponseError extends Error {
+class InvalidConceptResponseError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "InvalidConceptResponseError";
@@ -71,7 +71,7 @@ function normalizeText(value: string): string {
   return value.trim().toLocaleLowerCase("nb-NO");
 }
 
-export function removeExistingConcepts(
+function removeExistingConcepts(
   candidates: ConceptCandidate[],
   existingConcepts: Concept[],
 ): ConceptCandidate[] {
@@ -84,13 +84,13 @@ export function removeExistingConcepts(
   );
 }
 
-export function getPlainTextFromNote(content: string): string {
+function getPlainTextFromNote(content: string): string {
   const documentElement = new DOMParser().parseFromString(content, "text/html");
 
   return documentElement.body.textContent?.trim() ?? "";
 }
 
-export async function extractNewConceptCandidates(
+async function extractNewConceptCandidates(
   content: string,
 ): Promise<ConceptCandidate[]> {
   const text = getPlainTextFromNote(content);

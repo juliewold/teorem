@@ -56,7 +56,7 @@ export function examQuestionNumber(card: ExamBankCard) {
   return String(card.oppg);
 }
 
-export function uniqueCards(cards: ExamCardEntry[]) {
+function uniqueCards(cards: ExamCardEntry[]) {
   return [...new Map(cards.map(card => [card.id, card])).values()];
 }
 

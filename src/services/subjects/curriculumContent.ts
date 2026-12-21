@@ -54,7 +54,7 @@ export function notesForUnit(unit: CurriculumUnit, notes: NoteMetadata[], links:
   return notes.filter(note => (note.subtopicId && ids.has(note.subtopicId)) || linked.has(note.id));
 }
 
-export const isBackupTitle = (title: string) => /sikkerhetskopi/i.test(title);
+const isBackupTitle = (title: string) => /sikkerhetskopi/i.test(title);
 
 /** The lecture or exercise number a title declares, e.g. "Øving 2a …", "Forelesning 3 …" or "4. Rangering …". */
 export function declaredNumber(title: string) {
@@ -76,7 +76,7 @@ const numberPattern = (prefix: string, number: string) =>
   new RegExp(`(?:^|[^\\p{L}])${prefix}[\\s_.-]*0?${number.replace(/^0+(?=\d)/, "")}(?![\\p{L}\\p{N}])`, "iu");
 
 /** The lecture number a title declares: "forelesn01_kort" → "1", "Forelesning 10 …" → "10". A range such as "forelesning 1-4" declares no single lecture. */
-export const lectureNumberInTitle = (title: string) =>
+const lectureNumberInTitle = (title: string) =>
   title.match(/forelesn(?:ing(?:er)?)?[\s_.-]*0*(\d+[ab]?)(?![\p{L}\p{N}])(?!\s*[-–]\s*\d)/iu)?.[1].toLowerCase();
 
 /** Existing lecture PDFs. A declared lecture number decides the unit; the subtopic only places PDFs that declare none.
@@ -106,7 +106,7 @@ export function lectureSequence(units: CurriculumUnit[], pdfs: DatabasePdf[]) {
 }
 
 /** The topic a title names after its number, when written as "Forelesning 1 – Tema" or "Forelesning 1: Tema". */
-export const lectureTopicInTitle = (title: string) =>
+const lectureTopicInTitle = (title: string) =>
   title.match(/^\s*forelesn(?:ing(?:er)?)?[\s_.-]*0*\d+[ab]?\s*[-–—:|]\s*(.+?)\s*$/iu)?.[1];
 
 /** Whether a PDF title says more than its lecture topic, so the title is worth showing under the topic. */
@@ -145,7 +145,7 @@ const CALLOUT = '[data-type="callout"]';
 const reference = ({ id, title, slug, subjectId }: NoteSource): NoteReference => ({ id, title, slug, subjectId });
 
 /** Text with inline math kept as $…$ for MathText. */
-export function textWithMath(element: Element, maxLength = 280) {
+function textWithMath(element: Element, maxLength = 280) {
   const clone = element.cloneNode(true) as Element;
   clone.querySelectorAll('[data-type="block-math"]').forEach(node => node.remove());
   clone.querySelectorAll<HTMLElement>('[data-type="inline-math"]').forEach(node => {
@@ -194,7 +194,7 @@ const symbol = (id: string, latex: string, name: string, pattern: RegExp, comman
   ({ id, latex, name, command: commandText, pattern });
 
 // Only notation names; the meaning in context is shown through the formulas that use it.
-export const SYMBOLS: SymbolDefinition[] = [
+const SYMBOLS: SymbolDefinition[] = [
   symbol("O", "O", "Stor O", /(?:^|[^\\a-zA-Z])O\s*\(/),
   symbol("Omega", "\\Omega", "Stor omega", command("Omega")),
   symbol("Theta", "\\Theta", "Stor theta", command("Theta")),
@@ -240,7 +240,7 @@ export function findSymbols<T extends { latex: string }>(formulas: T[]) {
     .filter(entry => entry.formulas.length > 0);
 }
 
-export const normalizeSearch = (text: string) => text.toLocaleLowerCase("nb").normalize("NFKD").replace(/[̀-ͯ]/g, "").trim();
+const normalizeSearch = (text: string) => text.toLocaleLowerCase("nb").normalize("NFKD").replace(/[̀-ͯ]/g, "").trim();
 export const matchesSearch = (query: string, ...fields: (string | undefined)[]) => {
   const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
   const haystack = normalizeSearch(fields.filter(Boolean).join(" "));

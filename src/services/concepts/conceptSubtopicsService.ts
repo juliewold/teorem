@@ -24,21 +24,6 @@ export async function getConceptSubtopicLinks(
   }));
 }
 
-export async function getConceptIdsBySubtopic(
-  subtopicId: string,
-): Promise<string[]> {
-  const { data, error } = await supabase
-    .from("concept_subtopics")
-    .select("concept_id")
-    .eq("subtopic_id", subtopicId);
-
-  if (error) {
-    throw error;
-  }
-
-  return (data ?? []).map((row) => row.concept_id);
-}
-
 export async function addConceptSubtopic(
   conceptId: string,
   subtopicId: string,
@@ -87,20 +72,3 @@ export async function removeConceptSubtopic(
   notifyConceptsChanged();
 }
 
-export async function removeConceptSubtopicsBySubtopicIds(
-  subtopicIds: string[],
-) {
-  if (subtopicIds.length === 0) {
-    return;
-  }
-
-  const { error } = await supabase
-    .from("concept_subtopics")
-    .delete()
-    .in("subtopic_id", subtopicIds);
-
-  if (error) {
-    throw error;
-  }
-  notifyConceptsChanged();
-}
