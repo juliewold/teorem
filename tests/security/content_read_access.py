@@ -137,6 +137,24 @@ def seed_publications(open_features=True):
     """)
 
 
+BANK_CARDS = {
+    "open": f"sec-{RUN}-card-open",
+    "shut": f"sec-{RUN}-card-shut",
+    "none": f"sec-{RUN}-card-none",
+}
+
+
+def seed_bank_cards():
+    values = []
+    for tag, card in BANK_CARDS.items():
+        values.append(f"('{card}', ARRAY[0]::smallint[], 2)")
+    psql("INSERT INTO public.exam_bank_keys (card_id, correct_choices, option_count) VALUES " + ", ".join(values))
+    psql("INSERT INTO public.exam_bank_solutions (card_id, solution) VALUES " + ", ".join(
+        f"('{card}', '{{\"text\": \"Synthetic solution\"}}')" for card in BANK_CARDS.values()))
+    psql(f"INSERT INTO public.exam_bank_card_subjects (card_id, subject_id) VALUES "
+         f"('{BANK_CARDS['open']}', '{OPEN}'), ('{BANK_CARDS['shut']}', '{SHUT}')")
+
+
 def seed_rows():
     rows = []
     for s, tag in [(OPEN, "open"), (SHUT, "shut"), (FEAT, "feat")]:
@@ -165,6 +183,11 @@ def cleanup():
     for uid in CREATED["users"]:
         call("DELETE", f"/auth/v1/admin/users/{uid}", key=SERVICE)
     if CREATED["rows"]:
+        psql(f"""
+          DELETE FROM public.exam_bank_card_subjects WHERE card_id LIKE 'sec-{RUN}-card-%';
+          DELETE FROM public.exam_bank_solutions WHERE card_id LIKE 'sec-{RUN}-card-%';
+          DELETE FROM public.exam_bank_keys WHERE card_id LIKE 'sec-{RUN}-card-%';
+        """)
         psql(f"""
           DELETE FROM public.exam_attempts WHERE subject_id IN ('{OPEN}','{SHUT}','{FEAT}');
           DELETE FROM public.concept_suggestions WHERE note_id IN (SELECT id FROM public.notes WHERE subject_id IN ('{OPEN}','{SHUT}','{FEAT}'));
@@ -241,6 +264,7 @@ def main():
     admin = create_user(ADMIN_EMAIL, "admin")
     seed_publications()
     seed_rows()
+    seed_bank_cards()
     s_tok = sign_in(STUDENT_EMAIL)
     a_tok = sign_in(ADMIN_EMAIL)
 
@@ -292,6 +316,36 @@ def main():
         RESULTS.append((status < 300 or GATE_MESSAGE not in json.dumps(body),
                         "student can still submit an own attempt after the feature is unpublished (not gated)", "allow", status))
         psql(f"UPDATE public.subject_feature_publications SET is_published = true WHERE subject_id = '{FEAT}' AND feature_id = 'exams'")
+
+    print("== Exam bank cards: answer check and solution")
+
+    def bank_call(token, fn, card):
+        body = {"p_card_id": card} if fn == "get_exam_bank_solution" else {"p_card_id": card, "p_choices": [0]}
+        return call("POST", f"/rest/v1/rpc/{fn}", token=token, body=body)
+
+    for fn in ["check_exam_bank_answer", "get_exam_bank_solution"]:
+        status, body = bank_call(s_tok, fn, BANK_CARDS["open"])
+        RESULTS.append((status < 300, f"student can use {fn} on a card in an open subject", "allow", status))
+        status, body = bank_call(s_tok, fn, BANK_CARDS["shut"])
+        RESULTS.append((status >= 400 and GATE_MESSAGE in json.dumps(body),
+                        f"student cannot use {fn} on a card in an unpublished subject", "deny", status))
+        status, body = bank_call(s_tok, fn, BANK_CARDS["none"])
+        RESULTS.append((status >= 400, f"student cannot use {fn} on a card without a subject", "deny", status))
+        status, body = bank_call(a_tok, fn, BANK_CARDS["shut"])
+        RESULTS.append((status < 300, f"administrator can use {fn} on an unpublished card", "allow", status))
+        status, body = bank_call(a_tok, fn, BANK_CARDS["none"])
+        RESULTS.append((status < 300, f"administrator can use {fn} on a card without a subject", "allow", status))
+        status, body = bank_call(None, fn, BANK_CARDS["open"])
+        RESULTS.append((status >= 400, f"anonymous cannot use {fn}", "deny", status))
+
+    psql(f"UPDATE public.subject_feature_publications SET is_published = false WHERE subject_id = '{OPEN}' AND feature_id = 'exam_bank'")
+    status, body = bank_call(s_tok, "check_exam_bank_answer", BANK_CARDS["open"])
+    RESULTS.append((status >= 400 and GATE_MESSAGE in json.dumps(body),
+                    "student cannot check a card after the exam bank feature is unpublished", "deny", status))
+    psql(f"UPDATE public.subject_feature_publications SET is_published = true WHERE subject_id = '{OPEN}' AND feature_id = 'exam_bank'")
+
+    status, body = call("GET", "/rest/v1/exam_bank_card_subjects?select=card_id", token=s_tok)
+    RESULTS.append((status >= 300 or body == [], "student cannot read the card subject table directly", "deny", status))
 
     print("== Results")
     failures = 0
