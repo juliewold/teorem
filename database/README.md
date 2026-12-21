@@ -476,7 +476,53 @@ testdatabase til automatiske tester som trenger skrivetilgang.
 | --- | --- |
 | Statiske forelesninger, simuleringer, pensumoppsummeringer, Algoritmebanken, Eksamensbanken og Oppgaver | JavaScript og andre offentlige byggeartefakter kan hentes direkte uten innlogging. |
 | Databaseinnhold | Notater, forelesningsnotater, videoer, flashcards, eksamener, studieplaner, bøker, temaer og tilknyttede data følger eksisterende Supabase-grants og RLS. Statusbryterne sperrer fagrutene. Direkte API-lesing og andre innganger, som globale samlesider, søk, begreper og progresjonsvisning, følger dagens tilgang til radene. |
-| PDF-er, eksamensfiler og bilder fra Supabase Storage | Produksjonsbøttene `pdfs` og `note-images` er private. Innloggede brukere kan fortsatt få signerte lenker etter eksisterende lagringspolicy. Signerte lenker kan brukes fram til utløp. |
+| PDF-er, eksamensfiler og bilder fra Supabase Storage | Bøttene `pdfs` og `note-images` er private. Signerte lenker får bare brukere med lesetilgang til fila etter [studiefilregelen](#studiefiler-i-storage). Signerte lenker kan brukes fram til utløp. |
 | Eksterne videoer, bilder og dokumenter | Direkte tilgang avgjøres av tjenesten som eier ressursen, også etter at funksjonen er skjult på Teorem. |
 
 Serverstyrt publiseringskontroll for disse ressursene hører til den separate oppgaven før betaling.
+
+## Studiefiler i Storage
+
+Migrasjonen `20261229_study_object_read_access.sql` erstatter den tidligere regelen der alle
+innloggede brukere kunne lese alle filer i `pdfs` og `note-images`. Lesetilgang følger nå
+publiseringsmodellen i appen. Skriving er uendret: bare administrator kan laste opp, endre og slette.
+
+Regelen for en fil:
+
+| Fil | Eies av | Krav for elev |
+| --- | --- | --- |
+| Forelesningsnotat (`pdfs.file_path`) | `pdfs.subject_id` | Faget publisert og funksjonen `pdfs` publisert |
+| Eksamensfil, løsning og iPad-løsning (`exams.*_file_path`) | `exams.subject_id` | Faget publisert og funksjonen `exams` publisert |
+| Flashcard-bilde (`flashcards.question_image_path`, `answer_image_path`) | `flashcards.subject_id` | Faget publisert og funksjonen `flashcards` publisert |
+| Bilde i notat (referert i `notes.content` eller `notes.content_json`) | `notes.subject_id` | Faget publisert (notatbilder følger faget, fordi notattekst vises på flere sider) |
+| Fil uten referanse | ingen | Bare administrator |
+
+Bilder som ingen rad refererer til (for eksempel slettede notater) kan bare leses av administrator. Preflight-skriptet viser disse som «orphan».
+
+Administrator kan lese alle filer, også for upubliserte fag. Anonyme innlogginger får ingen filtilgang.
+Funksjonene ligger i skjemaet `study_access`, som ikke er eksponert i Data API.
+Ved betaling skal tilgangen utvides i `study_access.can_read_study_object` med en egen
+rettighetstabell. Publiseringsstatus skal ikke brukes som betalingsvilkår.
+
+### Før produksjonskjøring
+
+1. Kjør `tests/security/study-object-access-preflight.sql` i SQL-editoren som `postgres`. Skriptet
+   endrer ingenting og viser hvilke filer elever mister tilgang til, og om noen fag mangler
+   publiseringsrad.
+2. Vurder listen. Filer under upubliserte fag og funksjoner skal ikke være synlige for elever.
+3. Kjør migrasjonen én gang, og kjør deretter `tests/security/study_storage_access.py` mot en isolert
+   lokal stack. Testen oppretter syntetiske brukere og filer, og fjerner dem til slutt.
+4. Ved regresjon: `database/rollbacks/20261229_study_object_read_access_rollback.sql` gjenoppretter
+   den gamle, åpne regelen. Den brukes bare hvis feilen ikke kan rettes framover.
+
+### Anonym lesetilgang
+
+| Tabell | Tilgang for anonym | Begrunnelse |
+| --- | --- | --- |
+| `calendar_events` | Lesbar | Delt fagkalender uten eier-kolonne. Beslutning fra 2026-12-17. |
+| `note_subtopics` | Lesbar (`note_id`, `subtopic_id`) | Kun UUID-koblinger uten innhold. Ingen notattekst er lesbar for anonym. Beholdes inntil det er kontrollert hvilke offentlige sider som bruker den; da kan leseretten innskrenkes til innloggede. |
+| `notes`, `note_folders`, `exam_task_notes`, `concept_suggestions` | Ingen rader | Krever innlogging. |
+| Brukerdata (`profiles`, `progress`, `favorites`, `flashcard_progress`, eksamensøvinger m.fl.) | Ingen tilgang | Fjernet i `20261217_revoke_anon_personal_reads`. |
+
+Endre denne tabellen når en av beslutningene endres.
+

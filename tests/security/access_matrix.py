@@ -167,34 +167,37 @@ def seed(user_a, user_b, admin_id):
         public.book_progress, public.book_task_progress, public.exam_task_progress,
         public.subject_publications, public.subject_feature_publications, public.topic_introductions,
         public.flashcard_progress, public.exam_bank_progress, public.practice_sessions,
-        public.practice_active_sessions, public.videos CASCADE;
+        public.practice_active_sessions, public.videos, public.books, public.book_chapters, public.book_chapter_tasks CASCADE;
       UPDATE public.profiles SET role = 'user' WHERE id IN ('{user_a}','{user_b}');
       UPDATE public.profiles SET role = 'admin' WHERE id = '{admin_id}';
-      INSERT INTO public.topics (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a001','tdt4120','Synthetic topic');
-      INSERT INTO public.subtopics (id, topic_id, title) VALUES ('00000000-0000-0000-0000-00000000a002','00000000-0000-0000-0000-00000000a001','Synthetic subtopic');
-      INSERT INTO public.note_folders (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a003','tdt4120','Folder');
-      INSERT INTO public.notes (id, subject_id, folder_id, body) VALUES ('00000000-0000-0000-0000-00000000a004','tdt4120','00000000-0000-0000-0000-00000000a003','Synthetic note body');
+      INSERT INTO public.topics (id, subject_id, name) VALUES ('00000000-0000-0000-0000-00000000a001','tdt4120','Synthetic topic');
+      INSERT INTO public.subtopics (id, topic_id, name) VALUES ('00000000-0000-0000-0000-00000000a002','00000000-0000-0000-0000-00000000a001','Synthetic subtopic');
+      INSERT INTO public.note_folders (id, subject_id, name) VALUES ('00000000-0000-0000-0000-00000000a003','tdt4120','Folder');
+      INSERT INTO public.notes (id, subject_id, folder_id, title, content, sort_order) VALUES ('00000000-0000-0000-0000-00000000a004','tdt4120','00000000-0000-0000-0000-00000000a003','Synthetic note','Synthetic note body',0);
       INSERT INTO public.note_subtopics (note_id, subtopic_id) VALUES ('00000000-0000-0000-0000-00000000a004','00000000-0000-0000-0000-00000000a002');
-      INSERT INTO public.concepts (id, title, body) VALUES ('00000000-0000-0000-0000-00000000a005','Synthetic concept','definition');
-      INSERT INTO public.flashcards (id, subject_id, body) VALUES ('00000000-0000-0000-0000-00000000a006','tdt4120','card');
+      INSERT INTO public.concepts (id, name, slug, type, short_definition) VALUES ('00000000-0000-0000-0000-00000000a005','Synthetic concept','synthetic-concept','definition','definition');
+      INSERT INTO public.flashcards (id, subject_id, question, answer) VALUES ('00000000-0000-0000-0000-00000000a006','tdt4120','card','answer');
       INSERT INTO public.exams (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a007','tdt4120','exam');
-      INSERT INTO public.pdfs (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a008','tdt4120','pdf');
-      INSERT INTO public.progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A progress'),(gen_random_uuid(),'{user_b}','B progress');
-      INSERT INTO public.favorites (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A favorite'),(gen_random_uuid(),'{user_b}','B favorite');
-      INSERT INTO public.book_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A book'),(gen_random_uuid(),'{user_b}','B book');
-      INSERT INTO public.book_task_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A book task'),(gen_random_uuid(),'{user_b}','B book task');
-      INSERT INTO public.exam_task_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A exam task'),(gen_random_uuid(),'{user_b}','B exam task');
-      INSERT INTO public.practice_sessions (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A practice'),(gen_random_uuid(),'{user_b}','B practice');
-      INSERT INTO public.practice_active_sessions (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A active'),(gen_random_uuid(),'{user_b}','B active');
-      INSERT INTO public.exam_bank_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A bank'),(gen_random_uuid(),'{user_b}','B bank');
-      INSERT INTO public.semester_subjects (id, user_id, title) VALUES (gen_random_uuid(),'{user_a}','A subject');
+      INSERT INTO public.pdfs (id, subject_id, title, category, file_path) VALUES ('00000000-0000-0000-0000-00000000a008','tdt4120','pdf','forelesning','synthetic/seed.pdf');
+      INSERT INTO public.progress (id, user_id, item_id, item_type, completed) VALUES (gen_random_uuid(),'{user_a}','synthetic-a','topic',true),(gen_random_uuid(),'{user_b}','synthetic-b','topic',true);
+      INSERT INTO public.favorites (id, user_id, item_id, item_type, title) VALUES (gen_random_uuid(),'{user_a}','synthetic-a','note','A favorite'),(gen_random_uuid(),'{user_b}','synthetic-b','note','B favorite');
+      INSERT INTO public.book_progress (id, user_id, book_id, checked_pages) VALUES (gen_random_uuid(),'{user_a}','synthetic-book','1'),(gen_random_uuid(),'{user_b}','synthetic-book','2');
+      INSERT INTO public.books (id, subject_id, title, slug) VALUES ('00000000-0000-0000-0000-00000000a013','tdt4120','Synthetic book','synthetic-book');
+      INSERT INTO public.book_chapters (id, book_id, title, start_page, end_page) VALUES ('00000000-0000-0000-0000-00000000a014','00000000-0000-0000-0000-00000000a013','Synthetic chapter',1,10);
+      INSERT INTO public.book_chapter_tasks (id, chapter_id, title) VALUES ('00000000-0000-0000-0000-00000000a015','00000000-0000-0000-0000-00000000a014','Synthetic task');
+      INSERT INTO public.book_task_progress (id, user_id, task_id, completed) VALUES (gen_random_uuid(),'{user_a}','00000000-0000-0000-0000-00000000a015',true),(gen_random_uuid(),'{user_b}','00000000-0000-0000-0000-00000000a015',true);
+      INSERT INTO public.exam_task_progress (id, user_id, exam_id, task_label, completed) VALUES (gen_random_uuid(),'{user_a}','00000000-0000-0000-0000-00000000a007','T1',true),(gen_random_uuid(),'{user_b}','00000000-0000-0000-0000-00000000a007','T1',true);
+      INSERT INTO public.practice_sessions (user_id, id, subject_id, started_at, completed_at, total_questions, correct_answers, answers) VALUES ('{user_a}','synthetic-a','tdt4120', now(), now(), 1, 1, '[]'),('{user_b}','synthetic-b','tdt4120', now(), now(), 1, 1, '[]');
+      INSERT INTO public.practice_active_sessions (user_id, subject_id, data) VALUES ('{user_a}','tdt4120','{{}}'::jsonb),('{user_b}','tdt4120','{{}}'::jsonb);
+      INSERT INTO public.exam_bank_progress (user_id, card_id, level, updated_at) VALUES ('{user_a}','synthetic-card','red', now()),('{user_b}','synthetic-card','red', now());
+      INSERT INTO public.semester_subjects (user_id, subject_id, custom_name) VALUES ('{user_a}','tdt4120','A subject');
       INSERT INTO public.exam_task_notes (exam_id, task_label, note_id) VALUES ('00000000-0000-0000-0000-00000000a007','T1','00000000-0000-0000-0000-00000000a004');
-      INSERT INTO public.calendar_events (id, title) VALUES ('00000000-0000-0000-0000-00000000a010','Synthetic calendar event');
+      INSERT INTO public.calendar_events (id, title, start_at) VALUES ('00000000-0000-0000-0000-00000000a010','Synthetic calendar event', now());
       INSERT INTO public.subject_publications (subject_id, is_published) VALUES ('tdt4120', true);
-      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', true);
-      INSERT INTO public.topic_introductions (id, topic_id, title) VALUES ('00000000-0000-0000-0000-00000000a011','00000000-0000-0000-0000-00000000a001','intro');
+      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', true), ('tdt4120','pdfs', true);
+      INSERT INTO public.topic_introductions (topic_id, introduction) VALUES ('00000000-0000-0000-0000-00000000a001','intro');
       INSERT INTO public.videos (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a012','tdt4120','video');
-      INSERT INTO public.flashcard_progress (id, user_id, title) VALUES (gen_random_uuid(),'{user_b}','B flashcard progress');
+      INSERT INTO public.flashcard_progress (user_id, flashcard_id, level) VALUES ('{user_b}','00000000-0000-0000-0000-00000000a006','red');
     """)
 
 
@@ -211,6 +214,15 @@ def main():
     a_tok, a_id = signup(f"student-a-{suffix}@example.invalid", f"sa{suffix}")
     b_tok, b_id = signup(f"student-b-{suffix}@example.invalid", f"sb{suffix}")
     adm_tok, adm_id = signup(f"admin-{suffix}@example.invalid", f"ad{suffix}")
+    # The isolated stack is built from the schema export, which does not carry the auth.users trigger.
+    # Production creates the profile row with handle_new_user(); create the same row here so the
+    # profile-based checks run against a real profile. The protect_profile_admin_role trigger still applies.
+    psql(f"""
+      INSERT INTO public.profiles (id, username, full_name)
+      SELECT u.id, lower(nullif(trim(u.raw_user_meta_data->>'username'), '')), nullif(trim(u.raw_user_meta_data->>'full_name'), '')
+      FROM auth.users u WHERE u.id IN ('{a_id}','{b_id}','{adm_id}')
+      ON CONFLICT (id) DO NOTHING;
+    """)
     # Escalation: signup metadata claiming role=admin must not grant it. Read before any seeding.
     role_after_signup = psql(f"SELECT role FROM public.profiles WHERE id = '{a_id}'")
     # Admin role is granted the way production does it: by a privileged operator, not by the client.
@@ -237,7 +249,7 @@ def main():
     get("anon reads exam_bank_progress", "deny", None, "/rest/v1/exam_bank_progress?select=id")
     get("anon reads semester_subjects", "deny", None, "/rest/v1/semester_subjects?select=id")
     get("anon reads flashcard_progress", "deny", None, "/rest/v1/flashcard_progress?select=id")
-    write("anon inserts topic", "deny", None, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "x", "title": "x"})
+    write("anon inserts topic", "deny", None, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "x", "name": "x"})
     write("anon inserts note", "deny", None, "POST", "/rest/v1/notes", {"id": str(uuid.uuid4()), "subject_id": "x", "body": "x"})
     write("anon updates note", "deny", None, "PATCH", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004", {"body": "pwned"})
     write("anon deletes note", "deny", None, "DELETE", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004")
@@ -275,33 +287,33 @@ def main():
         get(f"{who} reads other practice_sessions", "deny", tok, f"/rest/v1/practice_sessions?select=user_id&user_id=eq.{other_uid}")
         get(f"{who} reads other practice_active_sessions", "deny", tok, f"/rest/v1/practice_active_sessions?select=user_id&user_id=eq.{other_uid}")
         get(f"{who} reads other exam_bank_progress", "deny", tok, f"/rest/v1/exam_bank_progress?select=user_id&user_id=eq.{other_uid}")
-        write(f"{who} inserts favorite for other user", "deny", tok, "POST", "/rest/v1/favorites", {"id": str(uuid.uuid4()), "user_id": other_uid, "title": "spoof"})
-        write(f"{who} updates other book progress", "deny", tok, "PATCH", f"/rest/v1/book_progress?user_id=eq.{other_uid}", {"title": "pwned"})
+        write(f"{who} inserts favorite for other user", "deny", tok, "POST", "/rest/v1/favorites", {"id": str(uuid.uuid4()), "user_id": other_uid, "item_id": "x", "item_type": "note", "title": "spoof"})
+        write(f"{who} updates other book progress", "deny", tok, "PATCH", f"/rest/v1/book_progress?user_id=eq.{other_uid}", {"checked_pages": "99"})
         write(f"{who} deletes other practice session", "deny", tok, "DELETE", f"/rest/v1/practice_sessions?user_id=eq.{other_uid}")
-        write(f"{who} updates other exam bank progress", "deny", tok, "PATCH", f"/rest/v1/exam_bank_progress?user_id=eq.{other_uid}", {"title": "pwned"})
-        write(f"{who} inserts own progress", "allow", tok, "POST", "/rest/v1/progress", {"id": str(uuid.uuid4()), "user_id": uid, "title": "own"})
-        write(f"{who} inserts progress for other user", "deny", tok, "POST", "/rest/v1/progress", {"id": str(uuid.uuid4()), "user_id": other_uid, "title": "spoof"})
-        write(f"{who} updates other progress", "deny", tok, "PATCH", f"/rest/v1/progress?user_id=eq.{other_uid}", {"title": "pwned"})
+        write(f"{who} updates other exam bank progress", "deny", tok, "PATCH", f"/rest/v1/exam_bank_progress?user_id=eq.{other_uid}", {"level": "green"})
+        write(f"{who} inserts own progress", "allow", tok, "POST", "/rest/v1/progress", {"id": str(uuid.uuid4()), "user_id": uid, "item_id": "own", "item_type": "topic", "completed": True})
+        write(f"{who} inserts progress for other user", "deny", tok, "POST", "/rest/v1/progress", {"id": str(uuid.uuid4()), "user_id": other_uid, "item_id": "spoof", "item_type": "topic", "completed": True})
+        write(f"{who} updates other progress", "deny", tok, "PATCH", f"/rest/v1/progress?user_id=eq.{other_uid}", {"completed": False})
         write(f"{who} escalates own role to admin", "deny", tok, "PATCH", f"/rest/v1/profiles?id=eq.{uid}", {"role": "admin"})
         status, resp = call("PATCH", f"/rest/v1/profiles?id=eq.{uid}", token=tok, body={"role": "admin"}, prefer="return=representation")
         RESULTS.append(("Only admins" in json.dumps(resp), f"{who} role escalation is stopped by the profile trigger", "deny",
                         status, str(resp)[:70]))
         write(f"{who} changes own username", "allow", tok, "PATCH", f"/rest/v1/profiles?id=eq.{uid}", {"username": "x" + uid[:6]})
         write(f"{who} inserts profile for another id", "deny", tok, "POST", "/rest/v1/profiles", {"id": str(uuid.uuid4()), "role": "user"})
-        write(f"{who} inserts topic", "deny", tok, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "x", "title": "x"})
+        write(f"{who} inserts topic", "deny", tok, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "x", "name": "x"})
         write(f"{who} inserts note", "deny", tok, "POST", "/rest/v1/notes", {"id": str(uuid.uuid4()), "subject_id": "x", "body": "x"})
         write(f"{who} updates note", "deny", tok, "PATCH", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004", {"body": "pwned"})
         write(f"{who} deletes note", "deny", tok, "DELETE", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004")
-        write(f"{who} inserts concept", "deny", tok, "POST", "/rest/v1/concepts", {"id": str(uuid.uuid4()), "title": "x"})
+        write(f"{who} inserts concept", "deny", tok, "POST", "/rest/v1/concepts", {"id": str(uuid.uuid4()), "name": "x", "slug": "x-" + uuid.uuid4().hex[:8], "type": "definition", "short_definition": "x"})
         write(f"{who} inserts flashcard", "deny", tok, "POST", "/rest/v1/flashcards", {"id": str(uuid.uuid4()), "subject_id": "x", "body": "x"})
         write(f"{who} inserts subject publication", "deny", tok, "POST", "/rest/v1/subject_publications", {"subject_id": "x", "is_published": True})
-        write(f"{who} inserts note folder", "deny", tok, "POST", "/rest/v1/note_folders", {"id": str(uuid.uuid4()), "subject_id": "x", "title": "x"})
+        write(f"{who} inserts note folder", "deny", tok, "POST", "/rest/v1/note_folders", {"id": str(uuid.uuid4()), "subject_id": "x", "name": "x"})
         write(f"{who} inserts note_subtopics link", "deny", tok, "POST", "/rest/v1/note_subtopics",
               {"note_id": "00000000-0000-0000-0000-00000000a004", "subtopic_id": "00000000-0000-0000-0000-00000000a002"})
         rpc(f"{who} calls delete_note_folder", "deny", tok, "delete_note_folder", {"p_folder_id": "00000000-0000-0000-0000-00000000a003"})
         rpc_no_effect(f"{who} calls complete_subject_structure (no rows written)", tok, "complete_subject_structure",
                       {"p_subject_id": "tdt4120", "p_plan": {"topics": [{"title": "Synthetic injected topic"}]}, "p_note_ids": []},
-                      "select count(*) from public.topics where title = 'Synthetic injected topic'")
+                      "select count(*) from public.topics where name = 'Synthetic injected topic'")
         rpc(f"{who} calls review_concept_action", "deny", tok, "review_concept_action",
             {"p_id": "00000000-0000-0000-0000-00000000a005", "p_expected": {}, "p_action": "delete", "p_values": None})
         status, body = call("POST", "/storage/v1/object/list/pdfs", token=tok, body={"prefix": "synthetic", "limit": 10})
@@ -322,13 +334,13 @@ def main():
     get("Admin reads other user's practice_sessions", "deny", adm_tok, f"/rest/v1/practice_sessions?select=user_id&user_id=eq.{a_id}")
     get("Admin reads other user's practice_active_sessions", "deny", adm_tok, f"/rest/v1/practice_active_sessions?select=user_id&user_id=eq.{a_id}")
     get("Admin reads other user's exam_bank_progress", "deny", adm_tok, f"/rest/v1/exam_bank_progress?select=user_id&user_id=eq.{a_id}")
-    write("Admin inserts topic", "allow", adm_tok, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "tdt4120", "title": "new"})
-    write("Admin updates note", "allow", adm_tok, "PATCH", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004", {"body": "admin edit"})
+    write("Admin inserts topic (direct write blocked: course content lock, 20261221)", "deny", adm_tok, "POST", "/rest/v1/topics", {"id": str(uuid.uuid4()), "subject_id": "tdt4120", "name": "new"})
+    write("Admin updates note (direct write blocked: course content lock, 20261221)", "deny", adm_tok, "PATCH", "/rest/v1/notes?id=eq.00000000-0000-0000-0000-00000000a004", {"content": "admin edit"})
     write("Admin inserts subject publication", "allow", adm_tok, "POST", "/rest/v1/subject_publications", {"subject_id": "newsub", "is_published": False})
     write("Admin updates subject publication", "allow", adm_tok, "PATCH", "/rest/v1/subject_publications?subject_id=eq.newsub", {"is_published": True})
-    write("Admin links note to subtopic", "allow", adm_tok, "POST", "/rest/v1/note_subtopics",
+    write("Admin links note to subtopic (direct write blocked: course content lock, 20261221)", "deny", adm_tok, "POST", "/rest/v1/note_subtopics",
           {"note_id": "00000000-0000-0000-0000-00000000a004", "subtopic_id": "00000000-0000-0000-0000-00000000a001"})
-    write("Admin removes note link", "allow", adm_tok, "DELETE",
+    write("Admin removes note link (direct write blocked: course content lock, 20261221)", "deny", adm_tok, "DELETE",
           "/rest/v1/note_subtopics?note_id=eq.00000000-0000-0000-0000-00000000a004&subtopic_id=eq.00000000-0000-0000-0000-00000000a001")
     write("Admin escalates another user's role", "deny", adm_tok, "PATCH", f"/rest/v1/profiles?id=eq.{a_id}", {"role": "admin"})
     rpc("Admin reaches review_concept_action (not-found error means authorized)", "allow", adm_tok, "review_concept_action",

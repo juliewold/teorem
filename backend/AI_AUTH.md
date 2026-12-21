@@ -1,6 +1,6 @@
 # AI endpoint authentication
 
-All five AI endpoints require `Authorization: Bearer <Supabase access token>`.
+All four AI endpoints require `Authorization: Bearer <Supabase access token>`.
 This preserves the current frontend permission model: AI tools are admin-only.
 Ordinary users retain access to existing study content, but cannot invoke AI.
 Request bodies and successful response formats are unchanged.
@@ -33,14 +33,14 @@ django-cors-headers. Deploy only to an HTTPS backend with its intended CORS orig
 
 ## Verification
 
-Run `backend/.venv/bin/python backend/manage.py test concepts ai --noinput`
-and `npm run build` from the repository root. Run the five frontend token flows
+Run `DJANGO_DEBUG=1 backend/.venv/bin/python backend/manage.py test config concepts ai --noinput`
+and `npm run build` from the repository root. Run the frontend token flows
 with `node --experimental-vm-modules tests/ai-auth.mjs`. Auth tests mock the Supabase HTTP
 boundary; existing AI tests mock authenticated admin requests and the AI provider.
 No live Supabase or NTNU calls are made by these tests.
 
 Before deployment, use a test Supabase project to confirm: missing/expired tokens
-give 401; a normal account gives 403 on all five routes; an administrator can use
+give 401; a normal account gives 403 on all four routes; an administrator can use
 each tool; changing a user's own role through the Data API is rejected. Verify
 the frontend and backend point at the same project. Never commit test credentials.
 
@@ -58,6 +58,19 @@ the frontend and backend point at the same project. Never commit test credential
 - No production database changes or NTNU LLM calls were made. Real-account
   login/role lookup against an isolated Supabase project remains unverified;
   no such project/accounts were available in the workspace.
+
+## Production settings
+
+The Django settings are secure by default and read deployment values from the environment:
+
+- `DJANGO_DEBUG`: off unless set to `1`. Local development sets `DJANGO_DEBUG=1` in the ignored `backend/.env`.
+- `DJANGO_SECRET_KEY`: required when debug is off. No key is stored in the repository.
+- `DJANGO_ALLOWED_HOSTS`: comma-separated host names of the HTTPS backend.
+- `DJANGO_CORS_ALLOWED_ORIGINS`: comma-separated origins of the deployed web application only.
+- `DJANGO_SECURE_SSL_REDIRECT` (default on) and `DJANGO_TRUST_PROXY_SSL_HEADER` (default off; enable only behind a proxy that sets `X-Forwarded-Proto`).
+- `DJANGO_SECURE_HSTS_SECONDS` (default 0; set only after HTTPS is verified).
+
+With debug off, session and CSRF cookies are marked secure. Nothing in this repository deploys the backend.
 
 Deployment caveat: `.github/workflows/deploy.yml` currently supplies only the
 Supabase frontend variables. AI also requires `VITE_API_URL` at build time,
