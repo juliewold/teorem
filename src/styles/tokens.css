@@ -53,6 +53,19 @@
   --app-shadow-raised: 0 10px 28px rgba(52, 38, 84, 0.1);
   --app-shadow-floating: 0 12px 32px rgba(34, 28, 41, 0.14);
 
+  /* Spacing between and inside elements, named by size. 2, 6, 10 and 14 are half steps for small parts. */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+
   /* Corners, named by size: 6-8 small parts, 10 controls, 12-16 cards, 20-24 dialogs and large cards */
   --radius-4: 4px;
   --radius-6: 6px;

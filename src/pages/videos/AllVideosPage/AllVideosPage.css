@@ -1,13 +1,13 @@
 .all-videos-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 24px;
-  margin-top: 32px;
+  gap: var(--space-24);
+  margin-top: var(--space-32);
 }
 
 .video-subject-card {
   background: var(--app-surface);
-  padding: 32px;
+  padding: var(--space-32);
   border-radius: var(--radius-24);
   text-decoration: none;
   color: inherit;
@@ -20,5 +20,5 @@
 }
 
 .video-subject-card h3 {
-  margin: 8px 0;
+  margin: var(--space-8) 0;
 }

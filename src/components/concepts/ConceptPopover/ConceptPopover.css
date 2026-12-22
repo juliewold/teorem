@@ -1,6 +1,6 @@
 .concept-popover {
   width: min(360px, calc(100vw - 32px));
-  padding: 18px 20px;
+  padding: var(--space-16) 20px;
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #ede9fe);
@@ -15,7 +15,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-12);
 }
 
 .concept-popover-close {
@@ -42,7 +42,7 @@
 }
 
 .concept-popover h3 {
-  margin: 8px 0 6px;
+  margin: var(--space-8) 0 var(--space-6);
 
   color: var(--theme-text, #111827);
   font-size: 1.05rem;
@@ -56,7 +56,7 @@
 }
 
 .concept-popover-explanation {
-  margin-top: 10px;
+  margin-top: var(--space-10);
 }
 
 .concept-popover-explanation-toggle {
@@ -78,7 +78,7 @@
 }
 
 .concept-popover .concept-popover-explanation-text {
-  margin-top: 8px;
+  margin-top: var(--space-8);
 
   color: var(--theme-muted, #4b5563);
   font-size: 0.85rem;
@@ -87,7 +87,7 @@
 
 .concept-popover-page-link {
   display: inline-block;
-  margin-top: 14px;
+  margin-top: var(--space-14);
 
   color: var(--app-accent);
   font-size: 0.8rem;
@@ -104,12 +104,12 @@
 .concept-popover-note-content {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  margin-top: 0.9rem;
+  gap: var(--space-14);
+  margin-top: var(--space-14);
 }
 
 .concept-popover-note-item {
-  padding-top: 0.8rem;
+  padding-top: var(--space-12);
   border-top: 1px solid var(--theme-border, #ede9fe);
 }
 
@@ -120,7 +120,7 @@
 
 .concept-popover-note-type {
   display: block;
-  margin-bottom: 0.35rem;
+  margin-bottom: var(--space-6);
   color: var(--app-accent);
   font-size: 0.7rem;
   font-weight: 700;
@@ -140,7 +140,7 @@
 
 .concept-popover-note-source {
   display: block;
-  margin-top: 0.45rem;
+  margin-top: var(--space-8);
   color: var(--theme-muted, #9ca3af);
   font-size: 0.72rem;
   text-decoration: none;
@@ -151,7 +151,7 @@
 }
 
 .concept-popover-content-status {
-  margin: 0.75rem 0 0;
+  margin: var(--space-12) 0 0;
   color: var(--theme-muted, #9ca3af);
   font-size: 0.82rem;
 }

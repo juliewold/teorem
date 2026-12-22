@@ -1,13 +1,13 @@
 .privacy-page {
   max-width: 760px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 var(--space-16);
 }
 .privacy-section {
   margin-top: 28px;
 }
 .privacy-section h2 {
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-10);
   font-size: 1.2rem;
 }
 .privacy-section p,
@@ -16,10 +16,10 @@
 }
 .privacy-section ul {
   padding-left: 20px;
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-12);
 }
 .privacy-section li {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
 }
 .privacy-section a {
   text-decoration: underline;

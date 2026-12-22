@@ -2,9 +2,9 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--space-24);
 
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
 }
 
 .semester-plan-header .page-description {
@@ -19,7 +19,7 @@
 
 .edit-semester-subjects-button {
   flex-shrink: 0;
-  margin-top: 0.35rem;
+  margin-top: var(--space-6);
 }
 
 @media (max-width: 600px) {
@@ -29,7 +29,7 @@
 
   .semester-plan-header {
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-16);
   }
 
   .edit-semester-subjects-button {

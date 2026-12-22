@@ -2,7 +2,7 @@
   width: 320px;
   max-height: 340px;
   overflow-y: auto;
-  padding: 0.4rem;
+  padding: var(--space-6);
   border: 1px solid #ebe6f2;
   border-radius: var(--radius-16);
   background: white;
@@ -12,8 +12,8 @@
   display: flex;
   width: 100%;
   align-items: center;
-  gap: 0.85rem;
-  padding: 0.7rem;
+  gap: var(--space-14);
+  padding: var(--space-12);
   border: none;
   border-radius: var(--radius-10);
   background: transparent;
@@ -44,7 +44,7 @@
   font-weight: 600;
 }
 .slash-menu-description {
-  margin-top: 2px;
+  margin-top: var(--space-2);
   overflow: hidden;
   color: #8a8494;
   font-size: 0.82rem;
@@ -52,7 +52,7 @@
   white-space: nowrap;
 }
 .slash-menu-empty {
-  padding: 1rem;
+  padding: var(--space-16);
   color: #8a8494;
   text-align: center;
 }

@@ -1,13 +1,13 @@
 .page-container {
   margin-block: 0;
-  padding-block: 2rem 4rem;
+  padding-block: var(--space-32) 4rem;
 }
 
 .years-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
-  margin-top: 2rem;
+  margin-top: var(--space-32);
 }
 
 .year-card {
@@ -15,7 +15,7 @@
   align-items: center;
   justify-content: space-between;
   min-height: 130px;
-  padding: 1.5rem;
+  padding: var(--space-24);
   border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
   border-radius: var(--radius-24);
   background: var(--app-surface);
@@ -46,8 +46,8 @@
 }
 
 .page-description {
-  margin-top: 0.5rem;
-  margin-bottom: 2rem;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-32);
   color: var(--app-muted-grey);
   font-size: 1rem;
 }

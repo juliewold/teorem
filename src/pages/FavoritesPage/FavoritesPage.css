@@ -1,10 +1,10 @@
 .favorites-page {
   margin-block: 0;
-  padding-block: 48px 80px;
+  padding-block: var(--space-48) 80px;
 }
 
 .favorites-page h1 {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
 }
 
 .favorites-description {
@@ -13,7 +13,7 @@
 }
 
 .favorites-section {
-  margin-bottom: 48px;
+  margin-bottom: var(--space-48);
 }
 
 .favorites-section h2 {
@@ -30,7 +30,7 @@
 .favorite-card {
   display: block;
   background: var(--app-surface);
-  padding: 24px;
+  padding: var(--space-24);
   border-radius: var(--radius-20);
   text-decoration: none;
   color: inherit;
@@ -43,7 +43,7 @@
 }
 
 .favorite-card h3 {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
 }
 
 .favorite-card p {
@@ -51,7 +51,7 @@
 }
 
 .favorites-label {
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-10);
   color: #9168d7;
   font-size: 0.78rem;
   font-weight: 800;
@@ -60,26 +60,26 @@
 }
 
 .favorites-page h1 {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-12);
   font-size: 2.4rem;
   letter-spacing: -0.03em;
 }
 
 .favorites-section h2 {
-  margin-bottom: 18px;
+  margin-bottom: var(--space-16);
   font-size: 1.35rem;
 }
 
 .favorites-empty-state {
-  margin-top: 48px;
-  padding: 48px;
+  margin-top: var(--space-48);
+  padding: var(--space-48);
   background: var(--app-surface);
   border-radius: var(--radius-24);
   text-align: center;
 }
 
 .favorites-empty-state h2 {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
 }
 
 .favorites-empty-state p {

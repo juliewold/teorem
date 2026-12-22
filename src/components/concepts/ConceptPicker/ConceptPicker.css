@@ -4,7 +4,7 @@
   box-sizing: border-box;
 
   width: 260px;
-  padding: 8px;
+  padding: var(--space-8);
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #ede9fe);
@@ -18,7 +18,7 @@
   align-items: center;
   justify-content: space-between;
 
-  padding: 4px 6px 10px;
+  padding: var(--space-4) var(--space-6) var(--space-10);
 
   color: var(--theme-text, #111827);
   font-size: 0.9rem;
@@ -52,8 +52,8 @@
   box-sizing: border-box;
 
   width: 100%;
-  margin-bottom: 8px;
-  padding: 8px 10px;
+  margin-bottom: var(--space-8);
+  padding: var(--space-8) var(--space-10);
 
   background: var(--app-surface);
   border: 1px solid var(--app-border-neutral);
@@ -76,12 +76,12 @@
 .concept-picker-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-4);
 }
 
 .concept-picker-empty {
   margin: 0;
-  padding: 10px;
+  padding: var(--space-10);
 
   color: var(--app-muted-neutral);
   font-size: 0.82rem;
@@ -92,12 +92,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--space-10);
 
   width: 100%;
   height: auto;
   min-height: 36px;
-  padding: 8px 10px;
+  padding: var(--space-8) var(--space-10);
 
   background: transparent;
   border: 0;

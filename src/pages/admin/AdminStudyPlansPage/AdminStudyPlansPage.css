@@ -1,10 +1,10 @@
 .page-container {
   margin-block: 0;
-  padding-block: 2rem 4rem;
+  padding-block: var(--space-32) 4rem;
 }
 
 .page-label {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-8);
   color: var(--app-accent-light);
   font-size: 0.85rem;
   font-weight: 700;
@@ -13,12 +13,12 @@
 }
 
 .page-description {
-  margin: 0.5rem 0 2rem;
+  margin: var(--space-8) 0 var(--space-32);
   color: var(--app-muted-grey);
 }
 
 .admin-study-plan-card {
-  margin-top: 1.5rem;
+  margin-top: var(--space-24);
   padding: 1.75rem;
   border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
   border-radius: var(--radius-24);
@@ -32,11 +32,11 @@
 
 .admin-study-plan-form {
   display: grid;
-  gap: 0.8rem;
+  gap: var(--space-12);
 }
 
 .admin-study-plan-form label {
-  margin-top: 0.45rem;
+  margin-top: var(--space-8);
   font-weight: 700;
 }
 
@@ -44,7 +44,7 @@
 .admin-study-plan-form select,
 .admin-study-plan-form textarea {
   width: 100%;
-  padding: 0.9rem 1rem;
+  padding: var(--space-14) var(--space-16);
   border: 1px solid rgba(167, 116, 255, 0.25);
   border-radius: var(--radius-12);
   background: var(--app-surface);
@@ -73,52 +73,52 @@
 .admin-study-plan-row {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(130px, 1fr);
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .admin-study-plan-row > div,
 .admin-study-plan-textareas > div {
   display: grid;
-  gap: 0.7rem;
+  gap: var(--space-12);
 }
 
 .admin-study-plan-textareas {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  margin-top: 0.5rem;
+  gap: var(--space-16);
+  margin-top: var(--space-8);
 }
 
 .admin-study-plan-resources {
-  margin-top: 1rem;
-  padding-top: 1.5rem;
+  margin-top: var(--space-16);
+  padding-top: var(--space-24);
   border-top: 1px solid rgba(167, 116, 255, 0.18);
 }
 
 .admin-study-plan-resource-heading h3 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 var(--space-6);
 }
 
 .admin-study-plan-resource-heading p {
-  margin: 0 0 1rem;
+  margin: 0 0 var(--space-16);
   color: var(--app-muted-grey);
 }
 
 .admin-resource-columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .admin-resource-group {
   min-width: 0;
-  padding: 1rem;
+  padding: var(--space-16);
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
 
 .admin-resource-group h3 {
-  margin: 0 0 0.8rem;
+  margin: 0 0 var(--space-12);
 }
 
 .admin-resource-group > p {
@@ -129,7 +129,7 @@
 
 .admin-resource-list {
   display: grid;
-  gap: 0.55rem;
+  gap: var(--space-8);
   max-height: 260px;
   overflow-y: auto;
 }
@@ -137,9 +137,9 @@
 .admin-resource-option {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
+  gap: var(--space-10);
   margin: 0 !important;
-  padding: 0.6rem;
+  padding: var(--space-10);
   border-radius: var(--radius-10);
   background: var(--app-surface);
   font-weight: 500 !important;
@@ -152,7 +152,7 @@
 
 .admin-resource-option input {
   width: auto;
-  margin-top: 0.15rem;
+  margin-top: var(--space-2);
 }
 
 .admin-study-plan-help {
@@ -163,17 +163,17 @@
 
 .admin-study-plan-form-actions {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: var(--space-12);
+  margin-top: var(--space-16);
 }
 
 .study-topic-list-section {
-  margin-top: 2rem;
+  margin-top: var(--space-32);
 }
 
 .study-topic-list {
   display: grid;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .study-topic-item {
@@ -192,7 +192,7 @@
 }
 
 .study-topic-heading h3 {
-  margin: 0.15rem 0 0.35rem;
+  margin: var(--space-2) 0 var(--space-6);
 }
 
 .study-topic-heading span {
@@ -210,12 +210,12 @@
 .study-topic-summary {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.85rem;
+  gap: var(--space-8);
+  margin-top: var(--space-14);
 }
 
 .study-topic-summary span {
-  padding: 0.35rem 0.65rem;
+  padding: var(--space-6) var(--space-10);
   border-radius: var(--radius-pill);
   background: var(--theme-surface-raised, #eee8fb);
   color: #6543a6;
@@ -226,7 +226,7 @@
 .study-topic-actions {
   display: flex;
   flex-shrink: 0;
-  gap: 0.7rem;
+  gap: var(--space-12);
 }
 
 @media (max-width: 900px) {

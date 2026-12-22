@@ -3,8 +3,8 @@
 /* -------------------------------------------------- */
 
 .question-section {
-  margin-top: 2rem;
-  padding: 2rem;
+  margin-top: var(--space-32);
+  padding: var(--space-32);
 
   background: var(--app-surface);
 
@@ -18,9 +18,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
 
-  margin-bottom: 0.8rem;
+  margin-bottom: var(--space-12);
 }
 
 .question-counter {
@@ -31,7 +31,7 @@
 .question-meta {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--space-8);
 
   color: var(--app-muted-strong);
 
@@ -46,7 +46,7 @@
 .question-progress {
   height: 8px;
 
-  margin: 1rem 0 2rem;
+  margin: var(--space-16) 0 var(--space-32);
 
   overflow: hidden;
 
@@ -75,17 +75,17 @@
 
 .answer-options {
   display: grid;
-  gap: 0.85rem;
+  gap: var(--space-14);
 
-  margin-top: 1.5rem;
+  margin-top: var(--space-24);
 }
 
 .answer-option {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: var(--space-12);
 
-  padding: 1rem;
+  padding: var(--space-16);
 
   background: var(--theme-surface-raised, var(--app-surface));
 
@@ -123,9 +123,9 @@
 .number-answer-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: var(--space-10);
 
-  margin-top: 1.5rem;
+  margin-top: var(--space-24);
 }
 
 .number-answer-wrapper label {
@@ -136,7 +136,7 @@
 .number-answer-wrapper input {
   width: min(100%, 280px);
 
-  padding: 0.85rem 1rem;
+  padding: var(--space-14) var(--space-16);
 
   background: var(--app-surface);
 
@@ -156,14 +156,14 @@
 }
 
 .answer-feedback {
-  margin-top: 1.5rem;
-  padding: 1rem;
+  margin-top: var(--space-24);
+  padding: var(--space-16);
 
   border-radius: var(--radius-12);
 }
 
 .answer-feedback p {
-  margin: 0.5rem 0 0;
+  margin: var(--space-8) 0 0;
 
   line-height: 1.55;
 }
@@ -188,7 +188,7 @@
 
 @media (max-width: 700px) {
   .question-section {
-    margin-top: 1.5rem;
+    margin-top: var(--space-24);
     padding: 1.25rem;
 
     border-radius: var(--radius-16);
@@ -199,7 +199,7 @@
   }
 
   .question-progress {
-    margin-bottom: 1.5rem;
+    margin-bottom: var(--space-24);
   }
 }
 
@@ -207,7 +207,7 @@
   .question-header {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.4rem;
+    gap: var(--space-6);
   }
 
   .question-meta {
@@ -217,7 +217,7 @@
   }
 
   .answer-option {
-    padding: 0.9rem;
+    padding: var(--space-14);
   }
 
   .number-answer-wrapper input {

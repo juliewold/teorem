@@ -10,7 +10,7 @@
 }
 .flashcard-session-dialog > .ui-dialog-header {
   margin: 0;
-  padding: 16px 20px 14px;
+  padding: var(--space-16) 20px var(--space-14);
   border-bottom: 1px solid var(--app-border-strong);
 }
 .flashcard-session-form {
@@ -26,19 +26,19 @@
   padding: 0 1.25rem;
 }
 .flashcard-session-section {
-  padding: 0.85rem 0;
+  padding: var(--space-14) 0;
 }
 .flashcard-session-section + .flashcard-session-section {
   border-top: 1px solid var(--app-border-strong);
 }
 .flashcard-session-section > .ui-choice-group + .ui-choice-group {
-  margin-top: 12px;
+  margin-top: var(--space-12);
 }
 /* Two equal columns for the settings: category and answer method, then length and order. */
 .flashcard-session-pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.9rem 1.25rem;
+  gap: var(--space-14) 1.25rem;
 }
 .flashcard-session-pair > .ui-choice-group + .ui-choice-group {
   margin-top: 0;
@@ -46,7 +46,7 @@
 /* A tema row: name on the left, number of cards on the right, in the same place for every tema. */
 .flashcard-session-topic > span {
   justify-content: space-between;
-  gap: 0.6rem;
+  gap: var(--space-10);
   text-align: left;
 }
 .flashcard-session-topic-name {
@@ -64,8 +64,8 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding: 0.85rem 1.25rem 1rem;
+  gap: var(--space-16);
+  padding: var(--space-14) 1.25rem var(--space-16);
   border-top: 1px solid var(--app-border-strong);
 }
 .flashcard-session-status {

@@ -2,8 +2,8 @@
   background: var(--app-surface);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-20);
-  padding: 1.5rem;
-  margin-bottom: 2rem;
+  padding: var(--space-24);
+  margin-bottom: var(--space-32);
   box-shadow: var(--app-shadow-card);
 }
 
@@ -11,7 +11,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--space-24);
 }
 
 .exam-progress-label {
@@ -24,7 +24,7 @@
 }
 
 .exam-progress-header h2 {
-  margin: 0.25rem 0 0;
+  margin: var(--space-4) 0 0;
   font-size: 1.5rem;
 }
 
@@ -58,18 +58,18 @@
 .exam-progress-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: var(--space-12);
 }
 
 .exam-progress-card {
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
-  gap: 0.25rem 1rem;
+  gap: var(--space-4) var(--space-16);
   background: var(--app-surface-raised);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
-  padding: 1rem 1.1rem;
+  padding: var(--space-16) var(--space-16);
 }
 
 .exam-progress-title {

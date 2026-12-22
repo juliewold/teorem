@@ -1,10 +1,10 @@
 .page-container {
   margin-block: 0;
-  padding-block: 2rem 4rem;
+  padding-block: var(--space-32) 4rem;
 }
 
 .page-label {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-8);
   color: var(--app-accent-light);
   font-size: 0.85rem;
   font-weight: 700;
@@ -13,26 +13,26 @@
 }
 
 .page-description {
-  margin-top: 0.5rem;
-  margin-bottom: 1.5rem;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-24);
   color: var(--app-muted-grey);
 }
 
 .admin-flashcards-toolbar {
   display: flex;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
+  gap: var(--space-16);
+  margin-bottom: var(--space-24);
   flex-wrap: wrap;
 }
 
 .admin-flashcards-search {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
   flex: 1;
   min-width: 240px;
-  padding: 0.6rem 0.9rem;
+  padding: var(--space-10) var(--space-14);
   border: 1px solid rgba(167, 116, 255, 0.25);
   border-radius: var(--radius-12);
   background: var(--app-surface);
@@ -52,12 +52,12 @@
 .admin-flashcards-toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
   flex-wrap: wrap;
 }
 
 .admin-flashcards-text-btn {
-  padding: 0.55rem 0.9rem;
+  padding: var(--space-8) var(--space-14);
   border: none;
   border-radius: var(--radius-10);
   background: transparent;
@@ -73,8 +73,8 @@
 }
 
 .admin-flashcards-toast {
-  margin: 0 0 1rem;
-  padding: 0.8rem 1rem;
+  margin: 0 0 var(--space-16);
+  padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-12);
   font-weight: 600;
   font-size: 0.92rem;
@@ -92,12 +92,12 @@
 
 .admin-flashcards-empty {
   color: var(--app-muted-grey);
-  padding: 2rem 0;
+  padding: var(--space-32) 0;
 }
 
 .admin-flashcards-tree {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .admin-flashcards-subject {
@@ -110,9 +110,9 @@
 .admin-flashcards-subject-header {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--space-8);
   width: 100%;
-  padding: 0.85rem 1rem;
+  padding: var(--space-14) var(--space-16);
   border: none;
   background: transparent;
   color: var(--app-text-neutral);
@@ -143,11 +143,11 @@
 }
 
 .admin-flashcards-subject-row > .admin-flashcards-inline-btn {
-  margin-right: 1rem;
+  margin-right: var(--space-16);
 }
 
 .admin-flashcards-topic-row > .admin-flashcards-inline-btn {
-  margin-right: 0.75rem;
+  margin-right: var(--space-12);
 }
 
 .admin-flashcards-chevron {
@@ -162,7 +162,7 @@
 }
 
 .admin-flashcards-count {
-  padding: 0.15rem 0.5rem;
+  padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-pill);
   background: var(--app-soft);
   color: var(--app-accent-medium);
@@ -199,17 +199,17 @@
 }
 
 .admin-flashcards-subject-content {
-  padding: 0 0.75rem 0.75rem 2rem;
+  padding: 0 var(--space-12) var(--space-12) var(--space-32);
   display: grid;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .admin-flashcards-whole-subject {
-  margin-bottom: 0.5rem;
+  margin-bottom: var(--space-8);
 }
 
 .admin-flashcards-group-label {
-  margin: 0 0 0.4rem;
+  margin: 0 0 var(--space-6);
   color: var(--theme-muted, #8a7f94);
   font-size: 0.82rem;
   font-weight: 700;
@@ -219,15 +219,15 @@
 
 .admin-flashcards-topic {
   border-left: 2px solid rgba(167, 116, 255, 0.15);
-  margin-left: 0.25rem;
+  margin-left: var(--space-4);
 }
 
 .admin-flashcards-topic-header {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-6);
   width: 100%;
-  padding: 0.6rem 0.75rem;
+  padding: var(--space-10) var(--space-12);
   border: none;
   background: transparent;
   color: var(--theme-text, #382d42);
@@ -248,20 +248,20 @@
 }
 
 .admin-flashcards-topic-content {
-  padding: 0 0 0.5rem 1.5rem;
+  padding: 0 0 var(--space-8) var(--space-24);
   display: grid;
-  gap: 0.25rem;
+  gap: var(--space-4);
 }
 
 .admin-flashcards-subtopic {
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-4);
 }
 
 .admin-flashcards-subtopic-header {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.6rem;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-10);
   border-radius: var(--radius-8);
   color: var(--theme-text, #4a3f55);
   font-size: 0.9rem;
@@ -279,16 +279,16 @@
 
 .admin-flashcards-card-list {
   display: grid;
-  gap: 0.4rem;
-  margin-top: 0.3rem;
-  padding-left: 0.5rem;
+  gap: var(--space-6);
+  margin-top: var(--space-4);
+  padding-left: var(--space-8);
 }
 
 .admin-flashcards-card-item {
   display: flex;
   align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.65rem 0.85rem;
+  gap: var(--space-12);
+  padding: var(--space-10) var(--space-14);
   border: 1px solid rgba(167, 116, 255, 0.1);
   border-radius: var(--radius-10);
   background: var(--app-surface-raised);
@@ -309,7 +309,7 @@
   font-size: 0.92rem;
   color: var(--app-text-neutral);
   line-height: 1.5;
-  margin-bottom: 0.25rem;
+  margin-bottom: var(--space-4);
 }
 
 .admin-flashcards-card-answer {
@@ -320,13 +320,13 @@
 
 .admin-flashcards-card-meta {
   display: flex;
-  gap: 0.4rem;
-  margin-top: 0.35rem;
+  gap: var(--space-6);
+  margin-top: var(--space-6);
   flex-wrap: wrap;
 }
 
 .admin-flashcards-meta-tag {
-  padding: 0.1rem 0.4rem;
+  padding: var(--space-2) var(--space-6);
   border-radius: var(--radius-4);
   background: var(--app-soft);
   color: var(--app-accent-medium);
@@ -336,7 +336,7 @@
 
 .admin-flashcards-card-actions {
   display: flex;
-  gap: 0.3rem;
+  gap: var(--space-4);
   flex-shrink: 0;
   opacity: 0;
   transition: opacity 0.15s ease;
@@ -395,11 +395,11 @@
   }
 
   .admin-flashcards-subject-content {
-    padding-left: 0.75rem;
+    padding-left: var(--space-12);
   }
 
   .admin-flashcards-topic-content {
-    padding-left: 0.5rem;
+    padding-left: var(--space-8);
   }
 
   .admin-flashcards-card-actions {

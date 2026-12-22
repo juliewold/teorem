@@ -5,7 +5,7 @@
   border: 0;
 }
 .ui-choice-group > legend {
-  margin-bottom: 6px;
+  margin-bottom: var(--space-6);
   padding: 0;
   color: var(--app-muted);
   font-size: 0.8rem;
@@ -14,7 +14,7 @@
 .ui-choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--space-6);
 }
 .ui-choices.has-2-columns,
 .ui-choices.has-3-columns {
@@ -43,7 +43,7 @@
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  padding: 6px 12px;
+  padding: var(--space-6) var(--space-12);
   box-sizing: border-box;
   border: 1px solid var(--app-border-strong);
   border-radius: var(--radius-6);
