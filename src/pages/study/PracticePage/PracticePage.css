@@ -6,7 +6,7 @@
 /* Stays under the top bar, so it is seen at the end of a long result page too. */
 .practice-page > .practice-save-status {
   position: sticky;
-  top: calc(var(--app-topbar-height, 77px) + var(--space-8));
+  top: 84px;
   z-index: var(--layer-sticky);
 }
 
