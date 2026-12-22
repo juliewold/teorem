@@ -25,7 +25,7 @@ CI-oppsettet er `.github/workflows/checks.yml`. Backend-testene for begrepsgener
 | `*.sql` | `tests/` | Kontroller av tabeller, rettigheter og RLS. Kjøres mot en lokal database, aldri mot produksjon. |
 | `security/` | `tests/security/` | Tilgangs- og rettighetssjekker (SQL og Python) mot en lokal database. |
 | `fixtures/` | `tests/fixtures/` | Stubber og testdata som de automatiske testene bruker. |
-| `theme-light-baseline.json` | `tests/` | Referansefingeravtrykk for lysetema. Oppdateres bare når en CSS-endring er visuelt kontrollert. |
+| `theme-light-baseline.json` | `tests/` | Referansefingeravtrykk for lysetema. Oppdateres bare for de berørte filene, med `--update <fil>`, når en CSS-endring er visuelt kontrollert. |
 
 Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell visuell kontroll får en `.html`-harness ved siden av. Filene ligger fortsatt i én mappe: harnessene og testene bruker relative stier mot `src/`, og navnene er referert fra kildekode og dokumentasjon, så flytting til undermapper er ikke gjort.
 
