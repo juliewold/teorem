@@ -1,4 +1,11 @@
 import { supabase } from "../../lib/supabase";
+import {
+  dropPracticeWrites,
+  enqueuePracticeWrite,
+  hasUnsavedPracticeWrites,
+  retryPracticeWrites,
+  setPracticeWriteUser,
+} from "./practiceWriteQueue";
 
 export type StoredPracticeAnswer = {
   questionId: string;
@@ -29,7 +36,7 @@ const LEGACY_SESSIONS_KEY = "practice-sessions";
 
 let cachedSessions: StoredPracticeSession[] = [];
 let cachedUserId: string | null = null;
-let writeChain: Promise<void> = Promise.resolve();
+let latestLoad = 0;
 
 const isStoredPracticeAnswer = (
   value: unknown,
@@ -114,23 +121,6 @@ const fromRow = (row: PracticeSessionRow): StoredPracticeSession => ({
 const sortNewestFirst = (sessions: StoredPracticeSession[]) =>
   [...sessions].sort((a, b) => b.completedAt.localeCompare(a.completedAt));
 
-/** Queues a database write. Writes run one at a time, in the order they were made. */
-export const enqueuePracticeWrite = (
-  write: () => PromiseLike<{ error: { message: string } | null }>,
-) => {
-  writeChain = writeChain
-    .then(async () => {
-      const { error } = await write();
-
-      if (error) {
-        console.error("Kunne ikke lagre øvingsdata:", error.message);
-      }
-    })
-    .catch((error: unknown) => {
-      console.error("Kunne ikke lagre øvingsdata:", error);
-    });
-};
-
 /** The account whose data is currently loaded, or null when nobody is logged in. */
 export const getPracticeUserId = () => cachedUserId;
 
@@ -157,10 +147,23 @@ const readLegacySessions = (): StoredPracticeSession[] => {
  * change is moved to the account once, then removed from the browser.
  */
 export const loadPracticeSessions = async (userId: string | null) => {
-  if (!userId) {
+  const load = ++latestLoad;
+
+  if (cachedUserId !== userId) {
     cachedSessions = [];
     cachedUserId = null;
+  }
+  setPracticeWriteUser(userId);
+
+  if (!userId) {
     return;
+  }
+
+  if (hasUnsavedPracticeWrites()) {
+    await retryPracticeWrites();
+    if (load !== latestLoad) return;
+    // The copy in memory is newer than the database until the writes succeed.
+    if (hasUnsavedPracticeWrites() && cachedUserId === userId) return;
   }
 
   const { data, error } = await supabase
@@ -171,6 +174,9 @@ export const loadPracticeSessions = async (userId: string | null) => {
   if (error) {
     throw new Error("Kunne ikke hente øvingshistorikken din. Prøv igjen senere.");
   }
+
+  // The account changed while the history was loading.
+  if (load !== latestLoad) return;
 
   const serverSessions = ((data ?? []) as PracticeSessionRow[]).map(fromRow);
   cachedSessions = sortNewestFirst(serverSessions);
@@ -193,6 +199,8 @@ export const loadPracticeSessions = async (userId: string | null) => {
     return;
   }
 
+  if (load !== latestLoad) return;
+
   const byId = new Map(serverSessions.map((session) => [session.id, session]));
   legacySessions.forEach((session) => byId.set(session.id, session));
   cachedSessions = sortNewestFirst([...byId.values()]);
@@ -214,7 +222,7 @@ const syncSessions = (
   previous
     .filter((session) => !nextIds.has(session.id))
     .forEach((session) => {
-      enqueuePracticeWrite(() =>
+      enqueuePracticeWrite(`session:${session.id}`, userId, () =>
         supabase
           .from("practice_sessions")
           .delete()
@@ -230,7 +238,7 @@ const syncSessions = (
       return;
     }
 
-    enqueuePracticeWrite(() =>
+    enqueuePracticeWrite(`session:${session.id}`, userId, () =>
       supabase
         .from("practice_sessions")
         .upsert(toRow(session, userId), { onConflict: "user_id,id" }),
@@ -326,7 +334,8 @@ export const clearPracticeSessions = () => {
   }
 
   if (userId) {
-    enqueuePracticeWrite(() =>
+    dropPracticeWrites("session:", userId);
+    enqueuePracticeWrite("session:all", userId, () =>
       supabase
         .from("practice_sessions")
         .delete()

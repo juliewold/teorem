@@ -35,6 +35,7 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
   const units = workspace?.units ?? [];
   const activeUnit = unitId ? units.find(unit => unit.id === unitId) : findUnitForTopic(units, topicId, subtopicId);
   const completedCount = units.filter(unit => progress.completed.has(unit.id)).length;
+  const showCount = workspace !== null && progress.isKnown;
   const close = () => { if (window.matchMedia("(max-width: 900px)").matches) setOutlineOpen(false); };
   const base = `/fag/${subjectId}/tema`;
   const context: CurriculumContext = { subjectId, workspace, isLoading: !workspace && !errorMessage, errorMessage, progress };
@@ -44,10 +45,10 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
       <header className="curriculum-sidebar-header">
         <h2>{subject?.name ?? "Pensum"}</h2>
         {/* Keep the row while the structure loads, so the menu does not change height when the count appears. */}
-        <div className="curriculum-progress" aria-label={workspace ? `${completedCount} av ${units.length} temaer gjennomgått` : undefined} aria-hidden={workspace ? undefined : true}>
+        <div className="curriculum-progress" aria-label={showCount ? `${completedCount} av ${units.length} temaer gjennomgått` : undefined} aria-hidden={showCount ? undefined : true}>
           <span>Gjennomgått</span>
           <span className="curriculum-progress-bar" aria-hidden="true"><span style={{ width: `${units.length ? (completedCount / units.length) * 100 : 0}%` }} /></span>
-          <span className="curriculum-progress-count">{workspace ? `${completedCount}/${units.length}` : "\u00a0"}</span>
+          <span className="curriculum-progress-count">{showCount ? `${completedCount}/${units.length}` : "\u00a0"}</span>
         </div>
       </header>
       <button className="curriculum-toggle" aria-expanded={outlineOpen} aria-controls="curriculum-navigation" onClick={() => setOutlineOpen(!outlineOpen)}>

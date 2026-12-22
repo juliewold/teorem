@@ -1,4 +1,4 @@
-import { Alert } from "../../../components/ui/Alert/Alert";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import { SubjectFeatureCard } from "../../../components/subjects/SubjectFeatureCard/SubjectFeatureCard";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -14,7 +14,7 @@ const INITIAL_VISIBLE_TOPICS = 4;
 
 export function SubjectProgress({ subjectId }: { subjectId: string }) {
   const { search } = useLocation();
-  const { subjectProgress, isLoading, errorMessage } = useSubjectProgress(subjectId);
+  const { subjectProgress, isLoading, errorMessage, reload } = useSubjectProgress(subjectId);
   const [visibleTopicCount, setVisibleTopicCount] = useState(INITIAL_VISIBLE_TOPICS);
   const [exams, setExams] = useState<DatabaseExam[]>();
   const [examError, setExamError] = useState(false);
@@ -52,7 +52,7 @@ export function SubjectProgress({ subjectId }: { subjectId: string }) {
         {isLoading ? (
           <LoadingPlaceholder label="Laster progresjon..." />
         ) : errorMessage ? (
-          <Alert>{errorMessage}</Alert>
+          <ProgressLoadError onRetry={reload}>{errorMessage}</ProgressLoadError>
         ) : (
           <>
             <div className="subject-progress-bar">

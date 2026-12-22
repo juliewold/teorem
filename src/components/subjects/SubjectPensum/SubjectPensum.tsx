@@ -17,7 +17,7 @@ type SubjectPensumProps = {
   all?: { href: string; label: string };
   link: (path: string) => string;
   /** Units that are marked as reviewed by the signed-in user. */
-  reviewed?: Set<string>;
+  reviewed?: ReadonlySet<string>;
   /** Resource progress per database topic. */
   topicProgress?: Map<string, Progress>;
 };

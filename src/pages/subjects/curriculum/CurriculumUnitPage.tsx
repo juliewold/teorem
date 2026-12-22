@@ -62,7 +62,7 @@ function UnitDetails({ unit }: { unit: CurriculumUnit }) {
   return <CurriculumPage label={unitLabel(unit, Boolean(data.config))} title={unit.title} className="curriculum-unit-page">
     <div className="curriculum-unit-actions">
       {progress.canSave && <button type="button" className={done ? "curriculum-mark is-done" : "curriculum-mark"} aria-pressed={done}
-        disabled={progress.pending.has(unit.id)} onClick={() => void progress.toggle(unit.id)}>
+        disabled={!progress.isReady || progress.pending.has(unit.id)} onClick={() => void progress.toggle(unit.id)}>
         <Check size={16} aria-hidden="true" />{done ? "Gjennomgått" : "Marker som gjennomgått"}
       </button>}
       {unit.supporting && <span className="curriculum-badge">Støttelitteratur</span>}

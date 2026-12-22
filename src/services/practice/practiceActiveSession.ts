@@ -1,9 +1,11 @@
 import { supabase } from "../../lib/supabase";
+import { getPracticeUserId, type StoredPracticeAnswer } from "./practiceStorage";
 import {
+  dropPracticeWrites,
   enqueuePracticeWrite,
-  getPracticeUserId,
-  type StoredPracticeAnswer,
-} from "./practiceStorage";
+  hasUnsavedPracticeWrites,
+  retryPracticeWrites,
+} from "./practiceWriteQueue";
 
 export type ActivePracticeMode =
   | "standard"
@@ -35,7 +37,10 @@ const LEGACY_ACTIVE_SESSIONS_KEY = "active-practice-sessions";
 const WRITE_DELAY_MS = 500;
 
 let cachedSessions: ActivePracticeSessions = {};
+let cachedUserId: string | null = null;
+let latestLoad = 0;
 const pendingTimers = new Map<string, ReturnType<typeof setTimeout>>();
+const pendingWrites = new Map<string, () => void>();
 
 const cancelPendingWrite = (subjectId: string) => {
   const timer = pendingTimers.get(subjectId);
@@ -43,12 +48,21 @@ const cancelPendingWrite = (subjectId: string) => {
   if (timer !== undefined) {
     clearTimeout(timer);
     pendingTimers.delete(subjectId);
+    pendingWrites.delete(subjectId);
   }
+};
+
+/** Sends the changes that are waiting for the delay, for example when the page is hidden. */
+export const flushActivePracticeSessions = () => {
+  const writes = [...pendingWrites.values()];
+  cancelAllPendingWrites();
+  writes.forEach((write) => write());
 };
 
 const cancelAllPendingWrites = () => {
   pendingTimers.forEach((timer) => clearTimeout(timer));
   pendingTimers.clear();
+  pendingWrites.clear();
 };
 
 const readLegacySessions = (): ActivePracticeSessions => {
@@ -86,9 +100,23 @@ const readLegacySessions = (): ActivePracticeSessions => {
 
 /** Loads the logged-in user's unfinished sessions, and moves any browser copy into the account once. */
 export const loadActivePracticeSessions = async (userId: string | null) => {
-  if (!userId) {
+  const load = ++latestLoad;
+  flushActivePracticeSessions();
+
+  if (cachedUserId !== userId) {
     cachedSessions = {};
+    cachedUserId = null;
+  }
+
+  if (!userId) {
     return;
+  }
+
+  if (hasUnsavedPracticeWrites()) {
+    await retryPracticeWrites();
+    if (load !== latestLoad) return;
+    // The copy in memory is newer than the database until the writes succeed.
+    if (hasUnsavedPracticeWrites() && cachedUserId === userId) return;
   }
 
   const { data, error } = await supabase
@@ -100,6 +128,9 @@ export const loadActivePracticeSessions = async (userId: string | null) => {
     throw new Error("Kunne ikke hente påbegynte økter. Prøv igjen senere.");
   }
 
+  // The account changed while the sessions were loading.
+  if (load !== latestLoad) return;
+
   const sessions: ActivePracticeSessions = {};
 
   (data ?? []).forEach((row: { data: unknown }) => {
@@ -108,6 +139,7 @@ export const loadActivePracticeSessions = async (userId: string | null) => {
   });
 
   cachedSessions = sessions;
+  cachedUserId = userId;
 
   const legacy = readLegacySessions();
   const legacyList = Object.values(legacy);
@@ -132,6 +164,8 @@ export const loadActivePracticeSessions = async (userId: string | null) => {
     console.error("Kunne ikke flytte påbegynte økter fra nettleseren:", uploadError.message);
     return;
   }
+
+  if (load !== latestLoad) return;
 
   cachedSessions = { ...sessions, ...legacy };
 
@@ -161,24 +195,27 @@ export const saveActivePracticeSession = (
 
   cancelPendingWrite(session.subjectId);
 
+  const write = () => enqueuePracticeWrite(`active:${session.subjectId}`, userId, () =>
+    supabase
+      .from("practice_active_sessions")
+      .upsert(
+        {
+          user_id: userId,
+          subject_id: session.subjectId,
+          data: session,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id,subject_id" },
+      ),
+  );
+
+  pendingWrites.set(session.subjectId, write);
   pendingTimers.set(
     session.subjectId,
     setTimeout(() => {
       pendingTimers.delete(session.subjectId);
-
-      enqueuePracticeWrite(() =>
-        supabase
-          .from("practice_active_sessions")
-          .upsert(
-            {
-              user_id: userId,
-              subject_id: session.subjectId,
-              data: session,
-              updated_at: new Date().toISOString(),
-            },
-            { onConflict: "user_id,subject_id" },
-          ),
-      );
+      pendingWrites.delete(session.subjectId);
+      write();
     }, WRITE_DELAY_MS),
   );
 };
@@ -194,7 +231,7 @@ export const clearActivePracticeSession = (
   const userId = getPracticeUserId();
 
   if (userId) {
-    enqueuePracticeWrite(() =>
+    enqueuePracticeWrite(`active:${subjectId}`, userId, () =>
       supabase
         .from("practice_active_sessions")
         .delete()
@@ -218,7 +255,8 @@ export const clearAllActivePracticeSessions =
     const userId = getPracticeUserId();
 
     if (userId) {
-      enqueuePracticeWrite(() =>
+      dropPracticeWrites("active:", userId);
+      enqueuePracticeWrite("active:all", userId, () =>
         supabase
           .from("practice_active_sessions")
           .delete()

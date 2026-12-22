@@ -1,14 +1,17 @@
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { StarIcon } from "../../common/RatingStars/RatingStars";
 import "./ResourceProgress.css";
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext } from "react";
 
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 
 import {
   getProgress,
-  saveProgress,
+  saveProgressField,
 } from "../../../services/progress/progressService";
+import { useSavedData } from "../../../hooks/useSavedData";
+import { Alert } from "../../ui/Alert/Alert";
+import { ProgressLoadError } from "../ProgressLoadError/ProgressLoadError";
 
 type ResourceProgressProps = {
   resourceId: string;
@@ -23,73 +26,46 @@ export const ResourceProgress = ({
 }: ResourceProgressProps) => {
   const { user } = useContext(AuthContext);
 
-  const [completed, setCompleted] = useState(false);
-  const [rating, setRating] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
+  const userId = user?.id;
+  const load = useCallback(() => getProgress(userId ?? "", resourceId, "resource"), [userId, resourceId]);
+  const { status, value, reload, save, saveFailed } = useSavedData(userId ? `${userId}|${resourceId}` : null, load);
+  const { completed, rating } = value ?? { completed: false, rating: 0 };
 
-  useEffect(() => {
-    const loadProgress = async () => {
-      if (!user) {
-        setCompleted(false);
-        setRating(0);
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        const progress = await getProgress(user.id, resourceId, "resource");
-
-        setCompleted(progress.completed);
-        setRating(progress.rating);
-      } catch (error) {
-        console.error("Kunne ikke hente fremdrift:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadProgress();
-  }, [user, resourceId]);
-
-  const handleCompletedChange = async (checked: boolean) => {
-    if (!user) {
-      return;
-    }
-
-    setCompleted(checked);
-
-    try {
-      await saveProgress(user.id, resourceId, "resource", checked, rating);
-    } catch (error) {
-      console.error("Kunne ikke lagre fremdrift:", error);
-
-      setCompleted(!checked);
-    }
+  // Each field is saved on its own, so changing one never resets the other.
+  const handleCompletedChange = (checked: boolean) => {
+    if (!userId) return;
+    void save({
+      field: "completed",
+      value: checked,
+      previous: completed,
+      apply: (progress, next) => ({ ...progress, completed: next }),
+      save: next => saveProgressField(userId, resourceId, "resource", { completed: next }),
+    });
   };
 
-  const handleRatingChange = async (star: number) => {
-    if (!user) {
-      return;
-    }
-
-    const newRating = rating === star ? 0 : star;
-    const previousRating = rating;
-
-    setRating(newRating);
-
-    try {
-      await saveProgress(user.id, resourceId, "resource", completed, newRating);
-    } catch (error) {
-      console.error("Kunne ikke lagre vurdering:", error);
-
-      setRating(previousRating);
-    }
+  const handleRatingChange = (star: number) => {
+    if (!userId) return;
+    void save({
+      field: "rating",
+      value: rating === star ? 0 : star,
+      previous: rating,
+      apply: (progress, next) => ({ ...progress, rating: next }),
+      save: next => saveProgressField(userId, resourceId, "resource", { rating: next }),
+    });
   };
 
-  if (isLoading) {
+  if (status === "loading") {
     return (
       <section className={`resource-progress resource-progress--${variant}`}>
         <LoadingPlaceholder label="Laster fremdrift..." />
+      </section>
+    );
+  }
+
+  if (status === "error") {
+    return (
+      <section className={`resource-progress resource-progress--${variant}`}>
+        <ProgressLoadError onRetry={reload} />
       </section>
     );
   }
@@ -135,6 +111,8 @@ export const ResourceProgress = ({
           ))}
         </div>
       </div>
+
+      {saveFailed && <Alert>Kunne ikke lagre endringen. Prøv igjen.</Alert>}
     </section>
   );
 };

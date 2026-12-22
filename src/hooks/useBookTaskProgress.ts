@@ -1,62 +1,28 @@
-import { useContext, useEffect, useState } from "react";
-
+import { useCallback, useContext } from "react";
 import { AuthContext } from "../context/AuthContext/AuthContext";
-import {
-  getCompletedBookTaskIds,
-  setBookTaskCompleted,
-} from "../services/study/booksService";
+import { getCompletedBookTaskIds, setBookTaskCompleted } from "../services/study/booksService";
+import { useSavedData } from "./useSavedData";
+
+const NO_TASKS: string[] = [];
 
 export function useBookTaskProgress() {
   const { user } = useContext(AuthContext);
-
-  const [completedTaskIds, setCompletedTaskIds] = useState<string[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const loadTaskProgress = async () => {
-      if (!user) {
-        setCompletedTaskIds([]);
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        const taskIds = await getCompletedBookTaskIds(user.id);
-        setCompletedTaskIds(taskIds);
-      } catch (error) {
-        console.error("Kunne ikke hente bokoppgavefremdrift:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadTaskProgress();
-  }, [user]);
+  const userId = user?.id;
+  const load = useCallback(() => getCompletedBookTaskIds(userId ?? ""), [userId]);
+  const { status, value, reload, save, saveFailed } = useSavedData(userId ?? null, load);
+  const completedTaskIds = value ?? NO_TASKS;
 
   const toggleTask = async (taskId: string) => {
-    if (!user) {
-      return;
-    }
-
+    if (!userId) return;
     const isCompleted = completedTaskIds.includes(taskId);
-
-    const updatedTaskIds = isCompleted
-      ? completedTaskIds.filter((id) => id !== taskId)
-      : [...completedTaskIds, taskId];
-
-    setCompletedTaskIds(updatedTaskIds);
-
-    try {
-      await setBookTaskCompleted(user.id, taskId, !isCompleted);
-    } catch (error) {
-      console.error("Kunne ikke lagre bokoppgavefremdrift:", error);
-      setCompletedTaskIds(completedTaskIds);
-    }
+    await save({
+      field: taskId,
+      value: !isCompleted,
+      previous: isCompleted,
+      apply: (ids, completed) => completed ? [...ids.filter(id => id !== taskId), taskId] : ids.filter(id => id !== taskId),
+      save: completed => setBookTaskCompleted(userId, taskId, completed),
+    });
   };
 
-  return {
-    completedTaskIds,
-    toggleTask,
-    isLoading,
-  };
+  return { completedTaskIds, toggleTask, isLoading: status === "loading", loadFailed: status === "error", reload, saveFailed };
 }

@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
+import { useLoadedData } from "./useLoadedData";
 
 import { getPdfsBySubject, type DatabasePdf } from "../services/media/pdfsService";
 
@@ -73,6 +74,8 @@ const emptyProgress: SubjectProgress = {
   topicProgress: [],
 };
 
+const NO_RESOURCES: { pdfs: DatabasePdf[]; notes: NoteMetadata[]; videos: DatabaseVideo[] } = { pdfs: [], notes: [], videos: [] };
+
 const getTopicInformation = (resource: unknown) => {
   const topicResource = resource as TopicResource;
 
@@ -84,54 +87,18 @@ const getTopicInformation = (resource: unknown) => {
 };
 
 export const useSubjectProgress = (subjectId: string | undefined, refreshKey = 0) => {
-  const { getProgress, isLoadingProgress } = useProgress();
+  const { getProgress, isLoadingProgress, progressFailed, reloadProgress } = useProgress();
 
-  const [pdfs, setPdfs] = useState<DatabasePdf[]>([]);
-  const [notes, setNotes] = useState<NoteMetadata[]>([]);
-  const [videos, setVideos] = useState<DatabaseVideo[]>([]);
-
-  const [isLoadingResources, setIsLoadingResources] = useState(true);
-
-  const [errorMessage, setErrorMessage] = useState("");
-
-  useEffect(() => {
-    const loadResources = async () => {
-      if (!subjectId) {
-        setPdfs([]);
-        setNotes([]);
-        setVideos([]);
-        setIsLoadingResources(false);
-        return;
-      }
-
-      setIsLoadingResources(true);
-      setErrorMessage("");
-
-      try {
-        const [loadedPdfs, loadedNotes, loadedVideos] = await Promise.all([
-          getPdfsBySubject(subjectId),
-          getNoteMetadataBySubject(subjectId),
-          getVideosBySubject(subjectId),
-        ]);
-
-        setPdfs(loadedPdfs);
-        setNotes(loadedNotes);
-        setVideos(loadedVideos);
-      } catch (error) {
-        console.error("Kunne ikke hente fagprogresjon:", error);
-
-        setPdfs([]);
-        setNotes([]);
-        setVideos([]);
-
-        setErrorMessage("Kunne ikke hente progresjonen for faget.");
-      } finally {
-        setIsLoadingResources(false);
-      }
-    };
-
-    loadResources();
-  }, [subjectId, refreshKey]);
+  const load = useCallback(async () => {
+    const [pdfs, notes, videos] = await Promise.all([
+      getPdfsBySubject(subjectId ?? ""),
+      getNoteMetadataBySubject(subjectId ?? ""),
+      getVideosBySubject(subjectId ?? ""),
+    ]);
+    return { pdfs, notes, videos };
+  }, [subjectId]);
+  const { status, value, reload: reloadResources } = useLoadedData(subjectId ? `${subjectId}|${refreshKey}` : null, load);
+  const { pdfs, notes, videos } = value ?? NO_RESOURCES;
 
   const subjectProgress = useMemo<SubjectProgress>(() => {
     if (!subjectId) {
@@ -293,9 +260,15 @@ export const useSubjectProgress = (subjectId: string | undefined, refreshKey = 0
     };
   }, [getProgress, notes, pdfs, subjectId, videos]);
 
+  const failed = progressFailed || status === "error";
+
   return {
     subjectProgress,
-    isLoading: isLoadingProgress || isLoadingResources,
-    errorMessage,
+    isLoading: !failed && (isLoadingProgress || status === "loading"),
+    errorMessage: failed ? "Kunne ikke hente progresjonen for faget." : "",
+    reload: () => {
+      if (progressFailed) reloadProgress();
+      if (status === "error") reloadResources();
+    },
   };
 };

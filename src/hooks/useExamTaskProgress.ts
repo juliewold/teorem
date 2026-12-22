@@ -8,6 +8,7 @@ import {
   toggleCompletedTask,
   type LoadedExamProgress,
 } from "../services/exams/examTaskProgressState";
+import { createLatestWriter } from "../services/progress/latestWriter";
 
 const EMPTY_TASKS: Set<string> = new Set();
 
@@ -17,6 +18,7 @@ const EMPTY_TASKS: Set<string> = new Set();
 export function useExamTaskProgress(examId: string) {
   const [loaded, setLoaded] = useState<LoadedExamProgress | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
+  const [write] = useState(createLatestWriter);
 
   // Nyeste lastede tilstand for toggling, så raske klikk ikke bruker en utdatert verdi.
   const loadedRef = useRef<LoadedExamProgress | null>(null);
@@ -69,22 +71,23 @@ export function useExamTaskProgress(examId: string) {
       // Ikke lastet for denne eksamenen ennå: avkrysning ignoreres, så feil status aldri lagres.
       if (!previous) return;
 
-      const shouldComplete = !previous.has(task);
-      const next = toggleCompletedTask(previous, task);
+      const wasCompleted = previous.has(task);
 
-      applyCompleted(examId, next);
+      applyCompleted(examId, toggleCompletedTask(previous, task));
       setErrorMessage("");
 
-      try {
-        await setExamTaskCompleted(examId, task, shouldComplete);
-      } catch (error) {
-        console.error("Kunne ikke lagre eksamensfremdrift:", error);
-        // Tilbake til det som faktisk er lagret.
-        applyCompleted(examId, previous);
-        setErrorMessage("Kunne ikke lagre fremdriften. Prøv igjen.");
-      }
+      const result = await write(`${examId}|${task}`, !wasCompleted, wasCompleted,
+        completed => setExamTaskCompleted(examId, task, completed));
+      if (!result?.error) return;
+
+      console.error("Kunne ikke lagre eksamensfremdrift:", result.error);
+      // Bare denne oppgaven går tilbake til det som er lagret, og bare hvis eksamenen fortsatt vises.
+      const current = progressForExam(loadedRef.current, examId);
+      if (!current) return;
+      if (current.has(task) !== result.saved) applyCompleted(examId, toggleCompletedTask(current, task));
+      setErrorMessage("Kunne ikke lagre fremdriften. Prøv igjen.");
     },
-    [examId, applyCompleted],
+    [examId, applyCompleted, write],
   );
 
   const currentProgress = progressForExam(loaded, examId);

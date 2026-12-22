@@ -11,7 +11,8 @@ import { NoteMenu } from "../NoteMenu/NoteMenu";
 type FolderNoteCardProps = {
   note: NoteMetadata;
   subjectId: string;
-  progress: Progress;
+  /** Left out while progress loads, or when it could not be loaded. */
+  progress?: Progress;
   onNoteChanged?: (change: NoteChange) => void;
 };
 
@@ -37,7 +38,7 @@ export const FolderNoteCard = ({
             <span className="folder-note-description">{note.description}</span>
           )}
 
-          <span className="folder-note-progress">
+          {progress && <span className="folder-note-progress">
             <span
               className={
                 progress.completed
@@ -53,7 +54,7 @@ export const FolderNoteCard = ({
             <span className="folder-note-rating">
               <RatingStars value={progress.rating} total={5} />
             </span>
-          </span>
+          </span>}
         </span>
       </Link>
 

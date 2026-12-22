@@ -1,5 +1,7 @@
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
+import { Alert } from "../../../components/ui/Alert/Alert";
 import "./PdfsPage.css";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -52,11 +54,13 @@ export const PdfsPage = () => {
   // Lecture PDFs by id, with their number, topic and place in the lecture order.
   const [lectures, setLectures] = useState<Map<string, { index: number; number: string; title?: string }>>(new Map());
 
-  const { isFavorite, toggleFavorite, isLoadingFavorites } = useFavorites();
+  const { isFavorite, toggleFavorite, isLoadingFavorites, favoritesFailed, favoriteSaveFailed } = useFavorites();
 
-  const { getProgress, isLoadingProgress } = useProgress();
+  const { getProgress, isLoadingProgress, progressFailed, reloadProgress } = useProgress();
 
   useEffect(() => {
+    let cancelled = false;
+
     const loadPdfs = async () => {
       if (!subjectId) {
         setPdfs([]);
@@ -69,16 +73,17 @@ export const PdfsPage = () => {
 
       try {
         const loadedPdfs = await getPdfsBySubject(subjectId);
-        setPdfs(loadedPdfs);
+        if (!cancelled) setPdfs(loadedPdfs);
       } catch (error) {
         console.error("Kunne ikke hente PDF-er:", error);
-        setPdfError("Kunne ikke hente PDF-ene.");
+        if (!cancelled) setPdfError("Kunne ikke hente PDF-ene.");
       } finally {
-        setIsLoadingPdfs(false);
+        if (!cancelled) setIsLoadingPdfs(false);
       }
     };
 
-    loadPdfs();
+    void loadPdfs();
+    return () => { cancelled = true; };
   }, [subjectId]);
 
   useEffect(() => {
@@ -142,11 +147,13 @@ export const PdfsPage = () => {
               <h3>{pdf.title}</h3>
             )}
 
-            <div className="pdf-progress-preview">
-              <span>{completed ? "✓ Lest" : "Ikke lest"}</span>
+            {!isLoadingProgress && !progressFailed && (
+              <div className="pdf-progress-preview">
+                <span>{completed ? "✓ Lest" : "Ikke lest"}</span>
 
-              <RatingStars value={rating} className="pdf-rating" />
-            </div>
+                <RatingStars value={rating} className="pdf-rating" />
+              </div>
+            )}
           </div>
         </Link>
 
@@ -160,7 +167,7 @@ export const PdfsPage = () => {
               ? "Fjern fra favoritter"
               : "Legg til i favoritter"
           }
-          disabled={isLoadingFavorites}
+          disabled={isLoadingFavorites || favoritesFailed}
           onClick={() =>
             toggleFavorite({
               id: favoriteId,
@@ -192,6 +199,10 @@ export const PdfsPage = () => {
       {(isLoadingProgress || isLoadingPdfs) && <LoadingPlaceholder label="Laster PDF-er..." />}
 
       {pdfError && <p>{pdfError}</p>}
+
+      {progressFailed && <ProgressLoadError onRetry={reloadProgress} />}
+
+      {favoriteSaveFailed && <Alert>Kunne ikke lagre favoritten. Prøv igjen.</Alert>}
 
       {!isLoadingPdfs && !pdfError && pdfs.length === 0 && (
         <p>Ingen PDF-er er lagt til ennå.</p>

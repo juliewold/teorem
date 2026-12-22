@@ -105,7 +105,8 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const hasPensum = curriculumVisible && (pensum.loading || pensum.error || pensum.groups.length > 0);
   const hasResources = resources.length > 0 || later.length > 0;
   const progressData = resourceProgress.subjectProgress;
-  const progressReady = signedIn && !resourceProgress.isLoading && !resourceProgress.errorMessage && progressData.total > 0;
+  const progressKnown = signedIn && !resourceProgress.isLoading && !resourceProgress.errorMessage;
+  const progressReady = progressKnown && progressData.total > 0;
 
   // The header action. The browser's resume point wins. Without one, saved progress continues the pensum
   // at the first unreviewed item. Only a reader with no progress at all is told to start.
@@ -168,8 +169,8 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
       {ready && <div className={`subject-overview-body${hasPensum && hasResources ? " is-split" : ""}`}>
         {hasPensum && <SubjectPensum groups={pensum.groups} loading={pensum.loading} error={pensum.error}
           all={pensum.allPath === "forelesninger" ? undefined : { href: pensum.allPath, label: "Alle temaer" }}
-          link={link} reviewed={pensum.trackable ? reviewed.completed : undefined}
-          topicProgress={signedIn ? topicMap(progressData.topicProgress) : undefined} />}
+          link={link} reviewed={pensum.trackable && reviewed.isKnown ? reviewed.completed : undefined}
+          topicProgress={progressKnown ? topicMap(progressData.topicProgress) : undefined} />}
 
         {hasResources && <aside className="subject-resources" id="ressurser" aria-labelledby="subject-resources-title">
           <h2 id="subject-resources-title">Læringsressurser</h2>

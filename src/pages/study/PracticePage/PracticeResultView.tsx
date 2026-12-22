@@ -3,9 +3,11 @@ import { ChevronRight, RotateCcw, CheckCircle2, XCircle, ChevronDown } from "luc
 import { MathText } from "../../../components/common/MathText/MathText";
 import type { PracticeQuestion } from "../../../subjects/practiceQuestions";
 import type { StoredPracticeAnswer } from "../../../services/practice/practiceStorage";
-import type { SetStateAction } from "react";
+import type { ReactNode, SetStateAction } from "react";
 
 export type PracticeResultViewProps = {
+  /** Tells the reader if something could not be saved. */
+  saveStatus: ReactNode;
   sessionQuestions: PracticeQuestion[];
   correctAnswers: number;
   completedAnswers: StoredPracticeAnswer[];
@@ -16,6 +18,7 @@ export type PracticeResultViewProps = {
 };
 
 export function PracticeResultView({
+  saveStatus,
   sessionQuestions,
   correctAnswers,
   completedAnswers,
@@ -82,6 +85,7 @@ export function PracticeResultView({
 
   return (
     <main className="practice-page site-container">
+      {saveStatus}
 
       <section className="result-section">
         <div className="result-heading">

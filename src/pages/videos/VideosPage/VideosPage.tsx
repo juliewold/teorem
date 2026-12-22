@@ -66,6 +66,8 @@ export const VideosPage = () => {
   };
 
   useEffect(() => {
+    let cancelled = false;
+
     const loadVideos = async () => {
       if (!subjectId) {
         setVideos([]);
@@ -79,16 +81,17 @@ export const VideosPage = () => {
       try {
         const loadedVideos = await getVideosBySubject(subjectId);
 
-        setVideos(loadedVideos);
+        if (!cancelled) setVideos(loadedVideos);
       } catch (error) {
         console.error("Kunne ikke hente videoer:", error);
-        setErrorMessage("Kunne ikke hente videoene.");
+        if (!cancelled) setErrorMessage("Kunne ikke hente videoene.");
       } finally {
-        setIsLoadingVideos(false);
+        if (!cancelled) setIsLoadingVideos(false);
       }
     };
 
-    loadVideos();
+    void loadVideos();
+    return () => { cancelled = true; };
   }, [subjectId]);
 
   const groupedVideos = useMemo<TopicGroup[]>(() => {

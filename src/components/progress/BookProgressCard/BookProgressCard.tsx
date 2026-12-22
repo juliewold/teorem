@@ -2,6 +2,7 @@ import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlace
 import { Link } from "react-router-dom";
 
 import { useBookProgress } from "../../../hooks/useBookProgress";
+import { ProgressLoadError } from "../ProgressLoadError/ProgressLoadError";
 import type { DatabaseBook } from "../../../services/study/booksService";
 
 type BookProgressCardProps = {
@@ -13,7 +14,7 @@ export const BookProgressCard = ({
   book,
   subjectId,
 }: BookProgressCardProps) => {
-  const { checkedPages, isLoading } = useBookProgress(book.slug);
+  const { checkedPages, isLoading, loadFailed, reload } = useBookProgress(book.slug);
 
   const totalPages = book.chapters.reduce(
     (total, chapter) => total + (chapter.endPage - chapter.startPage + 1),
@@ -33,6 +34,15 @@ export const BookProgressCard = ({
     return (
       <section className="book-progress-card">
         <LoadingPlaceholder label="Laster bokfremdrift..." />
+      </section>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <section className="book-progress-card">
+        <h2>{book.title}</h2>
+        <ProgressLoadError onRetry={reload}>Kunne ikke hente bokfremdriften.</ProgressLoadError>
       </section>
     );
   }

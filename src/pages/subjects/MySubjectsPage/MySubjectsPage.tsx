@@ -92,6 +92,7 @@ function PersonalSubjectCard({ saved, canOpen, unavailable }: { saved: SemesterS
     <SubjectCard id={saved.subjectId} code={code} name={name} color={subject?.color} icon={subject?.icon}
       to={to} isEmpty={!canOpen} emptyText={!canOpen && unavailable ? "Under utvikling" : undefined}
       footer={canOpen ? <div className="personal-subject-progress">
+        {errorMessage && <span>Kunne ikke hente fremdriften</span>}
         {!isLoading && !errorMessage && <>
           <span>Fremdrift <strong>{subjectProgress.progress} %</strong></span>
           <progress max={100} value={subjectProgress.progress} aria-label={`Fremdrift i ${code}`} />
