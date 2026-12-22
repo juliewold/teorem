@@ -73,7 +73,7 @@
   padding: 1rem 1.25rem;
   overflow-x: auto;
 
-  border: 1px solid rgba(155, 110, 232, 0.16);
+  border: 1px solid var(--theme-border, rgba(155, 110, 232, 0.16));
   border-radius: 12px;
 
   background: var(--app-surface-raised);
@@ -102,3 +102,14 @@
 .math-dialog-content textarea { font-family: "SFMono-Regular", Consolas, monospace; font-size: .95rem; }
 .math-preview { justify-content: flex-start; }
 .math-preview > .katex-display { margin: 0 auto; }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .math-preview {
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .math-symbol-button:hover {
+  background: var(--app-surface-hover);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
+}

@@ -25,7 +25,7 @@
   align-items: center;
   gap: 12px;
   margin-top: 8px;
-  color: var(--app-accent-bright);
+  color: var(--theme-muted, var(--app-accent-bright));
   font-weight: 600;
 }
 
@@ -50,4 +50,34 @@
 
     font-size: 0.9rem;
   }
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .note-card {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .note-card p {
+  color: var(--app-muted);
+}
+
+[data-theme="dark"] .note-card-wrapper {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .notes-subtopic .note-card {
+  background: var(--app-surface-raised);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .note-card:hover {
+  background: var(--app-surface-hover);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
 }

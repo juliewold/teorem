@@ -127,3 +127,8 @@
     align-items: flex-start;
   }
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .profile-card p {
+  color: var(--app-muted);
+}

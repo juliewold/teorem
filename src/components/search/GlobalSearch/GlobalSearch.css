@@ -60,7 +60,7 @@
   height: 34px;
   place-items: center;
   border-radius: 10px;
-  background: var(--theme-surface-raised, #eee8ff);
+  background: var(--theme-soft, #eee8ff);
   font-size: 17px;
 }
 
@@ -96,9 +96,14 @@
   display: -webkit-box;
   margin-top: 5px;
   overflow: hidden;
-  color: var(--theme-text, #51495e);
+  color: var(--theme-muted, #51495e);
   font-size: 13px;
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] :is(.search-results, .search-result) {
+  color: var(--app-text);
 }

@@ -67,7 +67,7 @@
   margin: 42px auto 0;
   padding: 46px;
 
-  border: 1px solid rgba(139, 92, 246, 0.1);
+  border: 1px solid var(--theme-border, rgba(139, 92, 246, 0.1));
   border-radius: 30px;
 
   cursor: pointer;
@@ -827,4 +827,9 @@ main.flashcard-practice-page {
   .flashcard-practice-screen .flashcard-explanation-text {
     font-size: 15px;
   }
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .flashcard-learning-aid-panel {
+  background: var(--app-surface);
 }

@@ -74,3 +74,8 @@
     width: 100%;
   }
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .pdf-learning-panel {
+  background: var(--app-surface);
+}

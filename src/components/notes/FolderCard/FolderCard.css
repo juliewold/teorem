@@ -176,7 +176,7 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
   padding: 12px 14px;
   border-radius: 12px;
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #655b6c);
+  color: var(--theme-text, #655b6c);
   font-size: 0.92rem;
   line-height: 1.5;
 }
@@ -192,4 +192,31 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
   .folder-delete-text {
     font-size: 0.9rem;
   }
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .folder-card p {
+  color: var(--app-muted);
+}
+
+[data-theme="dark"] .folder-card-menu {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .folder-delete-info {
+  border-color: var(--app-border);
+}
+
+[data-theme="dark"] :is(.folder-card:hover, .folder-card-menu button:hover) {
+  background: var(--app-surface-hover);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .folder-card-menu button {
+  background: var(--app-surface-raised);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
 }

@@ -11,7 +11,7 @@
   border: 1px solid var(--theme-border, #e4d8fb);
   border-radius: 16px;
 
-  background: var(--app-surface-raised);
+  background: var(--theme-surface, var(--app-surface-raised));
 }
 
 .subject-knowledge-base > div {
@@ -69,4 +69,9 @@
   .subject-knowledge-base > p {
     padding-top: 14px;
   }
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .subject-knowledge-base {
+  color: var(--app-text);
 }

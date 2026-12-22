@@ -384,7 +384,7 @@
 }
 
 .calendar-day-outside {
-  background: var(--theme-surface-raised, #fcfbfd);
+  background: var(--theme-surface, #fcfbfd);
 }
 
 .calendar-day-outside .calendar-day-number {
@@ -1079,4 +1079,20 @@
     font-size: 0.6rem;
     line-height: 1.1;
   }
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .calendar-day {
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .calendar-day-header {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .calendar-week-day-number-today {
+  color: white;
 }

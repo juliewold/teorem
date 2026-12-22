@@ -111,3 +111,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .exam-progress-card {
+  background: var(--app-surface);
+}
