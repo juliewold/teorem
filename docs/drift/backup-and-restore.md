@@ -8,6 +8,7 @@ Hele Teorem kopieres til én kryptert fil på Mac-en. Filen inneholder alt som t
 | --- | --- | --- |
 | Databasen: kontoer, passord-hasher, fremdrift, notater, begreper | Ja, hver natt, 7 dager tilbake | Ja |
 | Tilgangsregler, funksjoner og triggere | Ja | Ja, også de som ligger på `auth` og `storage` |
+| Migrasjonshistorikken: hvilke migrasjoner som er kjørt | Ja | Ja, i `history-schema.sql` og `history-data.sql` |
 | Filene i `pdfs` og `note-images` | **Nei.** Bare filnavnene ligger i databasen | Ja |
 | Innholdslageret `~/Teorem-innhold` | Nei | Ja, med full Git-historikk |
 | Koden | Nei, men den ligger på GitHub | Ja, med full Git-historikk |
@@ -25,7 +26,7 @@ python3 scripts/backup/teorem_backup.py backup
 
 Det tar omtrent to minutter. Produksjon blir bare lest. Kommandoen skriver rett inn i en kryptert fil (AES-256), så det blir aldri liggende en lesbar kopi på disken. Den kontrollerer deretter
 
-- at hver tabell har like mange rader som databasen
+- at hver tabell har like mange rader som databasen, og at ingen tabell med rader er utelatt. Unntaket er tabellene Supabase sine egne tjenester fyller selv
 - at hver fil i Storage finnes, har riktig størrelse og riktig sjekksum (MD5 fra Storage)
 - at begge Git-lagrene kan leses, og at alt er lagret i Git
 
@@ -96,7 +97,8 @@ Kontoer som ble slettet etter at kopien ble tatt, kommer tilbake ved en gjenoppr
 
 1. Opprett et prosjekt i samme region (Stockholm) med samme hovedversjon av Postgres.
 2. Kjør disse filene i **én** transaksjon, i denne rekkefølgen. `restore_test.py` gjør det samme:
-   `roles.sql`, [`before_restore.sql`](../../scripts/backup/before_restore.sql), `schema.sql`, `set session_replication_role = replica`, `data.sql`, `set session_replication_role = origin`, `set search_path = public` og `managed.sql`.
+   `roles.sql`, [`before_restore.sql`](../../scripts/backup/before_restore.sql), `schema.sql`, `set session_replication_role = replica`, `data.sql`, `set session_replication_role = origin`, `set search_path = public`, `managed.sql`, `history-schema.sql` og `history-data.sql`.
+   Mangler de to siste, er kopien tatt før historikken ble registrert i produksjon. Kjør da `supabase migration repair 20261222000000 --status applied --remote=<ref for det nye prosjektet>` etterpå. Ellers tror Supabase CLI at ingen migrasjoner er kjørt.
    **Hopp aldri over `before_restore.sql`.** Nye prosjekter gir uinnloggede brukere rettigheter automatisk, og systemet blir da mer åpent enn originalen.
 3. Last opp filene fra `storage/` med innholdstypen og cache-tiden i `objects.json`. Radene finnes allerede, så opplastingen må tillate overskriving.
 4. Kjør [`new_project_address.sql`](../../scripts/backup/new_project_address.sql). Eldre notater inneholder adressen til det gamle prosjektet, og bildene vises ikke uten dette steget.
