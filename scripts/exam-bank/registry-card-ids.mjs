@@ -32,7 +32,6 @@ try {
     define: {
       "import.meta.env.VITE_SUPABASE_URL": JSON.stringify("https://example.invalid"),
       "import.meta.env.VITE_SUPABASE_ANON_KEY": JSON.stringify("placeholder"),
-      "import.meta.env.VITE_API_URL": JSON.stringify("https://example.invalid"),
     },
     build: {
       ssr: entry,
