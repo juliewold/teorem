@@ -53,7 +53,9 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
 
 ## Teknisk gjeld
 
-- **Ikke typet.** Filene har `// @ts-nocheck`. Fjern det fil for fil når en forelesning typesettes.
+- **Typer.** De felles hjelpekomponentene (`lectures/shared/felles-*` og `exams/felles-eksamen.tsx`) er typesjekket.
+  Typene for steg, figurer og kodelinjer ligger i `felles-typer.ts`. Bruk dem i nye simuleringer.
+  Selve forelesningsfilene har fortsatt `// @ts-nocheck`. Fjern det fil for fil når en forelesning typesettes.
 - **Store filer.** `shared/felles-simuleringer-clrs.tsx` og flere forelesninger er over 1000 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.
