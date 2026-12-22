@@ -4,6 +4,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import "./AllFlashcardsPage.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { subjects } from "../../../subjects/registry";
 import {
   getFlashcardsBySubject,
@@ -110,7 +111,7 @@ export const AllFlashcardsPage = () => {
 
               <Link
                 to={`/fag/${subject.id}/flashcards`}
-                className="deck-button"
+                className={buttonClass("primary", undefined, "deck-button")}
               >
                 Start
               </Link>
