@@ -1,7 +1,7 @@
 // Oppgavene som sendes når en simulering startes. Bankoppgaver rettes bare automatisk når de har ett riktig svar.
 // Oppgaver med flere riktige svar tas ut av simuleringen, og startdialogen sier fra om det.
 // PDF-eksamener får oppgavene fra databasen på serveren, så de har ingen liste her.
-import { bankTaskGrading, getBankSetCards } from "../../../data/tdt4120-forelesninger/eksamen/examSetAccess";
+import { bankTaskGrading, getBankSetCards } from "../../../subjects/tdt4120/exams/examSetAccess";
 import type { StartTask } from "../../../services/exams/examAttemptsService";
 
 export function simulationTasksFor(examRef: string): { tasks: StartTask[]; excluded: number } {

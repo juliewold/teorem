@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { RuntimeDerivation, Maa, Fordyp } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { NodeVerdier, TabellBoks, rt8 as rt } from "./lec8-farger";
 import "./lec8.css";
 import { Graph, SimBFS, SimPrintPath, SimDFS, SimTopo, SimSCC, SimSCCFeil, SimH9, TreKoer, EDGE, EX_V, EX_ADJ, EX_POS, EX_EDGES } from "./lec8-slide-sim";

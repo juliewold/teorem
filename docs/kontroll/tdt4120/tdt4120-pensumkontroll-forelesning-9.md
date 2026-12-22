@@ -42,7 +42,7 @@ Alle målene står med «Forstå». Kjøretider og korrekthet står i sammenlegg
 
 ## Eksamens- og øvingskort
 
-Kortfilen er `src/data/tdt4120-forelesninger/eksamen/lec9-kort.tsx`, registrert i `registry.ts`.
+Kortfilen er `src/subjects/tdt4120/exams/lec9-kort.tsx`, registrert i `registry.ts`.
 
 - **Flyttet fra forelesning 7:** `e24d-12` (tema 2, med figur 2 fra oppgaven), `e24a-2` og `e23d-10` (tema 6).
 - **Flyttet fra `ekstra-eksamenskort.tsx`:** `e25d-7` (tema 3) og `e26a-16` (tema 5).

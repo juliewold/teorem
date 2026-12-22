@@ -1,6 +1,6 @@
 import type { ChangeEvent, ReactNode } from "react";
 import { rt, colorPseudo } from "../../../data/tdt4120-forelesninger/shared/felles-komponenter";
-import type { ExamCardEntry } from "../examBank/examBankData";
+import type { ExamCardEntry } from "../../../services/exams/examBank/examBankModel";
 import { choiceLetter } from "./examAttemptModel";
 
 // Innholdsfeltene i Eksamensbanken-kortene. Fasit og løsningsforslag hentes aldri inn i simuleringen.

@@ -1,7 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_23A, SRC_26A } from "./lec1-eksamenskort";
-import { MK } from "../forelesning-03/lec3-splitt-og-hersk-farger";
+import { MK } from "../../../data/tdt4120-forelesninger/forelesning-03/lec3-splitt-og-hersk-farger";
 import { SRC_22D, SRC_23D, SRC_24D, SRC_25D, SRC_O3 } from "./eksamenKilder";
 
 // 2017 desember: oppgavetekst og løsning er lest fra PDF-ene. Lenken til oppgaven mangler, fordi den ikke er i Drive-listen.

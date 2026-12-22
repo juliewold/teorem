@@ -1,6 +1,6 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { isOrdinaryExamCard } from "../../../components/exams/examBank/examBankData";
+import { isOrdinaryExamCard } from "../../../services/exams/examBank/examBankModel";
 import { LVL } from "./levels";
 import { kjoretidRader, VARIABLER } from "./kjoretid";
 import { HV } from "./hvordan";
@@ -38,7 +38,7 @@ import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
 import { SimDecode } from "../forelesning-07/lec7-decode";
 import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAS_SHORT, N13_VERIFY_LONG, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { colorPseudo, rt } from "../shared/felles-komponenter";
-import { ExamCard } from "../shared/felles-eksamen";
+import { ExamCard } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { FL_BASE } from "../routes";
 import { getExamCards } from "../registry";
 

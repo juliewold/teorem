@@ -4,7 +4,7 @@
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { RuntimeDerivation, TemaPlan, Why, rt } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { StaticArr, VizLegend, insertionSteps } from "../shared/felles-algoritmevisualisering";
 import { SimInsertion } from "./lec1-insertion-sim";
 import { FL_BASE } from "../routes";

@@ -5,7 +5,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { ExamSimulationView } from "../../../components/exams/examSimulation/ExamSimulationView";
 import { AttemptResults } from "../../../components/exams/examSimulation/AttemptResults";
 import type { QuestionCard } from "../../../components/exams/examSimulation/AttemptQuestion";
-import { getBankCard } from "../../../data/tdt4120-forelesninger/eksamen/examSetAccess";
+import { getBankCard } from "../../../subjects/tdt4120/exams/examSetAccess";
 import {
   getExamAttempt,
   type AttemptTask,

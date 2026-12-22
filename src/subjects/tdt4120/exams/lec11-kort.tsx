@@ -3,7 +3,7 @@
 // Oppgavetekstene er originale fra eksamen og øvingen. Fasiten er kontrollert mot løsningsforslagene (losn).
 // Svaralternativene er laget for kortene der oppgaven er fritekst eller bare har en celle som spørsmål,
 // og er merket «ownOptions». Kortet e24a-15 er flyttet hit fra ekstra-eksamenskort.tsx.
-import { OppgFigD2Pi16, OppgFigD3Pi17, OppgFigT3 } from "../forelesning-11/lec11-oppgavefigurer";
+import { OppgFigD2Pi16, OppgFigD3Pi17, OppgFigT3 } from "../../../data/tdt4120-forelesninger/forelesning-11/lec11-oppgavefigurer";
 import { SRC_18A } from "./eksamenKilder";
 
 const SRC_16D = { oppg: "2016.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2016.des.tdt4120.losn.no.pdf" };

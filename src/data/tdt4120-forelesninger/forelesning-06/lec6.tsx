@@ -4,7 +4,7 @@
 // Temaene 6 og 7 er øving 6 og eksamensrepetisjon. Standarden: docs/standarder/tdt4120-pedagogisk-standard.md.
 // Pensumkontroll: docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-6.md. Læringsmål F1–F9 og Z1–Z10 (pensumheftet s. 8).
 import { rt } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
 import { TrappFire } from "./lec6-intro";

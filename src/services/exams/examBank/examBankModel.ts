@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { countFlashcardLevels } from "../../../services/study/flashcardProgressStats";
-import type { FlashcardLevel } from "../../../services/study/flashcardProgressService";
+import { countFlashcardLevels } from "../../study/flashcardProgressStats";
+import type { FlashcardLevel } from "../../study/flashcardProgressService";
 
 export type ExamBankCard = {
   id: string;

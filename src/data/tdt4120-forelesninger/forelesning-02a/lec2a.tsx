@@ -2,7 +2,7 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { medNotasjon } from "../shared/felles-tekst";
 import { StaticArr } from "../shared/felles-algoritmevisualisering";
 import { DirectFig, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV } from "./lec2a-sim";

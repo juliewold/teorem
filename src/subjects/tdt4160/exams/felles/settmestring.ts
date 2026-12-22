@@ -1,4 +1,4 @@
-import { countExamLevels, type ExamBankCard, type ExamCardEntry } from "../../../../components/exams/examBank/examBankData";
+import { countExamLevels, type ExamBankCard, type ExamCardEntry } from "../../../../services/exams/examBank/examBankModel";
 import { useExamBankProgress } from "../../../../components/exams/examBank/examBankContext";
 import { BANK_IDS } from "./bankliste";
 import type { EksamensSett } from "./kort";
