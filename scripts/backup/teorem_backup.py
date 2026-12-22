@@ -18,6 +18,10 @@ HOME = Path(os.environ.get("TEOREM_BACKUP_HOME", Path.home() / ".teorem-backup")
 SETTINGS = HOME / "settings.json"
 KEYCHAIN_ITEM = "teorem-backup"
 BUCKETS = ("pdfs", "note-images")
+# Which migrations have run. The CLI leaves this table out of the ordinary export, so it gets its own files.
+HISTORY = "supabase_migrations"
+# Supabase's own services create and fill these. They are the only tables that may be left out without a warning.
+SERVICE_TABLES = {"auth.schema_migrations", "storage.migrations", "supabase_functions.migrations"}
 WARN_DAYS = 8
 KEEP_DAYS = 35  # the privacy notice describes this limit; it applies only to copies made by this tool
 MULTIPART_MB = (5, 6, 8, 10, 15, 16, 32, 50, 64)
@@ -178,8 +182,12 @@ def export_database(remote, folder, problems):
     (folder / "managed.sql").write_text("\n".join(r["ddl"] for r in remote.query(MANAGED)) + "\n")
     after = {r["tab"]: int(r["rows"]) for r in remote.query(ROW_COUNTS)}
     exported = {t: len(rows) for t, rows in copy_blocks(folder / "data.sql").items()}
+    if any(t.startswith(f"{HISTORY}.") for t in after):
+        for name, flags in (("history-schema", []), ("history-data", ["--data-only", "--use-copy"])):
+            remote.cli("db", "dump", "--schema", HISTORY, *flags, "--file", folder / f"{name}.sql")
+        exported.update({t: len(rows) for t, rows in copy_blocks(folder / "history-data.sql").items()})
     drop_empty_blocks(folder / "data.sql")
-    if {t: len(rows) for t, rows in copy_blocks(folder / "data.sql").items()} != {t: n for t, n in exported.items() if n}:
+    if {t: len(rows) for t, rows in copy_blocks(folder / "data.sql").items()} != {t: n for t, n in exported.items() if n and not t.startswith(f"{HISTORY}.")}:
         problems.append("data.sql ble endret under klargjøringen")
     skipped = {t: n for t, n in after.items() if t not in exported}
     for table, rows in exported.items():
@@ -187,7 +195,7 @@ def export_database(remote, folder, problems):
         if not low <= rows <= high:
             problems.append(f"{table}: {rows} rader i kopien, {high} i databasen")
     for table, rows in skipped.items():
-        if rows and not table.endswith("migrations"):
+        if rows and table not in SERVICE_TABLES:
             problems.append(f"{table}: {rows} rader er ikke med i kopien")
     (folder / "row-counts.json").write_text(json.dumps({"exported": exported, "not_exported": skipped}, indent=1))
     return exported
