@@ -19,3 +19,35 @@
   top: 0.9rem;
   right: 0.9rem;
 }
+
+.note-progress-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  color: var(--app-accent-bright);
+  font-weight: 600;
+}
+
+.note-card-wrapper {
+  position: relative;
+}
+
+.note-card-wrapper .note-card {
+  display: block;
+  height: 100%;
+  padding-right: 72px;
+}
+
+@media (max-width: 650px) {
+  .note-card-wrapper .note-card {
+    padding-right: 58px;
+  }
+
+  .note-progress-preview {
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-size: 0.9rem;
+  }
+}

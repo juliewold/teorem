@@ -1,14 +1,14 @@
 /* Dark rules for older components that use literal light colours. New components need nothing here: they use tokens.
    Remove a selector when its component has moved to --app-* tokens. */
 [data-theme="dark"] :is(h1,h2,h3,h4,h5,h6) { color: var(--app-text); }
-[data-theme="dark"] :is(.page-description,.subject-description,.semester-subject-item h3,.search-description,.search-snippet,.search-message,.note-description,.read-only-note-content,.ProseMirror) { color: var(--app-muted); }
+[data-theme="dark"] :is(.page-description,.subject-description,.semester-subject-item h3,.search-description,.search-snippet,.search-message,.note-description) { color: var(--app-muted); }
 [data-theme="dark"] :is(.semester-subject-item,.subject-card,.subject-feature-card,.subject-knowledge-base,.note-card,.folder-card,.pdf-card,.video-card,.flashcard,.settings-card,.profile-card,.auth-card,.search-results,.calendar-card,.note-editor-toolbar,.note-outline,.note-reading-tools) {
   background: var(--app-surface); border-color: var(--app-border); color: var(--app-text);
 }
 [data-theme="dark"] :is(input,textarea,select) { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
-[data-theme="dark"] :is(.search-title,.read-only-note-content,.ProseMirror) { color: var(--app-text); }
+html[data-theme="dark"] :is(.search-title,.read-only-note-content,.ProseMirror) { color: var(--app-text); }
 [data-theme="dark"] :is(.search-icon,.search-result:hover,.subject-progress-bar,.resource-progress--compact,.note-outline-link:hover){ background: var(--app-soft); }
-[data-theme="dark"] :is(.page-label,.back-link) { color: var(--app-accent); }
+html[data-theme="dark"] :is(.page-label,.back-link) { color: var(--app-accent); }
 [data-theme="dark"] .read-only-note-content :is(blockquote,pre,th,td) { background: var(--app-surface); border-color: var(--app-border); color: var(--app-text); }
 [data-theme="dark"] .search-result { color: var(--app-text); }
 [data-theme="dark"] .semester-subject-purple .semester-subject-code { color: #c4a0ff; }

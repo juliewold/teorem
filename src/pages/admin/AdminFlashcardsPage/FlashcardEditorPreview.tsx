@@ -1,4 +1,3 @@
-import "../../flashcards/FlashcardsPage/FlashcardsPage.css";
 import "../../../components/flashcards/FlashcardPractice/FlashcardPractice.css";
 import "../../../components/flashcards/FlashcardExplanation/FlashcardExplanation.css";
 import "./FlashcardEditorPreview.css";

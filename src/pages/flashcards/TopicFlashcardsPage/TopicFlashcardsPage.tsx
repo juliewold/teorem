@@ -1,5 +1,4 @@
 import { Alert } from "../../../components/ui/Alert/Alert";
-import "../FlashcardsPage/FlashcardsPage.css";
 import "./TopicFlashcardsPage.css";
 
 import { useEffect, useMemo, useState } from "react";

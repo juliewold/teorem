@@ -9,99 +9,6 @@
   line-height: 1.05;
 }
 
-/* AI-kunnskapsbase */
-
-.subject-knowledge-base {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px 32px;
-
-  margin-top: 24px;
-  padding: 18px 20px;
-
-  border: 1px solid var(--theme-border, #e4d8fb);
-  border-radius: 16px;
-
-  background: var(--app-surface-raised);
-}
-
-.subject-knowledge-base > div {
-  flex: 1 1 500px;
-  min-width: 0;
-}
-
-.subject-knowledge-base h2 {
-  margin: 0;
-
-  color: var(--theme-text, #211a32);
-  font-size: 1.2rem;
-  line-height: 1.25;
-}
-
-.subject-knowledge-base > div > p:last-child {
-  max-width: 650px;
-  margin: 6px 0 0;
-
-  color: var(--theme-muted, #6b6475);
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-
-.subject-knowledge-base button {
-  flex-shrink: 0;
-
-  padding: 10px 16px;
-
-  border: none;
-  border-radius: 10px;
-
-  background: #7c3aed;
-  color: #ffffff;
-
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-.subject-knowledge-base button:hover:not(:disabled) {
-  background: #6d28d9;
-}
-
-.subject-knowledge-base button:active:not(:disabled) {
-  transform: translateY(1px);
-}
-
-.subject-knowledge-base button:disabled {
-  cursor: wait;
-  opacity: 0.65;
-}
-
-.subject-knowledge-base button:focus-visible {
-  outline: 2px solid var(--app-accent-bright);
-  outline-offset: 3px;
-}
-
-.subject-knowledge-base > p {
-  flex-basis: 100%;
-
-  margin: 0;
-  padding-top: 12px;
-
-  border-top: 1px solid var(--theme-border, #e9ddfb);
-
-  color: var(--theme-muted, #625b6f);
-  font-size: 0.84rem;
-  line-height: 1.5;
-}
-
 /* Progresjon */
 
 .subject-progress-card {
@@ -345,29 +252,6 @@
 }
 
 @media (max-width: 600px) {
-  .subject-knowledge-base {
-    align-items: stretch;
-    gap: 16px;
-
-    margin-top: 20px;
-    padding: 16px;
-  }
-
-  .subject-knowledge-base > div {
-    flex-basis: 100%;
-  }
-
-  .subject-knowledge-base h2 {
-    font-size: 1.1rem;
-  }
-
-  .subject-knowledge-base button {
-    width: 100%;
-  }
-
-  .subject-knowledge-base > p {
-    padding-top: 14px;
-  }
 
   .subject-progress-card {
     margin-top: 20px;

@@ -2,7 +2,6 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { sortNotes } from "../../../services/notes/noteOrder";
 import { SortableNotes } from "../../../components/notes/SortableNotes/SortableNotes";
 import "./FolderPage.css";
-import "../NotesPage/NotesPage.css";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FolderPlus, Plus } from "lucide-react";
