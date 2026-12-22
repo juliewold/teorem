@@ -3,6 +3,7 @@ import type { User } from "@supabase/supabase-js";
 
 import { COURSE_CONTENT_EDITABLE } from "../../config/courseContentEditing";
 import { supabase } from "../../lib/supabase";
+import { getUserRole } from "../../services/account/profileService";
 import { AuthContext } from "./AuthContext";
 import type { UserRole } from "./types";
 
@@ -41,13 +42,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
           const loadRole = async () => {
             let nextRole: UserRole = "user";
             try {
-              const { data, error } = await supabase
-                .from("profiles")
-                .select("role")
-                .eq("id", currentUser.id)
-                .single();
-              if (error) throw error;
-              nextRole = data.role === "admin" ? "admin" : "user";
+              nextRole = await getUserRole(currentUser.id);
             } catch (error) {
               console.error("Kunne ikke hente brukerrolle:", error);
             }

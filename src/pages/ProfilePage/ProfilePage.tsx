@@ -4,12 +4,7 @@ import { LoadingPlaceholder } from "../../components/common/LoadingPlaceholder/L
 import "./ProfilePage.css";
 import { useContext, useEffect, useState, type SyntheticEvent } from "react";
 import { AuthContext } from "../../context/AuthContext/AuthContext";
-import { supabase } from "../../lib/supabase";
-
-type Profile = {
-  username: string;
-  full_name: string;
-};
+import { getProfile, updateProfile } from "../../services/account/profileService";
 
 export const ProfilePage = () => {
   const { user, isAdmin } = useContext(AuthContext);
@@ -29,20 +24,10 @@ export const ProfilePage = () => {
       }
 
       try {
-        const { data, error } = await supabase
-          .from("profiles")
-          .select("username, full_name")
-          .eq("id", user.id)
-          .single();
+        const profile = await getProfile(user.id);
 
-        if (error) {
-          throw error;
-        }
-
-        const profile = data as Profile;
-
-        setUsername(profile.username ?? "");
-        setFullName(profile.full_name ?? "");
+        setUsername(profile.username);
+        setFullName(profile.fullName);
       } catch (error) {
         console.error("Kunne ikke hente profil:", error);
         setErrorMessage("Kunne ikke hente profilen.");
@@ -68,17 +53,7 @@ export const ProfilePage = () => {
     const normalizedUsername = username.trim().toLowerCase();
 
     try {
-      const { error } = await supabase
-        .from("profiles")
-        .update({
-          username: normalizedUsername,
-          full_name: fullName.trim(),
-        })
-        .eq("id", user.id);
-
-      if (error) {
-        throw error;
-      }
+      await updateProfile(user.id, { username: normalizedUsername, fullName: fullName.trim() });
 
       setUsername(normalizedUsername);
       setSuccessMessage("Profilen ble oppdatert.");
