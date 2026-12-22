@@ -39,7 +39,7 @@
 }
 .fl-root * { box-sizing: border-box; }
 .fl-root { margin: 0; background: var(--bg); color: var(--fg);
-  font: 17px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   padding-block: 0 48px; }
 .fl-root h1, .fl-root h2, .fl-root h3 { line-height: 1.25; text-wrap: balance; }
 .fl-root h1 { font-size: 1.9rem; margin: 0.4em 0 0.2em; }
