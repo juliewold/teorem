@@ -51,6 +51,20 @@ Ny CSS bruker ikke `!important` for å vinne over en annen regel. Gi regelen hø
 Inline-stiler beholdes der verdien er dynamisk eller hører til figuren: koordinater i SVG, farger fra data og
 posisjon som beregnes i nettleseren. Statisk layout i React skrives som klasser i CSS.
 
+## Tekst og formler
+
+| Innhold | Bruk | Format |
+| --- | --- | --- |
+| Tekst med formler | `components/common/MathText/MathText` | `$…$`, `$$…$$`, `\(…\)`, `\[…\]` |
+| Én formel | `components/common/MathText/Latex` | ren LaTeX uten `$` |
+| Flashcards og læringsnotater | `components/common/RichText/RichText` | som `MathText`, pluss `**fet**`, `*kursiv*` og lister. `code` slår på `` `kode` `` |
+| Forelesninger og eksamenskort i TDT4120 | `rt` i `components/lesson/teachingText` | `[[farge:tekst]]`, `{{rolle:verdi}}`, `$…$`, `w_i`, `G^T` |
+| Verdiboks og formel i JSX | `components/lesson/ValueBox` og `TeX` | rollen bestemmer fargen |
+| Pseudokode | `colorPseudo` i `components/lesson/pseudocode` | variabler, nøkkelord og kommentarer får egne klasser |
+
+All LaTeX går gjennom `components/common/MathText/texToHtml`. Ikke kall `katex` direkte andre steder, bortsett fra i
+formeldialogen, som trenger feilmeldingen. `tests/text-rendering.test.mjs` låser formatene og HTML-en de gir.
+
 ## Kontroll ved endring
 
 `tests/design-debt.test.mjs` teller hex-farger utenfor `src/styles/`, andre breakpoints enn standarden, `!important`,
