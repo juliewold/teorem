@@ -15,10 +15,6 @@ export const AdminPage = () => {
           <h2>Administrer fag</h2>
           <p>Publiser og avpubliser fag.</p>
         </Link>
-        <Link to="/admin/kunnskapsbase" className="admin-card">
-          <h2>AI-kunnskapsbase</h2>
-          <p>Generer fagstruktur og begreper fra notater.</p>
-        </Link>
         <Link to="/admin/pdfs" className="admin-card">
           <h2>PDF-er</h2>
           <p>Legg til og administrer PDF-filer.</p>
