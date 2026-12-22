@@ -36,8 +36,8 @@ const mocks = {
   subjects: 'export const subjects = [{id:"s"}];',
   videos: 'export const getVideosBySubject = async () => [{id:"v1", youtubeId:"yt", title:"Video"}];',
   pdfs: 'export const getPdfsBySubject = async () => [{id:"p1", title:"PDF"}];',
-  books: 'export const getBooksBySubject = async () => []; export const getBookBySlug = async () => null;',
-  bookProgress: 'export const useBookProgress = () => ({checkedPages:[],isLoading:false});',
+  books: 'export const getBooksBySubject = async () => { if (globalThis.__planBooks === "offline") throw new Error("offline"); return globalThis.__planBooks; }; export const getBookBySlug = async (_, slug) => globalThis.__planBooks.find(book => book.slug === slug) ?? null;',
+  bookProgress: 'export const getBooksProgress = async () => globalThis.__readPages;',
   progress: 'export const useProgress = () => ({isLoadingProgress:false,getProgress:(id) => ({completed: globalThis.__completedResources.includes(id)})});',
   progressService: 'export const getStudyPlanItems = async () => ["study-topic-plan-item-i"]; export const saveStudyPlanItem = async (...args) => { globalThis.__planOps.push(["saveStudyPlanItem",...args]); };',
   structure: 'export const getTopicsBySubject = async () => [{id:"structure",name:"Topic",sortOrder:0}]; export const getSubtopicsByTopic = async () => [];',
@@ -48,7 +48,7 @@ registerHooks({
     let mock;
     if (specifier === 'react') mock = 'react';
     if (specifier.endsWith('/lib/supabase')) mock = 'client';
-    for (const [suffix, key] of Object.entries({ '/AuthContext/AuthContext':'auth', '/data/subjects':'subjects', '/videosService':'videos', '/pdfsService':'pdfs', '/booksService':'books', '/useBookProgress':'bookProgress', '/useProgress':'progress', '/progressService':'progressService', '/subjectStructureService':'structure', '/studyPlansService':'plans' })) {
+    for (const [suffix, key] of Object.entries({ '/AuthContext/AuthContext':'auth', '/data/subjects':'subjects', '/videosService':'videos', '/pdfsService':'pdfs', '/booksService':'books', '/bookProgressService':'bookProgress', '/useProgress':'progress', '/progressService':'progressService', '/subjectStructureService':'structure', '/studyPlansService':'plans' })) {
       if (specifier.endsWith(suffix)) mock = key;
     }
     if (mock) return {url:`test:plan-${mock}`,shortCircuit:true};
@@ -68,7 +68,7 @@ const { useAdminStudyPlans } = await import('../src/hooks/admin/useAdminStudyPla
 function reset() {
   calls=[];bytes=0;error=null;gate=Promise.resolve();
   globalThis.__planAuth={user:{id:'u'},role:'admin'};
-  globalThis.__planOps=[];
+  globalThis.__planOps=[];globalThis.__planBooks=[];globalThis.__readPages={};
   globalThis.__completedResources=['note-s-database-lecture','video-s-database-yt'];
   globalThis.__planTopics=[{id:'plan',subjectId:'s',title:'Plan',sortOrder:0,structureTopicId:'structure',items:[{id:'i',type:'reading',value:'Read'}],resources:[{resourceType:'note',resourceId:'note1'},{resourceType:'pdf',resourceId:'p1'},{resourceType:'video',resourceId:'v1'}]}];
 }
@@ -175,4 +175,36 @@ test('admin creation, cancellation and deletion preserve study-plan actions', as
     assert.deepEqual(globalThis.__planOps.find(([op])=>op==='delete'),['delete','plan']);
     assert.deepEqual(host.render().studyTopics,[]);
   } finally {globalThis.window=previousWindow;}
+});
+
+const book = (slug, title, startPage, endPage) => ({id:slug,slug,title:slug,chapters:[{id:slug,title,startPage,endPage}]});
+const pages = (from, to) => Array.from({length:to-from+1},(_,i)=>from+i);
+async function planWith(books, readPages, items) {
+  reset();globalThis.__planBooks=books;globalThis.__readPages=readPages;
+  globalThis.__planTopics=[{id:'plan',subjectId:'s',title:'Plan',sortOrder:0,items,resources:[]}];
+  const host=hookHost(()=>useStudyPlan('s'));
+  for (let i=0;i<3;i++) {host.render();await host.flush();}
+  return host.render();
+}
+
+test('a fully read chapter counts in the topic and in the whole plan, in every book of the subject', async () => {
+  const items=['First','Second','Third'].map(value=>({id:value,type:'reading',value}));
+  const plan=await planWith([book('a','First',1,3),book('b','Second',5,6),book('c','Third',1,2)],{a:pages(1,3),b:[5,6,6,99],c:[1]},items);
+  assert.equal(plan.isLoading,false);
+  assert.deepEqual(plan.topics[0].items.map(item=>plan.isStudyItemCompleted(plan.topics[0],item)),[true,true,false]);
+  assert.deepEqual(plan.progressSummary,{completed:2,total:3,percentage:67});
+  assert.deepEqual(plan.getTopicProgress(plan.topics[0]),plan.progressSummary);
+  assert.equal(plan.getBookChapterProgress('Third').progress,50);
+});
+
+test('a chapter is not done until its last page is read, and only reading items follow the book', async () => {
+  const items=[{id:'r',type:'reading',value:'Long'},{id:'i',type:'lecture',value:'Long'}];
+  const plan=await planWith([book('a','Long',1,300)],{a:pages(1,299)},items);
+  assert.equal(plan.getBookChapterProgress('Long').progress,99);
+  assert.deepEqual(plan.progressSummary,{completed:1,total:2,percentage:50}); // The lecture item is saved as done.
+});
+
+test('books that could not be loaded are an error, not unread chapters', async () => {
+  const plan=await planWith('offline',{},[{id:'r',type:'reading',value:'First'}]);
+  assert.equal(plan.progressFailed,true);
 });

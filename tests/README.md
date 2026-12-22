@@ -8,7 +8,7 @@ Kjør alltid med Node 22 og `npm ci` først.
 
 | Kommando | Hva den kontrollerer | I CI |
 | --- | --- | --- |
-| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (88 filer, 934 tester) | Ja |
+| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (89 filer, 939 tester) | Ja |
 | `npm run lint` | ESLint over prosjektet | Ja |
 | `node tests/theme-light-regression.mjs` | Lysetema: CSS-filene mot `tests/theme-light-baseline.json` | Ja |
 | `npx tsc -b` | TypeScript-typer | Ja |
@@ -40,7 +40,7 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 | Eksamen | `exam-*.test.mjs` | — |
 | TDT4160 (forelesninger, ekstraforelesninger, eksamen) | `tdt4160-*.test.mjs` | — |
 | Forelesninger og algoritmebank | `lecture-*.test.mjs`, `algorithm-bank.test.mjs` | — |
-| Fag, navigasjon og forside | `subject-*.test.mjs`, `home-egress.test.mjs`, `global-search.test.mjs` | `subject-structure.html` |
+| Fag, navigasjon og forside | `subject-*.test.mjs`, `unknown-routes.test.mjs`, `home-egress.test.mjs`, `global-search.test.mjs` | `subject-structure.html` |
 | Innhold og publisering | `content-publishing.test.mjs`, `course-content-*.test.mjs`, `topic-introduction-*.test.mjs`, `pensumgjennomgang-structure.test.mjs` | `topic-learning.html`, `curriculum-workspace.html` |
 | Innlogging, konto og lagring | `auth-messages.test.mjs`, `google-sign-in-*.test.mjs`, `oauth-error-redirect.test.mjs`, `register-validation.test.mjs`, `account-*.test.mjs` | `account-deletion.html`, `private-storage.html` |
 | Tilgang i databasen | `tests/security/` (SQL og Python) | — |
