@@ -6,7 +6,7 @@
   min-height: 44px;
   padding: .65rem .85rem;
   border: 1px solid var(--theme-border, #e1d8ee);
-  border-radius: .75rem;
+  border-radius: var(--radius-12);
   background: var(--app-surface);
   color: inherit;
   font: inherit;

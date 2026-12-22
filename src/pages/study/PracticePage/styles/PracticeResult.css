@@ -10,9 +10,9 @@
   background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #eadff5);
-  border-radius: 20px;
+  border-radius: var(--radius-20);
 
-  box-shadow: 0 12px 35px rgba(139, 92, 246, 0.06);
+  box-shadow: var(--app-shadow-card);
 }
 
 .result-heading {
@@ -57,7 +57,7 @@
   background: var(--theme-surface, linear-gradient(135deg, var(--app-surface-raised), var(--app-surface)));
 
   border: 1px solid var(--theme-border, #eadff5);
-  border-radius: 16px;
+  border-radius: var(--radius-16);
 
   text-align: center;
 }
@@ -112,7 +112,7 @@
   background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #eadff5);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 }
 
 .result-topic-card-header {
@@ -155,7 +155,7 @@
   overflow: hidden;
 
   background: var(--app-soft);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .result-topic-progress-fill {
@@ -163,7 +163,7 @@
 
   background: linear-gradient(90deg, #8b5cf6, #c084fc);
 
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 /* -------------------------------------------------- */
@@ -222,7 +222,7 @@
   background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #eadff5);
-  border-radius: 18px;
+  border-radius: var(--radius-16);
 }
 
 .result-question-correct {
@@ -321,7 +321,7 @@
 
   background: var(--app-surface-raised);
 
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 }
 
 .result-answer-grid span {
@@ -379,7 +379,7 @@
   .result-section {
     padding: 1.25rem;
 
-    border-radius: 16px;
+    border-radius: var(--radius-16);
   }
 
   .result-summary-grid {

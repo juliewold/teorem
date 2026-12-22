@@ -42,7 +42,7 @@
   font: inherit;
   font-size: 0.92rem;
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1px solid var(--attempt-border);
   background: var(--attempt-surface);
   color: var(--attempt-text);
@@ -134,7 +134,7 @@
 }
 .attempt-nav-details {
   border: 1px solid var(--attempt-border);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--attempt-surface);
   padding: 0.5rem 0.6rem 0.6rem;
 }
@@ -186,7 +186,7 @@
   min-width: 0;
   padding: 0;
   border: 1px dashed var(--attempt-muted);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
   background: transparent;
   color: var(--attempt-muted);
   font: inherit;
@@ -245,7 +245,7 @@
   height: 20px;
   aspect-ratio: auto;
   font-size: 0.7rem;
-  border-radius: 5px;
+  border-radius: var(--radius-4);
   cursor: default;
 }
 .attempt-pdf-pane {
@@ -256,7 +256,7 @@
   height: calc(100vh - 220px);
   min-height: 480px;
   border: 1px solid var(--attempt-border);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--attempt-surface);
 }
 .attempt-main {
@@ -301,7 +301,7 @@
 .attempt-question {
   background: var(--attempt-surface);
   border: 1px solid var(--attempt-border);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
   padding: 1.1rem 1.25rem 1.25rem;
 }
 .attempt-question-header {
@@ -359,7 +359,7 @@
   gap: 0.6rem;
   padding: 0.6rem 0.8rem;
   border: 1px solid var(--attempt-border);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   cursor: pointer;
   font-size: 1rem;
   line-height: 1.5;
@@ -392,7 +392,7 @@
   min-height: 260px;
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--attempt-border);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--attempt-background);
   color: var(--attempt-text);
   font: inherit;
@@ -466,7 +466,7 @@
   width: 100%;
   aspect-ratio: 1;
   padding: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-8);
   border: 1px solid var(--attempt-border);
   background: var(--attempt-surface);
   color: var(--attempt-text);
@@ -499,7 +499,7 @@
   padding: 1.1rem 1.25rem 1.25rem;
   background: var(--attempt-surface);
   border: 1px solid var(--attempt-border);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 }
 .attempt-review-card .attempt-pager {
   position: static;

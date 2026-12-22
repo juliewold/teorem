@@ -28,7 +28,7 @@
 }
 .fc-tag {
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--app-soft);
   color: var(--theme-muted, #6b6370);
   font-size: 0.7rem;
@@ -64,7 +64,7 @@
   gap: 3px;
   padding: 4px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--app-surface-raised);
 }
 .fc-tool {
@@ -72,7 +72,7 @@
   height: 26px;
   padding: 0 7px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: var(--radius-6);
   background: transparent;
   color: var(--app-text-neutral);
   font: inherit;
@@ -111,7 +111,7 @@
   min-height: 2.8em;
   padding: 9px 11px;
   border: 1px solid var(--theme-control-border, var(--theme-border, #e7deef));
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--app-surface);
   color: var(--app-text-neutral);
   font: inherit;

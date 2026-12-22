@@ -165,7 +165,7 @@
   padding: 1rem;
 
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 
   background: var(--app-surface-raised);
 }
@@ -200,7 +200,7 @@
   padding: 0.55rem 0.65rem;
 
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 
   background: transparent;
   color: var(--theme-muted, #5f5864);
@@ -255,7 +255,7 @@
   padding: 0.45rem 0.65rem;
 
   border: 1px solid var(--app-border-strong);
-  border-radius: 9px;
+  border-radius: var(--radius-8);
 
   background: var(--app-surface);
   color: var(--theme-text, #4f4854);

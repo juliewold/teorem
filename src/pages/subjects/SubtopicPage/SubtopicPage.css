@@ -10,14 +10,14 @@
 .subtopic-page .subtopic-sections-nav ul,
 .subtopic-page .subtopic-concept-links ul { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; padding: 0; margin: 4px 0 0; }
 .subtopic-page .subtopic-sections-nav ul { gap: 8px; margin-top: 8px; }
-.subtopic-page .subtopic-sections-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-surface); color: var(--app-text); text-decoration: none; font-size: .92rem; font-weight: 600; }
+.subtopic-page .subtopic-sections-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: 4px 12px; border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: var(--app-text); text-decoration: none; font-size: .92rem; font-weight: 600; }
 .subtopic-page .subtopic-sections-nav a:hover { color: var(--app-accent); text-decoration: underline; }
 .subtopic-page .subtopic-sections-nav a:hover { border-color: var(--app-accent); }
 .subtopic-page .subtopic-sections-nav + .subtopic-content-section { margin-top: 20px; }
 .subtopic-page .subtopic-content-section { margin-top: 32px; scroll-margin-top: 96px; }
 .subtopic-page .subtopic-section-heading { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
 .subtopic-page .subtopic-section-heading h2 { margin: 0; font-size: 1.3rem; line-height: 1.4; color: inherit; }
-.subtopic-page .subtopic-section-heading > span { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 24px; padding-inline: 6px; border: 1px solid var(--app-border); border-radius: 999px; background: var(--app-surface); color: var(--app-muted); font-size: .75rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.subtopic-page .subtopic-section-heading > span { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 24px; padding-inline: 6px; border: 1px solid var(--app-border); border-radius: var(--radius-pill); background: var(--app-surface); color: var(--app-muted); font-size: .75rem; line-height: 1; font-variant-numeric: tabular-nums; }
 .subtopic-page .subtopic-concept-links { margin-top: 12px; }
 .subtopic-page .subtopic-concept-links a { color: var(--app-muted); font-size: .88rem; text-decoration: none; }
 .subtopic-page .subtopic-concept-links a:hover { color: var(--app-accent); text-decoration: underline; }

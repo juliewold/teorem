@@ -12,12 +12,12 @@
 
   border: 1px solid var(--app-border-neutral);
   border-left: 4px solid #d1d5db;
-  border-radius: 20px;
+  border-radius: var(--radius-20);
 
   text-decoration: none;
   color: inherit;
 
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--app-shadow-card);
 
   transition:
     transform 0.2s ease,
@@ -25,7 +25,7 @@
 }
 .subject-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.07);
+  box-shadow: var(--app-shadow-card);
 }
 .subject-card-icon {
   display: inline-flex;
@@ -37,7 +37,7 @@
 
   margin-bottom: 16px;
 
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 
   background: #f3f4f6;
   color: #6b7280;

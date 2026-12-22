@@ -5,9 +5,9 @@
   margin-bottom: 1.5rem;
   padding: 1.25rem;
   border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
-  border-radius: 18px;
+  border-radius: var(--radius-16);
   background: var(--app-surface);
-  box-shadow: 0 10px 30px rgba(52, 38, 84, 0.05);
+  box-shadow: var(--app-shadow-card);
 }
 
 .subject-structure-subject-card label {
@@ -20,7 +20,7 @@
   width: 100%;
   padding: 0.9rem 1rem;
   border: 1px solid rgba(167, 116, 255, 0.25);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-surface);
   color: inherit;
   font: inherit;
@@ -46,9 +46,9 @@
   min-width: 0;
   padding: 1.5rem;
   border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
-  border-radius: 20px;
+  border-radius: var(--radius-20);
   background: var(--app-surface);
-  box-shadow: 0 10px 30px rgba(52, 38, 84, 0.06);
+  box-shadow: var(--app-shadow-card);
 }
 
 .subject-structure-header {
@@ -83,7 +83,7 @@
   margin-bottom: 1.25rem;
   padding: 1rem;
   border: 1px solid rgba(167, 116, 255, 0.18);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
 
@@ -118,7 +118,7 @@
   gap: 0.75rem;
   padding: 0.85rem;
   border: 1px solid rgba(167, 116, 255, 0.14);
-  border-radius: 13px;
+  border-radius: var(--radius-12);
   background: var(--app-surface-raised);
 }
 
@@ -162,7 +162,7 @@
   height: 2rem;
   flex: 0 0 2rem;
   place-items: center;
-  border-radius: 9px;
+  border-radius: var(--radius-8);
   background: var(--theme-surface-raised, #eee7ff);
   color: #7549ca;
   font-size: 0.85rem;
@@ -191,7 +191,7 @@
   gap: 0.2rem;
   margin-bottom: 1rem;
   padding: 0.9rem 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-soft);
 }
 
@@ -206,7 +206,7 @@
 .subject-structure-empty-card,
 .subject-structure-empty-text {
   padding: 1.25rem;
-  border-radius: 14px;
+  border-radius: var(--radius-16);
   background: var(--app-surface-raised);
   color: var(--theme-muted, #6d6678);
   line-height: 1.5;

@@ -11,7 +11,7 @@
   height: 36px;
 
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-10);
 
   background: transparent;
   cursor: pointer;
@@ -29,12 +29,12 @@
   min-width: 190px;
 
   background: var(--app-surface);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 
-  box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
+  box-shadow: var(--app-shadow-raised);
 
   overflow: hidden;
-  z-index: 100;
+  z-index: var(--layer-menu);
 }
 
 .note-menu-dropdown button {
@@ -89,7 +89,7 @@
   padding: 12px 14px;
 
   border: 1px solid var(--theme-border, #e8e8e8);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 
   cursor: pointer;
 }

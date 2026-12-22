@@ -8,7 +8,7 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   border: 1px solid var(--app-border-strong);
-  border-radius: 20px;
+  border-radius: var(--radius-20);
   background: var(--app-surface);
   color: var(--app-text);
   box-shadow: 0 24px 70px rgb(31 22 40 / 24%);

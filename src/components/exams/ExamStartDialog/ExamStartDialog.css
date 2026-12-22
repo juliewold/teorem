@@ -3,7 +3,7 @@
   gap: 0;
   margin: 0 0 14px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   overflow: hidden;
 }
 .exam-start-facts > div {
@@ -29,7 +29,7 @@
   min-height: 34px;
   padding: 0 8px;
   border: 1px solid var(--app-border);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
   background: var(--app-background);
   color: var(--app-text);
   font: inherit;

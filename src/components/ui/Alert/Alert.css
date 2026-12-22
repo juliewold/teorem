@@ -1,7 +1,7 @@
 .ui-alert {
   margin: 12px 0 0;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   font-size: 0.9rem;
   line-height: 1.5;
 }

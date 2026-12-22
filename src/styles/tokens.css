@@ -47,6 +47,29 @@
   --app-success-surface: #effaf2;
   --app-warning-text: #6e5300;
   --app-warning-surface: #fbeab0;
+
+  /* Shadows: a card at rest, a card under the pointer, and something that floats over the page */
+  --app-shadow-card: 0 8px 24px rgba(52, 38, 84, 0.06);
+  --app-shadow-raised: 0 10px 28px rgba(52, 38, 84, 0.1);
+  --app-shadow-floating: 0 12px 32px rgba(34, 28, 41, 0.14);
+
+  /* Corners, named by size: 6-8 small parts, 10 controls, 12-16 cards, 20-24 dialogs and large cards */
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-pill: 999px;
+
+  /* Layers, from the page and up. Dialogs use <dialog> and need none. Up to 5 is for order inside one component. */
+  --layer-sticky: 20;
+  --layer-panel: 40;
+  --layer-topbar: 50;
+  --layer-menu: 100;
+  --layer-popover: 1000;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;

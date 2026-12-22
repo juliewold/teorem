@@ -48,7 +48,7 @@
   padding: 0;
   list-style: none;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-surface);
   overflow: hidden;
 }
@@ -87,7 +87,7 @@
 }
 .exam-cover {
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--app-soft);
   color: var(--app-muted);
   font-size: 0.74rem;
@@ -118,7 +118,7 @@
   width: 120px;
   height: 6px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--app-soft);
 }
 .exam-row-bar > span {
@@ -142,7 +142,7 @@
   min-height: 34px;
   padding: 0 14px;
   border: 1px solid var(--app-border);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--app-text);
   font: inherit;

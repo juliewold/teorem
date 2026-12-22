@@ -19,7 +19,7 @@
   min-height: 46px;
   padding: 8px 14px;
   border: 1px solid var(--app-control-border);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-input);
   color: var(--app-text);
   font: inherit;

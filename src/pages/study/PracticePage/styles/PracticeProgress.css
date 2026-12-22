@@ -9,9 +9,9 @@
   background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #eadff5);
-  border-radius: 20px;
+  border-radius: var(--radius-20);
 
-  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.04);
+  box-shadow: var(--app-shadow-card);
 }
 
 .topic-progress-heading {
@@ -88,7 +88,7 @@
 .topic-progress-group-header span {
   padding: 0.35rem 0.75rem;
 
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 
   background: var(--app-soft);
   color: var(--app-accent);
@@ -113,7 +113,7 @@
   background: var(--app-surface);
 
   border: 1px solid var(--app-border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 }
 
 .topic-progress-card-header {
@@ -158,7 +158,7 @@
 
   background: var(--app-soft);
 
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .topic-progress-bar-fill {
@@ -253,7 +253,7 @@
   .topic-progress-section {
     padding: 1.1rem;
 
-    border-radius: 16px;
+    border-radius: var(--radius-16);
   }
 
   .topic-progress-heading {

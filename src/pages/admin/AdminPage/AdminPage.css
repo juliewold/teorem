@@ -28,9 +28,9 @@
   text-align: left;
   padding: 1.75rem;
   border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
-  border-radius: 22px;
+  border-radius: var(--radius-24);
   background: var(--app-surface);
-  box-shadow: 0 10px 30px rgba(52, 38, 84, 0.06);
+  box-shadow: var(--app-shadow-card);
   cursor: pointer;
   transition:
     transform 0.2s ease,
@@ -41,7 +41,7 @@
 .admin-card:hover {
   transform: translateY(-4px);
   border-color: rgba(167, 116, 255, 0.35);
-  box-shadow: 0 18px 40px rgba(52, 38, 84, 0.12);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .admin-card h2 {

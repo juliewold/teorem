@@ -21,7 +21,7 @@
   min-width: 0;
   padding: 14px 16px;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--app-surface);
 }
 .flashcard-topic-name {

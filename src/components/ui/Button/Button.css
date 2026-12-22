@@ -7,7 +7,7 @@
   min-height: 44px;
   padding: 8px 16px;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   font: inherit;
   font-weight: 700;
   line-height: 1.25;
@@ -19,7 +19,7 @@
 .ui-button.is-small {
   min-height: 36px;
   padding: 6px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   font-size: 0.9rem;
 }
 .ui-button.is-primary {
@@ -76,7 +76,7 @@
   height: 36px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: transparent;
   color: var(--app-muted);
   cursor: pointer;

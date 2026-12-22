@@ -46,7 +46,7 @@
   padding: 6px 12px;
   box-sizing: border-box;
   border: 1px solid var(--app-border-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-6);
   color: var(--app-text);
   font-size: 0.95rem;
   line-height: 1.25;

@@ -28,7 +28,7 @@
   flex-shrink: 0;
   padding: 6px 10px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 9px;
+  border-radius: var(--radius-8);
   background: var(--app-surface);
   color: var(--app-text-neutral);
   font: inherit;
@@ -52,7 +52,7 @@
   min-height: 240px;
   margin: 0;
   padding: 28px 30px;
-  border-radius: 22px;
+  border-radius: var(--radius-24);
   box-sizing: border-box;
 }
 .admin-flashcard-preview .fc-preview-card h2 {

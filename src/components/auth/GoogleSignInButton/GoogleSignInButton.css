@@ -237,7 +237,7 @@
   padding: 10px 16px;
   box-sizing: border-box;
   border: 1px solid #747775;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: #ffffff;
   color: #1f1f1f;
   font-family: "Google Sans", Roboto, Arial, sans-serif;
