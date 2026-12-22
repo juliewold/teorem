@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from teorem_backup import MANAGED, check_contents, copy_blocks, fail, run  # noqa: E402
+from teorem_backup import HISTORY, MANAGED, check_contents, copy_blocks, fail, run  # noqa: E402
 
 EMPTY = """select (select count(*) from auth.users) + (select count(*) from storage.buckets)
  + (select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r')"""
@@ -41,10 +41,12 @@ class Local:
 
 def restore_database(local, database):
     # One transaction: either everything is restored, or nothing.
+    # A copy from before the migration history was registered has no history files.
+    history = [arg for name in ("history-schema", "history-data") if (database / f"{name}.sql").exists() for arg in ("-f", database / f"{name}.sql")]
     local.psql("--single-transaction", "-f", database / "roles.sql",
                "-f", Path(__file__).parent / "before_restore.sql", "-f", database / "schema.sql", "-c", "set session_replication_role = replica",
                "-f", database / "data.sql", "-c", "set session_replication_role = origin", "-c", "set search_path = public",
-               "-f", database / "managed.sql")
+               "-f", database / "managed.sql", *history)
 
 
 def restore_files(local, storage):
@@ -76,6 +78,10 @@ def compare_database(local, database):
         for name, flags in (("schema", []), ("data", ["--data-only", "--use-copy"])):
             run(["supabase", "db", "dump", *flags, "--file", Path(folder) / f"{name}.sql", "--workdir", local.workdir])
         want, got = copy_blocks(database / "data.sql"), copy_blocks(Path(folder) / "data.sql")
+        if (database / "history-data.sql").exists():
+            run(["supabase", "db", "dump", "--schema", HISTORY, "--data-only", "--use-copy", "--file", Path(folder) / "history-data.sql", "--workdir", local.workdir])
+            want.update(copy_blocks(database / "history-data.sql"))
+            got.update(copy_blocks(Path(folder) / "history-data.sql"))
         # An upload gives the file a new version and new timestamps. Everything else in storage.objects must be equal.
         for blocks, source in ((want, database), (got, Path(folder))):
             blocks["storage.objects"] = stable_objects(blocks["storage.objects"], source / "data.sql")

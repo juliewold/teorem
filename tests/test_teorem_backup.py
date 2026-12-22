@@ -20,6 +20,23 @@ SELECT 1;
 '''
 
 
+class FakeRemote:
+    """A database with one ordinary table. The ordinary export leaves out every table in `other`, as the CLI does."""
+    def __init__(self, **other):
+        self.other = {name.replace("__", "."): rows for name, rows in other.items()}
+
+    def query(self, sql):
+        return [{"tab": t, "rows": n} for t, n in {"public.notes": 2, **self.other}.items()] if sql == backup.ROW_COUNTS else []
+
+    def cli(self, *args):
+        text = DUMP if "--data-only" in args else ""
+        if "--schema" in args and text:
+            table = next(t for t in self.other if t.startswith("supabase_migrations."))
+            schema, name = table.split(".")
+            text = f'COPY "{schema}"."{name}" ("version") FROM stdin;\n20261222000000\n\\.\n'
+        Path(args[-1]).write_text(text)
+
+
 class BackupTest(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()
@@ -37,6 +54,25 @@ class BackupTest(unittest.TestCase):
         backup.drop_empty_blocks(path)
         self.assertEqual({t: len(r) for t, r in backup.copy_blocks(path).items()}, {"public.notes": 2})
         self.assertTrue(path.read_text().endswith("SELECT 1;\n"))
+
+    def export(self, **other):
+        problems = []
+        rows = backup.export_database(FakeRemote(**other), self.dir / "database", problems)
+        return rows, problems, (self.dir / "database" / "history-data.sql").exists()
+
+    def test_migration_history_is_exported(self):
+        rows, problems, history = self.export(supabase_migrations__schema_migrations=1, auth__schema_migrations=85)
+        self.assertEqual((rows["supabase_migrations.schema_migrations"], problems, history), (1, [], True))
+
+    def test_incomplete_migration_history_is_reported(self):
+        self.assertEqual(len(self.export(supabase_migrations__schema_migrations=2)[1]), 1)
+
+    def test_database_without_migration_history(self):
+        rows, problems, history = self.export(storage__migrations=84)
+        self.assertEqual((sorted(rows), problems, history), (["public.notes", "storage.buckets_vectors"], [], False))
+
+    def test_table_left_out_of_the_export_is_reported(self):
+        self.assertIn("public.old_migrations", self.export(public__old_migrations=3)[1][0])
 
     def test_truncated_export_is_refused(self):
         with self.assertRaises(SystemExit):
