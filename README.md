@@ -20,7 +20,8 @@ progress into one workspace.
 | Area | Location | Responsibility |
 | --- | --- | --- |
 | Web application | `src/` | React and TypeScript UI, Vite build, routes, and data access |
-| Learning material | `src/data/` | Course content and simulations |
+| Subject content | `src/subjects/` | Course settings, lectures, lessons, flashcards, exams and practice, one folder per course |
+| Shared reference data | `src/data/` | Programming reference, concepts, note simulations and example graphs |
 | Documentation | `docs/` | Standards, control reports, subject guide, and operations guides (see `docs/README.md`) |
 | Data and authentication | `database/`, `supabase/` | Supabase migrations, operational guides, and Edge Functions |
 | AI-assisted features | `backend/` | Django endpoints for supported note and concept workflows |
