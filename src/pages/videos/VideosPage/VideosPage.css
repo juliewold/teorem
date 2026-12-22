@@ -12,7 +12,7 @@
 .video-topic-section > h2 {
   margin: 0;
   font-size: 1.7rem;
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
 }
 
 .video-grid {
@@ -26,7 +26,7 @@
   padding: 10px 12px 0;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--theme-muted, #6b6680);
+  color: var(--app-muted-strong);
 }
 
 .topic-overview {
@@ -48,7 +48,7 @@
   border-radius: 16px;
   background: color-mix(in srgb, var(--tile-text, #7c3aed) 12%, #fff);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
   font: inherit;
   text-align: left;
   cursor: pointer;
@@ -77,14 +77,14 @@
   background: rgba(255, 255, 255, 0.7);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
 }
 
 /* Dark theme: tint the app's dark surface with the bright accent for each colour. */
 [data-theme="dark"] .topic-tile {
-  background: color-mix(in srgb, var(--tile-dark, #c4a0ff) 16%, var(--app-surface, #231e2e));
+  background: color-mix(in srgb, var(--tile-dark, #c4a0ff) 16%, var(--app-surface));
   border-color: color-mix(in srgb, var(--tile-dark, #c4a0ff) 40%, transparent);
-  color: var(--app-text, #eee9f5);
+  color: var(--app-text);
 }
 
 [data-theme="dark"] .topic-tile-count {
@@ -93,7 +93,7 @@
 }
 
 .video-card {
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
   border: none;
   border-radius: 16px;
   padding: 0;
@@ -168,7 +168,7 @@
   padding: 14px 18px 10px;
   font-size: 1rem;
   line-height: 1.45;
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
 }
 
 .video-card .resource-progress {
@@ -257,7 +257,7 @@
   gap: 0.6rem;
   padding: 1rem;
   text-align: center;
-  background: var(--theme-surface-raised, #f5f1fa);
+  background: var(--app-surface-raised);
   color: var(--theme-text, inherit);
 }
 

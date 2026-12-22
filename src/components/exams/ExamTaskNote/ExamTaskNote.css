@@ -8,7 +8,7 @@
   --exam-answer-accent: #1f7a4d;
   --exam-answer-border: #9fd8b4;
   --exam-learning-bg: #f9f8fb;
-  color: var(--app-text, #1f1a2b);
+  color: var(--app-text);
   max-width: 1200px;
   margin: 0 auto;
   padding-bottom: 24px;
@@ -21,15 +21,6 @@
   --exam-answer-accent: #9fe0b4;
   --exam-answer-border: #2f6b4b;
   --exam-learning-bg: #201b2b;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .exam-task-note {
-    --exam-card: #231e2e;
-    --exam-border: #3b314a;
-    --exam-muted: #b7abc8;
-    --exam-answer-accent: #9fe0b4;
-    --exam-answer-border: #2f6b4b;
-    --exam-learning-bg: #201b2b;
-  }
 }
 /* Verktøyraden over notatet får mindre bunnmarg i eksamensvisningen. */
 .editable-note-reading:has(.exam-task-note) .note-reading-tools {
@@ -45,7 +36,7 @@
 }
 .exam-task-note .editable-note-title {
   margin: 0;
-  color: var(--theme-text, #24202a);
+  color: var(--app-text-neutral);
   font-size: 30px;
   font-weight: 750;
   line-height: 1.15;

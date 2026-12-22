@@ -72,13 +72,13 @@
   border: 1px solid rgba(139, 92, 246, 0.18);
 
   background: var(--theme-surface, rgba(255, 255, 255, 0.55));
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 }
 
 .editable-note-edit-button:hover {
   border-color: rgba(139, 92, 246, 0.35);
 
-  background: var(--theme-surface-raised, #f8f5ff);
+  background: var(--app-surface-raised);
 
   transform: translateY(-1px);
 }
@@ -97,9 +97,9 @@
 }
 
 .editable-note-cancel-button {
-  border: 1px solid var(--theme-border, #e5e7eb);
+  border: 1px solid var(--app-border-neutral);
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   color: var(--theme-muted, #4b5563);
 }
 
@@ -129,7 +129,7 @@
 .editable-note-title {
   margin: 0;
 
-  color: var(--theme-text, #24202a);
+  color: var(--app-text-neutral);
 
   font-size: clamp(2.6rem, 4.5vw, 3.3rem);
   font-weight: 750;
@@ -168,7 +168,7 @@
 }
 
 .editable-note-title-input {
-  color: var(--theme-text, #24202a);
+  color: var(--app-text-neutral);
 
   font-size: clamp(2.6rem, 4.5vw, 3.3rem);
   font-weight: 750;
@@ -212,7 +212,7 @@
   margin: 0 auto;
   padding: 0.75rem 1.5rem 5rem;
 
-  color: var(--theme-text, #29252f);
+  color: var(--app-text-neutral);
 
   font-size: 1.05rem;
   line-height: 1.8;
@@ -294,7 +294,7 @@
   border: 1px solid var(--theme-border, #ded7e5);
   border-radius: 10px;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   color: var(--theme-text, #332d38);
 
   font: inherit;
@@ -312,7 +312,7 @@
 }
 
 .editable-note-classification select:focus {
-  border-color: var(--theme-accent, #9b6ee8);
+  border-color: var(--app-accent-light);
 
   box-shadow: 0 0 0 3px rgba(155, 110, 232, 0.12);
 }
@@ -334,10 +334,10 @@
   margin-top: 0.5rem;
   padding: 1rem;
 
-  border: 1px solid var(--theme-border, #e5deeb);
+  border: 1px solid var(--app-border);
   border-radius: 12px;
 
-  background: var(--theme-surface-raised, #fbfaff);
+  background: var(--app-surface-raised);
 }
 
 .editable-note-multiple-subtopics-title {
@@ -424,10 +424,10 @@
 
   padding: 0.45rem 0.65rem;
 
-  border: 1px solid var(--theme-border, #e1d9e8);
+  border: 1px solid var(--app-border-strong);
   border-radius: 9px;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   color: var(--theme-text, #4f4854);
 
   font-size: 0.84rem;
@@ -439,7 +439,7 @@
 .editable-note-subtopic-option:hover {
   border-color: #bca8e8;
 
-  background: var(--theme-surface-raised, #f8f5ff);
+  background: var(--app-surface-raised);
 }
 
 .editable-note-subtopic-option input {
@@ -631,7 +631,7 @@
 .editable-note-classification-details > summary { cursor: pointer; font-weight: 650; line-height: 1.6; }
 .editable-note-classification-details > summary > span { font-weight: 400; margin-left: 8px; overflow-wrap: anywhere; }
 .editable-note-classification-details .editable-note-multiple-subtopics { margin: 10px 0 0; padding: 12px; max-height: 260px; overflow-y: auto; }
-.editable-note-editing :is(summary, input, textarea, button):focus-visible { outline: 2px solid var(--theme-accent, #9b6ee8); outline-offset: 3px; }
+.editable-note-editing :is(summary, input, textarea, button):focus-visible { outline: 2px solid var(--app-accent-light); outline-offset: 3px; }
 
 /* Both modes share the header/outline/content grid in NoteDocument. */
 .editable-note-editing .editable-note-topbar { max-width: none; margin: 0; padding: 0; }

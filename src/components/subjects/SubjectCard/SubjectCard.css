@@ -195,7 +195,7 @@
 /* Unavailable subjects: muted like unavailable feature cards, lock icon, no hover effect. */
 :is(.subject-card-unavailable,.subject-feature-card-empty){ cursor: not-allowed; }
 .subject-card.subject-card-unavailable {
-  background: color-mix(in srgb, var(--theme-surface, #ffffff) 93%, #000000);
+  background: color-mix(in srgb, var(--app-surface) 93%, #000000);
   border-left-color: var(--theme-border, #d1d5db);
   border-style: dashed;
   box-shadow: none;
@@ -208,21 +208,21 @@
   box-shadow: none;
 }
 .subject-card.subject-card-unavailable .subject-card-icon {
-  background: color-mix(in srgb, var(--theme-muted, #6b7280) 12%, transparent);
-  color: var(--theme-muted, #6b7280);
+  background: color-mix(in srgb, var(--app-muted-neutral) 12%, transparent);
+  color: var(--app-muted-neutral);
 }
 .subject-card.subject-card-unavailable .subject-code,
 .subject-card.subject-card-unavailable .subject-year {
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
 }
 .subject-card.subject-card-unavailable h3 {
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
 }
 .subject-card.subject-card-unavailable > .subject-card-lock {
   position: absolute;
   top: 18px;
   right: 18px;
 
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   opacity: 0.7;
 }

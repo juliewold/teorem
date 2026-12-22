@@ -7,11 +7,11 @@
   padding: .65rem .85rem;
   border: 1px solid var(--theme-border, #e1d8ee);
   border-radius: .75rem;
-  background: var(--theme-surface, #fff);
+  background: var(--app-surface);
   color: inherit;
   font: inherit;
 }
-.subject-picker > .subject-search-input:focus-visible { outline: 2px solid var(--theme-accent, #7c3aed); outline-offset: 2px; }
+.subject-picker > .subject-search-input:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 2px; }
 .subject-choice-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
@@ -20,9 +20,9 @@
   margin-block: 1.25rem;
 }
 .subject-selection-card { text-align: left; font: inherit; cursor: pointer; padding: 1rem; min-height: 9rem; }
-.subject-selection-card[aria-pressed="true"] { outline: 2px solid var(--theme-accent, #7c3aed); outline-offset: -2px; }
-.subject-selection-card:focus-visible { outline: 3px solid var(--theme-accent, #7c3aed); outline-offset: 2px; }
-.subject-selection-check { position: absolute; top: 1rem; right: 1rem; color: var(--theme-accent, #7c3aed); }
+.subject-selection-card[aria-pressed="true"] { outline: 2px solid var(--app-accent); outline-offset: -2px; }
+.subject-selection-card:focus-visible { outline: 3px solid var(--app-accent); outline-offset: 2px; }
+.subject-selection-check { position: absolute; top: 1rem; right: 1rem; color: var(--app-accent); }
 .subject-choice-actions, .subject-choice-actions > div { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .subject-choice-actions { justify-content: space-between; margin-top: 1.5rem; }
 .subject-choice-actions button:disabled { opacity: .55; cursor: default; }

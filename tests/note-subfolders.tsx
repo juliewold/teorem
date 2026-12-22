@@ -1,8 +1,8 @@
 import { createRoot } from "react-dom/client";
 import type { User } from "@supabase/supabase-js";
-import "../src/index.css";
-import "../src/styles/global.css";
-import "../src/styles/containers.css";
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
+import "../src/styles/layout.css";
 import "../src/styles/theme.css";
 
 // Local fixtures only: nothing reaches a backend. Nested folders are kept in memory.

@@ -1,11 +1,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import "./styles/global.css";
+import "./styles/tokens.css";
+import "./styles/base.css";
 import App from "./App.tsx";
-import "./styles/containers.css";
+import "./styles/layout.css";
 import "./styles/theme.css";
-import "./styles/skeleton.css";
 import { AuthProvider } from "./context/AuthContext/AuthProvider";
 import { handleOAuthErrorRedirect } from "./services/auth/oauthErrorRedirect";
 

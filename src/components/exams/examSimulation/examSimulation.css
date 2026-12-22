@@ -3,13 +3,13 @@
 
 .attempt-sim,
 .attempt-results {
-  --attempt-surface: var(--app-surface, #ffffff);
-  --attempt-border: var(--app-border, #ece6f3);
-  --attempt-muted: var(--app-muted, #756b83);
+  --attempt-surface: var(--app-surface);
+  --attempt-border: var(--app-border);
+  --attempt-muted: var(--app-muted);
   --attempt-accent: #8b5cf6;
-  --attempt-accent-soft: var(--app-soft, #f3edfc);
-  --attempt-background: var(--app-background, #fbf7ff);
-  --attempt-text: var(--app-text, #1d1830);
+  --attempt-accent-soft: var(--app-soft);
+  --attempt-background: var(--app-background);
+  --attempt-text: var(--app-text);
   --attempt-right: #1f7a4d;
   --attempt-wrong: #b42318;
   --attempt-warn: #b45309;

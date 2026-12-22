@@ -2,7 +2,7 @@
   width: min(360px, calc(100vw - 32px));
   padding: 18px 20px;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   border: 1px solid var(--theme-border, #ede9fe);
   border-radius: 16px;
 
@@ -19,7 +19,7 @@
 }
 
 .concept-popover-type {
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -39,14 +39,14 @@
   border: 0;
   border-radius: 8px;
 
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 1.25rem;
   cursor: pointer;
 }
 
 .concept-popover-close:hover {
   background: var(--theme-soft, #f5f3ff);
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 }
 
 .concept-popover h3 {
@@ -74,7 +74,7 @@
   display: block;
   margin-bottom: 7px;
 
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 0.75rem;
   font-weight: 600;
 }
@@ -92,7 +92,7 @@
   border: 0;
   border-radius: 7px;
 
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   font: inherit;
   font-size: 0.78rem;
   font-weight: 600;
@@ -110,7 +110,7 @@
   background: transparent;
   border: 0;
 
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
@@ -134,7 +134,7 @@
   display: inline-block;
   margin-top: 14px;
 
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
@@ -166,7 +166,7 @@
 .concept-popover-note-type {
   display: block;
   margin-bottom: 0.35rem;
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -192,7 +192,7 @@
 }
 
 .concept-popover-note-source:hover {
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 }
 
 .concept-popover-content-status {

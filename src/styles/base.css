@@ -1,3 +1,12 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--app-background);
+  color: var(--app-text-strong);
+}
 .back-link {
   display: inline-block;
   margin-bottom: 24px;

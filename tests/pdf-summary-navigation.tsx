@@ -4,7 +4,8 @@ import { EditableNote } from '../src/components/notes/EditableNote/EditableNote'
 import { ReadOnlyNote } from '../src/components/notes/ReadOnlyNote/ReadOnlyNote';
 import { PdfSummaryModal } from '../src/components/media/PdfSummaryModal/PdfSummaryModal';
 import type { DatabaseNote } from '../src/services/notes/notesService';
-import '../src/index.css';
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
 import '../src/components/layout/Navbar/Navbar.css';
 // No real backend or PDF needed; all requests remain local to this fixture.
 window.fetch = async () => Response.json([]);

@@ -821,12 +821,6 @@ const N14_CSS = `
 :root[data-theme="dark"] .n14-root .c-pink { color: var(--pink); }
 :root[data-theme="dark"] .n14-root .n14-t-npc { fill: #f9a8d4; }
 :root[data-theme="dark"] .n14-root .n14-t-nph { fill: #fdba74; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .n14-root .c-orange { color: var(--orange); }
-  :root:not([data-theme="light"]) .n14-root .c-pink { color: var(--pink); }
-  :root:not([data-theme="light"]) .n14-root .n14-t-npc { fill: #f9a8d4; }
-  :root:not([data-theme="light"]) .n14-root .n14-t-nph { fill: #fdba74; }
-}
 `;
 function N14Css() {
   return <style>{N14_CSS}</style>;

@@ -28,7 +28,7 @@
 
   min-width: 190px;
 
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
   border-radius: 12px;
 
   box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
@@ -89,7 +89,7 @@
   padding: 24px;
 
   border-radius: 18px;
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
 
   box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
 }

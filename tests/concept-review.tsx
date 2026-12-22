@@ -9,7 +9,8 @@ import { AdminRoute } from "../src/components/auth/AdminRoute/AdminRoute";
 import type { User } from "@supabase/supabase-js";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { ConceptReviewPage } from "../src/pages/admin/ConceptReviewPage/ConceptReviewPage";
-import "../src/index.css";
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
 import "../src/styles/theme.css";
 const results: string[] = [];
 function check(ok: unknown, name: string) { if (!ok) throw Error(name); results.push(name); }

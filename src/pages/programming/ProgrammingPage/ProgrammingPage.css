@@ -13,7 +13,7 @@
   letter-spacing: 0.12em;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   margin-bottom: 12px;
 }
 
@@ -35,7 +35,7 @@
 }
 
 .programming-card {
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
   border-radius: 24px;
   padding: 28px;
   box-shadow: 0 10px 30px rgba(120, 100, 180, 0.12);
@@ -46,7 +46,7 @@
 }
 
 .programming-card p {
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -59,7 +59,7 @@
 
 .programming-tag {
   background: var(--theme-soft, #f3e8ff);
-  color: var(--theme-accent, #6d28d9);
+  color: var(--app-accent-strong);
   padding: 8px 12px;
   border-radius: 999px;
   font-size: 0.9rem;

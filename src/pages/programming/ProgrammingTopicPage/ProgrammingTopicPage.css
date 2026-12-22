@@ -8,7 +8,7 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 32px;
-  color: var(--theme-accent, #6d28d9);
+  color: var(--app-accent-strong);
   text-decoration: none;
   font-weight: 600;
 }
@@ -27,7 +27,7 @@
 }
 
 .lesson-header p {
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   line-height: 1.7;
 }
 
@@ -63,7 +63,7 @@
   max-height: calc(100vh - 144px);
   overflow-y: auto;
 
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
 
   border-radius: 24px;
 
@@ -88,7 +88,7 @@
 .sidebar-link:hover,
 .sidebar-link.active {
   background: var(--theme-soft, #f3e8ff);
-  color: var(--theme-accent, #6d28d9);
+  color: var(--app-accent-strong);
 }
 
 .programming-doc-content {
@@ -106,7 +106,7 @@
 }
 
 .topic-lesson-card {
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
   border-radius: 18px;
   padding: 20px;
   text-decoration: none;
@@ -118,5 +118,5 @@
 
 .topic-lesson-card:hover {
   transform: translateY(-3px);
-  color: var(--theme-accent, #6d28d9);
+  color: var(--app-accent-strong);
 }

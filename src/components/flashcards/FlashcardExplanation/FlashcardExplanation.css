@@ -6,7 +6,7 @@
   padding: 0.8rem 1rem;
   border-radius: 10px;
   background: rgba(36, 32, 42, 0.06);
-  color: var(--theme-text, #24202a);
+  color: var(--app-text-neutral);
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.85rem;
   line-height: 1.5;

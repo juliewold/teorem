@@ -20,13 +20,13 @@
   gap: 8px;
   min-width: 0;
   padding: 14px 16px;
-  border: 1px solid var(--theme-border, #e6e0ee);
+  border: 1px solid var(--app-border);
   border-radius: 10px;
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
 }
 .flashcard-topic-name {
   margin: 0;
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
   font-size: 1rem;
   font-weight: 650;
   overflow-wrap: anywhere;

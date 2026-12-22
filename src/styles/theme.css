@@ -1,31 +1,5 @@
-/* Design token standard
-   - --app-*: the product tokens. Light values are the defaults on :root, dark values override them under
-     :root[data-theme="dark"]. Use these in new CSS.
-   - --theme-*: dark-only bridge for legacy components. Their light colour stays in the var() fallback, so light mode
-     is unchanged. Do not add new --theme-* tokens.
-   - .fl-root (lecture pages): maps the lecture names (--bg, --surface, --fg, --muted, --line) to --app-* and
-     defines the lecture accent palette. See src/components/lecture/forelesninger.css.
-   Subject accents and media keep their original colors. */
-:root {
-  --app-surface: #fff;
-  --app-background: #fbf7ff;
-  --app-text: #211c30;
-  --app-muted: #756b83;
-  --app-border: #ece6f3;
-  --app-soft: #f3edfc;
-  --app-accent: #7c3aed;
-}
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --app-surface: #231e2e;
-  --app-background: #191520;
-  --app-text: #eee9f5;
-  --app-muted: #b7abc8;
-  --app-border: #3b314a;
-  --app-soft: #30243f;
-  --app-accent: #c4a0ff;
-}
-[data-theme="dark"] body { background: var(--app-background); color: var(--app-text); }
+/* Dark rules for older components that use literal light colours. New components need nothing here: they use tokens.
+   Remove a selector when its component has moved to --app-* tokens. */
 [data-theme="dark"] :is(h1,h2,h3,h4,h5,h6) { color: var(--app-text); }
 [data-theme="dark"] :is(.page-description,.subject-description,.semester-subject-item h3,.upcoming-task p,.upcoming-task time,.exam-card p,.search-description,.search-snippet,.search-message,.note-description,.read-only-note-content,.ProseMirror){ color: var(--app-muted); }
 [data-theme="dark"] :is(.upcoming-task,.semester-subject-item,.exam-card,.subject-card,.subject-feature-card,.subject-progress,.subject-knowledge-base,.note-card,.folder-card,.pdf-card,.video-card,.flashcard,.settings-card,.profile-card,.auth-card,.search-results,.exam-section,.calendar-card,.note-editor-toolbar,.note-outline,.editor-toolbar,.note-reading-tools){
@@ -63,12 +37,6 @@
 /* Surface hierarchy: page → card → nested card/control. These overrides are
    deliberately theme-scoped;
 the light palette and component geometry stay intact. */
-:root[data-theme="dark"] {
-  --app-surface-raised: #2c2539;
-  --app-surface-hover: #352c44;
-  --app-input: #201a2a;
-  --app-control-border: #746383;
-}
 [data-theme="dark"] :is(.note-card-wrapper,.notes-topic,.topic-page-subtopic,.subtopic-page-concept,.subtopic-page-empty,.subject-topic-progress,.resource-progress,.resource-progress--floating,.semester-finish,.note-content,.notes-search,.note-modal,.folder-modal,.folder-delete-dialog,.note-menu-dropdown,.folder-card-menu,.formula-concept-controls){
   background: var(--app-surface);
   border-color: var(--app-border);
@@ -149,26 +117,6 @@ the light palette and component geometry stay intact. */
 [data-theme="dark"] .footer-content p { opacity: 1; }
 [data-theme="dark"] .footer-content .footer-copy { opacity: 1; }
 
-/* Legacy light palettes opt into these semantic roles with their original color
-   as fallback. Keep these aliases dark-only: light mode remains pixel-identical. */
-:root[data-theme="dark"] {
-  --theme-surface: var(--app-surface);
-  --theme-surface-raised: var(--app-surface-raised);
-  --theme-soft: var(--app-soft);
-  --theme-text: var(--app-text);
-  --theme-muted: var(--app-muted);
-  --theme-accent: var(--app-accent);
-  --theme-border: var(--app-border);
-  --theme-control-border: var(--app-control-border);
-  --theme-danger-surface: #422530;
-  --theme-danger-text: #ffb3ba;
-  --theme-success-surface: #20392f;
-  --theme-success-text: #9fe0b4;
-}
-:root[data-theme="dark"] {
-  --theme-warning-surface: #3c3221;
-  --theme-warning-text: #f5d18c;
-}
 
 /* Nested answer controls need elevation and a visible selected state. */
 [data-theme="dark"] :is(.answer-option,.option-card,.amount-card,.profile-summary) {

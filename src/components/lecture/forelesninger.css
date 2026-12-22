@@ -18,16 +18,6 @@
   --code-bg: #f4f5fb;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fl-root {
-    --bg: var(--app-background); --surface: var(--app-surface); --fg: var(--app-text); --muted: var(--app-muted); --line: var(--app-border);
-    --accent: #a5b4fc; --accent-soft: #252a4a; --on-accent: #111827;
-    --blue: #7fb0ff; --blue-soft: #1d2d4f; --purple: #c4a7ff; --purple-soft: #2c2350;
-    --teal: #5ee0d2; --teal-soft: #133c39; --orange: #ffb07a; --orange-soft: #472a17;
-    --pink: #ff8dc2; --pink-soft: #4a1e35; --green: #7ee69b; --green-soft: #173b25;
-    --red: #ff8f8f; --red-soft: #4a1d1d; --amber: #ffd27a; --amber-soft: #463614;
-    --code-bg: #10131d; color-scheme: dark;
-  }
-}
 :root[data-theme="dark"] .fl-root {
   --bg: var(--app-background); --surface: var(--app-surface); --fg: var(--app-text); --muted: var(--app-muted); --line: var(--app-border);
   --accent: #a5b4fc; --accent-soft: #252a4a; --on-accent: #111827;
@@ -382,12 +372,6 @@
   --v-y: #65a30d;   
   --v-z: #475569;   
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fl-root {
-    --v-i: #7fb0ff; --v-j: #ffb07a; --v-k: #e879f9; --v-n: #ff8dc2; --v-R: #ff9fb8; --v-m: #facc15;
-    --v-p: #e0b07a; --v-q: #67e8f9; --v-key: #c4a7ff; --v-r: #7ee69b; --v-A: #5ee0d2; --v-L: #67d4f7;
-    --v-d: #fbbf24; --v-C: #a3e635; --v-B: #a5b4fc; --v-ptr: #7dd3fc; --v-w: #67d4f7; --v-y: #bef264; --v-z: #cbd5e1;
-  }
-}
 :root[data-theme="dark"] .fl-root {
   --v-i: #7fb0ff; --v-j: #ffb07a; --v-k: #e879f9; --v-n: #ff8dc2; --v-R: #ff9fb8; --v-m: #facc15;
   --v-p: #e0b07a; --v-q: #67e8f9; --v-key: #c4a7ff; --v-r: #7ee69b; --v-A: #5ee0d2; --v-L: #67d4f7;
@@ -670,18 +654,6 @@ table.c11-tab { width: 100%; }
 /* Forelesning 6, eksamensrepetisjon: tabellene bryter tekst i cellene, og står innenfor sidebredden. */
 .fl-root table.tab.repet { display: table; overflow: visible; width: 100%; }
 .fl-root table.tab.repet th, .fl-root table.tab.repet td { white-space: normal; vertical-align: top; }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(37, 99, 235)"] { color: #7fb0ff !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(220, 38, 38)"] { color: #fca5a5 !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(15, 118, 110)"] { color: #5eead4 !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(124, 58, 237)"] { color: #c4b5fd !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(161, 98, 7)"] { color: #fbbf24 !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(146, 64, 14)"] { color: #f0b27a !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(100, 116, 139)"] { color: #cbd5e1 !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(14, 116, 144)"] { color: #67e8f9 !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(21, 128, 61)"] { color: #86efac !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(180, 83, 9)"] { color: #fdba74 !important; }
-:root:not([data-theme="light"]) .fl-lec-3 .katex [style*="rgb(190, 18, 60)"] { color: #fda4af !important; }
-}
 :root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(37, 99, 235)"] { color: #7fb0ff !important; }
 :root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(220, 38, 38)"] { color: #fca5a5 !important; }
 :root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(15, 118, 110)"] { color: #5eead4 !important; }
@@ -797,7 +769,5 @@ table.c11-tab { width: 100%; }
 @container (max-width: 460px){.fl-root .alg-nav-top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fl-root .alg-picker { grid-area: 1 / 1 / 2 / -1; }
 .fl-root .alg-nav-top .alg-step { width: 100%; }
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fl-root { --l5-i: #93c5fd; --l5-l: #c4b5fd; --l5-r: #86efac; --l5-m: #facc15; --l5-k: #f0abfc; --l5-key: #c4a7ff; --l5-z: #c4a7ff; --l5-x: #f9a8d4; --l5-y: #d6a06a; --l5-n: #cbd5e1; --l5-max: #fda4af; --l5-A: #5eead4; --l5-ptr: #7dd3fc; --l5-ok: #86efac; --l5-bytt: #fdba74; --l5-dim: #cbd5e1; }
 }
 :root[data-theme="dark"] .fl-root { --l5-i: #93c5fd; --l5-l: #c4b5fd; --l5-r: #86efac; --l5-m: #facc15; --l5-k: #f0abfc; --l5-key: #c4a7ff; --l5-z: #c4a7ff; --l5-x: #f9a8d4; --l5-y: #d6a06a; --l5-n: #cbd5e1; --l5-max: #fda4af; --l5-A: #5eead4; --l5-ptr: #7dd3fc; --l5-ok: #86efac; --l5-bytt: #fdba74; --l5-dim: #cbd5e1; }

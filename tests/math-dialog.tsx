@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
-import '../src/index.css';
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
 import { MathDialog } from '../src/components/notes/NoteEditor/MathDialog/MathDialog';
 import { insertMathTemplate, mathSymbolGroups } from '../src/components/notes/NoteEditor/MathDialog/mathTemplates';
 

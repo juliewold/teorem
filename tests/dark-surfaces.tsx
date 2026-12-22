@@ -10,9 +10,9 @@ import { NoteCard } from "../src/components/notes/NoteCard/NoteCard";
 import { SubjectCard } from "../src/components/subjects/SubjectCard/SubjectCard";
 import type { DatabaseNote } from "../src/services/notes/notesService";
 import "../src/App";
-import "../src/index.css";
-import "../src/styles/global.css";
-import "../src/styles/containers.css";
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
+import "../src/styles/layout.css";
 import "../src/styles/theme.css";
 
 // Isolated visual fixture; never reads or changes study data.

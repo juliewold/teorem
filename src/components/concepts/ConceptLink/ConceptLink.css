@@ -1,9 +1,9 @@
 .concept-link {
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  border-bottom: 1px dashed var(--theme-accent, #7c3aed);
+  border-bottom: 1px dashed var(--app-accent);
 }
 
 .concept-link:hover {

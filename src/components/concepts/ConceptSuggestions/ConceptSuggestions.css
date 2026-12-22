@@ -1,7 +1,7 @@
 .concept-suggestions {
   margin-top: 40px;
   padding-top: 32px;
-  border-top: 1px solid var(--theme-border, #e5e7eb);
+  border-top: 1px solid var(--app-border-neutral);
 }
 
 .concept-suggestions h2 {
@@ -25,8 +25,8 @@
 
   padding: 16px 18px;
 
-  background: var(--theme-surface, #ffffff);
-  border: 1px solid var(--theme-border, #e5e7eb);
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-neutral);
   border-radius: 12px;
 }
 
@@ -46,7 +46,7 @@
   margin: 8px 0 0;
   max-width: 700px;
 
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 0.9rem;
   line-height: 1.5;
 }
@@ -74,7 +74,7 @@
 .concept-suggestion-actions button {
   padding: 8px 12px;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   border: 1px solid var(--theme-border, #d1d5db);
   border-radius: 8px;
 
@@ -104,7 +104,7 @@
 
   padding: 9px 10px;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   border: 1px solid var(--theme-border, #d1d5db);
   border-radius: 8px;
 
@@ -132,18 +132,18 @@
 .concept-suggestion-content select:focus,
 .concept-suggestion-content textarea:focus {
   outline: none;
-  border-color: var(--theme-accent, #7c3aed);
+  border-color: var(--app-accent);
 }
 
 .concept-suggestion-actions .concept-suggestion-accept:not(:disabled) {
   background: #7c3aed;
-  border-color: var(--theme-accent, #7c3aed);
+  border-color: var(--app-accent);
   color: #ffffff;
 }
 
 .concept-suggestion-actions .concept-suggestion-accept:hover:not(:disabled) {
   background: #6d28d9;
-  border-color: var(--theme-accent, #6d28d9);
+  border-color: var(--app-accent-strong);
 }
 
 .concept-suggestion-editing {

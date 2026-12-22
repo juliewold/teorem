@@ -3,16 +3,37 @@
 Denne siden beskriver hvordan farger, typografi, avstander, radius og breakpoints brukes i Teorem. Målet er at ny CSS
 kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendret.
 
-## Fargelag
+## Filer
 
-Produktfargene ligger i `src/styles/theme.css`. Kommentaren øverst i filen er kilden for lagene:
+| Fil | Innhold |
+|---|---|
+| `src/styles/tokens.css` | Alle felles verdier, med lys og mørk verdi. Eneste sted for nye felles farger. |
+| `src/styles/base.css` | Grunnstil for `body` og noen få felles klasser. |
+| `src/styles/layout.css` | Ytre bredde og marger for sider (`.site-container`, `.page-container`, `.site-workspace`). |
+| `src/styles/theme.css` | Mørke regler for eldre komponenter med faste lyse farger. Skal krympe. |
 
-| Lag | Hvor | Bruk |
-|---|---|---|
-| `--app-*` | `src/styles/theme.css` | Produktfarger. Lyse verdier på `:root`, mørke verdier under `:root[data-theme="dark"]`. Bruk disse i ny CSS. |
-| `--theme-*` | `src/styles/theme.css` | Bro for eldre komponenter i mørkt tema. Den lyse fargen står i `var()`-fallbacken. Ikke legg til nye. |
-| `.fl-root` | `src/components/lecture/forelesninger.css` | Forelesningssider: egne navn (`--bg`, `--surface`, `--fg`, `--muted`, `--line`) og fagets pedagogiske palett. |
-| Fagfarger | Fagets egne filer | Pedagogisk fargekoding i figurer og simuleringer. Beholdes som den er. |
+`main.tsx` laster tokens og grunnstil før appen, og layout og tema etter den. Rekkefølgen har betydning.
+
+## Farger
+
+| Lag | Bruk |
+|---|---|
+| `--app-*` | Produktfarger. Bruk alltid disse i komponenter og sider, aldri hex. |
+| `--theme-*` | Bro for eldre stilark: `var(--theme-muted, #746d79)`. Ikke legg til nye. Bytt til `--app-*` når du endrer komponenten. |
+| `.fl-root` (`src/components/lecture/forelesninger.css`) | Forelesningssider: egne navn (`--bg`, `--surface`, `--fg`, `--muted`, `--line`) og fagets pedagogiske palett. |
+| Fagfarger | Pedagogisk fargekoding i figurer, pseudokode og simuleringer. Holdes adskilt fra produktfargene, slik at en endring i grensesnittet aldri endrer hva en farge betyr. |
+
+| Rolle | Token |
+|---|---|
+| Side, kort, hevet flate, peker over | `--app-background`, `--app-surface`, `--app-surface-raised`, `--app-surface-hover` |
+| Svak lilla flate, inndatafelt | `--app-soft`, `--app-input` |
+| Tekst og dempet tekst | `--app-text`, `--app-muted` |
+| Linjer og kontroller | `--app-border`, `--app-control-border` |
+| Aksent | `--app-accent` |
+| Feil, suksess, advarsel | `--app-danger-*`, `--app-success-*`, `--app-warning-*` med `text` og `surface` |
+
+Variantene (`--app-accent-bright`, `--app-muted-neutral` og lignende) bevarer nyanser som allerede er mye brukt. Ny kode
+bruker hovedtokenet for rollen. Et nytt token krever minst tre reelle bruk og en verdi i begge temaer.
 
 Tema står i `data-theme` på `<html>`. Et kort skript i `index.html` setter det før første visning, slik at en mørk side
 ikke starter lys. Deretter eier `ThemeProvider` verdien. Mørke regler ligger i `theme.css`.
@@ -66,6 +87,10 @@ All LaTeX går gjennom `components/common/MathText/texToHtml`. Ikke kall `katex`
 formeldialogen, som trenger feilmeldingen. `tests/text-rendering.test.mjs` låser formatene og HTML-en de gir.
 
 ## Kontroll ved endring
+
+`tests/theme-light-regression.mjs` regner ut de faktiske lyse verdiene i utvalgte stilark og sammenligner dem med
+`tests/theme-light-baseline.json`. Å flytte en farge til et token med samme verdi er ikke en endring. Etter en endring som er
+kontrollert visuelt, oppdateres bare de berørte filene med `--update <fil>`.
 
 `tests/design-debt.test.mjs` teller hex-farger utenfor `src/styles/`, andre breakpoints enn standarden, `!important`,
 filer med `@ts-nocheck`, sidestilark brukt av andre sider og komponenter som importerer fra sider. Tallene kan bare gå ned.

@@ -17,16 +17,16 @@
   max-height: 240px;
   height: auto;
   border-radius: 8px;
-  border: 1px solid var(--theme-border, #e4dfeb);
-  background: var(--theme-surface, #ffffff);
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
 }
 .admin-flashcard-image-current button {
   font: inherit;
   font-size: 0.9rem;
   padding: 0.35rem 0.7rem;
   border-radius: 8px;
-  border: 1px solid var(--theme-border, #e4dfeb);
-  background: var(--theme-surface, #ffffff);
-  color: var(--theme-text, #24202a);
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  color: var(--app-text-neutral);
   cursor: pointer;
 }

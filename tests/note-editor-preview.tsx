@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { EditableNote } from '../src/components/notes/EditableNote/EditableNote';
 import type { DatabaseNote } from '../src/services/notes/notesService';
-import '../src/index.css';
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
 import '../src/pages/notes/NotePage/NotePage.css';
 import '../src/components/layout/Navbar/Navbar.css';
 

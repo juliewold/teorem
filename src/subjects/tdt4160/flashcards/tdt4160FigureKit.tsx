@@ -16,13 +16,13 @@ export const stil = (rolle: Rolle): Stil => ({
 
 // eslint-disable-next-line react-refresh/only-export-components -- delt nøytral stil for figurfilene
 export const NOYTRAL: Stil = {
-  fill: "var(--app-surface, #ffffff)",
-  stroke: "var(--app-border, #d8cfe4)",
-  text: "var(--app-text, #29252f)",
+  fill: "var(--app-surface)",
+  stroke: "var(--app-border)",
+  text: "var(--app-text)",
 };
 
-export const AKSENT = "var(--app-accent, #7c3aed)";
-const DEMPET = "var(--app-muted, #8a8394)";
+export const AKSENT = "var(--app-accent)";
+const DEMPET = "var(--app-muted)";
 
 export function Rute({ x, y, w, h, s = NOYTRAL, ramme = false, children }: {
   x: number; y: number; w: number; h: number; s?: Stil; ramme?: boolean; children?: ReactNode;
@@ -39,7 +39,7 @@ export function Tekst({ x, y, children, anker = "middle", størrelse = 13, fet =
   x: number; y: number; children: ReactNode; anker?: "start" | "middle" | "end"; størrelse?: number; fet?: boolean; farge?: string;
 }) {
   return (
-    <text x={x} y={y} textAnchor={anker} className="lf-text" fontSize={størrelse} fontWeight={fet ? 700 : 400} style={{ fill: farge ?? "var(--tekst, var(--app-text, #29252f))" }}>
+    <text x={x} y={y} textAnchor={anker} className="lf-text" fontSize={størrelse} fontWeight={fet ? 700 : 400} style={{ fill: farge ?? "var(--tekst, var(--app-text))" }}>
       {children}
     </text>
   );
