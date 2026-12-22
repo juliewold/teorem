@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Sets the theme before the first paint, so a dark page does not start light. ThemeProvider owns it afterwards. -->
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem("studienotater-theme") === "dark" ? "dark" : "light"; }
+      catch { document.documentElement.dataset.theme = "light"; }
+    </script>
     <!-- seo:head --><title data-seo>Teorem</title><!-- /seo:head -->
   </head>
   <body>
