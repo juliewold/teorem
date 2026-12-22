@@ -4,8 +4,7 @@
 Identities: anonymous, a registered student, an administrator. Subjects are synthetic:
   OPEN: published, every feature published.
   SHUT: unpublished subject (features do not matter).
-  FEAT: published subject; only notes is unpublished as a feature (notes follow the subject),
-        pdfs, flashcards and videos are unpublished, exams and study are published.
+  FEAT: published subject; notes, pdfs, flashcards and videos are unpublished, exams and study are published.
 
 supabase/tests/run.py builds the isolated stack and runs this file.
 
@@ -232,13 +231,13 @@ TABLES = [
     ("concept_suggestions", "id", "suggest"),
 ]
 
-# Student expectations: OPEN allows all; SHUT denies all; FEAT allows notes-family (subject level), exams, study;
-# denies pdfs, flashcards and videos (feature unpublished).
+# Student expectations: OPEN allows all; SHUT denies all; FEAT allows exams and study;
+# denies notes and what belongs to them, pdfs, flashcards and videos (feature unpublished).
 STUDENT_EXPECT = {
     "open": {t[2]: "allow" for t in TABLES},
     "shut": {t[2]: "deny" for t in TABLES},
-    "feat": {"note": "allow", "folder": "allow", "card": "deny", "exam": "allow", "pdf": "deny", "video": "deny",
-             "book": "allow", "topic": "allow", "upcoming": "allow", "suggest": "allow", "bank": "allow"},
+    "feat": {"note": "deny", "folder": "deny", "card": "deny", "exam": "allow", "pdf": "deny", "video": "deny",
+             "book": "allow", "topic": "allow", "upcoming": "allow", "suggest": "deny", "bank": "allow"},
 }
 
 

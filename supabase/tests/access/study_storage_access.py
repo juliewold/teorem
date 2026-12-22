@@ -229,7 +229,7 @@ def main():
             ("note-images", f"notes/{OPEN}-n.png", "allow", "allow"),
             ("note-images", f"notes/{OPEN}-legacy.png", "allow", "allow"),
             ("note-images", f"notes/{SHUT}-n.png", "deny", "allow"),
-            ("note-images", f"notes/{FEAT}-n.png", "allow", "allow"),
+            ("note-images", f"notes/{FEAT}-n.png", "deny", "allow"),
             ("note-images", f"notes/{OPEN}-json.png", "allow", "allow"),
             ("note-images", f"notes/{SHUT}-json.png", "deny", "allow"),
             ("note-images", f"orphan-{RUN}/none.png", "deny", "allow"),
