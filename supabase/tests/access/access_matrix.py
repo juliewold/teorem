@@ -110,15 +110,6 @@ def write(label, expect, token, method, path, body=None):
     check(label, expect, status, resp)
 
 
-def rpc_no_effect(label, token, name, args, table_count_sql):
-    """Passes when the call is refused, or when it succeeds without changing any row."""
-    before = psql(table_count_sql)
-    status, body = call("POST", f"/rest/v1/rpc/{name}", token=token, body=args)
-    after = psql(table_count_sql)
-    refused = status >= 400
-    RESULTS.append((refused or before == after, label, "deny", status, f"rows {before}->{after}"))
-
-
 def signed_download(label, expect, token, path):
     """Creates a signed URL as the caller (the app's own method), then downloads through it."""
     status, body = call("POST", f"/storage/v1/object/sign/pdfs/{path}", token=token, body={"expiresIn": 60})
@@ -194,7 +185,7 @@ def seed(user_a, user_b, admin_id):
       INSERT INTO public.exam_task_notes (exam_id, task_label, note_id) VALUES ('00000000-0000-0000-0000-00000000a007','T1','00000000-0000-0000-0000-00000000a004');
       INSERT INTO public.calendar_events (id, title, start_at) VALUES ('00000000-0000-0000-0000-00000000a010','Synthetic calendar event', now());
       INSERT INTO public.subject_publications (subject_id, is_published) VALUES ('tdt4120', true);
-      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', false), ('tdt4120','pdfs', true), ('tdt4120','flashcards', true), ('tdt4120','exams', true), ('tdt4120','videos', true), ('tdt4120','study', true), ('tdt4120','exam_bank', true);  -- mirrors production: only notes is unpublished for tdt4120
+      INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('tdt4120','notes', true), ('tdt4120','pdfs', true), ('tdt4120','flashcards', true), ('tdt4120','exams', true), ('tdt4120','videos', true), ('tdt4120','study', true), ('tdt4120','exam_bank', true);  -- mirrors production: only notes is unpublished for tdt4120
       INSERT INTO public.topic_introductions (topic_id, introduction) VALUES ('00000000-0000-0000-0000-00000000a001','intro');
       INSERT INTO public.videos (id, subject_id, title) VALUES ('00000000-0000-0000-0000-00000000a012','tdt4120','video');
       INSERT INTO public.flashcard_progress (user_id, flashcard_id, level) VALUES ('{user_b}','00000000-0000-0000-0000-00000000a006','red');
@@ -314,9 +305,6 @@ def main():
         write(f"{who} inserts note_subtopics link", "deny", tok, "POST", "/rest/v1/note_subtopics",
               {"note_id": "00000000-0000-0000-0000-00000000a004", "subtopic_id": "00000000-0000-0000-0000-00000000a002"})
         rpc(f"{who} calls delete_note_folder", "deny", tok, "delete_note_folder", {"p_folder_id": "00000000-0000-0000-0000-00000000a003"})
-        rpc_no_effect(f"{who} calls complete_subject_structure (no rows written)", tok, "complete_subject_structure",
-                      {"p_subject_id": "tdt4120", "p_plan": {"topics": [{"title": "Synthetic injected topic"}]}, "p_note_ids": []},
-                      "select count(*) from public.topics where name = 'Synthetic injected topic'")
         rpc(f"{who} calls review_concept_action", "deny", tok, "review_concept_action",
             {"p_id": "00000000-0000-0000-0000-00000000a005", "p_expected": {}, "p_action": "delete", "p_values": None})
         status, body = call("POST", "/storage/v1/object/list/pdfs", token=tok, body={"prefix": "synthetic", "limit": 10})

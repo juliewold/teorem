@@ -51,16 +51,6 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 
 Resten av dokumentet er notater fra hver funksjon: hva som er testet, hvordan den manuelle kontrollen gjøres, og hva som gjenstår. Seksjonene er ikke sortert etter område. Bruk oversikten over for å finne riktig område.
 
-## Lagring av fagstruktur i databasen
-
-`psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f database/history/tests/subject-structure.sql`
-krever en **tom, disponibel UTF-8 PostgreSQL-database** og en lokal testadministrator.
-Skriptet oppretter fixture-tabeller og RLS-regler; det må aldri kjøres i Supabase
-eller en database med eksisterende data. Det laster den faktiske migrasjonen for
-`complete_subject_structure` og verifiserer gjenbruk, navnededuplisering, idempotens,
-beskyttelse av primær-/manuelle koblinger, konsistent ny plassering, RLS og full
-rollback ved feil. Appen kaller ikke funksjonen lenger, men den finnes i databasen.
-
 ## Read-only note layout
 
 Open `tests/note-reading-preview.html` under the Vite base URL. This isolated
