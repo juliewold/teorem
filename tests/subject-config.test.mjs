@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
@@ -89,10 +89,9 @@ test("the registry lists every course that has a subject module, and the lecture
   assert.deepEqual(configured, withLectures);
 });
 
-test("a course has lectureModule in its configuration exactly when it has a src/data/<id>-forelesninger folder", () => {
-  const folders = readdirSync(join(root, "src/data"))
-    .filter((name) => name.endsWith("-forelesninger"))
-    .map((name) => name.replace(/-forelesninger$/, ""))
+test("a course has lectureModule in its configuration exactly when it has a src/subjects/<id>/lectures folder", () => {
+  const folders = readdirSync(join(root, "src/subjects"))
+    .filter((name) => existsSync(join(root, "src/subjects", name, "lectures")))
     .sort();
   const configured = Object.keys(subjectModules)
     .filter((id) => subjectConfig(id).lectureModule === true)

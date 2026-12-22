@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-const base = new URL("../src/data/tdt4160-forelesninger/", import.meta.url);
+const base = new URL("../src/subjects/tdt4160/lectures/", import.meta.url);
 const les = relativSti => readFile(new URL(relativSti, base), "utf8");
 
 // ---- Forelesning 10: minneteknologier (læreboken, tabell i avsnitt 5.2, typiske verdier for 2020) ----
@@ -103,7 +103,7 @@ test("F1 visuell: «varme» står ved pilen med start-forankring, og den gamle s
 });
 
 test("F1 visuell: den pedagogiske standarden beskriver oppgavekortet, ikke åpen-som-standard-regelen", async () => {
-  const doc = await readFile(new URL("../../../docs/standarder/tdt4160-pedagogisk-standard.md", base), "utf8");
+  const doc = await readFile(new URL("../../../../docs/standarder/tdt4160-pedagogisk-standard.md", base), "utf8");
   assert.ok(doc.includes("Oppgavekort"), "standarden mangler oppgavekortet");
   assert.ok(doc.includes("lukket som standard"), "standarden sier ikke at oppgaver er lukket som standard");
   assert.ok(doc.includes("Regelen om at eksamensløsninger skal være åpne som standard er erstattet"), "den gamle regelen er ikke markert som erstattet");

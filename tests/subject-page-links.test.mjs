@@ -8,10 +8,10 @@ const read = path => readFile(new URL(`../src/${path}`, import.meta.url), "utf8"
 
 test("the TDT4160 pages linked from the subject page keep their keys", async () => {
   const [forstaFaget, pensum, exams, lectureList, page] = await Promise.all([
-    read("data/tdt4160-forelesninger/forsta-faget/forsta-faget.tsx"),
-    read("data/tdt4160-forelesninger/pensum/pensumoppsummering.tsx"),
+    read("subjects/tdt4160/lectures/forsta-faget/forsta-faget.tsx"),
+    read("subjects/tdt4160/lectures/pensum/pensumoppsummering.tsx"),
     read("subjects/tdt4160/exams/felles/eksamenssett.ts"),
-    read("data/tdt4160-forelesninger/pensum.ts"),
+    read("subjects/tdt4160/lectures/pensum.ts"),
     read("pages/subjects/SubjectPage/SubjectPage.tsx"),
   ]);
   assert.match(forstaFaget, /export const FORSTA_FAGET_KEY = "forsta-faget";/);
@@ -31,8 +31,8 @@ test("the old lecture overview address leads to the subject page", async () => {
 
 test("lecture pages and pages in the lecture module go back to the subject page", async () => {
   const [tdt4120, tdt4160, parent] = await Promise.all([
-    read("data/tdt4120-forelesninger/forside-oppstart.tsx"),
-    read("data/tdt4160-forelesninger/forside-oppstart.tsx"),
+    read("subjects/tdt4120/lectures/forside-oppstart.tsx"),
+    read("subjects/tdt4160/lectures/forside-oppstart.tsx"),
     read("services/subjects/subjectParent.ts"),
   ]);
   for (const source of [tdt4120, tdt4160]) {

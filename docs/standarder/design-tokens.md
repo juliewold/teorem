@@ -11,7 +11,7 @@ Produktfargene ligger i `src/styles/theme.css`. Kommentaren øverst i filen er k
 |---|---|---|
 | `--app-*` | `src/styles/theme.css` | Produktfarger. Lyse verdier på `:root`, mørke verdier under `:root[data-theme="dark"]`. Bruk disse i ny CSS. |
 | `--theme-*` | `src/styles/theme.css` | Bro for eldre komponenter i mørkt tema. Den lyse fargen står i `var()`-fallbacken. Ikke legg til nye. |
-| `.fl-root` | `src/data/tdt4120-forelesninger/forelesninger.css` | Forelesningssider: egne navn (`--bg`, `--surface`, `--fg`, `--muted`, `--line`) og fagets pedagogiske palett. |
+| `.fl-root` | `src/subjects/tdt4120/lectures/forelesninger.css` | Forelesningssider: egne navn (`--bg`, `--surface`, `--fg`, `--muted`, `--line`) og fagets pedagogiske palett. |
 | Fagfarger | Fagets egne filer | Pedagogisk fargekoding i figurer og simuleringer. Beholdes som den er. |
 
 Tema settes av `ThemeProvider` (`data-theme` på `<html>`). Mørke regler ligger i `theme.css`.

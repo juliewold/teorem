@@ -5,7 +5,7 @@ Teorem under `/fag/tdt4120/forelesninger`. Lenken finnes på fagsiden («Foreles
 
 ## Filstruktur
 
-Alt ligger i `src/data/tdt4120-forelesninger/`. Hver fil er en ES-modul. Det finnes ingen globale variabler
+Alt ligger i `src/subjects/tdt4120/lectures/`. Hver fil er en ES-modul. Det finnes ingen globale variabler
 og ingen Babel-kompilering i nettleseren.
 
 | Sti | Innhold |
@@ -56,7 +56,7 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
 - **Ikke typet.** Filene har `// @ts-nocheck`. Fjern det fil for fil når en forelesning typesettes.
 - **Store filer.** `shared/felles-simuleringer-clrs.tsx` og flere forelesninger er over 1000 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
-- **Lint.** Noen React- og stilregler er slått av for `src/data/tdt4120-forelesninger/**` i `eslint.config.js`.
+- **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.
 - **Matematikk.** Forelesningsmodulen bruker KaTeX. `\textcolor[rgb]{…}` er
   gjort om til hex-farger i `shared/felles-komponenter.tsx`.
 - **Overlapp med temasidene.** TDT4120 har også temasider i `src/subjects/tdt4120/lessons/`. Innholdet

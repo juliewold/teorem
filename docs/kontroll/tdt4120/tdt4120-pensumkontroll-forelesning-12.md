@@ -35,7 +35,7 @@ Standarden står i `docs/standarder/tdt4120-pedagogisk-standard.md`. Den visuell
 
 ## Simuleringer og figurer
 
-Alle steg genereres av `lec12-algoritmer.ts`. Den er testet i Node mot verdiene som er regnet for hånd (`node src/data/tdt4120-forelesninger/forelesning-12/lec12-algoritmer.ts`).
+Alle steg genereres av `lec12-algoritmer.ts`. Den er testet i Node mot verdiene som er regnet for hånd (`node src/subjects/tdt4120/lectures/forelesning-12/lec12-algoritmer.ts`).
 
 | Tema | Simulering | Steg | Merknad |
 |---|---|---|---|

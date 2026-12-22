@@ -4,7 +4,7 @@ import { test } from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 
-const source = await readFile(new URL("../src/data/tdt4120-forelesninger/forelesning-10/lec10-algoritmer.ts", import.meta.url), "utf8");
+const source = await readFile(new URL("../src/subjects/tdt4120/lectures/forelesning-10/lec10-algoritmer.ts", import.meta.url), "utf8");
 const { outputText } = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
 });

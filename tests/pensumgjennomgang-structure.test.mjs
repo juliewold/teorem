@@ -3,10 +3,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { LECTURE_OUTLINES } from "../src/data/lectureOutlines.ts";
+import { LECTURE_OUTLINES } from "../src/subjects/generated/lectureOutlines.ts";
 
 const subjectsRoot = new URL("../src/subjects/", import.meta.url);
-const dataRoot = new URL("../src/data/", import.meta.url);
 
 // Each subject keeps its lessons in src/subjects/<id>/lessons/; subjects without lessons have no such folder.
 const lessonFiles = () => readdirSync(subjectsRoot, { withFileTypes: true })
@@ -35,7 +34,7 @@ test("every lesson has a review date and exports the lesson the loader reads", (
 
 test("every lecture module has lectures with unique, numbered themes", () => {
   for (const [subject, lectures] of Object.entries(LECTURE_OUTLINES)) {
-    assert.ok(existsSync(new URL(`${subject}-forelesninger/`, dataRoot)), `lecture module folder for ${subject}`);
+    assert.ok(existsSync(new URL(`${subject}/lectures/`, subjectsRoot)), `lecture module folder for ${subject}`);
     const keys = Object.keys(lectures);
     assert.ok(keys.length > 0, `${subject} has lectures`);
     for (const [lecture, themes] of Object.entries(lectures)) {

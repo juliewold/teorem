@@ -8,7 +8,7 @@ Det er ikke en ny kvalitetssikring av forelesningene.
 - **Pensumheftet 2026** (`pensumhefte.pdf`, Google Drive). Læringsmål A–N, og Z1–Z10 for alle algoritmer.
   Punkter merket `D` er pensum. «Merk: det kreves ikke grundig forståelse» betyr at det bare skal kjennes til.
   Appendiks B.2 og forelesning 2a og 2b er støttelitteratur.
-- **Forelesningene 1–14** (`src/data/tdt4120-forelesninger/forelesning-*/`). Lysarkene er bakgrunnen for simuleringene og tabellene.
+- **Forelesningene 1–14** (`src/subjects/tdt4120/lectures/forelesning-*/`). Lysarkene er bakgrunnen for simuleringene og tabellene.
   Der står tabeller som sammenligner Beste, Gjennomsnittlig og Verste (forelesning 1, 3, 4, 5), og utregninger og
   forklaringer om forventet og amortisert kjøretid (forelesning 2a, 3, 4, 9).
 - **CLRS** er ikke brukt som kilde til ekstra kjøretider. Den er bare brukt når undervisningen var uklar.

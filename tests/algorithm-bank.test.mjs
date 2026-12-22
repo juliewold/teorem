@@ -4,7 +4,7 @@ import { test } from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 
-const dir = new URL("../src/data/tdt4120-forelesninger/algoritmebank/", import.meta.url);
+const dir = new URL("../src/subjects/tdt4120/lectures/algoritmebank/", import.meta.url);
 
 async function loadTs(name) {
   const source = await readFile(new URL(name, dir), "utf8");

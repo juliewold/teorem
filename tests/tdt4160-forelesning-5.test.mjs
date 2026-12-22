@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import ts from "typescript";
 
-const base = new URL("../src/data/tdt4160-forelesninger/", import.meta.url);
+const base = new URL("../src/subjects/tdt4160/lectures/", import.meta.url);
 
 async function lastModul(relativSti) {
   const source = await readFile(new URL(relativSti, base), "utf8");
