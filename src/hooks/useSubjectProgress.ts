@@ -1,3 +1,4 @@
+import { noteProgressId, pdfProgressId, videoProgressId } from "../services/progress/resourceProgressId";
 import { useCallback, useMemo } from "react";
 import { useLoadedData } from "./useLoadedData";
 
@@ -107,13 +108,13 @@ export const useSubjectProgress = (subjectId: string | undefined, refreshKey = 0
 
     const pdfProgress = pdfs.map((pdf) => ({
       pdf,
-      progress: getProgress(`pdf-${subjectId}-database-${pdf.id}`, "resource"),
+      progress: getProgress(pdfProgressId(subjectId, pdf.id), "resource"),
     }));
 
     const noteProgress = notes.map((note) => ({
       note,
       progress: getProgress(
-        `note-${subjectId}-database-${note.slug}`,
+        noteProgressId(subjectId, note.slug),
         "resource",
       ),
     }));
@@ -121,7 +122,7 @@ export const useSubjectProgress = (subjectId: string | undefined, refreshKey = 0
     const videoProgress = videos.map((video) => ({
       video,
       progress: getProgress(
-        `video-${subjectId}-database-${video.youtubeId}`,
+        videoProgressId(subjectId, video.youtubeId),
         "resource",
       ),
     }));

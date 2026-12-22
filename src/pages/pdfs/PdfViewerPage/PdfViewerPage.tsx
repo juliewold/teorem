@@ -1,3 +1,4 @@
+import { pdfProgressId } from "../../../services/progress/resourceProgressId";
 import { Button } from "../../../components/ui/Button/Button";
 import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
@@ -212,7 +213,7 @@ export const PdfViewerPage = () => {
     );
   }
 
-  const resourceId = `pdf-${subjectId}-database-${pdf.id}`;
+  const resourceId = pdfProgressId(subjectId, pdf.id);
 
   // A slot loaded for another PDF must never show here.
   const lecture = lectureSlot?.pdfId === pdf.id ? lectureSlot : null;

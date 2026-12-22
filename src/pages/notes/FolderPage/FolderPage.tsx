@@ -1,3 +1,4 @@
+import { noteProgressId } from "../../../services/progress/resourceProgressId";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { sortNotes } from "../../../services/notes/noteOrder";
 import { SortableNotes } from "../../../components/notes/SortableNotes/SortableNotes";
@@ -382,7 +383,7 @@ export const FolderPage = () => {
               key={note.id}
               note={note}
               subjectId={subjectId!}
-              progress={showProgress ? getProgress(`note-${subjectId}-database-${note.slug}`, "resource") : undefined}
+              progress={showProgress ? getProgress(noteProgressId(subjectId, note.slug), "resource") : undefined}
               onNoteChanged={(change) => {
                 if (change.type === "moved" || change.type === "deleted") {
                   setNotes((currentNotes) =>

@@ -1,3 +1,4 @@
+import { noteProgressId } from "../../../services/progress/resourceProgressId";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { sortNotes } from "../../../services/notes/noteOrder";
@@ -442,7 +443,7 @@ export const NotesPage = () => {
   const renderNote = (note: NoteMetadata) => {
             const favoriteId = `${subject.id}-database-${note.slug}`;
 
-            const resourceId = `note-${subject.id}-database-${note.slug}`;
+            const resourceId = noteProgressId(subject.id, note.slug);
 
             const favorite = isFavorite(favoriteId, "note");
 

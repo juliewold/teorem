@@ -1,3 +1,4 @@
+import { noteProgressId, pdfProgressId, videoProgressId } from "../services/progress/resourceProgressId";
 import { useMemo } from "react";
 import { subjects } from "../subjects/registry";
 import type { HomeResourcesSnapshot } from "../services/home/homeResourcesService";
@@ -32,16 +33,16 @@ export const useHomeProgress = (resources: HomeResourcesSnapshot) => {
       );
 
       const pdfProgress = subjectPdfs.map((pdf) =>
-        getProgress(`pdf-${subjectId}-database-${pdf.id}`, "resource"),
+        getProgress(pdfProgressId(subjectId, pdf.id), "resource"),
       );
 
       const noteProgress = subjectNotes.map((note) =>
-        getProgress(`note-${subjectId}-database-${note.slug}`, "resource"),
+        getProgress(noteProgressId(subjectId, note.slug), "resource"),
       );
 
       const videoProgress = subjectVideos.map((video) =>
         getProgress(
-          `video-${subjectId}-database-${video.youtubeId}`,
+          videoProgressId(subjectId, video.youtubeId),
           "resource",
         ),
       );

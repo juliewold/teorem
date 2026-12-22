@@ -1,3 +1,4 @@
+import { noteProgressId, pdfProgressId, videoProgressId } from "../services/progress/resourceProgressId";
 import { useSavedData } from "./useSavedData";
 import { useStudyPlanNoteMetadata } from "./useStudyPlanNoteMetadata";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
@@ -187,29 +188,15 @@ export const useStudyPlan = (subjectId?: string) => {
   );
 
   const getResourceProgressId = useCallback((resource: DatabaseStudyTopicResource) => {
-    const source = "database";
-
-    if (resource.resourceType === "pdf") {
-      return `pdf-${subjectId}-${source}-${resource.resourceId}`;
-    }
+    if (resource.resourceType === "pdf") return pdfProgressId(subjectId, resource.resourceId);
 
     if (resource.resourceType === "note") {
-      const note = notes.find(
-        (currentNote) => currentNote.id === resource.resourceId,
-      );
-
-      return note
-        ? `note-${subjectId}-${source}-${note.slug}`
-        : `note-${subjectId}-${source}-${resource.resourceId}`;
+      const note = notes.find(item => item.id === resource.resourceId);
+      return noteProgressId(subjectId, note?.slug ?? resource.resourceId);
     }
 
-    const video = videos.find(
-      (currentVideo) => currentVideo.id === resource.resourceId,
-    );
-
-    return video
-      ? `video-${subjectId}-${source}-${video.youtubeId}`
-      : `video-${subjectId}-${source}-${resource.resourceId}`;
+    const video = videos.find(item => item.id === resource.resourceId);
+    return videoProgressId(subjectId, video?.youtubeId ?? resource.resourceId);
   }, [subjectId, notes, videos]);
 
   const isStudyItemCompleted = useCallback((
