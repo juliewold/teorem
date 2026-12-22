@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import katex from "katex";
 
-import { tdt4160Cards } from "../src/data/flashcards/tdt4160Cards.ts";
+import { tdt4160Cards } from "../src/subjects/tdt4160/flashcards/tdt4160Cards.ts";
 import { buildFlashcardFields, emptyForm } from "../src/hooks/admin/flashcardFormLogic.ts";
 import { buildRenewalSql, cardId, MIGRATION_PATH } from "../scripts/tdt4160-flashcard-seed.mjs";
 
@@ -17,7 +17,7 @@ const TEMAER = [
   "Parallelle datamaskiner",
 ];
 
-const registrySource = await readFile("src/data/tdt4160-forelesninger/flashcards/tdt4160FigureRegistry.ts", "utf8");
+const registrySource = await readFile("src/subjects/tdt4160/flashcards/tdt4160FigureRegistry.ts", "utf8");
 const FIGURE_KEYS = new Set([...registrySource.matchAll(/"(t4160-[^"]+)":/g)].map(([, key]) => key));
 
 test("every TDT4160 card has a unique slug and ID and belongs to a known tema", () => {

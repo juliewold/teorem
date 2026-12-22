@@ -3,8 +3,8 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import katex from "katex";
 
-import { runtimeCards } from "../src/data/flashcards/tdt4120RuntimeCards.ts";
-import { theoryCards } from "../src/data/flashcards/tdt4120TheoryCards.ts";
+import { runtimeCards } from "../src/subjects/tdt4120/flashcards/tdt4120RuntimeCards.ts";
+import { theoryCards } from "../src/subjects/tdt4120/flashcards/tdt4120TheoryCards.ts";
 import { isRuntimeDrillCard } from "../src/services/study/flashcardDrill.ts";
 
 test("theory cards have unique IDs, four different choices and valid math", () => {

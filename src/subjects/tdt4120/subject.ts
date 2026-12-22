@@ -10,8 +10,8 @@ export const tdt4120: SubjectModule = {
     hideEmptyTopics: true,
     learningAids: { slugPrefix: "runtime-" },
     algorithmBankSegment: "alg",
-    inactiveFlashcards: () => import("../../data/flashcards/tdt4120StudyPlan.ts").then(module => module.inactiveTdt4120CardIds),
-    flashcardStudy: () => import("../../data/flashcards/tdt4120StudyPlan.ts").then(module => module.tdt4120StudyInfo),
+    inactiveFlashcards: () => import("./flashcards/tdt4120StudyPlan.ts").then(module => module.inactiveTdt4120CardIds),
+    flashcardStudy: () => import("./flashcards/tdt4120StudyPlan.ts").then(module => module.tdt4120StudyInfo),
     exams: { bank: true },
   },
   lectures: {

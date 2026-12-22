@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { runtimeCards } from "../src/data/flashcards/tdt4120RuntimeCards.ts";
-import { activeTdt4120CardIds } from "../src/data/flashcards/tdt4120StudyPlan.ts";
+import { runtimeCards } from "../src/subjects/tdt4120/flashcards/tdt4120RuntimeCards.ts";
+import { activeTdt4120CardIds } from "../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts";
 import { buildDrillUnits, cardsOfUnit, choicesFor, drillStepsOf, unitsToRepeat } from "../src/services/study/flashcardDrill.ts";
 import { gradeRuntimeAnswer } from "../src/services/study/runtimeAnswerGrading.ts";
 

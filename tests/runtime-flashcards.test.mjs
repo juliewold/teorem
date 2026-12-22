@@ -2,10 +2,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import test from "node:test";
 import katex from "katex";
-import { runtimeCards } from "../src/data/flashcards/tdt4120RuntimeCards.ts";
-import { theoryCards } from "../src/data/flashcards/tdt4120TheoryCards.ts";
+import { runtimeCards } from "../src/subjects/tdt4120/flashcards/tdt4120RuntimeCards.ts";
+import { theoryCards } from "../src/subjects/tdt4120/flashcards/tdt4120TheoryCards.ts";
 
-import { activeTdt4120CardIds, inactiveTdt4120CardIds, runtimeStudyPlan } from "../src/data/flashcards/tdt4120StudyPlan.ts";
+import { activeTdt4120CardIds, inactiveTdt4120CardIds, runtimeStudyPlan } from "../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts";
 
 test("2026 practice excludes support cards without removing legacy IDs", () => {
   const legacy = new Set(runtimeCards.map(({ id }) => id));

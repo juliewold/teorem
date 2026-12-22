@@ -4,7 +4,7 @@ import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 
-import { inactiveTdt4120CardIds } from "../src/data/flashcards/tdt4120StudyPlan.ts";
+import { inactiveTdt4120CardIds } from "../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts";
 import {
   loadInactiveFlashcardIds,
   subjectConfig,
