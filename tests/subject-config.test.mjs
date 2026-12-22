@@ -119,3 +119,25 @@ test("course-specific checks live in the subject configuration, not in component
     .map((file) => relative(root, file));
   assert.deepEqual(offenders, []);
 });
+
+test("every lesson file is listed in its subject module, and every listed lesson has a file", () => {
+  const subjectsDir = join(root, "src/subjects");
+  for (const id of Object.keys(subjectModules)) {
+    const folder = join(subjectsDir, id, "lessons");
+    const files = existsSync(folder)
+      ? readdirSync(folder).filter((name) => name.endsWith(".ts")).map((name) => name.slice(0, -3)).sort()
+      : [];
+    const listed = Object.keys(subjectModules[id].lessons ?? {}).sort();
+    assert.deepEqual(listed, files, `lessons of ${id}`);
+  }
+  for (const id of readdirSync(subjectsDir).filter((name) => existsSync(join(subjectsDir, name, "lessons")))) {
+    assert.ok(subjectModules[id]?.lessons, `${id} has lesson files and lists them in its subject module`);
+  }
+});
+
+test("the registry lists course metadata only; settings and loaders live in the subject modules", () => {
+  const metadata = new Set(["id", "code", "name", "description", "seoTitle", "seoDescription", "year", "color", "icon"]);
+  for (const subject of subjects) {
+    for (const key of Object.keys(subject)) assert.ok(metadata.has(key), `${subject.id} lists ${key} in the registry`);
+  }
+});

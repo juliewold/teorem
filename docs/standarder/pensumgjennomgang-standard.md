@@ -56,7 +56,7 @@ Feltene følger typen `Lesson`:
 - `keyFormulas` er formlene som må kunne utenat.
 - `goals`, `concepts`, `notes` og `sources` knytter pensumområdet til læringsmål, sider og kilder.
 - `sections` er innholdet, bygget av blokkene i `LessonBlock`.
-- Filen eksporterer `lesson`, slik laster `services/curriculum/lessons.ts` den.
+- Filen eksporterer `lesson`. Fagmodulen (`src/subjects/<fagkode>/subject.ts`) lister filen under `lessons`, og `services/curriculum/lessons.ts` laster den derfra.
 
 ## Format B: Forelesningsmodul
 
@@ -73,7 +73,8 @@ Feltene følger typen `Lesson`:
 
 1. Kopier en eksisterende fil fra samme fag, og lag `src/subjects/<fagkode>/lessons/<unitId>.ts`.
 2. Sett `subjectId`, `unitId` og `reviewed`.
-3. Kjør `npm test` og `npx tsc -b`.
+3. Legg til filen i `lessons` i `src/subjects/<fagkode>/subject.ts`, med `unitId` som nøkkel og en dynamisk import.
+4. Kjør `npm test` og `npx tsc -b`.
 
 **Format B, nytt tema eller ny forelesning i et eksisterende fag:**
 

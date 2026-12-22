@@ -18,4 +18,17 @@ export const tdt4120: SubjectModule = {
     app: () => import("./lectures/lectureApp").then(module => module.lectureApp),
     pensum: () => import("./lectures/pensum.ts").then(module => module.lecturePensum()),
   },
+  lessons: {
+    "01": () => import("./lessons/01.ts"),
+    "02a": () => import("./lessons/02a.ts"),
+    "02b": () => import("./lessons/02b.ts"),
+    "03": () => import("./lessons/03.ts"),
+    "04": () => import("./lessons/04.ts"),
+    "05": () => import("./lessons/05.ts"),
+    "06": () => import("./lessons/06.ts"),
+    "07": () => import("./lessons/07.ts"),
+    "08": () => import("./lessons/08.ts"),
+    "09": () => import("./lessons/09.ts"),
+    "10": () => import("./lessons/10.ts"),
+  },
 };
