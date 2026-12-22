@@ -82,7 +82,7 @@ visuell kontroll på begge breakpoint-sidene.
 
 ## `!important`
 
-Det er omtrent 60 forekomster. De fleste er bevisste:
+Forekomstene som er igjen, er stort sett bevisste:
 
 - overstyring av `style=`-verdier i figurer (for eksempel KaTeX og forelesningsfigurer)
 - posisjon satt av JavaScript (for eksempel menyer)
@@ -148,7 +148,7 @@ Felles komponenter ligger i `src/components/ui/`. Bruk dem i stedet for å lage 
 `tests/theme-light-baseline.json`. Å flytte en farge til et token med samme verdi er ikke en endring. Etter en endring som er
 kontrollert visuelt, oppdateres bare de berørte filene med `--update <fil>`.
 
-`tests/design-debt.test.mjs` teller hex-farger utenfor `src/styles/`, andre breakpoints enn standarden, `!important`,
+`tests/design-debt.test.mjs` teller hex-farger utenfor `src/styles/`, andre breakpoints enn standarden, verdier utenfor skalaene, `!important`,
 filer med `@ts-nocheck`, sidestilark brukt av andre sider og komponenter som importerer fra sider. Tallene kan bare gå ned.
 Senk grensen når en endring fjerner noe, og hev den aldri for å få testen grønn.
 

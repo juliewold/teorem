@@ -9,6 +9,14 @@
 - Keep credentials in ignored local environment files or an approved secrets store. Use placeholders in tracked examples.
 - Before staging, review new and changed files for private details, personal paths, internal inspiration notes, and secrets. Inspect attachment contents and metadata as well as text. Keep sensitive details out of commits, pull requests, and their descriptions.
 
+## Design system
+
+- Follow [docs/standarder/design-tokens.md](docs/standarder/design-tokens.md) for every page, component and new subject.
+- Use the tokens in `src/styles/tokens.css` for colours, text sizes, spacing, corners, shadows and layers. Do not write hex values in components.
+- Use the shared components in `src/components/ui/` for buttons, dialogs, form fields, choices and messages.
+- Keep teaching colours and teaching content sizes separate from the product interface.
+- The limits in `tests/design-debt.test.mjs` may only be lowered.
+
 ## TDT4160 lecture content
 
 - Follow the pedagogical standard in [docs/standarder/tdt4160-pedagogisk-standard.md](docs/standarder/tdt4160-pedagogisk-standard.md) for every TDT4160 lecture: exam-driven order, the seven-part topic structure, the three knowledge types and the reference-card rules.
