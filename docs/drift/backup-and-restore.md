@@ -102,7 +102,7 @@ Kontoer som ble slettet etter at kopien ble tatt, kommer tilbake ved en gjenoppr
 4. Kjør [`new_project_address.sql`](../../scripts/backup/new_project_address.sql). Eldre notater inneholder adressen til det gamle prosjektet, og bildene vises ikke uten dette steget.
 5. Sett innstillingene fra `config/config.toml`, og legg inn hemmelighetene i listen under.
 6. Publiser Edge Function `delete-account` fra koden.
-7. Kjør `tests/security/state-fingerprint.sql` og sammenlign med produksjon eller en lokal gjenoppretting av samme kopi.
+7. Kjør `python3 supabase/tests/run.py --compare-production <ref for det nye prosjektet>`. Kommandoen leser bare, og viser om struktur og rettigheter er like grunnskjemaet og migrasjonene i repoet.
 8. Bytt `VITE_SUPABASE_URL` og `VITE_SUPABASE_ANON_KEY` på GitHub, og kjør deploy.
 
 ### Hemmeligheter og innstillinger som ikke er med i kopien

@@ -23,8 +23,9 @@ progress into one workspace.
 | Subject content | `src/subjects/` | Course settings, lectures, lessons, flashcards, exams and practice, one folder per course |
 | Shared reference data | `src/data/` | Programming reference, concepts, note simulations and example graphs |
 | Documentation | `docs/` | Standards, control reports, subject guide, and operations guides (see `docs/README.md`) |
-| Data and authentication | `database/`, `supabase/` | Supabase migrations, operational guides, and the `delete-account` Edge Function |
-| Verification | `tests/` | Node tests, browser fixtures, and isolated SQL and Supabase tests |
+| Data and authentication | `supabase/` | Database baseline and migrations, synthetic seed, database tests, and the `delete-account` Edge Function |
+| Database history | `database/history/` | Migrations and rollbacks from before the baseline. For reference only, never run |
+| Verification | `tests/` | Node tests and browser fixtures (database tests are in `supabase/tests/`) |
 
 The note editor uses Tiptap and KaTeX. Supabase provides authentication,
 PostgreSQL, and Storage. The web application is deployed to GitHub Pages by
@@ -57,7 +58,7 @@ VITE_SUPABASE_ANON_KEY=your-publishable-key
 
 Vite exposes `VITE_*` values to the browser. Use the project's publishable
 (or legacy anon) key and keep privileged credentials on the server. See the
-[database guide](database/README.md) for setup and migrations.
+[database guide](docs/drift/database.md) and [how to add a migration](docs/drift/database-migrations.md).
 
 ```sh
 npm run dev
@@ -72,6 +73,7 @@ ordinary sign-in flow.
 npm test
 npm run build
 npm run lint
+python3 supabase/tests/run.py   # database, needs Docker, the Supabase CLI and psql
 ```
 
 See the [test guide](tests/README.md) for browser fixtures and isolated

@@ -72,7 +72,7 @@ independent production connection or deployment approval.
 | Shared subject tables | `subjects`, `topics`, `subtopics`, `topic_introductions`, `notes`, `note_folders`, `note_subtopics`, `concepts`, `concept_suggestions`, `concept_subtopics`, `flashcards`, `pdfs`, `exams`, `videos`, `books`, `book_chapters`, `book_chapter_tasks`, `study_topics`, `study_topic_items`, `study_topic_resources`, `upcoming_exams`, `exam_task_notes` contain shared academic material | Preserve rows/content. Only explicitly classified attribution fields may use a validated nullable `ON DELETE SET NULL` FK. The initial allowlist contains only `public.notes.created_by`, if present. Other fields/tables block deletion until reviewed |
 | Storage `pdfs`, `note-images` | Shared PDFs, all exam file variants (including `my_solution_file_path`), images; object/bucket owner UUIDs, paths, metadata; document contents can themselves contain names or personal information | **Never delete files or edit Storage metadata automatically.** If any bucket/object is owned by the caller, stop before deletion and require reviewed reassignment/manual handling |
 | Local Supabase Auth storage | Access/refresh tokens, cached user metadata; SDK may also keep auth-flow verifier data | SDK local sign-out, auth events and a full navigation clear the current session and in-memory views |
-| `practice_sessions`, `practice_active_sessions` (replaces browser-only `practice-sessions` / `active-practice-sessions`, see `migrations/20261118_practice_history.sql`) | Answers, scores, topics, dates, active question state, owned by `user_id` | Account-owned: listed in `account_deletion_targets()` and deleted with the account. The browser copy is moved into the account once on first login and then removed. Browser copies that were never moved are not erased by deletion; users can clear them on their device |
+| `practice_sessions`, `practice_active_sessions` (replaces browser-only `practice-sessions` / `active-practice-sessions`, see `database/history/migrations/20261118_practice_history.sql`) | Answers, scores, topics, dates, active question state, owned by `user_id` | Account-owned: listed in `account_deletion_targets()` and deleted with the account. The browser copy is moved into the account once on first login and then removed. Browser copies that were never moved are not erased by deletion; users can clear them on their device |
 | `studienotater-theme` | Browser theme preference, not tied to an account | Preserve |
 | Other browsers/devices, downloaded files, browser/CDN caches | Previously downloaded content and issued signed URLs | Cannot remotely erase copies; users must clear their own devices |
 | Supabase/GitHub/CDN/email/provider logs and backups | Possible IPs, user IDs, access times, email delivery, audit events, prior database snapshots | Not erased by the application transaction. Establish provider-specific retention, access restrictions, expiry and restore procedures |
@@ -211,7 +211,7 @@ does not add FKs or reclassify existing rows.
    another account/shared files, and fails atomically for an owned file. Never
    use a production credential or linked production project for these tests.
 3. After review, manually install
-   `migrations/20261101_account_deletion.sql` in production. Installing it does
+   `database/history/migrations/20261101_account_deletion.sql` in production. Installing it does
    not delete users/data, but affects future Dashboard/API hard deletions.
    A metadata/ownership readiness check with a sentinel UUID is non-destructive:
    `SELECT public.account_deletion_preflight('00000000-0000-0000-0000-000000000000'::uuid);`
@@ -301,14 +301,14 @@ The local `main` ref is older than `origin/main`; do not use its broad historica
 diff as this feature's PR scope. This review did not fetch or verify remote
 freshness.
 
-The updated `database/ACCOUNT_DELETION.md` and these five reviewed integration
+The updated `docs/drift/account-deletion.md` and these five reviewed integration
 files are included in the local publication changes:
 
-- `tests/account-deletion.integration-schema.sql`
+- `supabase/tests/account-deletion/schema.sql`
 - `tests/account-deletion.integration.html`
-- `tests/account-deletion.integration.mjs`
+- `supabase/tests/account-deletion/integration.mjs`
 - `tests/account-deletion.integration.tsx`
-- `tests/run-account-deletion-integration.py`
+- `supabase/tests/account-deletion/run.py`
 
 These are reusable synthetic-only fixtures, API/browser verification and an
 isolated native-stack runner referenced by this document, not production data
@@ -405,10 +405,10 @@ access for verified native service artifacts, and a supported native platform):
 
 ```sh
 # Fresh synthetic stack, real API suite, automatic stop afterward.
-python3 tests/run-account-deletion-integration.py --supabase /path/to/supabase
+python3 supabase/tests/account-deletion/run.py --supabase /path/to/supabase
 
 # Keep the fresh stack and dedicated local frontend for browser acceptance.
-python3 tests/run-account-deletion-integration.py --supabase /path/to/supabase --keep-running
+python3 supabase/tests/account-deletion/run.py --supabase /path/to/supabase --keep-running
 ```
 
 The starter prints only PASS messages, the test root and the browser URL, never
@@ -429,9 +429,9 @@ a fresh stack for each run.
 Then run these modes in order, replacing the path with the printed test root:
 
 ```sh
-node tests/account-deletion.integration.mjs /tmp/teorem-account-integration-<id> verify-ui
-node tests/account-deletion.integration.mjs /tmp/teorem-account-integration-<id> verify-auth
-node tests/account-deletion.integration.mjs /tmp/teorem-account-integration-<id> verify-rollback-auth
+node supabase/tests/account-deletion/integration.mjs /tmp/teorem-account-integration-<id> verify-ui
+node supabase/tests/account-deletion/integration.mjs /tmp/teorem-account-integration-<id> verify-auth
+node supabase/tests/account-deletion/integration.mjs /tmp/teorem-account-integration-<id> verify-rollback-auth
 ```
 
 `verify-ui` compares against the baseline saved by `run`. `verify-auth` performs
@@ -451,7 +451,7 @@ concrete schema incompatibility is identified.
 
 - `node --experimental-vm-modules tests/account-deletion.mjs`: offline Edge
   handler and client service security/error tests; no live deletion calls.
-- `tests/account-deletion.sql`: **only** an empty local database named
+- `database/history/tests/account-deletion.sql`: **only** an empty local database named
   `account_deletion_test`; synthetic Auth/Storage schema, isolation, rollback,
   explicit SET NULL classification, silent trigger cancellation, actual COMMIT
   rejection, disabled guard, no-profile account, schema drift, owned-file

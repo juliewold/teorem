@@ -1,7 +1,7 @@
 # Book task progress: missing Auth ownership FK
 
 Manual-review migration:
-`migrations/20261101_book_task_progress_auth_user_fk.sql`.
+`database/history/migrations/20261101_book_task_progress_auth_user_fk.sql`.
 
 The project owner reports production has one `book_task_progress` row, zero rows
 without an Auth user, and no `user_id` FK to `auth.users(id)`. This report does not
@@ -77,20 +77,19 @@ query before running it. Keep the existing task FK and any leading `user_id`
 index/composite key; this migration does not create an extra index.
 
 After review, apply this **separate** migration manually before enabling account
-deletion, independently of `20261101_account_deletion.sql`. This directory is
-manually managed: do not rely on alphabetical filename order. Recheck the FK is
+deletion, independently of `20261101_account_deletion.sql`. Recheck the FK is
 validated and cascades to Auth afterward; do not test Auth deletion on production
 users. No production application has been performed by this change.
 
 ## Synthetic-only tests
 
-`tests/book-task-progress-auth-fk.sql` requires a new, empty local database named
+`database/history/tests/book-task-progress-auth-fk.sql` requires a new, empty local database named
 `book_task_progress_fk_test`. It loads the real migration and verifies preserved
 data, RLS/grants/policies, repeat application, existing-FK reuse/validation, denied
 orphan inserts/updates, user-isolated cascade, shared task preservation and safe
 refusal of invalid rows/schema/dependencies/triggers. Expected negative-case SQL
 errors are followed by assertions that no partial constraint/data repair occurred.
 
-`tests/account-deletion.sql` now starts with the reported missing FK, applies
+`database/history/tests/account-deletion.sql` now starts with the reported missing FK, applies
 this prerequisite, and then runs the complete synthetic account-deletion
 regression suite. Neither test may run on a production database.

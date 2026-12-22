@@ -51,7 +51,7 @@ Opplastingen krever `NOTES_STORAGE_KEY` (tjenestenøkkelen i containeren), og de
 
 ### Rekkefølge og triggeren
 
-`notes` har triggeren `append_note_order`. Den setter `sort_order` ved innsetting, og igjen når `folder_id` eller `subject_id` endres. Uten korrigering ville publisering derfor endre rekkefølgen. `publish_course_note` setter derfor den lagrede rekkefølgen sist, og da overstyrer ikke triggeren den. Testen `database/tests/20261220_course_content_publisher_test.sql` kontrollerer dette.
+`notes` har triggeren `append_note_order`. Den setter `sort_order` ved innsetting, og igjen når `folder_id` eller `subject_id` endres. Uten korrigering ville publisering derfor endre rekkefølgen. `publish_course_note` setter derfor den lagrede rekkefølgen sist, og da overstyrer ikke triggeren den. Testen `supabase/tests/behaviour/course-content-publisher.sql` kontrollerer dette.
 
 ## Produksjonsdata og sikkerhet
 
@@ -88,13 +88,13 @@ Lageret skal ligge privat, utenfor repoet, med sikkerhetskopi. Eksporterte filer
 
 Migrasjonene:
 
-1. `database/migrations/20261219_revoke_anon_account_functions.sql`: fjerner EXECUTE fra `anon` på kontofunksjonene. Rollback: `database/rollbacks/20261219_revoke_anon_account_functions_rollback.sql`.
-2. `database/migrations/20261220_course_content_publisher.sql`: rollen, valgfrie forelesnings- og temanøkler på notater, de publiseringsfunksjonene som trengs, og loggtabellen. Den fjerner ingen rettigheter for app-kontoer. Rollback: `database/rollbacks/20261220_course_content_publisher_rollback.sql`.
-3. `database/migrations/20261221_restrict_course_content_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på de fem tabellene. Den brukes i produksjon først etter godkjenning. Se [Utrulling](#utrulling). Rollback: `database/rollbacks/20261221_restrict_course_content_writes_rollback.sql`.
+1. `database/history/migrations/20261219_revoke_anon_account_functions.sql`: fjerner EXECUTE fra `anon` på kontofunksjonene. Rollback: `database/history/rollbacks/20261219_revoke_anon_account_functions_rollback.sql`.
+2. `database/history/migrations/20261220_course_content_publisher.sql`: rollen, valgfrie forelesnings- og temanøkler på notater, de publiseringsfunksjonene som trengs, og loggtabellen. Den fjerner ingen rettigheter for app-kontoer. Rollback: `database/history/rollbacks/20261220_course_content_publisher_rollback.sql`.
+3. `database/history/migrations/20261221_restrict_course_content_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på de fem tabellene. Den brukes i produksjon først etter godkjenning. Se [Utrulling](#utrulling). Rollback: `database/history/rollbacks/20261221_restrict_course_content_writes_rollback.sql`.
 
-4. `database/migrations/20261222_restrict_topic_introduction_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på `topic_introductions`. Rollback: `database/rollbacks/20261222_restrict_topic_introduction_writes_rollback.sql`. Den brukes i produksjon bare etter egen godkjenning.
+4. `database/history/migrations/20261222_restrict_topic_introduction_writes.sql`: fjerner skrivetilgangen for `anon` og `authenticated` på `topic_introductions`. Rollback: `database/history/rollbacks/20261222_restrict_topic_introduction_writes_rollback.sql`. Den brukes i produksjon bare etter egen godkjenning.
 
-5. `database/migrations/20261223_topic_introduction_publisher.sql`: publisering skjer bare gjennom funksjonene (`SECURITY DEFINER`, fast `search_path`), og `content_publisher` mister direkte skriv på kurstabellene, temaintroduksjonene og loggen. Den legger til `publish_course_topic_introduction` og `topic_introduction` i loggen. Rollback: `database/rollbacks/20261223_topic_introduction_publisher_rollback.sql`. Den stopper hvis temaintroduksjoner er publisert, slik at loggen ikke slettes. Den brukes i produksjon først etter egen godkjenning og sikkerhetskopi.
+5. `database/history/migrations/20261223_topic_introduction_publisher.sql`: publisering skjer bare gjennom funksjonene (`SECURITY DEFINER`, fast `search_path`), og `content_publisher` mister direkte skriv på kurstabellene, temaintroduksjonene og loggen. Den legger til `publish_course_topic_introduction` og `topic_introduction` i loggen. Rollback: `database/history/rollbacks/20261223_topic_introduction_publisher_rollback.sql`. Den stopper hvis temaintroduksjoner er publisert, slik at loggen ikke slettes. Den brukes i produksjon først etter egen godkjenning og sikkerhetskopi.
 
 Rollbacken for migrasjon 2 fjerner publiseringsobjektene og kolonnene `lecture_key` og `theme_no`. Den gir ikke tilbake skrivetilgang. Kjør rollbacken for migrasjon 3 først, hvis begrensningen er brukt.
 
@@ -221,21 +221,19 @@ Migrasjon 3 og produksjonsbygget med `VITE_COURSE_CONTENT_EDITABLE=false` ligger
 
 ## Tester
 
-- `npm test`: `tests/content-publishing.test.mjs` tester valideringen av manifestet og strukturen (ID-er, mapper, løkker, undertemaer, publiseringsstopp), uten database.
-- `database/tests/20261220_course_content_publisher_test.sql`: tester publiseringsfunksjonene, ID-bevaring, rekkefølgen mot triggeren, lenker og at publisering ikke sletter. Kjøres mot et stack der migrasjon 2 er brukt. Testen rulles tilbake:
+SQL-testene under kjøres av `python3 supabase/tests/run.py`.
 
-  ```bash
-  docker exec -i <container> psql -U postgres -d postgres -X -v ON_ERROR_STOP=1 -f - < database/tests/20261220_course_content_publisher_test.sql
-  ```
+- `npm test`: `tests/content-publishing.test.mjs` tester valideringen av manifestet og strukturen (ID-er, mapper, løkker, undertemaer, publiseringsstopp), uten database.
+- `supabase/tests/behaviour/course-content-publisher.sql`: tester publiseringsfunksjonene, ID-bevaring, rekkefølgen mot triggeren, lenker og at publisering ikke sletter. Testen rulles tilbake.
 
 - `tests/course-content-write-lock.test.mjs`: kontrollerer at produksjonsbygget setter flagget til `false`, at redigering er på som standard lokalt, og at migrasjon 3 og rollbacken dekker de fem tabellene.
-- `database/tests/20261221_restrict_course_content_writes_test.sql`: tester rettighetene for `anon`, `authenticated` og `content_publisher` (etter 20261223 har `content_publisher` ingen direkte skriving), og at administratorer ikke kan skrive via REST. Kjøres bare mot et stack der migrasjon 3 skal være brukt, aldri mot arbeidsmiljøet.
+- `supabase/tests/rules/course-content-writes.sql`: tester rettighetene for `anon`, `authenticated` og `content_publisher` (etter 20261223 har `content_publisher` ingen direkte skriving), og at administratorer ikke kan skrive via REST. Kjøres bare mot et stack der migrasjon 3 skal være brukt, aldri mot arbeidsmiljøet.
 - `tests/topic-introduction-write-lock.test.mjs`: kontrollerer migrasjon 4, rollbacken og at temasiden bare tilbyr redigering når flagget er på.
-- `database/tests/20261223_topic_introduction_publisher_test.sql`: tester at publiseringsrollen ikke kan skrive direkte, at funksjonene kjører med eierens rettigheter, at temaintroduksjoner publiseres som opprettet, uendret, oppdatert, og at en tom tekst ikke sletter. Den tester også at hver publisering gir én rad i loggen med innloggingsrollen. Kjøres bare mot et stack der migrasjon 5 skal være brukt.
+- `supabase/tests/behaviour/topic-introduction-publisher.sql`: tester at publiseringsrollen ikke kan skrive direkte, at funksjonene kjører med eierens rettigheter, at temaintroduksjoner publiseres som opprettet, uendret, oppdatert, og at en tom tekst ikke sletter. Den tester også at hver publisering gir én rad i loggen med innloggingsrollen. Kjøres bare mot et stack der migrasjon 5 skal være brukt.
 - `tests/topic-introduction-publisher.test.mjs`: kontrollerer migrasjon 5, rollbacken og publiseringsskriptet for temaintroduksjoner.
 - `tests/content-publishing.test.mjs` inneholder valideringen av `structure/topic_introductions.tsv`.
 - `scripts/notes/compare-production-introductions.sh`: testet manuelt mot et lite lager og en fast CLI-respons, med `created`, `updated`, `unchanged` og `refused`. Ingen produksjonsdata er brukt i testen.
-- `database/tests/20261222_restrict_topic_introduction_writes_test.sql`: tester at `anon` og `authenticated` ikke kan skrive `topic_introductions`, og at lesing fungerer. Kjøres bare mot et stack der migrasjon 4 skal være brukt.
+- `supabase/tests/rules/topic-introduction-writes.sql`: tester at `anon` og `authenticated` ikke kan skrive `topic_introductions`, og at lesing fungerer. Kjøres bare mot et stack der migrasjon 4 skal være brukt.
 - `scripts/notes/check-access.py`: viser tilgangene i det lokale stacket. Skrivetilgangen for `anon` og `authenticated` er først begrenset etter migrasjon 3, så resultatet for skriving forventes først da.
 
 ## Åpne punkter

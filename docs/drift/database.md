@@ -1,16 +1,20 @@
 # Database
 
+How to create, test and run a migration is described in [database-migrations.md](database-migrations.md).
+
+This document explains what the parts of the database do and why. Many sections were written when a change was
+rolled out, and phrases such as "apply in Supabase" describe that time. Every migration mentioned here is already
+part of the baseline in `supabase/migrations/`. Do not run the files in `database/history/`.
+
 ## Account deletion
 
-See [ACCOUNT_DELETION.md](ACCOUNT_DELETION.md) for the personal-data inventory,
+See [account-deletion.md](account-deletion.md) for the personal-data inventory,
 schema preflight, Edge Function configuration, manual migration order and
-retention limitations. `20261101_account_deletion.sql` is not applied
-automatically and must not be installed before reviewing production dependencies.
+retention limitations.
 
 The application currently uses Supabase for persistent data storage.
 
-Database changes that are required by application features are documented here
-until database migrations are introduced.
+Database changes that are required by application features are documented here.
 
 ## Concept suggestions
 
@@ -56,19 +60,19 @@ The columns are nullable so existing concept suggestions remain valid.
 
 ## Subject structure completion
 
-`migrations/20261012_complete_subject_structure.sql` added the SECURITY INVOKER
+`database/history/migrations/20261012_complete_subject_structure.sql` added the SECURITY INVOKER
 function `complete_subject_structure`. It saves a plan of topics, subtopics and
 note placements in one transaction. The application no longer calls it: topics
 and subtopics are managed by hand on the admin page. The function stays in the
 database until a separate migration removes it. It runs under the caller's
 rights, so it cannot bypass RLS or the course content write lock.
 
-`tests/subject-structure.sql` validates the function against a disposable local
+`database/history/tests/subject-structure.sql` validates the function against a disposable local
 PostgreSQL database.
 
 ## Flashcard source notes
 
-Apply `migrations/20261012_flashcard_source_note.sql` in Supabase before deploying
+Apply `database/history/migrations/20261012_flashcard_source_note.sql` in Supabase before deploying
 note-generated flashcard saving. It adds nullable `flashcards.note_id` with a
 foreign key and index. Existing rows are not backfilled or reclassified; deleting
 a note preserves its cards and clears their source reference. Existing RLS is
@@ -76,7 +80,7 @@ unchanged. This migration is not automatically applied to the live database.
 
 ## Folder order and colors
 
-Apply `migrations/20261013_note_folder_order.sql` in Supabase before deploying
+Apply `database/history/migrations/20261013_note_folder_order.sql` in Supabase before deploying
 this frontend. It adds nullable `sort_order` and `color_index`, preserving the
 sidebar's existing five-color sequence by creation order. New folders append
 after explicitly ordered folders and get a color from the same palette.
@@ -89,7 +93,7 @@ to the live Supabase database.
 
 ## Shared folder administration
 
-Apply `migrations/20261013_note_folder_admin.sql` after the folder-order migration.
+Apply `database/history/migrations/20261013_note_folder_admin.sql` after the folder-order migration.
 The role source matches the app: `profiles.role = 'admin'` for `auth.uid()`.
 Restrictive INSERT/UPDATE/DELETE policies deny normal/anonymous clients even if
 legacy permissive policies exist. The reorder RPC explicitly checks admin status.
@@ -106,7 +110,7 @@ not protect the deployed database.
 
 ## Shared subject-note permissions
 
-Manually apply `migrations/20261013_shared_note_admin.sql` **after**
+Manually apply `database/history/migrations/20261013_shared_note_admin.sql` **after**
 `20261013_note_folder_admin.sql` (and its folder-order prerequisite). It reuses
 that migration's protected `profiles.role` admin check. Both `notes` and
 `note_subtopics` receive restrictive INSERT/UPDATE/DELETE policies, so legacy
@@ -125,7 +129,7 @@ the UI change alone does not protect the database until it is applied.
 
 ### Removing legacy note_subtopics write policies
 
-`migrations/20261217_note_subtopics_drop_public_policies.sql` drops three
+`database/history/migrations/20261217_note_subtopics_drop_public_policies.sql` drops three
 legacy PERMISSIVE write policies on `note_subtopics` that Supabase Security
 Advisor reports as "RLS Policy Always True": `Allow public insert access to
 note_subtopics`, `Allow public update access to note_subtopics` and `Allow public
@@ -141,7 +145,7 @@ exactly seven policies remain. It does not change SELECT policies
 (`Allow public read access to note_subtopics` is kept), table grants, `notes`
 policies or the `profiles` role protection.
 
-Rollback: `rollbacks/20261217_note_subtopics_drop_public_policies_rollback.sql`
+Rollback: `database/history/rollbacks/20261217_note_subtopics_drop_public_policies_rollback.sql`
 recreates the three legacy policies exactly as they were in production. It
 restores the advisor finding but no data, since the migration changes no rows.
 Use it only if the migration itself causes a regression that cannot be fixed
@@ -165,18 +169,18 @@ WHERE n.nspname = 'public'
 ORDER BY 1, 2, 3;
 ```
 
-Test: `tests/note-subtopics-public-policies.sql`, run only in an empty disposable
+Test: `database/history/tests/note-subtopics-public-policies.sql`, run only in an empty disposable
 database. It checks anonymous users and readers before and after the migration,
 role escalation through `profiles`, administrator writes and reads. The test
 creates no Supabase fixtures.
 
 ```sh
-psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f tests/note-subtopics-public-policies.sql
+psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f database/history/tests/note-subtopics-public-policies.sql
 ```
 
 ## Function EXECUTE grants
 
-`migrations/20261217_revoke_anon_function_execute.sql` removes EXECUTE from `anon`
+`database/history/migrations/20261217_revoke_anon_function_execute.sql` removes EXECUTE from `anon`
 and `PUBLIC` on trigger functions (`handle_new_user`, `protect_profile_admin_role`,
 `guard_concept_review_delete`, `validate_exam_task_note`,
 `validate_note_folder_parent`, `append_note_order`) and on the admin RPCs
@@ -189,15 +193,14 @@ evaluate it for anonymous requests. The migration also sets `search_path = ''` o
 `set_calendar_event_updated_at()`, which is not tracked in this repository. Check
 its production definition before merging.
 
-Rollback: `rollbacks/20261217_revoke_anon_function_execute_rollback.sql` restores
+Rollback: `database/history/rollbacks/20261217_revoke_anon_function_execute_rollback.sql` restores
 the grants the Security Advisor listed before the migration.
 
-Test: `tests/security/function-execute-grants.sql`, run after
-`tests/security/setup_local.sh` against the local Supabase stack.
+Test: `supabase/tests/rules/function-execute-grants.sql`.
 
 ## Legacy storage policies
 
-`migrations/20261217_drop_legacy_storage_policies.sql` removes four PERMISSIVE
+`database/history/migrations/20261217_drop_legacy_storage_policies.sql` removes four PERMISSIVE
 policies on `storage.objects` that are not defined in this repository:
 `Enable read access for all users` and `Public can view images 6bl3n7_0` (SELECT to
 `public`), `Enable insert for authenticated users only` and `Authenticated users can
@@ -211,14 +214,14 @@ The app reads files through signed URLs created by the signed-in caller, which
 
 The pre-check requires the 13 current policies to match production, verified on
 2026-12-17 with a count and md5 over name, type, command, roles, USING and WITH CHECK.
-Rollback: `rollbacks/20261217_drop_legacy_storage_policies_rollback.sql`.
+Rollback: `database/history/rollbacks/20261217_drop_legacy_storage_policies_rollback.sql`.
 
-Test: `tests/security/storage-legacy-policies.sql` and the signed-URL checks in
-`tests/security/access_matrix.py`.
+Test: `supabase/tests/rules/storage-legacy-policies.sql` and the signed-URL checks in
+`supabase/tests/access/access_matrix.py`.
 
 ## Table grants for anon and authenticated
 
-`migrations/20261217_revoke_table_grants.sql` removes privileges that PostgREST never
+`database/history/migrations/20261217_revoke_table_grants.sql` removes privileges that PostgREST never
 uses from `anon` and `authenticated` on every public table: TRUNCATE, REFERENCES,
 TRIGGER and MAINTAIN. It also removes INSERT, UPDATE and DELETE from `anon`, because
 no policy allows anonymous writes. The three `*_backup_20260910` tables lose all
@@ -233,15 +236,15 @@ The migration first copies the exact `anon` and `authenticated` privileges on pu
 tables into `security_backup.grant_snapshot_20261217`. The schema is not exposed by
 PostgREST, and neither API role has privileges on it. The snapshot is kept for audit.
 
-Rollback: `rollbacks/20261217_revoke_table_grants_rollback.sql` restores the snapshot
+Rollback: `database/history/rollbacks/20261217_revoke_table_grants_rollback.sql` restores the snapshot
 exactly and resets the default privileges. It was checked locally: the grant fingerprint
 after rollback matches the fingerprint before the migration.
 
-Test: `tests/security/table-grants.sql`, run after `tests/security/setup_local.sh`.
+Test: `supabase/tests/rules/table-grants.sql`.
 
 ## Persistent note ordering
 
-Manually apply `migrations/20261013_note_order.sql` after the folder-order,
+Manually apply `database/history/migrations/20261013_note_order.sql` after the folder-order,
 folder-admin and shared-note-admin migrations. It adds `notes.sort_order` and
 initializes existing rows once by title/ID within subject + folder (including
 NULL/unfiled). Subsequent reads/navigation use only the saved position, with ID
@@ -266,7 +269,7 @@ on the live Supabase database. Apply it before deploying these frontend changes.
 
 ## Nested note folders (undermapper)
 
-Apply `migrations/20261110_note_subfolders.sql` in Supabase **before** deploying the
+Apply `database/history/migrations/20261110_note_subfolders.sql` in Supabase **before** deploying the
 updated frontend. It requires `20261013_note_folder_order.sql` and
 `20261013_note_folder_admin.sql` to be applied already.
 
@@ -292,8 +295,8 @@ change RLS policies or grants other than the new function grants.
 Verify on a disposable database only (never on Supabase with existing data):
 
 ```sh
-psql -v ON_ERROR_STOP=1 -d <empty-test-db> -f tests/note-subfolders.sql
-psql -v ON_ERROR_STOP=1 -d <another-empty-test-db> -f tests/note-subfolders-rls.sql
+psql -v ON_ERROR_STOP=1 -d <empty-test-db> -f database/history/tests/note-subfolders.sql
+psql -v ON_ERROR_STOP=1 -d <another-empty-test-db> -f database/history/tests/note-subfolders-rls.sql
 ```
 
 Both scripts create the Supabase roles `anon` and `authenticated` when they are missing.
@@ -313,7 +316,7 @@ from the card menu, move it, and delete it. The confirmation shows what will mov
 
 ## Exam task solutions
 
-`migrations/20261117_exam_task_notes.sql` adds `exam_task_notes`, which links one
+`database/history/migrations/20261117_exam_task_notes.sql` adds `exam_task_notes`, which links one
 exam sub-task (`exam_id`, `task_label`, for example `1a`) to one written solution
 note (`note_id`). `note_id` is unique, so a note answers one sub-task. A trigger
 requires the note and the exam to belong to the same subject. Signed-in users can
@@ -330,7 +333,7 @@ notes in Notater are kept. Unlinking a sub-task deletes only the link.
 
 ## Manual subject publication
 
-`migrations/20261202_subject_publications.sql` was applied to the production
+`database/history/migrations/20261202_subject_publications.sql` was applied to the production
 Supabase project on 2 December 2026. Do not rerun it against production.
 For a fresh database, apply it after the existing administrator-role migration
 (`20261013_note_folder_admin.sql`), which supplies
@@ -351,7 +354,7 @@ catalogue and in-app routes, while existing API and storage permissions remain
 in place. Paid access will require server-side entitlement checks and moving
 protected material out of public browser bundles.
 
-Run `psql -d <disposable-database> -f tests/subject-publications.sql` from the
+Run `psql -d <disposable-database> -f database/history/tests/subject-publications.sql` from the
 repository root with the Supabase roles present. The fixture checks public
 reads, administrator writes, and rejection of non-administrator writes.
 
@@ -409,7 +412,7 @@ Ved produksjonskjøringen samsvarte radantall og kontrollsummer før og etter
 for 28 eksisterende tabeller. Alle 16 fag beholdt fagstatusen, og de 31
 publiserte funksjonsradene samsvarte med matrisen. Ikke kjør migreringen på nytt
 i produksjon. Kjør SQL-regresjonstesten i en tom lokal database med
-`psql -d <tom-lokal-database> -f tests/subject-feature-publications.sql`.
+`psql -d <tom-lokal-database> -f database/history/tests/subject-feature-publications.sql`.
 
 ### Lokal forhåndsvisning
 
@@ -464,13 +467,13 @@ De 174 urefererte notatbildene beholdes, og de er bare lesbare for administrator
 Steg for en eventuell ny kjøring:
 
 
-1. Kjør `tests/security/study-object-access-preflight.sql` i SQL-editoren som `postgres`. Skriptet
+1. Kjør `database/history/tests/study-object-access-preflight.sql` i SQL-editoren som `postgres`. Skriptet
    endrer ingenting og viser hvilke filer elever mister tilgang til, og om noen fag mangler
    publiseringsrad.
 2. Vurder listen. Filer under upubliserte fag og funksjoner skal ikke være synlige for elever.
-3. Kjør migrasjonen én gang, og kjør deretter `tests/security/study_storage_access.py` mot en isolert
+3. Kjør migrasjonen én gang, og kjør deretter `supabase/tests/access/study_storage_access.py` mot en isolert
    lokal stack. Testen oppretter syntetiske brukere og filer, og fjerner dem til slutt.
-4. Ved regresjon: `database/rollbacks/20261229_study_object_read_access_rollback.sql` gjenoppretter
+4. Ved regresjon: `database/history/rollbacks/20261229_study_object_read_access_rollback.sql` gjenoppretter
    den gamle, åpne regelen. Den brukes bare hvis feilen ikke kan rettes framover.
 
 ### Anonym lesetilgang
@@ -540,42 +543,14 @@ kort for kort.
 
 ### Tester
 
-- `tests/security/content_read_access.py`: 116 av 116 på den isolerte stacken. Dekker tabeller for elev,
-  administrator og anonym, eksamensforsøk og bankkort. Rollback gir feil i testen.
-- `tests/security/access_matrix.py`: 150 av 150.
-- `tests/security/study_storage_access.py`: 63 av 63.
-- Testene kjøres bare mot en isolert lokal stack, med `SECURITY_TEST_DB_URL` satt til den lokale databasen.
-- Lokal baseline: `tests/security/setup_local.sh` har `20261231` i migrasjonslisten og
-  `EXPECTED_FP` lik produksjonsverdien.
-
-### Gjenskaping av baselinen (status 2026-12-21)
-
-Baselinen er **ikke** gjenskapt fra tomt Supabase-grunnlag. Det ble verifisert slik:
-
-- Repoet har 55 migrasjoner. Oppsettskriptet `tests/security/setup_local.sh` kjørte 27 av dem, og 20261101 er nå lagt til.
-- Fra tomt grunnlag uten fixture feiler første migrasjon, `20261012_complete_subject_structure`, fordi `topics` mangler.
-  Grunnskjemaet fra før 2026-10-12 finnes ikke i repoet.
-- Med `tests/security/production-shape.sql` stopper kjeden i `20261220_course_content_publisher`, fordi `notes.content`
-  mangler i fixturen. Fixturen er et syntetisk øyeblikksbilde og dekker ikke alle kolonner.
-- Det som er verifisert: den lokale stacken som bygges med fixture og migrasjoner til og med 20261231 har samme
-  politikk-fingeravtrykk som produksjon (`153|4e2dfa72…`). Det er tilstanden testene bruker. Den er ikke bygget
-  fra tomt.
-- Tiltak (egen fase): utvide fixturen til et fullt grunnskjema, eller hente grunnskjemaet fra produksjon som
-  skjemaeksport, og sørge for at alle migrasjoner er med i kjeden.
-
-`setup_local.sh` kjører `supabase db reset --local` mot prosjektet som `SUPABASE_PROJECT_ID` peker på. Skriptet
-nekter `studienotater`, som er det lokale utviklingsprosjektet. Kjør det bare mot et eget testprosjekt.
+`python3 supabase/tests/run.py` bygger databasen fra bunnen i en isolert lokal stack og kjører alle testene:
+116 kontroller i `content_read_access.py`, 150 i `access_matrix.py` og 63 i `study_storage_access.py`, i tillegg til
+SQL-testene. Se [database-migrations.md](database-migrations.md).
 
 ### Åpne punkter
 
-- **Grants er ikke identiske med produksjon.** `tests/security/state-fingerprint.sql` viser forskjeller i
-  tabell- og funksjonsrettigheter. Den lokale Supabase-oppsettet gir `service_role` eksplisitte rettigheter, og
-  lokalt finnes noen tabellrettigheter som produksjon ikke har (blant annet `account_deletion_log`,
-  `subject_publications` og `subject_feature_publications` for `authenticated`). Politikkene, som bestemmer
-  tilgang, er identiske. Rettighetene skal ryddes i egen sak.
-- **Legacy-politikk i Storage.** Produksjon har `Admins can delete pdf files` (bare administrator, `pdfs`).
-  Den ble beholdt av `20261217` og finnes ikke i repositoriets migrasjoner. Den er overflødig med
-  `study_files_admin_delete`, og den er ikke i den lokale baselinen.
+- **Overflødig regel i Storage.** Regelen `Admins can delete pdf files` (bare administrator, `pdfs`) dekkes av
+  `study_files_admin_delete`. Den er med i grunnskjemaet fordi den finnes i produksjon, og kan fjernes i en egen migrasjon.
 - **Publiseringsrolle.** `content_publisher_read` på `notes` og `note_folders` gjelder rollen `content_publisher`
   for publisering, ikke elever. Den er bevisst.
 - **Statisk innhold er offentlig gjennom frontend-bundelen.** Dette gjelder hele `dist/`-bundelen, som inneholder

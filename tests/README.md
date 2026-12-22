@@ -1,6 +1,6 @@
 # Tester i Teorem
 
-Denne mappen inneholder fire typer kontroller: automatiske tester, manuelle nettleserharnesser, databasekontroller og tilgangssjekker. Oversikten under forteller hva som kjøres automatisk, hva som må kjøres for hånd, og hvor de ulike områdene er dekket. Detaljerte manuelle kontroller står lenger ned, under «Manuelle kontroller og notater».
+Denne mappen inneholder automatiske tester og manuelle nettleserharnesser. Oversikten under forteller hva som kjøres automatisk, hva som må kjøres for hånd, og hvor de ulike områdene er dekket. Detaljerte manuelle kontroller står lenger ned, under «Manuelle kontroller og notater».
 
 ## Kjøre testene
 
@@ -8,13 +8,13 @@ Kjør alltid med Node 22 og `npm ci` først.
 
 | Kommando | Hva den kontrollerer | I CI |
 | --- | --- | --- |
-| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (89 filer, 935 tester) | Ja |
+| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (90 filer, 941 tester) | Ja |
 | `npm run lint` | ESLint over prosjektet | Ja |
 | `node tests/theme-light-regression.mjs` | Lysetema: CSS-filene mot `tests/theme-light-baseline.json` | Ja |
 | `npx tsc -b` | TypeScript-typer | Ja |
 | `npx vite build` | Produksjonsbygg | Ja |
 
-CI-oppsettet er `.github/workflows/checks.yml`.
+CI-oppsettet er `.github/workflows/checks.yml`. Databasetestene ligger i `supabase/tests/` og kjøres av `.github/workflows/database.yml`. SQL-filene under `database/history/tests/` hører til de gamle migrasjonene og kjøres ikke lenger automatisk.
 
 ## Hva filene er
 
@@ -22,8 +22,6 @@ CI-oppsettet er `.github/workflows/checks.yml`.
 | --- | --- | --- |
 | `*.test.mjs` | `tests/` | Automatiske tester. Kjøres av `npm test`. Navnet begynner med området, for eksempel `tdt4160-…`, `exam-…` eller `note-…`. |
 | `*.html` med `*.tsx` eller `*.mjs` | `tests/` | Manuelle nettleserharnesser. Start `npm run dev` og åpne `/tests/<navn>.html`. Kontrollene kjører i nettleseren, og resultatene vises på siden. Den bruker ikke produksjonsdata. |
-| `*.sql` | `tests/` | Kontroller av tabeller, rettigheter og RLS. Kjøres mot en lokal database, aldri mot produksjon. |
-| `security/` | `tests/security/` | Tilgangs- og rettighetssjekker (SQL og Python) mot en lokal database. |
 | `fixtures/` | `tests/fixtures/` | Stubber og testdata som de automatiske testene bruker. |
 | `theme-light-baseline.json` | `tests/` | Referansefingeravtrykk for lysetema. Oppdateres bare for de berørte filene, med `--update <fil>`, når en CSS-endring er visuelt kontrollert. |
 
@@ -46,7 +44,7 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 | Innhold og publisering | `content-publishing.test.mjs`, `course-content-*.test.mjs`, `topic-introduction-*.test.mjs`, `pensumgjennomgang-structure.test.mjs` | `topic-learning.html`, `curriculum-workspace.html` |
 | Innlogging, konto og lagring | `auth-messages.test.mjs`, `google-sign-in-*.test.mjs`, `oauth-error-redirect.test.mjs`, `register-validation.test.mjs`, `account-*.test.mjs` | `account-deletion.html`, `private-storage.html` |
 | Sikkerhetskopiering | — | `test_teorem_backup.py` (kjøres med Python) |
-| Tilgang i databasen | `tests/security/` (SQL og Python) | — |
+| Databasen: oppbygging, rettigheter og tilgang | `supabase/tests/run.py` (egen CI-jobb), `database-migrations.test.mjs` | `supabase/tests/account-deletion/run.py` |
 | Design og tema | `theme-light-regression.mjs` (CI) | `dark-surfaces.html`, `theme-consistency.html`, `app-layout.html` |
 
 ## Manuelle kontroller og notater
@@ -55,7 +53,7 @@ Resten av dokumentet er notater fra hver funksjon: hva som er testet, hvordan de
 
 ## Lagring av fagstruktur i databasen
 
-`psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f tests/subject-structure.sql`
+`psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f database/history/tests/subject-structure.sql`
 krever en **tom, disponibel UTF-8 PostgreSQL-database** og en lokal testadministrator.
 Skriptet oppretter fixture-tabeller og RLS-regler; det må aldri kjøres i Supabase
 eller en database med eksisterende data. Det laster den faktiske migrasjonen for
@@ -165,7 +163,7 @@ navigation and with Escape. A different subject route must show no fixture notes
 
 ## Flashcard source notes
 
-- Run `psql -d <disposable_database> -f tests/flashcard-source.sql` only in an
+- Run `psql -d <disposable_database> -f database/history/tests/flashcard-source.sql` only in an
   empty local test database. It tests migration reruns, old-card preservation,
   source foreign keys and keeping cards when the source note is deleted.
 
@@ -179,7 +177,7 @@ navigation and with Escape. A different subject route must show no fixture notes
   its handle; compare sidebar and cards, then refresh. Colors must stay with
   folders. Focus a handle and press an arrow key to test keyboard reordering.
   Test dark mode and the mobile notes drawer with the same fixture.
-- `psql -d <empty_disposable_database> -f tests/folder-order.sql` verifies the
+- `psql -d <empty_disposable_database> -f database/history/tests/folder-order.sql` verifies the
   migration, reruns, colors, subject scope, incomplete/duplicate lists and atomic
   rollback when RLS permits only part of an order. Requires role authenticated.
 
@@ -191,7 +189,7 @@ navigation and with Escape. A different subject route must show no fixture notes
 - `/tests/folder-order.html?role=user` renders the complete reader
   view with mock data. Verify no create/rename/delete/reorder controls, then open
   a folder. Without the query parameter the fixture uses admin permissions.
-- `psql -d <empty_disposable_database> -f tests/folder-admin.sql` needs local
+- `psql -d <empty_disposable_database> -f database/history/tests/folder-admin.sql` needs local
   roles `anon` and `authenticated`. It tests direct CRUD and the sorting RPC,
   preserved reads/colors, admin success, profile-role escalation and migration
   reruns against deliberately permissive legacy policies. Never run this test
@@ -204,7 +202,7 @@ navigation and with Escape. A different subject route must show no fixture notes
 - In `/tests/folder-order.html?role=user`, open a folder and note:
   no creation/edit/move/delete controls should appear. Reading and the personal
   favorite/read-state controls remain. This fixture never writes real data.
-- Run `tests/shared-note-admin.sql` only in an empty disposable PostgreSQL database
+- Run `database/history/tests/shared-note-admin.sql` only in an empty disposable PostgreSQL database
   with `anon`/`authenticated` roles. It includes the previous folder/role checks,
   tests direct note CRUD/moving and secondary-link writes under permissive legacy
   RLS, verifies admin operations, and checks personal favorites and progress still
@@ -220,11 +218,11 @@ navigation and with Escape. A different subject route must show no fixture notes
   arrow keys, refresh, compare card/sidebar order, and follow Next from the last
   note in Uke 1 through Uke 2 into Uten mappe. Add `?role=user` to check read-only
   controls, or `?fail` to simulate an RPC failure without changing stored order.
-- `psql -d <empty_disposable_database> -f tests/note-order.sql`: includes the
+- `psql -d <empty_disposable_database> -f database/history/tests/note-order.sql`: includes the
   existing folder/note permission suites, then verifies saved order in both kinds
   of groups, scope/duplicate/stale lists, partial-RLS rollback, admin-only RPC and
   direct writes, migration reruns, and append-on-create/move. Never run the test
-  fixture in Supabase. The deployment SQL is in database/migrations instead.
+  fixture in Supabase. The SQL that was deployed is in `database/history/migrations`.
 - `/tests/note-order-drag.html` dispatches synthetic pointer events
   through the actual SortableNotes component, performs real DOM hit testing and
   verifies one correctly scoped save. Native pointer capture is stubbed because
@@ -238,13 +236,12 @@ formler (inkludert nøstet matematikk), kildebevaring, introduksjonslagring og
 manglende migrering. Siden bruker kun simulerte nettverkskall. Bytt mellom
 leser/admin og light/dark; som admin kan introduksjonen redigeres og lagres.
 
-`tests/topic-introductions.sql` kjøres med `psql -v ON_ERROR_STOP=1 -f ...` i en
+`database/history/tests/topic-introductions.sql` kjøres med `psql -v ON_ERROR_STOP=1 -f ...` i en
 **tom disponibel lokal database** med rollene `anon` og `authenticated`.
 Testen kjører migreringene og kontrollerer adminlagring, lengdegrense, lesetilgang
 og avvisning av vanlige brukeres/anonymes skriving, inkludert direkte upsert.
 
-Kjør `database/migrations/20261014_topic_introductions.sql` manuelt i Supabase
-etter `20261013_note_folder_admin.sql`. Den nye tabellen inneholder kun
+`database/history/migrations/20261014_topic_introductions.sql` er brukt i produksjon. Den nye tabellen inneholder kun
 introduksjoner; eksisterende temaer, koblinger og notater endres ikke.
 Uten migreringen vises eksisterende temainnhold sammen med en feilmelding,
 og redigering av introduksjon er utilgjengelig.
@@ -340,13 +337,13 @@ I appen: Administrer konsepter → «Gjennomgå begreper mot kilder» (`/admin/c
 
 Gjennomgangen har nå enkeltvise Behold/Rediger/Slett-handlinger. Tidligere omtale av helt skrivebeskyttet UI gjelder før disse handlingene ble lagt til. Ingen automatisk eller massevis opprydding utføres.
 
-**Kjør `database/migrations/20261020_concept_review_actions.sql` manuelt i Supabase før bruk**, etter migreringen for beskyttede admin-roller (`20261013_note_folder_admin.sql`). Den endrer ingen eksisterende innholdsrader. Restriktive RLS-regler beskytter `concepts` og `concept_subtopics` også mot permissive eldre policyer. RPC-en validerer admin og forventet gammel tekst. ID, slug, type og koblinger beholdes ved redigering.
+`database/history/migrations/20261020_concept_review_actions.sql` er brukt i produksjon. Den endrer ingen eksisterende innholdsrader. Restriktive RLS-regler beskytter `concepts` og `concept_subtopics` også mot permissive eldre policyer. RPC-en validerer admin og forventet gammel tekst. ID, slug, type og koblinger beholdes ved redigering.
 
 Sletting krever inntasting av navnet. DB-triggeren avviser sletting når notatenes HTML/JSON/radinnhold inneholder ID eller begreps-URL, eller andre FK-referanser fortsatt finnes. Dette er konservativt og kan blokkere også en ren omtale av ID/URL. Bare `concept_subtopics` ryddes automatisk, atomisk med slettingen. Notater og tema-/undertemastruktur endres aldri. «Behold» gjelder inneværende gjennomgang og skriver ingen data. En vellykket endring laster kildeanalysen på nytt; feil beholder utkastet.
 
 - `/tests/concept-review-actions.html`: 11 UI/service-tester med mock-RPC, ingen ekte skriving.
 - `/tests/concept-review.html`: kilde/status- og tilgangsregresjoner.
-- `tests/concept-review-actions.sql`: kjør kun i en tom, disponibel lokal PostgreSQL-database. Tester migration/RLS/RPC, vanlig bruker, anonym bruker, bevarte ID-er/slug/koblinger, konflikt, ugyldig tekst, navnekollisjon, blokkering av notatreferanser/andre FK-er og atomisk opprydding. Skal ikke kjøres mot produksjon.
+- `database/history/tests/concept-review-actions.sql`: kjør kun i en tom, disponibel lokal PostgreSQL-database. Tester migration/RLS/RPC, vanlig bruker, anonym bruker, bevarte ID-er/slug/koblinger, konflikt, ugyldig tekst, navnekollisjon, blokkering av notatreferanser/andre FK-er og atomisk opprydding. Skal ikke kjøres mot produksjon.
 
 #### Lazy lasting i gjennomgangen
 

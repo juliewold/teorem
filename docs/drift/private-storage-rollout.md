@@ -48,7 +48,7 @@ content cannot be recalled. This is access control, not copy protection.
    Confirm RLS is enabled, both bucket IDs exist, and the existing protected
    `profiles.role`/`can_manage_note_folders()` migration is installed. Inventory
    whether other clients use these buckets or require anonymous listing.
-2. **Manually** run `migrations/20261031_private_study_storage_policies.sql`.
+2. **Manually** run `database/history/migrations/20261031_private_study_storage_policies.sql`.
    It preserves object rows, bucket visibility, grants and other buckets.
    Restrictive guards prevent older permissive/ALL policies from authorizing
    anonymous reads/listing or non-admin writes. While buckets are still public,
@@ -97,7 +97,7 @@ cleanup or rollback is included in this change.
 
 - `node --experimental-vm-modules tests/private-storage.mjs`: signing, old/new
   references, anonymous accounts, renewal, revocation events and async races.
-- `tests/private-storage.sql`: run only in an empty disposable PostgreSQL cluster;
+- `database/history/tests/private-storage.sql`: run only in an empty disposable PostgreSQL cluster;
   uses synthetic Storage/auth tables and deliberately permissive legacy policies.
   Tests reader/admin/anonymous rights, moving into a protected bucket, preserving
   unrelated buckets, idempotency and unchanged bucket visibility/object rows.
