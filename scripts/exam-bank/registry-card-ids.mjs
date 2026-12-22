@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 import { build } from "vite";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const registry = join(root, "src/data/tdt4120-forelesninger/registry.ts");
+const registry = join(root, "src/subjects/tdt4120/lectures/registry.ts");
 const subjectId = "tdt4120";
 const marker = "CARD_IDS ";
 
