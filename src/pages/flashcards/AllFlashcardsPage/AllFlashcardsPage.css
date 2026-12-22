@@ -19,20 +19,9 @@
   margin: var(--space-8) 0 var(--space-12);
 }
 
+/* Rendered as a shared primary button. */
 .deck-button {
-  display: block;
   width: 100%;
-
-  text-align: center;
-
   margin-top: var(--space-24);
-  padding: var(--space-14);
-
-  background: #b38bf3;
-  color: white;
-
-  border-radius: var(--radius-pill);
-  text-decoration: none;
-  font-weight: 600;
 }
 .flashcards-subject-search { max-width: 520px; margin-block: var(--space-16); }
