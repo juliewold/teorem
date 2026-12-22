@@ -1,19 +1,24 @@
 import type { FormulaBookStatus, Lesson, LessonBlock } from "../../components/lesson/types";
+import { subjectModule } from "../../subjects/modules";
 
-// Lessons are separate chunks, loaded only when a topic page or the formula collection needs them.
-const modules = import.meta.glob<{ lesson: Lesson }>("../../subjects/*/lessons/*.ts");
-const path = (subjectId: string, unitId: string) => `../../subjects/${subjectId}/lessons/${unitId}.ts`;
+// The lesson files are listed by each subject module (src/subjects/<id>/subject.ts). Each lesson is its own chunk,
+// loaded only when a topic page or the formula collection needs it.
+const lessonLoaders = (subjectId: string) => subjectModule(subjectId)?.lessons;
 
-export const hasLesson = (subjectId: string, unitId: string) => path(subjectId, unitId) in modules;
+export function hasLesson(subjectId: string, unitId: string): boolean {
+  const loaders = lessonLoaders(subjectId);
+  return loaders !== undefined && Object.hasOwn(loaders, unitId);
+}
 
 export async function loadLesson(subjectId: string, unitId: string): Promise<Lesson | undefined> {
-  const load = modules[path(subjectId, unitId)];
+  const loaders = lessonLoaders(subjectId);
+  const load = loaders && Object.hasOwn(loaders, unitId) ? loaders[unitId] : undefined;
   return load ? (await load()).lesson : undefined;
 }
 
 export async function loadSubjectLessons(subjectId: string): Promise<Lesson[]> {
-  const loaders = Object.entries(modules).filter(([key]) => key.startsWith(`../../subjects/${subjectId}/lessons/`));
-  return Promise.all(loaders.map(async ([, load]) => (await load()).lesson));
+  const loaders = Object.values(lessonLoaders(subjectId) ?? {});
+  return Promise.all(loaders.map(async load => (await load()).lesson));
 }
 
 export type LessonFormula = { key: string; latex: string; name: string; caption?: string; book?: FormulaBookStatus; sectionId: string; sectionTitle: string };

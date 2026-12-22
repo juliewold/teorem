@@ -1,3 +1,4 @@
+import type { Lesson } from "../components/lesson/types";
 import type { LectureAppDefinition } from "../components/lecture/LectureTopicPage/lectureApp";
 import type { PensumGroup } from "../services/subjects/pensum";
 import type { FlashcardStudyInfo } from "../services/study/flashcardTopics";
@@ -65,4 +66,9 @@ export type SubjectModule = {
     /** The lecture list for the subject page. Small, without the lecture pages. */
     pensum: () => Promise<PensumGroup[]>;
   };
+  /**
+   * The lesson files: the pensum notes that topic pages and the formula collection show. Keyed by unit id, which is also
+   * the file name. Each loader downloads one lesson, when it is needed.
+   */
+  lessons?: Readonly<Record<string, () => Promise<{ lesson: Lesson }>>>;
 };
