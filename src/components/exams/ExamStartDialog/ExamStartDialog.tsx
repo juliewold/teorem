@@ -1,5 +1,8 @@
 import "./ExamStartDialog.css";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import { Alert } from "../../ui/Alert/Alert";
+import { Button } from "../../ui/Button/Button";
+import { Dialog, DialogActions } from "../../ui/Dialog/Dialog";
 import { formatDuration } from "../../../pages/exams/ExamHubPage/examHubRows";
 
 const EXTRA_TIME_OPTIONS = [0, 10, 15, 30, 60];
@@ -16,27 +19,12 @@ type Props = {
 
 // Startdialogen for en simulering. Tiden starter først når studenten trykker «Start eksamen».
 export function ExamStartDialog({ title, durationMinutes, excludedTasks, busy, error, onCancel, onStart }: Props) {
-  const dialog = useRef<HTMLDialogElement>(null);
   const [extra, setExtra] = useState(0);
-
-  useEffect(() => {
-    const element = dialog.current;
-    if (element && !element.open) element.showModal();
-  }, []);
 
   const total = durationMinutes + extra;
 
   return (
-    <dialog
-      ref={dialog}
-      className="exam-start-dialog"
-      aria-labelledby="exam-start-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        if (!busy) onCancel();
-      }}
-    >
-      <h2 id="exam-start-title">{title}</h2>
+    <Dialog title={title} busy={busy} onClose={onCancel}>
       <dl className="exam-start-facts">
         <div>
           <dt>Original varighet</dt>
@@ -72,15 +60,11 @@ export function ExamStartDialog({ title, durationMinutes, excludedTasks, busy, e
           <li>{excludedTasks} oppgaver med flere riktige svar er ikke med i simuleringen.</li>
         )}
       </ul>
-      {error && <p className="exam-start-error" role="alert">{error}</p>}
-      <div className="exam-start-actions">
-        <button type="button" className="exam-start-cancel" onClick={onCancel} disabled={busy}>
-          Avbryt
-        </button>
-        <button type="button" className="exam-start-confirm" onClick={() => onStart(extra)} disabled={busy}>
-          {busy ? "Starter…" : "Start eksamen"}
-        </button>
-      </div>
-    </dialog>
+      {error && <Alert>{error}</Alert>}
+      <DialogActions>
+        <Button variant="quiet" onClick={onCancel} disabled={busy}>Avbryt</Button>
+        <Button onClick={() => onStart(extra)} disabled={busy}>{busy ? "Starter…" : "Start eksamen"}</Button>
+      </DialogActions>
+    </Dialog>
   );
 }

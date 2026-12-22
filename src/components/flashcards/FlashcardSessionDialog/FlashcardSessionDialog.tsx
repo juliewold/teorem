@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { useState } from "react";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import type { DrillCategory, DrillMode } from "../../../services/study/flashcardDrill";
 import type { FlashcardProgress } from "../../../services/study/flashcardProgressService";
@@ -13,7 +12,9 @@ import type { PracticeLength, PracticeOrder } from "../../../services/study/flas
 import { practiceSessionSize } from "../../../services/study/practiceSessionSize";
 import { loadPracticeSettings, savePracticeSettings, type PracticeSettings } from "../../../services/study/practiceSettings";
 import type { TopicGroup } from "../../../services/study/flashcardTopicGroups";
-import "../../notes/FolderCard/FolderCard.css";
+import { Button } from "../../ui/Button/Button";
+import { Choice, ChoiceGroup } from "../../ui/Choice/Choice";
+import { Dialog } from "../../ui/Dialog/Dialog";
 import "./FlashcardSessionDialog.css";
 
 const lengths = [[10, "10"], [20, "20"], [30, "30"], ["all", "Alle"]] as const;
@@ -56,17 +57,11 @@ type ChoicesProps<Value> = {
 };
 
 const Choices = <Value extends string | number>({ legend, options, value, onChange, grid }: ChoicesProps<Value>) => (
-  <fieldset>
-    <legend>{legend}</legend>
-    <div className={grid ? "flashcard-session-options flashcard-session-options-grid" : "flashcard-session-options"}>
-      {options.map(([option, label]) => (
-        <label key={option} className="flashcard-session-option">
-          <input type="radio" name={legend} checked={value === option} onChange={() => onChange(option)} />
-          <span>{label}</span>
-        </label>
-      ))}
-    </div>
-  </fieldset>
+  <ChoiceGroup legend={legend} columns={grid ? 3 : undefined}>
+    {options.map(([option, label]) => (
+      <Choice key={option} name={legend} checked={value === option} onChange={() => onChange(option)}>{label}</Choice>
+    ))}
+  </ChoiceGroup>
 );
 
 type TopicChoicesProps = {
@@ -77,25 +72,15 @@ type TopicChoicesProps = {
 
 /** Temaer the learner can add to the practice. A tema without cards cannot be chosen. */
 const TopicChoices = ({ groups, selected, onToggle }: TopicChoicesProps) => (
-  <fieldset>
-    <legend>Temaer</legend>
-    <div className="flashcard-session-options flashcard-session-options-topics">
-      {groups.map(({ key, title, cards }) => (
-        <label key={key} className="flashcard-session-option flashcard-session-topic">
-          <input
-            type="checkbox"
-            checked={selected.has(key)}
-            disabled={cards.length === 0}
-            onChange={() => onToggle(key)}
-          />
-          <span>
-            <span className="flashcard-session-topic-name">{title}</span>
-            <span className="flashcard-session-count">{cards.length}</span>
-          </span>
-        </label>
-      ))}
-    </div>
-  </fieldset>
+  <ChoiceGroup legend="Temaer" columns={2}>
+    {groups.map(({ key, title, cards }) => (
+      <Choice key={key} className="flashcard-session-topic" checked={selected.has(key)} disabled={cards.length === 0}
+        onChange={() => onToggle(key)}>
+        <span className="flashcard-session-topic-name">{title}</span>
+        <span className="flashcard-session-count">{cards.length}</span>
+      </Choice>
+    ))}
+  </ChoiceGroup>
 );
 
 type Props = {
@@ -117,7 +102,6 @@ type Props = {
 };
 
 export const FlashcardSessionDialog = ({ title, cards, topicGroups, progress, drill, onClose, onStart }: Props) => {
-  const dialog = useRef<HTMLDialogElement>(null);
   const [settings, setSettings] = useState<PracticeSettings>(() =>
     drill ? loadPracticeSettings() : { category: "mixed", mode: "typed", length: 20, order: "practice" },
   );
@@ -132,12 +116,6 @@ export const FlashcardSessionDialog = ({ title, cards, topicGroups, progress, dr
   const [scope, setScope] = useState<Scope>("all");
   const [selectedTopics, setSelectedTopics] = useState<ReadonlySet<string>>(() => new Set());
   const [status, setStatus] = useState<FlashcardStatusFilter>("all");
-
-  useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    return () => element?.close();
-  }, []);
 
   const chosenGroups = topicGroups.filter(({ key }) => selectedTopics.has(key));
   const scopeCards = scope === "all" ? cards : chosenGroups.flatMap(({ cards: groupCards }) => groupCards);
@@ -163,31 +141,7 @@ export const FlashcardSessionDialog = ({ title, cards, topicGroups, progress, dr
   };
 
   return (
-    <dialog
-      ref={dialog}
-      className="folder-modal flashcard-session-dialog"
-      aria-labelledby="flashcard-session-title"
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
-          if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) onClose();
-        }
-      }}
-    >
-      <div className="folder-modal-header">
-        <div>
-          <p className="folder-modal-label">{title}</p>
-          <h2 id="flashcard-session-title">Tilpass øving</h2>
-        </div>
-        <button type="button" className="folder-modal-close" aria-label="Lukk" onClick={onClose}>
-          <X size={20} />
-        </button>
-      </div>
-
+    <Dialog label={title} title="Tilpass øving" className="flashcard-session-dialog" onClose={onClose}>
       <form className="flashcard-session-form" onSubmit={(event) => {
         event.preventDefault();
         if (available > 0) onStart({ title: sessionTitle, cards: selectedCards }, length, order, category, mode);
@@ -233,9 +187,9 @@ export const FlashcardSessionDialog = ({ title, cards, topicGroups, progress, dr
               ? `Økten har ${sessionItems} oppgaver (${selectedCount} kort i valget).`
               : `Økten har ${sessionItems} kort${sessionItems < selectedCount ? ` (av ${selectedCount} i valget)` : ""}.`)}
           </p>
-          <button type="submit" className="folder-modal-submit flashcard-session-start" disabled={available === 0}>Start øving</button>
+          <Button type="submit" className="flashcard-session-start" disabled={available === 0}>Start øving</Button>
         </footer>
       </form>
-    </dialog>
+    </Dialog>
   );
 };
