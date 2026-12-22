@@ -12,11 +12,16 @@ export const tdt4120: SubjectModule = {
     algorithmBankSegment: "alg",
     inactiveFlashcards: () => import("./flashcards/tdt4120StudyPlan.ts").then(module => module.inactiveTdt4120CardIds),
     flashcardStudy: () => import("./flashcards/tdt4120StudyPlan.ts").then(module => module.tdt4120StudyInfo),
-    exams: { bank: true },
   },
   lectures: {
     app: () => import("./lectures/lectureApp").then(module => module.lectureApp),
     pensum: () => import("./lectures/pensum.ts").then(module => module.lecturePensum()),
+  },
+  exams: {
+    bank: () => import("./exams/examSetAccess").then(module => module.examBank),
+  },
+  flashcards: {
+    learningCard: () => import("./flashcards/Tdt4120LearningCard"),
   },
   lessons: {
     "01": () => import("./lessons/01.ts"),

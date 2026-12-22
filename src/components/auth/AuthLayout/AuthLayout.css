@@ -25,3 +25,80 @@
   margin: 0 0 32px;
   font-size: 2rem;
 }
+
+/* The forms inside the layout. */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.auth-form label {
+  font-weight: 600;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--theme-border, #ddd6ea);
+  border-radius: 12px;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.auth-form input:focus {
+  outline: 2px solid var(--app-control-border);
+  border-color: transparent;
+}
+
+.auth-form button {
+  margin-top: 12px;
+}
+
+.auth-switch {
+  margin-top: 24px;
+  text-align: center;
+  color: var(--app-muted-strong);
+}
+
+.auth-switch a {
+  color: var(--theme-accent, #8b6bb3);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+.forgot-password-link {
+  align-self: flex-end;
+  color: var(--theme-accent, #8b6bb3);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgot-password-link:hover {
+  text-decoration: underline;
+}
+
+.auth-hints {
+  margin: 4px 0 12px;
+}
+.auth-hints p {
+  margin: 2px 0;
+  font-size: 0.85rem;
+}
+.auth-hint {
+  color: inherit;
+  opacity: 0.8;
+}
+.auth-hint-ok {
+  color: #1f7a3a;
+  opacity: 1;
+}
+.auth-hint-bad {
+  color: #b42318;
+  opacity: 1;
+}

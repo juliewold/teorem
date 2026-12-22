@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { subjects } from "../../../subjects/registry";
 import { generateTopicsForSubject } from "../../../services/concepts/knowledgeBaseService";
-import "../../subjects/SubjectPage/SubjectPage.css";
+import { Button } from "../../../components/ui/Button/Button";
+import "./KnowledgeBasePage.css";
 
 export function KnowledgeBasePage() {
   const [subjectId, setSubjectId] = useState(subjects[0].id);
@@ -65,7 +66,7 @@ export function KnowledgeBasePage() {
     </select></label>
         <section className="subject-knowledge-base">
           <div>
-            <p className="subject-progress-label">AI-kunnskapsbase</p>
+            <p className="page-label">AI-kunnskapsbase</p>
             <h2>Bygg begreper automatisk</h2>
             <p>
               Analyser fagets notater og opprett begreper og forklaringer
@@ -73,15 +74,14 @@ export function KnowledgeBasePage() {
             </p>
           </div>
 
-          <button
-            type="button"
+          <Button
             onClick={() => void handleGenerateKnowledgeBase()}
             disabled={isGeneratingKnowledgeBase}
           >
             {isGeneratingKnowledgeBase
               ? "Genererer kunnskapsbase..."
               : "Generer kunnskapsbase"}
-          </button>
+          </Button>
 
           {knowledgeBaseMessage && <p>{knowledgeBaseMessage}</p>}
         </section>

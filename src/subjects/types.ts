@@ -1,3 +1,6 @@
+import type { ComponentType } from "react";
+import type { PracticeCardProps } from "../components/flashcards/FlashcardPractice/FlashcardPractice";
+import type { ExamBankSource, SolutionPageSet } from "../services/exams/examSources";
 import type { Lesson } from "../components/lesson/types";
 import type { LectureAppDefinition } from "../components/lecture/LectureTopicPage/lectureApp";
 import type { PensumGroup } from "../services/subjects/pensum";
@@ -42,16 +45,6 @@ export type SubjectSettings = {
   practiceQuestions?: boolean;
   /** Topic groups on the practice page. */
   practiceTopicGroups?: readonly { title: string; topics: readonly string[] }[];
-  /**
-   * Exam material that is built into the app, next to the exam PDFs that are stored in the database.
-   * A course without this key shows only its PDF exams.
-   */
-  exams?: {
-    /** Structured sets with cards and self-assessment, from the static exam bank. */
-    bank?: boolean;
-    /** Exam sets written as lecture pages with solutions. */
-    lecturePageSets?: boolean;
-  };
 };
 
 /**
@@ -65,6 +58,20 @@ export type SubjectModule = {
     app: () => Promise<LectureAppDefinition>;
     /** The lecture list for the subject page. Small, without the lecture pages. */
     pensum: () => Promise<PensumGroup[]>;
+  };
+  /**
+   * Exam material that is built into the app, next to the exam PDFs that are stored in the database.
+   * A course without this key shows only its PDF exams.
+   */
+  exams?: {
+    /** Structured sets with cards and self-assessment. */
+    bank?: () => Promise<ExamBankSource>;
+    /** Exam sets written as lecture pages with solutions. */
+    solutionPages?: () => Promise<SolutionPageSet[]>;
+  };
+  flashcards?: {
+    /** The card shown for flashcards with learning aids (settings.learningAids). */
+    learningCard: () => Promise<{ default: ComponentType<PracticeCardProps> }>;
   };
   /**
    * The lesson files: the pensum notes that topic pages and the formula collection show. Keyed by unit id, which is also

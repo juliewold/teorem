@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Alert } from "../../ui/Alert/Alert";
 import { Button } from "../../ui/Button/Button";
 import { Dialog, DialogActions } from "../../ui/Dialog/Dialog";
-import { formatDuration } from "../../../pages/exams/ExamHubPage/examHubRows";
+import { formatDuration } from "../../../services/exams/examDuration";
 
 const EXTRA_TIME_OPTIONS = [0, 10, 15, 30, 60];
 

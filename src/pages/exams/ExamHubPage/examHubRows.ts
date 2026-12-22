@@ -1,28 +1,9 @@
 // Radene i eksamensoversikten. Ren logikk uten React, så den kan testes direkte.
 // Strukturert eksamensbank, PDF-eksamener og løsningssider fra TDT4160 samles i én liste etter år.
+import { formatDuration } from "../../../services/exams/examDuration.ts";
+import type { BankCoverage, BankSetSummary, SolutionPageSet } from "../../../services/exams/examSources";
 import type { SimulatableExam } from "../../../services/exams/examAttemptsService";
 import type { DatabaseExam } from "../../../services/exams/examsService";
-
-export type BankCoverage = "complete" | "curriculum" | "partial" | "unknown";
-
-export type HubBankSet = {
-  id: string;
-  year: number;
-  month: number;
-  type: string;
-  coverage: BankCoverage;
-  taskCount: number;
-  /** Ett eller flere flervalgsalternativer er skrevet av Teorem, ikke hentet fra eksamen. */
-  customOptions: boolean;
-};
-
-export type HubSolutionSet = {
-  key: string;
-  title: string;
-  year: number;
-  dateLabel: string;
-  taskCount: number;
-};
 
 export type HubRowKind = "bank" | "pdf" | "solution";
 
@@ -56,14 +37,6 @@ export type HubRow = {
   solutionKey?: string;
 };
 
-export function formatDuration(minutes: number): string {
-  const hours = Math.floor(minutes / 60);
-  const rest = minutes % 60;
-  if (hours === 0) return `${rest} min`;
-  if (rest === 0) return `${hours} ${hours === 1 ? "time" : "timer"}`;
-  return `${hours} t ${rest} min`;
-}
-
 const BANK_COVERAGE: Record<BankCoverage, Tag> = {
   complete: { label: "Komplett dekning", tone: "complete" },
   curriculum: { label: "Utvalg etter pensum", tone: "custom" },
@@ -78,7 +51,7 @@ function isContinuationSemester(semester: string): boolean {
 }
 
 // Samme eksamenssitting: samme år, og enten kontinuasjon mot august eller ordinær mot høst/desember.
-export function isSameSitting(pdf: Pick<DatabaseExam, "semester" | "year">, bank: Pick<HubBankSet, "year" | "month">): boolean {
+export function isSameSitting(pdf: Pick<DatabaseExam, "semester" | "year">, bank: Pick<BankSetSummary, "year" | "month">): boolean {
   if (pdf.year !== bank.year) return false;
   const continuation = isContinuationSemester(pdf.semester);
   return continuation ? bank.month === 8 : bank.month !== 8 && /høst|des|nov|ordin/i.test(pdf.semester);
@@ -90,11 +63,11 @@ function metaParts(parts: (string | null | undefined | false)[]): string {
 
 export function buildHubRows(input: {
   subjectId: string;
-  bankSets: HubBankSet[];
+  bankSets: BankSetSummary[];
   pdfExams: DatabaseExam[];
   pdfCompleted: Record<string, number>;
   simulatable: SimulatableExam[];
-  solutions: HubSolutionSet[];
+  solutions: SolutionPageSet[];
 }): HubRow[] {
   const simulatable = new Map(input.simulatable.map((exam) => [exam.examRef, exam.durationMinutes]));
   // Varighet vises bare når den er kjent. Uten den finnes ingen simulering, og det står ingen ting om det i raden.

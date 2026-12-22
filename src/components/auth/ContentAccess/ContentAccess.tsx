@@ -2,9 +2,9 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useResolvedPath, type LinkProps } from "react-router-dom";
 import { X } from "lucide-react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import { LoginPage } from "../../../pages/auth/LoginPage/LoginPage";
-import { RegisterPage } from "../../../pages/auth/RegisterPage/RegisterPage";
-import { ForgotPasswordPage } from "../../../pages/auth/ForgotPasswordPage/ForgotPasswordPage";
+import { LoginForm } from "../LoginForm/LoginForm";
+import { RegisterForm } from "../RegisterForm/RegisterForm";
+import { ForgotPasswordForm } from "../ForgotPasswordForm/ForgotPasswordForm";
 import { IconButton } from "../../ui/Button/Button";
 import { Dialog } from "../../ui/Dialog/Dialog";
 import "./ContentAccess.css";
@@ -46,9 +46,9 @@ export function ContentAccess({ children }: { children: ReactNode }) {
       <Dialog title={mode === "register" ? "Opprett konto" : mode === "reset" ? "Glemt passord" : "Logg inn"}
         header="none" className="content-access-dialog" onClose={dismiss}>
         <IconButton label="Lukk" className="content-access-close" onClick={dismiss}><X size={21} /></IconButton>
-        {mode === "register" ? <RegisterPage destination={destination} onLogin={() => setMode("login")} onSuccess={continueToContent} />
-          : mode === "reset" ? <ForgotPasswordPage onLogin={() => setMode("login")} />
-          : <LoginPage onSuccess={continueToContent} onRegister={() => setMode("register")} onReset={() => setMode("reset")} />}
+        {mode === "register" ? <RegisterForm destination={destination} onLogin={() => setMode("login")} onSuccess={continueToContent} />
+          : mode === "reset" ? <ForgotPasswordForm onLogin={() => setMode("login")} />
+          : <LoginForm onSuccess={continueToContent} onRegister={() => setMode("register")} onReset={() => setMode("reset")} />}
       </Dialog>
     )}
   </AccessContext.Provider>;

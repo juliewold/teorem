@@ -5,7 +5,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { ExamSimulationView } from "../../../components/exams/examSimulation/ExamSimulationView";
 import { AttemptResults } from "../../../components/exams/examSimulation/AttemptResults";
 import type { QuestionCard } from "../../../components/exams/examSimulation/AttemptQuestion";
-import { getBankCard } from "../../../subjects/tdt4120/exams/examSetAccess";
+import { useExamSources } from "../../../hooks/useExamSources";
 import {
   getExamAttempt,
   type AttemptTask,
@@ -16,6 +16,7 @@ import { getExamsBySubject, type DatabaseExam } from "../../../services/exams/ex
 // Ett forsøk: simuleringen mens det pågår, og resultatet etterpå. Samme adresse for begge.
 export const ExamAttemptPage = () => {
   const { subjectId = "", attemptId = "" } = useParams();
+  const { bank } = useExamSources(subjectId);
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
   const [pdfExam, setPdfExam] = useState<DatabaseExam | null>(null);
   const [loading, setLoading] = useState(true);
@@ -71,8 +72,8 @@ export const ExamAttemptPage = () => {
   }
 
   const resolveCard = (taskKey: string): QuestionCard | null => {
-    if (!attempt.examRef.startsWith("bank:")) return null;
-    return (getBankCard(attempt.examRef, taskKey) as QuestionCard | null) ?? null;
+    const card = bank?.cards(attempt.examRef)?.find((item) => item.id === taskKey);
+    return (card as QuestionCard | undefined) ?? null;
   };
 
   // Løsningsforslag: bankoppgaver åpnes i øvingsvisningen, PDF-eksamener i løsningsvisningen.

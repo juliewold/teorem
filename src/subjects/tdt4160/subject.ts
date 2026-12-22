@@ -5,7 +5,9 @@ import type { SubjectModule } from "../types";
 export const tdt4160: SubjectModule = {
   settings: {
     lectureModule: true,
-    exams: { lecturePageSets: true },
+  },
+  exams: {
+    solutionPages: () => import("./exams/felles/solutionSets").then(module => module.solutionPages()),
   },
   lectures: {
     app: () => import("./lectures/lectureApp").then(module => module.lectureApp),

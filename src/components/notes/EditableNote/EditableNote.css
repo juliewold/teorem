@@ -16,15 +16,6 @@
   padding: 0 1.5rem;
 }
 
-.editable-note-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-
-  margin-bottom: 1.25rem;
-}
-
 .editable-note-subject {
   color: var(--theme-muted, #8a8390);
 
@@ -38,51 +29,6 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-}
-
-/* Knapper */
-
-.editable-note-cancel-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-
-  min-height: 36px;
-  padding: 0.45rem 0.75rem;
-
-  border-radius: 9px;
-
-  font: inherit;
-  font-size: 0.86rem;
-  font-weight: 650;
-
-  cursor: pointer;
-
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    color 0.15s ease,
-    transform 0.15s ease;
-}
-
-.editable-note-cancel-button {
-  border: 1px solid var(--app-border-neutral);
-
-  background: var(--app-surface);
-  color: var(--theme-muted, #4b5563);
-}
-
-.editable-note-cancel-button:hover {
-  background: var(--theme-surface-raised, #f9fafb);
-
-  transform: translateY(-1px);
-}
-
-.editable-note-cancel-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-  transform: none;
 }
 
 /* Dokumentheader */
@@ -173,28 +119,10 @@
   min-height: 500px;
 }
 
-.editable-note-content {
-  max-width: 900px;
-  min-height: 300px;
-
-  margin: 0 auto;
-  padding: 0.75rem 1.5rem 5rem;
-
-  color: var(--app-text-neutral);
-
-  font-size: 1.05rem;
-  line-height: 1.8;
-}
-
 /* Meldinger */
 
 .editable-note-message {
   margin: 0 0 1.25rem;
-}
-
-.editable-note-success {
-  background: #dcfce7;
-  color: var(--theme-success-text, #166534);
 }
 
 /* Lagrestatus */
@@ -222,64 +150,6 @@
   to {
     transform: rotate(360deg);
   }
-}
-
-/* Tema og undertema i redigeringsmodus */
-
-.editable-note-classification {
-  display: grid;
-  grid-template-columns:
-    auto minmax(160px, 1fr)
-    auto minmax(190px, 1fr);
-
-  align-items: center;
-  gap: 0.5rem;
-
-  margin: 0.85rem 0 1.15rem;
-}
-
-.editable-note-classification label {
-  color: var(--theme-muted, #746d79);
-
-  font-size: 0.88rem;
-  font-weight: 600;
-}
-
-.editable-note-classification select {
-  width: 100%;
-  min-height: 40px;
-
-  padding: 0.6rem 2.1rem 0.6rem 0.8rem;
-
-  border: 1px solid var(--theme-border, #ded7e5);
-  border-radius: 10px;
-
-  background: var(--app-surface);
-  color: var(--theme-text, #332d38);
-
-  font: inherit;
-
-  cursor: pointer;
-  outline: none;
-
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
-}
-
-.editable-note-classification select:hover {
-  border-color: #bca8e8;
-}
-
-.editable-note-classification select:focus {
-  border-color: var(--app-accent-light);
-
-  box-shadow: 0 0 0 3px rgba(155, 110, 232, 0.12);
-}
-
-.editable-note-classification select:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 /* Flere undertemaer */
@@ -442,19 +312,6 @@
   content: "·";
 }
 
-/* Tablet */
-
-@media (max-width: 760px) {
-  .editable-note-classification {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
-  }
-
-  .editable-note-classification label:not(:first-child) {
-    margin-top: 0.5rem;
-  }
-}
-
 @media (max-width: 700px) {
   .editable-note-topbar,
   .editable-note-document-header {
@@ -466,11 +323,6 @@
   .editable-note-title-input {
     font-size: 2.6rem;
   }
-
-  .editable-note-content {
-    padding-right: 1rem;
-    padding-left: 1rem;
-  }
 }
 
 /* Mobil */
@@ -479,10 +331,6 @@
   .editable-note-topbar {
     margin-bottom: 0.6rem;
     padding: 0;
-  }
-
-  .editable-note-toolbar {
-    margin-bottom: 1rem;
   }
 
   .editable-note-document-header {
@@ -522,18 +370,6 @@
 
   .editable-note-description-input {
     margin-top: 1.05rem;
-  }
-
-  .editable-note-content {
-    padding: 0.5rem 0 4rem;
-
-    font-size: 1rem;
-    line-height: 1.75;
-  }
-
-  .editable-note-cancel-button {
-    min-height: 36px;
-    padding: 0.45rem 0.65rem;
   }
 
   .editable-note-save-status {
