@@ -1,6 +1,7 @@
 import "./examSimulation.css";
 import { useState } from "react";
-import { rt, colorPseudo } from "../../../subjects/tdt4120/lectures/shared/felles-komponenter";
+import { colorPseudo } from "../../lesson/pseudocode";
+import { rt } from "../../lesson/teachingText";
 import {
   setSelfAssessment,
   type AttemptTask,
@@ -168,7 +169,7 @@ export function AttemptResults({ attempt, resolveCard, solutionHref, hasPdf }: P
                   {card.figure && <div className="attempt-figure">{card.figure}</div>}
                   {card.code && (
                     <div className="pseudo attempt-code">
-                      {card.code.map((line, index) => <span className="ln" key={index}>{colorPseudo(line, undefined)}</span>)}
+                      {card.code.map((line, index) => <span className="ln" key={index}>{colorPseudo(line)}</span>)}
                     </div>
                   )}
                 </>

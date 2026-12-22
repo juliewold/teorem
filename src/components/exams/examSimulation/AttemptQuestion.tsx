@@ -1,5 +1,6 @@
 import type { ChangeEvent, ReactNode } from "react";
-import { rt, colorPseudo } from "../../../subjects/tdt4120/lectures/shared/felles-komponenter";
+import { colorPseudo } from "../../lesson/pseudocode";
+import { rt } from "../../lesson/teachingText";
 import type { ExamCardEntry } from "../../../services/exams/examBank/examBankModel";
 import { choiceLetter } from "./examAttemptModel";
 
@@ -66,7 +67,7 @@ export function AttemptQuestion({
           {card.code && (
             <div className="pseudo attempt-code">
               {card.code.map((line, index) => (
-                <span className="ln" key={index}>{colorPseudo(line, undefined)}</span>
+                <span className="ln" key={index}>{colorPseudo(line)}</span>
               ))}
             </div>
           )}

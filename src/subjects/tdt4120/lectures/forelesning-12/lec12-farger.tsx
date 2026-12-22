@@ -5,7 +5,7 @@
 // følger temaet). Mørk side bruker de lysere variantene (dark) der bakgrunnen er mørk. Gul boks er alltid lys.
 // Blå brukes ikke i denne forelesningen. Turkis er bare kilden s. Oransje er bare forøkende sti (o).
 import { GUL_BOKS } from "../shared/felles-gul-boks";
-import { medNotasjon } from "../shared/felles-tekst";
+import { medNotasjon } from "../../../../components/lesson/notation";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 

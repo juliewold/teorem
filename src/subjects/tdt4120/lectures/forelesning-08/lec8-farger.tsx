@@ -5,7 +5,7 @@
 // Kantene i grafen bruker de samme rollene for kanttyper (tree, back, fwd, cross) og aktiv kant (cur), slik at forklaringen
 // og figuren bruker samme farge.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
-import { rt, mathSplit } from "../shared/felles-tekst";
+import { rt, mathSplit } from "../../../../components/lesson/teachingText";
 import * as React from "react";
 import "./lec8.css";
 import { mixWhite } from "../shared/felles-farger";

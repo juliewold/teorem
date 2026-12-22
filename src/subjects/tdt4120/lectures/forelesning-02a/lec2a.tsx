@@ -3,7 +3,7 @@
 import * as React from "react";
 import { RuntimeDerivation, VB, Why, rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { medNotasjon } from "../shared/felles-tekst";
+import { medNotasjon } from "../../../../components/lesson/notation";
 import { StaticArr } from "../shared/felles-algoritmevisualisering";
 import { DirectFig, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV } from "./lec2a-sim";
 import { LECTURE1_THEMES } from "../forelesning-01/lec1-temaer";

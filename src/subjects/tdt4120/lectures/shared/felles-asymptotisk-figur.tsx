@@ -1,7 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
-import { rt } from "./felles-tekst";
+import { rt } from "../../../../components/lesson/teachingText";
 
 // ---------- Asymptotisk notasjon som figur ----------
 // Fargene er faste: f(n) hvit, O blå, Ω rød, Θ grønn, o lilla, ω oransje.

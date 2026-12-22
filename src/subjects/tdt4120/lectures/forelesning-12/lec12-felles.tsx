@@ -9,7 +9,7 @@ import { useContext } from "react";
 import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
-import { medNotasjon } from "../shared/felles-tekst";
+import { medNotasjon } from "../../../../components/lesson/notation";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel12, YellowBox12, VCOL12, ROLLE12, rtc12, vt, pageCol, isValTok } from "./lec12-farger";

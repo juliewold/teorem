@@ -2,7 +2,9 @@
 // Løsningsvisning (MSol) og sammenleggbar boks (Eks) for bevis og eksamensløsninger.
 // Flyttet hit fra forelesning-03/lec3-splitt-og-hersk.tsx for å bryte importsyklusen mellom forelesning 3 og 9.
 import * as React from "react";
-import { rt, TeX, VB, mathSplit } from "./felles-tekst";
+import { rt, mathSplit } from "../../../../components/lesson/teachingText";
+import { TeX } from "../../../../components/lesson/TeX";
+import { VB } from "../../../../components/lesson/ValueBox";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 
 export function MSol({ steps }) {
