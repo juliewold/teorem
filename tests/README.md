@@ -1,4 +1,56 @@
-# Tester av begrepskoblinger
+# Tester i Teorem
+
+Denne mappen inneholder fire typer kontroller: automatiske tester, manuelle nettleserharnesser, databasekontroller og tilgangssjekker. Oversikten under forteller hva som kjøres automatisk, hva som må kjøres for hånd, og hvor de ulike områdene er dekket. Detaljerte manuelle kontroller står lenger ned, under «Manuelle kontroller og notater».
+
+## Kjøre testene
+
+Kjør alltid med Node 22 og `npm ci` først.
+
+| Kommando | Hva den kontrollerer | I CI |
+| --- | --- | --- |
+| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (82 filer, 880 tester) | Ja |
+| `npm run lint` | ESLint over prosjektet | Ja |
+| `node tests/theme-light-regression.mjs` | Lysetema: CSS-filene mot `tests/theme-light-baseline.json` | Ja |
+| `npx tsc -b` | TypeScript-typer | Ja |
+| `npx vite build` | Produksjonsbygg | Ja |
+
+CI-oppsettet er `.github/workflows/checks.yml`. Backend-testene for begrepsgenerering kjøres separat med `backend/.venv/bin/python backend/manage.py test concepts`.
+
+## Hva filene er
+
+| Type | Hvor | Hva det er |
+| --- | --- | --- |
+| `*.test.mjs` | `tests/` | Automatiske tester. Kjøres av `npm test`. Navnet begynner med området, for eksempel `tdt4160-…`, `exam-…` eller `note-…`. |
+| `*.html` med `*.tsx` eller `*.mjs` | `tests/` | Manuelle nettleserharnesser. Start `npm run dev` og åpne `/tests/<navn>.html`. Kontrollene kjører i nettleseren, og resultatene vises på siden. Den bruker ikke produksjonsdata. |
+| `*.sql` | `tests/` | Kontroller av tabeller, rettigheter og RLS. Kjøres mot en lokal database, aldri mot produksjon. |
+| `security/` | `tests/security/` | Tilgangs- og rettighetssjekker (SQL og Python) mot en lokal database. |
+| `fixtures/` | `tests/fixtures/` | Stubber og testdata som de automatiske testene bruker. |
+| `theme-light-baseline.json` | `tests/` | Referansefingeravtrykk for lysetema. Oppdateres bare når en CSS-endring er visuelt kontrollert. |
+
+Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell visuell kontroll får en `.html`-harness ved siden av. Filene ligger fortsatt i én mappe: harnessene og testene bruker relative stier mot `src/`, og navnene er referert fra kildekode og dokumentasjon, så flytting til undermapper er ikke gjort.
+
+## Hvor områdene er dekket
+
+| Område | Automatiske tester | Manuelle harnesser |
+| --- | --- | --- |
+| Notater: redigering, mapper, rekkefølge, import | `note-*.test.mjs`, `note-folder-*.test.mjs` | `note-order.html`, `note-import.html`, `note-admin.html`, `folder-order.html`, `notes-sidebar.html` |
+| Flashcards | `flashcard-*.test.mjs`, `runtime-flashcards.test.mjs`, `theory-flashcards.test.mjs` | `flashcard-drill-rating.html`, `flashcard-summary.html` |
+| Øving | `practice-*.test.mjs`, `runtime-answer-grading.test.mjs` | — |
+| Eksamen | `exam-*.test.mjs` | — |
+| TDT4160 (forelesninger, ekstraforelesninger, eksamen) | `tdt4160-*.test.mjs` | — |
+| Forelesninger og algoritmebank | `lecture-*.test.mjs`, `algorithm-bank.test.mjs` | — |
+| Fag, navigasjon og forside | `subject-*.test.mjs`, `home-egress.test.mjs`, `global-search.test.mjs` | `subject-structure.html` |
+| Innhold og publisering | `content-publishing.test.mjs`, `course-content-*.test.mjs`, `topic-introduction-*.test.mjs`, `pensumgjennomgang-structure.test.mjs` | `topic-learning.html`, `curriculum-workspace.html` |
+| Innlogging, konto og lagring | `auth-messages.test.mjs`, `google-sign-in-*.test.mjs`, `oauth-error-redirect.test.mjs`, `register-validation.test.mjs`, `account-*.test.mjs` | `account-deletion.html`, `private-storage.html` |
+| Tilgang i databasen | `tests/security/` (SQL og Python) | — |
+| Design og tema | `theme-light-regression.mjs` (CI) | `dark-surfaces.html`, `theme-consistency.html`, `app-layout.html` |
+
+## Manuelle kontroller og notater
+
+Resten av dokumentet er notater fra hver funksjon: hva som er testet, hvordan den manuelle kontrollen gjøres, og hva som gjenstår. Seksjonene er ikke sortert etter område. Bruk oversikten over for å finne riktig område.
+
+## Begrepskoblinger og AI-struktur (manuell kontroll)
+
 
 Start `npm run dev` og åpne `/tests/callout-concept-linking.html`
 på adressen Vite oppgir. Siden kjører mot den faktiske TypeScript-tjenesten med
