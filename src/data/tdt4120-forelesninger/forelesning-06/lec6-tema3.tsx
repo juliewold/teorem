@@ -6,11 +6,11 @@ import * as React from "react";
 import { VCOL6 } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
 import { byggF, memoHendelser, FTre, TRIN } from "./lec6-intro";
+import { SVG_STIL } from "../shared/felles-svg";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
-const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
 const TKEY = ["q", "p", "j", "i", "n"]; // pilspissfarge for f(0…4), samme som TRIN
 const F = [1, 1, 2, 3, 5];              // f(0…4)
 

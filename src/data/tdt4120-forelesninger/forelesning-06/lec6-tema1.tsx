@@ -4,6 +4,7 @@
 // med noder 1 og 2 øverst, 3 og 4 nederst, og kantene 1–2, 1–3, 2–4 og 3–4.
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
+import { SVG_STIL } from "../shared/felles-svg";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
@@ -15,7 +16,6 @@ const GRA = "#94a3b8";    // grunnkanter og ubrukte piler
 const TURKIS = "#0d9488"; // definisjoner
 
 const PIL_ID = { [BLA]: "t1-bla", [ORANJE]: "t1-oransje", [RODT]: "t1-rod", [GRA]: "t1-gra" };
-const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
 
 // Pilspisser i fargene over. Hver figur har sine egne, men ID-ene peker til samme definisjon.
 function Pilspisser() {
