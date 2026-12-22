@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 import { createNote, deleteNote, type DatabaseNote } from "../notes/notesService";
 
 // Stabil kobling mellom eksamen + deloppgave og skrevet løsning (notes.id).
@@ -17,15 +18,13 @@ type ExamTaskNoteRow = {
 
 // Alle koblinger er små, og RLS gir innloggede brukere lesetilgang. Filtrering skjer hos kallere.
 export async function getExamTaskNoteLinks(): Promise<ExamTaskNoteLink[]> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("exam_task_notes")
-    .select("exam_id, task_label, note_id");
+    .select("exam_id, task_label, note_id")
+    .order("note_id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  return ((data ?? []) as ExamTaskNoteRow[]).map((row) => ({
+  return (data as ExamTaskNoteRow[]).map((row) => ({
     examId: row.exam_id,
     taskLabel: row.task_label,
     noteId: row.note_id,

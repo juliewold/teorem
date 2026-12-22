@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 
 export type FlashcardLevel = "red" | "yellow" | "green";
 
@@ -27,16 +28,14 @@ async function requireUserId(): Promise<string> {
 
 /** Progress for the signed-in user, keyed by flashcard id. */
 export async function getFlashcardProgress(): Promise<Map<string, FlashcardProgress>> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("flashcard_progress")
-    .select("flashcard_id, level, previous_level");
-
-  if (error) {
-    throw error;
-  }
+    .select("flashcard_id, level, previous_level")
+    .order("flashcard_id")
+    .range(from, to));
 
   return new Map(
-    (data ?? []).map((row) => [
+    data.map((row) => [
       row.flashcard_id as string,
       {
         level: row.level as FlashcardLevel,
@@ -70,7 +69,6 @@ export async function setFlashcardLevel(
   }
 }
 
-/** Undoes the last rating. A card that had no rating before is removed from progress. */
 /** Removes the choice, so the card is back to not rated. */
 export async function clearFlashcardLevel(flashcardId: string): Promise<void> {
   await requireUserId();

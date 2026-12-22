@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 
 export type Progress = {
   completed: boolean;
@@ -38,14 +39,12 @@ export async function getProgress(
 export async function getAllProgress(
   userId: string,
 ): Promise<ProgressItem[]> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("progress")
     .select("item_id, item_type, completed, rating")
-    .eq("user_id", userId);
-
-  if (error) {
-    throw error;
-  }
+    .eq("user_id", userId)
+    .order("item_type").order("item_id")
+    .range(from, to));
 
   return data.map((item) => ({
     itemId: item.item_id,

@@ -1,4 +1,5 @@
 import { supabase } from "../lib/supabase";
+import { allRows } from "../lib/allRows";
 
 export type CalendarEventType =
   | "lecture"
@@ -95,18 +96,16 @@ const mapCalendarEvent = (event: CalendarEventRow): CalendarEvent => {
 };
 
 export const getCalendarEvents = async (): Promise<CalendarEvent[]> => {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("calendar_events")
     .select("*")
     .order("start_at", {
       ascending: true,
-    });
+    })
+    .order("id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  return ((data ?? []) as CalendarEventRow[]).map(mapCalendarEvent);
+  return (data as CalendarEventRow[]).map(mapCalendarEvent);
 };
 
 export const createCalendarEvent = async (

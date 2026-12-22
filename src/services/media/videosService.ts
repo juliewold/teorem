@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 
 export type DatabaseVideo = {
   id: string;
@@ -105,7 +106,7 @@ const mapVideos = (rows: VideoRow[]): DatabaseVideo[] => {
 export async function getVideosBySubject(
   subjectId: string,
 ): Promise<DatabaseVideo[]> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("videos")
     .select(
       `
@@ -129,17 +130,15 @@ export async function getVideosBySubject(
         )
       `,
     )
-    .eq("subject_id", subjectId);
+    .eq("subject_id", subjectId)
+    .order("id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  return mapVideos((data ?? []) as VideoRow[]);
+  return mapVideos(data as VideoRow[]);
 }
 
 export async function getAllVideos(): Promise<DatabaseVideo[]> {
-  const { data, error } = await supabase.from("videos").select(
+  const data = await allRows((from, to) => supabase.from("videos").select(
     `
         id,
         subject_id,
@@ -160,13 +159,11 @@ export async function getAllVideos(): Promise<DatabaseVideo[]> {
           )
         )
       `,
-  );
+    )
+    .order("id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  return mapVideos((data ?? []) as VideoRow[]);
+  return mapVideos(data as VideoRow[]);
 }
 
 export async function createVideo(
