@@ -8,10 +8,8 @@ import { PracticeCard } from "../../../components/flashcards/FlashcardPractice/F
 import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { useFlashcardRating } from "../../../hooks/useFlashcardRating";
-import {
-  getFlashcardProgress,
-  type FlashcardProgress,
-} from "../../../services/study/flashcardProgressService";
+import { useFlashcardProgress } from "../../../hooks/useFlashcardProgress";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import { FlashcardStatusFilter as StatusFilterChips } from "../../../components/flashcards/FlashcardStatusFilter/FlashcardStatusFilter";
 import {
   countFlashcardLevels,
@@ -30,7 +28,7 @@ export const TopicFlashcardsPage = () => {
 
   const [topicName, setTopicName] = useState("");
   const [flashcards, setFlashcards] = useState<DatabaseFlashcard[]>([]);
-  const [progress, setProgress] = useState<Map<string, FlashcardProgress>>(() => new Map());
+  const { progress, handleProgressChange, isLoadingProgress, progressFailed, reloadProgress } = useFlashcardProgress();
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
   const [statusFilter, setStatusFilter] = useState<FlashcardStatusFilter>("all");
@@ -73,36 +71,6 @@ export const TopicFlashcardsPage = () => {
     };
   }, [subjectId, topicId]);
 
-  useEffect(() => {
-    let isCurrent = true;
-
-    getFlashcardProgress()
-      .then((loadedProgress) => {
-        if (isCurrent) setProgress(loadedProgress);
-      })
-      .catch((error: unknown) => {
-        console.error("Kunne ikke hente fremdriften:", error);
-      });
-
-    return () => {
-      isCurrent = false;
-    };
-  }, []);
-
-  const handleProgressChange = (flashcardId: string, next: FlashcardProgress | null) => {
-    setProgress((currentProgress) => {
-      const updatedProgress = new Map(currentProgress);
-
-      if (next) {
-        updatedProgress.set(flashcardId, next);
-      } else {
-        updatedProgress.delete(flashcardId);
-      }
-
-      return updatedProgress;
-    });
-  };
-
   const { rate, isSaving, errorMessage: ratingError } = useFlashcardRating(progress, handleProgressChange);
 
   // The cards that match the status filter. Subtopics without matching cards are left out.
@@ -139,21 +107,23 @@ export const TopicFlashcardsPage = () => {
 
       <h1>{topicName || "Tema"}</h1>
 
-      {isLoading && <LoadingPlaceholder label="Laster flashcards..." />}
+      {(isLoading || isLoadingProgress) && <LoadingPlaceholder label="Laster flashcards..." />}
 
       {errorMessage && <Alert>{errorMessage}</Alert>}
 
       {!isLoading && !errorMessage && flashcards.length === 0 && <p>Flashcards kommer.</p>}
 
-      {!isLoading && !errorMessage && flashcards.length > 0 && (
+      {!isLoading && !isLoadingProgress && !errorMessage && flashcards.length > 0 && (
         <>
-          <section className="flashcard-subject-progress" aria-label="Fremdrift">
-            <FlashcardProgressBar counts={counts} />
+          {progressFailed ? <ProgressLoadError onRetry={reloadProgress} /> : (
+            <section className="flashcard-subject-progress" aria-label="Fremdrift">
+              <FlashcardProgressBar counts={counts} />
 
-            <p>
-              {counts.green} av {counts.total} kan godt
-            </p>
-          </section>
+              <p>
+                {counts.green} av {counts.total} kan godt
+              </p>
+            </section>
+          )}
 
           {ratingError && <Alert>{ratingError}</Alert>}
 

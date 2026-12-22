@@ -16,7 +16,8 @@ type FlashcardTopicOverviewProps = {
   isLoading: boolean;
   errorMessage: string;
   flashcards: DatabaseFlashcard[];
-  progress: Map<string, FlashcardProgress>;
+  /** Left out when the saved ratings could not be loaded. */
+  progress?: Map<string, FlashcardProgress>;
 };
 
 /**
@@ -43,8 +44,8 @@ export const FlashcardTopicOverview = ({ subjectId, topics, isLoading, errorMess
 
       <ul className="flashcard-topic-grid">
         {rows.map(({ key, title, cards }) => {
-          const counts = countFlashcardLevels(cards, progress);
-          const percent = cards.length === 0 ? 0 : Math.round((counts.green / cards.length) * 100);
+          const counts = progress && countFlashcardLevels(cards, progress);
+          const percent = !counts || cards.length === 0 ? 0 : Math.round((counts.green / cards.length) * 100);
 
           return (
             <li key={key} className="flashcard-topic-panel">
@@ -52,10 +53,10 @@ export const FlashcardTopicOverview = ({ subjectId, topics, isLoading, errorMess
 
               <div className="flashcard-topic-meta">
                 <span>{cards.length === 0 ? "Flashcards kommer" : `${cards.length} kort`}</span>
-                {cards.length > 0 && <span>{percent} % kan godt</span>}
+                {counts && cards.length > 0 && <span>{percent} % kan godt</span>}
               </div>
 
-              {cards.length > 0 && <FlashcardSegmentBar counts={counts} />}
+              {counts && cards.length > 0 && <FlashcardSegmentBar counts={counts} />}
             </li>
           );
         })}

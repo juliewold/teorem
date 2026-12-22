@@ -12,10 +12,8 @@ import { countFlashcardLevels } from "../../../services/study/flashcardProgressS
 import { useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import {
-  getFlashcardProgress,
-  type FlashcardProgress,
-} from "../../../services/study/flashcardProgressService";
+import { useFlashcardProgress } from "../../../hooks/useFlashcardProgress";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import {
   orderFlashcardsForPractice,
   type PracticeLength,
@@ -49,9 +47,7 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   const [isLoadingTopics, setIsLoadingTopics] = useState(Boolean(subjectId));
   const [topicsError, setTopicsError] = useState("");
 
-  const [progress, setProgress] = useState<Map<string, FlashcardProgress>>(
-    () => new Map(),
-  );
+  const { progress, handleProgressChange, isLoadingProgress, progressFailed, reloadProgress } = useFlashcardProgress();
 
   const [isLoadingFlashcards, setIsLoadingFlashcards] = useState(true);
 
@@ -90,23 +86,6 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   }, [subjectId]);
 
   useEffect(() => {
-    let isCurrent = true;
-
-    getFlashcardProgress()
-      .then((loadedProgress) => {
-        if (isCurrent) setProgress(loadedProgress);
-      })
-      .catch((error: unknown) => {
-        // Practice still works without progress; ratings just cannot be shown yet.
-        console.error("Kunne ikke hente fremdriften:", error);
-      });
-
-    return () => {
-      isCurrent = false;
-    };
-  }, []);
-
-  useEffect(() => {
     if (!subjectId) return;
     let isCurrent = true;
 
@@ -128,23 +107,6 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
       isCurrent = false;
     };
   }, [subjectId]);
-
-  const handleProgressChange = (
-    flashcardId: string,
-    next: FlashcardProgress | null,
-  ) => {
-    setProgress((currentProgress) => {
-      const updatedProgress = new Map(currentProgress);
-
-      if (next) {
-        updatedProgress.set(flashcardId, next);
-      } else {
-        updatedProgress.delete(flashcardId);
-      }
-
-      return updatedProgress;
-    });
-  };
 
   const flashcards = useMemo(() => withTopics(loadedCards, topics), [loadedCards, topics]);
 
@@ -222,14 +184,15 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
   }
 
   const subjectTitle = subjectId?.toUpperCase() ?? "Hele faget";
-  const hasFlashcards = !isLoadingFlashcards && !errorMessage && flashcards.length > 0;
+  const isLoadingPage = isLoadingFlashcards || isLoadingProgress;
+  const hasFlashcards = !isLoadingPage && !errorMessage && flashcards.length > 0;
 
   return (
     <main className="page-container">
 
       <SubjectPageHeader subjectId={subjectId} title="Flashcards" description="Repeter fagstoffet og følg progresjonen din." />
 
-      {isLoadingFlashcards && <LoadingPlaceholder label="Laster flashcards..." />}
+      {isLoadingPage && <LoadingPlaceholder label="Laster flashcards..." />}
 
       {errorMessage && <Alert>{errorMessage}</Alert>}
 
@@ -237,7 +200,12 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
         <p>Ingen flashcards er lagt til ennå.</p>
       )}
 
-      {hasFlashcards && (
+      {hasFlashcards && progressFailed && <>
+        <ProgressLoadError onRetry={reloadProgress} />
+        <Button onClick={() => openPractice(subjectTitle, flashcards)}>Start øving</Button>
+      </>}
+
+      {hasFlashcards && !progressFailed && (
         <FlashcardProgressSummary
           counts={countFlashcardLevels(flashcards, progress)}
           action={
@@ -257,7 +225,7 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
           isLoading={isLoadingTopics}
           errorMessage={topicsError}
           flashcards={flashcards}
-          progress={progress}
+          progress={progressFailed ? undefined : progress}
         />
       )}
 
