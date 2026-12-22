@@ -53,7 +53,20 @@ komponenter legges inn i `theme.css`.
 ## Avstander og radius
 
 - Avstander i `px`. De vanligste verdiene er 4, 6, 8, 10, 12, 14, 16, 20 og 24 px.
-- Radius: 6, 8, 10, 12, 14 og 16 px for kort og knapper. `999px` brukes for piller, og `50%` for sirkler.
+
+## Hjørner, skygger og lag
+
+| Token | Bruk |
+|---|---|
+| `--radius-4`, `-6`, `-8` | Merker, små felt og detaljer |
+| `--radius-10` | Knapper og andre kontroller |
+| `--radius-12`, `-16` | Kort og paneler |
+| `--radius-20`, `-24` | Store kort og dialoger |
+| `--radius-pill` | Piller. Sirkler bruker `50%`. |
+| `--app-shadow-card`, `-raised`, `-floating` | Kort i ro, kort under pekeren, og det som ligger over siden (menyer) |
+| `--layer-sticky`, `-panel`, `-topbar`, `-menu`, `-popover` | `z-index`, fra siden og opp. Dialoger trenger ingen. Tallene 1–5 er for rekkefølge inne i én komponent. |
+
+Undervisningsinnhold (forelesninger, leksjoner, notatinnhold og figurer) har egne mål og følger ikke skalaen.
 
 ## Breakpoints
 

@@ -12,9 +12,9 @@
   min-width: 0;
   padding: 1.5rem;
   border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.16));
-  border-radius: 20px;
+  border-radius: var(--radius-20);
   background: var(--app-surface);
-  box-shadow: 0 10px 30px rgba(52, 38, 84, 0.06);
+  box-shadow: var(--app-shadow-card);
 }
 
 .admin-video-card h2 {
@@ -41,7 +41,7 @@
   min-width: 0;
   padding: 0.9rem 1rem;
   border: 1px solid rgba(167, 116, 255, 0.25);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-surface);
   color: var(--theme-text, #211a32);
   font: inherit;
@@ -104,7 +104,7 @@
   display: grid;
   gap: 0.18rem;
   padding: 0.85rem 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-surface-raised);
 }
 
@@ -125,7 +125,7 @@
 .video-preview-placeholder {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 }
 
 .video-preview-frame {
@@ -181,7 +181,7 @@
 .uploaded-video-topic-group {
   overflow: hidden;
   border: 1px solid rgba(167, 116, 255, 0.15);
-  border-radius: 16px;
+  border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
 
@@ -203,7 +203,7 @@
 .uploaded-video-order-label {
   flex-shrink: 0;
   padding: 0.35rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--app-surface);
   color: #7950c6;
   font-size: 0.75rem;
@@ -219,7 +219,7 @@
 .uploaded-video-subtopic-group {
   overflow: hidden;
   border: 1px solid rgba(167, 116, 255, 0.12);
-  border-radius: 13px;
+  border-radius: var(--radius-12);
   background: var(--app-surface);
 }
 
@@ -276,7 +276,7 @@
 .uploaded-video-item-order {
   display: inline-block;
   padding: 0.25rem 0.55rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--app-soft);
   color: #7450b5;
   font-size: 0.72rem;

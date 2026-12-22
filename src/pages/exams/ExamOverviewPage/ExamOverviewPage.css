@@ -17,10 +17,10 @@
   background: var(--app-surface);
   border: 1px solid var(--app-border-neutral);
   border-left: 4px solid var(--subject-accent);
-  border-radius: 20px;
+  border-radius: var(--radius-20);
   padding: 24px;
 
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--app-shadow-card);
 }
 
 .exam-page-card .exam-page-code {
@@ -46,7 +46,7 @@
   color: var(--subject-text);
 
   padding: 8px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 
   font-weight: 700;
 }

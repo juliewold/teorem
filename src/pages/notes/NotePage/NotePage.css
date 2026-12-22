@@ -20,11 +20,11 @@
   margin-top: 28px;
   padding: 28px 32px;
 
-  border-radius: 20px;
+  border-radius: var(--radius-20);
 
   background: var(--app-surface);
 
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--app-shadow-card);
 }
 
 .note-content pre {
@@ -61,7 +61,7 @@
     margin-top: 22px;
     padding: 20px 18px;
 
-    border-radius: 18px;
+    border-radius: var(--radius-16);
   }
 
   .note-page-divider {
@@ -90,11 +90,11 @@
   padding: 0.3rem;
 
   border: 1px solid rgba(139, 92, 246, 0.08);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 
   background: var(--theme-surface-raised, rgba(250, 248, 253, 0.88));
 
-  box-shadow: 0 6px 20px rgba(31, 24, 40, 0.05);
+  box-shadow: var(--app-shadow-card);
 
   backdrop-filter: blur(12px);
 }
@@ -103,7 +103,7 @@
   .note-navigation-sticky {
     position: sticky;
     top: 76px;
-    z-index: 50;
+    z-index: var(--layer-topbar);
 
     width: 100%;
     margin: 0 0 1rem;
@@ -111,7 +111,7 @@
 
     background: var(--app-surface-raised);
 
-    box-shadow: 0 6px 16px rgba(31, 24, 40, 0.06);
+    box-shadow: var(--app-shadow-card);
   }
 }
 

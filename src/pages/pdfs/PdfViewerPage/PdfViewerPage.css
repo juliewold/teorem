@@ -3,7 +3,7 @@
   height: 900px;
 
   border: none;
-  border-radius: 20px;
+  border-radius: var(--radius-20);
 
   margin-top: 0;
 }
@@ -67,7 +67,7 @@
   .pdf-viewer {
     height: 700px;
     margin-top: 16px;
-    border-radius: 14px;
+    border-radius: var(--radius-16);
   }
 
   .pdf-open-button {

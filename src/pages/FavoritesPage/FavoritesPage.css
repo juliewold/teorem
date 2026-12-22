@@ -31,10 +31,10 @@
   display: block;
   background: var(--app-surface);
   padding: 24px;
-  border-radius: 20px;
+  border-radius: var(--radius-20);
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--app-shadow-card);
   transition: 0.2s;
 }
 
@@ -74,7 +74,7 @@
   margin-top: 48px;
   padding: 48px;
   background: var(--app-surface);
-  border-radius: 24px;
+  border-radius: var(--radius-24);
   text-align: center;
 }
 

@@ -8,10 +8,10 @@
 .video-subject-card {
   background: var(--app-surface);
   padding: 32px;
-  border-radius: 24px;
+  border-radius: var(--radius-24);
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--app-shadow-card);
   transition: transform 0.2s ease;
 }
 

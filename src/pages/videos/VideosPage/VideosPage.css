@@ -45,9 +45,9 @@
   min-height: 150px;
   padding: 22px 20px;
   border: 1px solid color-mix(in srgb, var(--tile-text, #7c3aed) 35%, transparent);
-  border-radius: 16px;
+  border-radius: var(--radius-16);
   background: color-mix(in srgb, var(--tile-text, #7c3aed) 12%, #fff);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--app-shadow-raised);
   color: var(--app-text-strong);
   font: inherit;
   text-align: left;
@@ -60,7 +60,7 @@
 /* Same lift as the subject cards. */
 .topic-tile:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .topic-tile-title {
@@ -73,7 +73,7 @@
 .topic-tile-count {
   display: inline-block;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.7);
   font-size: 0.82rem;
   font-weight: 600;
@@ -95,12 +95,12 @@
 .video-card {
   background: var(--app-surface);
   border: none;
-  border-radius: 16px;
+  border-radius: var(--radius-16);
   padding: 0;
   overflow: hidden;
   text-align: left;
   color: inherit;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--app-shadow-card);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
@@ -108,7 +108,7 @@
 
 .video-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .video-card iframe {
@@ -184,7 +184,7 @@
   }
 
   .video-card {
-    border-radius: 14px;
+    border-radius: var(--radius-16);
   }
 
   .video-card h4 {
@@ -205,7 +205,7 @@
   aspect-ratio: 16 / 9;
   box-sizing: border-box;
   border: none;
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 }
 
 .video-player {

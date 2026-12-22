@@ -13,7 +13,7 @@
   box-sizing: border-box;
   padding: 11px 14px 11px 42px;
   border: 1px solid var(--app-border);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-background);
   color: var(--app-text);
   font: inherit;

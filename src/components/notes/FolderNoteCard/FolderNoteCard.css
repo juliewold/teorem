@@ -2,7 +2,7 @@
   position: relative;
   min-width: 0;
   border: 1px solid var(--app-border);
-  border-radius: 16px;
+  border-radius: var(--radius-16);
   background: var(--app-surface);
   transition:
     transform 0.2s ease,
@@ -13,7 +13,7 @@
 .folder-note-item:hover {
   transform: translateY(-2px);
   border-color: var(--theme-control-border, #d7c6e5);
-  box-shadow: 0 10px 24px rgb(47 35 58 / 8%);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .folder-note-link {
@@ -32,7 +32,7 @@
   width: 42px;
   height: 42px;
   place-items: center;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--theme-soft, #f3eef8);
   color: var(--theme-accent, #75568f);
 }

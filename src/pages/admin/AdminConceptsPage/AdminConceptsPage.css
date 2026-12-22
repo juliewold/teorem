@@ -5,7 +5,7 @@
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #ede9fe);
-  border-radius: 16px;
+  border-radius: var(--radius-16);
 }
 
 .admin-concepts-card h2 {
@@ -31,7 +31,7 @@
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #d1d5db);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 
   color: var(--theme-text, #18181b);
   font: inherit;
@@ -53,7 +53,7 @@
 
   background: var(--app-surface-raised);
   border: 1px solid var(--theme-border, #ede9fe);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
 }
 
 .admin-concept-links-label {

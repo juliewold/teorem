@@ -5,9 +5,9 @@
 
   padding: 1rem;
   border: 1px solid var(--app-border);
-  border-radius: 18px;
+  border-radius: var(--radius-16);
   background: var(--app-surface);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+  box-shadow: var(--app-shadow-card);
 }
 
 .exam-task-tracker h2 {
@@ -16,7 +16,7 @@
 }
 
 .exam-task-group {
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 }
 
 .exam-task-group-header {
@@ -27,7 +27,7 @@
   width: 100%;
   padding: 0.55rem 0.6rem;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: transparent;
 
   color: var(--theme-text, #201a39);
@@ -104,7 +104,7 @@
   min-width: 0;
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--app-border);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--app-surface-raised);
 
   color: var(--theme-text, #201a39);

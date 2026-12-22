@@ -4,7 +4,7 @@
   padding: 10px 14px;
   border: 1px solid var(--line, #d6d3d1);
   border-left: 3px solid var(--line, #d6d3d1);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
 }
 .note-worked-solution-body > :first-child {
   margin-top: 0;

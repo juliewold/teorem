@@ -8,7 +8,7 @@
 .note-editor-toolbar {
   position: sticky;
   top: 104px;
-  z-index: 100;
+  z-index: var(--layer-menu);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -17,9 +17,9 @@
   margin: 0 auto;
   padding: 0.7rem 0.85rem;
   border: 1px solid var(--theme-border, rgba(155, 110, 232, 0.14));
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--theme-surface, rgba(255, 255, 255, 0.96));
-  box-shadow: 0 8px 28px rgba(52, 38, 84, 0.06);
+  box-shadow: var(--app-shadow-card);
   backdrop-filter: blur(12px);
 }
 .note-editor-toolbar > button,
@@ -33,7 +33,7 @@
   margin: 0;
   padding: 0;
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: var(--radius-8);
   background: transparent;
   color: #4c4358;
   font: inherit;
@@ -115,13 +115,13 @@
   margin: 1.5rem 0;
   padding: 0.9rem 1.1rem;
   border-left: 4px solid #9b6ee8;
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 var(--radius-12) var(--radius-12) 0;
   background: #f8f4ff;
   color: #574b68;
 }
 .note-editor-content code {
   padding: 0.15rem 0.35rem;
-  border-radius: 6px;
+  border-radius: var(--radius-6);
   background: #f1edf6;
   color: #7146bd;
   font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
@@ -133,9 +133,9 @@
   margin: 1.5rem 0;
   padding: 1.35rem 1.5rem;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
   background: #211d27;
-  box-shadow: 0 10px 30px rgba(34, 28, 41, 0.14);
+  box-shadow: var(--app-shadow-floating);
   color: #f8f5fb;
   line-height: 1.65;
   tab-size: 2;
@@ -235,7 +235,7 @@
   padding: 1.25rem 1.5rem;
   overflow-x: auto;
   border: 1px solid #ebe6f2;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: #faf8fd;
   text-align: center;
 }
@@ -261,7 +261,7 @@
     margin-right: -0.25rem;
     margin-left: -0.25rem;
     padding: 1.1rem 1.15rem;
-    border-radius: 12px;
+    border-radius: var(--radius-12);
   }
 }
 .image-upload-spinner {
@@ -277,7 +277,7 @@
   max-width: 100%;
   height: auto;
   margin: 1.5rem auto;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 }
 .note-editor-content img.ProseMirror-selectednode {
   outline: 3px solid rgba(155, 110, 232, 0.45);
@@ -309,7 +309,7 @@
   table-layout: fixed;
   overflow: hidden;
   border: 1px solid #ded6e8;
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: #ffffff;
 }
 .note-editor-content th,
@@ -352,7 +352,7 @@
   top: 0;
   right: -2px;
   bottom: -2px;
-  z-index: 20;
+  z-index: var(--layer-sticky);
   width: 4px;
   background: #9b6ee8;
   pointer-events: none;
@@ -364,7 +364,7 @@
   margin: 1.4rem 0;
   overflow: hidden;
   border: 1px solid;
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 }
 .note-editor-content .note-callout-body {
   padding: 1.2rem 1.25rem;
@@ -378,7 +378,7 @@
   margin: 1.4rem 0;
   overflow: visible;
   border: 1px solid;
-  border-radius: 16px;
+  border-radius: var(--radius-16);
 }
 .note-editor-content .note-callout-header,
 .read-only-note-content .note-callout-header {
@@ -422,7 +422,7 @@
   height: 32px;
   padding: 0 1.8rem 0 0.65rem;
   border: 1px solid rgba(30, 24, 38, 0.12);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
   background: rgba(255, 255, 255, 0.72);
   color: inherit;
   font: inherit;
@@ -436,7 +436,7 @@
   padding: 0;
   place-items: center;
   border: 1px solid rgba(30, 24, 38, 0.12);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
   background: rgba(255, 255, 255, 0.72);
   color: inherit;
   cursor: pointer;
@@ -540,7 +540,7 @@
 
 .slash-menu-popover {
   position: fixed;
-  z-index: 1000;
+  z-index: var(--layer-popover);
 }
 @media (max-width: 700px){.slash-menu-popover {
     right: 12px;
@@ -559,7 +559,7 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  z-index: 1000;
+  z-index: var(--layer-popover);
 }
 /* Konseptkobling i definisjon- og teoremblokker */
 
@@ -627,7 +627,7 @@
   padding: 0;
   place-items: center;
 
-  border-radius: 7px;
+  border-radius: var(--radius-6);
   color: #8b8492;
 }
 .note-callout-concept-unlink:hover {
@@ -647,9 +647,9 @@
 
   background: var(--theme-surface, #ffffff);
   border: 1px solid var(--theme-border, #ede9fe);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 
-  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.08);
+  box-shadow: var(--app-shadow-raised);
 
   font-size: 0.8rem;
   white-space: nowrap;
@@ -727,12 +727,12 @@ reveal insertion and table tools when needed. */
 .note-toolbar-table > button {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   flex: 0 0 auto; width: auto; min-width: 34px; min-height: 34px; padding: 6px 8px;
-  border: 1px solid transparent; border-radius: 7px; background: transparent;
+  border: 1px solid transparent; border-radius: var(--radius-6); background: transparent;
   color: #4c4358; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
 }
 .note-editor-toolbar svg { flex-shrink: 0; }
 .note-toolbar-menu { color: #4c4358; font-size: .82rem; }
-.note-toolbar-menu > summary { padding: 8px 10px; border: 1px solid #e5dced; border-radius: 7px; cursor: pointer; font-weight: 650; }
+.note-toolbar-menu > summary { padding: 8px 10px; border: 1px solid #e5dced; border-radius: var(--radius-6); cursor: pointer; font-weight: 650; }
 .note-toolbar-menu[open] { flex-basis: 100%; }
 .note-toolbar-menu[open] > summary { background: #faf8fd; }
 .note-toolbar-options { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-top: 6px; }

@@ -21,9 +21,9 @@
   margin-top: 1.5rem;
   padding: 1.75rem;
   border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
-  border-radius: 22px;
+  border-radius: var(--radius-24);
   background: var(--app-surface);
-  box-shadow: 0 10px 30px rgba(52, 38, 84, 0.06);
+  box-shadow: var(--app-shadow-card);
 }
 
 .admin-study-plan-card h2 {
@@ -46,7 +46,7 @@
   width: 100%;
   padding: 0.9rem 1rem;
   border: 1px solid rgba(167, 116, 255, 0.25);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
   background: var(--app-surface);
   color: inherit;
   font: inherit;
@@ -113,7 +113,7 @@
 .admin-resource-group {
   min-width: 0;
   padding: 1rem;
-  border-radius: 16px;
+  border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
 
@@ -140,7 +140,7 @@
   gap: 0.65rem;
   margin: 0 !important;
   padding: 0.6rem;
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--app-surface);
   font-weight: 500 !important;
   cursor: pointer;
@@ -183,7 +183,7 @@
   gap: 1.25rem;
   padding: 1.2rem;
   border: 1px solid rgba(167, 116, 255, 0.15);
-  border-radius: 16px;
+  border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
 
@@ -216,7 +216,7 @@
 
 .study-topic-summary span {
   padding: 0.35rem 0.65rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--theme-surface-raised, #eee8fb);
   color: #6543a6;
   font-size: 0.82rem;

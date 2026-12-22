@@ -36,9 +36,9 @@
 
 .programming-card {
   background: var(--app-surface);
-  border-radius: 24px;
+  border-radius: var(--radius-24);
   padding: 28px;
-  box-shadow: 0 10px 30px rgba(120, 100, 180, 0.12);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .programming-card h2 {
@@ -61,7 +61,7 @@
   background: var(--theme-soft, #f3e8ff);
   color: var(--app-accent-strong);
   padding: 8px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;

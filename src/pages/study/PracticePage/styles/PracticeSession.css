@@ -9,9 +9,9 @@
   background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #eadff5);
-  border-radius: 20px;
+  border-radius: var(--radius-20);
 
-  box-shadow: 0 12px 35px rgba(139, 92, 246, 0.06);
+  box-shadow: var(--app-shadow-card);
 }
 
 .question-header {
@@ -51,7 +51,7 @@
   overflow: hidden;
 
   background: var(--app-soft);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 
 .question-progress-fill {
@@ -59,7 +59,7 @@
 
   background: linear-gradient(90deg, #8b5cf6, #c084fc);
 
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 
   transition: width 0.2s ease;
 }
@@ -90,7 +90,7 @@
   background: var(--theme-surface-raised, var(--app-surface));
 
   border: 1px solid var(--app-border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 
   cursor: pointer;
 
@@ -104,7 +104,7 @@
 .answer-option:hover {
   border-color: var(--app-control-border);
 
-  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.07);
+  box-shadow: var(--app-shadow-card);
 
   transform: translateY(-1px);
 }
@@ -141,7 +141,7 @@
   background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #ddd2ea);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
 
   outline: none;
 
@@ -159,7 +159,7 @@
   margin-top: 1.5rem;
   padding: 1rem;
 
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 }
 
 .answer-feedback p {
@@ -191,7 +191,7 @@
     margin-top: 1.5rem;
     padding: 1.25rem;
 
-    border-radius: 16px;
+    border-radius: var(--radius-16);
   }
 
   .question-section h1 {

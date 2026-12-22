@@ -90,7 +90,7 @@
 .exam-task-section .read-only-note-content > .note-callout,
 .exam-task-support .read-only-note-content > .note-callout {
   margin: 0 0 8px;
-  border-radius: 10px;
+  border-radius: var(--radius-10);
 }
 .exam-task-support .read-only-note-content > .note-callout:last-child {
   margin-bottom: 0;
@@ -164,7 +164,7 @@
   font-size: 0.7rem;
   font-weight: 600;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   white-space: nowrap;
 }
 .exam-pill-answer {
@@ -247,7 +247,7 @@
 .exam-learning {
   background: var(--exam-learning-bg);
   border: 1px dashed var(--exam-border);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   padding: 0;
   font-size: 0.82rem;
 }

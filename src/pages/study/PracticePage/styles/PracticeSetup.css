@@ -19,8 +19,8 @@
   padding: 1.5rem;
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #eadff5);
-  border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(139, 92, 246, 0.04);
+  border-radius: var(--radius-20);
+  box-shadow: var(--app-shadow-card);
 }
 
 .practice-section-title {
@@ -41,7 +41,7 @@
   color: var(--app-accent);
 
   border: 1px solid var(--theme-border, #e4d5f7);
-  border-radius: 11px;
+  border-radius: var(--radius-10);
 
   font-size: 0.9rem;
   font-weight: 800;
@@ -126,7 +126,7 @@
   color: var(--app-text-soft);
 
   border: 1px solid var(--app-border-strong);
-  border-radius: 13px;
+  border-radius: var(--radius-12);
 
   font-size: 0.92rem;
   font-weight: 600;
@@ -135,7 +135,7 @@
 .topic-card:hover {
   border-color: var(--app-control-border);
 
-  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.07);
+  box-shadow: var(--app-shadow-card);
 
   transform: translateY(-1px);
 }
@@ -162,7 +162,7 @@
   color: #ffffff;
 
   border: 1.5px solid var(--theme-control-border, #cfc5d9);
-  border-radius: 7px;
+  border-radius: var(--radius-6);
 
   transition:
     background-color 0.18s ease,
@@ -195,13 +195,13 @@
   background: var(--theme-surface-raised, var(--app-surface));
 
   border: 1px solid var(--app-border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 }
 
 .option-card:hover {
   border-color: var(--app-control-border);
 
-  box-shadow: 0 7px 18px rgba(139, 92, 246, 0.07);
+  box-shadow: var(--app-shadow-card);
 
   transform: translateY(-1px);
 }
@@ -226,7 +226,7 @@
   background: var(--app-surface-raised);
   color: var(--app-muted);
 
-  border-radius: 11px;
+  border-radius: var(--radius-10);
 }
 
 .option-card-selected .option-card-icon {
@@ -287,7 +287,7 @@
   background: var(--theme-surface-raised, var(--app-surface));
 
   border: 1px solid var(--app-border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
 
   text-align: center;
 }
@@ -295,7 +295,7 @@
 .amount-card:hover {
   border-color: var(--app-control-border);
 
-  box-shadow: 0 7px 18px rgba(139, 92, 246, 0.07);
+  box-shadow: var(--app-shadow-card);
 
   transform: translateY(-1px);
 }
@@ -335,9 +335,9 @@
   background: var(--theme-surface, linear-gradient(180deg, var(--theme-surface-raised, rgba(250, 245, 255, 0.95)), var(--app-surface) 45%));
 
   border: 1px solid var(--theme-border, #e4d5f7);
-  border-radius: 20px;
+  border-radius: var(--radius-20);
 
-  box-shadow: 0 15px 38px rgba(139, 92, 246, 0.09);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .practice-summary-heading {
@@ -362,7 +362,7 @@
   background: linear-gradient(135deg, #8b5cf6, #a855f7);
   color: #ffffff;
 
-  border-radius: 13px;
+  border-radius: var(--radius-12);
 }
 
 .practice-summary-heading p {
@@ -433,7 +433,7 @@
   color: var(--theme-success-text, #067647);
 
   border: 1px solid #abefc6;
-  border-radius: 11px;
+  border-radius: var(--radius-10);
 
   font-size: 0.82rem;
   font-weight: 600;
@@ -452,7 +452,7 @@
   background: var(--app-surface-raised);
   color: var(--theme-muted, #5f5873);
 
-  border-radius: 11px;
+  border-radius: var(--radius-10);
 
   font-size: 0.8rem;
   line-height: 1.45;
@@ -488,7 +488,7 @@
 @media (max-width: 700px) {
   .practice-section {
     padding: 1.1rem;
-    border-radius: 16px;
+    border-radius: var(--radius-16);
   }
 
   .practice-section-header {
@@ -584,7 +584,7 @@
   background: var(--theme-soft, #faf5ff);
   color: var(--app-accent);
 
-  border-radius: 11px;
+  border-radius: var(--radius-10);
 }
 
 .mistake-practice-button {

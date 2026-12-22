@@ -59,7 +59,7 @@
   height: 32px;
   place-items: center;
   border: 1px solid transparent;
-  border-radius: 9px;
+  border-radius: var(--radius-8);
   background: transparent;
   color: var(--theme-muted, #6b6370);
   cursor: pointer;
@@ -111,7 +111,7 @@
   gap: 10px;
   padding: 14px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
   background: var(--app-surface);
 }
 .fc-placement {
@@ -139,7 +139,7 @@
   min-width: 0;
   padding: 8px 10px;
   border: 1px solid var(--theme-control-border, var(--theme-border, #e7deef));
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--app-surface);
   color: var(--app-text-neutral);
   font: inherit;
@@ -193,7 +193,7 @@
   position: relative;
   width: 34px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--theme-border, #d8cfe3);
   transition: background 0.15s ease;
 }
@@ -222,7 +222,7 @@
 .fc-fold {
   padding: 0 14px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
   background: var(--app-surface);
 }
 .fc-fold > summary {
@@ -279,7 +279,7 @@
   margin-right: 10px;
   padding: 6px 12px;
   border: 1px solid var(--app-border-strong);
-  border-radius: 9px;
+  border-radius: var(--radius-8);
   background: var(--app-surface-raised);
   color: var(--app-text-neutral);
   font: inherit;

@@ -27,7 +27,7 @@
 
   background: var(--app-surface);
   border: 1px solid var(--app-border-neutral);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 }
 
 .concept-suggestion-content {
@@ -57,7 +57,7 @@
   padding: 3px 8px;
 
   background: var(--theme-soft, #f3f4f6);
-  border-radius: 6px;
+  border-radius: var(--radius-6);
 
   color: var(--theme-muted, #4b5563);
   font-size: 0.75rem;
@@ -81,7 +81,7 @@
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #d1d5db);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 
   color: var(--theme-text, #111827);
   font: inherit;

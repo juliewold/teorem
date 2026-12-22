@@ -7,7 +7,7 @@ the colours are the rating colours. */
   align-items: center;
   padding: 20px 22px;
   border: 1px solid var(--app-border);
-  border-radius: 14px;
+  border-radius: var(--radius-16);
   background: var(--app-surface);
   min-width: 0;
 }
@@ -68,7 +68,7 @@ the colours are the rating colours. */
   width: 100%;
   height: 14px;
   overflow: hidden;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--app-soft);
 }
 .flashcard-segment-bar > span {

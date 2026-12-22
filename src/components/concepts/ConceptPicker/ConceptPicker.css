@@ -8,9 +8,9 @@
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #ede9fe);
-  border-radius: 12px;
+  border-radius: var(--radius-12);
 
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: var(--app-shadow-raised);
 }
 
 .concept-picker-header {
@@ -36,7 +36,7 @@
 
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 
   color: var(--app-muted-neutral);
   font-size: 1.25rem;
@@ -57,7 +57,7 @@
 
   background: var(--app-surface);
   border: 1px solid var(--app-border-neutral);
-  border-radius: 8px;
+  border-radius: var(--radius-8);
   outline: none;
 
   color: var(--theme-text, #1f2937);
@@ -101,7 +101,7 @@
 
   background: transparent;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-8);
 
   text-align: left;
   cursor: pointer;
