@@ -1,13 +1,13 @@
-// @ts-nocheck: Fjernes når modulen er typesatt.
 // Løsningsvisning (MSol) og sammenleggbar boks (Eks) for bevis og eksamensløsninger.
 // Flyttet hit fra forelesning-03/lec3-splitt-og-hersk.tsx for å bryte importsyklusen mellom forelesning 3 og 9.
 import * as React from "react";
-import { rt, mathSplit } from "../../../../components/lesson/teachingText";
+import { rt } from "../../../../components/lesson/teachingText";
 import { TeX } from "../../../../components/lesson/TeX";
-import { VB } from "../../../../components/lesson/ValueBox";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 
-export function MSol({ steps }) {
+type SolutionStep = { h: string; goal?: string; rows: { lab?: string; m: string }[]; res?: string };
+
+export function MSol({ steps }: { steps: SolutionStep[] }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {steps.map((st, j) => (
@@ -27,7 +27,7 @@ export function MSol({ steps }) {
   );
 }
 
-export function Eks({ tittel, children }) {
+export function Eks({ tittel, children }: { tittel: React.ReactNode; children: React.ReactNode }) {
   return (
     <LectureFold className="exam-fold" title={rt(tittel)}>
       <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>{children}</div>

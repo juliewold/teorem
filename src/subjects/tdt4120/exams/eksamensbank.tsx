@@ -5,7 +5,7 @@ import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardProgressBar/FlashcardProgressBar";
 import { orderFlashcardsForPractice, type PracticeOrder } from "../../../services/study/flashcardPracticeOrder";
 import { flashcardStatusFilterLabels as labels } from "../../../services/study/flashcardProgressStats";
-import { ExamCard } from "./felles-eksamen";
+import { ExamCard, type ExamCardData } from "./felles-eksamen";
 import { getExamCards, getLectures } from "../lectures/shared/registry-hook";
 import { FL_BASE } from "../lectures/routes";
 import { ExamBankDialog } from "../../../components/exams/examBank/ExamBankDialog";
@@ -269,7 +269,7 @@ function TaskView({ title, cards, active, prefix, back, exam, onFinish }: {
             </nav>
           </div>
           <div className="exam-bank-task-content" ref={content}>
-            <ExamCard key={`${prefix}/${card.id}`} card={card.card} standalone
+            <ExamCard key={`${prefix}/${card.id}`} card={card.card as ExamCardData} standalone
               className={`exam-bank-task-card${level ? ` flashcard-card-${level}` : ""}`} />
             <ExamBankRating card={card.card} />
           </div>

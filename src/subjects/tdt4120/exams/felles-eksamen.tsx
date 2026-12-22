@@ -1,28 +1,44 @@
 // Eksamenskort og løsningsforslag i temaene og i eksamensbanken.
 // Utskilt fra felles-komponenter.tsx, som ikke skal avhenge av eksamensbanken og innlogging.
 // Se docs/fag/tdt4120-forelesninger.md.
-// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
-import { AsymFig } from "../lectures/shared/felles-asymptotisk-figur";
-import { examQuestionNumber } from "../../../services/exams/examBank/examBankModel";
+import { AsymFig, type AsymFigProps } from "../lectures/shared/felles-asymptotisk-figur";
+import { examQuestionNumber, type ExamBankCard } from "../../../services/exams/examBank/examBankModel";
 import { ExamBankRating } from "../../../components/exams/examBank/examBankProgress";
 import { getExamCards } from "../lectures/shared/registry-hook";
-import { checkBankAnswer, getBankSolution } from "../../../services/exams/examBank/examBankServer";
+import { checkBankAnswer, getBankSolution, type BankCheck, type BankSolution as BankSolutionData } from "../../../services/exams/examBank/examBankServer";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import { colorPseudo, Steps, VisBlock, rt } from "../lectures/shared/felles-komponenter";
+import { colorPseudo, Steps, VisBlock, rt, type SolutionLine, type Vis } from "../lectures/shared/felles-komponenter";
+
+// Innholdet i et eksamenskort, slik forelesningene skriver det.
+export type ExamCardData = ExamBankCard & {
+  multi?: boolean;
+  text: string[];
+  code?: string[];
+  figure?: React.ReactNode;
+  options: { t: string }[];
+  ownOptions?: boolean;
+  note?: string;
+  later?: string;
+  temaNummer?: string | number;
+  source: { oppg: string; losn: string; oppgUrl?: string };
+};
+type CardProps = { card: ExamCardData; standalone?: boolean; className?: string; inFold?: boolean; showTopic?: boolean };
+
+const errorMessage = (error: unknown) => error instanceof Error ? error.message : "Kunne ikke sjekke svaret. Prøv igjen.";
 
 // Løsningsforslaget kommer fra databasen. Klientkoden har ikke løsningsfeltene.
-export function SolutionBlock({ solution }) {
+export function SolutionBlock({ solution }: { solution: BankSolutionData }) {
   const s = solution;
   return (
     <div className="sol">
       {s.note && <p className="small muted">{rt(s.note)}</p>}
-      {s.vis && <h4>Figur</h4>}
-      {s.vis && <VisBlock vis={s.vis} />}
-      {s.fig && <AsymFig {...s.fig} />}
+      {s.vis ? <h4>Figur</h4> : null}
+      {s.vis ? <VisBlock vis={s.vis as Vis} /> : null}
+      {s.fig ? <AsymFig {...(s.fig as AsymFigProps)} /> : null}
       <h4>Steg for steg</h4>
-      <Steps steps={s.steps ?? []} />
+      <Steps steps={(s.steps ?? []) as SolutionLine[]} />
       {s.thinking && s.thinking.length > 0 && (
         <>
           <h4>Slik tenker du</h4>
@@ -42,14 +58,18 @@ export function SolutionBlock({ solution }) {
 }
 
 // Henter løsningsforslaget for ett kort når det vises. Feil vises som en kort melding.
-export function BankSolution({ cardId }) {
-  const [state, setState] = React.useState({ status: "loading", solution: null });
+export function BankSolution({ cardId }: { cardId: string }) {
+  const [state, setState] = React.useState<
+    | { status: "loading" }
+    | { status: "ready"; solution: BankSolutionData }
+    | { status: "error"; message?: string }
+  >({ status: "loading" });
   React.useEffect(() => {
     let alive = true;
-    setState({ status: "loading", solution: null });
+    setState({ status: "loading" });
     getBankSolution(cardId).then(
       solution => { if (alive) setState({ status: "ready", solution }); },
-      error => { if (alive) setState({ status: "error", solution: null, message: error?.message }); },
+      error => { if (alive) setState({ status: "error", message: error?.message }); },
     );
     return () => { alive = false; };
   }, [cardId]);
@@ -59,8 +79,8 @@ export function BankSolution({ cardId }) {
 }
 
 // Kort med flere riktige svar: avkrysningsbokser, og svaret vises etter "Sjekk svar".
-function ExamSource({ source }) {
-  const archiveUrl = name => /^\d{4}\.(aug|nov|des)\.tdt4120\.(oppg|losn)\.no\.pdf$/.test(name)
+function ExamSource({ source }: { source: ExamCardData["source"] }) {
+  const archiveUrl = (name: string) => /^\d{4}\.(aug|nov|des)\.tdt4120\.(oppg|losn)\.no\.pdf$/.test(name)
     ? "https://algdat.idi.ntnu.no/arkiv/" + name : undefined;
   const questionUrl = archiveUrl(source.oppg) ?? source.oppgUrl;
   const solutionUrl = archiveUrl(source.losn);
@@ -76,7 +96,7 @@ function ExamSource({ source }) {
 
 // Header of an exam card. Inside a fold the source label and title already sit in the summary, so only
 // the badges remain, and the lecture and topic line only where the card is shown outside its own topic.
-function ExamHead({ card, inFold, showTopic }) {
+function ExamHead({ card, inFold, showTopic }: Pick<CardProps, "card" | "inFold" | "showTopic">) {
   const label = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
   const badges = <>
     {card.support && <span className="tag" style={{ background: "var(--amber-soft)", color: "var(--amber)" }}>Støttestoff</span>}
@@ -95,14 +115,14 @@ function ExamHead({ card, inFold, showTopic }) {
   return <div className="exam-head">{badges}{showTopic && topic}</div>;
 }
 
-function MultiExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
-  const [sel, setSel] = React.useState({});
-  const [verdict, setVerdict] = React.useState(null);
+function MultiExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }: CardProps) {
+  const [sel, setSel] = React.useState<Record<number, boolean>>({});
+  const [verdict, setVerdict] = React.useState<BankCheck | null>(null);
   const [checking, setChecking] = React.useState(false);
   const [checkError, setCheckError] = React.useState("");
   const [showSolution, setShowSolution] = React.useState(false);
   const checked = verdict !== null;
-  const correct = new Set(verdict ? verdict.correctChoices : []);
+  const correct = new Set(verdict?.correctChoices);
   const allOk = checked && verdict.correct;
   const check = async () => {
     setChecking(true);
@@ -111,7 +131,7 @@ function MultiExamCardView({ card, standalone = false, className = "", inFold = 
       const chosen = card.options.map((_, k) => k).filter(k => !!sel[k]);
       setVerdict(await checkBankAnswer(card.id, chosen));
     } catch (error) {
-      setCheckError(error.message);
+      setCheckError(errorMessage(error));
     } finally {
       setChecking(false);
     }
@@ -179,23 +199,23 @@ function MultiExamCardView({ card, standalone = false, className = "", inFold = 
 
 // Svarstatus hører til én oppgave og én innlogget bruker. Nøkkelen nullstiller visningen ved oppgavebytte
 // og brukerskifte, slik at en gammel kontroll eller et gammelt løsningsforslag ikke blir stående.
-function useExamCardKey(card) {
+function useExamCardKey(card: ExamCardData) {
   const user = React.useContext(AuthContext).user;
   return card.id + ":" + (user?.id ?? "anonym");
 }
 
-export function MultiExamCard(props) {
+export function MultiExamCard(props: CardProps) {
   const key = useExamCardKey(props.card);
   return <MultiExamCardView key={key} {...props} />;
 }
 
-export function SingleExamCard(props) {
+export function SingleExamCard(props: CardProps) {
   const key = useExamCardKey(props.card);
   return <SingleExamCardView key={key} {...props} />;
 }
 
 // Eksamenskortet kan åpnes og lukkes. Tittel og kilde vises når det er lukket.
-export function ExamCard({ card, open = false, standalone = false, className = "", showTopic = false }) {
+export function ExamCard({ card, open = false, standalone = false, className = "", showTopic = false }: Omit<CardProps, "inFold"> & { open?: boolean }) {
   const inFold = !standalone;
   const content = card.multi ? <MultiExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} /> : <SingleExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} />;
   if (standalone) return content;
@@ -207,21 +227,21 @@ export function ExamCard({ card, open = false, standalone = false, className = "
 
 // Kortene skriver ofte «Alternativene er skrevet for denne repetisjonen.» i notatet. Når kortet har ownOptions,
 // sier den egen linjen det samme, så setningen fjernes fra notatet for ikke å gjenta den.
-export function noteWithoutOptionOrigin(card) {
+export function noteWithoutOptionOrigin(card: Pick<ExamCardData, "ownOptions" | "note">) {
   if (!card.ownOptions || typeof card.note !== "string") return card.note;
   return card.note.replace(/\s*Alternativene er skrevet for denne repetisjonen\.?/g, "").trim() || card.note;
 }
 
-function SingleExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }) {
-  const [pick, setPick] = React.useState(null);
-  const [verdict, setVerdict] = React.useState(null);
+function SingleExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }: CardProps) {
+  const [pick, setPick] = React.useState<number | null>(null);
+  const [verdict, setVerdict] = React.useState<BankCheck | null>(null);
   const [checking, setChecking] = React.useState(false);
   const [checkError, setCheckError] = React.useState("");
   const [showSolution, setShowSolution] = React.useState(false);
   const done = verdict !== null;
   const right = done && verdict.correctChoices.length ? verdict.correctChoices[0] : -1;
   const ok = done && verdict.correct;
-  const choose = async (k) => {
+  const choose = async (k: number) => {
     setPick(k);
     setChecking(true);
     setCheckError("");
@@ -229,7 +249,7 @@ function SingleExamCardView({ card, standalone = false, className = "", inFold =
       setVerdict(await checkBankAnswer(card.id, [k]));
     } catch (error) {
       setPick(null);
-      setCheckError(error.message);
+      setCheckError(errorMessage(error));
     } finally {
       setChecking(false);
     }
@@ -268,7 +288,7 @@ function SingleExamCardView({ card, standalone = false, className = "", inFold =
           <div className={"verdict " + (ok ? "ok" : "bad")}>
             {ok ? "Riktig!" : "Ikke riktig. Det riktige svaret er markert med grønt."}
           </div>
-          {!ok && <p className="small">Du valgte: <span className="c-red">{rt(card.options[pick].t)}</span></p>}
+          {!ok && pick !== null && <p className="small">Du valgte: <span className="c-red">{rt(card.options[pick].t)}</span></p>}
           <BankSolution cardId={card.id} />
           {!standalone && <ExamBankRating card={card} />}
           <div className="row" style={{ marginTop: 14 }}>
@@ -287,9 +307,9 @@ function SingleExamCardView({ card, standalone = false, className = "", inFold =
 }
 
 // Viser eksamenskort i et tema. Samme kort gjenbrukes i eksamensbanken.
-export function ExamSection({ ids, title, lecture }) {
-  const all = getExamCards() || [];
-  const cards = ids.map(id => all.find(c => c.id === id && (lecture == null || String(c.lecture) === String(lecture)))).filter(Boolean);
+export function ExamSection({ ids, title, lecture }: { ids: string[]; title?: React.ReactNode; lecture?: string | number | null }) {
+  const all = (getExamCards() || []) as ExamCardData[];
+  const cards = ids.map(id => all.find(c => c.id === id && (lecture == null || String(c.lecture) === String(lecture)))).filter(c => c !== undefined);
   if (!cards.length) return null;
   return (
     <section aria-label="Eksamensoppgaver">

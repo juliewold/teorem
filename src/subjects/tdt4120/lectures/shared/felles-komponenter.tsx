@@ -1,12 +1,11 @@
 // Se docs/fag/tdt4120-forelesninger.md.
-// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { LectureFold, SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Felles komponenter ----------
 // Fargekoder for variabler og begreper (brukes overalt):
 // j blå · i lilla · key oransje · A og n turkis · m rosa · k grønn · c og c·g oransje/lilla · n₀ rosa
-export function C(props) { return <span className={"c-" + props.c}>{props.children}</span>; }
+export function C(props: { c: string; children?: React.ReactNode }) { return <span className={"c-" + props.c}>{props.children}</span>; }
 
 // Verdiboks: samme utseende som elementene i animasjonen (farge, kantlinje og avrunding).
 // Brukes i forklaringer, betingelser, banner og variabler.
@@ -16,10 +15,11 @@ import { rt } from "../../../../components/lesson/teachingText";
 import { mathifyRoot } from "../../../../components/lesson/mathify";
 import { colorPseudo } from "../../../../components/lesson/pseudocode";
 import { VAR_CLS, VARC } from "./felles-farger";
+import type { VarItem } from "./felles-typer";
 export { VAR_CLS, VARC };
 export { VB, TeX, rt, mathifyRoot, colorPseudo };
 
-export function useStepper(total, speed) {
+export function useStepper(total: number, speed?: number) {
   const [i, setI] = React.useState(0);
   const [playing, setPlaying] = React.useState(false);
   React.useEffect(() => {
@@ -38,7 +38,7 @@ export function useStepper(total, speed) {
   };
 }
 
-export function StepControls({ s }) {
+export function StepControls({ s }: { s: Omit<ReturnType<typeof useStepper>, "setI"> }) {
   return (
     <div className="ctrl">
       <button onClick={s.reset}>⏮ Nullstill</button>
@@ -53,7 +53,13 @@ export function StepControls({ s }) {
 }
 
 // Tabell med farget markering. marks: {idx: {top, cls}}. arcs: [{from, to, color, label}] (0-basert).
-export function ArrayView({ values, marks, sortedTo, arcs, startAt }) {
+export function ArrayView({ values, marks, sortedTo, arcs, startAt }: {
+  values: React.ReactNode[];
+  marks?: Record<number, { top?: React.ReactNode; cls?: string; color?: string }>;
+  sortedTo?: number;
+  arcs?: { from: number; to: number; color: string; label?: React.ReactNode }[];
+  startAt?: number;
+}) {
   const m = marks || {};
   const base = startAt === undefined ? 1 : startAt;
   const pitch = 50;
@@ -89,7 +95,11 @@ export function ArrayView({ values, marks, sortedTo, arcs, startAt }) {
   );
 }
 
-export function Pseudo({ lines, active, title }) {
+export function Pseudo({ lines, active, title }: {
+  lines: { n: number | null; t: string; d?: number }[];
+  active?: (number | null)[] | null;
+  title?: React.ReactNode;
+}) {
   const act = active || [];
   return (
     <div className="pseudo" role="region" aria-label="Pseudokode">
@@ -105,16 +115,16 @@ export function Pseudo({ lines, active, title }) {
 }
 
 // Verdiboksens rolle ut fra variabelklassen.
-const VB_ROLE_BY_CLS = { "v-p": "p", "v-r": "r", "v-q": "q", "v-x": "key", "v-L": "L", "v-Rt": "Rt", "v-j": "j", "v-i": "i", "v-key": "key", "v-m": "max", "v-k": "k", "v-ptr": "ptr", "v-n": "n", "v-A": "plain", "v-d": "d", "v-C": "C", "v-B": "B", "v-w": "plain", "v-y": "y", "v-z": "z" };
+const VB_ROLE_BY_CLS: Record<string, string> = { "v-p": "p", "v-r": "r", "v-q": "q", "v-x": "key", "v-L": "L", "v-Rt": "Rt", "v-j": "j", "v-i": "i", "v-key": "key", "v-m": "max", "v-k": "k", "v-ptr": "ptr", "v-n": "n", "v-A": "plain", "v-d": "d", "v-C": "C", "v-B": "B", "v-w": "plain", "v-y": "y", "v-z": "z" };
 
 // items: [[navn, verdi, klasse]] der klasse er v-j, v-i, v-key, v-m, v-k eller v-n
-export function Vars({ items, plain }) {
+export function Vars({ items, plain }: { items: readonly VarItem[]; plain?: boolean }) {
   // plain: verdien vises som farget tekst i variabelens farge, uten boks (brukes der det er bestilt).
   return (
     <div className="vars">
       {items.map((it, k) => {
         // it[4]: valgfri klasse som går foran VAR_CLS (brukes av forelesning 8). Andre kall er uendret.
-        const cls = it[4] || VAR_CLS[it[0]] || it[2] || "";
+        const cls = it[4] || (VAR_CLS as Record<string, string>)[it[0]] || it[2] || "";
         const val = it[1] === null || it[1] === undefined ? "–" : String(it[1]);
         return (
           <div className="var-item" key={k}>
@@ -127,7 +137,7 @@ export function Vars({ items, plain }) {
   );
 }
 
-export function Legend({ items }) {
+export function Legend({ items }: { items: { color: string; name: React.ReactNode }[] }) {
   return (
     <div className="legend" aria-label="Forklaring til fargene">
       {items.map((it, k) => (
@@ -138,7 +148,8 @@ export function Legend({ items }) {
 }
 
 // Nummerert løsning med fargede steg
-export function Steps({ steps }) {
+export type SolutionLine = string | { m: string };
+export function Steps({ steps }: { steps: SolutionLine[] }) {
   return (
     <div>
       {steps.map((s, k) => (
@@ -152,7 +163,10 @@ export function Steps({ steps }) {
 }
 
 // Diagram til eksamensløsning: tabell eller søyler
-export function VisBlock({ vis }) {
+export type Vis =
+  | { type: "table"; head: string[]; rows: React.ReactNode[][]; hl?: number }
+  | { type: "bars"; items: { label: string; value: number; color: string }[] };
+export function VisBlock({ vis }: { vis?: Vis | null }) {
   if (!vis) return null;
   if (vis.type === "table") {
     return (
@@ -182,14 +196,22 @@ export function VisBlock({ vis }) {
 }
 
 // Tre linjer øverst i hvert tema: hva vi gjør, hvilket eksempel, og hvorfor vi lærer det.
-export function TemaPlan({ hva }) {
+export function TemaPlan({ hva }: { hva: React.ReactNode }) {
   return <p style={{ margin: "2px 0 12px", fontSize: 16, lineHeight: 1.5 }}>Her lærer du å {rt(hva)}</p>;
 }
 
 // Viser hvordan kjøretiden kommer ut av koden: koden, hvor mange ganger hver linje kjøres, og regningen.
 // code: [[linjenummer, tekst], ...]. rows: [{ line, code, counts: [..], why }]. sums: [tekst, ...].
-export function RuntimeDerivation({ title, code, cols, rows, sums, result, lineColors }) {
-  const lc = (k) => (lineColors && lineColors[String(k)] ? "c-" + lineColors[String(k)] : "");
+export function RuntimeDerivation({ title, code, cols, rows, sums, result, lineColors }: {
+  title: React.ReactNode;
+  code: (readonly [line: string | number, text: string])[];
+  cols: React.ReactNode[];
+  rows: { line: string | number; code: string; counts: React.ReactNode[]; why: React.ReactNode }[];
+  sums?: React.ReactNode[];
+  result: React.ReactNode;
+  lineColors?: Record<string, string>;
+}) {
+  const lc = (k: string | number) => (lineColors && lineColors[String(k)] ? "c-" + lineColors[String(k)] : "");
   return (
     <div style={{ border: "2px solid var(--line)", borderRadius: 14, padding: "10px 12px", margin: "12px 0", background: "var(--card)" }}>
       <b>Slik finner du kjøretiden: {title}</b>
@@ -218,12 +240,12 @@ export function RuntimeDerivation({ title, code, cols, rows, sums, result, lineC
   );
 }
 
-export function Why({ children }) {
+export function Why({ children }: { children: React.ReactNode }) {
   return <div className="why"><strong>Hvorfor trenger du dette?</strong><div>{children}</div></div>;
 }
 
 // Pseudokode-blokk uten nummerering (brukes i forelesning 3 og 9). Flyttet hit fra forelesning 9 for å bryte importsyklusen.
-export function MstPseudo({ lines }) {
+export function MstPseudo({ lines }: { lines: string[] }) {
   return (
     <div className="pseudo" style={{ margin: "8px 0", fontSize: 15 }}>
       {lines.map((l, k) => <div key={k} style={{ whiteSpace: "pre" }}>{colorPseudo(l)}</div>)}
@@ -232,7 +254,7 @@ export function MstPseudo({ lines }) {
 }
 
 // Må kunne-boksen under en tema-oppsummering: hva studenten må kunne, og hvorfor det er viktig.
-export function Maa({ kunne, hvorfor }) {
+export function Maa({ kunne, hvorfor }: { kunne: React.ReactNode; hvorfor: React.ReactNode }) {
   return (
     <div className="rule">
       <b>Må kunne:</b> {rt(kunne)}
@@ -241,7 +263,7 @@ export function Maa({ kunne, hvorfor }) {
   );
 }
 
-export function Fordyp({ tittel, children }) {
+export function Fordyp({ tittel, children }: { tittel: React.ReactNode; children: React.ReactNode }) {
   return (
     <LectureFold title={rt(tittel)}>{children}</LectureFold>
   );

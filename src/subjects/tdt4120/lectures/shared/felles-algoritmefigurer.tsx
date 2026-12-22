@@ -1,8 +1,6 @@
 // Se docs/fag/tdt4120-forelesninger.md.
-// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { AlgoPlayer } from "./felles-simuleringer-clrs";
-import { VB } from "./felles-komponenter";
 
 // ---------- Algoritmefigurer: bevegelige elementer, piler, klammer og fast fargekoding ----------
 // Brukes i forelesning 1–3 og i algoritmebanken. Hvert element har en stabil id,
@@ -10,15 +8,24 @@ import { VB } from "./felles-komponenter";
 // Fargene betyr det samme i alle algoritmene:
 // CL ligger i felles-farger.ts (importfri fil), for å unngå importsyklus. Re-eksporteres her for eldre importører.
 import { CL } from "./felles-farger";
+import type { AlgoStep, BoardItem, LegendItem, VarItem } from "./felles-typer";
 export { CL };
-export const LEG_STD = [[CL.cur, "Aktivt område"], [CL.cmp, "Venstre"], [CL.mov, "Høyre / flyttes"], [CL.out, "Skrevet nå"], [CL.ok, "Ferdig"]];
+export const LEG_STD: LegendItem[] = [[CL.cur, "Aktivt område"], [CL.cmp, "Venstre"], [CL.mov, "Høyre / flyttes"], [CL.out, "Skrevet nå"], [CL.ok, "Ferdig"]];
 
 import { colX, spanX, useSteps, AlgoBoard } from "./felles-algoritmeboard";
 export { colX, spanX, useSteps, AlgoBoard };
 
 // ---------- Rekursjonstre (for rekurrenser i forelesning 3) ----------
 // tree: { rows: [{boxes:[{t,c}], cost, cc}], texts: [{what, why}] }
-export function SimTree({ tree, title }) {
+type RecursionTree = {
+  rows: { boxes: { t: React.ReactNode; c: string }[]; cost?: React.ReactNode; cc?: string }[];
+  texts: { what: string; why?: string }[];
+  banners?: string[];
+  intro?: string;
+  start?: React.ReactNode;
+  varNotes?: [string, string][];
+};
+export function SimTree({ tree, title }: { tree: RecursionTree; title: string }) {
   const steps = tree.texts.map((t, k) => ({ upto: k + 1, banner: (tree.banners && tree.banners[k]) || ("Steg " + (k + 1)), what: t.what, why: t.why }));
   const rowsN = tree.rows.length;
   return (
@@ -26,28 +33,30 @@ export function SimTree({ tree, title }) {
       intro={tree.intro} start={tree.start} varNotes={tree.varNotes}
       legend={[[CL.cur, "Kall på dette nivået"], [CL.mov, "Bunnen"], [CL.idle, "Ikke nådd ennå"]]}
       render={st => {
-        const items = [];
-        const edges = [];
+        const items: BoardItem[] = [];
         tree.rows.forEach((row, r) => {
           const reached = r < st.upto;
           row.boxes.forEach((b, k) => {
             items.push({ id: "r" + r + "b" + k, v: b.t, x: colX(k, row.boxes.length), y: 14 + r * 60, c: reached ? b.c : CL.idle, op: reached ? 1 : 0.3, fs: 14, tag: k === 0 && reached ? row.cost : null, tc: row.cc || CL.cur });
           });
         });
-        return <AlgoBoard h={rowsN * 60 + 60} items={items} arrows={edges} />;
+        return <AlgoBoard h={rowsN * 60 + 60} items={items} arrows={[]} />;
       }} />
   );
 }
 
 // ---------- Nøstede løkker: hver celle er én kjøring av m = m + 1 ----------
 export const NL_N = 3;
-export function nestedRun(n) {
-  const out = [];
-  const cells = {};
+type Cell = [i: number, j: number] | null;
+type GridState = { cur: Cell; done: Record<string, number>; m: number };
+type NestedStep = AlgoStep & { items: BoardItem[]; grid: GridState; vars: VarItem[] };
+export function nestedRun(n: number): NestedStep[] {
+  const out: NestedStep[] = [];
+  const cells: Record<string, number> = {};
   let m = 0;
-  const ROWY = i => 14 + (i - 1) * 46;
-  const snap = (o, cur) => {
-    const items = [];
+  const ROWY = (i: number) => 14 + (i - 1) * 46;
+  const snap = (o: AlgoStep, cur: Cell) => {
+    const items: BoardItem[] = [];
     for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) {
       const key = i + "," + j;
       const done = cells[key];
@@ -70,7 +79,7 @@ export function nestedRun(n) {
 }
 export const NL_STEPS = nestedRun(NL_N);
 // Rutenettet: rader er i, kolonner er j. Hver rute viser m-verdien når den er talt.
-export function NestedGrid({ g }) {
+export function NestedGrid({ g }: { g: GridState }) {
   const n = NL_N;
   const cur = g.cur, done = g.done;
   // Indekser er farget tekst uten boks. Aktiv rute er oransje (som et aktivt element i innsettingssimuleringen).
