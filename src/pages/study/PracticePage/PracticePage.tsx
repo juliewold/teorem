@@ -9,9 +9,8 @@ import { useParams } from "react-router-dom";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 
-import { practiceTopics } from "../../../data/practiceQuestions/practiceTopics";
 import { subjectConfig } from "../../../services/subjects/subjectConfig";
-import { practiceQuestions, type PracticeQuestion } from "../../../data/practiceQuestions";
+import { practiceQuestions, type PracticeQuestion } from "../../../subjects/practiceQuestions";
 
 import { getPracticeStatistics, getPracticeTopicStatistics } from "../../../services/practice/practiceStatistics";
 import { getTopicMasteryStatistics } from "../../../services/practice/practiceQuestionProgress";
@@ -26,9 +25,8 @@ import { PracticeSetupView } from "./PracticeSetupView";
 export const PracticePage = () => {
   const { subjectId } = useParams();
 
-  const topics = practiceTopics[subjectId as keyof typeof practiceTopics] ?? [];
-
   const topicGroups = subjectConfig(subjectId).practiceTopicGroups ?? [];
+  const topics = topicGroups.flatMap(group => group.topics);
 
   const [statisticsVersion, setStatisticsVersion] = useState(0);
 
