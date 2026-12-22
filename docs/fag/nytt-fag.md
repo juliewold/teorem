@@ -35,6 +35,12 @@ skal ikke kreve endringer i den. Fagets egne figurer og simuleringer ligger i fa
 Sidene finner modulen etter mappen. Forelesningssidene lastes først når en forelesning åpnes, så fagets innhold
 lastes ikke for andre fag. Ikke-innloggede får samme tilgangsregler som før: forelesningssider krever innlogging.
 
+## Eksamen og kort som er bygget inn i appen
+
+Har faget egne eksamenssett i koden, oppgis de i fagmodulen: `exams.bank` for en strukturert eksamensbank og
+`exams.solutionPages` for sett skrevet som forelesningssider. `flashcards.learningCard` gir et eget kort for flashcards med
+læringshjelp. Alle er funksjoner som laster innholdet ved behov. Typene står i `src/subjects/types.ts`.
+
 ## Dette skal du ikke gjøre
 
 - Ikke importer fra et annet fags mappe. Det som trengs av begge, flyttes til `src/components/` eller `src/services/`.

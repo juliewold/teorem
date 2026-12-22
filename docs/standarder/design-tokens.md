@@ -99,7 +99,7 @@ Felles komponenter ligger i `src/components/ui/`. Bruk dem i stedet for å lage 
 | `Dialog`, `DialogActions` | Alle dialoger. Vis den bare mens den er åpen. `busy` hindrer lukking under lagring. Uten `onClose` må brukeren velge. |
 | `Field` | Ledetekst rundt ett inndatafelt, med valgfri `hint`. Klassen `ui-form` gir avstand mellom felt. |
 | `Choice`, `ChoiceGroup` | Rektangulære valg: radioknapper med `name`, ellers avkryssing. |
-| `Alert` | Melding om feil, suksess eller advarsel. Feil leses opp med en gang. |
+| `Alert` | Melding om feil, suksess, advarsel eller informasjon (`tone`). Feil leses opp med en gang. |
 
 - `Dialog` bruker nettleserens `<dialog>`: fokus holdes inne, Escape og klikk utenfor lukker, og fokus går tilbake til knappen.
   Merk feltet som skal ha fokus først, med `data-autofocus`. Åpnes dialogen fra en meny som forsvinner, flyttes fokus til
@@ -109,6 +109,15 @@ Felles komponenter ligger i `src/components/ui/`. Bruk dem i stedet for å lage 
 - En ny felles komponent krever minst tre reelle bruk.
 
 `tests/ui-components.test.mjs` sjekker HTML-en og at dialoger bruker den felles komponenten.
+
+## Hvor stiler og logikk hører hjemme
+
+- En side importerer bare sitt eget stilark. Trenger to sider samme regel, hører den til komponenten de deler.
+- Felles komponenter importerer ikke fra `src/pages/`, og ikke innhold fra ett fag. Fagets innhold oppgis i fagmodulen
+  (`src/subjects/<id>/subject.ts`) og lastes ved behov, for eksempel `exams` og `flashcards.learningCard`.
+- Fjernes en selektor fra `:is(...)`, kan prioriteten til hele regelen endres. Sammenlign bilder etterpå.
+
+`tests/design-debt.test.mjs` sjekker de to første punktene.
 
 ## Kontroll ved endring
 
