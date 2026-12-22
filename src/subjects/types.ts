@@ -3,6 +3,7 @@ import type { PracticeCardProps } from "../components/flashcards/FlashcardPracti
 import type { ExamBankSource, SolutionPageSet } from "../services/exams/examSources";
 import type { Lesson } from "../components/lesson/types";
 import type { LectureAppDefinition } from "../components/lecture/LectureTopicPage/lectureApp";
+import type { CurriculumConfig } from "../services/curriculum/types";
 import type { PensumGroup } from "../services/subjects/pensum";
 import type { FlashcardStudyInfo } from "../services/study/flashcardTopics";
 
@@ -59,6 +60,8 @@ export type SubjectModule = {
     /** The lecture list for the subject page. Small, without the lecture pages. */
     pensum: () => Promise<PensumGroup[]>;
   };
+  /** The pensum units with readings and links. Without it, the topics in the database are the units. */
+  curriculum?: () => Promise<CurriculumConfig>;
   /**
    * Exam material that is built into the app, next to the exam PDFs that are stored in the database.
    * A course without this key shows only its PDF exams.
