@@ -9,6 +9,7 @@ const LIMITS = {
   hexColours: 1308,
   nonStandardBreakpoints: 106,
   importantRules: 45,
+  spacesOutsideScale: 232,
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
   uncheckedFiles: 130,
@@ -46,6 +47,13 @@ test("new media queries use the standard breakpoints", () => {
 // Teaching content keeps its own sizes. It is not part of the scale.
 const TEACHING = /^src\/(subjects|styles\/tokens|components\/(lesson|lecture|animations|common\/(CodeBlock|RichText|MathText)|notes\/(ReadOnlyNote|NoteEditor\/examNoteStyles)|flashcards\/FlashcardPlot))/;
 const appStylesheets = stylesheets.filter(name => !TEACHING.test(name));
+
+test("spacing uses the scale", () => {
+  const spaces = appStylesheets.flatMap(name => [...css(name).matchAll(/(?<![\w-])(?:margin|padding|gap|row-gap|column-gap)(?:-[a-z-]+)?:\s*([^;}]+)/g)]
+    .flatMap(match => match[1].replace(/\([^;]*\)/g, "").match(/(?<![\w.-])\d*\.?\d+(?:px|rem)/g) ?? [])
+    .filter(value => Number.parseFloat(value) * (value.endsWith("rem") ? 16 : 1) >= 2));
+  atMost(spaces.length, LIMITS.spacesOutsideScale, "Spacing without --space-*");
+});
 
 test("corners and layers use the scale", () => {
   const radii = appStylesheets.flatMap(name => [...css(name).matchAll(/border(?:-(?:top|bottom)-(?:left|right))?-radius:\s*([^;}]+)/g)]
