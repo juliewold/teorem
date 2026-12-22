@@ -4,7 +4,7 @@ import "./folderColors.css";
 import "./FolderCard.css";
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Folder, FolderInput, FolderPlus, MoreVertical, Pencil, Trash2, X } from "lucide-react";
+import { Folder, FolderInput, FolderPlus, MoreVertical, Pencil, Trash2 } from "lucide-react";
 
 import {
   createNoteFolder,
@@ -16,6 +16,9 @@ import {
 import { getChildFolders } from "../../../services/notes/folderTree";
 import type { FolderProgress } from "../../../services/notes/folderProgress";
 import { FolderProgressSummary } from "../FolderProgressSummary/FolderProgressSummary";
+import { Alert } from "../../ui/Alert/Alert";
+import { Button } from "../../ui/Button/Button";
+import { Dialog, DialogActions } from "../../ui/Dialog/Dialog";
 import { FolderNameModal } from "./FolderNameModal";
 import { FolderMoveModal } from "./FolderMoveModal";
 
@@ -79,27 +82,10 @@ export const FolderCard = ({
     };
   }, [isMenuOpen]);
 
-  useEffect(() => {
-    if (activeModal !== "delete") {
-      return;
-    }
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !isDeleteLoading) {
-        setActiveModal(null);
-        setDeleteErrorMessage("");
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [activeModal, isDeleteLoading]);
-
   const openModal = (modal: FolderModal) => {
     setDeleteErrorMessage("");
+    // The menu disappears when a dialog opens, so focus has to come back to the button that opened the menu.
+    menuRef.current?.querySelector<HTMLElement>("button")?.focus();
     setIsMenuOpen(false);
     setActiveModal(modal);
   };
@@ -238,7 +224,6 @@ export const FolderCard = ({
 
       {canEditCourseContent && activeModal === "create" && (
         <FolderNameModal
-          idPrefix={`create-subfolder-${folder.id}`}
           label="Ny undermappe"
           title={`Opprett i ${folder.name}`}
           fieldLabel="Mappenavn"
@@ -253,7 +238,6 @@ export const FolderCard = ({
 
       {canEditCourseContent && activeModal === "rename" && (
         <FolderNameModal
-          idPrefix={`rename-folder-${folder.id}`}
           label="Mappe"
           title="Gi nytt navn"
           fieldLabel="Mappenavn"
@@ -276,38 +260,7 @@ export const FolderCard = ({
       )}
 
       {canEditCourseContent && activeModal === "delete" && (
-        <div
-          className="folder-modal-backdrop"
-          onMouseDown={(event) => {
-            if (event.target === event.currentTarget) {
-              if (!isDeleteLoading) closeModal();
-            }
-          }}
-        >
-          <div
-            className="folder-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={`delete-folder-${folder.id}`}
-          >
-            <div className="folder-modal-header">
-              <div>
-                <p className="folder-modal-label">Slett mappe</p>
-
-                <h2 id={`delete-folder-${folder.id}`}>Er du sikker?</h2>
-              </div>
-
-              <button
-                type="button"
-                className="folder-modal-close"
-                aria-label="Lukk"
-                disabled={isDeleteLoading}
-                onClick={closeModal}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+        <Dialog label="Slett mappe" title="Er du sikker?" busy={isDeleteLoading} onClose={closeModal}>
             <p className="folder-delete-text">
               Mappen <strong>{folder.name}</strong> blir slettet.
             </p>
@@ -321,31 +274,15 @@ export const FolderCard = ({
               <p className="folder-delete-info">Mappen er tom.</p>
             )}
 
-            {deleteErrorMessage && (
-              <p className="folder-modal-error">{deleteErrorMessage}</p>
-            )}
+            {deleteErrorMessage && <Alert>{deleteErrorMessage}</Alert>}
 
-            <div className="folder-modal-actions">
-              <button
-                type="button"
-                className="folder-modal-cancel"
-                disabled={isDeleteLoading}
-                onClick={closeModal}
-              >
-                Avbryt
-              </button>
-
-              <button
-                type="button"
-                className="folder-modal-delete"
-                disabled={isDeleteLoading}
-                onClick={handleDelete}
-              >
+            <DialogActions>
+              <Button variant="quiet" disabled={isDeleteLoading} onClick={closeModal}>Avbryt</Button>
+              <Button variant="danger" disabled={isDeleteLoading} onClick={handleDelete}>
                 {isDeleteLoading ? "Sletter..." : "Slett mappe"}
-              </button>
-            </div>
-          </div>
-        </div>
+              </Button>
+            </DialogActions>
+        </Dialog>
       )}
     </>
   );

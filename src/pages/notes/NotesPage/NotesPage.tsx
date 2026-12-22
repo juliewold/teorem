@@ -7,9 +7,9 @@ import { sortNoteFolders } from "../../../services/notes/noteFolderOrder";
 import { SortableFolders } from "../../../components/notes/SortableFolders/SortableFolders";
 import "./NotesPage.css";
 import { StructuredNotes } from "./StructuredNotes";
-import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
-import { Heart, Plus, Sparkles, X } from "lucide-react";
+import { Heart, Plus, Sparkles } from "lucide-react";
 
 import { subjects } from "../../../subjects/registry";
 
@@ -30,6 +30,10 @@ import { getFolderProgressById } from "../../../services/notes/folderProgress";
 import { useFavorites } from "../../../hooks/useFavorites";
 import { useProgress } from "../../../hooks/useProgress";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
+import { Dialog, DialogActions } from "../../../components/ui/Dialog/Dialog";
+import { Field } from "../../../components/ui/Field/Field";
 import { FolderCard } from "../../../components/notes/FolderCard/FolderCard";
 import { NoteCard } from "../../../components/notes/NoteCard/NoteCard";
 import {
@@ -96,7 +100,6 @@ export const NotesPage = () => {
 
   const [structureMessage, setStructureMessage] = useState("");
 
-  const folderNameInputRef = useRef<HTMLInputElement | null>(null);
 
   const subject = subjects.find(
     (currentSubject) => currentSubject.id === subjectId,
@@ -213,28 +216,6 @@ export const NotesPage = () => {
 
     loadTopics();
   }, [subjectId]);
-
-  useEffect(() => {
-    if (!isFolderModalOpen) {
-      return;
-    }
-
-    folderNameInputRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsFolderModalOpen(false);
-        setFolderName("");
-        setFolderModalError("");
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isFolderModalOpen]);
 
   const openFolderModal = () => {
     setTopicId("");
@@ -647,42 +628,12 @@ export const NotesPage = () => {
       )}
 
       {canEditCourseContent && isFolderModalOpen && (
-        <div className="folder-modal-backdrop" onMouseDown={closeFolderModal}>
-          <section
-            className="folder-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="folder-modal-title"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <div className="folder-modal-header">
-              <div>
-                <p className="folder-modal-label">Ny mappe</p>
-
-                <h2 id="folder-modal-title">Opprett mappe</h2>
-              </div>
-
-              <button
-                type="button"
-                className="folder-modal-close-button"
-                aria-label="Lukk"
-                onClick={closeFolderModal}
-                disabled={isCreatingFolder}
-              >
-                <X size={21} />
-              </button>
-            </div>
-
-            <form
-              className="folder-modal-form"
-              onSubmit={handleFolderFormSubmit}
-            >
-              <label htmlFor="folder-name">Mappenavn</label>
-
+        <Dialog label="Ny mappe" title="Opprett mappe" busy={isCreatingFolder} onClose={closeFolderModal}>
+          <form className="ui-form" onSubmit={handleFolderFormSubmit}>
+            <Field label="Mappenavn">
               <input
-                ref={folderNameInputRef}
-                id="folder-name"
                 type="text"
+                data-autofocus
                 value={folderName}
                 onChange={(event) => {
                   setFolderName(event.target.value);
@@ -694,11 +645,10 @@ export const NotesPage = () => {
                 placeholder="For eksempel Forelesninger"
                 disabled={isCreatingFolder}
               />
+            </Field>
 
-              <label htmlFor="folder-topic">Tema</label>
-
+            <Field label="Tema">
               <select
-                id="folder-topic"
                 value={topicId}
                 onChange={(event) => {
                   setTopicId(event.target.value);
@@ -717,34 +667,19 @@ export const NotesPage = () => {
                   </option>
                 ))}
               </select>
+            </Field>
 
-              {folderModalError && (
-                <p className="folder-modal-error">{folderModalError}</p>
-              )}
+            {folderModalError && <Alert>{folderModalError}</Alert>}
 
-              <div className="folder-modal-actions">
-                <button
-                  type="button"
-                  className="folder-modal-cancel-button"
-                  onClick={closeFolderModal}
-                  disabled={isCreatingFolder}
-                >
-                  Avbryt
-                </button>
-
-                <button
-                  type="submit"
-                  className="folder-modal-submit-button"
-                  disabled={isCreatingFolder}
-                >
-                  <Plus size={18} />
-
-                  {isCreatingFolder ? "Oppretter..." : "Opprett mappe"}
-                </button>
-              </div>
-            </form>
-          </section>
-        </div>
+            <DialogActions>
+              <Button variant="quiet" onClick={closeFolderModal} disabled={isCreatingFolder}>Avbryt</Button>
+              <Button type="submit" disabled={isCreatingFolder}>
+                <Plus size={18} />
+                {isCreatingFolder ? "Oppretter..." : "Opprett mappe"}
+              </Button>
+            </DialogActions>
+          </form>
+        </Dialog>
       )}
     </main>
   );

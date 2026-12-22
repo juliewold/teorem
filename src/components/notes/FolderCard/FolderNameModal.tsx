@@ -1,9 +1,10 @@
-import { useEffect, useState, type FormEvent } from "react";
-import { X } from "lucide-react";
-import "./FolderCard.css";
+import { useState, type FormEvent } from "react";
+import { Alert } from "../../ui/Alert/Alert";
+import { Button } from "../../ui/Button/Button";
+import { Dialog, DialogActions } from "../../ui/Dialog/Dialog";
+import { Field } from "../../ui/Field/Field";
 
 type FolderNameModalProps = {
-  idPrefix: string;
   label: string;
   title: string;
   fieldLabel: string;
@@ -15,9 +16,8 @@ type FolderNameModalProps = {
   onClose: () => void;
 };
 
-// Shared name dialog for creating and renaming folders (same look as the existing folder dialogs).
+// Shared name dialog for creating and renaming folders.
 export const FolderNameModal = ({
-  idPrefix,
   label,
   title,
   fieldLabel,
@@ -31,20 +31,6 @@ export const FolderNameModal = ({
   const [name, setName] = useState(initialName);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !isSaving) {
-        onClose();
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isSaving, onClose]);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -76,79 +62,31 @@ export const FolderNameModal = ({
   };
 
   return (
-    <div
-      className="folder-modal-backdrop"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !isSaving) {
-          onClose();
-        }
-      }}
-    >
-      <div
-        className="folder-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={`${idPrefix}-title`}
-      >
-        <div className="folder-modal-header">
-          <div>
-            <p className="folder-modal-label">{label}</p>
-
-            <h2 id={`${idPrefix}-title`}>{title}</h2>
-          </div>
-
-          <button
-            type="button"
-            className="folder-modal-close"
-            aria-label="Lukk"
+    <Dialog label={label} title={title} busy={isSaving} onClose={onClose}>
+      <form onSubmit={handleSubmit}>
+        <Field label={fieldLabel}>
+          <input
+            type="text"
+            value={name}
+            data-autofocus
             disabled={isSaving}
-            onClick={onClose}
-          >
-            <X size={20} />
-          </button>
-        </div>
+            onChange={(event) => {
+              setName(event.target.value);
 
-        <form onSubmit={handleSubmit}>
-          <label className="folder-modal-field" htmlFor={`${idPrefix}-input`}>
-            {fieldLabel}
-            <input
-              id={`${idPrefix}-input`}
-              type="text"
-              value={name}
-              autoFocus
-              disabled={isSaving}
-              onChange={(event) => {
-                setName(event.target.value);
+              if (error) {
+                setError("");
+              }
+            }}
+          />
+        </Field>
 
-                if (error) {
-                  setError("");
-                }
-              }}
-            />
-          </label>
+        {error && <Alert>{error}</Alert>}
 
-          {error && <p className="folder-modal-error">{error}</p>}
-
-          <div className="folder-modal-actions">
-            <button
-              type="button"
-              className="folder-modal-cancel"
-              disabled={isSaving}
-              onClick={onClose}
-            >
-              Avbryt
-            </button>
-
-            <button
-              type="submit"
-              className="folder-modal-submit"
-              disabled={isSaving}
-            >
-              {isSaving ? savingLabel : submitLabel}
-            </button>
-          </div>
-        </form>
-      </div>
-    </div>
+        <DialogActions>
+          <Button variant="quiet" disabled={isSaving} onClick={onClose}>Avbryt</Button>
+          <Button type="submit" disabled={isSaving}>{isSaving ? savingLabel : submitLabel}</Button>
+        </DialogActions>
+      </form>
+    </Dialog>
   );
 };

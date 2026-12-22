@@ -1,6 +1,7 @@
 import "./MathDialog.css";
 import { useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { Button } from "../../../ui/Button/Button";
+import { Dialog, DialogActions } from "../../../ui/Dialog/Dialog";
 import katex from "katex";
 import { insertMathTemplate, mathSymbolGroups, type MathTemplate } from "./mathTemplates";
 
@@ -47,33 +48,16 @@ function MathDialogContent({ title, initialValue = "", submitLabel = "Sett inn",
   };
 
   return (
-    <div className="math-dialog-overlay" onClick={onClose}>
+    <Dialog title={title} size="medium" className="math-dialog" onClose={onClose}>
       <div
-        className="math-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="math-dialog-title"
-        onClick={event => event.stopPropagation()}
         onKeyDown={event => {
-          if (event.key === "Escape") {
-            event.preventDefault();
-            event.stopPropagation();
-            onClose();
-          } else if (event.key === "Enter" && !event.shiftKey && event.target === latexInputRef.current && !event.nativeEvent.isComposing) {
-            // Enter on a symbol/category control must not submit the formula.
-            event.preventDefault();
-            event.stopPropagation();
-            handleInsert();
-          }
+          // Enter on a symbol/category control must not submit the formula.
+          if (event.key !== "Enter" || event.shiftKey || event.target !== latexInputRef.current || event.nativeEvent.isComposing) return;
+          event.preventDefault();
+          event.stopPropagation();
+          handleInsert();
         }}
       >
-        <div className="math-dialog-header">
-          <h2 id="math-dialog-title">{title}</h2>
-          <button type="button" className="math-dialog-close-button" onClick={onClose} aria-label="Lukk" title="Lukk">
-            <X size={20} />
-          </button>
-        </div>
-
         <div className="math-dialog-content">
           <div className="math-symbol-groups">
             <label htmlFor="math-dialog-category">Symboler og maler</label>
@@ -109,7 +93,7 @@ function MathDialogContent({ title, initialValue = "", submitLabel = "Sett inn",
             placeholder="For eksempel: x^2 + y^2 = z^2"
             aria-describedby="math-dialog-help"
             aria-invalid={Boolean(preview.error)}
-            autoFocus
+            data-autofocus
           />
           <p id="math-dialog-help" className="math-dialog-help">Malene settes inn ved markøren og erstatter markert tekst. Skriv videre i det markerte feltet.</p>
 
@@ -120,11 +104,11 @@ function MathDialogContent({ title, initialValue = "", submitLabel = "Sett inn",
           </div>
         </div>
 
-        <div className="math-dialog-actions">
-          <button type="button" className="math-dialog-cancel-button" onClick={onClose}>Avbryt</button>
-          <button type="button" className="math-dialog-insert-button" onClick={handleInsert} disabled={!latex.trim() || Boolean(preview.error)}>{submitLabel}</button>
-        </div>
+        <DialogActions>
+          <Button variant="quiet" onClick={onClose}>Avbryt</Button>
+          <Button onClick={handleInsert} disabled={!latex.trim() || Boolean(preview.error)}>{submitLabel}</Button>
+        </DialogActions>
       </div>
-    </div>
+    </Dialog>
   );
 }

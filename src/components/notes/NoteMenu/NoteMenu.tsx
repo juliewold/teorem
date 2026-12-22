@@ -1,8 +1,7 @@
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import "./NoteMenu.css";
 import { useCallback, useContext, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { FolderInput, MoreVertical, Pencil, Trash2, X } from "lucide-react";
+import { FolderInput, MoreVertical, Pencil, Trash2 } from "lucide-react";
 import {
   getNoteFoldersBySubject,
   type NoteFolder,
@@ -13,6 +12,10 @@ import {
   moveNoteToFolder,
   updateNoteTitle,
 } from "../../../services/notes/notesService";
+
+import { Button } from "../../ui/Button/Button";
+import { Dialog, DialogActions } from "../../ui/Dialog/Dialog";
+import { Field } from "../../ui/Field/Field";
 
 type NoteMenuProps = {
   noteId: string;
@@ -58,6 +61,8 @@ export const NoteMenu = ({
   const [isDeleting, setIsDeleting] = useState(false);
 
   const menuRef = useRef<HTMLDivElement | null>(null);
+  // The menu disappears when a dialog opens, so focus has to come back to the button that opened the menu.
+  const focusTrigger = () => menuRef.current?.querySelector<HTMLElement>("button")?.focus();
 
   useEffect(() => {
     if (!isOpen) {
@@ -95,6 +100,7 @@ export const NoteMenu = ({
 
   const openMoveModal = async () => {
     setIsOpen(false);
+    focusTrigger();
     setIsMoveModalOpen(true);
 
     await loadFolders();
@@ -112,6 +118,7 @@ export const NoteMenu = ({
   const openRenameModal = () => {
     setIsOpen(false);
     setNewTitle(noteTitle);
+    focusTrigger();
     setIsRenameModalOpen(true);
   };
 
@@ -126,6 +133,7 @@ export const NoteMenu = ({
 
   const openDeleteModal = () => {
     setIsOpen(false);
+    focusTrigger();
     setIsDeleteModalOpen(true);
   };
 
@@ -284,216 +292,98 @@ export const NoteMenu = ({
         )}
       </div>
 
-      {createPortal(
-        <>
-          {isMoveModalOpen && (
-            <div className="note-modal-overlay" onClick={closeMoveModal}>
-              <div
-                className="note-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="note-move-title"
-                onClick={(event) => {
-                  event.stopPropagation();
-                }}
+      {isMoveModalOpen && (
+        <Dialog title="Flytt notat" busy={isMoving} onClose={closeMoveModal}>
+        {isLoadingFolders ? (
+          <p className="note-modal-message">Henter mapper...</p>
+        ) : (
+          <div className="note-move-options">
+            <label className="note-move-option">
+              <input
+                type="radio"
+                name={`folder-${noteId}`}
+                checked={selectedFolderId === null}
+                onChange={() => setSelectedFolderId(null)}
+              />
+
+              <span>Ingen mappe</span>
+            </label>
+
+            {flattenFolderTree(folders).map(({ folder, depth }) => (
+              <label
+                key={folder.id}
+                className="note-move-option"
+                style={{ marginLeft: depth * 16 }}
               >
-                <div className="note-modal-header">
-                  <h2 id="note-move-title">Flytt notat</h2>
+                <input
+                  type="radio"
+                  name={`folder-${noteId}`}
+                  checked={selectedFolderId === folder.id}
+                  onChange={() => setSelectedFolderId(folder.id)}
+                />
 
-                  <button
-                    type="button"
-                    className="note-modal-close-button"
-                    aria-label="Lukk"
-                    onClick={closeMoveModal}
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
+                <span>{folder.name}</span>
+              </label>
+            ))}
+          </div>
+        )}
 
-                {isLoadingFolders ? (
-                  <p className="note-modal-message">Henter mapper...</p>
-                ) : (
-                  <div className="note-move-options">
-                    <label className="note-move-option">
-                      <input
-                        type="radio"
-                        name={`folder-${noteId}`}
-                        checked={selectedFolderId === null}
-                        onChange={() => setSelectedFolderId(null)}
-                      />
+          <DialogActions>
+            <Button variant="quiet" disabled={isMoving} onClick={closeMoveModal}>Avbryt</Button>
+            <Button disabled={isLoadingFolders || isMoving} onClick={() => void handleMove()}>
+              {isMoving ? "Flytter..." : "Flytt"}
+            </Button>
+          </DialogActions>
+        </Dialog>
+      )}
 
-                      <span>Ingen mappe</span>
-                    </label>
+      {isRenameModalOpen && (
+        <Dialog title="Gi notatet nytt navn" busy={isRenaming} onClose={closeRenameModal}>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
 
-                    {flattenFolderTree(folders).map(({ folder, depth }) => (
-                      <label
-                        key={folder.id}
-                        className="note-move-option"
-                        style={{ marginLeft: depth * 16 }}
-                      >
-                        <input
-                          type="radio"
-                          name={`folder-${noteId}`}
-                          checked={selectedFolderId === folder.id}
-                          onChange={() => setSelectedFolderId(folder.id)}
-                        />
+              void handleRename();
+            }}
+          >
+            <Field label="Navn på notatet">
+              <input
+                type="text"
+                value={newTitle}
+                data-autofocus
+                maxLength={100}
+                onChange={(event) => setNewTitle(event.target.value)}
+              />
+            </Field>
 
-                        <span>{folder.name}</span>
-                      </label>
-                    ))}
-                  </div>
-                )}
+            <DialogActions>
+              <Button variant="quiet" disabled={isRenaming} onClick={closeRenameModal}>Avbryt</Button>
+              <Button type="submit" disabled={isRenaming || !newTitle.trim() || newTitle.trim() === noteTitle}>
+                {isRenaming ? "Lagrer..." : "Lagre"}
+              </Button>
+            </DialogActions>
+          </form>
+        </Dialog>
+      )}
 
-                <div className="note-modal-actions">
-                  <button
-                    type="button"
-                    className="note-modal-cancel-button"
-                    onClick={closeMoveModal}
-                  >
-                    Avbryt
-                  </button>
+      {isDeleteModalOpen && (
+        <Dialog title="Slett notat" busy={isDeleting} onClose={closeDeleteModal}>
+          <p className="note-modal-message">
+            Er du sikker på at du vil slette
+            <strong> «{noteTitle}»</strong>?
+          </p>
 
-                  <button
-                    type="button"
-                    className="note-modal-submit-button"
-                    disabled={isLoadingFolders || isMoving}
-                    onClick={(event) => {
-                      event.preventDefault();
-                      event.stopPropagation();
+          <p className="note-delete-warning">
+            Denne handlingen kan ikke angres.
+          </p>
 
-                      void handleMove();
-                    }}
-                  >
-                    {isMoving ? "Flytter..." : "Flytt"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {isRenameModalOpen && (
-            <div className="note-modal-overlay" onClick={closeRenameModal}>
-              <form
-                className="note-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="note-rename-title"
-                onClick={(event) => {
-                  event.stopPropagation();
-                }}
-                onSubmit={(event) => {
-                  event.preventDefault();
-
-                  void handleRename();
-                }}
-              >
-                <div className="note-modal-header">
-                  <h2 id="note-rename-title">Gi notatet nytt navn</h2>
-
-                  <button
-                    type="button"
-                    className="note-modal-close-button"
-                    aria-label="Lukk"
-                    onClick={closeRenameModal}
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-
-                <label className="note-rename-label">
-                  Navn på notatet
-                  <input
-                    type="text"
-                    value={newTitle}
-                    autoFocus
-                    maxLength={100}
-                    onChange={(event) => setNewTitle(event.target.value)}
-                  />
-                </label>
-
-                <div className="note-modal-actions">
-                  <button
-                    type="button"
-                    className="note-modal-cancel-button"
-                    onClick={closeRenameModal}
-                  >
-                    Avbryt
-                  </button>
-
-                  <button
-                    type="submit"
-                    className="note-modal-submit-button"
-                    disabled={
-                      isRenaming ||
-                      !newTitle.trim() ||
-                      newTitle.trim() === noteTitle
-                    }
-                  >
-                    {isRenaming ? "Lagrer..." : "Lagre"}
-                  </button>
-                </div>
-              </form>
-            </div>
-          )}
-
-          {isDeleteModalOpen && (
-            <div className="note-modal-overlay" onClick={closeDeleteModal}>
-              <div
-                className="note-modal"
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby="note-delete-title"
-                onClick={(event) => {
-                  event.stopPropagation();
-                }}
-              >
-                <div className="note-modal-header">
-                  <h2 id="note-delete-title">Slett notat</h2>
-
-                  <button
-                    type="button"
-                    className="note-modal-close-button"
-                    aria-label="Lukk"
-                    onClick={closeDeleteModal}
-                  >
-                    <X size={20} />
-                  </button>
-                </div>
-
-                <p className="note-modal-message">
-                  Er du sikker på at du vil slette
-                  <strong> «{noteTitle}»</strong>?
-                </p>
-
-                <p className="note-delete-warning">
-                  Denne handlingen kan ikke angres.
-                </p>
-
-                <div className="note-modal-actions">
-                  <button
-                    type="button"
-                    className="note-modal-cancel-button"
-                    onClick={closeDeleteModal}
-                  >
-                    Avbryt
-                  </button>
-
-                  <button
-                    type="button"
-                    className="note-modal-delete-button"
-                    disabled={isDeleting}
-                    onClick={() => {
-                      void handleDelete();
-                    }}
-                  >
-                    {isDeleting ? "Sletter..." : "Slett"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
-        </>,
-        document.body,
+          <DialogActions>
+            <Button variant="quiet" disabled={isDeleting} onClick={closeDeleteModal}>Avbryt</Button>
+            <Button variant="danger" disabled={isDeleting} onClick={() => void handleDelete()}>
+              {isDeleting ? "Sletter..." : "Slett"}
+            </Button>
+          </DialogActions>
+        </Dialog>
       )}
     </>
   );
