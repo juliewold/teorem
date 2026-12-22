@@ -25,6 +25,16 @@ indekser, rettigheter, RLS og Storage-regler. Filen har ingen rader fra produksj
 > **Status:** Grunnskjemaet ble registrert som kjørt i produksjon 22. desember 2026. Data, struktur og tilgangsregler var
 > uendret etterpå. Historikken ligger i `supabase_migrations.schema_migrations`, og appens roller har ingen tilgang til den.
 
+## Kjørt etter grunnskjemaet
+
+| Migrasjon | Kjørt | Hva den gjør |
+|---|---|---|
+| `20261223090000_note_access_and_images` | 22. desember 2026 | Notater, mapper og notatbilder følger bryteren `notes` for faget. Oppslag av bilder bruker en indeks. |
+| `20261223090100_subject_choices_and_links` | 22. desember 2026 | Slettet 3 dupliserte fagvalg og 3 ødelagte koblinger, og hindrer nye med én unik nøkkel og to fremmednøkler. |
+| `20261223090200_drop_complete_subject_structure` | 22. desember 2026 | Fjernet en ubrukt funksjon. |
+
+Kontrollert etterpå: Bare de seks radene og historikken var endret. Strukturen er lik en database bygget fra bunnen.
+
 ## Lage en ny migrasjon
 
 1. Lag en gren, og lag filen med `supabase migration new <kort_navn_på_engelsk>`. Kommandoen gir filen et eget
