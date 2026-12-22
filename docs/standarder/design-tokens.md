@@ -10,7 +10,7 @@ kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendr
 | `src/styles/tokens.css` | Alle felles verdier, med lys og mørk verdi. Eneste sted for nye felles farger. |
 | `src/styles/base.css` | Grunnstil for `body` og noen få felles klasser. |
 | `src/styles/layout.css` | Ytre bredde og marger for sider (`.site-container`, `.page-container`, `.site-workspace`). |
-| `src/styles/theme.css` | Mørke regler for eldre komponenter med faste lyse farger. Skal krympe. |
+| `src/styles/theme.css` | Mørkt tema for overskrifter, inndatafelt, sidemerkelapp, tilbakelenke og bunnfelt. Ingen komponenter. |
 
 `main.tsx` laster tokens og grunnstil før appen, og layout og tema etter den. Rekkefølgen har betydning.
 
@@ -19,7 +19,7 @@ kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendr
 | Lag | Bruk |
 |---|---|
 | `--app-*` | Produktfarger. Bruk alltid disse i komponenter og sider, aldri hex. |
-| `--theme-*` | Bro for eldre stilark: `var(--theme-muted, #746d79)`. Ikke legg til nye. Bytt til `--app-*` når du endrer komponenten. |
+| `--theme-*` | Bro for eldre stilark: `var(--theme-muted, #746d79)`. Bruk den bare når den lyse verdien ikke finnes som token. Bytt til `--app-*` når du endrer komponenten. |
 | `.fl-root` (`src/components/lecture/forelesninger.css`) | Forelesningssider: egne navn (`--bg`, `--surface`, `--fg`, `--muted`, `--line`) og fagets pedagogiske palett. |
 | Fagfarger | Pedagogisk fargekoding i figurer, pseudokode og simuleringer. Holdes adskilt fra produktfargene, slik at en endring i grensesnittet aldri endrer hva en farge betyr. |
 
@@ -37,7 +37,11 @@ Variantene (`--app-accent-bright`, `--app-muted-neutral` og lignende) bevarer ny
 bruker hovedtokenet for rollen. Et nytt token krever minst tre reelle bruk og en verdi i begge temaer.
 
 Tema står i `data-theme` på `<html>`. Et kort skript i `index.html` setter det før første visning, slik at en mørk side
-ikke starter lys. Deretter eier `ThemeProvider` verdien. Mørke regler ligger i `theme.css`.
+ikke starter lys. Deretter eier `ThemeProvider` verdien. 
+
+En komponent som bruker `--app-*`, trenger ingen mørke regler. Når mørkt tema må ha en annen rolle enn lyst, for eksempel
+en hevet flate, står regelen `[data-theme="dark"] .komponent` nederst i komponentens eget stilark. En test hindrer at
+komponenter legges inn i `theme.css`.
 
 ## Typografi
 
