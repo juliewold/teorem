@@ -1,6 +1,6 @@
 // Flashcards are grouped by the tema and undertema they are linked to in the database.
 // This file knows no course. A subject that seeds cards with a study plan supplies the plan as `study`
-// (see flashcardStudy in services/subjects/subjectConfig.ts), so the shared pages do not import course data.
+// (see flashcardStudy in src/subjects/tdt4120/subject.ts), so the shared pages do not import course data.
 
 /** Where a seeded card belongs in its subject's study plan. */
 export type FlashcardStudyInfo = {

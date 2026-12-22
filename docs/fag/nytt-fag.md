@@ -5,16 +5,16 @@ Strukturen og kravene til pensumgjennomganger står i [standarden for pensumgjen
 
 | Nivå | Innhold | Hva må gjøres i koden |
 |---|---|---|
-| 1 | Notater, PDF-er, videoer, flashcards, eksamener og temaer lagt inn i admin | Én linje i `src/data/subjects.ts`. Resten gjøres i admin. |
+| 1 | Notater, PDF-er, videoer, flashcards, eksamener og temaer lagt inn i admin | Én linje i `src/subjects/registry.ts`. Resten gjøres i admin. |
 | 2 | Pensumlæring med leksjoner (`src/data/curriculum/lessons/<id>/`) | Leksjonsfiler etter at temaene finnes i databasen. |
-| 3 | Egen forelesningsmodul med sider for forelesninger og temaer | Mappen `src/data/<id>-forelesninger/` og én innstilling i `subjectConfig`. |
+| 3 | Egen forelesningsmodul med sider for forelesninger og temaer | Mappen `src/data/<id>-forelesninger/` og en fagmodul i `src/subjects/<id>/subject.ts` som peker på den. |
 
 Felles kode (sidene, navigasjonen, fremdriften og eksamensbanken) er det samme for alle fag. Et nytt fag
 skal ikke kreve endringer i den. Fagets egne figurer og simuleringer ligger i fagets mappe.
 
 ## Nivå 3: forelesningsmodul
 
-1. Legg til faget i `src/data/subjects.ts` med id, kode, navn og ikon.
+1. Legg til faget i `src/subjects/registry.ts` med id, kode, navn og ikon.
 2. Lag mappen `src/data/<id>-forelesninger/` med disse filene. TDT4160 er et godt utgangspunkt.
 
    | Fil | Innhold |
@@ -26,8 +26,10 @@ skal ikke kreve endringer i den. Fagets egne figurer og simuleringer ligger i fa
    | `pensum.ts` | `lecturePensum()`, som gir listen over forelesninger på fagsiden. Lastes uten forelesningssidene. |
    | `outline.ts` | `lectureOutline()`, som gir temaene per forelesning. Brukes bare av `npm run outlines`. |
 
-3. Sett `lectureModule: true` for faget i `src/services/subjects/subjectConfig.ts`. Testen i `tests/subject-config.test.mjs`
-   feiler hvis innstillingen og mappene ikke stemmer med hverandre.
+3. Lag fagmodulen `src/subjects/<id>/subject.ts` med `settings: { lectureModule: true, ... }` og `lectures` med
+   `app` (lectureApp) og `pensum` (pensum.ts), begge som dynamiske importer. Registrer modulen i
+   `src/subjects/modules.ts`. Testen i `tests/subject-config.test.mjs` feiler hvis innstillingen, modulen og mappene
+   ikke stemmer med hverandre.
 4. Kjør `npm run outlines`, og deretter `npm run lint`, `npx tsc -b`, `npm test` og `npm run build`.
 
 Sidene finner modulen etter mappen. Forelesningssidene lastes først når en forelesning åpnes, så fagets innhold

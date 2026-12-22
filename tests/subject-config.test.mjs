@@ -7,9 +7,10 @@ import { test } from "node:test";
 import { inactiveTdt4120CardIds } from "../src/data/flashcards/tdt4120StudyPlan.ts";
 import {
   loadInactiveFlashcardIds,
-  SUBJECT_CONFIG,
   subjectConfig,
 } from "../src/services/subjects/subjectConfig.ts";
+import { subjects } from "../src/subjects/registry.ts";
+import { subjectModules } from "../src/subjects/modules.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 
@@ -63,14 +64,29 @@ test("the practice flag matches the courses that have questions in src/data/prac
   for (const file of sourceFiles(dir)) {
     for (const match of readFileSync(file, "utf8").matchAll(/subjectId:\s*"([a-z0-9]+)"/g)) found.add(match[1]);
   }
-  const flagged = new Set(Object.entries(SUBJECT_CONFIG).filter(([, settings]) => settings.practiceQuestions === true).map(([id]) => id));
+  const flagged = new Set(Object.keys(subjectModules).filter((id) => subjectConfig(id).practiceQuestions === true));
   assert.deepEqual([...flagged].sort(), [...found].sort());
 });
 
-test("the subject configuration does not import course content", () => {
-  const source = readFileSync(join(root, "src/services/subjects/subjectConfig.ts"), "utf8");
+test("the registry and the subject settings do not import course content statically", () => {
   // Static imports of data modules would load course content for every page. Dynamic imports load on demand.
-  assert.doesNotMatch(source, /^import\s[^;]*from\s+["'][^"']*\/data\//m);
+  const files = [
+    join(root, "src/subjects/registry.ts"),
+    join(root, "src/subjects/types.ts"),
+    join(root, "src/services/subjects/subjectConfig.ts"),
+    ...sourceFiles(join(root, "src/subjects")).filter((file) => file.endsWith("/subject.ts")),
+  ];
+  for (const file of files) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /^import\s(?!type\s)[^;]*from\s+["'][^"']*\/data\//m, relative(root, file));
+  }
+});
+
+test("the registry lists every course that has a subject module, and the lecture flag matches the module", () => {
+  const ids = new Set(subjects.map((subject) => subject.id));
+  for (const id of Object.keys(subjectModules)) assert.ok(ids.has(id), `${id} is in the registry`);
+  const withLectures = Object.keys(subjectModules).filter((id) => subjectModules[id].lectures !== undefined).sort();
+  const configured = Object.keys(subjectModules).filter((id) => subjectConfig(id).lectureModule === true).sort();
+  assert.deepEqual(configured, withLectures);
 });
 
 test("a course has lectureModule in its configuration exactly when it has a src/data/<id>-forelesninger folder", () => {
@@ -78,9 +94,8 @@ test("a course has lectureModule in its configuration exactly when it has a src/
     .filter((name) => name.endsWith("-forelesninger"))
     .map((name) => name.replace(/-forelesninger$/, ""))
     .sort();
-  const configured = Object.entries(SUBJECT_CONFIG)
-    .filter(([, settings]) => settings.lectureModule === true)
-    .map(([id]) => id)
+  const configured = Object.keys(subjectModules)
+    .filter((id) => subjectConfig(id).lectureModule === true)
     .sort();
   assert.deepEqual(configured, folders);
 });
@@ -100,7 +115,7 @@ test("course-specific checks live in the subject configuration, not in component
   ]);
   const pattern = /(subjectId|subject_id)\s*(===|!==|=)\s*["'](tdt|tma|it)\d+["']/;
   const offenders = sourceFiles(join(root, "src"))
-    .filter((file) => !file.startsWith(join(root, "src/data")) && !exempt.has(file))
+    .filter((file) => !file.startsWith(join(root, "src/data")) && !file.startsWith(join(root, "src/subjects")) && !exempt.has(file))
     .filter((file) => pattern.test(readFileSync(file, "utf8")))
     .map((file) => relative(root, file));
   assert.deepEqual(offenders, []);

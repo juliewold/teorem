@@ -8,7 +8,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { loadLectureApp } from "../../../services/subjects/lectureApps";
 import { hasLectureModule } from "../../../services/subjects/subjectContent";
 
-// Every subject with lectures has its own lecture module, found by its folder (see services/subjects/lectureApps.ts).
+// Every subject with lectures has its own lecture module, found in its subject module (see services/subjects/lectureApps.ts).
 // The module is loaded when a lecture page is opened, so a subject's lectures are not downloaded for another subject.
 // This page is the same for all subjects: the module owns the address rules, the root class and the content.
 export const ForelesningerPage = () => {
