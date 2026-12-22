@@ -58,8 +58,8 @@ test("inactive flashcards are only loaded for courses that name them", async () 
   }
 });
 
-test("the practice flag matches the courses that have questions in src/data/practiceQuestions", () => {
-  const dir = join(root, "src/data/practiceQuestions");
+test("the practice flag matches the courses that have questions in src/subjects/<id>/practice", () => {
+  const dir = join(root, "src/subjects");
   const found = new Set();
   for (const file of sourceFiles(dir)) {
     for (const match of readFileSync(file, "utf8").matchAll(/subjectId:\s*"([a-z0-9]+)"/g)) found.add(match[1]);
