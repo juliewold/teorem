@@ -1,3 +1,4 @@
+import { useSavedData } from "./useSavedData";
 import { useStudyPlanNoteMetadata } from "./useStudyPlanNoteMetadata";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 
@@ -51,6 +52,8 @@ type TopicProgressItem =
       resourceType: StudyPlanResourceType;
     };
 
+const NO_COMPLETED_ITEMS: string[] = [];
+
 const getStudyItemProgressId = (
   topic: DatabaseStudyTopic,
   item: DatabaseStudyTopicItem,
@@ -60,14 +63,15 @@ const getStudyItemProgressId = (
 
 export const useStudyPlan = (subjectId?: string) => {
   const { user } = useContext(AuthContext);
+  const userId = user?.id;
   const loadNoteMetadata = useStudyPlanNoteMetadata();
 
-  const { getProgress, isLoadingProgress } = useProgress();
+  const { getProgress, isLoadingProgress, progressFailed: resourceProgressFailed, reloadProgress: reloadResourceProgress } = useProgress();
 
   const [books, setBooks] = useState<DatabaseBook[]>([]);
   const [book, setBook] = useState<DatabaseBook | null>(null);
 
-  const { checkedPages, isLoading: isLoadingBookProgress } = useBookProgress(
+  const { checkedPages, isLoading: isLoadingBookProgress, loadFailed: bookProgressFailed, reload: reloadBookProgress } = useBookProgress(
     book?.slug ?? "",
   );
 
@@ -75,10 +79,6 @@ export const useStudyPlan = (subjectId?: string) => {
   const [pdfs, setPdfs] = useState<DatabasePdf[]>([]);
   const [notes, setNotes] = useState<NoteMetadata[]>([]);
   const [videos, setVideos] = useState<DatabaseVideo[]>([]);
-
-  const [completedStudyPlanItems, setCompletedStudyPlanItems] = useState<
-    string[]
-  >([]);
 
   // Loading is derived from the subject each load last finished for, so a
   // subject change needs no synchronous state update inside the effects below.
@@ -148,17 +148,17 @@ export const useStudyPlan = (subjectId?: string) => {
       });
   }, [subjectId]);
 
-  const loadCompletedItems = useCallback((isCurrent: () => boolean = () => true) => {
-    if (!user || !subjectId) return Promise.resolve();
-
-    return getStudyPlanItems(user.id, subjectId)
-      .then((completedItems) => {
-        if (isCurrent()) setCompletedStudyPlanItems(completedItems);
-      })
-      .catch((error: unknown) => {
-        console.error("Kunne ikke hente studieplanfremdrift:", error);
-      });
-  }, [subjectId, user]);
+  const loadCompletedItems = useCallback(
+    () => getStudyPlanItems(userId ?? "", subjectId ?? ""),
+    [subjectId, userId],
+  );
+  const {
+    status: itemsStatus,
+    value: completedStudyPlanItems = NO_COMPLETED_ITEMS,
+    reload: reloadItems,
+    save,
+    saveFailed,
+  } = useSavedData(userId && subjectId ? `${userId}|${subjectId}` : null, loadCompletedItems);
 
   useEffect(() => {
     let isCurrent = true;
@@ -176,36 +176,16 @@ export const useStudyPlan = (subjectId?: string) => {
     };
   }, [loadBooks]);
 
-  useEffect(() => {
-    let isCurrent = true;
-    void loadCompletedItems(() => isCurrent);
-    return () => {
-      isCurrent = false;
-    };
-  }, [loadCompletedItems]);
-
   const toggleItem = async (itemId: string) => {
-    if (!user || !subjectId) {
-      return;
-    }
-
+    if (!userId || !subjectId) return;
     const wasCompleted = completedStudyPlanItems.includes(itemId);
-
-    const previousItems = completedStudyPlanItems;
-
-    setCompletedStudyPlanItems((currentItems) =>
-      wasCompleted
-        ? currentItems.filter((currentItemId) => currentItemId !== itemId)
-        : [...currentItems, itemId],
-    );
-
-    try {
-      await saveStudyPlanItem(user.id, subjectId, itemId, !wasCompleted);
-    } catch (error) {
-      console.error("Kunne ikke lagre studieplanfremdrift:", error);
-
-      setCompletedStudyPlanItems(previousItems);
-    }
+    await save({
+      field: itemId,
+      value: !wasCompleted,
+      previous: wasCompleted,
+      apply: (items, completed) => completed ? [...items.filter(id => id !== itemId), itemId] : items.filter(id => id !== itemId),
+      save: completed => saveStudyPlanItem(userId, subjectId, itemId, completed),
+    });
   };
 
   const getBookChapter = (readingTitle: string) => {
@@ -418,7 +398,15 @@ export const useStudyPlan = (subjectId?: string) => {
     isLoadingPlan ||
     isLoadingProgress ||
     isLoadingBooks ||
-    isLoadingBookProgress;
+    isLoadingBookProgress ||
+    itemsStatus === "loading";
+
+  const progressFailed = resourceProgressFailed || bookProgressFailed || itemsStatus === "error";
+  const reloadProgress = () => {
+    if (resourceProgressFailed) reloadResourceProgress();
+    if (bookProgressFailed) reloadBookProgress();
+    if (itemsStatus === "error") reloadItems();
+  };
 
   return {
     topics,
@@ -427,6 +415,9 @@ export const useStudyPlan = (subjectId?: string) => {
     isLoading,
 
     progressSummary,
+    progressFailed,
+    reloadProgress,
+    saveFailed,
 
     toggleItem,
     getStudyItemProgressId,

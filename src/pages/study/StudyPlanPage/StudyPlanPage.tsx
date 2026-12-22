@@ -1,5 +1,7 @@
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import "./StudyPlanPage.css";
 
 import { Link, useParams } from "react-router-dom";
@@ -17,6 +19,9 @@ export const StudyPlanPage = () => {
     isLoading,
 
     progressSummary,
+    progressFailed,
+    reloadProgress,
+    saveFailed,
 
     toggleItem,
     getStudyItemProgressId,
@@ -28,6 +33,9 @@ export const StudyPlanPage = () => {
     getResourceUrl,
     getResourceTitle,
   } = useStudyPlan(subjectId);
+
+  const resourceMark = (resource: Parameters<typeof isResourceCompleted>[0]) =>
+    progressFailed ? "" : isResourceCompleted(resource) ? "✓" : "○";
 
   if (isLoading) {
     return (
@@ -54,27 +62,31 @@ export const StudyPlanPage = () => {
       <SubjectPageHeader subjectId={subjectId} title="Studieplan og bøker"
         description="Kryss av det du har lest, sett eller gjort. Planen er sortert etter tema, slik at du kan øve i ditt eget tempo." />
 
-      <section className="study-plan-summary">
-        <div>
-          <p className="study-plan-summary-label">Total fremdrift</p>
+      {progressFailed ? <ProgressLoadError onRetry={reloadProgress} /> : (
+        <section className="study-plan-summary">
+          <div>
+            <p className="study-plan-summary-label">Total fremdrift</p>
 
-          <h2>
-            {progressSummary.completed} / {progressSummary.total} punkter
-            fullført
-          </h2>
-        </div>
+            <h2>
+              {progressSummary.completed} / {progressSummary.total} punkter
+              fullført
+            </h2>
+          </div>
 
-        <p>{progressSummary.percentage}%</p>
+          <p>{progressSummary.percentage}%</p>
 
-        <div className="study-plan-progress-bar">
-          <div
-            className="study-plan-progress-fill"
-            style={{
-              width: `${progressSummary.percentage}%`,
-            }}
-          />
-        </div>
-      </section>
+          <div className="study-plan-progress-bar">
+            <div
+              className="study-plan-progress-fill"
+              style={{
+                width: `${progressSummary.percentage}%`,
+              }}
+            />
+          </div>
+        </section>
+      )}
+
+      {saveFailed && <Alert>Kunne ikke lagre endringen. Prøv igjen.</Alert>}
 
       {subjectId &&
         books.map((book) => (
@@ -121,23 +133,27 @@ export const StudyPlanPage = () => {
                   <div>
                     <h2>{topic.title}</h2>
 
-                    <p>
-                      {topicProgress.completed} / {topicProgress.total} punkter
-                      fullført
-                    </p>
+                    {!progressFailed && (
+                      <p>
+                        {topicProgress.completed} / {topicProgress.total} punkter
+                        fullført
+                      </p>
+                    )}
                   </div>
 
-                  <span>{topicProgress.percentage}%</span>
+                  {!progressFailed && <span>{topicProgress.percentage}%</span>}
                 </div>
 
-                <div className="study-plan-progress-bar">
-                  <div
-                    className="study-plan-progress-fill"
-                    style={{
-                      width: `${topicProgress.percentage}%`,
-                    }}
-                  />
-                </div>
+                {!progressFailed && (
+                  <div className="study-plan-progress-bar">
+                    <div
+                      className="study-plan-progress-fill"
+                      style={{
+                        width: `${topicProgress.percentage}%`,
+                      }}
+                    />
+                  </div>
+                )}
 
                 {(readingItems.length > 0 ||
                   lectureItems.length > 0 ||
@@ -147,7 +163,7 @@ export const StudyPlanPage = () => {
                       <h3>Pensum</h3>
 
                       {readingItems.map((item) => {
-                        const bookProgress = getBookChapterProgress(item.value);
+                        const bookProgress = progressFailed ? null : getBookChapterProgress(item.value);
 
                         if (bookProgress) {
                           return (
@@ -193,6 +209,7 @@ export const StudyPlanPage = () => {
                             <input
                               type="checkbox"
                               checked={isStudyItemCompleted(topic, item)}
+                              disabled={progressFailed}
                               onChange={() => toggleItem(itemProgressId)}
                             />
 
@@ -212,6 +229,7 @@ export const StudyPlanPage = () => {
                             <input
                               type="checkbox"
                               checked={isStudyItemCompleted(topic, item)}
+                              disabled={progressFailed}
                               onChange={() => toggleItem(itemProgressId)}
                             />
 
@@ -235,6 +253,7 @@ export const StudyPlanPage = () => {
                             <input
                               type="checkbox"
                               checked={isStudyItemCompleted(topic, item)}
+                              disabled={progressFailed}
                               onChange={() => toggleItem(itemProgressId)}
                             />
 
@@ -258,9 +277,7 @@ export const StudyPlanPage = () => {
                             to={getResourceUrl(resource)}
                             className="study-plan-resource-item"
                           >
-                            <span>
-                              {isResourceCompleted(resource) ? "✓" : "○"}
-                            </span>
+                            <span>{resourceMark(resource)}</span>
 
                             <span>{getResourceTitle(resource)}</span>
                           </Link>
@@ -278,9 +295,7 @@ export const StudyPlanPage = () => {
                             to={getResourceUrl(resource)}
                             className="study-plan-resource-item"
                           >
-                            <span>
-                              {isResourceCompleted(resource) ? "✓" : "○"}
-                            </span>
+                            <span>{resourceMark(resource)}</span>
 
                             <span>{getResourceTitle(resource)}</span>
                           </Link>
@@ -298,9 +313,7 @@ export const StudyPlanPage = () => {
                             to={getResourceUrl(resource)}
                             className="study-plan-resource-item"
                           >
-                            <span>
-                              {isResourceCompleted(resource) ? "✓" : "○"}
-                            </span>
+                            <span>{resourceMark(resource)}</span>
 
                             <span>{getResourceTitle(resource)}</span>
                           </Link>
