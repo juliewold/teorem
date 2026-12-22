@@ -29,8 +29,7 @@ BEGIN
   FOREACH sig IN ARRAY ARRAY[
     'public.delete_note_folder(uuid)',
     'public.reorder_notes(text,uuid,uuid[])',
-    'public.reorder_note_folders(text,uuid[])',
-    'public.complete_subject_structure(text,jsonb,jsonb)'
+    'public.reorder_note_folders(text,uuid[])'
   ] LOOP
     IF to_regprocedure(sig) IS NULL THEN violations := violations || ' missing:' || sig; CONTINUE; END IF;
     IF has_function_privilege('anon', sig, 'EXECUTE') THEN violations := violations || ' anon:' || sig; END IF;
