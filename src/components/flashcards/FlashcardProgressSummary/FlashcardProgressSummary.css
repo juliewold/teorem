@@ -8,7 +8,7 @@ the colours are the rating colours. */
   padding: 20px 22px;
   border: 1px solid var(--theme-border, #e6e0ee);
   border-radius: 14px;
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   min-width: 0;
 }
 .flashcard-progress-ring {
@@ -29,7 +29,7 @@ the colours are the rating colours. */
   stroke: var(--theme-soft, #efeaf6);
 }
 .flashcard-progress-ring-arc {
-  stroke: var(--theme-accent, #7c3aed);
+  stroke: var(--app-accent);
   stroke-linecap: round;
 }
 .flashcard-progress-ring-label {
@@ -43,7 +43,7 @@ the colours are the rating colours. */
 .flashcard-progress-ring-label strong {
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
 }
 .flashcard-progress-ring-label small {
   margin-top: 4px;
@@ -59,7 +59,7 @@ the colours are the rating colours. */
 }
 .flashcard-progress-headline {
   margin: 0 0 12px;
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
   font-size: 1rem;
   font-weight: 650;
 }
@@ -104,7 +104,7 @@ the colours are the rating colours. */
 }
 .flashcard-progress-legend strong {
   margin-left: 2px;
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
   font-variant-numeric: tabular-nums;
 }
 .flashcard-legend-dot {

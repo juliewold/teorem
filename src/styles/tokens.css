@@ -1,0 +1,96 @@
+/* Design tokens: every shared value has one name here, with a light and a dark value.
+   Components use these names, never a hex value. See docs/standarder/design-tokens.md.
+   Teaching colours are separate and live with the lectures (components/lecture/forelesninger.css) and the subjects. */
+:root {
+  /* Surfaces, from the page and up */
+  --app-background: #fbf7ff;
+  --app-surface: #fff;
+  --app-surface-raised: #faf8ff;
+  --app-surface-hover: #f3edfc;
+  --app-soft: #f3edfc;
+  --app-input: #fff;
+
+  /* Text */
+  --app-text: #211c30;
+  --app-text-strong: #17142a;
+  --app-text-neutral: #28232d;
+  --app-text-soft: #3f3952;
+  --app-muted: #756b83;
+  --app-muted-strong: #6b647c;
+  --app-muted-neutral: #6b7280;
+  --app-muted-grey: #666;
+
+  /* Lines */
+  --app-border: #ece6f3;
+  --app-border-strong: #e7deef;
+  --app-border-neutral: #e5e7eb;
+  --app-control-border: #cdb6e8;
+
+  /* Accent. The first is the standard; the others are tints of the same purple. */
+  --app-accent: #7c3aed;
+  --app-accent-bright: #8b5cf6;
+  --app-accent-light: #9b6ee8;
+  --app-accent-medium: #7b4dd6;
+  --app-accent-strong: #6d28d9;
+
+  /* Status */
+  --app-danger-text: #b42318;
+  --app-danger-surface: #fff0f0;
+  --app-success-text: #1f5f3b;
+  --app-success-surface: #effaf2;
+  --app-warning-text: #6e5300;
+  --app-warning-surface: #fbeab0;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --app-background: #191520;
+  --app-surface: #231e2e;
+  --app-surface-raised: #2c2539;
+  --app-surface-hover: #352c44;
+  --app-soft: #30243f;
+  --app-input: #201a2a;
+
+  --app-text: #eee9f5;
+  --app-text-strong: var(--app-text);
+  --app-text-neutral: var(--app-text);
+  --app-text-soft: var(--app-text);
+  --app-muted: #b7abc8;
+  --app-muted-strong: var(--app-muted);
+  --app-muted-neutral: var(--app-muted);
+  --app-muted-grey: var(--app-muted);
+
+  --app-border: #3b314a;
+  --app-border-strong: var(--app-border);
+  --app-border-neutral: var(--app-border);
+  --app-control-border: #746383;
+
+  --app-accent: #c4a0ff;
+  --app-accent-bright: var(--app-accent);
+  --app-accent-light: var(--app-accent);
+  --app-accent-medium: var(--app-accent);
+  --app-accent-strong: var(--app-accent);
+
+  --app-danger-text: #ffb3ba;
+  --app-danger-surface: #422530;
+  --app-success-text: #9fe0b4;
+  --app-success-surface: #20392f;
+  --app-warning-text: #f5d18c;
+  --app-warning-surface: #3c3221;
+
+  /* Bridge for older stylesheets: var(--theme-x, <light colour>) follows the dark theme without changing the light one.
+     Do not add new ones. Replace a use with an --app-* token when the colour is one of them. */
+  --theme-surface: var(--app-surface);
+  --theme-surface-raised: var(--app-surface-raised);
+  --theme-soft: var(--app-soft);
+  --theme-text: var(--app-text);
+  --theme-muted: var(--app-muted);
+  --theme-accent: var(--app-accent);
+  --theme-border: var(--app-border);
+  --theme-control-border: var(--app-control-border);
+  --theme-danger-surface: var(--app-danger-surface);
+  --theme-danger-text: var(--app-danger-text);
+  --theme-success-surface: var(--app-success-surface);
+  --theme-success-text: var(--app-success-text);
+  --theme-warning-surface: var(--app-warning-surface);
+  --theme-warning-text: var(--app-warning-text);
+}

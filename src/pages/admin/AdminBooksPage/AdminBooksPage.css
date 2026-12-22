@@ -6,9 +6,9 @@
 
 .admin-books-section {
   padding: 1.5rem;
-  border: 1px solid var(--theme-border, #e5e7eb);
+  border: 1px solid var(--app-border-neutral);
   border-radius: 18px;
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
 }
 
 .admin-books-section h2 {
@@ -34,7 +34,7 @@
   padding: 0.75rem 0.85rem;
   border: 1px solid var(--theme-border, #d1d5db);
   border-radius: 10px;
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   font: inherit;
 }
 
@@ -43,7 +43,7 @@
 .admin-books-select:focus {
   outline: 2px solid var(--theme-control-border, #c4b5fd);
   outline-offset: 1px;
-  border-color: var(--theme-accent, #8b5cf6);
+  border-color: var(--app-accent-bright);
 }
 
 .admin-books-row {
@@ -104,7 +104,7 @@
   gap: 1rem;
 
   padding: 1rem 1.1rem;
-  border: 1px solid var(--theme-border, #e5e7eb);
+  border: 1px solid var(--app-border-neutral);
   border-radius: 12px;
 }
 
@@ -118,7 +118,7 @@
 }
 
 .admin-books-item-content span {
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 0.9rem;
 }
 
@@ -144,7 +144,7 @@
 }
 
 .admin-books-empty {
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
 }
 
 @media (max-width: 700px) {

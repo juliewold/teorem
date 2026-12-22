@@ -62,7 +62,7 @@
 }
 
 .auth-message-error {
-  background: var(--theme-danger-surface, #fff0f0);
+  background: var(--app-danger-surface);
   color: var(--theme-danger-text, #a52a2a);
 }
 

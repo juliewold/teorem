@@ -3,7 +3,7 @@
   margin-top: 32px;
   padding: 28px;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   border: 1px solid var(--theme-border, #ede9fe);
   border-radius: 16px;
 }
@@ -29,7 +29,7 @@
   width: 100%;
   padding: 11px 12px;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   border: 1px solid var(--theme-border, #d1d5db);
   border-radius: 8px;
 
@@ -38,7 +38,7 @@
 }
 
 .admin-concepts-form select:focus {
-  border-color: var(--theme-accent, #7c3aed);
+  border-color: var(--app-accent);
   outline: none;
 }
 
@@ -80,7 +80,7 @@
   margin: 12px 0 8px;
   padding: 16px;
 
-  background: var(--theme-surface-raised, #faf8ff);
+  background: var(--app-surface-raised);
   border: 1px solid var(--theme-border, #ede9fe);
   border-radius: 10px;
 }
@@ -88,7 +88,7 @@
 .admin-concept-links-label {
   margin: 0 0 10px;
 
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
   font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -114,7 +114,7 @@
 }
 
 .admin-concept-link span {
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 }
 
 .admin-concept-link {
@@ -133,7 +133,7 @@
 }
 
 .admin-concept-link-name span {
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 }
 
 .admin-concept-link-remove {

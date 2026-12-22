@@ -27,8 +27,8 @@
   border: 1px solid var(--theme-border, #ddd6fe);
   border-radius: 9px;
 
-  background: var(--theme-surface, #ffffff);
-  color: var(--theme-accent, #6d28d9);
+  background: var(--app-surface);
+  color: var(--app-accent-strong);
 
   font: inherit;
   font-size: 0.9rem;
@@ -55,7 +55,7 @@
 .pdf-lecture-file {
   margin: 0.25rem 0 1.25rem;
 
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 0.9rem;
 }
 
@@ -89,8 +89,8 @@
   border: 1px solid var(--theme-border, #ddd6fe);
   border-radius: 12px;
 
-  background: var(--theme-surface, #ffffff);
-  color: var(--theme-accent, #6d28d9);
+  background: var(--app-surface);
+  color: var(--app-accent-strong);
 
   font: inherit;
   font-weight: 700;
@@ -126,8 +126,8 @@
   border: 1px solid var(--theme-border, #ddd6fe);
   border-radius: 12px;
 
-  background: var(--theme-surface, #ffffff);
-  color: var(--theme-accent, #6d28d9);
+  background: var(--app-surface);
+  color: var(--app-accent-strong);
 
   font: inherit;
   font-weight: 700;

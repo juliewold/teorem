@@ -2,9 +2,9 @@ import { createRoot } from "react-dom/client";
 import type { User } from "@supabase/supabase-js";
 import App from "../src/App";
 import { AuthContext } from "../src/context/AuthContext/AuthContext";
-import "../src/index.css";
-import "../src/styles/global.css";
-import "../src/styles/containers.css";
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
+import "../src/styles/layout.css";
 import "../src/styles/theme.css";
 
 // Local fixtures only: requests, including saves, never reach a backend.

@@ -6,7 +6,7 @@
   margin-top: 1.5rem;
   padding: 1.5rem;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #eadff5);
   border-radius: 20px;
@@ -26,7 +26,7 @@
 .topic-progress-heading .page-label {
   margin: 0 0 0.3rem;
 
-  color: var(--theme-accent, #8b5cf6);
+  color: var(--app-accent-bright);
 
   font-size: 0.78rem;
   font-weight: 800;
@@ -37,7 +37,7 @@
 .topic-progress-heading h2 {
   margin: 0;
 
-  color: var(--theme-text, #17142a);
+  color: var(--app-text-strong);
 
   font-size: 1.3rem;
 }
@@ -45,13 +45,13 @@
 .topic-progress-heading p {
   margin: 0.4rem 0 0;
 
-  color: var(--theme-muted, #6b647c);
+  color: var(--app-muted-strong);
 
   font-size: 0.9rem;
 }
 
 .topic-progress-heading > span {
-  color: var(--theme-muted, #6b647c);
+  color: var(--app-muted-strong);
 
   font-size: 0.88rem;
   white-space: nowrap;
@@ -79,7 +79,7 @@
 .topic-progress-group-header h3 {
   margin: 0;
 
-  color: var(--theme-text, #3f3952);
+  color: var(--app-text-soft);
 
   font-size: 1.1rem;
   font-weight: 700;
@@ -91,7 +91,7 @@
   border-radius: 999px;
 
   background: var(--theme-soft, #f4edff);
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 
   font-size: 0.9rem;
   font-weight: 600;
@@ -110,7 +110,7 @@
 
   padding: 1rem;
 
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
 
   border: 1px solid var(--theme-border, #e6ddea);
   border-radius: 14px;
@@ -131,7 +131,7 @@
 }
 
 .topic-progress-card-header > div > strong {
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 
   font-size: 0.9rem;
 }
@@ -139,13 +139,13 @@
 .topic-progress-card-header > strong {
   flex: 0 0 auto;
 
-  color: var(--theme-accent, #7c3aed);
+  color: var(--app-accent);
 
   font-size: 1rem;
 }
 
 .topic-progress-card-header span {
-  color: var(--theme-muted, #6b647c);
+  color: var(--app-muted-strong);
 
   font-size: 0.88rem;
 }
@@ -187,13 +187,13 @@
 }
 
 .topic-mastery-list span {
-  color: var(--theme-muted, #6b647c);
+  color: var(--app-muted-strong);
 
   font-size: 0.9rem;
 }
 
 .topic-mastery-list strong {
-  color: var(--theme-text, #3f3952);
+  color: var(--app-text-soft);
 
   font-size: 0.95rem;
 }
@@ -221,14 +221,14 @@
 .topic-group-header h3 {
   margin: 0;
 
-  color: var(--theme-text, #3f3952);
+  color: var(--app-text-soft);
 
   font-size: 1.1rem;
   font-weight: 700;
 }
 
 .topic-group-header span {
-  color: var(--theme-muted, #6b647c);
+  color: var(--app-muted-strong);
 
   font-size: 0.9rem;
 

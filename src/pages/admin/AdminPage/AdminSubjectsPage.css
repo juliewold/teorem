@@ -57,7 +57,7 @@
 }
 .admin-publication-switch[aria-checked="true"] .admin-publication-track {
   justify-content: flex-end;
-  background: var(--theme-accent, #7c3aed);
+  background: var(--app-accent);
 }
 .admin-subject-feedback {
   min-height: 2lh;

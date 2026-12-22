@@ -20,9 +20,9 @@ import type { NoteMetadata } from "../src/services/notes/notesService";
 import katex from "katex";
 import { hasLesson, lessonFormulas, loadLesson } from "../src/services/curriculum/lessons";
 import type { LessonBlock } from "../src/components/lesson/types";
-import "../src/index.css";
-import "../src/styles/global.css";
-import "../src/styles/containers.css";
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
+import "../src/styles/layout.css";
 import "../src/styles/theme.css";
 
 const results: string[] = [];

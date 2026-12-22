@@ -6,7 +6,7 @@
   padding: 1rem;
   border: 1px solid var(--theme-border, #ece8f7);
   border-radius: 18px;
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
 }
 
@@ -44,13 +44,13 @@
 .exam-task-group-header:focus-visible,
 .exam-task-select:focus-visible,
 .exam-task-checkbox:focus-visible {
-  outline: 2px solid var(--theme-accent, #8b5cf6);
+  outline: 2px solid var(--app-accent-bright);
   outline-offset: 2px;
 }
 
 .exam-task-group-chevron {
   flex-shrink: 0;
-  color: var(--theme-accent, #8b5cf6);
+  color: var(--app-accent-bright);
   transition: transform 0.2s ease;
 }
 
@@ -105,7 +105,7 @@
   padding: 0.5rem 0.65rem;
   border: 1px solid var(--theme-border, #ece8f7);
   border-radius: 10px;
-  background: var(--theme-surface-raised, #faf8ff);
+  background: var(--app-surface-raised);
 
   color: var(--theme-text, #201a39);
   font: inherit;
@@ -123,9 +123,9 @@
 
 /* Valgt deloppgave skal være tydelig, også uten farge. */
 .exam-task-select[aria-current="true"] {
-  border-color: var(--theme-accent, #7c3aed);
+  border-color: var(--app-accent);
   background: var(--theme-soft, #f5efff);
-  box-shadow: inset 3px 0 0 var(--theme-accent, #7c3aed);
+  box-shadow: inset 3px 0 0 var(--app-accent);
   font-weight: 800;
 }
 

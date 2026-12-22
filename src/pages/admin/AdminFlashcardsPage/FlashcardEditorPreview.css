@@ -27,22 +27,22 @@
 .fc-preview-restart {
   flex-shrink: 0;
   padding: 6px 10px;
-  border: 1px solid var(--theme-border, #e7deef);
+  border: 1px solid var(--app-border-strong);
   border-radius: 9px;
-  background: var(--theme-surface, #ffffff);
-  color: var(--theme-text, #28232d);
+  background: var(--app-surface);
+  color: var(--app-text-neutral);
   font: inherit;
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
 }
 .fc-preview-restart:hover {
-  border-color: var(--theme-accent, #8b5cf6);
-  color: var(--theme-accent, #7b4dd6);
+  border-color: var(--app-accent-bright);
+  color: var(--app-accent-medium);
 }
 .fc-preview-crumbs {
   margin: 0;
-  color: var(--theme-accent, #7b4dd6);
+  color: var(--app-accent-medium);
   font-size: 0.8rem;
   font-weight: 700;
 }

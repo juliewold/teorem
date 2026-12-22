@@ -5,7 +5,7 @@
 }
 
 .book-progress-card {
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
   padding: 32px;
   border-radius: 24px;
   margin-top: 32px;
@@ -39,7 +39,7 @@
 
 .book-page-cell {
   border: 1px solid var(--theme-border, #e6d8ff);
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   color: var(--theme-text, #17132f);
   border-radius: 10px;
   padding: 10px 0;

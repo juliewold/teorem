@@ -4,9 +4,9 @@ import { MemoryRouter } from 'react-router-dom';
 import { ReadOnlyNote } from '../src/components/notes/ReadOnlyNote/ReadOnlyNote';
 import { PdfSummaryModal } from '../src/components/media/PdfSummaryModal/PdfSummaryModal';
 import '../src/App';
-import '../src/index.css';
-import '../src/styles/global.css';
-import '../src/styles/containers.css';
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
+import '../src/styles/layout.css';
 import '../src/styles/theme.css';
 // Fixture uses real components/styles, without authentication or writes to study data.
 window.fetch = async () => Response.json([]);

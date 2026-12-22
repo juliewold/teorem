@@ -11,7 +11,7 @@
   padding: 0.45rem 0.8rem;
   border-radius: 999px;
   border: 1px solid var(--theme-border, #e4dfeb);
-  background: var(--theme-surface, #ffffff);
+  background: var(--app-surface);
   color: var(--theme-text, #24202a);
   cursor: pointer;
 }

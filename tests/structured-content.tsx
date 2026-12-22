@@ -10,10 +10,10 @@ import { loadTopicLearning } from "../src/services/subjects/topicLearningService
 import { ConceptPage } from "../src/pages/concepts/ConceptPage/ConceptPage";
 import { SubtopicPage } from "../src/pages/subjects/SubtopicPage/SubtopicPage";
 import { TopicPage } from "../src/pages/subjects/TopicPage/TopicPage";
-import "../src/index.css";
-import "../src/styles/global.css";
+import "../src/styles/tokens.css";
+import "../src/styles/base.css";
 import "../src/styles/theme.css";
-import "../src/styles/containers.css";
+import "../src/styles/layout.css";
 const box = (id: string, type: string, body: string) => `<div data-type="callout" data-callout-type="${type}" data-concept-id="${id}"><div class="note-callout-body">${body}</div></div>`;
 const formula = '<div data-type="block-math" data-formula-concept-id="a" data-latex="f(n)=n^2"></div>';
 const body = '<p>Full forklaring med <span data-type="inline-math" data-latex="n^2"></span>.</p><table><tbody><tr><td>Tabellverdi</td></tr></tbody></table><ul><li>Første steg</li></ul>';

@@ -9,7 +9,7 @@
   font-size: 0.9rem;
 }
 .note-simulation-loading {
-  color: var(--app-muted, #716879);
+  color: var(--app-muted);
 }
 .note-simulation-missing {
   border: 1px solid #dc2626;
@@ -32,10 +32,10 @@
 }
 .note-simulation-input input {
   padding: 0.4rem 0.6rem;
-  border: 1px solid var(--app-border, #d9d2e4);
+  border: 1px solid var(--app-border);
   border-radius: 8px;
   font: inherit;
-  background: var(--app-surface, #fff);
+  background: var(--app-surface);
   color: inherit;
 }
 .note-simulation-error {

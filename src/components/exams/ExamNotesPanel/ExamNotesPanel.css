@@ -38,8 +38,8 @@
 }
 .exam-notes-action {
   border: 1px solid var(--theme-border, #ddd3f5);
-  background: var(--theme-surface, white);
-  color: var(--theme-accent, #6d28d9);
+  background: var(--app-surface);
+  color: var(--app-accent-strong);
 }
 .exam-notes-primary {
   border: none;
@@ -62,7 +62,7 @@
   padding: 1.5rem;
   border: 1px dashed var(--theme-border, #d8c7ff);
   border-radius: 18px;
-  background: var(--theme-surface-raised, #faf8ff);
+  background: var(--app-surface-raised);
   color: var(--theme-muted, #6b6486);
 }
 .exam-notes-missing h3 {
@@ -84,7 +84,7 @@
   padding: 1rem;
   border: 1px solid var(--theme-border, #ece8f7);
   border-radius: 18px;
-  background: var(--theme-surface, white);
+  background: var(--app-surface);
 }
 .exam-notes-picker-header {
   display: flex;

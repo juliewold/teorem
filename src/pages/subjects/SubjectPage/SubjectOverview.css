@@ -39,7 +39,7 @@
 .subject-overview-title .subject-description {
   max-width: 66ch;
   margin: 6px 0 0;
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 0.95rem;
   line-height: 1.5;
 }
@@ -58,7 +58,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 0.95rem;
 }
 .subject-overview-progress-row strong {
@@ -76,10 +76,10 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--theme-accent, #7c3aed);
+  background: var(--app-accent);
 }
 .subject-overview-progress-link {
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font-size: 0.82rem;
   text-decoration: none;
 }
@@ -93,7 +93,7 @@
   min-height: 42px;
   padding: 9px 16px;
   border-radius: 12px;
-  background: var(--theme-accent, #7c3aed);
+  background: var(--app-accent);
   color: #ffffff;
   font-size: 1rem;
   font-weight: 700;
@@ -101,11 +101,11 @@
   transition: filter 0.2s ease, transform 0.2s ease;
 }
 /* In dark mode the accent is light, so the label takes the dark background colour for contrast. */
-[data-theme="dark"] .subject-overview-resume { color: var(--app-background, #191520); }
+[data-theme="dark"] .subject-overview-resume { color: var(--app-background); }
 .subject-overview-resume:hover { filter: brightness(1.06); }
 .subject-overview-resume:active { transform: translateY(1px); }
 .subject-overview-resume:focus-visible {
-  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline: 2px solid var(--app-accent);
   outline-offset: 3px;
 }
 .subject-overview-save {
@@ -162,14 +162,14 @@
   padding: 4px 2px;
   border: 0;
   background: none;
-  color: var(--theme-muted, #6b7280);
+  color: var(--app-muted-neutral);
   font: inherit;
   font-size: 0.95rem;
   cursor: pointer;
 }
 .subject-overview-later-toggle:hover { color: var(--theme-text, #211a32); }
 .subject-overview-later-toggle:focus-visible {
-  outline: 2px solid var(--theme-accent, #7c3aed);
+  outline: 2px solid var(--app-accent);
   outline-offset: 2px;
   border-radius: 4px;
 }
