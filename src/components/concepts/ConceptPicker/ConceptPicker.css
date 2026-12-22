@@ -122,3 +122,8 @@
   font-weight: 600;
   text-transform: uppercase;
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .concept-picker {
+  color: var(--app-text);
+}

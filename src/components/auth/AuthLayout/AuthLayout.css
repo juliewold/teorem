@@ -102,3 +102,8 @@
   color: #b42318;
   opacity: 1;
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .auth-card p {
+  color: var(--app-muted);
+}

@@ -403,3 +403,12 @@ html:has(.subject-page-tabs) { scrollbar-gutter: stable; }
   border-radius: inherit;
   background: var(--app-accent);
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] :is(.subject-progress-category, .subject-topic-progress) {
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .subject-topic-progress-bar {
+  background: var(--app-surface-hover);
+}

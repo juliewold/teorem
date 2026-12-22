@@ -105,7 +105,7 @@
 
   padding: 14px 16px;
 
-  border: 1px solid rgba(139, 92, 246, 0.12);
+  border: 1px solid var(--theme-border, rgba(139, 92, 246, 0.12));
   border-radius: 16px;
 
   background: var(--theme-surface, rgba(255, 255, 255, 0.92));
@@ -234,4 +234,23 @@
 
     font-size: 1.08rem;
   }
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .resource-progress--compact {
+  background: var(--app-soft);
+}
+
+[data-theme="dark"] .resource-progress {
+  border-color: var(--app-border);
+  color: var(--app-text);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .resource-progress--floating {
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .resource-rating p {
+  color: var(--app-muted);
 }

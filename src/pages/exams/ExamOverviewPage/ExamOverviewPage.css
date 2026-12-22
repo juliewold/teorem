@@ -62,3 +62,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .exam-page-card {
+  border-left-color: var(--subject-accent);
+}

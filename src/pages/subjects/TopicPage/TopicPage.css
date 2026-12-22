@@ -29,3 +29,8 @@
 .topic-learning .topic-sources-open,
 .topic-learning .topic-sources[open] .topic-sources-closed { display: none; }
 .topic-learning .topic-sources[open] .topic-sources-open { display: inline; }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .topic-page-section-header > span {
+  color: var(--app-muted);
+}

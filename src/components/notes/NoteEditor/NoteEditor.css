@@ -16,9 +16,9 @@
   max-width: 900px;
   margin: 0 auto;
   padding: 0.7rem 0.85rem;
-  border: 1px solid rgba(155, 110, 232, 0.14);
+  border: 1px solid var(--theme-border, rgba(155, 110, 232, 0.14));
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--theme-surface, rgba(255, 255, 255, 0.96));
   box-shadow: 0 8px 28px rgba(52, 38, 84, 0.06);
   backdrop-filter: blur(12px);
 }
@@ -645,8 +645,8 @@
 
   padding: 6px 10px;
 
-  background: #ffffff;
-  border: 1px solid #ede9fe;
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid var(--theme-border, #ede9fe);
   border-radius: 8px;
 
   box-shadow: 0 4px 14px rgba(124, 58, 237, 0.08);
@@ -754,3 +754,39 @@ reveal insertion and table tools when needed. */
 }
 .note-editor .note-reading-body .note-editor-content { max-width: none; }
 .note-editor .note-reading-body .note-editor-toolbar { max-width: none; }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] :is(.note-editor-toolbar, .formula-concept-controls) {
+  color: var(--app-text);
+}
+
+[data-theme="dark"] :is(.read-only-note-content .note-callout[data-callout-type], .note-editor-content .note-callout[data-callout-type]) {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] :is(.note-editor-toolbar :is(button,a,summary), .note-toolbar-options, .slash-menu-popover) {
+  background: var(--app-surface);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+[data-theme="dark"] .note-editor-toolbar button:disabled {
+  color: var(--app-muted);
+  opacity: .5;
+}
+
+[data-theme="dark"] .note-editor-content :is(table,td,th) {
+  background: var(--app-surface);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .note-editor-content th {
+  background: var(--app-surface-raised);
+}
+
+html[data-theme="dark"] .ProseMirror {
+  color: var(--app-text);
+}

@@ -109,3 +109,30 @@
   color: var(--app-danger-text);
   font-size: 0.9rem;
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .note-menu-dropdown {
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .note-move-option {
+  background: var(--app-surface-raised);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] :is(.note-move-option:hover, .note-menu-dropdown button:hover) {
+  background: var(--app-surface-hover);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] :is(.note-modal-message, .folder-note-menu .note-menu-button) {
+  color: var(--app-muted);
+}
+
+[data-theme="dark"] .note-menu-dropdown button {
+  background: var(--app-surface-raised);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
+}

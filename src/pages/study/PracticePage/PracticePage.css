@@ -33,7 +33,7 @@
   border: 1px solid var(--theme-border, #e4d5f7);
   border-radius: 18px;
 
-  background: linear-gradient(135deg, #f8f2ff, var(--app-surface));
+  background: var(--theme-surface, linear-gradient(135deg, #f8f2ff, var(--app-surface)));
 }
 
 .active-session-information {
@@ -145,7 +145,7 @@
   border: 1px solid var(--theme-border, #eadff5);
   border-radius: 16px;
 
-  background: linear-gradient(135deg, var(--app-surface-raised), var(--app-surface));
+  background: var(--theme-surface, linear-gradient(135deg, var(--app-surface-raised), var(--app-surface)));
 
   transition:
     transform 0.18s,

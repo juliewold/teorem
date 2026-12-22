@@ -136,3 +136,15 @@
 @media (max-width: 700px) {
   .note-page:has(:is(.editable-note-reading, .editable-note-editing)) .note-navigation-sticky { margin: 0 0 1rem; }
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .note-navigation :is(button,a,summary) {
+  background: var(--app-surface);
+  color: var(--app-text);
+  border-color: var(--app-border);
+}
+
+[data-theme="dark"] .note-content {
+  border-color: var(--app-border);
+  color: var(--app-text);
+}

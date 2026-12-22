@@ -12,7 +12,7 @@
 
 .folder-note-item:hover {
   transform: translateY(-2px);
-  border-color: var(--theme-border, #d7c6e5);
+  border-color: var(--theme-control-border, #d7c6e5);
   box-shadow: 0 10px 24px rgb(47 35 58 / 8%);
 }
 
@@ -33,8 +33,8 @@
   height: 42px;
   place-items: center;
   border-radius: 12px;
-  background: var(--theme-surface-raised, #f3eef8);
-  color: #75568f;
+  background: var(--theme-soft, #f3eef8);
+  color: var(--theme-accent, #75568f);
 }
 
 .folder-note-content {
@@ -77,4 +77,13 @@
   align-items: center;
   gap: 2px;
   margin-left: 8px;
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .folder-note-item:hover {
+  background: var(--app-surface-hover);
+}
+
+[data-theme="dark"] .folder-note-read {
+  color: var(--app-muted);
 }

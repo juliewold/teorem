@@ -4,7 +4,7 @@
   max-width: 520px;
   margin-bottom: 1.5rem;
   padding: 1.25rem;
-  border: 1px solid rgba(167, 116, 255, 0.15);
+  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
   border-radius: 18px;
   background: var(--app-surface);
   box-shadow: 0 10px 30px rgba(52, 38, 84, 0.05);
@@ -45,7 +45,7 @@
 .subject-structure-card {
   min-width: 0;
   padding: 1.5rem;
-  border: 1px solid rgba(167, 116, 255, 0.15);
+  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
   border-radius: 20px;
   background: var(--app-surface);
   box-shadow: 0 10px 30px rgba(52, 38, 84, 0.06);
@@ -213,7 +213,7 @@
 }
 
 .subject-structure-empty-card {
-  border: 1px solid rgba(167, 116, 255, 0.12);
+  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.12));
 }
 
 .subject-structure-empty-text {
@@ -258,4 +258,10 @@
   .subject-structure-form-actions button {
     width: 100%;
   }
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .subject-structure-empty-card {
+  background: var(--app-surface);
+  color: var(--app-text);
 }

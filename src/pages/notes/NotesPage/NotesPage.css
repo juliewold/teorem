@@ -94,3 +94,48 @@
 .notes-view-switch button { padding: 10px 16px; border: 1px solid var(--theme-border, #d9cfe2); border-radius: 12px; background: var(--app-surface); color: var(--theme-text, #403747); font: inherit; cursor: pointer; }
 .notes-view-switch button[aria-pressed="true"] { background: var(--app-soft); border-color: var(--app-accent-bright); color: var(--app-accent-strong); font-weight: 600; }
 .notes-search { margin-top: 20px; }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .notes-topic {
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: none;
+}
+
+[data-theme="dark"] .notes-search {
+  background: var(--app-surface);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .notes-topic h2 button {
+  background: var(--app-surface-raised);
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] :is(.notes-topic h2 button:hover, .notes-view-switch button:hover) {
+  background: var(--app-surface-hover);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .notes-topic :is(h1,h2,h3,h4,label) {
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .notes-subtopic > h3 {
+  color: var(--app-muted);
+}
+
+[data-theme="dark"] .notes-view-switch button[aria-pressed="true"] {
+  background: var(--app-soft);
+  border-color: var(--app-border);
+  color: var(--app-accent);
+}
+
+[data-theme="dark"] .notes-view-switch button {
+  background: var(--app-surface-raised);
+  border-color: var(--app-control-border);
+  color: var(--app-text);
+}

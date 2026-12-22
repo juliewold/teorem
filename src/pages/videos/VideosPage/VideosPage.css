@@ -257,3 +257,13 @@
 .consent-dialog > .ui-dialog-actions {
   justify-content: center;
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .video-card {
+  border-color: var(--app-border);
+  color: var(--app-text);
+}
+
+[data-theme="dark"] .video-card p {
+  color: var(--app-muted);
+}

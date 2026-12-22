@@ -129,3 +129,8 @@
 .pdf-folder .pdf-folder {
   margin-inline-start: 1rem;
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] .pdf-card p {
+  color: var(--app-muted);
+}

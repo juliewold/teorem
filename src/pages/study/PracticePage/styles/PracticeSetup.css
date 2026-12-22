@@ -144,7 +144,7 @@
   background: var(--theme-soft, #faf5ff);
   color: var(--app-accent);
 
-  border-color: var(--theme-control-border, #a78bfa);
+  border-color: var(--theme-accent, #a78bfa);
 
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
 }
@@ -192,7 +192,7 @@
   min-height: 82px;
   padding: 1rem;
 
-  background: var(--app-surface);
+  background: var(--theme-surface-raised, var(--app-surface));
 
   border: 1px solid var(--app-border-strong);
   border-radius: 14px;
@@ -209,7 +209,7 @@
 .option-card-selected {
   background: var(--theme-soft, #faf5ff);
 
-  border-color: var(--theme-control-border, #a78bfa);
+  border-color: var(--theme-accent, #a78bfa);
 
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
 }
@@ -284,7 +284,7 @@
   min-height: 82px;
   padding: 0.9rem;
 
-  background: var(--app-surface);
+  background: var(--theme-surface-raised, var(--app-surface));
 
   border: 1px solid var(--app-border-strong);
   border-radius: 14px;
@@ -303,7 +303,7 @@
 .amount-card-selected {
   background: var(--theme-soft, #faf5ff);
 
-  border-color: var(--theme-control-border, #a78bfa);
+  border-color: var(--theme-accent, #a78bfa);
 
   box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
 }
@@ -332,7 +332,7 @@
 
   padding: 1.35rem;
 
-  background: linear-gradient(180deg, var(--theme-surface-raised, rgba(250, 245, 255, 0.95)), var(--app-surface) 45%);
+  background: var(--theme-surface, linear-gradient(180deg, var(--theme-surface-raised, rgba(250, 245, 255, 0.95)), var(--app-surface) 45%));
 
   border: 1px solid var(--theme-border, #e4d5f7);
   border-radius: 20px;
@@ -600,4 +600,13 @@
 .mistake-practice-button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
+}
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] :is(.option-card, .amount-card) {
+  color: var(--app-text);
+}
+
+[data-theme="dark"] :is(.option-card:hover, .amount-card:hover) {
+  background: var(--app-surface-hover);
 }

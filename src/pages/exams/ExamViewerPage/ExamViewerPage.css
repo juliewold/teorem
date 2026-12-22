@@ -261,3 +261,8 @@
     display: flex;
   }
 }
+
+/* Dark theme: values that differ from the token used in the light theme. */
+[data-theme="dark"] :is(.exam-ipad-panel, .exam-pdf-panel) {
+  background: var(--app-surface);
+}

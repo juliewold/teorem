@@ -54,7 +54,7 @@
 
   padding: 1.25rem;
 
-  background: linear-gradient(135deg, var(--app-surface-raised), var(--app-surface));
+  background: var(--theme-surface, linear-gradient(135deg, var(--app-surface-raised), var(--app-surface)));
 
   border: 1px solid var(--theme-border, #eadff5);
   border-radius: 16px;

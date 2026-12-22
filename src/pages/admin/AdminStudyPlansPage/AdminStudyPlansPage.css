@@ -20,7 +20,7 @@
 .admin-study-plan-card {
   margin-top: 1.5rem;
   padding: 1.75rem;
-  border: 1px solid rgba(167, 116, 255, 0.15);
+  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
   border-radius: 22px;
   background: var(--app-surface);
   box-shadow: 0 10px 30px rgba(52, 38, 84, 0.06);
