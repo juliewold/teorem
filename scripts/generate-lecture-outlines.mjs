@@ -1,15 +1,16 @@
-// Generates src/data/lectureOutlines.ts: the themes of each lecture, without the lecture content itself.
-// Each lecture module (src/data/<id>-forelesninger/outline.ts) supplies its own themes.
+// Generates src/subjects/generated/lectureOutlines.ts: the themes of each lecture, without the lecture content itself.
+// Each lecture module (src/subjects/<id>/lectures/outline.ts) supplies its own themes.
 // The subject page uses it for its table of contents, so it does not have to load every lecture module.
 //
 // Run after changing the themes of a lecture:   npm run outlines
 // Check that the file is current (used by tests): node scripts/generate-lecture-outlines.mjs --check
+import { existsSync } from "node:fs";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const target = new URL("../src/data/lectureOutlines.ts", import.meta.url);
+const target = new URL("../src/subjects/generated/lectureOutlines.ts", import.meta.url);
 const check = process.argv.includes("--check");
 
 // The lecture modules create the Supabase client when they load. The outline needs no database,
@@ -27,17 +28,21 @@ const server = await createServer({
 
 let outlines;
 try {
-  // Every lecture module, src/data/<id>-forelesninger, has an outline.ts. Its folder name is the subject id, so a new
-  // lecture module needs no change here.
+  // Every subject with a lecture module, src/subjects/<id>/lectures, has an outline.ts. Its folder name is the subject id,
+  // so a new lecture module needs no change here.
   const context = {
-    load: path => server.ssrLoadModule(`/src/data/${path}`),
-    read: path => readFile(new URL(`../src/data/${path}`, import.meta.url), "utf8"),
+    load: path => server.ssrLoadModule(`/src/subjects/${path}`),
+    read: path => readFile(new URL(`../src/subjects/${path}`, import.meta.url), "utf8"),
   };
-  const modules = (await readdir(new URL("../src/data/", import.meta.url))).filter(name => name.endsWith("-forelesninger")).sort();
+  const subjectsRoot = new URL("../src/subjects/", import.meta.url);
+  const subjects = (await readdir(subjectsRoot, { withFileTypes: true }))
+    .filter(entry => entry.isDirectory() && existsSync(new URL(`${entry.name}/lectures/outline.ts`, subjectsRoot)))
+    .map(entry => entry.name)
+    .sort();
   outlines = {};
-  for (const dir of modules) {
-    const { lectureOutline } = await server.ssrLoadModule(`/src/data/${dir}/outline.ts`);
-    outlines[dir.replace(/-forelesninger$/, "")] = await lectureOutline(context);
+  for (const id of subjects) {
+    const { lectureOutline } = await server.ssrLoadModule(`/src/subjects/${id}/lectures/outline.ts`);
+    outlines[id] = await lectureOutline(context);
   }
 } finally {
   await server.close();
@@ -60,11 +65,11 @@ export const LECTURE_OUTLINES: Record<string, Record<string, LectureOutlineTheme
 if (check) {
   const current = await readFile(target, "utf8").catch(() => "");
   if (current !== source) {
-    console.error("src/data/lectureOutlines.ts is out of date. Run `npm run outlines`.");
+    console.error("src/subjects/generated/lectureOutlines.ts is out of date. Run `npm run outlines`.");
     process.exit(1);
   }
   console.log("Lecture outlines are current.");
 } else {
   await writeFile(target, source);
-  console.log("Wrote src/data/lectureOutlines.ts.");
+  console.log("Wrote src/subjects/generated/lectureOutlines.ts.");
 }

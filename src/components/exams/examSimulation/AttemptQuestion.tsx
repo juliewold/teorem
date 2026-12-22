@@ -1,5 +1,5 @@
 import type { ChangeEvent, ReactNode } from "react";
-import { rt, colorPseudo } from "../../../data/tdt4120-forelesninger/shared/felles-komponenter";
+import { rt, colorPseudo } from "../../../subjects/tdt4120/lectures/shared/felles-komponenter";
 import type { ExamCardEntry } from "../../../services/exams/examBank/examBankModel";
 import { choiceLetter } from "./examAttemptModel";
 

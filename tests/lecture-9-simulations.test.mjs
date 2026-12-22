@@ -4,7 +4,7 @@ import { test } from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
 
-const base = new URL("../src/data/tdt4120-forelesninger/forelesning-09/", import.meta.url);
+const base = new URL("../src/subjects/tdt4120/lectures/forelesning-09/", import.meta.url);
 const modules = new Map();
 for (const name of ["lec9-farger", "lec9-felles", "lec9-sim"]) {
   const source = await readFile(new URL(name + ".tsx", base), "utf8");
@@ -22,7 +22,7 @@ const renderOnlyImports = {
   "../forelesning-04/lec4-felles": ["FitFig"],
   "../shared/felles-stabil-hoyde": ["ReservertHoyde"],
   "../shared/felles-gul-boks": ["GUL_BOKS"],
-  "../../../components/lecture/LectureContent/LectureContent": ["SimPlayLabel"],
+  "../../../../components/lecture/LectureContent/LectureContent": ["SimPlayLabel"],
 };
 const sim = modules.get("./lec9-sim");
 await sim.link(path => modules.get(path) ?? new vm.SyntheticModule(renderOnlyImports[path], () => {}));

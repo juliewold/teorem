@@ -7,7 +7,7 @@ Strukturen og kravene til pensumgjennomganger står i [standarden for pensumgjen
 |---|---|---|
 | 1 | Notater, PDF-er, videoer, flashcards, eksamener og temaer lagt inn i admin | Én linje i `src/subjects/registry.ts`. Resten gjøres i admin. |
 | 2 | Pensumlæring med leksjoner (`src/subjects/<id>/lessons/`) | Leksjonsfiler etter at temaene finnes i databasen. |
-| 3 | Egen forelesningsmodul med sider for forelesninger og temaer | Mappen `src/data/<id>-forelesninger/` og en fagmodul i `src/subjects/<id>/subject.ts` som peker på den. |
+| 3 | Egen forelesningsmodul med sider for forelesninger og temaer | Mappen `src/subjects/<id>/lectures/` og en fagmodul i `src/subjects/<id>/subject.ts` som peker på den. |
 
 Felles kode (sidene, navigasjonen, fremdriften og eksamensbanken) er det samme for alle fag. Et nytt fag
 skal ikke kreve endringer i den. Fagets egne figurer og simuleringer ligger i fagets mappe.
@@ -15,7 +15,7 @@ skal ikke kreve endringer i den. Fagets egne figurer og simuleringer ligger i fa
 ## Nivå 3: forelesningsmodul
 
 1. Legg til faget i `src/subjects/registry.ts` med id, kode, navn og ikon.
-2. Lag mappen `src/data/<id>-forelesninger/` med disse filene. TDT4160 er et godt utgangspunkt.
+2. Lag mappen `src/subjects/<id>/lectures/` med disse filene. TDT4160 er et godt utgangspunkt.
 
    | Fil | Innhold |
    |---|---|

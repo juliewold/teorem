@@ -153,9 +153,9 @@ test("K26: oppgaveteksten gjengis med originale formuleringer", () => {
 });
 
 test("K26: vis-og-skjul-løsning finnes via Oppgavekort, og siden er koblet til routingen", () => {
-  const side = readFileSync(join(root, "src/data/tdt4160-forelesninger/forside-oppstart.tsx"), "utf8");
+  const side = readFileSync(join(root, "src/subjects/tdt4160/lectures/forside-oppstart.tsx"), "utf8");
   assert.ok(side.includes("eksamenSettFraKey"), "forsiden skal finne settet fra adressen");
   assert.ok(side.includes("EksamenSettSide"), "forsiden skal vise eksamenssiden");
-  const kort = readFileSync(join(root, "src/data/tdt4160-forelesninger/shared/oppgavekort.tsx"), "utf8");
+  const kort = readFileSync(join(root, "src/subjects/tdt4160/lectures/shared/oppgavekort.tsx"), "utf8");
   assert.ok(kort.includes("<LectureFold"), "Oppgavekort skal være sammenleggbart");
 });

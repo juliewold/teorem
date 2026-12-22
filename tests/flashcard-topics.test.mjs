@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { activeTdt4120CardIds, tdt4120StudyInfo } from "../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts";
-import { COURSE_LECTURES } from "../src/data/tdt4120-forelesninger/lectureIndex.ts";
+import { COURSE_LECTURES } from "../src/subjects/tdt4120/lectures/lectureIndex.ts";
 import { compareCurriculumOrder, withTopics } from "../src/services/study/flashcardTopics.ts";
 
 const topics = COURSE_LECTURES.map(({ no, title }, sortOrder) => ({ id: `topic-${no}`, name: title, sortOrder }));

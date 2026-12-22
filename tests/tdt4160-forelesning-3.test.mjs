@@ -6,7 +6,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import ts from "typescript";
 
-const modulUrl = new URL("../src/data/tdt4160-forelesninger/forelesning-03/riscv.ts", import.meta.url);
+const modulUrl = new URL("../src/subjects/tdt4160/lectures/forelesning-03/riscv.ts", import.meta.url);
 
 async function lastRiscv() {
   const source = await readFile(modulUrl, "utf8");
@@ -169,7 +169,7 @@ test("Simulatoren: x0 kan ikke endres, og jal lagrer returadressen", () => {
 });
 
 test("Programmene i den stegvise kjøringen ender i riktig tilstand", async () => {
-  const kilde = await readFile(new URL("../src/data/tdt4160-forelesninger/forelesning-03/programmer.ts", import.meta.url), "utf8");
+  const kilde = await readFile(new URL("../src/subjects/tdt4160/lectures/forelesning-03/programmer.ts", import.meta.url), "utf8");
   const { outputText } = ts.transpileModule(kilde, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } });
   const p = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
   const kjor = program => {
@@ -219,7 +219,7 @@ test("stakkprogrammet: ra og s0 ligger på stakken under kallet", async () => {
 });
 
 async function lastProgrammer() {
-  const url = new URL("../src/data/tdt4160-forelesninger/forelesning-03/programmer.ts", import.meta.url);
+  const url = new URL("../src/subjects/tdt4160/lectures/forelesning-03/programmer.ts", import.meta.url);
   const source = await readFile(url, "utf8");
   const { outputText } = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
@@ -257,7 +257,7 @@ test("kodeDeler gir rollen til hver del av assembly-linjen", () => {
 });
 
 test("pastellfargene har lesbar tekst i lys og mørk modus, og samme familie som Algdat", async () => {
-  const farger = await readFile(new URL("../src/data/tdt4160-forelesninger/forelesning-03/lec3-farger.ts", import.meta.url), "utf8");
+  const farger = await readFile(new URL("../src/subjects/tdt4160/lectures/forelesning-03/lec3-farger.ts", import.meta.url), "utf8");
   const { outputText } = ts.transpileModule(farger, { compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 } });
   const { F3_FARGER } = await import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
   const lum = hex => {

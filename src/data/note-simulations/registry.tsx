@@ -24,28 +24,28 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     label: "Binærsøk: simulering",
     description: "Steg for steg-simulering av Bisect med tallboksene og pseudokoden",
     editableInput: true,
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-sim").then(module => ({ default: module.SimBisect }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-sim").then(module => ({ default: module.SimBisect }))),
   },
   {
     id: "tdt4120-rekursjon-og-iterasjon",
     subjectId: "tdt4120",
     label: "Kallstakk: simulering",
     description: "Steg for steg-simulering av kallstakken for F(3) med handlinger, stakk og resultat",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-rekursjon-og-iterasjon").then(module => ({ default: module.StakkSimulering }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-rekursjon-og-iterasjon").then(module => ({ default: module.StakkSimulering }))),
   },
   {
     id: "tdt4120-merge-sort",
     subjectId: "tdt4120",
     label: "Merge sort: simulering",
     description: "Steg for steg-simulering av Merge-Sort med tallene og pseudokoden",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-sim").then(module => ({ default: module.SimMerge }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-sim").then(module => ({ default: module.SimMerge }))),
   },
   {
     id: "tdt4120-partition",
     subjectId: "tdt4120",
     label: "Partition: simulering",
     description: "Steg for steg-simulering av PARTITION med tallene og pseudokoden",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-qsort").then(module => ({
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-qsort").then(module => ({
       default: function Partition() {
         return <module.SimPartition />;
       },
@@ -56,14 +56,14 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "Quicksort: simulering",
     description: "Steg for steg-simulering av Quicksort med trestrukturen",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsTreeSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsTreeSim }))),
   },
   {
     id: "tdt4120-randomized-quicksort",
     subjectId: "tdt4120",
     label: "Randomized-Quicksort: simulering",
     description: "Steg for steg-simulering av Randomized-Quicksort",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsRandSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsRandSim }))),
   },
   {
     id: "tdt4120-eksamensoppgaver",
@@ -71,7 +71,7 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     label: "Eksamensoppgaver for temaet",
     description: "Eksamensoppgaver som vises med svar og løsningsforslag. Oppgavene velges med id i notatet.",
     Component: lazy(() => Promise.all([
-      import("../tdt4120-forelesninger/registry"),
+      import("../../subjects/tdt4120/lectures/registry"),
       import("../../subjects/tdt4120/exams/felles-eksamen"),
     ]).then(([, module]) => ({
       default: function ExamSectionFromNote(props: SimulationProps) {
@@ -84,42 +84,42 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "Rekurrenstre: én delinstans mindre",
     description: "Rekursjonstre for T(n) = T(n-1) + 1 med n = 5",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-rectree").then(module => ({ default: module.RekurrensTreMinusEn }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-rectree").then(module => ({ default: module.RekurrensTreMinusEn }))),
   },
   {
     id: "tdt4120-rekurrens-tre-to-deler",
     subjectId: "tdt4120",
     label: "Rekurrenstre: to like deler",
     description: "Rekursjonstre der hvert kall deler i to like store delinstanser, med n = 8",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-rectree").then(module => ({ default: module.RekurrensTreToDeler }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-rectree").then(module => ({ default: module.RekurrensTreToDeler }))),
   },
   {
     id: "tdt4120-rekurrens-tre-en-del",
     subjectId: "tdt4120",
     label: "Rekurrenstre: én halvdel",
     description: "Rekursjonstre der hvert kall gir én delinstans på halv størrelse, med n = 8",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-03/lec3-rectree").then(module => ({ default: module.RekurrensTreEnDel }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-rectree").then(module => ({ default: module.RekurrensTreEnDel }))),
   },
   {
     id: "tdt4160-datasti-lab",
     subjectId: "tdt4160",
     label: "Datasti: laboratorium",
     description: "Steg for steg-laboratorium for datastien i enkeltsyklus-prosessoren",
-    Component: lazy(() => import("../tdt4160-forelesninger/forelesning-04/lec4-datasti").then(module => ({ default: module.DatastiLab }))),
+    Component: lazy(() => import("../../subjects/tdt4160/lectures/forelesning-04/lec4-datasti").then(module => ({ default: module.DatastiLab }))),
   },
   {
     id: "tdt4160-aktive-deler",
     subjectId: "tdt4160",
     label: "Datasti: aktive deler per instruksjonstype",
     description: "Figur som viser hvilke deler av datastien hver instruksjonstype bruker",
-    Component: lazy(() => import("../tdt4160-forelesninger/forelesning-04/lec4-visuelt").then(module => ({ default: module.FigurAktiveDeler }))),
+    Component: lazy(() => import("../../subjects/tdt4160/lectures/forelesning-04/lec4-visuelt").then(module => ({ default: module.FigurAktiveDeler }))),
   },
   {
     id: "tdt4160-referansekort",
     subjectId: "tdt4160",
     label: "Referansekort-knapp",
     description: "Knapp som åpner referansekortet",
-    Component: lazy(() => import("../tdt4160-forelesninger/shared/referansekort").then(module => ({
+    Component: lazy(() => import("../../subjects/tdt4160/lectures/shared/referansekort").then(module => ({
       default: function ReferenceCardButton() {
         return <module.ReferansekortKnapp />;
       },
@@ -132,7 +132,7 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     description: "Interaktiv eksamensoppgave med svar og løsning",
     // The exam cards are provided by the course registry, so that module must load first.
     Component: lazy(() => Promise.all([
-      import("../tdt4120-forelesninger/registry"),
+      import("../../subjects/tdt4120/lectures/registry"),
       import("../../subjects/tdt4120/exams/felles-eksamen"),
     ]).then(([, module]) => ({
       default: function ExamTask() {
@@ -145,21 +145,21 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "NP-reduksjon: skattekistene",
     description: "Animasjon av at å åpne kiste B gir nøkkelen til A i reduksjonen",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-13/lec13-animasjoner").then(module => ({ default: module.N13KisteSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-13/lec13-animasjoner").then(module => ({ default: module.N13KisteSim }))),
   },
   {
     id: "tdt4120-np-hamsyklus",
     subjectId: "tdt4120",
     label: "NP-reduksjon: HAM-CYCLE til LONG-PATH",
     description: "Reduksjon fra HAM-CYCLE til LONG-PATH med kopien 1′ og hamiltonsykelen",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-13/lec13").then(module => ({ default: module.N13HamSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-13/lec13").then(module => ({ default: module.N13HamSim }))),
   },
   {
     id: "tdt4120-np-verifiser-sti",
     subjectId: "tdt4120",
     label: "NP: verifisere et sertifikat for korteste sti",
     description: "Sjekk av et sertifikat for en sti med høyst k kanter. Kan vise bare det gyldige forløpet.",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-13/lec13").then(module => ({
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-13/lec13").then(module => ({
       default: function NpVerifySim(props: SimulationProps) {
         return <module.N13VerifySim validOnly={props.validOnly === true} />;
       },
@@ -170,14 +170,14 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "NP-kompletthet: universalnøkkelen",
     description: "Animasjon av at én reduksjon smitter videre til flere problemer",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-13/lec13-animasjoner").then(module => ({ default: module.N13UniversalSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-13/lec13-animasjoner").then(module => ({ default: module.N13UniversalSim }))),
   },
   {
     id: "tdt4120-np-terskling",
     subjectId: "tdt4120",
     label: "NP: terskling fra optimering til beslutning",
     description: "Terskling av en optimeringsoppgave til et beslutningsproblem",
-    Component: lazy(() => import("../tdt4120-forelesninger/forelesning-13/lec13-animasjoner").then(module => ({ default: module.N13TersklingSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-13/lec13-animasjoner").then(module => ({ default: module.N13TersklingSim }))),
   },
 ];
 

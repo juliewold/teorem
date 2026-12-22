@@ -1,7 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
-import { OvWellFig, OvCoinFig } from "../../../data/tdt4120-forelesninger/forelesning-07/lec7-ovingfigurer";
+import { OvWellFig, OvCoinFig } from "../lectures/forelesning-07/lec7-ovingfigurer";
 import { SRC_18A, SRC_19A7, SRC_20N, SRC_22A7, SRC_23D, SRC_24D, SRC_O7 } from "./eksamenKilder";
 
 // Eksamens- og øvingskort for forelesning 7 (grådige algoritmer).

@@ -20,7 +20,7 @@ Tester i `tests/pensumgjennomgang-structure.test.mjs` sjekker de delene som kan 
 | Format | Brukes når | Plassering | Innhold |
 |---|---|---|---|
 | A: Lesson | Pensumområdet skrives som sammenhengende notat | `src/subjects/<fagkode>/lessons/<unitId>.ts` | Ett `Lesson`-objekt per pensumområde |
-| B: Forelesningsmodul | Faget har en side for hver forelesning og tema | `src/data/<fagkode>-forelesninger/` | Se [nytt fag](../fag/nytt-fag.md) |
+| B: Forelesningsmodul | Faget har en side for hver forelesning og tema | `src/subjects/<fagkode>/lectures/` | Se [nytt fag](../fag/nytt-fag.md) |
 
 Et fag kan ha begge formatene. Velg format per pensumområde.
 
@@ -37,7 +37,7 @@ Et fag kan ha begge formatene. Velg format per pensumområde.
 5. **Eksempler med konkrete verdier, deretter begrunnelse.** Gjennomregninger bruker samme navn, indekser og
    forutsetninger som pseudokoden.
 6. **Kunnskapstyper.** Der det hjelper eksamen, merkes stoffet som «Må kunne selv», «Kan slå opp» eller
-   «Grunnforståelse». Definisjonene står i `src/data/tdt4160-forelesninger/shared/innhold.tsx`.
+   «Grunnforståelse». Definisjonene står i `src/subjects/tdt4160/lectures/shared/innhold.tsx`.
 7. **Figurer og formler kontrolleres mot kilden.** Figurer er SVG som følger lys og mørk modus. Tekst kopiert fra PDF
    kan miste eksponenter og symboler, så formler kontrolleres visuelt.
 8. **Gjennomgangsdato.** Feltet `reviewed` settes når innholdet er kontrollert mot kildene.
@@ -87,6 +87,6 @@ Feltene følger typen `Lesson`:
 
 - Faglig innhold, pedagogisk rekkefølge og valg av eksempler. Dette bestemmes i fagets egen standard.
 - Fagspesifikke simuleringer. De ligger i fagets mappe og følger fagets visuelle standard.
-- Stilen på figurene. Det finnes to figurbiblioteker med ulike farger. `data/tdt4160-forelesninger/flashcards/tdt4160FigureKit.tsx`
+- Stilen på figurene. Det finnes to figurbiblioteker med ulike farger. `src/subjects/tdt4160/flashcards/tdt4160FigureKit.tsx`
   bruker fargene fra fagets palett. `components/lesson/figureKit.tsx` bruker CSS-klassene `lf-*`. Begge er lovlige,
   og de følger de visuelle standardene i sine fag.

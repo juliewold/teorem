@@ -564,7 +564,7 @@ Storage, tabeller og RPC-er bruker samme helpere: `study_access.can_read_subject
 ### Eksamensbanken: fag per kort
 
 Hvert kort i eksamensbanken har en rad i `public.exam_bank_card_subjects`, som gir kortets fag.
-Kilden er `getExamCards()` i `src/data/tdt4120-forelesninger/registry.ts`: de 387 kortene i registeret er
+Kilden er `getExamCards()` i `src/subjects/tdt4120/lectures/registry.ts`: de 387 kortene i registeret er
 de samme som i `exam_bank_keys`. Radene legges ikke inn etter regel som «alle bankkort er TDT4120», men
 kort for kort.
 

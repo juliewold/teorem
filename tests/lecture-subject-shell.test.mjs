@@ -16,14 +16,14 @@ test("the shared lecture page takes the subject from its caller and has no defau
 
 test("each lecture module saves progress under its own subject", async () => {
   const routes = {
-    tdt4120: await read("data/tdt4120-forelesninger/routes.ts"),
-    tdt4160: await read("data/tdt4160-forelesninger/routes.ts"),
+    tdt4120: await read("subjects/tdt4120/lectures/routes.ts"),
+    tdt4160: await read("subjects/tdt4160/lectures/routes.ts"),
   };
   for (const [subject, source] of Object.entries(routes)) {
     assert.match(source, new RegExp(`export const SUBJECT_ID = "${subject}"`), `${subject} routes`);
   }
   for (const subject of Object.keys(routes)) {
-    const forside = await read(`data/${subject}-forelesninger/forside-oppstart.tsx`);
+    const forside = await read(`subjects/${subject}/lectures/forside-oppstart.tsx`);
     assert.match(forside, /subjectId=\{SUBJECT_ID\}/, `${subject} passes its subject to the shared page`);
     assert.doesNotMatch(forside, /PROGRESS_SUBJECT|DEFAULT_LECTURE_SUBJECT_ID/, `${subject} has no second subject constant`);
   }
@@ -35,28 +35,28 @@ test("the forelesning page finds each subject's module in the registry and names
   assert.match(registry, /subjectModule\(subjectId\)\?\.lectures\?\.pensum/, "pensum modules come from the subject module");
   const page = await read("pages/subjects/ForelesningerPage/ForelesningerPage.tsx");
   assert.match(page, /loadLectureApp\(subjectId\)/, "the page loads the module of its subject");
-  assert.doesNotMatch(page, /data\/tdt\d+-forelesninger\/(lectureApp|pensum|forside-oppstart)/, "the page imports no lecture module");
+  assert.doesNotMatch(page, /subjects\/tdt\d+\/lectures\/(lectureApp|pensum|forside-oppstart)/, "the page imports no lecture module");
   assert.doesNotMatch(page, /"tdt\d+"/, "the page names no course");
 });
 
 test("every lecture module folder has its page, lecture list and shared forside", () => {
-  const dataDir = new URL("../src/data/", import.meta.url);
-  const modules = readdirSync(dataDir).filter((name) => name.endsWith("-forelesninger"));
+  const subjectsDir = new URL("../src/subjects/", import.meta.url);
+  const modules = readdirSync(subjectsDir).filter((name) => existsSync(new URL(`${name}/lectures/`, subjectsDir)));
   assert.ok(modules.length >= 2, "the lecture modules are found");
   for (const dir of modules) {
     for (const file of ["lectureApp.tsx", "pensum.ts", "outline.ts", "forside-oppstart.tsx"]) {
-      assert.ok(existsSync(new URL(`${dir}/${file}`, dataDir)), `${dir}/${file} exists`);
+      assert.ok(existsSync(new URL(`${dir}/lectures/${file}`, subjectsDir)), `${dir}/lectures/${file} exists`);
     }
   }
 });
 
 test("the lecture modules share the page, navigation and header instead of copying them", async () => {
   for (const subject of ["tdt4120", "tdt4160"]) {
-    const forside = await read(`data/${subject}-forelesninger/forside-oppstart.tsx`);
-    assert.match(forside, /from "\.\.\/\.\.\/components\/lecture\/LectureTopicPage\/LectureTopicPage"/, subject);
+    const forside = await read(`subjects/${subject}/lectures/forside-oppstart.tsx`);
+    assert.match(forside, /from "\.\.\/\.\.\/\.\.\/components\/lecture\/LectureTopicPage\/LectureTopicPage"/, subject);
     assert.match(forside, /<LectureHomeHeader/, `${subject} uses the shared home header`);
     assert.doesNotMatch(forside, /useLectureSidebarOpen|useLectureTopicProgress|LectureLayout|LectureSidebar/, `${subject} copies the page shell`);
-    assert.doesNotMatch(forside, /\.\/temaNavigasjon|tdt4120-forelesninger\/temaNavigasjon/, `${subject} imports navigation from the shared folder`);
+    assert.doesNotMatch(forside, /\.\/temaNavigasjon|tdt4120\/lectures\/temaNavigasjon/, `${subject} imports navigation from the shared folder`);
   }
 });
 
@@ -65,9 +65,9 @@ test("the moved tema helpers have one home, and no module imports the old path",
   assert.match(shared, /export function temaIndex/);
   assert.match(shared, /export function progressKey/);
   const importers = [
-    "data/tdt4120-forelesninger/pensumoppsummering.tsx",
-    "data/tdt4120-forelesninger/oversikt.tsx",
-    "data/tdt4120-forelesninger/forside-oppstart.tsx",
+    "subjects/tdt4120/lectures/pensumoppsummering.tsx",
+    "subjects/tdt4120/lectures/oversikt.tsx",
+    "subjects/tdt4120/lectures/forside-oppstart.tsx",
   ];
   for (const file of importers) {
     assert.doesNotMatch(await read(file), /\.\/temaNavigasjon"/, `${file} still imports the old path`);

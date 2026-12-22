@@ -1,4 +1,4 @@
-// The subject page lists the themes of each lecture from src/data/lectureOutlines.ts.
+// The subject page lists the themes of each lecture from src/subjects/generated/lectureOutlines.ts.
 // The file is generated from the lecture modules, so it must match them.
 import { test } from "node:test";
 import assert from "node:assert/strict";

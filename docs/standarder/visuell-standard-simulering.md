@@ -448,7 +448,7 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 Gjelder alle simuleringer, også når de vises i Algoritmebanken. Årsaken er at lyse bakgrunner fikk lys tekst i mørk
 modus. Løsningen er delt styling, ikke spesialløsninger per simulering.
 
-**Gul forklaringsbokser.** Bruk `GUL_BOKS` fra `src/data/tdt4120-forelesninger/shared/felles-gul-boks.ts`:
+**Gul forklaringsbokser.** Bruk `GUL_BOKS` fra `src/subjects/tdt4120/lectures/shared/felles-gul-boks.ts`:
 
 ```tsx
 <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, minHeight: MIN_EXPL, boxSizing: "border-box", ...GUL_BOKS }}>

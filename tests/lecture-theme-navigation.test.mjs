@@ -7,7 +7,7 @@ import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
 import ts from "typescript";
 
-const dataDir = new URL("../src/data/tdt4120-forelesninger/", import.meta.url);
+const dataDir = new URL("../src/subjects/tdt4120/lectures/", import.meta.url);
 
 async function loadTsModule(relativePath) {
   const source = await readFile(new URL(relativePath, dataDir), "utf8");
@@ -36,7 +36,7 @@ function parseThemes(source) {
   return themes;
 }
 
-const { temaIndex, progressKey } = await loadTsModule("../../components/lecture/LectureTopicPage/temaNavigasjon.ts");
+const { temaIndex, progressKey } = await loadTsModule("../../../components/lecture/LectureTopicPage/temaNavigasjon.ts");
 
 test("temaIndex finds a theme by id, not by its position in the list", () => {
   // Lenge lå forelesning 10 med ID-ene 1, 2, 4, 3, 5 …: ID 3 står på posisjon 4 (indeks 3), ikke på indeks 2.
@@ -121,7 +121,7 @@ test("forelesning 10: learning goals point to the theme with the same title", as
 test("forelesning 10: exam cards for Bellman-Ford point to the Bellman-Ford theme", async () => {
   const themes = parseThemes(await readSource("forelesning-10/lec10.tsx"));
   const titleOf = id => themes.find(t => t.id === id)?.title;
-  const cardsSource = await readSource("../../subjects/tdt4120/exams/lec10-kort.tsx");
+  const cardsSource = await readSource("../exams/lec10-kort.tsx");
   const cards = {};
   for (const match of cardsSource.matchAll(/id: "([^"]+)", lecture: 10, theme: (\d+)/g)) {
     cards[match[1]] = Number(match[2]);

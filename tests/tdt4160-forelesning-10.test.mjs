@@ -9,7 +9,7 @@ import { pathToFileURL } from "node:url";
 import { test } from "node:test";
 import ts from "typescript";
 
-const base = new URL("../src/data/tdt4160-forelesninger/", import.meta.url);
+const base = new URL("../src/subjects/tdt4160/lectures/", import.meta.url);
 const tmp = await mkdtemp(join(tmpdir(), "t4160-f10-"));
 
 async function kompiler(relativSti) {

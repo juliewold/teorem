@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { ROLLE_FOR, brikkeStil, rolleStil, type Rolle } from "../../../../data/tdt4160-forelesninger/shared/farger";
-import { Tall } from "../../../../data/tdt4160-forelesninger/shared/eksamenskort";
+import { ROLLE_FOR, brikkeStil, rolleStil, type Rolle } from "../../lectures/shared/farger";
+import { Tall } from "../../lectures/shared/eksamenskort";
 
 // Rollenavn i figurene: forelesningsrollene (for eksempel «kilde») eller bitfeltrollene (for eksempel «funct7»).
 type RolleNavn = keyof typeof ROLLE_FOR | Rolle;

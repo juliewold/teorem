@@ -3,8 +3,8 @@
 // Varianten er en del av figure_key: "t4160-enkeltsykel:quiz-alu". Fargene er Algdat-rollene fra shared/farger,
 // slik at figurene følger lys og mørk modus som resten av flashcards.
 import { Svg } from "../../../components/lesson/figureKit";
-import "../../../data/tdt4160-forelesninger/shared/farger";
-import type { Rolle } from "../../../data/tdt4160-forelesninger/shared/farger";
+import "../lectures/shared/farger";
+import type { Rolle } from "../lectures/shared/farger";
 import { AKSENT, Linje, NOYTRAL, Rute, stil, Tekst, type Stil } from "./tdt4160FigureKit";
 
 // ---------------------------------------------------------------------------

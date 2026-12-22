@@ -4,7 +4,7 @@
    - --theme-*: dark-only bridge for legacy components. Their light colour stays in the var() fallback, so light mode
      is unchanged. Do not add new --theme-* tokens.
    - .fl-root (lecture pages): maps the lecture names (--bg, --surface, --fg, --muted, --line) to --app-* and
-     defines the lecture accent palette. See src/data/tdt4120-forelesninger/forelesninger.css.
+     defines the lecture accent palette. See src/components/lecture/forelesninger.css.
    Subject accents and media keep their original colors. */
 :root {
   --app-surface: #fff;
