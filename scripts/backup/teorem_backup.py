@@ -19,7 +19,7 @@ SETTINGS = HOME / "settings.json"
 KEYCHAIN_ITEM = "teorem-backup"
 BUCKETS = ("pdfs", "note-images")
 WARN_DAYS = 8
-KEEP_DAYS = 35  # the privacy notice states this limit; deleted accounts must not live on in old copies
+KEEP_DAYS = 35  # the privacy notice describes this limit; it applies only to copies made by this tool
 MULTIPART_MB = (5, 6, 8, 10, 15, 16, 32, 50, 64)
 
 ROW_COUNTS = """select n.nspname||'.'||c.relname as tab,

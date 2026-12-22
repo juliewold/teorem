@@ -29,7 +29,9 @@ Det tar omtrent to minutter. Produksjon blir bare lest. Kommandoen skriver rett 
 - at hver fil i Storage finnes, har riktig størrelse og riktig sjekksum (MD5 fra Storage)
 - at begge Git-lagrene kan leses, og at alt er lagret i Git
 
-En kopi som ikke består, heter `UFULLSTENDIG-…` og regnes ikke med. Kopier eldre enn 35 dager slettes når en ny er ferdig. Grensen står også i personvernerklæringen: kontoer som er slettet, skal ikke leve videre i gamle kopier.
+En kopi som ikke består, heter `UFULLSTENDIG-…` og regnes ikke med. Kopier eldre enn 35 dager slettes når en ny er ferdig. Personvernerklæringen beskriver dette. Endres grensen eller rutinen, må teksten der også endres.
+
+Grensen gjelder bare kopier som dette skriptet har laget i kopimappen. Kopier på en ekstern disk og eldre kopier fra før rutinen må slettes for hånd. Personvernerklæringen sier at noen eldre kopier beholdes lenger. Fjern den setningen først når de er slettet.
 
 ```sh
 python3 scripts/backup/teorem_backup.py list
@@ -51,11 +53,27 @@ python3 scripts/backup/teorem_backup.py init --ref <prosjektreferanse>
 
 Dette lager innstillingene i `~/.teorem-backup` og en krypteringsnøkkel med navnet `teorem-backup` i nøkkelringen.
 
-**Lagre nøkkelen i en passordbehandler som ikke bare finnes på denne Mac-en.** Uten nøkkelen kan ingen kopi åpnes, heller ikke av oss. Nøkkelen vises i appen Nøkkelringtilgang: søk etter `teorem-backup`.
+**Lagre nøkkelen i en passordbehandler som ikke bare finnes på denne Mac-en.** Uten nøkkelen kan ingen kopi åpnes. Denne kommandoen kopierer nøkkelen til utklippstavlen uten å vise den:
+
+```sh
+security find-generic-password -s teorem-backup -w | tr -d '\n' | pbcopy
+```
+
+1. Lag et nytt element i passordbehandleren med navnet «Teorem sikkerhetskopi», og lim inn nøkkelen som passord.
+2. Tøm utklippstavlen med `pbcopy < /dev/null`.
+3. Prøv nøkkelen: dobbeltklikk på en kopi i Finder, og lim inn nøkkelen fra passordbehandleren. Åpnes den, er nøkkelen riktig lagret. Løs ut volumet etterpå.
+
+Ikke lagre nøkkelen i GitHub, i et notat i klartekst eller på samme disk som kopiene.
 
 ### Kopi utenfor Mac-en
 
-En kopi på samme disk hjelper ikke hvis Mac-en blir borte eller ødelagt. Flytt derfor den nyeste filen, med tilhørende `.sha256`, til en ekstern disk eller et annet godkjent sted. Filen er kryptert. Nøkkelen skal ikke ligge samme sted. Slett også kopier der når de er eldre enn 35 dager.
+En kopi på samme disk hjelper ikke hvis Mac-en blir borte eller ødelagt. Kopier derfor den nyeste filen til en ekstern disk etter hver sikkerhetskopi. Filen er allerede kryptert.
+
+1. Koble til disken. Åpne mappen `Teorem-sikkerhetskopier` i hjemmemappen.
+2. Dra den nyeste `teorem-….sparseimage` **og** filen med samme navn og endelsen `.sha256` til disken.
+3. Kontroller kopien på disken. Skriv `python3 scripts/backup/teorem_backup.py verify `, og dra `.sparseimage`-filen fra disken inn i Terminal-vinduet før du trykker Enter.
+4. Løs ut disken, og oppbevar den et annet sted enn Mac-en.
+5. Slett kopier på disken som er eldre enn 35 dager, men behold alltid den nyeste som er kontrollert.
 
 ## Gjenopprette
 
