@@ -6,7 +6,7 @@ Strukturen og kravene til pensumgjennomganger står i [standarden for pensumgjen
 | Nivå | Innhold | Hva må gjøres i koden |
 |---|---|---|
 | 1 | Notater, PDF-er, videoer, flashcards, eksamener og temaer lagt inn i admin | Én linje i `src/subjects/registry.ts`. Resten gjøres i admin. |
-| 2 | Pensumlæring med leksjoner (`src/data/curriculum/lessons/<id>/`) | Leksjonsfiler etter at temaene finnes i databasen. |
+| 2 | Pensumlæring med leksjoner (`src/subjects/<id>/lessons/`) | Leksjonsfiler etter at temaene finnes i databasen. |
 | 3 | Egen forelesningsmodul med sider for forelesninger og temaer | Mappen `src/data/<id>-forelesninger/` og en fagmodul i `src/subjects/<id>/subject.ts` som peker på den. |
 
 Felles kode (sidene, navigasjonen, fremdriften og eksamensbanken) er det samme for alle fag. Et nytt fag

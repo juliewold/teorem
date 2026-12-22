@@ -61,7 +61,7 @@ Kortet `e24a-9` (2024 aug. 9) hører til forelesning 13. Det vises ikke i forele
 - Z4 (korrekthetsbevis) er tekst, uten egen figur.
 - Øvrige lysark (blant annet 25–26, 28, 30 og de øvrige sidene av LCS) er ikke sett som bilder. De er lest som tekst.
 - «Tre mønstre» (segmentering, ring, splitting) fantes i en tidligere versjon av tema 3, men ble fjernet i a352b38. Det er ikke med i gjeldende innhold, så det trenger ingen pensumkontroll nå.
-- `src/data/curriculum/lessons/tdt4120/06.ts` og `figures06.tsx` er ikke synkronisert. Filene lastes bare av de gamle tema-sidene under `/tema`, som sendes til forelesningene for tdt4120. Filene er ikke slettet.
+- `src/subjects/tdt4120/lessons/06.ts` og `figures06.tsx` er ikke synkronisert. Filene lastes bare av de gamle tema-sidene under `/tema`, som sendes til forelesningene for tdt4120. Filene er ikke slettet.
 - Støttelitteraturen til forelesning 2a og 2b inngår ikke i denne kontrollen.
 
 **Gjenstående visuelle kontroller**

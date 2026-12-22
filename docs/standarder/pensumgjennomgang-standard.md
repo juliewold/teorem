@@ -13,13 +13,13 @@ Tester i `tests/pensumgjennomgang-structure.test.mjs` sjekker de delene som kan 
   og som «tema» i øvrige fag (`src/subjects/features.ts`).
 - **Forelesning**: en samling temaer, for eksempel forelesning 4 i TDT4120.
 - **Tema**: en enhet med egen side, læringsmål og oppgaver. Et tema er en del av en forelesning eller et pensumområde.
-- **Lesson**: den typede beskrivelsen av ett pensumområde (`Lesson` i `src/data/curriculum/lessons/types.ts`).
+- **Lesson**: den typede beskrivelsen av ett pensumområde (`Lesson` i `src/components/lesson/types.ts`).
 
 ## Formater
 
 | Format | Brukes når | Plassering | Innhold |
 |---|---|---|---|
-| A: Lesson | Pensumområdet skrives som sammenhengende notat | `src/data/curriculum/lessons/<fagkode>/<unitId>.ts` | Ett `Lesson`-objekt per pensumområde |
+| A: Lesson | Pensumområdet skrives som sammenhengende notat | `src/subjects/<fagkode>/lessons/<unitId>.ts` | Ett `Lesson`-objekt per pensumområde |
 | B: Forelesningsmodul | Faget har en side for hver forelesning og tema | `src/data/<fagkode>-forelesninger/` | Se [nytt fag](../fag/nytt-fag.md) |
 
 Et fag kan ha begge formatene. Velg format per pensumområde.
@@ -56,7 +56,7 @@ Feltene følger typen `Lesson`:
 - `keyFormulas` er formlene som må kunne utenat.
 - `goals`, `concepts`, `notes` og `sources` knytter pensumområdet til læringsmål, sider og kilder.
 - `sections` er innholdet, bygget av blokkene i `LessonBlock`.
-- Filen eksporterer `lesson`, slik laster `lessons/index.ts` den.
+- Filen eksporterer `lesson`, slik laster `services/curriculum/lessons.ts` den.
 
 ## Format B: Forelesningsmodul
 
@@ -71,7 +71,7 @@ Feltene følger typen `Lesson`:
 
 **Format A:**
 
-1. Kopier en eksisterende fil fra samme fag, og lag `src/data/curriculum/lessons/<fagkode>/<unitId>.ts`.
+1. Kopier en eksisterende fil fra samme fag, og lag `src/subjects/<fagkode>/lessons/<unitId>.ts`.
 2. Sett `subjectId`, `unitId` og `reviewed`.
 3. Kjør `npm test` og `npx tsc -b`.
 
@@ -88,5 +88,5 @@ Feltene følger typen `Lesson`:
 - Faglig innhold, pedagogisk rekkefølge og valg av eksempler. Dette bestemmes i fagets egen standard.
 - Fagspesifikke simuleringer. De ligger i fagets mappe og følger fagets visuelle standard.
 - Stilen på figurene. Det finnes to figurbiblioteker med ulike farger. `data/tdt4160-forelesninger/flashcards/tdt4160FigureKit.tsx`
-  bruker fargene fra fagets palett. `data/curriculum/lessons/figureKit.tsx` bruker CSS-klassene `lf-*`. Begge er lovlige,
+  bruker fargene fra fagets palett. `components/lesson/figureKit.tsx` bruker CSS-klassene `lf-*`. Begge er lovlige,
   og de følger de visuelle standardene i sine fag.
