@@ -1,7 +1,6 @@
 // Se docs/fag/tdt4120-forelesninger.md.
-// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
-import { Pseudo, StepControls, Vars, rt, useStepper } from "./felles-komponenter";
+import type { LegendItem, VarItem } from "./felles-typer";
 
 // ---------- Gjenbrukbar algoritmevisualisering ----------
 // En generator (for eksempel insertionSteps) returnerer en liste med steg.
@@ -13,13 +12,13 @@ export const VZ_P = 88;   // avstand mellom plasser
 export const VZ_S = 72;   // størrelse på et element
 export const VZ_TOP = 84; // y-posisjon for arrayen
 
-export const fmtList = a => "[" + a.join(", ") + "]";
+export const fmtList = (a: readonly unknown[]) => "[" + a.join(", ") + "]";
 
 // Fargeforklaringer: vises bare for det som faktisk brukes i den aktuelle algoritmen
-export const LEG_INS = [["var(--green)", "Sortert"], ["var(--muted)", "Usortert"], ["var(--orange)", "key"], ["var(--amber)", "Sammenlignes"], ["var(--pink)", "Flyttes"], ["var(--purple)", "i"], ["var(--blue)", "j"], ["var(--muted)", "Ledig plass"]];
-export const LEG_MAX = [["var(--green)", "Største hittil (m)"], ["var(--amber)", "Undersøkes nå"], ["var(--blue)", "Allerede undersøkt"], ["var(--muted)", "Ikke undersøkt ennå"], ["var(--purple)", "i"]];
+export const LEG_INS: LegendItem[] = [["var(--green)", "Sortert"], ["var(--muted)", "Usortert"], ["var(--orange)", "key"], ["var(--amber)", "Sammenlignes"], ["var(--pink)", "Flyttes"], ["var(--purple)", "i"], ["var(--blue)", "j"], ["var(--muted)", "Ledig plass"]];
+export const LEG_MAX: LegendItem[] = [["var(--green)", "Største hittil (m)"], ["var(--amber)", "Undersøkes nå"], ["var(--blue)", "Allerede undersøkt"], ["var(--muted)", "Ikke undersøkt ennå"], ["var(--purple)", "i"]];
 
-export function VizLegend({ items }) {
+export function VizLegend({ items }: { items: readonly LegendItem[] }) {
   return (
     <div className="legend" aria-label="Forklaring til fargene">
       {items.map((it, k) => (
@@ -29,15 +28,28 @@ export function VizLegend({ items }) {
   );
 }
 
-export function VizStage({ st, n, cards, top, lifts }) {
+// Rollene styrer fargen (r-sorted, r-key og så videre). Nøkkelen er id-en til elementet.
+type Roles = Record<number, string>;
+type Pointers = { i: number | null; j: number | null };
+type Lift = { id: number; x: number; up: boolean };
+type StageState = {
+  slots: (number | null)[];
+  lift: Lift | null;
+  sorted: number;
+  roles?: Roles;
+  ptr?: Pointers;
+  arcs?: { from: number; to: number; color: string; label?: string }[];
+  vals: React.ReactNode[];
+};
+export function VizStage({ st, n, cards, top, lifts }: { st: StageState; n: number; cards?: boolean; top: number; lifts?: boolean }) {
   const TOP = top;
   const W = Math.max(n, 1) * VZ_P;
   const H = TOP + VZ_S + 64;
-  const pos = {};
+  const pos: Record<number, { x: number; y: number }> = {};
   st.slots.forEach((id, s) => { if (id !== null) pos[id] = { x: s, y: TOP }; });
   if (st.lift) pos[st.lift.id] = { x: st.lift.x, y: st.lift.up ? 6 : TOP };
   const ids = Object.keys(pos).map(Number);
-  const roleOf = id => (st.roles && st.roles[id]) ? st.roles[id] : (pos[id].x < st.sorted ? "sorted" : "unsorted");
+  const roleOf = (id: number) => (st.roles && st.roles[id]) ? st.roles[id] : (pos[id].x < st.sorted ? "sorted" : "unsorted");
   const off = (VZ_P - VZ_S) / 2;
   return (
     <div className="vz" style={{ width: W, height: H }} aria-label="Visualisering av tabellen">
@@ -69,10 +81,10 @@ export function VizStage({ st, n, cards, top, lifts }) {
       {Array.from({ length: n }, (_, s) => (
         <div key={"ix" + s} className="ix" style={{ left: s * VZ_P + off, top: TOP + VZ_S + 6, width: VZ_S }}>{s + 1}</div>
       ))}
-      {st.ptr && st.ptr.j >= 1 && (
+      {st.ptr && st.ptr.j !== null && st.ptr.j >= 1 && (
         <div className="ptr p-j" style={{ left: (st.ptr.j - 1) * VZ_P + off - 8, top: TOP + VZ_S + 30, width: VZ_S + 16 }}>▲ j</div>
       )}
-      {st.ptr && st.ptr.i >= 1 && (
+      {st.ptr && st.ptr.i !== null && st.ptr.i >= 1 && (
         <div className="ptr p-i" style={{ left: (st.ptr.i - 1) * VZ_P + off - 8, top: TOP + VZ_S + 50, width: VZ_S + 16 }}>▲ i</div>
       )}
     </div>
@@ -81,10 +93,10 @@ export function VizStage({ st, n, cards, top, lifts }) {
 
 // Generisk spiller. Layout: venstre side = animasjon, høyre side = pseudokode og variabler,
 // under = forklaring og kontroller. Alt er synlig samtidig på bred skjerm.
-export function FitScale({ children, minScale = 0.7 }) {
-  const outer = React.useRef(null);
-  const inner = React.useRef(null);
-  const [fit, setFit] = React.useState({ s: 1, h: null, scroll: false });
+export function FitScale({ children, minScale = 0.7 }: { children: React.ReactNode; minScale?: number }) {
+  const outer = React.useRef<HTMLDivElement>(null);
+  const inner = React.useRef<HTMLDivElement>(null);
+  const [fit, setFit] = React.useState<{ s: number; h: number | null; scroll: boolean }>({ s: 1, h: null, scroll: false });
   React.useLayoutEffect(() => {
     const o = outer.current, i = inner.current;
     if (!o || !i) return undefined;
@@ -108,7 +120,13 @@ export function FitScale({ children, minScale = 0.7 }) {
   );
 }
 
-export function StaticArr({ values, sortedTo, ptr, roles, caption }) {
+export function StaticArr({ values, sortedTo, ptr, roles, caption }: {
+  values: React.ReactNode[];
+  sortedTo?: number;
+  ptr?: Pointers;
+  roles?: Roles;
+  caption?: React.ReactNode;
+}) {
   const st = { slots: values.map((_, k) => k), lift: null, sorted: sortedTo || 0, roles: roles || {}, ptr: ptr || { i: null, j: null }, arcs: [], vals: values, banner: null };
   return (
     <figure style={{ margin: "8px 0", overflowX: "auto" }}>
@@ -120,14 +138,29 @@ export function StaticArr({ values, sortedTo, ptr, roles, caption }) {
 
 // ---------- Generator: Insertion-Sort ----------
 // Pseudokoden følger forelesningsslidene (forelesning 1): i er den ytre løkken, j er den indre.
-export function insertionSteps(values) {
+type InsertionStep = StageState & {
+  roles: Roles;
+  ptr: Pointers;
+  vals: number[];
+  banner: string | null;
+  vars: VarItem[];
+  line: number | null;
+  cond: string;
+  what: string;
+  why: string;
+  simple: string;
+  cmp: number;
+  wt: number;
+  mov: number;
+};
+export function insertionSteps(values: number[]): InsertionStep[] {
   const n = values.length;
   const vals = values.slice();
-  const slots = values.map((_, k) => k); // id = opprinnelig plass, verdi = vals[id]
-  let lift = null, sorted = 1, cmp = 0, wt = 0, mov = 0;
-  const steps = [];
-  const V = id => vals[id];
-  const snap = (o) => {
+  const slots: (number | null)[] = values.map((_, k) => k); // id = opprinnelig plass, verdi = vals[id]
+  let lift: Lift | null = null, sorted = 1, cmp = 0, wt = 0, mov = 0;
+  const steps: InsertionStep[] = [];
+  const V = (id: number) => vals[id];
+  const snap = (o: Partial<InsertionStep>) => {
     steps.push(Object.assign({
       slots: slots.slice(), lift: lift ? Object.assign({}, lift) : null, sorted, roles: {},
       ptr: { i: null, j: null }, arcs: [], banner: null, vars: [], line: null, cond: "",
@@ -135,7 +168,7 @@ export function insertionSteps(values) {
     }, o));
   };
   // Variabler i riktig rekkefølge: j, key, i
-  const vv = (j, keyId, i) => [["j", j, "v-j"], ["key", keyId === null ? null : V(keyId), "v-key"], ["i", i, "v-i"]];
+  const vv = (j: number | null, keyId: number | null, i: number | null): VarItem[] => [["j", j, "v-j"], ["key", keyId === null ? null : V(keyId), "v-key"], ["i", i, "v-i"]];
   snap({
     what: `Vi starter med tallene ${vals.map(v => `{{unsorted:${v}}}`).join(" ")}. Det første tallet {{sorted:${V(0)}}} regner vi som sortert, fordi ett tall alltid er sortert.`,
     simple: `Du har en bunke med kort. Det første kortet, {{sorted:${V(0)}}}, legger du på bordet. Det regner vi som sortert.`,
@@ -145,14 +178,14 @@ export function insertionSteps(values) {
   for (let j = 2; j <= n; j++) {
     const jj = j - 1;
     sorted = j - 1;
-    const k0 = slots[jj];
+    const k0 = slots[jj] as number; // plassen er bare ledig (null) mens et element er løftet ut
     snap({
       line: 1, ptr: { j, i: null }, roles: { [k0]: "unsorted" }, vars: vv(j, null, null),
       what: `For-løkken: [[blue:j]] = {{j:${j}}}. Nå skal vi sette inn {{unsorted:${V(k0)}}} på plass ${j}.`,
       simple: `Ta neste kort fra bunken: {{unsorted:${V(k0)}}}.`,
       why: `For-løkken går gjennom plassene 2 til ${n}. Tallene til venstre for [[blue:j]] er allerede sortert.`
     });
-    const key = slots[jj];
+    const key = slots[jj] as number;
     lift = { id: key, x: jj, up: true };
     slots[jj] = null;
     snap({
@@ -164,14 +197,14 @@ export function insertionSteps(values) {
     let i = j - 1;
     snap({
       line: 4, ptr: { j, i }, roles: { [key]: "key" }, vars: vv(j, key, i),
-      what: `[[purple:i]] = [[blue:j]] − 1 = {{i:${i}}}. [[purple:i]] peker på {{sorted:${V(slots[i - 1])}}}, det siste tallet i den sorterte delen.`,
-      simple: `Sammenlign med kortet helt til høyre i hånden, {{sorted:${V(slots[i - 1])}}}.`,
+      what: `[[purple:i]] = [[blue:j]] − 1 = {{i:${i}}}. [[purple:i]] peker på {{sorted:${V(slots[i - 1] as number)}}}, det siste tallet i den sorterte delen.`,
+      simple: `Sammenlign med kortet helt til høyre i hånden, {{sorted:${V(slots[i - 1] as number)}}}.`,
       why: "Vi sammenligner med de sorterte tallene fra høyre mot venstre, til vi finner riktig plass."
     });
     for (;;) {
       wt++; // hver gjennomgang evaluerer while-testen i linje 4 én gang
       if (i > 0) {
-        const aid = slots[i - 1];
+        const aid = slots[i - 1] as number;
         const a = V(aid);
         const big = a > V(key);
         cmp++;

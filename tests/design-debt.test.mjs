@@ -13,7 +13,7 @@ const LIMITS = {
   spacesOutsideScale: 232,
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
-  uncheckedFiles: 130,
+  uncheckedFiles: 121,
   pageStylesUsedElsewhere: 0,
   componentsImportingPages: 0,
 };

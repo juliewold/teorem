@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Felles tallbokser for alle forelesninger. Ny fil.
 // Samme utseende i simuleringen, variabelpanelet, sammenligninger, utregninger og forklaringsbokser.
 //
@@ -8,7 +7,7 @@
 import * as React from "react";
 
 // Fargene følger forelesningens variabelfarger. --blue, --orange, --purple og --green er justert for mørk modus.
-export const TB_ROLE = {
+export const TB_ROLE: Record<string, { fg: string; bg: string; bd: string }> = {
   key: { fg: "var(--purple)", bg: "var(--purple-soft)", bd: "var(--purple)" },   // key
   i: { fg: "var(--blue)", bg: "var(--blue-soft)", bd: "var(--blue)" },           // i (indeks)
   j: { fg: "var(--orange)", bg: "var(--orange-soft)", bd: "var(--orange)" },     // j (indeks), og elementet som sammenlignes
@@ -18,14 +17,20 @@ export const TB_ROLE = {
 };
 
 // size er bredden og høyden i px for verdier. Indeks-piller er litt lavere.
-export function ValueBox({ role = "neutral", shape = "square", size = 44, dashed = false, inline = false, style, children, ...rest }) {
+export function ValueBox({ role = "neutral", shape = "square", size = 44, dashed = false, inline = false, style, children, ...rest }: {
+  role?: string;
+  shape?: "square" | "index";
+  size?: number;
+  dashed?: boolean;
+  inline?: boolean;
+} & React.ComponentProps<"span">) {
   const r = TB_ROLE[role] || TB_ROLE.neutral;
   const font = Math.round(size * 0.46);
   const border = size >= 80 ? 4 : size >= 36 ? 3 : 2;
   const isIndex = shape === "index";
   const h = isIndex ? Math.round(size * 0.72) : size;
   const w = isIndex ? Math.max(Math.round(size * 0.9), Math.round(h * 1.1)) : size;
-  const base = {
+  const base: React.CSSProperties = {
     display: inline ? "inline-flex" : "flex",
     alignItems: "center", justifyContent: "center", boxSizing: "border-box",
     width: w, height: h, minWidth: w,
@@ -43,7 +48,7 @@ export function ValueBox({ role = "neutral", shape = "square", size = 44, dashed
 }
 
 // Tallet i indeks-form, med en kort etikett foran (for eksempel «i» eller «j»).
-export function IndexLabel({ role = "i", label, value, size = 30 }) {
+export function IndexLabel({ role = "i", label, value, size = 30 }: { role?: string; label: React.ReactNode; value: React.ReactNode; size?: number }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 4, verticalAlign: "middle" }}>
       <span style={{ fontWeight: 800, color: TB_ROLE[role].fg, fontSize: Math.round(size * 0.5) }}>{label}</span>

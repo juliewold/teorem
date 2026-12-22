@@ -1,14 +1,14 @@
-// @ts-nocheck: Fjernes når modulen er typesatt.
 // Plassering av elementer og klammer (colX, spanX), spiller-tilstand (useSteps) og AlgoBoard.
 // Flyttet hit fra felles-algoritmefigurer.tsx for å bryte importsyklusen med felles-simuleringer-clrs.tsx.
 import * as React from "react";
 import { CL } from "./felles-farger";
+import type { BoardArrow, BoardBracket, BoardGroup, BoardItem, BoardRing } from "./felles-typer";
 
-export const colX = (k, n) => (k + 0.5) / n * 100;           // prosent av bredden: senter i kolonne k (0-basert)
-export const spanX = (p, r, n) => ({ a: (p - 1) / n * 100 + 0.6, b: r / n * 100 - 0.6 }); // klamme over kolonne p…r (1-basert)
+export const colX = (k: number, n: number) => (k + 0.5) / n * 100;           // prosent av bredden: senter i kolonne k (0-basert)
+export const spanX = (p: number, r: number, n: number) => ({ a: (p - 1) / n * 100 + 0.6, b: r / n * 100 - 0.6 }); // klamme over kolonne p…r (1-basert)
 
 // Spiller med tilstand: start, forrige, spill av, neste, til slutt.
-export function useSteps(total) {
+export function useSteps(total: number) {
   const [i, setI] = React.useState(0);
   const [play, setPlay] = React.useState(false);
   const [speed, setSpeed] = React.useState(1300);
@@ -28,8 +28,17 @@ export function useSteps(total) {
 }
 
 // Tegneflate: elementer (absolutt posisjonert, i px), piler, klammer og rader.
-export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW, groups }) {
-  const ref = React.useRef(null);
+export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW, groups }: {
+  h: number;
+  items?: BoardItem[];
+  arrows?: BoardArrow[];
+  brackets?: BoardBracket[];
+  rows?: { y: number }[];
+  rings?: BoardRing[];
+  minW?: number;
+  groups?: BoardGroup[];
+}) {
+  const ref = React.useRef<HTMLDivElement>(null);
   const [W, setW] = React.useState(600);
   React.useEffect(() => {
     const el = ref.current;
@@ -41,7 +50,7 @@ export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW, group
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const X = p => (7 + p * 0.86) * W / 100;   // margen i hver side, så ytterste elementer ikke klippes   // 4 % margen i hver side, så ytterste elementer ikke klippes
+  const X = (p: number) => (7 + p * 0.86) * W / 100;   // margen i hver side, så ytterste elementer ikke klippes   // 4 % margen i hver side, så ytterste elementer ikke klippes
   return (
     <div style={{ width: "100%", overflowX: "auto" }}>
     <div ref={ref} style={{ position: "relative", width: "100%", minWidth: minW ?? 560, height: h, borderRadius: 14, border: "1px solid var(--line)", background: "var(--surface)", overflow: "auto", marginBottom: 10 }}>

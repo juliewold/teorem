@@ -1,12 +1,23 @@
 // Se docs/fag/tdt4120-forelesninger.md.
-// @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { rt } from "../../../../components/lesson/teachingText";
 
 // ---------- Asymptotisk notasjon som figur ----------
 // Fargene er faste: f(n) hvit, O blå, Ω rød, Θ grønn, o lilla, ω oransje.
-export const AF_FUNCS = {
-  "1": { f: n => 1, t: "1" },
+export type AsymType = "O" | "Omega" | "Theta" | "o" | "omega";
+type Fn = (n: number) => number;
+type Band = { type: AsymType; g: string; c: number; c2?: number };
+export type AsymFigProps = {
+  f: string;
+  bands: Band[];
+  xMax?: number;
+  interactive?: boolean;
+  title?: string;
+  math?: string;
+  caption?: React.ReactNode;
+};
+export const AF_FUNCS: Record<string, { f: Fn; t: string }> = {
+  "1": { f: () => 1, t: "1" },
   "n": { f: n => n, t: "n" },
   "5n": { f: n => 5 * n, t: "5n" },
   "5n+3": { f: n => 5 * n + 3, t: "5n + 3" },
@@ -26,7 +37,7 @@ export const AF_REL = { O: "≤", Omega: "≥", Theta: "mellom", o: "<", omega: 
 export const AF_MAXN = 300;
 export const AF_CVALS = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25, 0.5, 1, 2, 3, 4, 6, 8, 10];
 
-export function afHolds(type, fv, gv, c, c2) {
+export function afHolds(type: AsymType, fv: number, gv: number, c: number, c2: number) {
   if (type === "O") return fv <= c * gv;
   if (type === "Omega") return c * gv <= fv;
   if (type === "Theta") return c * gv <= fv && fv <= c2 * gv;
@@ -34,13 +45,13 @@ export function afHolds(type, fv, gv, c, c2) {
   return c * gv < fv; // omega
 }
 // n₀: den minste n fra der ulikheten holder for alle større n (innen AF_MAXN). null hvis den ikke holder.
-export function afN0(type, f, g, c, c2) {
+export function afN0(type: AsymType, f: Fn, g: Fn, c: number, c2: number) {
   let last = 0;
   for (let n = 1; n <= AF_MAXN; n++) if (!afHolds(type, f(n), g(n), c, c2)) last = n;
   if (last >= AF_MAXN) return null;
   return last + 1;
 }
-export function afNearest(v) {
+export function afNearest(v: number) {
   let best = 0;
   AF_CVALS.forEach((x, k) => { if (Math.abs(x - v) < Math.abs(AF_CVALS[best] - v)) best = k; });
   return best;
@@ -48,7 +59,7 @@ export function afNearest(v) {
 
 // bands: [{type: "O"|"Omega"|"Theta"|"o"|"omega", g: "n2", c: 1, c2: 2}]
 // Det første båndet kan justeres med glidebryter. Θ bruker c som nedre og c2 som øvre grense.
-export function AsymFig(props) {
+export function AsymFig(props: AsymFigProps) {
   const FX = AF_FUNCS[props.f];
   const bands = props.bands;
   const X = props.xMax || 30;
@@ -58,24 +69,24 @@ export function AsymFig(props) {
   const [c2i, setC2i] = React.useState(afNearest(b0.c2 || 2));
   const c = AF_CVALS[ci];
   const c2 = AF_CVALS[c2i];
-  const B = bands.map((b, k) => k === 0 ? Object.assign({}, b, { c: c, c2: b.type === "Theta" ? c2 : b.c2 }) : b);
-  const xs = []; for (let n = 1; n <= X; n++) xs.push(n);
+  const B = bands.map((b, k) => k === 0 ? Object.assign({}, b, { c: c, c2: b.type === "Theta" ? c2 : b.c2 }) : b) as (Band & { c2: number })[]; // c2 leses bare for Θ, som alltid har den
+  const xs: number[] = []; for (let n = 1; n <= X; n++) xs.push(n);
   const fv = xs.map(FX.f);
   const lowVals = B.map(b => xs.map(n => b.c * AF_FUNCS[b.g].f(n)));
   const highVals = B.map(b => b.type === "Theta" ? xs.map(n => b.c2 * AF_FUNCS[b.g].f(n)) : null);
-  let yMax = Math.max(fv[X - 1], ...lowVals.map(v => v[X - 1]), ...highVals.filter(Boolean).map(v => v[X - 1])) * 1.08;
+  let yMax = Math.max(fv[X - 1], ...lowVals.map(v => v[X - 1]), ...highVals.filter(v => v !== null).map(v => v[X - 1])) * 1.08;
   if (!isFinite(yMax) || yMax <= 0) yMax = 1;
   const W = 480, H = 260, pl = 40, pr = 12, pt = 12, pb = 34;
   const iw = W - pl - pr, ih = H - pt - pb;
-  const sx = n => pl + ((n - 1) / ((X - 1) || 1)) * iw;
-  const sy = y => pt + (1 - Math.min(Math.max(y, 0), yMax) / yMax) * ih;
+  const sx = (n: number) => pl + ((n - 1) / ((X - 1) || 1)) * iw;
+  const sy = (y: number) => pt + (1 - Math.min(Math.max(y, 0), yMax) / yMax) * ih;
   const n0s = B.map(b => afN0(b.type, FX.f, AF_FUNCS[b.g].f, b.c, b.c2));
   const areas = B.map((b, k) => {
     const n0 = n0s[k];
     if (n0 === null || n0 > X) return null;
-    const ns = []; for (let n = n0; n <= X; n++) ns.push(n);
-    const gv = n => b.c * AF_FUNCS[b.g].f(n);
-    let top, bottom;
+    const ns: number[] = []; for (let n = n0; n <= X; n++) ns.push(n);
+    const gv = (n: number) => b.c * AF_FUNCS[b.g].f(n);
+    let top: number[][], bottom: number[][];
     if (b.type === "O" || b.type === "o") {
       top = ns.map(n => [sx(n), sy(gv(n))]);
       bottom = ns.slice().reverse().map(n => [sx(n), sy(0)]);
@@ -88,7 +99,7 @@ export function AsymFig(props) {
     }
     return "M" + top.concat(bottom).map(p => p[0] + " " + p[1]).join(" L") + " Z";
   });
-  const pts = vals => xs.map((n, k) => sx(n) + "," + sy(vals[k])).join(" ");
+  const pts = (vals: number[]) => xs.map((n, k) => sx(n) + "," + sy(vals[k])).join(" ");
   const verdict = B.map((b, k) => {
     const sym = AF_SYM[b.type];
     const rel = b.type === "Theta"
@@ -113,7 +124,7 @@ export function AsymFig(props) {
         {B.map((b, k) => (
           <g key={"b" + k}>
             <polyline points={pts(lowVals[k])} fill="none" stroke={AF_COL[b.type]} strokeWidth="2.5" strokeDasharray="7 5" />
-            {b.type === "Theta" && <polyline points={pts(highVals[k])} fill="none" stroke={AF_COL[b.type]} strokeWidth="2.5" strokeDasharray="7 5" />}
+            {b.type === "Theta" && <polyline points={pts(highVals[k] ?? [])} fill="none" stroke={AF_COL[b.type]} strokeWidth="2.5" strokeDasharray="7 5" />}
             {n0s[k] !== null && n0s[k] <= X && (
               <g>
                 <line x1={sx(n0s[k])} x2={sx(n0s[k])} y1={pt} y2={H - pb} stroke={AF_COL[b.type]} strokeWidth="1.5" strokeDasharray="3 4" />
@@ -151,7 +162,7 @@ export function AsymFig(props) {
   );
 }
 
-export function AsymGrid({ children }) {
+export function AsymGrid({ children }: { children: React.ReactNode }) {
   return <div className="asym-grid">{children}</div>;
 }
 
