@@ -1,37 +1,12 @@
 import { LoadingPlaceholder } from "../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./FavoritesPage.css";
-import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { AuthContext } from "../../context/AuthContext/AuthContext";
-import { getFavorites } from "../../services/favoritesService";
+import { ProgressLoadError } from "../../components/progress/ProgressLoadError/ProgressLoadError";
+import { useFavorites } from "../../hooks/useFavorites";
 import type { FavoriteItem } from "../../utils/favorites";
 
 export const FavoritesPage = () => {
-  const { user } = useContext(AuthContext);
-
-  const [favorites, setFavorites] = useState<FavoriteItem[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const loadFavorites = async () => {
-      if (!user) {
-        setFavorites([]);
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        const loadedFavorites = await getFavorites(user.id);
-        setFavorites(loadedFavorites);
-      } catch (error) {
-        console.error("Kunne ikke hente favoritter:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadFavorites();
-  }, [user]);
+  const { favorites, isLoadingFavorites, favoritesFailed, reloadFavorites } = useFavorites();
 
   const noteFavorites = favorites.filter(
     (item) => item.type === "note",
@@ -72,7 +47,7 @@ export const FavoritesPage = () => {
     </section>
   );
 
-  if (isLoading) {
+  if (isLoadingFavorites) {
     return (
       <main className="favorites-page site-container">
         <LoadingPlaceholder label="Laster favoritter..." />
@@ -89,7 +64,11 @@ export const FavoritesPage = () => {
         Her finner du alt innholdet du har lagret som favoritt.
       </p>
 
-      {favorites.length === 0 && (
+      {favoritesFailed && (
+        <ProgressLoadError onRetry={reloadFavorites}>Kunne ikke hente favorittene dine.</ProgressLoadError>
+      )}
+
+      {!favoritesFailed && favorites.length === 0 && (
         <div className="favorites-empty-state">
           <h2>Ingen favoritter ennå</h2>
 

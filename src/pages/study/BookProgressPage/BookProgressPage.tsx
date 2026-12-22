@@ -1,4 +1,6 @@
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import "./BookProgressPage.css";
 
 import { useEffect, useState } from "react";
@@ -31,12 +33,18 @@ export const BookProgressPage = () => {
     checkedPages,
     togglePage,
     isLoading: isLoadingProgress,
+    loadFailed: progressFailed,
+    reload: reloadProgress,
+    saveFailed: pageSaveFailed,
   } = useBookProgress(book?.slug ?? "");
 
   const {
     completedTaskIds,
     toggleTask,
     isLoading: isLoadingTaskProgress,
+    loadFailed: taskProgressFailed,
+    reload: reloadTaskProgress,
+    saveFailed: taskSaveFailed,
   } = useBookTaskProgress();
 
   useEffect(() => {
@@ -158,17 +166,27 @@ export const BookProgressPage = () => {
           Kryss av sider og oppgaver etter hvert som du fullfører dem.
         </p>
 
-        <div className="book-progress-summary">
-          <strong>{progress}%</strong>
+        {!isLoadingProgress && !progressFailed && (
+          <div className="book-progress-summary">
+            <strong>{progress}%</strong>
 
-          <span>
-            {completedPages} / {totalPages} sider
-          </span>
-        </div>
+            <span>
+              {completedPages} / {totalPages} sider
+            </span>
+          </div>
+        )}
       </header>
+
+      {taskProgressFailed && !progressFailed && (
+        <ProgressLoadError onRetry={reloadTaskProgress}>Kunne ikke hente hvilke oppgaver du har gjort.</ProgressLoadError>
+      )}
+
+      {(pageSaveFailed || taskSaveFailed) && <Alert>Kunne ikke lagre endringen. Prøv igjen.</Alert>}
 
       {isLoadingProgress ? (
         <LoadingPlaceholder label="Laster fremdrift..." />
+      ) : progressFailed ? (
+        <ProgressLoadError onRetry={reloadProgress} />
       ) : (
         <div className="book-chapter-list">
           {book.chapters.map((chapter) => {
@@ -214,6 +232,7 @@ export const BookProgressPage = () => {
 
                 {!isLoadingTasks &&
                   !isLoadingTaskProgress &&
+                  !taskProgressFailed &&
                   chapterTasks.length > 0 && (
                     <div className="book-task-list">
                       <h3>Oppgaver</h3>

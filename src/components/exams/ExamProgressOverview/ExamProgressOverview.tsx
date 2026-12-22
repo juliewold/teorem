@@ -1,5 +1,9 @@
 import "./ExamProgressOverview.css";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useContext, useMemo } from "react";
+import { AuthContext } from "../../../context/AuthContext/AuthContext";
+import { useLoadedData } from "../../../hooks/useLoadedData";
+import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
+import { ProgressLoadError } from "../../progress/ProgressLoadError/ProgressLoadError";
 import type { DatabaseExam } from "../../../services/exams/examsService";
 import { getProgressForExams } from "../../../services/exams/examTaskProgressService";
 
@@ -8,38 +12,15 @@ type Props = {
 };
 
 export const ExamProgressOverview = ({ exams }: Props) => {
-  const [completedByExam, setCompletedByExam] = useState<
-    Record<string, Set<string>>
-  >({});
+  const { user } = useContext(AuthContext);
+  const examIds = exams.map(exam => exam.id).join(",");
+  const load = useCallback(() => getProgressForExams(examIds ? examIds.split(",") : []), [examIds]);
+  const { status, value, reload } = useLoadedData(user ? `${user.id}|${examIds}` : null, load);
 
-  useEffect(() => {
-    const loadProgress = async () => {
-      try {
-        const progress = await getProgressForExams(
-          exams.map((exam) => exam.id),
-        );
-
-        const result: Record<string, Set<string>> = {};
-
-        for (const exam of exams) {
-          result[exam.id] = new Set(
-            (progress[exam.id] ?? [])
-              .filter((task) => task.completed)
-              .map((task) => task.taskLabel),
-          );
-        }
-
-        setCompletedByExam(result);
-      } catch (error) {
-        console.error(
-          "Kunne ikke hente eksamensprogresjon:",
-          error,
-        );
-      }
-    };
-
-    loadProgress();
-  }, [exams]);
+  const completedByExam = useMemo(() => Object.fromEntries(
+    Object.entries(value ?? {}).map(([examId, tasks]) =>
+      [examId, new Set(tasks.filter(task => task.completed).map(task => task.taskLabel))]),
+  ), [value]);
 
   const stats = useMemo(() => {
     let totalTasks = 0;
@@ -75,6 +56,9 @@ export const ExamProgressOverview = ({ exams }: Props) => {
           : Math.round((completedTasks / totalTasks) * 100),
     };
   }, [completedByExam, exams]);
+
+  if (status === "loading") return <LoadingPlaceholder label="Laster eksamensprogresjon…" />;
+  if (status === "error") return <ProgressLoadError onRetry={reload}>Kunne ikke hente eksamensprogresjonen.</ProgressLoadError>;
 
   return (
     <section className="exam-progress-overview">

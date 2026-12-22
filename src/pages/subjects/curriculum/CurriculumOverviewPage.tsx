@@ -16,7 +16,7 @@ export function CurriculumOverviewPage() {
   const done = units.filter(unit => progress.completed.has(unit.id)).length;
 
   return <CurriculumPage label="Pensum" title={title} className="curriculum-overview">
-    {units.length > 0 && <div className="curriculum-overview-progress">
+    {units.length > 0 && progress.isKnown && <div className="curriculum-overview-progress">
       <span><strong>{done} av {units.length}</strong> gjennomgått</span>
       <span className="curriculum-progress-bar" aria-hidden="true"><span style={{ width: `${(done / units.length) * 100}%` }} /></span>
     </div>}

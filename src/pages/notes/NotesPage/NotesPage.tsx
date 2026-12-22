@@ -29,6 +29,7 @@ import {
 import { getFolderProgressById } from "../../../services/notes/folderProgress";
 import { useFavorites } from "../../../hooks/useFavorites";
 import { useProgress } from "../../../hooks/useProgress";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { Alert } from "../../../components/ui/Alert/Alert";
 import { Button } from "../../../components/ui/Button/Button";
@@ -105,17 +106,17 @@ export const NotesPage = () => {
     (currentSubject) => currentSubject.id === subjectId,
   );
 
-  const { isFavorite, toggleFavorite, isLoadingFavorites } = useFavorites();
+  const { isFavorite, toggleFavorite, isLoadingFavorites, favoritesFailed, favoriteSaveFailed } = useFavorites();
 
-  const { getProgress, isLoadingProgress, progressItems } = useProgress();
+  const { getProgress, isLoadingProgress, progressFailed, reloadProgress, progressItems } = useProgress();
 
   // Folder totals include subfolders. Hidden until progress has loaded, so the bars do not flash.
   const folderProgressById = useMemo(
     () =>
-      isLoadingProgress || !subjectId
+      isLoadingProgress || progressFailed || !subjectId
         ? null
         : getFolderProgressById(folders, notes, progressItems, subjectId),
-    [folders, notes, progressItems, isLoadingProgress, subjectId],
+    [folders, notes, progressItems, isLoadingProgress, progressFailed, subjectId],
   );
 
   // Only top-level folders are shown as cards here. Subfolders appear inside their parent folder.
@@ -452,10 +453,7 @@ export const NotesPage = () => {
                 key={note.id}
                 note={note}
                 subjectId={subject.id}
-                progress={{
-                  completed,
-                  rating,
-                }}
+                progress={isLoadingProgress || progressFailed ? undefined : { completed, rating }}
                 actions={
                   <button
                     type="button"
@@ -467,7 +465,7 @@ export const NotesPage = () => {
                         ? "Fjern fra favoritter"
                         : "Legg til i favoritter"
                     }
-                    disabled={isLoadingFavorites}
+                    disabled={isLoadingFavorites || favoritesFailed}
                     onClick={() =>
                       toggleFavorite({
                         id: favoriteId,
@@ -600,6 +598,10 @@ export const NotesPage = () => {
       {(isLoadingProgress || isLoadingNotes) && <LoadingPlaceholder label="Laster notater..." />}
 
       {notesError && <Alert>{notesError}</Alert>}
+
+      {progressFailed && <ProgressLoadError onRetry={reloadProgress} />}
+
+      {favoriteSaveFailed && <Alert>Kunne ikke lagre favoritten. Prøv igjen.</Alert>}
 
       {!isLoadingNotes &&
         !isLoadingFolders &&

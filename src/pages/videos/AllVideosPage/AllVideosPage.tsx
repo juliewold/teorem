@@ -1,4 +1,5 @@
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import "./AllVideosPage.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
@@ -22,7 +23,7 @@ export const AllVideosPage = () => {
   const [isLoadingVideos, setIsLoadingVideos] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
-  const { getProgress, isLoadingProgress } = useProgress();
+  const { getProgress, isLoadingProgress, progressFailed, reloadProgress } = useProgress();
 
   useEffect(() => {
     const loadVideos = async () => {
@@ -89,6 +90,8 @@ export const AllVideosPage = () => {
 
       {errorMessage && <p>{errorMessage}</p>}
 
+      {progressFailed && <ProgressLoadError onRetry={reloadProgress} />}
+
       {!isLoadingVideos &&
         !errorMessage &&
         videoSubjects.length === 0 && (
@@ -108,7 +111,9 @@ export const AllVideosPage = () => {
               <h3>{subject.name}</h3>
 
               <p>
-                {subject.completedVideos} / {subject.totalVideos} videoer sett
+                {isLoadingProgress || progressFailed
+                  ? `${subject.totalVideos} videoer`
+                  : `${subject.completedVideos} / ${subject.totalVideos} videoer sett`}
               </p>
             </Link>
           ))}

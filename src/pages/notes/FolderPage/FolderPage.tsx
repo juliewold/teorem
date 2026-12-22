@@ -27,21 +27,15 @@ import {
   type NoteMetadata,
 } from "../../../services/notes/notesService";
 
-import {
-  getFolderProgressById,
-  type FolderProgress,
-} from "../../../services/notes/folderProgress";
+import { getFolderProgressById } from "../../../services/notes/folderProgress";
 
 import {
   getSubtopicsByTopic,
   type DatabaseSubtopic,
 } from "../../../services/subjects/subjectStructureService";
 
-import {
-  getAllProgress,
-  type Progress,
-  type ProgressItem,
-} from "../../../services/progress/progressService";
+import { useProgress } from "../../../hooks/useProgress";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 
 import { FolderNoteCard } from "../../../components/notes/FolderNoteCard/FolderNoteCard";
 import { FolderCard } from "../../../components/notes/FolderCard/FolderCard";
@@ -57,9 +51,9 @@ export const FolderPage = () => {
   const { subjectId, folderId } = useParams();
   const navigate = useNavigate();
 
-  const { user, canEditCourseContent } = useContext(AuthContext);
+  const { canEditCourseContent } = useContext(AuthContext);
 
-  const userId = user?.id;
+  const { getProgress, isLoadingProgress, progressFailed, reloadProgress, progressItems } = useProgress();
 
   // One request loads every folder of the subject. Breadcrumbs, subfolders and move
   // targets are derived from it, so navigating the tree does not query again.
@@ -69,14 +63,14 @@ export const FolderPage = () => {
 
   const [notes, setNotes] = useState<NoteMetadata[]>([]);
 
-  const [progressByNoteId, setProgressByNoteId] = useState<
-    Record<string, Progress>
-  >({});
+  const [subjectNotes, setSubjectNotes] = useState<NoteMetadata[]>([]);
 
-  // Progress for this folder and every folder below it, keyed by folder id.
-  const [folderProgressById, setFolderProgressById] = useState<
-    Record<string, FolderProgress>
-  >({});
+  // Progress for this folder and every folder below it, keyed by folder id. Hidden until progress has loaded.
+  const showProgress = !isLoadingProgress && !progressFailed;
+  const folderProgressById = useMemo(
+    () => showProgress && subjectId ? getFolderProgressById(allFolders, subjectNotes, progressItems, subjectId) : {},
+    [showProgress, allFolders, subjectNotes, progressItems, subjectId],
+  );
 
   const [subtopics, setSubtopics] = useState<DatabaseSubtopic[]>([]);
 
@@ -121,6 +115,8 @@ export const FolderPage = () => {
     const silent = silentReload.current;
     silentReload.current = false;
 
+    let cancelled = false;
+
     const loadData = async () => {
       if (!subjectId || !folderId) {
         setError("Mangler informasjon om faget eller mappen.");
@@ -140,6 +136,7 @@ export const FolderPage = () => {
           getNoteCountsByFolder(subjectId),
           getNoteMetadataBySubject(subjectId),
         ]);
+        if (cancelled) return;
 
         const loadedFolder = loadedFolders.find(
           (currentFolder) => currentFolder.id === folderId,
@@ -155,52 +152,26 @@ export const FolderPage = () => {
 
         if (loadedFolder.topicId) {
           loadedSubtopics = await getSubtopicsByTopic(loadedFolder.topicId);
-        }
-
-        const loadedProgressByNoteId: Record<string, Progress> = {};
-
-        let allProgress: ProgressItem[] = [];
-
-        if (userId) {
-          allProgress = await getAllProgress(userId);
-
-          for (const note of loadedNotes) {
-            const resourceId = `note-${subjectId}-database-${note.slug}`;
-
-            const noteProgress = allProgress.find(
-              (progressItem) =>
-                progressItem.itemType === "resource" &&
-                progressItem.itemId === resourceId,
-            );
-
-            if (noteProgress) {
-              loadedProgressByNoteId[note.id] = {
-                completed: noteProgress.completed,
-                rating: noteProgress.rating,
-              };
-            }
-          }
+          if (cancelled) return;
         }
 
         setAllFolders(loadedFolders);
         setFolderNoteCounts(loadedCounts);
         setNotes(loadedNotes);
         setSubtopics(loadedSubtopics);
-        setProgressByNoteId(loadedProgressByNoteId);
-        setFolderProgressById(
-          getFolderProgressById(loadedFolders, loadedSubjectNotes, allProgress, subjectId),
-        );
+        setSubjectNotes(loadedSubjectNotes);
       } catch (error) {
         console.error("Kunne ikke hente mappen:", error);
 
-        setError("Kunne ikke hente mappen.");
+        if (!cancelled) setError("Kunne ikke hente mappen.");
       } finally {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
 
     void loadData();
-  }, [subjectId, folderId, userId, reloadToken]);
+    return () => { cancelled = true; };
+  }, [subjectId, folderId, reloadToken]);
 
   const refreshSilently = () => {
     silentReload.current = true;
@@ -362,6 +333,8 @@ export const FolderPage = () => {
 
       {error && <p>{error}</p>}
 
+      {progressFailed && <ProgressLoadError onRetry={reloadProgress} />}
+
       {childFolders.length > 0 && (
         <section className="folder-subfolders" aria-label="Undermapper">
           <div className="notes-folders">
@@ -409,12 +382,7 @@ export const FolderPage = () => {
               key={note.id}
               note={note}
               subjectId={subjectId!}
-              progress={
-                progressByNoteId[note.id] ?? {
-                  completed: false,
-                  rating: 0,
-                }
-              }
+              progress={showProgress ? getProgress(`note-${subjectId}-database-${note.slug}`, "resource") : undefined}
               onNoteChanged={(change) => {
                 if (change.type === "moved" || change.type === "deleted") {
                   setNotes((currentNotes) =>
@@ -422,16 +390,6 @@ export const FolderPage = () => {
                       (currentNote) => currentNote.id !== note.id,
                     ),
                   );
-
-                  setProgressByNoteId((currentProgress) => {
-                    const updatedProgress = {
-                      ...currentProgress,
-                    };
-
-                    delete updatedProgress[note.id];
-
-                    return updatedProgress;
-                  });
 
                   return;
                 }
