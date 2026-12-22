@@ -6,12 +6,12 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 1341,
-  nonStandardBreakpoints: 108,
+  hexColours: 1309,
+  nonStandardBreakpoints: 106,
   importantRules: 45,
   uncheckedFiles: 130,
-  pageStylesUsedElsewhere: 7,
-  componentsImportingPages: 4,
+  pageStylesUsedElsewhere: 0,
+  componentsImportingPages: 0,
 };
 
 const STANDARD_BREAKPOINTS = new Set(["480", "600", "900", "1100"]);
@@ -64,4 +64,10 @@ test("shared components do not import from pages", () => {
   const imports = files.filter(name => name.startsWith("src/components/"))
     .flatMap(name => importsOf(name).filter(target => target.startsWith("src/pages/")).map(target => `${name} -> ${target}`));
   atMost(imports.length, LIMITS.componentsImportingPages, `Components importing pages\n${imports.join("\n")}\n`);
+});
+
+test("shared components do not import the content of one subject", () => {
+  const imports = files.filter(name => name.startsWith("src/components/"))
+    .flatMap(name => importsOf(name).filter(target => /^src\/subjects\/(tdt|tma)\d+\//.test(target)).map(target => `${name} -> ${target}`));
+  assert.deepEqual(imports, [], "Declare it in the subject module (src/subjects/<id>/subject.ts) instead");
 });
