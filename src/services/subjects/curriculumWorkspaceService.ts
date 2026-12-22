@@ -1,5 +1,5 @@
 import { supabase } from "../../lib/supabase";
-import { getCurriculumConfig } from "../curriculum/config";
+import { loadCurriculumConfig } from "../curriculum/config";
 import type { CurriculumConfig } from "../curriculum/types";
 import type { Concept } from "../../data/concepts/types";
 import { getTopicsBySubject } from "./subjectStructureService";
@@ -84,9 +84,8 @@ async function loadIntroductions(topicIds: string[]) {
 }
 
 async function fetchWorkspace(subjectId: string): Promise<CurriculumWorkspace> {
-  const config = getCurriculumConfig(subjectId);
-  const [topics, notes, pdfs] = await Promise.all([
-    loadStructure(subjectId), getNoteMetadataBySubject(subjectId), getPdfsBySubject(subjectId),
+  const [config, topics, notes, pdfs] = await Promise.all([
+    loadCurriculumConfig(subjectId), loadStructure(subjectId), getNoteMetadataBySubject(subjectId), getPdfsBySubject(subjectId),
   ]);
   const subtopicIds = topics.flatMap(topic => topic.subtopics.map(subtopic => subtopic.id));
   const [noteLinks, concepts, introductions] = await Promise.all([

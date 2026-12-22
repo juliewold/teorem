@@ -6,7 +6,7 @@ import { useContext, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { BookOpen, CalendarDays, ChevronDown, House, Moon, PanelLeft, Search, Sun, X } from "lucide-react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import { supabase } from "../../../lib/supabase";
+import { getUsername } from "../../../services/account/profileService";
 import { GlobalSearch } from "../../search/GlobalSearch/GlobalSearch";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { useTheme } from "../../../hooks/useTheme";
@@ -85,8 +85,8 @@ export const Navbar = () => {
   useEffect(() => {
     let cancelled = false;
     if (!user) return;
-    supabase.from("profiles").select("username").eq("id", user.id).single().then(({ data }) => {
-      if (!cancelled) setUsername(data?.username ?? "");
+    getUsername(user.id).catch(() => "").then(name => {
+      if (!cancelled) setUsername(name);
     });
     return () => { cancelled = true; };
   }, [user]);

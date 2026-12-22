@@ -17,6 +17,7 @@ export const tdt4120: SubjectModule = {
     app: () => import("./lectures/lectureApp").then(module => module.lectureApp),
     pensum: () => import("./lectures/pensum.ts").then(module => module.lecturePensum()),
   },
+  curriculum: () => import("./curriculum.ts").then(module => module.tdt4120Curriculum),
   exams: {
     bank: () => import("./exams/examSetAccess").then(module => module.examBank),
   },

@@ -1,3 +1,4 @@
+import { videoProgressId } from "../../../services/progress/resourceProgressId";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { Button } from "../../../components/ui/Button/Button";
@@ -293,7 +294,7 @@ export const VideosPage = () => {
                       <h4>{video.title}</h4>
 
                       <ResourceProgress
-                        resourceId={`video-${subjectId}-database-${video.youtubeId}`}
+                        resourceId={videoProgressId(subjectId, video.youtubeId)}
                         resourceType="sett"
                       />
                     </div>

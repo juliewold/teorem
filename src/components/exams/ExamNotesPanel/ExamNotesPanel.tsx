@@ -1,3 +1,4 @@
+import { noteProgressId } from "../../../services/progress/resourceProgressId";
 import { Alert } from "../../ui/Alert/Alert";
 import { Button } from "../../ui/Button/Button";
 import { buttonClass } from "../../ui/Button/buttonClass";
@@ -121,7 +122,7 @@ export const ExamNotesPanel = ({
   }
 
   const currentNote = linkedNoteId && loadedNote?.id === linkedNoteId ? loadedNote : null;
-  const resourceId = currentNote ? `note-${subjectId}-database-${currentNote.slug}` : undefined;
+  const resourceId = currentNote ? noteProgressId(subjectId, currentNote.slug) : undefined;
 
   const openPicker = async () => {
     setIsPickerOpen(true);

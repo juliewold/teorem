@@ -1,3 +1,4 @@
+import { noteProgressId } from "../progress/resourceProgressId.ts";
 import type { ProgressItem } from "../progress/progressService";
 import type { NoteFolder } from "./noteFoldersService";
 import type { NoteMetadata } from "./notesService";
@@ -15,7 +16,7 @@ export type FolderProgress = {
 // Same key as the one NotePage and the folder note cards use, so a note's progress
 // is shared by every folder that contains it.
 const getNoteResourceId = (subjectId: string, slug: string): string =>
-  `note-${subjectId}-database-${slug}`;
+  noteProgressId(subjectId, slug);
 
 export const getFolderProgressById = (
   folders: NoteFolder[],

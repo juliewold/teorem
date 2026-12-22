@@ -1,3 +1,4 @@
+import { pdfProgressId } from "../../../services/progress/resourceProgressId";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
@@ -112,7 +113,7 @@ export const PdfsPage = () => {
   }, [subjectId]);
 
   const renderPdfCard = (pdf: DatabasePdf) => {
-    const resourceId = `pdf-${subjectId}-database-${pdf.id}`;
+    const resourceId = pdfProgressId(subjectId, pdf.id);
 
     const favoriteId = `${subjectId}-database-${pdf.id}`;
 

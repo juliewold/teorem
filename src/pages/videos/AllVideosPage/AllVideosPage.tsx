@@ -1,3 +1,4 @@
+import { videoProgressId } from "../../../services/progress/resourceProgressId";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import "./AllVideosPage.css";
@@ -58,7 +59,7 @@ export const AllVideosPage = () => {
 
         const completedVideos = subjectVideos.filter((video) => {
           const { completed } = getProgress(
-            `video-${subject.id}-database-${video.youtubeId}`,
+            videoProgressId(subject.id, video.youtubeId),
             "resource",
           );
 

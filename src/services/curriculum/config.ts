@@ -1,9 +1,8 @@
-import { tdt4120Curriculum } from "../../subjects/tdt4120/curriculum";
+import { subjectModule } from "../../subjects/modules.ts";
 import type { CurriculumConfig } from "./types";
 
 // Subjects without a configuration use their Supabase topics as pensum units.
-const configs: Record<string, CurriculumConfig> = {
-  [tdt4120Curriculum.subjectId]: tdt4120Curriculum,
-};
+export const hasCurriculumConfig = (subjectId: string) => subjectModule(subjectId)?.curriculum !== undefined;
 
-export const getCurriculumConfig = (subjectId: string): CurriculumConfig | undefined => configs[subjectId];
+export const loadCurriculumConfig = async (subjectId: string): Promise<CurriculumConfig | undefined> =>
+  subjectModule(subjectId)?.curriculum?.();

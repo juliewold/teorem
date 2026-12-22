@@ -1,5 +1,5 @@
 import { supabase } from "../../lib/supabase";
-import { getCurriculumConfig } from "../curriculum/config";
+import { hasCurriculumConfig } from "../curriculum/config";
 
 import { subjectConfig } from "./subjectConfig";
 
@@ -10,16 +10,13 @@ export const hasStaticLectures = (subjectId: string) => subjectConfig(subjectId)
 // redirect old tema pages, so the database topics of a subject stay reachable while its module is built.
 export const hasLectureModule = (subjectId: string) => subjectConfig(subjectId).lectureModule === true;
 
-const hasCurriculumContent = (subjectId: string) =>
-  getCurriculumConfig(subjectId) !== undefined;
-
 const hasPracticeQuestions = (subjectId: string) =>
   subjectConfig(subjectId).practiceQuestions === true;
 
 export const hasStaticSubjectContent = (subjectId: string) =>
   hasStaticLectures(subjectId) ||
   hasLectureModule(subjectId) ||
-  hasCurriculumContent(subjectId) ||
+  hasCurriculumConfig(subjectId) ||
   hasPracticeQuestions(subjectId);
 
 // The tables behind the subject page categories: Tema, Notater, Forelesningsnotater,

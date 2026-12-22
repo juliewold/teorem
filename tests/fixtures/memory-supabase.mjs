@@ -6,11 +6,14 @@ export const db = {
   /** Runs before each request. Await to delay it, return an error to fail it. */
   intercept: async () => undefined,
   user: null,
+  /** Stored files by "bucket/path". */
+  files: new Set(),
   reset(tables = {}) {
     this.tables = structuredClone(tables);
     this.log = [];
     this.intercept = async () => undefined;
     this.user = null;
+    this.files = new Set();
   },
 };
 
@@ -90,7 +93,20 @@ function builder(table) {
   return api;
 }
 
+const storageRequest = async (op, bucket, paths) => {
+  const error = await db.intercept({ op, table: `storage:${bucket}`, paths });
+  if (error) return { data: null, error };
+  for (const path of paths) db.files[op === "upload" ? "add" : "delete"](`${bucket}/${path}`);
+  return { data: {}, error: null };
+};
+
 export const supabase = {
   from: builder,
+  storage: {
+    from: bucket => ({
+      upload: path => storageRequest("upload", bucket, [path]),
+      remove: paths => storageRequest("remove", bucket, paths),
+    }),
+  },
   auth: { getUser: async () => ({ data: { user: db.user }, error: null }) },
 };

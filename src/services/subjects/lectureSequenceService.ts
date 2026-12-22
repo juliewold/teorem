@@ -1,4 +1,4 @@
-import { getCurriculumConfig } from "../curriculum/config";
+import { hasCurriculumConfig } from "../curriculum/config";
 import { getPdfsBySubject, type DatabasePdf } from "../media/pdfsService";
 import { lectureSequence, numberedLectureSequence } from "./curriculumContent";
 import { loadCurriculumWorkspace } from "./curriculumWorkspaceService";
@@ -12,7 +12,7 @@ export type LectureItem = { pdf: DatabasePdf; number: string; title?: string };
  * when the title names one after the number.
  */
 export async function loadLectureSequence(subjectId: string): Promise<LectureItem[]> {
-  if (getCurriculumConfig(subjectId)) {
+  if (hasCurriculumConfig(subjectId)) {
     const workspace = await loadCurriculumWorkspace(subjectId);
     return lectureSequence(workspace.units, workspace.pdfs).map(({ pdf, unit }) => ({
       pdf,

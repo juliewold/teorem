@@ -8,12 +8,11 @@ import {
 } from "react";
 
 import { subjects } from "../../subjects/registry";
-import { supabase } from "../../lib/supabase";
 
 import {
   deletePdf,
   getAllPdfs,
-  pdfPlacementColumns,
+  createPdf,
   updatePdfPlacement,
   updatePdfTitle,
   type DatabasePdf,
@@ -166,35 +165,8 @@ export const useAdminPdfs = () => {
     setErrorMessage("");
     setSuccessMessage("");
 
-    const safeFileName = pdfFile.name
-      .toLowerCase()
-      .replace(/\s+/g, "-")
-      .replace(/[^a-z0-9.-]/g, "");
-
-    const filePath = `${subjectId}/${category}/${Date.now()}-${safeFileName}`;
-
     try {
-      const { error: uploadError } = await supabase.storage
-        .from("pdfs")
-        .upload(filePath, pdfFile);
-
-      if (uploadError) {
-        throw uploadError;
-      }
-
-      const { error: databaseError } = await supabase.from("pdfs").insert({
-        subject_id: subjectId,
-        ...pdfPlacementColumns(topicId, subtopicId),
-        title: title.trim(),
-        category,
-        file_path: filePath,
-      });
-
-      if (databaseError) {
-        await supabase.storage.from("pdfs").remove([filePath]);
-
-        throw databaseError;
-      }
+      await createPdf({ subjectId, topicId, subtopicId, title: title.trim(), category, file: pdfFile });
 
       setSubjectId("");
       setTopicId("");

@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { discardUploads, removeFiles, safeFileName, uploadFile } from "./fileStorage";
 
 export type DatabasePdf = {
   id: string;
@@ -144,6 +145,26 @@ export function pdfPlacementColumns(topicId: string, subtopicId: string) {
   };
 }
 
+/** Uploads a PDF and registers it. The file is removed again if it cannot be registered. */
+export async function createPdf(pdf: {
+  subjectId: string; topicId: string; subtopicId: string; title: string; category: string; file: File;
+}) {
+  const filePath = `${pdf.subjectId}/${pdf.category}/${Date.now()}-${safeFileName(pdf.file.name)}`;
+  await uploadFile("pdfs", filePath, pdf.file);
+
+  const { error } = await supabase.from("pdfs").insert({
+    subject_id: pdf.subjectId,
+    ...pdfPlacementColumns(pdf.topicId, pdf.subtopicId),
+    title: pdf.title,
+    category: pdf.category,
+    file_path: filePath,
+  });
+  if (error) {
+    await discardUploads("pdfs", [filePath]);
+    throw error;
+  }
+}
+
 export async function updatePdfPlacement(
   pdfId: string,
   topicId: string,
@@ -175,13 +196,7 @@ export async function updatePdfTitle(pdfId: string, title: string) {
 }
 
 export async function deletePdf(pdfId: string, filePath: string) {
-  const { error: storageError } = await supabase.storage
-    .from("pdfs")
-    .remove([filePath]);
-
-  if (storageError) {
-    throw storageError;
-  }
+  await removeFiles("pdfs", [filePath]);
 
   const { error: databaseError } = await supabase
     .from("pdfs")

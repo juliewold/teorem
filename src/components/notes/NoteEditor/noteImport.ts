@@ -1,21 +1,8 @@
 import { getNoteImagePath, noteImageReference } from "../../../services/media/privateStorage";
 import type { Editor } from '@tiptap/core';
 import { closeHistory } from '@tiptap/pm/history';
-import { supabase } from '../../../lib/supabase';
-
-const imageTypes = ['image/png', 'image/jpeg', 'image/webp', 'image/gif'];
-export async function storeNoteImage(file: File): Promise<{ url: string; path: string }> {
-  if (!imageTypes.includes(file.type)) throw Error('Bruk PNG, JPEG, WebP eller GIF.');
-  if (file.size > 10 * 1024 * 1024) throw Error('Hvert bilde må være under 10 MB.');
-  const { data: { user }, error } = await supabase.auth.getUser();
-  if (error) throw error;
-  if (!user) throw Error('Du må være logget inn for å laste opp bilder.');
-  const path = `${user.id}/${crypto.randomUUID()}.${file.type.split('/')[1]}`;
-  const bucket = supabase.storage.from('note-images');
-  const result = await bucket.upload(path, file, { contentType: file.type, cacheControl: '3600', upsert: false });
-  if (result.error) throw result.error;
-  return { path, url: noteImageReference(path) };
-}
+import { discardUploads } from '../../../services/media/fileStorage';
+import { MAX_NOTE_IMAGE_BYTES, noteImageTypes, storeNoteImage } from '../../../services/notes/noteImagesService';
 
 /** Convert only source-backed mathematics; never infer LaTeX from rendered glyphs. */
 function normalizeImportHtml(html: string): Document {
@@ -84,7 +71,7 @@ export async function prepareNoteImport(html: string, files: File[], upload: (fi
   }
   if (pending.reduce((sum, item) => sum + item.file.size, 0) > 30 * 1024 * 1024) throw Error('Bildene må samlet være under 30 MB.');
   for (const { file } of pending) {
-    if (!imageTypes.includes(file.type) || file.size > 10 * 1024 * 1024) throw Error('Bilder må være PNG/JPEG/WebP/GIF og under 10 MB.');
+    if (!noteImageTypes.includes(file.type) || file.size > MAX_NOTE_IMAGE_BYTES) throw Error('Bilder må være PNG/JPEG/WebP/GIF og under 10 MB.');
   }
   for (const { image, file } of pending) image.src = await upload(file);
   return doc.body.innerHTML;
@@ -118,7 +105,7 @@ export async function importIntoEditor(editor: Editor, load: () => Promise<strin
     if (!editor.commands.insertContentAt(selection, html)) throw Error('Innholdet kunne ikke settes inn.');
     editor.view.dispatch(closeHistory(editor.state.tr));
   } catch (error) {
-    if (uploaded.length) await supabase.storage.from('note-images').remove(uploaded);
+    await discardUploads('note-images', uploaded);
     throw error;
   } finally { if (!editor.isDestroyed) editor.setEditable(true); }
 }

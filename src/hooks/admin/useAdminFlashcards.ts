@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState, type SyntheticEvent } from "
 
 import { subjects } from "../../subjects/registry";
 
-import { storeNoteImage } from "../../components/notes/NoteEditor/noteImport";
+import { storeNoteImage } from "../../services/notes/noteImagesService";
 import {
   emptyForm,
   formFromFlashcard,

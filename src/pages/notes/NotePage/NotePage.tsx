@@ -1,3 +1,4 @@
+import { noteProgressId } from "../../../services/progress/resourceProgressId";
 import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
@@ -95,7 +96,7 @@ export const NotePage = () => {
     );
   }
 
-  const resourceId = `note-${subject.id}-database-${note.slug}`;
+  const resourceId = noteProgressId(subject.id, note.slug);
 
   return (
     <main className="note-page site-container">
