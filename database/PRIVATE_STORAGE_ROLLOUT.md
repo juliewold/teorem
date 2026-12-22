@@ -57,7 +57,7 @@ content cannot be recalled. This is access control, not copy protection.
    Confirm signing succeeds for both roles, and anonymous signing/listing is
    denied. Test upload/edit/delete only in a disposable test environment. Check
    PDF viewers, all three exam file types, admin links, old note images, concept
-   snippets, copy/paste, DOCX import, resizing and sign-out. No LLM calls needed.
+   snippets, copy/paste, DOCX import, resizing and sign-out.
 4. Merge/release the compatible frontend. This repository's main push triggers
    GitHub Pages deployment. Verify the actual published version and hard-refresh
    clients. Do not reverse this order: old frontend versions cannot render
@@ -103,7 +103,7 @@ cleanup or rollback is included in this change.
   unrelated buckets, idempotency and unchanged bucket visibility/object rows.
 - Start Vite and open `/tests/private-storage.html` (mocked Storage
   and Data API) and `/tests/note-import.html`.
-- `npm run build`; existing backend and frontend AI regressions.
+- `npm run build`.
 
 Real Supabase signing/upload behavior with these policies and the final private
 bucket switch still requires manual verification. These have not been applied

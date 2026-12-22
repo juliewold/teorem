@@ -76,7 +76,6 @@ independent production connection or deployment approval.
 | `studienotater-theme` | Browser theme preference, not tied to an account | Preserve |
 | Other browsers/devices, downloaded files, browser/CDN caches | Previously downloaded content and issued signed URLs | Cannot remotely erase copies; users must clear their own devices |
 | Supabase/GitHub/CDN/email/provider logs and backups | Possible IPs, user IDs, access times, email delivery, audit events, prior database snapshots | Not erased by the application transaction. Establish provider-specific retention, access restrictions, expiry and restore procedures |
-| Django / NTNU LLM | Django uses a separate SQLite database for framework/admin data; no mapping to Supabase users is implemented. AI prompts contain note text, potentially personal free text, but frontend does not send user profiles as prompts | No blanket deletion of framework accounts or shared notes. Clarify NTNU processing/log retention and handle personal content or legal erasure requests separately |
 
 Shared free-text content, filenames and image/PDF contents cannot safely be
 classified or scrubbed by a user-UUID delete. Provide a real operator contact in
@@ -86,9 +85,8 @@ Settings is not a substitute for that contact or for a privacy notice.
 
 ## Architecture and security boundary
 
-GitHub Pages is static and already talks directly to Supabase. Its workflow does
-not deploy Django or configure `VITE_API_URL`. Use `delete-account`, a Supabase
-Edge Function, rather than introducing a dependency on an undeployed Django API.
+GitHub Pages is static and talks directly to Supabase. Account deletion therefore
+uses `delete-account`, a Supabase Edge Function, and needs no other server.
 
 1. Settings requires `SLETT` and the current password. Reauthenticate directly
    with Supabase Auth. The password never goes to the Edge Function.
@@ -243,7 +241,6 @@ does not add FKs or reclassify existing rows.
    verify production function configuration with non-destructive missing-token
    requests only: while disabled, POST must return `503 / NOT_AVAILABLE`
    (the flag is checked before token validation). Keep the server flag false.
-   No Django deployment is needed.
 8. Before publishing, review the recorded isolated end-to-end acceptance
    results. Repeat only checks affected by a concrete implementation change.
    Acceptance coverage includes reader/admin deletion, MFA rejection, owned Storage
@@ -464,7 +461,7 @@ concrete schema incompatibility is identified.
   cleared while note content and the other user's data remain intact.
 - Vite `/tests/account-deletion.html`: mocked UI tests. Outbound
   fetches are blocked; no real accounts or files are modified.
-- `npm run build`, scoped ESLint, existing private Storage and AI token regressions.
+- `npm run build`, scoped ESLint, existing private Storage regressions.
 
 Sources: [Supabase user data/deletion](https://supabase.com/docs/guides/auth/managing-user-data),
 [server-only hard deletion](https://supabase.com/docs/reference/javascript/auth-admin-deleteuser),

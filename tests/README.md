@@ -14,7 +14,7 @@ Kjør alltid med Node 22 og `npm ci` først.
 | `npx tsc -b` | TypeScript-typer | Ja |
 | `npx vite build` | Produksjonsbygg | Ja |
 
-CI-oppsettet er `.github/workflows/checks.yml`. Backend-testene for begrepsgenerering kjøres separat med `backend/.venv/bin/python backend/manage.py test concepts`.
+CI-oppsettet er `.github/workflows/checks.yml`.
 
 ## Hva filene er
 
@@ -42,7 +42,7 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 | Eksamen | `exam-*.test.mjs` | — |
 | TDT4160 (forelesninger, ekstraforelesninger, eksamen) | `tdt4160-*.test.mjs` | — |
 | Forelesninger og algoritmebank | `lecture-*.test.mjs`, `algorithm-bank.test.mjs` | — |
-| Fag, navigasjon og forside | `subject-*.test.mjs`, `unknown-routes.test.mjs`, `global-search.test.mjs` | `subject-structure.html` |
+| Fag, navigasjon og forside | `subject-*.test.mjs`, `unknown-routes.test.mjs`, `global-search.test.mjs` | — |
 | Innhold og publisering | `content-publishing.test.mjs`, `course-content-*.test.mjs`, `topic-introduction-*.test.mjs`, `pensumgjennomgang-structure.test.mjs` | `topic-learning.html`, `curriculum-workspace.html` |
 | Innlogging, konto og lagring | `auth-messages.test.mjs`, `google-sign-in-*.test.mjs`, `oauth-error-redirect.test.mjs`, `register-validation.test.mjs`, `account-*.test.mjs` | `account-deletion.html`, `private-storage.html` |
 | Tilgang i databasen | `tests/security/` (SQL og Python) | — |
@@ -52,126 +52,38 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 
 Resten av dokumentet er notater fra hver funksjon: hva som er testet, hvordan den manuelle kontrollen gjøres, og hva som gjenstår. Seksjonene er ikke sortert etter område. Bruk oversikten over for å finne riktig område.
 
-## Generering og feiltilstander
-
-Åpne `/tests/knowledge-base.html` med Vite. Testene bruker
-simulerte API-svar og kontrollerer blant annet AI-feil før lagring, bevaring av
-manuelle koblinger og forklaringer, feil under lagring, avgrensing til ett notat
-og navngitte bokser som AI-en utelater.
-
-Backend-testene kjøres fra roten med:
-
-```sh
-backend/.venv/bin/python backend/manage.py test concepts
-```
-
-De verifiserer kontrollerte feil fra AI-tjenesten og CORS for 127.0.0.1.
-
-## Neste manuelle kontroll
-
-1. Start frontend med `npm run dev` og backend med `python manage.py runserver`
-   fra `backend/` med Python-miljøet aktivert.
-2. Logg inn som administrator. Kontroller en begrepsside: «Tilhører» skal åpne
-   riktig undertema, og kildelenken skal åpne notatet som inneholder boksen.
-3. Når NTNUs AI-tjeneste svarer igjen, prøv generering på ett avgrenset testnotat.
-   Generatorens tredje argument kan være `{ noteId: "notatets-id" }`.
-4. Kontroller at navngitte bokser får begrepskoblinger, og at eksisterende
-   begrepsforklaringer og koblinger er bevart. En ny kjøring skal ikke lage
-   duplikater av eksisterende koblinger.
-
-AI-tidsavbrudd stoppet siste komplette integrasjonstest. Databasefilteret,
-lagringen og visningen av en eksplisitt navngitt testboks er verifisert separat.
-Genereringen bevarer gamle koblinger; utdaterte koblinger må derfor fjernes
-manuelt. Lagringsfeil kan fortsatt gi delvise tillegg. Opprettelse av manglende
-fagstruktur skjer før begrepsanalysen og er ikke del av samme transaksjon.
-
-
-## Validering av generert struktur
-
-`/tests/subject-structure.html` tester eksisterende struktur som
-AI-kontekst, beskyttelse av plasserte/manuelt koblede notater, ett RPC-kall,
-samtidige plasseringer, API-/lagringsfeil og tomt notatutvalg. Kjør også
-`knowledge-base.html` og `concept-deduplication.html` for begrepsregresjoner.
-Backend: `backend/.venv/bin/python backend/manage.py test concepts`.
+## Lagring av fagstruktur i databasen
 
 `psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f tests/subject-structure.sql`
 krever en **tom, disponibel UTF-8 PostgreSQL-database** og en lokal testadministrator.
 Skriptet oppretter fixture-tabeller og RLS-regler; det må aldri kjøres i Supabase
-eller en database med eksisterende data. Det laster den faktiske RPC-migrasjonen
-og verifiserer gjenbruk, navnededuplisering, idempotens, beskyttelse av primær-/
-manuelle koblinger, konsistent ny plassering, RLS og full rollback ved feil.
-
-Se `database/README.md` for migrasjonen som kreves før frontend-deploy.
-
-## Sporadisk ugyldig AI-svar
-
-Backend prøver et nytt AI-svar én gang ved valideringsfeil (to forsøk totalt).
-Valideringen svekkes ikke, og loggen viser forsøk og valideringsårsak uten rått
-AI-svar eller notattekst. Et fortsatt ugyldig svar får HTTP 502 med den særskilte
-koden `invalid_ai_response`. Bare denne feilen gir kontrollert hopping over et
-notat i kunnskapsbasegeneratoren. Andre tjeneste-, nettverks- og lagringsfeil
-stopper fortsatt kjøringen; SDK-ens eksisterende transport-retries er uendret.
-
-Alle notater analyseres før begreper/koblinger lagres. Bare fullt validerte
-notater går videre til lagring. `processedNotes` teller notater som er behandlet
-og lagret; `skippedNotes` inkluderer både manglende innhold/undertema og notater
-med ugyldige svar etter retry. `failedNotes` identifiserer sistnevnte med ID og
-tittel. UI merker resultatet som ufullstendig og viser titlene, også når alle
-notater feiler. Ingen automatisk sletting eller overskriving av eksisterende
-redaksjonelt innhold innføres. Delvis feil under selve lagringen er fortsatt
-ikke atomisk, som dokumentert i `database/README.md`.
-
-Testene dekker ugyldig → gyldig svar, to ugyldige svar, avkortede/tomme svar,
-ingen ekstra retries for transportfeil, et feilende notat mellom to vellykkede,
-alle notater ugyldige, vanlige skippede notater og andre 502/503-feil.
-
-## Semantisk deduplisering
-
-Åpne `/tests/concept-deduplication.html` med Vite. Testene bruker
-simulerte AI- og databasesvar og dekker normalisert navnegjenbruk, oversettelser,
-separate begreper, callout-kobling, bevaring og kontekst mellom notater.
-De verifiserer integrasjonskontrakten, ikke modellens faktiske treffsikkerhet.
-
-Generatoren henter den globale begrepslisten én gang (begreper er globale i dagens
-skjema). Navn, type og kort definisjon sendes med hvert eksisterende ekstraksjonskall.
-Nye validerte kandidater blir kontekst for neste notat før lagring starter. Ingen
-AI-kall per kandidat legges til. Modellen skal gjenbruke canonical-navnet bare ved
-samme faglige betydning, og beholde separate navn ved tvil. `sourceName` er et
-valgfritt, validert originalnavn brukt lokalt for kobling av notatets bokser.
-
-Normalisert eksakt navn (Unicode NFC, små bokstaver og normaliserte mellomrom)
-gjenbrukes deterministisk i generatoren. Lagringens eksisterende slug-oppslag
-beholdes, men `preserveExisting` avviser kolliderende slug med forskjellig navn.
-Eksisterende begreper og manuelle koblinger slettes ikke, og innhold overskrives
-ikke. Gamle semantiske duplikater slås ikke sammen automatisk.
-
-Semantisk identitet er fortsatt en modellvurdering, ikke en garanti. Konteksten
-vokser med kunnskapsbasen; ved svært store baser bør en senere løsning velge
-relevant kontekst uten å kutte listen vilkårlig. Denne endringen innfører ingen
-ny tabell, aliasregister eller transaksjon, og endrer ikke eksisterende retry-policy.
+eller en database med eksisterende data. Det laster den faktiske migrasjonen for
+`complete_subject_structure` og verifiserer gjenbruk, navnededuplisering, idempotens,
+beskyttelse av primær-/manuelle koblinger, konsistent ny plassering, RLS og full
+rollback ved feil. Appen kaller ikke funksjonen lenger, men den finnes i databasen.
 
 ## Read-only note layout
 
 Open `tests/note-reading-preview.html` under the Vite base URL. This isolated
-fixture mocks fetch and never writes notes or calls AI. Check at desktop and
+fixture mocks fetch and never writes notes. Check at desktop and
 mobile widths: duplicate heading labels have separate anchors, outline links
 focus their headings below the navbar, the desktop outline stays visible while
 scrolling, and Previous/Next and study controls scroll with the document.
 The mobile outline can be collapsed. Check that Rediger keeps the same document grid
-and compact progress controls. Live progress persistence and AI responses
-still require authenticated integration testing.
+and compact progress controls. Live progress persistence
+still requires authenticated integration testing.
 
 ## Compact note editor
 
 Open `tests/note-editor-preview.html` under the Vite base URL and choose Rediger.
 All requests are intercepted: autosave and multi-subtopic links are stored in
 memory, and the checkbox simulates a save failure. No requests reach the database,
-image storage or AI. Check title autosave, both subtopic checkboxes, formatting
+image storage. Check title autosave, both subtopic checkboxes, formatting
 and its active state, table insertion/row/column actions, undo/redo, content boxes,
 and Done returning to the reader. A failed save must retain the editable draft;
 uncheck the failure toggle and retry Done to recover. Check at 1280px and 390px.
 The formula dialog is unchanged; its existing entry points remain available in
-Sett inn and through shortcuts/slash commands. Real image uploads and concept/AI
+Sett inn and through shortcuts/slash commands. Real image uploads and concept
 services still require authenticated integration testing.
 
 
@@ -249,33 +161,6 @@ immediately switch notes: the title must save and update in the sidebar. An empt
 title must prevent navigation and preserve the editor. Check light/dark themes,
 a narrow desktop and a 390px mobile viewport; the mobile drawer must close after
 navigation and with Escape. A different subject route must show no fixture notes.
-
-## Quality of AI structure placement
-
-`backend/.venv/bin/python backend/manage.py test concepts` includes
-`test_structure_quality.py`. It checks intentionally shifted batch note IDs,
-reversed note order, existing choices omitted by the structure proposal,
-protected notes, source quotes from the wrong note, unknown/uncertain choices,
-truncated responses, and preservation of complete text/LaTeX when removing HTML.
-The mocked tests verify the contract and safeguards, not model accuracy.
-
-Optional live smoke test using **synthetic notes only**, with no database writes
-(requires the existing backend LLM configuration):
-
-```sh
-backend/.venv/bin/python backend/manage.py shell -c 'from concepts.subject_structure_service import generate_subject_structure; from concepts.test_structure_quality import StructureQualityTests; import json; print(json.dumps(generate_subject_structure("Algoritmer og datastrukturer", StructureQualityTests.notes), ensure_ascii=False))'
-```
-
-Check that `id-data` belongs to data structures, `id-reductions` to problem
-reductions, and `id-divide` to divide-and-conquer/Merge Sort. Repeat with
-`list(reversed(StructureQualityTests.notes))`; classification should not follow
-input position. Names/language may vary. This invokes one structure call plus
-one classification call per eligible note and does not persist the returned plan.
-
-For UI integration, restart Django and use a disposable subject with new,
-unlinked test notes. Existing placed notes remain protected, including old AI
-mistakes: generating again deliberately does not repair their placements.
-No new Supabase migration is required beyond the existing completion RPC.
 
 ## Flashcard source notes
 
@@ -417,11 +302,6 @@ Manuell kontroll med eksisterende Supabase-data (kun lesing):
 - Kontroller mobilbredde og lys/mørk modus. Metodebokser dekkes i testfiksturen;
   det undersøkte live-utvalget hadde ingen koblede metodebokser.
 
-Språk: AI-prompten tillot engelske canonical-navn uten å angi språk separat for
-forklaringene. `preserveExisting` bevarer tidligere `short_definition`/`explanation`.
-Prompten angir nå at nye forklaringer følger notatets språk selv med engelsk navn.
-Eksisterende tekster oversettes ikke; kildeinnholdet prioriteres i visningen.
-
 ### Eldre kunnskapsbaser uten concept_subtopics
 
 `structured-content.html` tester også notater uten begrepskoblinger. Lesefallbacken
@@ -453,7 +333,7 @@ uten gjentatt notattittel eller tomme formel-/metodeseksjoner.
 
 Åpne `/tests/concept-review.html`. Testene kontrollerer ordrette forslag, bevaring av engelske kildetermer, tvetydighet, manglende kilder, uendrede objekter/koblinger, paginert lesing, admin-tilgang og at UI-et ikke har skrivehandlinger. Nettverket er mocket og avviser skrivekall.
 
-I appen: Administrer konsepter → «Gjennomgå begreper mot kilder» (`/admin/concepts/review`). Søk etter navn/fag, åpne et begrep og sammenlign førtekst, forslag og original kildeboks. «Alle begreper» inkluderer også begreper uten påviste avvik og uten kilde. Forslag er konservative utdrag, ikke en automatisk semantisk vurdering eller sikker identifikasjon av AI-generert tekst. Ingen LLM-kall, databaseendringer eller migreringer inngår.
+I appen: Administrer konsepter → «Gjennomgå begreper mot kilder» (`/admin/concepts/review`). Søk etter navn/fag, åpne et begrep og sammenlign førtekst, forslag og original kildeboks. «Alle begreper» inkluderer også begreper uten påviste avvik og uten kilde. Forslag er konservative utdrag, ikke en automatisk semantisk vurdering av teksten. Ingen databaseendringer eller migreringer inngår.
 
 ### Manuell begrepsopprydding (admin)
 
@@ -516,7 +396,7 @@ Kopiering fra eksterne kilder varierer med nettleser og kopieringsmåte: utklipp
 kan inneholde bare tekst eller midlertidige/autentiserte bilde-URL-er, uten
 selve bildene. Disse URL-ene lastes ikke automatisk ned. Selvstendig HTML med
 innebygde bilder og LaTeX-kilde er den mest presise importmetoden; DOCX med
-innebygde bilder og LaTeX som tekst er et alternativ. Ingen ekstern AI brukes.
+innebygde bilder og LaTeX som tekst er et alternativ.
 
 ### Note metadata regression tests
 
@@ -542,7 +422,7 @@ node --experimental-strip-types --test tests/note-navigation.test.mjs tests/note
 
 Navigasjonstestene kjører uten database og dekker delt datasett, samtidige lesinger,
 gjentatt navigasjon uten nye listekall, metadata fra lagringssvaret, innholdsautolagring,
-AI-endringer, oppretting/sletting/flytting/navneendring/omrekkefølge, mappeendringer,
+oppretting/sletting/flytting/navneendring/omrekkefølge, mappeendringer,
 endringer under pågående henting, feil og nytt forsøk, samt separate bruker-/faginstanser.
 
 Manuell kontroll på port 5174: Åpne et notat direkte. Sidepanelet og forrige/neste
@@ -603,7 +483,7 @@ De dekker metadata-projeksjon, filtre/rekkefølge, overlappende kall, tomme fagv
 feil, separate scopes, titler/lenker, manglende ressurser, fremdrift, toggling,
 ressursvalg og adminens oppretting/redigering/avbryt/sletting. Ingen virkelig lagring
 eller nettverk brukes. Eksisterende fullinnholdskontrakter testes fortsatt; lesing
-av selve notatet og AI-/kildebehandling beholder sine fullinnholdsfunksjoner.
+av selve notatet og kildebehandling beholder sine fullinnholdsfunksjoner.
 
 Vanlig notatlasting gjør fortsatt ett kall per valgt fag og visning (1→1), men
 uten `content`/`content_json`. To overlappende notatlesinger i samme hook/scope
@@ -659,7 +539,7 @@ Begrepsside og popover deler kildedata, navneindeks, tilhørighet og pågående
 forespørsler innen samme bruker-/rollescope. Noteendringer og vellykkede
 begreps-/koblingsendringer ugyldiggjør cachen også når visningen ikke er montert.
 Feilede forespørsler beholdes ikke. Begrepssidens tilhørighetsvisning gjenbruker
-koblingsoppslaget fra kildehentingen. Ingen nye AI-kall eller lagringer utføres.
+koblingsoppslaget fra kildehentingen. Ingen nye lagringer utføres.
 
 Syntetisk test av kildehentingen for ett begrep alene (uten separat side-/popoverinnlasting):
 31 testnotater, hvor 9 gir kildeinnhold. Før: 2 kall, 327 042 byte JSON-responsinnhold.
@@ -673,7 +553,7 @@ kan gi brede kandidatsett, også på tvers av fag. Dette er nødvendig for å be
 eksisterende kilder uten schema-/datamigrering. SQL-forfilteret kan fortsatt kreve
 server-side scanning; det er ingen garanti for lavere database-CPU. Endringer fra
 andre faner/brukere push-varsles ikke; full sidelasting henter en ny sesjon.
-Begrepsgjennomgang, temainnhold, AI-generering og notatredigering beholder egne
+Begrepsgjennomgang, temainnhold og notatredigering beholder egne
 fullinnholdsbehov. Manuell kontroll mot ekte data av side/popover, forklaringer,
 notatlenker og navigasjon gjenstår.
 
@@ -712,24 +592,24 @@ gjenbrukes ved senere åpninger i samme notatvisning, og lokale koblingsvalg beh
 Et sent lesesvar kan ikke overskrive editorens komplette struktur.
 
 Begrepsforslag lastes når administratoren åpner panelet «Begrepsforslag».
-Gjentatt åpning gjenbruker svaret; generering og godkjenning/redigering av forslag
-henter oppdaterte forslag. Eksisterende tilgangskontroll, notatlagring, AI-kall
+Gjentatt åpning gjenbruker svaret; godkjenning/redigering av forslag
+henter oppdaterte forslag. Eksisterende tilgangskontroll, notatlagring
 og begrepsrendering er beholdt. Notatinnhold og titler er ikke avhengigheter
 for strukturhentingen, så autolagring utløser ingen nye slike lesinger.
 
 Syntetisk admin-lesetest med 100 temaer/undertemaer og ett koblet undertema:
 før 5 kall/14 535 byte, etter 3 kall/139 byte JSON-responsinnhold.
-Dette inkluderer kun klassifisering/forslag, ikke notatet, begrepsrendering,
-fremdrift eller andre AI-verktøy. Headere, komprimering og produksjons-egress
+Dette inkluderer kun klassifisering/forslag, ikke notatet, begrepsrendering
+eller fremdrift. Headere, komprimering og produksjons-egress
 er ikke målt. Vanlig leser uten admin gikk fra 4 til 3 klassifiseringskall.
 Første redigeringsåpning etter lesing gjør inntil tre ekstra strukturkall;
 fordelen er at disse unngås for rene lesere og ikke gjentas ved hver lagring.
 
 Manuell nettleserverifisering gjenstår: les notatet med og uten klassifisering,
 åpne/lukk forslagspanelet, start redigering, endre undertemavalg, autolagre,
-avslutt og gjenåpne redigering. Kontroller titler, koblinger, navigasjonslagring,
-AI-generering og at ikke-administrator ikke får redigerings-/forslagskall.
-Øvrige kall i ReadOnlyNote/NoteEditor og AI-verktøyene er ikke optimalisert her.
+avslutt og gjenåpne redigering. Kontroller titler, koblinger, navigasjonslagring
+og at ikke-administrator ikke får redigerings-/forslagskall.
+Øvrige kall i ReadOnlyNote/NoteEditor er ikke optimalisert her.
 
 ## Temaside og pensumverktøy
 
