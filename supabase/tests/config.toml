@@ -1,0 +1,38 @@
+# Settings for the isolated test database that run.py builds. Never used for production or for local development.
+project_id = "teorem-database-test"
+[api]
+enabled = true
+port = 58421
+schemas = ["public", "graphql_public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+[db]
+port = 58422
+shadow_port = 58420
+major_version = 17
+[db.pooler]
+enabled = false
+[db.migrations]
+enabled = true
+[db.seed]
+enabled = true
+[realtime]
+enabled = false
+[studio]
+enabled = false
+[analytics]
+enabled = false
+[edge_runtime]
+enabled = false
+[local_smtp]
+enabled = false
+[storage]
+enabled = true
+file_size_limit = "50MiB"
+[auth]
+enabled = true
+site_url = "http://127.0.0.1:58500"
+jwt_expiry = 3600
+[auth.email]
+enable_signup = true
+enable_confirmations = false

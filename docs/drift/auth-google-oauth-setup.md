@@ -120,9 +120,9 @@ hand after review.
 
 Files:
 
-- Migration: `database/migrations/20261217_guard_identity_linking.sql`
-- Rollback: `database/rollbacks/20261217_guard_identity_linking_rollback.sql`
-- Rule checks (SQL, rolled back, local stack only): `database/tests/20261217_guard_identity_linking_test.sql`
+- Migration: `database/history/migrations/20261217_guard_identity_linking.sql`
+- Rollback: `database/history/rollbacks/20261217_guard_identity_linking_rollback.sql`
+- Rule checks (SQL, rolled back, local stack only): `supabase/tests/behaviour/identity-linking.sql`
 
 ### Affected accounts (read-only check, production)
 
@@ -187,7 +187,7 @@ private snapshot table and adds the trigger. Google sign-in stays disabled in Su
 Not verified in production: a live password sign-in by an existing user. No production
 credentials were used. An existing user can check this themselves; it is a plain password sign-in.
 
-Rollback, if needed: apply `database/rollbacks/20261217_guard_identity_linking_rollback.sql`.
+Rollback, if needed: apply `database/history/rollbacks/20261217_guard_identity_linking_rollback.sql`.
 It removes the trigger, the function and the snapshot, and reopens automatic linking for the
 blocked accounts.
 
@@ -240,9 +240,9 @@ failing case in the pull request.
 Apply in this order. Each step is a separate, approved action. Google stays disabled and the
 redirect allow list stays unchanged throughout.
 
-1. Apply `database/migrations/20261218_account_deletion_guard_snapshot.sql` in production after
+1. Apply `database/history/migrations/20261218_account_deletion_guard_snapshot.sql` in production after
    `20261217_guard_identity_linking.sql`. It only replaces the preflight function; it adds no data
-   and changes no grants. Rollback: `database/rollbacks/20261218_account_deletion_guard_snapshot_rollback.sql`.
+   and changes no grants. Rollback: `database/history/rollbacks/20261218_account_deletion_guard_snapshot_rollback.sql`.
 2. Deploy the `delete-account` Edge Function from the same commit. Do not change any secret
    (`ACCOUNT_DELETION_ENABLED`, `ACCOUNT_DELETION_ORIGINS`, the publishable and secret keys).
    `ACCOUNT_DELETION_ORIGINS` is not changed: production already allows the app origin, and the

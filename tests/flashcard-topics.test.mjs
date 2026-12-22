@@ -54,7 +54,7 @@ test("the shared flashcard topic code imports no course data; the subject's load
 });
 
 test("the link migration only fills empty links and keeps every card in its lecture", () => {
-  const sql = readFileSync("database/migrations/20261208_tdt4120_flashcard_subtopic_links.sql", "utf8");
+  const sql = readFileSync("database/history/migrations/20261208_tdt4120_flashcard_subtopic_links.sql", "utf8");
   const rows = [...sql.matchAll(/\('([0-9a-f-]{36})'::uuid, '([^']+)', '([^']+)'\)/g)];
   assert.equal(rows.length, 210);
   assert.equal(new Set(rows.map((row) => row[1])).size, rows.length);

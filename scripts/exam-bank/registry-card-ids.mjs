@@ -1,5 +1,5 @@
 // Lists the exam bank card ids of the TDT4120 subject registry, the same cards the app shows.
-// Use it to keep exam_bank_card_subjects in step with the registry (see database/README.md).
+// Use it to keep exam_bank_card_subjects in step with the registry (see docs/drift/database.md).
 //
 //   node scripts/exam-bank/registry-card-ids.mjs          JSON array of ids
 //   node scripts/exam-bank/registry-card-ids.mjs --sql    VALUES rows for exam_bank_card_subjects

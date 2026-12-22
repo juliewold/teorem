@@ -1,5 +1,5 @@
 // Guards the publishing account (migration 20261223) without a database. The database itself is tested by
-// database/tests/20261223_topic_introduction_publisher_test.sql, and the publish script by content-publishing.test.mjs.
+// supabase/tests/behaviour/topic-introduction-publisher.sql, and the publish script by content-publishing.test.mjs.
 
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -10,8 +10,8 @@ import { test } from "node:test";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
 
-const MIGRATION = "database/migrations/20261223_topic_introduction_publisher.sql";
-const ROLLBACK = "database/rollbacks/20261223_topic_introduction_publisher_rollback.sql";
+const MIGRATION = "database/history/migrations/20261223_topic_introduction_publisher.sql";
+const ROLLBACK = "database/history/rollbacks/20261223_topic_introduction_publisher_rollback.sql";
 const PUBLISH_FUNCTIONS = [
   "publish_course_topic(uuid, text, text, integer, text)",
   "publish_course_subtopic(uuid, uuid, text, integer, text)",
@@ -76,7 +76,7 @@ test("the rollback for 20261223 restores the direct writes and the default for p
 });
 
 test("the database test for 20261223 exists", () => {
-  assert.ok(existsSync(join(root, "database/tests/20261223_topic_introduction_publisher_test.sql")));
+  assert.ok(existsSync(join(root, "supabase/tests/behaviour/topic-introduction-publisher.sql")));
 });
 
 test("the publish script can publish introductions from structure/topic_introductions.tsv", () => {
