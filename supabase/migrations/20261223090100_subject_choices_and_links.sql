@@ -1,7 +1,8 @@
 -- One row per student and subject, and no links to concepts or study topics that no longer exist.
 --
--- Deletes the newer copies of identical subject choices and the links whose target is gone. The limits below
--- stop the migration, with nothing changed, if there is more to delete than what was reviewed.
+-- Deletes the newer copies of identical subject choices and the links whose target is gone. Exactly the
+-- reviewed number of rows may be deleted: 3, 2 and 1, or none in a new database. Any other number stops the
+-- migration with nothing changed.
 -- Undo: drop the three constraints. The deleted rows are in the backup taken before the migration.
 BEGIN;
 
@@ -21,15 +22,15 @@ BEGIN
     FROM public.semester_subjects WHERE user_id IS NOT NULL AND subject_id IS NOT NULL) AS d
   WHERE d.id = s.id AND d.copy > 1;
   GET DIAGNOSTICS n = ROW_COUNT;
-  IF n > 10 THEN RAISE EXCEPTION '% duplicate subject choices, expected about 3. Nothing was changed.', n; END IF;
+  IF n NOT IN (0, 3) THEN RAISE EXCEPTION '% duplicate subject choices, expected 3. Nothing was changed.', n; END IF;
 
   DELETE FROM public.concept_subtopics AS l WHERE NOT EXISTS (SELECT 1 FROM public.concepts AS c WHERE c.id = l.concept_id);
   GET DIAGNOSTICS n = ROW_COUNT;
-  IF n > 2 THEN RAISE EXCEPTION '% broken concept links, expected 2. Nothing was changed.', n; END IF;
+  IF n NOT IN (0, 2) THEN RAISE EXCEPTION '% broken concept links, expected 2. Nothing was changed.', n; END IF;
 
   DELETE FROM public.study_topic_resources AS r WHERE NOT EXISTS (SELECT 1 FROM public.study_topics AS t WHERE t.id = r.topic_id);
   GET DIAGNOSTICS n = ROW_COUNT;
-  IF n > 1 THEN RAISE EXCEPTION '% broken study plan links, expected 1. Nothing was changed.', n; END IF;
+  IF n NOT IN (0, 1) THEN RAISE EXCEPTION '% broken study plan links, expected 1. Nothing was changed.', n; END IF;
 END $$;
 
 ALTER TABLE public.semester_subjects
