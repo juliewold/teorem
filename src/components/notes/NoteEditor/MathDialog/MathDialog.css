@@ -46,8 +46,8 @@
   background: var(--app-surface-raised);
   color: var(--app-text);
   font: inherit;
-  font-size: 1.05rem;
-  font-weight: 650;
+  font-size: var(--text-16);
+  font-weight: 600;
   cursor: pointer;
 }
 .math-symbol-button:hover {
@@ -82,24 +82,24 @@
 .math-preview:empty::before {
   color: var(--app-muted);
   content: "Formelen vises her";
-  font-size: 0.92rem;
+  font-size: var(--text-15);
 }
 .math-preview-error {
   margin: 0;
   color: var(--app-danger-text);
-  font-size: 0.88rem;
+  font-size: var(--text-14);
   font-weight: 600;
 }
 .math-symbol-groups { gap: var(--space-10); }
 .math-symbol-groups select {
   width: 100%; min-width: 0; padding: var(--space-10) var(--space-12);
   border: 1px solid var(--app-control-border); border-radius: var(--radius-8);
-  background: var(--app-surface-raised); color: var(--app-text); font: inherit; font-size: .9rem;
+  background: var(--app-surface-raised); color: var(--app-text); font: inherit; font-size: var(--text-14);
 }
 .math-symbol-buttons { max-height: 160px; overflow-y: auto; padding: var(--space-4); }
-.math-symbol-button { font-size: .95rem; }
-.math-dialog-help { margin: 0; color: var(--app-muted); font-size: .8rem; line-height: 1.5; }
-.math-dialog-content textarea { font-family: "SFMono-Regular", Consolas, monospace; font-size: .95rem; }
+.math-symbol-button { font-size: var(--text-15); }
+.math-dialog-help { margin: 0; color: var(--app-muted); font-size: var(--text-13); line-height: 1.5; }
+.math-dialog-content textarea { font-family: "SFMono-Regular", Consolas, monospace; font-size: var(--text-15); }
 .math-preview { justify-content: flex-start; }
 .math-preview > .katex-display { margin: 0 auto; }
 

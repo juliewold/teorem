@@ -32,7 +32,7 @@
 .exam-page-progress-label {
   display: block;
   margin-bottom: var(--space-8);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -245,7 +245,7 @@
   .exam-tab {
     justify-content: center;
     text-align: center;
-    font-size: 0.9rem;
+    font-size: var(--text-14);
   }
 
   .exam-workspace.is-pdf .exam-workspace-main {

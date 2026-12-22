@@ -1,4 +1,4 @@
 @import "../../../components/concepts/LearningPage/LearningPage.css";
 .concept-page .concept-page-definition { margin: var(--space-16) 0 0; }
 .concept-page .concept-page-contexts { display: grid; gap: var(--space-8); }
-.concept-page .concept-page-context { display: flex; flex-wrap: wrap; gap: var(--space-8); color: var(--app-muted); text-decoration: none; font-size: .9rem; }
+.concept-page .concept-page-context { display: flex; flex-wrap: wrap; gap: var(--space-8); color: var(--app-muted); text-decoration: none; font-size: var(--text-14); }

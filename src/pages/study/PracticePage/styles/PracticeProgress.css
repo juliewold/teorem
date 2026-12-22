@@ -28,7 +28,7 @@
 
   color: var(--app-accent-bright);
 
-  font-size: 0.78rem;
+  font-size: var(--text-12);
   font-weight: 800;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -39,7 +39,7 @@
 
   color: var(--app-text-strong);
 
-  font-size: 1.3rem;
+  font-size: var(--text-20);
 }
 
 .topic-progress-heading p {
@@ -47,13 +47,13 @@
 
   color: var(--app-muted-strong);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .topic-progress-heading > span {
   color: var(--app-muted-strong);
 
-  font-size: 0.88rem;
+  font-size: var(--text-14);
   white-space: nowrap;
 }
 
@@ -81,7 +81,7 @@
 
   color: var(--app-text-soft);
 
-  font-size: 1.1rem;
+  font-size: var(--text-18);
   font-weight: 700;
 }
 
@@ -93,7 +93,7 @@
   background: var(--app-soft);
   color: var(--app-accent);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 600;
 }
 
@@ -133,7 +133,7 @@
 .topic-progress-card-header > div > strong {
   color: var(--app-accent);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .topic-progress-card-header > strong {
@@ -141,13 +141,13 @@
 
   color: var(--app-accent);
 
-  font-size: 1rem;
+  font-size: var(--text-16);
 }
 
 .topic-progress-card-header span {
   color: var(--app-muted-strong);
 
-  font-size: 0.88rem;
+  font-size: var(--text-14);
 }
 
 .topic-progress-bar {
@@ -189,13 +189,13 @@
 .topic-mastery-list span {
   color: var(--app-muted-strong);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .topic-mastery-list strong {
   color: var(--app-text-soft);
 
-  font-size: 0.95rem;
+  font-size: var(--text-15);
 }
 
 /* -------------------------------------------------- */
@@ -223,14 +223,14 @@
 
   color: var(--app-text-soft);
 
-  font-size: 1.1rem;
+  font-size: var(--text-18);
   font-weight: 700;
 }
 
 .topic-group-header span {
   color: var(--app-muted-strong);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 
   opacity: 0.8;
 }

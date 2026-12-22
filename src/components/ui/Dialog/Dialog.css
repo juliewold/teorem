@@ -35,14 +35,14 @@
 }
 .ui-dialog-header h2 {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--text-24);
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 .ui-dialog-label {
   margin: 0 0 var(--space-4);
   color: var(--app-accent);
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

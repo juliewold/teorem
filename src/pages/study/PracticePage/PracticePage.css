@@ -59,14 +59,14 @@
 
   color: var(--app-accent-bright);
 
-  font-size: 0.75rem;
+  font-size: var(--text-12);
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .active-session-information h2 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--text-18);
 }
 
 .active-session-information p {
@@ -75,7 +75,7 @@
 
 .active-session-information span {
   color: var(--app-muted-strong);
-  font-size: 0.78rem;
+  font-size: var(--text-12);
 }
 
 .active-session-actions {
@@ -114,7 +114,7 @@
 
   color: var(--app-accent-bright);
 
-  font-size: 0.75rem;
+  font-size: var(--text-12);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -125,7 +125,7 @@
 
   color: var(--app-text-strong);
 
-  font-size: 1.1rem;
+  font-size: var(--text-18);
 }
 
 .practice-stats-grid {
@@ -173,7 +173,7 @@
 
   color: var(--app-muted-strong);
 
-  font-size: 0.78rem;
+  font-size: var(--text-12);
   font-weight: 600;
   line-height: 1.3;
 }

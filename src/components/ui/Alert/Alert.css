@@ -2,7 +2,7 @@
   margin: var(--space-12) 0 0;
   padding: var(--space-12) var(--space-14);
   border-radius: var(--radius-12);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   line-height: 1.5;
 }
 .ui-alert.is-danger {

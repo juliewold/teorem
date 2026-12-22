@@ -50,7 +50,7 @@
   background: transparent;
   color: var(--rating-empty);
 
-  font-size: 2rem;
+  font-size: var(--text-32);
   line-height: 1;
 
   cursor: pointer;
@@ -121,7 +121,7 @@
 
   margin-bottom: var(--space-12);
 
-  font-size: 0.88rem;
+  font-size: var(--text-14);
 }
 
 .resource-progress--floating .resource-completed input {
@@ -134,8 +134,8 @@
 
   color: var(--theme-muted, #746d79);
 
-  font-size: 0.78rem;
-  font-weight: 650;
+  font-size: var(--text-12);
+  font-weight: 600;
 }
 
 .resource-progress--floating .stars {
@@ -143,7 +143,7 @@
 }
 
 .resource-progress--floating .stars button {
-  font-size: 1.3rem;
+  font-size: var(--text-20);
 }
 
 /* Mellomstore skjermer */
@@ -206,7 +206,7 @@
   .resource-progress--floating .resource-completed {
     gap: var(--space-6);
 
-    font-size: 0.78rem;
+    font-size: var(--text-12);
     white-space: nowrap;
   }
 
@@ -230,7 +230,7 @@
   .resource-progress--floating .stars button {
     width: 19px;
 
-    font-size: 1.08rem;
+    font-size: var(--text-18);
   }
 }
 

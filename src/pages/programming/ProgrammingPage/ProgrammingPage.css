@@ -11,7 +11,7 @@
 .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   font-weight: 700;
   color: var(--app-accent);
   margin-bottom: var(--space-12);
@@ -62,7 +62,7 @@
   color: var(--app-accent-strong);
   padding: var(--space-8) var(--space-12);
   border-radius: var(--radius-pill);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 600;
   text-decoration: none;
   transition: 0.2s ease;

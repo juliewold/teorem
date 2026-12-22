@@ -6,7 +6,7 @@
 .page-label {
   margin: 0 0 var(--space-8);
   color: var(--app-accent-light);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -124,7 +124,7 @@
 .admin-resource-group > p {
   margin: 0;
   color: var(--theme-muted, #777);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .admin-resource-list {
@@ -158,7 +158,7 @@
 .admin-study-plan-help {
   margin: 0;
   color: var(--theme-muted, #777);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .admin-study-plan-form-actions {
@@ -197,14 +197,14 @@
 
 .study-topic-heading span {
   color: var(--app-accent-light);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 600;
 }
 
 .study-topic-order {
   margin: 0;
   color: var(--theme-muted, #777);
-  font-size: 0.82rem;
+  font-size: var(--text-13);
 }
 
 .study-topic-summary {
@@ -219,7 +219,7 @@
   border-radius: var(--radius-pill);
   background: var(--theme-surface-raised, #eee8fb);
   color: #6543a6;
-  font-size: 0.82rem;
+  font-size: var(--text-13);
   font-weight: 600;
 }
 

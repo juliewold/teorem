@@ -22,7 +22,7 @@
 
 .profile-card h1 {
   margin: 0 0 var(--space-32);
-  font-size: 2rem;
+  font-size: var(--text-32);
 }
 
 .profile-summary {
@@ -50,7 +50,7 @@
   background: linear-gradient(135deg, #e9c6ff, #b38bf3);
   color: white;
 
-  font-size: 1.5rem;
+  font-size: var(--text-24);
   font-weight: 700;
 }
 
@@ -71,7 +71,7 @@
   border-radius: var(--radius-pill);
 
   color: var(--theme-accent, #8b6bb3);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   font-weight: 600;
 }
 
@@ -111,7 +111,7 @@
 .profile-help {
   margin: -4px 0 var(--space-4);
   color: var(--theme-muted, #777184);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
 }
 
 .profile-form button {

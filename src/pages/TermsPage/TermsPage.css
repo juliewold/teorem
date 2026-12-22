@@ -8,7 +8,7 @@
 }
 .terms-section h2 {
   margin: 0 0 var(--space-10);
-  font-size: 1.2rem;
+  font-size: var(--text-20);
 }
 .terms-section p {
   line-height: 1.6;

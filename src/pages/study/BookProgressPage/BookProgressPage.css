@@ -44,7 +44,7 @@
   border-radius: var(--radius-10);
   padding: var(--space-10) 0;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   font-weight: 700;
   transition: 0.2s;
 }

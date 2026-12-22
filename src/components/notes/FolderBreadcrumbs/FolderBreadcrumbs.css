@@ -1,6 +1,6 @@
 .folder-breadcrumbs {
   margin: 0 0 var(--space-6);
-  font-size: 0.92rem;
+  font-size: var(--text-15);
 }
 .folder-breadcrumbs ol {
   display: flex;

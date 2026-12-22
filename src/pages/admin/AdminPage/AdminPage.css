@@ -6,7 +6,7 @@
 .page-label {
   margin: 0 0 var(--space-8);
   color: var(--app-accent-light);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -46,7 +46,7 @@
 
 .admin-card h2 {
   margin: 0 0 var(--space-12);
-  font-size: 1.35rem;
+  font-size: var(--text-20);
 }
 
 .admin-card p {

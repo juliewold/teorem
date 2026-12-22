@@ -6,7 +6,7 @@
 .page-label {
   margin: 0 0 var(--space-8);
   color: var(--app-accent-light);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -34,7 +34,7 @@
 
 .settings-card h2 {
   margin: 0 0 1.25rem;
-  font-size: 1.35rem;
+  font-size: var(--text-20);
 }
 
 .setting-row {
@@ -46,7 +46,7 @@
 
 .setting-row h3 {
   margin: 0 0 var(--space-6);
-  font-size: 1.05rem;
+  font-size: var(--text-16);
 }
 
 .setting-row p {

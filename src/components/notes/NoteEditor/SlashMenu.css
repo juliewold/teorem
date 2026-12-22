@@ -40,14 +40,14 @@
 }
 .slash-menu-title {
   color: #27242d;
-  font-size: 0.95rem;
+  font-size: var(--text-15);
   font-weight: 600;
 }
 .slash-menu-description {
   margin-top: var(--space-2);
   overflow: hidden;
   color: #8a8494;
-  font-size: 0.82rem;
+  font-size: var(--text-13);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

@@ -6,23 +6,23 @@
   border-block: 1px solid var(--app-border);
 }
 .subtopic-page .subtopic-sections-nav > span,
-.subtopic-page .subtopic-concept-links > span { color: var(--app-muted); font-size: .8rem; }
+.subtopic-page .subtopic-concept-links > span { color: var(--app-muted); font-size: var(--text-13); }
 .subtopic-page .subtopic-sections-nav ul,
 .subtopic-page .subtopic-concept-links ul { display: flex; flex-wrap: wrap; gap: var(--space-6) 20px; list-style: none; padding: 0; margin: var(--space-4) 0 0; }
 .subtopic-page .subtopic-sections-nav ul { gap: var(--space-8); margin-top: var(--space-8); }
-.subtopic-page .subtopic-sections-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: var(--space-4) var(--space-12); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: var(--app-text); text-decoration: none; font-size: .92rem; font-weight: 600; }
+.subtopic-page .subtopic-sections-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: var(--space-4) var(--space-12); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: var(--app-text); text-decoration: none; font-size: var(--text-15); font-weight: 600; }
 .subtopic-page .subtopic-sections-nav a:hover { color: var(--app-accent); text-decoration: underline; }
 .subtopic-page .subtopic-sections-nav a:hover { border-color: var(--app-accent); }
 .subtopic-page .subtopic-sections-nav + .subtopic-content-section { margin-top: 20px; }
 .subtopic-page .subtopic-content-section { margin-top: var(--space-32); scroll-margin-top: 96px; }
 .subtopic-page .subtopic-section-heading { display: flex; align-items: baseline; gap: var(--space-10); margin-bottom: var(--space-14); }
-.subtopic-page .subtopic-section-heading h2 { margin: 0; font-size: 1.3rem; line-height: 1.4; color: inherit; }
-.subtopic-page .subtopic-section-heading > span { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 24px; padding-inline: var(--space-6); border: 1px solid var(--app-border); border-radius: var(--radius-pill); background: var(--app-surface); color: var(--app-muted); font-size: .75rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.subtopic-page .subtopic-section-heading h2 { margin: 0; font-size: var(--text-20); line-height: 1.4; color: inherit; }
+.subtopic-page .subtopic-section-heading > span { display: inline-flex; justify-content: center; align-items: center; min-width: 24px; height: 24px; padding-inline: var(--space-6); border: 1px solid var(--app-border); border-radius: var(--radius-pill); background: var(--app-surface); color: var(--app-muted); font-size: var(--text-12); line-height: 1; font-variant-numeric: tabular-nums; }
 .subtopic-page .subtopic-concept-links { margin-top: var(--space-12); }
-.subtopic-page .subtopic-concept-links a { color: var(--app-muted); font-size: .88rem; text-decoration: none; }
+.subtopic-page .subtopic-concept-links a { color: var(--app-muted); font-size: var(--text-14); text-decoration: none; }
 .subtopic-page .subtopic-concept-links a:hover { color: var(--app-accent); text-decoration: underline; }
 .subtopic-page .subtopic-sources { padding-top: var(--space-24); border-top: 1px solid var(--app-border); }
 @media (max-width: 700px){.subtopic-page .subtopic-sections-nav ul { gap: var(--space-8); }
 .subtopic-page .subtopic-content-section { margin-top: var(--space-24); scroll-margin-top: 80px; }
-.subtopic-page .subtopic-section-heading h2 { font-size: 1.15rem; }
+.subtopic-page .subtopic-section-heading h2 { font-size: var(--text-18); }
 }

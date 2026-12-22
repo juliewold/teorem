@@ -34,14 +34,14 @@
   margin: 0 0 var(--space-4);
 
   color: #6b7280;
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   font-weight: 700;
 }
 .semester-subject-item h3 {
   margin: 0;
 
   color: #1f2937;
-  font-size: 0.98rem;
+  font-size: var(--text-16);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -101,10 +101,10 @@
 }
 @media (max-width: 600px){
 .semester-subject-code {
-    font-size: 0.72rem;
+    font-size: var(--text-12);
   }
 .semester-subject-item h3 {
-    font-size: 0.84rem;
+    font-size: var(--text-13);
   }
 .semester-subject-item {
     padding: var(--space-4) 0;

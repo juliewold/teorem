@@ -10,5 +10,5 @@
 .folder-drag-handle:active { cursor: grabbing; }
 .folder-drag-handle:focus-visible, .is-drop-target { outline: 2px solid var(--app-accent); outline-offset: 2px; border-radius: var(--radius-16); }
 .folder-drag-handle:disabled { cursor: wait; opacity: .5; }
-.folder-order-status { color: var(--app-muted); font-size: .85rem; }
+.folder-order-status { color: var(--app-muted); font-size: var(--text-14); }
 .folder-order-status:empty { display: none; }

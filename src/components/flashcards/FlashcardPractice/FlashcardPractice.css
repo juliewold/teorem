@@ -95,7 +95,7 @@
 
   color: var(--app-accent-bright);
 
-  font-size: 0.88rem;
+  font-size: var(--text-14);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -136,7 +136,7 @@
   }
 
   .flashcard-practice-progress {
-    font-size: 0.9rem;
+    font-size: var(--text-14);
   }
 
   .flashcard-progress-track {
@@ -157,11 +157,11 @@
   .flashcard-label {
     margin-bottom: var(--space-16);
 
-    font-size: 0.8rem;
+    font-size: var(--text-13);
   }
 
   .flashcard-practice-card h2 {
-    font-size: 1.4rem;
+    font-size: var(--text-24);
     line-height: 1.4;
   }
 }
@@ -198,12 +198,12 @@
 }
 .flashcard-feedback-title {
   font-weight: 700;
-  font-size: 1rem;
+  font-size: var(--text-16);
 }
 /* Worked solution inside the feedback box. Line breaks from the admin editor are kept. */
 .flashcard-feedback-explanation {
   margin-top: var(--space-10);
-  font-size: 0.95rem;
+  font-size: var(--text-15);
   line-height: 1.6;
   white-space: pre-line;
   overflow-x: auto;
@@ -216,7 +216,7 @@
   background: var(--app-surface);
   border: 1px solid var(--app-border);
   text-align: left;
-  font-size: 0.95rem;
+  font-size: var(--text-15);
   line-height: 1.6;
   white-space: pre-line;
   overflow-x: auto;
@@ -235,7 +235,7 @@
   min-height: 52px;
   padding: var(--space-12) var(--space-14);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: var(--text-15);
   line-height: 1.4;
   text-align: left;
   border-radius: var(--radius-10);
@@ -247,7 +247,7 @@
 }
 /* Question or answer that contains code. Same size as the heading, but it may hold a code block. */
 .flashcard-card-title {
-  font-size: 1.35rem;
+  font-size: var(--text-20);
   font-weight: 600;
   line-height: 1.35;
   margin: 0;
@@ -256,7 +256,7 @@
 .flashcard-choice-code {
   margin: 0;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 0.82rem;
+  font-size: var(--text-13);
   line-height: 1.45;
   white-space: pre;
   overflow-x: auto;
@@ -292,8 +292,8 @@
   border-radius: var(--radius-10);
   border: 2px solid transparent;
   font: inherit;
-  font-size: 0.95rem;
-  font-weight: 650;
+  font-size: var(--text-15);
+  font-weight: 600;
   cursor: pointer;
 }
 .flashcard-rating-button:disabled {
@@ -400,7 +400,7 @@ main.flashcard-practice-page {
 }
 .flashcard-practice-screen .flashcard-end-practice {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: var(--text-15);
   white-space: nowrap;
 }
 .flashcard-practice-screen .flashcard-end-practice:hover {
@@ -411,7 +411,7 @@ main.flashcard-practice-page {
   margin: 0;
   overflow: hidden;
   color: var(--app-text-strong);
-  font-size: 1rem;
+  font-size: var(--text-16);
   font-weight: 700;
   line-height: 1.3;
   text-align: center;
@@ -426,7 +426,7 @@ main.flashcard-practice-page {
 }
 .flashcard-practice-progress {
   color: var(--app-muted-neutral);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -514,7 +514,7 @@ main.flashcard-practice-page {
 .flashcard-practice-screen .flashcard-practice-card .flashcard-label {
   margin: 0 0 var(--space-8);
   color: var(--app-muted-neutral);
-  font-size: 0.75rem;
+  font-size: var(--text-12);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -522,7 +522,7 @@ main.flashcard-practice-page {
 .flashcard-practice-screen .flashcard-practice-card h3 {
   margin: 0;
   color: var(--app-muted-neutral);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   font-weight: 600;
   line-height: 1.3;
 }
@@ -702,7 +702,7 @@ main.flashcard-practice-page {
   min-width: 0;
   min-height: 48px;
   padding: var(--space-10) var(--space-12);
-  font-size: 17px;
+  font-size: var(--text-18);
   line-height: 1.4;
   border-radius: var(--radius-10);
   overflow-wrap: anywhere;
@@ -711,22 +711,22 @@ main.flashcard-practice-page {
   margin-top: var(--space-12);
   padding: var(--space-10) var(--space-12);
   border-radius: var(--radius-10);
-  font-size: 17px;
+  font-size: var(--text-18);
 }
 .flashcard-practice-screen .flashcard-feedback-title {
-  font-size: 17px;
+  font-size: var(--text-18);
   font-weight: 600;
 }
 .flashcard-practice-screen .flashcard-explanation {
   margin-top: var(--space-12);
   padding: var(--space-10) var(--space-12);
   border-radius: var(--radius-10);
-  font-size: 16px;
+  font-size: var(--text-16);
 }
 /* Worked solutions under the answer, in the feedback box and in the drill result. */
 .flashcard-practice-screen .flashcard-feedback-explanation,
 .flashcard-practice-screen .flashcard-explanation-text {
-  font-size: 16px;
+  font-size: var(--text-16);
 }
 /* Fixed control area: the three ratings on top, then the answer action and next. */
 .flashcard-practice-screen .flashcard-practice-controls {
@@ -745,7 +745,7 @@ main.flashcard-practice-page {
   min-height: 44px;
   padding: var(--space-8) var(--space-10);
   border-radius: var(--radius-10);
-  font-size: 0.95rem;
+  font-size: var(--text-15);
 }
 /* Same three columns as the ratings, so Next sits under «Kan godt» on every card. */
 .flashcard-practice-actions {
@@ -759,8 +759,8 @@ main.flashcard-practice-page {
   min-height: 44px;
   padding: 0 var(--space-12);
   border-radius: var(--radius-10);
-  font-size: 0.95rem;
-  font-weight: 650;
+  font-size: var(--text-15);
+  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -791,10 +791,10 @@ main.flashcard-practice-page {
   }
 .flashcard-practice-screen .flashcard-practice-actions > button {
     padding: 0 var(--space-8);
-    font-size: 0.875rem;
+    font-size: var(--text-14);
   }
 .flashcard-practice-screen .flashcard-practice-rating .flashcard-rating-button {
-    font-size: 0.875rem;
+    font-size: var(--text-14);
     padding: var(--space-6) var(--space-4);
   }
 }
@@ -812,20 +812,20 @@ main.flashcard-practice-page {
 .flashcard-practice-screen .flashcard-choice {
     min-height: 44px;
     padding: var(--space-8) var(--space-12);
-    font-size: 16px;
+    font-size: var(--text-16);
   }
 .flashcard-practice-screen .flashcard-feedback {
     margin-top: var(--space-10);
     padding: var(--space-8) var(--space-12);
-    font-size: 15px;
+    font-size: var(--text-15);
   }
 .flashcard-practice-screen .flashcard-feedback-title {
-    font-size: 15px;
+    font-size: var(--text-15);
   }
 .flashcard-practice-screen .flashcard-explanation,
   .flashcard-practice-screen .flashcard-feedback-explanation,
   .flashcard-practice-screen .flashcard-explanation-text {
-    font-size: 15px;
+    font-size: var(--text-15);
   }
 }
 

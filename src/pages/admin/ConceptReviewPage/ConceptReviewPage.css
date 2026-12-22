@@ -3,7 +3,7 @@
 .concept-review-filters :is(input,select){ padding: var(--space-8); font: inherit; max-width: 100%; }
 .concept-review-item { border-top: 1px solid var(--app-border); padding-block: var(--space-14); }
 .concept-review-item summary { cursor: pointer; font-weight: 600; }
-.concept-review-item h2 { margin-top: var(--space-24); font-size: 1.15rem; }
+.concept-review-item h2 { margin-top: var(--space-24); font-size: var(--text-18); }
 .concept-review-missing { display: inline-block; padding: var(--space-2) var(--space-8); border: 1px solid var(--app-border); border-radius: var(--radius-6); color: var(--app-accent); background: var(--app-surface); font-size: .85em; }
 .concept-review-actions { border-top: 1px solid var(--app-border); margin-top: var(--space-24); }
 .concept-review-actions label { display: grid; gap: var(--space-6); margin-block: var(--space-12); }

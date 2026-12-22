@@ -25,7 +25,7 @@
   margin: var(--space-4) 0 1.25rem;
 
   color: var(--app-muted-neutral);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .pdf-learning-panel {

@@ -7,7 +7,7 @@
   row-gap: var(--space-4);
   margin: 0;
   padding: 0;
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 .lecture-topic-progress .resource-completed {
   min-height: 32px;
@@ -34,7 +34,7 @@
   border: 0;
   background: transparent;
   color: var(--rating-color, var(--rating-empty));
-  font-size: 1.25rem;
+  font-size: var(--text-20);
 }
 .lecture-topic-progress [aria-disabled="true"] {
   cursor: wait;

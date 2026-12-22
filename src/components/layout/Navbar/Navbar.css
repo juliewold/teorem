@@ -2,29 +2,29 @@
 /* Page content fills the first screen, so the footer sits below the fold and only shows when scrolling. */
 .app-page { min-height: calc(100dvh - 76px); }
 .app-workspace:focus { outline: none; }
-.app-brand { display: flex; align-items: center; gap: var(--space-10); margin: 0 var(--space-8) var(--space-32); color: var(--app-text); text-decoration: none; font-size: 1rem; font-weight: 750; letter-spacing: -.03em; }
+.app-brand { display: flex; align-items: center; gap: var(--space-10); margin: 0 var(--space-8) var(--space-32); color: var(--app-text); text-decoration: none; font-size: var(--text-16); font-weight: 700; letter-spacing: -.03em; }
 .app-brand-mark { display: grid; place-items: center; width: 35px; height: 35px; flex-shrink: 0; color: white; background: linear-gradient(135deg,#d8b4ef,#9870df); border-radius: var(--radius-12); }
 .sidebar-main { display: grid; gap: var(--space-4); }
-.app-sidebar-link { display: flex; align-items: center; gap: var(--space-12); min-height: 42px; padding: var(--space-10) var(--space-12); border-radius: var(--radius-10); color: var(--app-muted); text-decoration: none; font-size: .85rem; font-weight: 550; }
+.app-sidebar-link { display: flex; align-items: center; gap: var(--space-12); min-height: 42px; padding: var(--space-10) var(--space-12); border-radius: var(--radius-10); color: var(--app-muted); text-decoration: none; font-size: var(--text-14); font-weight: 500; }
 .app-sidebar-link:hover { background: var(--app-soft); color: var(--app-accent); }
 .app-sidebar-link.active { background: var(--app-soft); color: var(--app-accent); font-weight: 700; }
 .app-sidebar-link svg { flex-shrink: 0; }
 .sidebar-subjects { border-top: 1px solid var(--app-border); margin-top: var(--space-24); padding-top: 20px; }
 .sidebar-section-title { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--space-12) var(--space-8); }
-.sidebar-section-title h2 { margin: 0; color: var(--app-muted); font-size: .73rem; text-transform: uppercase; letter-spacing: .09em; }
-.sidebar-section-title a { color: var(--app-muted); text-decoration: none; font-size: 1.2rem; padding: var(--space-2) var(--space-6); }
+.sidebar-section-title h2 { margin: 0; color: var(--app-muted); font-size: var(--text-12); text-transform: uppercase; letter-spacing: .09em; }
+.sidebar-section-title a { color: var(--app-muted); text-decoration: none; font-size: var(--text-20); padding: var(--space-2) var(--space-6); }
 .sidebar-subject { gap: var(--space-12); padding-block: var(--space-10); }
 .sidebar-subject > span:last-child { min-width: 0; }
-.sidebar-subject strong { display: block; color: var(--app-text); font-size: .76rem; }
-.sidebar-subject small { display: block; margin-top: var(--space-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .71rem; font-weight: 400; }
+.sidebar-subject strong { display: block; color: var(--app-text); font-size: var(--text-12); }
+.sidebar-subject small { display: block; margin-top: var(--space-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-12); font-weight: 400; }
 .sidebar-subject .semester-subject-indicator { flex: 0 0 4px; height: 25px; }
-.sidebar-hint { display: block; padding: var(--space-8) var(--space-12); font-size: .8rem; line-height: 1.6; color: var(--app-muted); }
+.sidebar-hint { display: block; padding: var(--space-8) var(--space-12); font-size: var(--text-13); line-height: 1.6; color: var(--app-muted); }
 .sidebar-sections { margin-top: 20px; padding-top: var(--space-12); border-top: 1px solid var(--app-border); }
-.sidebar-sections summary { display: flex; align-items: center; justify-content: space-between; padding: var(--space-12); cursor: pointer; font-size: .82rem; font-weight: 650; color: var(--app-muted); list-style: none; }
+.sidebar-sections summary { display: flex; align-items: center; justify-content: space-between; padding: var(--space-12); cursor: pointer; font-size: var(--text-13); font-weight: 600; color: var(--app-muted); list-style: none; }
 .sidebar-sections summary::-webkit-details-marker, .app-account summary::-webkit-details-marker { display: none; }
 .sidebar-sections details[open] summary svg { transform: rotate(180deg); }
-.sidebar-sections .app-sidebar-link { padding-left: var(--space-24); font-size: .8rem; }
-.sidebar-footer { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-24) var(--space-12) 0; color: var(--app-muted); font-size: .7rem; }
+.sidebar-sections .app-sidebar-link { padding-left: var(--space-24); font-size: var(--text-13); }
+.sidebar-footer { display: flex; align-items: center; gap: var(--space-8); margin: var(--space-24) var(--space-12) 0; color: var(--app-muted); font-size: var(--text-12); }
 .app-topbar { position: sticky; top: 0; z-index: var(--layer-topbar); background: var(--app-surface); border-bottom: 1px solid var(--app-border); }
 .app-topbar-inner { display: flex; align-items: center; gap: var(--space-16); min-height: 76px; }
 .app-search { position: relative; flex: 1; max-width: 560px; }
@@ -32,14 +32,14 @@
 .app-icon-button { display: grid; place-items: center; flex-shrink: 0; width: 40px; height: 40px; border: 0; border-radius: var(--radius-10); background: transparent; color: var(--app-muted); cursor: pointer; }
 .app-icon-button:hover { background: var(--app-soft); color: var(--app-accent); }
 .app-account { position: relative; }
-.app-account summary { display: flex; align-items: center; gap: var(--space-10); cursor: pointer; list-style: none; color: var(--app-text); font-size: .82rem; font-weight: 650; }
+.app-account summary { display: flex; align-items: center; gap: var(--space-10); cursor: pointer; list-style: none; color: var(--app-text); font-size: var(--text-13); font-weight: 600; }
 .app-avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--app-soft); color: var(--app-accent); }
 .account-name { max-width: 140px; overflow: hidden; text-overflow: ellipsis; }
 .app-account-menu { position: absolute; top: calc(100% + 18px); right: 0; width: 240px; padding: var(--space-8); border: 1px solid var(--app-border); border-radius: var(--radius-16); background: var(--app-surface); box-shadow: var(--app-shadow-raised); }
-.app-account-menu p { margin: var(--space-6) var(--space-10) var(--space-10); color: var(--app-muted); font-size: .75rem; overflow-wrap: anywhere; }
-.app-account-menu a, .app-account-menu button { display: block; width: 100%; padding: var(--space-10); border: 0; background: transparent; color: var(--app-text); text-decoration: none; text-align: left; font: inherit; font-size: .85rem; border-radius: var(--radius-8); cursor: pointer; }
+.app-account-menu p { margin: var(--space-6) var(--space-10) var(--space-10); color: var(--app-muted); font-size: var(--text-12); overflow-wrap: anywhere; }
+.app-account-menu a, .app-account-menu button { display: block; width: 100%; padding: var(--space-10); border: 0; background: transparent; color: var(--app-text); text-decoration: none; text-align: left; font: inherit; font-size: var(--text-14); border-radius: var(--radius-8); cursor: pointer; }
 .app-account-menu :is(a,button):hover { background: var(--app-soft); }
-.app-login { color: var(--app-accent); font-weight: 650; font-size: .85rem; white-space: nowrap; }
+.app-login { color: var(--app-accent); font-weight: 600; font-size: var(--text-14); white-space: nowrap; }
 .app-nav-drawer { margin: 0; padding: 0; width: min(310px, 90vw); height: 100dvh; max-height: 100dvh; border: 0; background: var(--app-surface); color: var(--app-text); }
 .app-nav-drawer::backdrop { background: #17102466; backdrop-filter: blur(3px); }
 .app-drawer-content { padding: var(--space-24) var(--space-16); min-height: 100%; }
@@ -63,7 +63,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--app-text);
-  font-size: .875rem;
+  font-size: var(--text-14);
   font-weight: 600;
   text-decoration: none;
 }

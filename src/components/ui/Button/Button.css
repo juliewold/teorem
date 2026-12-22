@@ -20,7 +20,7 @@
   min-height: 36px;
   padding: var(--space-6) var(--space-12);
   border-radius: var(--radius-10);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 .ui-button.is-primary {
   background: var(--app-action);

@@ -12,7 +12,7 @@
 }
 .exam-notes-title {
   margin: 0;
-  font-size: 1.3rem;
+  font-size: var(--text-20);
 }
 .exam-notes-actions {
   display: flex;
@@ -35,7 +35,7 @@
 }
 .exam-notes-missing h3 {
   margin: 0;
-  font-size: 1.1rem;
+  font-size: var(--text-18);
   color: var(--theme-text, #201a39);
 }
 .exam-notes-picker {
@@ -54,7 +54,7 @@
 }
 .exam-notes-picker-header h3 {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: var(--text-16);
 }
 .exam-notes-search {
   display: flex;
@@ -108,7 +108,7 @@
 }
 .exam-notes-picker-meta {
   color: var(--theme-muted, #6b6486);
-  font-size: 0.82rem;
+  font-size: var(--text-13);
 }
 .exam-notes-picker-empty {
   padding: var(--space-10) var(--space-12);

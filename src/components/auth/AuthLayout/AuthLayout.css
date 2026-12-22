@@ -23,7 +23,7 @@
 
 .auth-card h1 {
   margin: 0 0 var(--space-32);
-  font-size: 2rem;
+  font-size: var(--text-32);
 }
 
 /* The forms inside the layout. */
@@ -74,7 +74,7 @@
 .forgot-password-link {
   align-self: flex-end;
   color: var(--theme-accent, #8b6bb3);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 600;
   text-decoration: none;
 }
@@ -88,7 +88,7 @@
 }
 .auth-hints p {
   margin: var(--space-2) 0;
-  font-size: 0.85rem;
+  font-size: var(--text-14);
 }
 .auth-hint {
   color: inherit;

@@ -13,7 +13,7 @@
 .personal-subject-card > .subject-card.subject-card-unavailable > .subject-card-lock { right: 3.125rem; }
 .personal-subject-card .admin-subject-link { padding-right: var(--space-32); }
 .personal-subject-progress { min-height: 2.85rem; margin-top: auto; padding-top: var(--space-14); }
-.personal-subject-progress span { display: flex; justify-content: space-between; gap: var(--space-8); font-size: .85rem; }
+.personal-subject-progress span { display: flex; justify-content: space-between; gap: var(--space-8); font-size: var(--text-14); }
 .personal-subject-progress progress { display: block; width: 100%; height: .45rem; margin-top: var(--space-8); accent-color: var(--app-accent); }
 .personal-subject-menu { position: absolute; top: .75rem; right: .75rem; }
 .personal-subject-menu[open] { z-index: 2; }
@@ -30,11 +30,11 @@
 }
 .personal-subject-menu :is(a,button){
   display: block; width: 100%; padding: var(--space-8) var(--space-10); border: 0; border-radius: var(--radius-6);
-  color: inherit; text-decoration: none; text-align: left; font: inherit; font-size: .875rem;
+  color: inherit; text-decoration: none; text-align: left; font: inherit; font-size: var(--text-14);
   background: transparent; cursor: pointer;
 }
 .personal-subject-menu :is(a,button):hover{ background: var(--app-soft); }
-.personal-subject-menu p { margin: var(--space-6); font-size: .875rem; }
+.personal-subject-menu p { margin: var(--space-6); font-size: var(--text-14); }
 .personal-home-empty, .recent-learning {
   padding: 1.25rem; border: 1px solid var(--app-border-strong);
   border-radius: var(--radius-16); background: var(--app-surface);
@@ -44,9 +44,9 @@
 .recent-learning p { margin: var(--space-6) 0; }
 /* Compact «Fortsett der du slapp» strip. */
 .recent-learning { gap: var(--space-12) var(--space-16); margin-bottom: var(--space-24); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); }
-.recent-learning h2 { font-size: .95rem; font-weight: 600; color: var(--theme-muted, #655c73); }
-.recent-learning p { margin: var(--space-2) 0 0; font-size: .875rem; }
-.recent-learning strong { display: block; font-size: 1rem; }
+.recent-learning h2 { font-size: var(--text-15); font-weight: 600; color: var(--theme-muted, #655c73); }
+.recent-learning p { margin: var(--space-2) 0 0; font-size: var(--text-14); }
+.recent-learning strong { display: block; font-size: var(--text-16); }
 /* Subject cards: lower, flat, subject-coloured icon without tile, thin border, subject-coloured progress. */
 .personal-subject-card > .subject-card,
 [data-theme="dark"] .personal-subject-card > .subject-card {

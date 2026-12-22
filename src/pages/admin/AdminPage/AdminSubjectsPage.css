@@ -1,7 +1,7 @@
 .admin-deploy-notice {
   margin: 0;
   color: var(--theme-muted);
-  font-size: .875rem;
+  font-size: var(--text-14);
 }
 .admin-deploy-notice a { color: inherit; }
 .admin-subject-grid {
@@ -62,7 +62,7 @@
 .admin-subject-feedback {
   min-height: 2lh;
   margin: 0;
-  font-size: .85rem;
+  font-size: var(--text-14);
   color: var(--theme-muted);
 }
 .admin-subject-feedback[role="alert"] { color: var(--theme-danger-text, #a52a2a); }
