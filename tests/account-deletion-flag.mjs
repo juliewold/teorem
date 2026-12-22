@@ -40,7 +40,7 @@ for (const value of [undefined, 'false', '', 'TRUE', '1', 'true']) {
  await page.evaluate();
  const html = renderToStaticMarkup(React.createElement(page.namespace.SettingsPage));
  assert.equal(html.includes('account-deletion'), value === 'true');
- assert.equal(html.includes('delete-account-button'), value === 'true');
+ assert.equal(html.includes('delete-account-title'), value === 'true');
  assert.ok(html.includes('Innstillinger') && html.includes('Gå til profil'));
  console.log(`PASS: ${String(value)} renders deletion section only when exactly true`);
 }

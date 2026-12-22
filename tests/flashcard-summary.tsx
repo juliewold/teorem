@@ -172,7 +172,7 @@ const summaryOf = (container: HTMLElement): Summary | null => {
     count: section.querySelector(".flashcard-summary-count")?.textContent ?? "",
     figures,
     note: section.querySelector(".flashcard-summary-note")?.textContent ?? null,
-    repeat: section.querySelector(".flashcard-primary-button")?.textContent?.trim() ?? null,
+    repeat: section.querySelector(".ui-button.is-primary")?.textContent?.trim() ?? null,
     exitVisible: container.querySelector(".flashcard-end-practice") !== null,
   };
 };

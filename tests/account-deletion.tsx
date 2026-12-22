@@ -35,21 +35,21 @@ const render = (role: "admin" | "user", signedIn = true) => {
 try {
  check(import.meta.env.VITE_ACCOUNT_DELETION_ENABLED === "true", "UI interaction suite requires the isolated enabled build");
  render("user", false);
- check(!document.querySelector(".delete-account-button"), "Anonymous users are asked to log in");
+ check(!document.querySelector(".account-deletion .is-danger"), "Anonymous users are asked to log in");
  for (const role of ["user", "admin"] as const) {
   render(role);
-  check(!!document.querySelector(".delete-account-button"), `${role} can start self-deletion`);
+  check(!!document.querySelector(".account-deletion .is-danger"), `${role} can start self-deletion`);
  }
  render("user");
- (document.querySelector(".delete-account-button") as HTMLButtonElement).click();
+ (document.querySelector(".account-deletion .is-danger") as HTMLButtonElement).click();
  await until(() => document.querySelector("#delete-confirmation"));
  check((document.querySelector("button[type=submit]") as HTMLButtonElement).disabled, "Deletion requires confirmation and password");
  input("delete-confirmation", "SLETT"); input("delete-password", "synthetic-password");
  await until(() => !(document.querySelector("button[type=submit]") as HTMLButtonElement).disabled);
- (document.querySelector(".account-deletion-actions button[type=button]") as HTMLButtonElement).click();
+ (document.querySelector(".account-deletion-actions .is-quiet") as HTMLButtonElement).click();
  await until(() => !document.querySelector("#delete-password"));
  check(calls === 0, "Cancel makes no deletion request and removes the password input");
- (document.querySelector(".delete-account-button") as HTMLButtonElement).click();
+ (document.querySelector(".account-deletion .is-danger") as HTMLButtonElement).click();
  await until(() => document.querySelector("#delete-password"));
  check((document.querySelector("#delete-password") as HTMLInputElement).value === "", "Reopened confirmation has no retained password");
  input("delete-confirmation", "SLETT"); input("delete-password", "synthetic-password");
