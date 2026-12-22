@@ -45,6 +45,7 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 | Fag, navigasjon og forside | `subject-*.test.mjs`, `unknown-routes.test.mjs`, `global-search.test.mjs` | — |
 | Innhold og publisering | `content-publishing.test.mjs`, `course-content-*.test.mjs`, `topic-introduction-*.test.mjs`, `pensumgjennomgang-structure.test.mjs` | `topic-learning.html`, `curriculum-workspace.html` |
 | Innlogging, konto og lagring | `auth-messages.test.mjs`, `google-sign-in-*.test.mjs`, `oauth-error-redirect.test.mjs`, `register-validation.test.mjs`, `account-*.test.mjs` | `account-deletion.html`, `private-storage.html` |
+| Sikkerhetskopiering | — | `test_teorem_backup.py` (kjøres med Python) |
 | Tilgang i databasen | `tests/security/` (SQL og Python) | — |
 | Design og tema | `theme-light-regression.mjs` (CI) | `dark-surfaces.html`, `theme-consistency.html`, `app-layout.html` |
 
