@@ -30,7 +30,7 @@ supabase.storage.from=((bucket: string)=>({
   remove:async()=>({data:[],error:null}),
   createSignedUrl:async()=>{signatures++;return {data:loggedIn?{signedUrl:bucket==='note-images'?png:pdf}:null,error:loggedIn?null:{message:'denied'}};},
 })) as typeof supabase.storage.from;
-// No real Data API or LLM calls. Only synthetic rows, never production content.
+// No real Data API calls. Only synthetic rows, never production content.
 window.fetch=async(input)=>{
  const table=new URL(String(input)).pathname.split('/').at(-1);
  if(table==='pdfs')return Response.json([{id:'pdf',subject_id:'tma4412',title:'Private PDF',file_path:'shared/test.pdf',summary_note_id:null}]);

@@ -127,7 +127,7 @@ test('failed note reads are not cached', async () => {
   assert.equal(reads, 2);
 });
 
-test('real CRUD events refresh structural changes but autosave and AI content do not reload lists', async () => {
+test('real CRUD events refresh structural changes but content autosave does not reload lists', async () => {
   const previousWindow = globalThis.window;
   globalThis.window = new EventTarget();
   let loads = 0, searchInvalidations = 0;

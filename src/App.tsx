@@ -58,7 +58,6 @@ import { PrivacyPage } from "./pages/PrivacyPage/PrivacyPage";
 import { Footer } from "./components/layout/Footer/Footer";
 import { NotFoundPage } from "./pages/NotFoundPage/NotFoundPage";
 import { TermsPage } from "./pages/TermsPage/TermsPage";
-import { KnowledgeBasePage } from "./pages/admin/AdminPage/KnowledgeBasePage";
 import { AdminPage } from "./pages/admin/AdminPage/AdminPage";
 import { AdminRoute } from "./components/auth/AdminRoute/AdminRoute";
 import { AdminPdfsPage } from "./pages/admin/AdminPdfsPage/AdminPdfsPage";
@@ -128,7 +127,6 @@ function App() {
       <Routes>
         <Route path="/admin/fag/:subjectId" element={<AdminRoute><AdminSubjectFeaturesPage /></AdminRoute>} />
         <Route path="/admin/fag" element={<AdminRoute><AdminSubjectsPage /></AdminRoute>} />
-        <Route path="/admin/kunnskapsbase" element={<AdminRoute><KnowledgeBasePage /></AdminRoute>} />
         <Route
           path="/logg-inn"
           element={

@@ -23,14 +23,19 @@ progress into one workspace.
 | Subject content | `src/subjects/` | Course settings, lectures, lessons, flashcards, exams and practice, one folder per course |
 | Shared reference data | `src/data/` | Programming reference, concepts, note simulations and example graphs |
 | Documentation | `docs/` | Standards, control reports, subject guide, and operations guides (see `docs/README.md`) |
-| Data and authentication | `database/`, `supabase/` | Supabase migrations, operational guides, and Edge Functions |
-| AI-assisted features | `backend/` | Django endpoints for supported note and concept workflows |
+| Data and authentication | `database/`, `supabase/` | Supabase migrations, operational guides, and the `delete-account` Edge Function |
 | Verification | `tests/` | Node tests, browser fixtures, and isolated SQL and Supabase tests |
 
 The note editor uses Tiptap and KaTeX. Supabase provides authentication,
 PostgreSQL, and Storage. The web application is deployed to GitHub Pages by
 the workflow in `.github/workflows/deploy.yml`. See the [SEO and publishing guide](docs/drift/seo.md)
 for public course pages and sitemap updates.
+
+Teorem runs on two services: GitHub Pages serves the static web application, and
+the browser talks directly to Supabase. Row Level Security in the database
+decides what each user can read and change. The only server code is the
+`delete-account` Edge Function. There is no separate application server and no
+external language model.
 
 ## Local development
 
@@ -58,11 +63,6 @@ npm run dev
 Open the root URL printed by Vite. Public landing pages have direct URLs. Application routes use hash URLs and the
 ordinary sign-in flow.
 
-The Django backend is needed for AI-assisted workflows. Its dependencies
-are in `backend/requirements.txt`. See the
-[backend authentication guide](backend/AI_AUTH.md) for configuration and
-local verification.
-
 ## Verification
 
 ```sh
@@ -70,17 +70,6 @@ npm test
 npm run build
 npm run lint
 ```
-
-For Django tests, install the backend dependencies in a Python virtual
-environment, then run:
-
-```sh
-cd backend
-DJANGO_DEBUG=1 python manage.py test config ai concepts
-```
-
-Set `DJANGO_DEBUG=1` in `backend/.env` for local development. Production settings
-are described in the [backend authentication guide](backend/AI_AUTH.md#production-settings).
 
 See the [test guide](tests/README.md) for browser fixtures and isolated
 database tests. `npm run preview` serves the production build locally.

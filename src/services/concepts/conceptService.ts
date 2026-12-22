@@ -101,7 +101,6 @@ export async function createConcept(
   type: ConceptType,
   shortDefinition: string,
   explanation?: string,
-  options: { preserveExisting?: boolean } = {},
 ): Promise<Concept> {
   const trimmedName = name.trim();
   const trimmedShortDefinition = shortDefinition.trim();
@@ -119,19 +118,6 @@ export async function createConcept(
   }
 
   if (existingConcept) {
-    if (options.preserveExisting) {
-      if (
-        normalizeConceptName(existingConcept.name) !==
-        normalizeConceptName(trimmedName)
-      ) {
-        throw new Error(
-          `Slug-kollisjon: "${trimmedName}" forsøkte å bruke slug "${slug}", ` +
-            `men den tilhører allerede "${existingConcept.name}".`,
-        );
-      }
-      return mapConceptRow(existingConcept as ConceptRow);
-    }
-
     const { data, error: updateError } = await supabase
       .from("concepts")
       .update({

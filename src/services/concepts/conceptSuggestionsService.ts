@@ -58,50 +58,6 @@ export async function getConceptSuggestionsByNote(
   return ((data ?? []) as ConceptSuggestionRow[]).map(mapConceptSuggestion);
 }
 
-export async function addConceptSuggestion(
-  noteId: string,
-  name: string,
-  type: ConceptType,
-  shortDefinition: string,
-  explanation: string,
-): Promise<void> {
-  const normalizedName = name.trim();
-
-  if (!normalizedName) {
-    return;
-  }
-
-  const { data: existingSuggestion, error: selectError } = await supabase
-    .from("concept_suggestions")
-    .select("id")
-    .eq("note_id", noteId)
-    .eq("name", normalizedName)
-    .maybeSingle();
-
-  if (selectError) {
-    throw selectError;
-  }
-
-  if (existingSuggestion) {
-    return;
-  }
-
-  const { error: insertError } = await supabase
-    .from("concept_suggestions")
-    .insert({
-      note_id: noteId,
-      name: normalizedName,
-      type,
-      short_definition: shortDefinition.trim(),
-      explanation: explanation.trim(),
-      status: "pending",
-    });
-
-  if (insertError) {
-    throw insertError;
-  }
-}
-
 export async function updateConceptSuggestionStatus(
   suggestionId: string,
   status: ConceptSuggestionStatus,
@@ -117,4 +73,3 @@ export async function updateConceptSuggestionStatus(
     throw error;
   }
 }
-

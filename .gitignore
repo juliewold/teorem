@@ -24,9 +24,7 @@ dist-ssr
 *.sw?
 .env
 
-# Python / Django
-backend/.venv/
-backend/db.sqlite3
+# Python
 __pycache__/
 *.py[cod]
 

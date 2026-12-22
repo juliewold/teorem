@@ -14,8 +14,9 @@ until database migrations are introduced.
 
 ## Concept suggestions
 
-Automatic concept extraction uses the `concept_suggestions` table to store
-concepts suggested from note content.
+The `concept_suggestions` table stores concepts suggested from note content.
+Teorem no longer creates suggestions. The existing rows are kept, and an
+administrator can still edit, approve or reject them from the note page.
 
 Each suggestion contains:
 
@@ -34,7 +35,7 @@ The `type` value is either:
 - `formula`
 - `method`
 
-The following columns were added for automatic concept extraction:
+The following columns were added later:
 
 ```sql
 alter table concept_suggestions
@@ -53,62 +54,17 @@ check (
 The columns are nullable so existing concept suggestions remain valid.
 
 
-## AI structure completion
+## Subject structure completion
 
-Apply `migrations/20261012_complete_subject_structure.sql` in Supabase **before**
-deploying the updated frontend. It adds one SECURITY INVOKER RPC and does not
-change existing tables, rows or RLS policies. Verify the deployed schema has the
-existing `topics`, `subtopics`, `notes`, `note_subtopics` columns/FKs and default
-IDs used by the REST services. The authenticated admin must already have the
-appropriate SELECT/INSERT/UPDATE rights through RLS; this migration does not
-grant those rights or bypass RLS. Do not weaken policies to make generation work.
+`migrations/20261012_complete_subject_structure.sql` added the SECURITY INVOKER
+function `complete_subject_structure`. It saves a plan of topics, subtopics and
+note placements in one transaction. The application no longer calls it: topics
+and subtopics are managed by hand on the admin page. The function stays in the
+database until a separate migration removes it. It runs under the caller's
+rights, so it cannot bypass RLS or the course content write lock.
 
-Django receives existing topic/subtopic IDs and names, plus all nonempty notes
-as context. Only notes with neither a primary subtopic nor a note_subtopics link
-are eligible for placement. Protected notes still provide content for completing
-missing academic structure. Folders are preserved and do not determine academic
-subtopic placement. Unknown IDs, wrong parents and omitted eligible notes reject
-the plan. The LLM is instructed to reuse semantically matching structure; exact
-normalized names are also reused deterministically at save time. Semantic
-synonym matching remains a model judgment.
-
-`complete_subject_structure` saves the plan in one PostgreSQL transaction. It
-serializes AI completions per subject, reuses current IDs/names, appends new rows
-without renaming/reordering old rows, and locks eligible notes before checking
-primary/manual links again. Notes placed during the AI request are skipped.
-New placements update notes.subtopic_id and insert note_subtopics together.
-Existing manual placements, including legacy inconsistencies, are left untouched.
-Repeated plans reuse the same structure. No rollback via destructive REST deletes
-is used. A database error rolls back the entire structure step. If a network
-response is lost, the outcome is unknown; the UI says so rather than claiming
-nothing was saved. There is no non-atomic fallback when the RPC is unavailable.
-
-The existing concept extraction/save step is separate. Its failure reports the
-confirmed structure result; it does not roll that result back. Concept generation
-continues to preserve existing content and manual links.
-
-Tests use a disposable local PostgreSQL schema, not the deployed Supabase schema.
-`tests/subject-structure.sql` validates reuse, retries, both note linkage fields,
-manual placements, RLS, scope checks and transaction rollback. The deployment
-migration has not been applied automatically to a live database.
-
-### Placement quality
-
-The structure call now proposes only the topic tree. Its noteIds are ignored.
-Before returning any plan, Django classifies each eligible note independently
-against the proposed paths and all existing paths, including existing subtopics
-omitted from the proposal. The server attaches the note ID; the classifier never
-chooses or copies one. Title and full cleaned content travel together; there is
-no excerpt truncation. HTML layout is removed while paragraph/headings, code,
-LaTeX attributes and image alternative text are retained.
-
-Each choice requires an exact source quote and a reason. An unknown/uncertain
-choice, evidence belonging to another note, or a truncated response rejects the
-request before any structure RPC. This guards identity and grounding, but a
-valid quote is not a proof of semantic correctness. The model still makes the
-academic judgment. The added calls cost time proportional to eligible notes.
-Existing protected placements are not reclassified or changed, and the database
-transaction/permission behavior is unchanged.
+`tests/subject-structure.sql` validates the function against a disposable local
+PostgreSQL database.
 
 ## Flashcard source notes
 
@@ -117,12 +73,6 @@ note-generated flashcard saving. It adds nullable `flashcards.note_id` with a
 foreign key and index. Existing rows are not backfilled or reclassified; deleting
 a note preserves its cards and clears their source reference. Existing RLS is
 unchanged. This migration is not automatically applied to the live database.
-
-Generation uses the full note content (including LaTeX) before a separate call
-classifies the resulting cards against all subject topic/subtopic paths. Existing
-note placements do not enter either prompt. Users can correct the proposed path
-in the preview; uncertain classifications require a choice before saving. Source
-quotes and duplicate checks are safeguards, not proof of academic correctness.
 
 ## Folder order and colors
 

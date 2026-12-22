@@ -31,7 +31,6 @@ import {
 } from "../../../services/notes/noteSubtopicsService";
 
 import { autoLinkConceptsToSubtopic } from "../../../services/concepts/conceptAutoLinkService";
-import { createConceptSuggestionsForNote } from "../../../services/concepts/conceptExtractionService";
 
 import {
   type ConceptSuggestion,
@@ -113,7 +112,6 @@ export const EditableNote = ({
     subtopicIds: note.subtopicId ? [note.subtopicId] : [],
   });
 
-  const contentAtEditStart = useRef(note.content);
 
   useEffect(() => {
     if (isEditing) {
@@ -342,7 +340,6 @@ export const EditableNote = ({
 
     setErrorMessage("");
     setSaveStatus("saved");
-    contentAtEditStart.current = note.content;
 
     const topicIdsWithSelectedSubtopics = [
       ...new Set(
@@ -363,17 +360,6 @@ export const EditableNote = ({
 
     if (!wasSaved) {
       return;
-    }
-
-    const contentChanged = draft.content !== contentAtEditStart.current;
-
-    if (contentChanged) {
-      try {
-        await createConceptSuggestionsForNote(note.id, draft.content);
-        await loadConceptSuggestions();
-      } catch (conceptError) {
-        console.error("Kunne ikke opprette konseptforslag:", conceptError);
-      }
     }
 
     setIsEditing(false);

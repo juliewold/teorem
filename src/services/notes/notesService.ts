@@ -386,7 +386,6 @@ export async function updateNote(
   return mapDatabaseNote(data as NoteRow);
 }
 
-// AI processing can take time. Only save links if the note content is still current.
 export async function updateNoteTitle(
   id: string,
   title: string,
