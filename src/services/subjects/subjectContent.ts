@@ -57,25 +57,3 @@ export async function getDatabaseSubjectAvailability(subjectIds: string[]) {
   }
   return { found, complete };
 }
-
-export async function getSubjectIdsWithDatabaseContent(subjectIds: string[]): Promise<Set<string> | null> {
-  if (!subjectIds.length) return new Set();
-  const { found, complete } = await getDatabaseSubjectAvailability(subjectIds);
-  return complete ? found : null;
-}
-
-/**
- * A subject is available unless the database check finished and found nothing,
- * and the subject has no static content. Unfinished or failed checks keep it available.
- */
-export const isSubjectAvailable = (
-  subjectId: string,
-  databaseSubjectIds: Set<string> | null,
-) =>
-  databaseSubjectIds === null ||
-  databaseSubjectIds.has(subjectId) ||
-  hasStaticSubjectContent(subjectId);
-
-/** Stable sort that moves empty items after available ones, keeping their order within each group. */
-export const sortEmptyLast = <T extends { isEmpty: boolean }>(items: T[]) =>
-  [...items].sort((first, second) => Number(first.isEmpty) - Number(second.isEmpty));

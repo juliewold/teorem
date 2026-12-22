@@ -52,8 +52,9 @@ test('one request per content table covers all subjects together', async () => {
   calls.length = 0;
   tables.notes = [{ subject_id: 'tma4240' }];
   tables.exams = [{ subject_id: 'tdt4109' }, { subject_id: 'tma4240' }];
-  const found = await content.getSubjectIdsWithDatabaseContent(['tma4240', 'tdt4109', 'tma4400']);
+  const { found, complete } = await content.getDatabaseSubjectAvailability(['tma4240', 'tdt4109', 'tma4400']);
 
+  assert.equal(complete, true);
   assert.deepEqual([...found].sort(), ['tdt4109', 'tma4240']);
   assert.equal(calls.length, 8);
   assert.deepEqual(calls.map((call) => call.table).sort(), ['books', 'exams', 'flashcards', 'notes', 'pdfs', 'study_topics', 'topics', 'videos']);
@@ -65,35 +66,14 @@ test('one request per content table covers all subjects together', async () => {
   tables.exams = [];
 });
 
-test('no subjects means no requests', async () => {
-  calls.length = 0;
-  const found = await content.getSubjectIdsWithDatabaseContent([]);
-  assert.equal(found.size, 0);
-  assert.equal(calls.length, 0);
-});
-
-test('a failed table makes the whole check unknown instead of empty', async () => {
+test('a failed table makes the check incomplete, so nothing is read as empty', async () => {
   failingTable = 'pdfs';
-  assert.equal(await content.getSubjectIdsWithDatabaseContent(['tma4240']), null);
+  assert.equal((await content.getDatabaseSubjectAvailability(['tma4240'])).complete, false);
   failingTable = null;
 });
 
-test('a subject is available with database content, static content, or when the check is unknown', () => {
-  assert.equal(content.isSubjectAvailable('tma4240', new Set(['tma4240'])), true);
-  assert.equal(content.isSubjectAvailable('tma4240', new Set()), false);
-  assert.equal(content.isSubjectAvailable('tma4240', null), true);
-  // Static content: lectures for tdt4120, practice questions for tma4412.
-  assert.equal(content.isSubjectAvailable('tdt4120', new Set()), true);
-  assert.equal(content.isSubjectAvailable('tma4412', new Set()), true);
-});
-
-test('empty cards are moved last and keep their relative order', () => {
-  const cards = [
-    { title: 'A', isEmpty: true },
-    { title: 'B', isEmpty: false },
-    { title: 'C', isEmpty: true },
-    { title: 'D', isEmpty: false },
-  ];
-  assert.deepEqual(content.sortEmptyLast(cards).map((card) => card.title), ['B', 'D', 'A', 'C']);
-  assert.deepEqual(cards.map((card) => card.title), ['A', 'B', 'C', 'D']);
+test('static content: lectures for tdt4120 and practice questions for tma4412', () => {
+  assert.equal(content.hasStaticSubjectContent('tdt4120'), true);
+  assert.equal(content.hasStaticSubjectContent('tma4412'), true);
+  assert.equal(content.hasStaticSubjectContent('tma4240'), false);
 });

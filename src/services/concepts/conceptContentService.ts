@@ -99,8 +99,3 @@ export function createConceptContentSession() {
     },
   };
 }
-
-/** Standalone callers retain the existing API without a process-wide data cache. */
-export function getConceptContent(conceptId: string): Promise<ConceptContentSource[]> {
-  return createConceptContentSession().getContent(conceptId);
-}
