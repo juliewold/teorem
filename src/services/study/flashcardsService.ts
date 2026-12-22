@@ -1,5 +1,6 @@
 import { loadFlashcardStudy, loadInactiveFlashcardIds, notInList } from "../subjects/subjectConfig";
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 import type { FlashcardStudyInfo } from "./flashcardTopics";
 
 export type DatabaseFlashcard = {
@@ -120,37 +121,41 @@ export async function getFlashcardsBySubject(
   subjectId: string,
   { includeInactive = false } = {},
 ): Promise<DatabaseFlashcard[]> {
-  const query = supabase
-    .from("flashcards")
-    .select(flashcardSelect)
-    .eq("subject_id", subjectId);
-  const inactiveIds = await loadInactiveFlashcardIds(subjectId);
-  if (inactiveIds && !includeInactive) query.not("id", "in", notInList(inactiveIds));
+  const inactiveIds = includeInactive ? undefined : await loadInactiveFlashcardIds(subjectId);
   const study = await loadFlashcardStudy(subjectId);
-  const { data, error } = await query.order("created_at", { ascending: true });
+  const data = await allRows((from, to) => {
+    const query = supabase.from("flashcards").select(flashcardSelect).eq("subject_id", subjectId);
+    if (inactiveIds) query.not("id", "in", notInList(inactiveIds));
+    return query.order("created_at", { ascending: true }).order("id").range(from, to);
+  });
 
-  if (error) {
-    throw error;
-  }
-
-  return ((data ?? []) as unknown as FlashcardRow[]).map((row) => {
+  return (data as unknown as FlashcardRow[]).map((row) => {
     const card = toDatabaseFlashcard(row);
     const info = study?.get(card.id);
     return info ? { ...card, study: info } : card;
   });
 }
 
+/** The number of cards the user can practise in a subject. Only the count is sent, not the cards. */
+export async function countFlashcards(subjectId: string): Promise<number> {
+  const inactiveIds = await loadInactiveFlashcardIds(subjectId);
+  const query = supabase.from("flashcards").select("id", { count: "exact", head: true }).eq("subject_id", subjectId);
+  if (inactiveIds) query.not("id", "in", notInList(inactiveIds));
+  const { count, error } = await query;
+  if (error) throw error;
+  if (count === null) throw new Error("Databasen returnerte ikke antall flashcards.");
+  return count;
+}
+
 export async function getAllFlashcards(): Promise<DatabaseFlashcard[]> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("flashcards")
     .select(flashcardSelect)
-    .order("created_at", { ascending: true });
+    .order("created_at", { ascending: true })
+    .order("id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  const rows = (data ?? []) as unknown as FlashcardRow[];
+  const rows = data as unknown as FlashcardRow[];
   const subjectIds = [...new Set(rows.map(card => card.subject_id))];
   const inactiveBySubject = new Map(await Promise.all(subjectIds.map(async subjectId =>
     [subjectId, await loadInactiveFlashcardIds(subjectId)] as const,

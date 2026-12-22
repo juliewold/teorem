@@ -33,6 +33,7 @@ globalThis.__flashcardClient = {
       eq(column, value) { filters.push([column, 'eq', value]); return builder; },
       not(column, operator, value) { filters.push([column, operator, value]); return builder; },
       order() { return builder; },
+      range() { return builder; },
       then(resolve, reject) { return Promise.resolve({ data: applyFilters(filters), error: null }).then(resolve, reject); },
     };
     return builder;
