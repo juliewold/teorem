@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { Link } from "react-router-dom";
 import "./AdminConceptsPage.css";
@@ -86,13 +88,11 @@ export const AdminConceptsPage = () => {
                         <strong>{link.subtopicName}</strong>
                       </div>
 
-                      <button
-                        type="button"
-                        className="admin-concept-link-remove"
+                      <Button variant="quiet" size="small"
                         onClick={() => handleRemoveConceptLink(link.subtopicId)}
                       >
                         Fjern
-                      </button>
+                      </Button>
                     </div>
                   ))}
                 </div>
@@ -166,20 +166,20 @@ export const AdminConceptsPage = () => {
           </select>
 
           {errorMessage && (
-            <p className="admin-concepts-message admin-concepts-error">
+            <Alert>
               {errorMessage}
-            </p>
+            </Alert>
           )}
 
           {successMessage && (
-            <p className="admin-concepts-message admin-concepts-success">
+            <Alert tone="success">
               {successMessage}
-            </p>
+            </Alert>
           )}
 
-          <button type="submit" disabled={isSaving}>
+          <Button type="submit" disabled={isSaving}>
             {isSaving ? "Lagrer..." : "Lagre kobling"}
-          </button>
+          </Button>
         </form>
       </section>
     </main>

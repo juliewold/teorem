@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./AdminSubjectStructurePage.css";
 import {
@@ -517,15 +519,15 @@ export const AdminSubjectStructurePage = () => {
       </section>
 
       {errorMessage && (
-        <p className="subject-structure-message subject-structure-error">
+        <Alert className="subject-structure-message">
           {errorMessage}
-        </p>
+        </Alert>
       )}
 
       {successMessage && (
-        <p className="subject-structure-message subject-structure-success">
+        <Alert tone="success" className="subject-structure-message">
           {successMessage}
-        </p>
+        </Alert>
       )}
 
       {!subjectId ? (
@@ -547,9 +549,9 @@ export const AdminSubjectStructurePage = () => {
               </div>
 
               {COURSE_CONTENT_EDITABLE && (
-                <button type="button" onClick={openCreateTopicForm}>
+                <Button onClick={openCreateTopicForm}>
                   + Nytt tema
-                </button>
+                </Button>
               )}
             </div>
 
@@ -588,22 +590,20 @@ export const AdminSubjectStructurePage = () => {
                 />
 
                 <div className="subject-structure-form-actions">
-                  <button type="submit" disabled={isSavingTopic}>
+                  <Button type="submit" disabled={isSavingTopic}>
                     {isSavingTopic
                       ? "Lagrer..."
                       : topicFormMode === "edit"
                         ? "Lagre endringer"
                         : "Opprett tema"}
-                  </button>
+                  </Button>
 
-                  <button
-                    type="button"
-                    className="subject-structure-cancel-button"
+                  <Button variant="quiet"
                     onClick={resetTopicForm}
                     disabled={isSavingTopic}
                   >
                     Avbryt
-                  </button>
+                  </Button>
                 </div>
               </form>
             )}
@@ -643,21 +643,18 @@ export const AdminSubjectStructurePage = () => {
 
                     {COURSE_CONTENT_EDITABLE && (
                       <div className="subject-structure-item-actions">
-                        <button
-                          type="button"
+                        <Button variant="quiet" size="small"
                           onClick={() => openEditTopicForm(topic)}
                         >
                           Rediger
-                        </button>
+                        </Button>
 
-                        <button
-                          type="button"
-                          className="subject-structure-delete-button"
+                        <Button variant="dangerSoft" size="small"
                           disabled={deletingTopicId === topic.id}
                           onClick={() => handleDeleteTopic(topic)}
                         >
                           {deletingTopicId === topic.id ? "Sletter..." : "Slett"}
-                        </button>
+                        </Button>
                       </div>
                     )}
                   </article>
@@ -675,13 +672,12 @@ export const AdminSubjectStructurePage = () => {
               </div>
 
               {COURSE_CONTENT_EDITABLE && (
-                <button
-                  type="button"
+                <Button
                   onClick={() => openCreateSubtopicForm()}
                   disabled={!selectedTopicId}
                 >
                   + Nytt undertema
-                </button>
+                </Button>
               )}
             </div>
 
@@ -756,22 +752,20 @@ export const AdminSubjectStructurePage = () => {
                     />
 
                     <div className="subject-structure-form-actions">
-                      <button type="submit" disabled={isSavingSubtopic}>
+                      <Button type="submit" disabled={isSavingSubtopic}>
                         {isSavingSubtopic
                           ? "Lagrer..."
                           : subtopicFormMode === "edit"
                             ? "Lagre endringer"
                             : "Opprett undertema"}
-                      </button>
+                      </Button>
 
-                      <button
-                        type="button"
-                        className="subject-structure-cancel-button"
+                      <Button variant="quiet"
                         onClick={resetSubtopicForm}
                         disabled={isSavingSubtopic}
                       >
                         Avbryt
-                      </button>
+                      </Button>
                     </div>
                   </form>
                 )}
@@ -797,23 +791,20 @@ export const AdminSubjectStructurePage = () => {
 
                         {COURSE_CONTENT_EDITABLE && (
                           <div className="subject-structure-item-actions">
-                            <button
-                              type="button"
+                            <Button variant="quiet" size="small"
                               onClick={() => openEditSubtopicForm(subtopic)}
                             >
                               Rediger
-                            </button>
+                            </Button>
 
-                            <button
-                              type="button"
-                              className="subject-structure-delete-button"
+                            <Button variant="dangerSoft" size="small"
                               disabled={deletingSubtopicId === subtopic.id}
                               onClick={() => handleDeleteSubtopic(subtopic)}
                             >
                               {deletingSubtopicId === subtopic.id
                                 ? "Sletter..."
                                 : "Slett"}
-                            </button>
+                            </Button>
                           </div>
                         )}
                       </article>

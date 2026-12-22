@@ -74,7 +74,6 @@
   opacity: 0.4;
 }
 .fc-icon-btn:focus-visible,
-.fc-btn:focus-visible,
 .fc-fold > summary:focus-visible {
   outline: 2px solid var(--app-accent-bright);
   outline-offset: 2px;
@@ -334,46 +333,6 @@
   flex-wrap: wrap;
   justify-content: flex-end;
 }
-.fc-btn {
-  padding: 9px 16px;
-  border-radius: 11px;
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.fc-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-.fc-btn-ghost {
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--theme-muted, #6b6370);
-}
-.fc-btn-ghost:hover:not(:disabled) {
-  background: var(--app-surface-raised);
-  color: var(--app-text-neutral);
-}
-.fc-btn-secondary {
-  border: 1px solid var(--app-border-strong);
-  background: var(--app-surface);
-  color: var(--app-text-neutral);
-}
-.fc-btn-secondary:hover:not(:disabled) {
-  border-color: var(--app-accent-bright);
-  color: var(--app-accent-medium);
-}
-.fc-btn-primary {
-  border: none;
-  background: linear-gradient(135deg, #8b5cf6, #a855f7);
-  color: #ffffff;
-  box-shadow: 0 6px 16px rgb(139 92 246 / 25%);
-}
-.fc-btn-primary:hover:not(:disabled) {
-  filter: brightness(1.05);
-}
 @media (max-width: 960px){
 .fc-modal {
     height: calc(100dvh - 16px);
@@ -407,8 +366,5 @@
 .fc-actions {
     width: 100%;
     justify-content: stretch;
-  }
-.fc-actions .fc-btn {
-    flex: 1;
   }
 }

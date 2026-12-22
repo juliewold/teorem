@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { PrivateFileLink } from "../../../components/media/PrivateFileLink";
 import "./AdminExamsPage.css";
@@ -280,35 +282,33 @@ export const AdminExamsPage = () => {
             )}
 
             {previousExamError && (
-              <p className="admin-exam-message admin-exam-error">
+              <Alert>
                 {previousExamError}
-              </p>
+              </Alert>
             )}
 
             {previousExamSuccess && (
-              <p className="admin-exam-message admin-exam-success">
+              <Alert tone="success">
                 {previousExamSuccess}
-              </p>
+              </Alert>
             )}
 
             <div className="admin-exam-form-actions">
-              <button type="submit" disabled={isSavingPreviousExam}>
+              <Button type="submit" disabled={isSavingPreviousExam}>
                 {isSavingPreviousExam
                   ? "Lagrer..."
                   : editingExam
                     ? "Lagre endringer"
                     : "Opprett eksamen"}
-              </button>
+              </Button>
 
               {editingExam && (
-                <button
-                  type="button"
-                  className="cancel-exam-edit-button"
+                <Button variant="quiet"
                   onClick={cancelPreviousExamEdit}
                   disabled={isSavingPreviousExam}
                 >
                   Avbryt redigering
-                </button>
+                </Button>
               )}
             </div>
           </form>
@@ -362,24 +362,20 @@ export const AdminExamsPage = () => {
                       <PrivateFileLink path={exam.solutionFilePath}>Løsning</PrivateFileLink>
                       <PrivateFileLink path={exam.mySolutionFilePath}>Min besvarelse</PrivateFileLink>
 
-                      <button
-                        type="button"
-                        className="edit-exam-button"
+                      <Button variant="quiet" size="small"
                         onClick={() => handlePreviousExamEdit(exam)}
                       >
                         Rediger
-                      </button>
+                      </Button>
 
-                      <button
-                        type="button"
-                        className="delete-exam-button"
+                      <Button variant="dangerSoft" size="small"
                         disabled={deletingPreviousExamId === exam.id}
                         onClick={() => handlePreviousExamDelete(exam)}
                       >
                         {deletingPreviousExamId === exam.id
                           ? "Sletter..."
                           : "Slett"}
-                      </button>
+                      </Button>
                     </div>
                   </article>
                 );
@@ -464,35 +460,33 @@ export const AdminExamsPage = () => {
             />
 
             {upcomingExamError && (
-              <p className="admin-exam-message admin-exam-error">
+              <Alert>
                 {upcomingExamError}
-              </p>
+              </Alert>
             )}
 
             {upcomingExamSuccess && (
-              <p className="admin-exam-message admin-exam-success">
+              <Alert tone="success">
                 {upcomingExamSuccess}
-              </p>
+              </Alert>
             )}
 
             <div className="admin-exam-form-actions">
-              <button type="submit" disabled={isSavingUpcomingExam}>
+              <Button type="submit" disabled={isSavingUpcomingExam}>
                 {isSavingUpcomingExam
                   ? "Lagrer..."
                   : editingUpcomingExam
                     ? "Lagre endringer"
                     : "Legg til eksamensdato"}
-              </button>
+              </Button>
 
               {editingUpcomingExam && (
-                <button
-                  type="button"
-                  className="cancel-exam-edit-button"
+                <Button variant="quiet"
                   onClick={cancelUpcomingExamEdit}
                   disabled={isSavingUpcomingExam}
                 >
                   Avbryt redigering
-                </button>
+                </Button>
               )}
             </div>
           </form>
@@ -524,24 +518,20 @@ export const AdminExamsPage = () => {
                   </div>
 
                   <div className="uploaded-exam-actions">
-                    <button
-                      type="button"
-                      className="edit-exam-button"
+                    <Button variant="quiet" size="small"
                       onClick={() => handleUpcomingExamEdit(exam)}
                     >
                       Rediger
-                    </button>
+                    </Button>
 
-                    <button
-                      type="button"
-                      className="delete-exam-button"
+                    <Button variant="dangerSoft" size="small"
                       disabled={deletingUpcomingExamId === exam.id}
                       onClick={() => handleUpcomingExamDelete(exam)}
                     >
                       {deletingUpcomingExamId === exam.id
                         ? "Sletter..."
                         : "Slett"}
-                    </button>
+                    </Button>
                   </div>
                 </article>
               ))}

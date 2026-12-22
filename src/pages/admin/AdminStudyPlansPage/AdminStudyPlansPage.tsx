@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./AdminStudyPlansPage.css";
 import { subjects } from "../../../subjects/registry";
@@ -314,35 +316,33 @@ export const AdminStudyPlansPage = () => {
           </section>
 
           {errorMessage && (
-            <p className="admin-study-plan-message admin-study-plan-error">
+            <Alert>
               {errorMessage}
-            </p>
+            </Alert>
           )}
 
           {successMessage && (
-            <p className="admin-study-plan-message admin-study-plan-success">
+            <Alert tone="success">
               {successMessage}
-            </p>
+            </Alert>
           )}
 
           <div className="admin-study-plan-form-actions">
-            <button type="submit" disabled={isSaving}>
+            <Button type="submit" disabled={isSaving}>
               {isSaving
                 ? "Lagrer..."
                 : editingTopic
                   ? "Lagre endringer"
                   : "Opprett tema"}
-            </button>
+            </Button>
 
             {editingTopic && (
-              <button
-                type="button"
-                className="cancel-study-topic-button"
+              <Button variant="quiet"
                 onClick={cancelEdit}
                 disabled={isSaving}
               >
                 Avbryt redigering
-              </button>
+              </Button>
             )}
           </div>
         </form>
@@ -420,22 +420,18 @@ export const AdminStudyPlansPage = () => {
                   </div>
 
                   <div className="study-topic-actions">
-                    <button
-                      type="button"
-                      className="edit-study-topic-button"
+                    <Button variant="quiet" size="small"
                       onClick={() => handleEdit(topic)}
                     >
                       Rediger
-                    </button>
+                    </Button>
 
-                    <button
-                      type="button"
-                      className="delete-study-topic-button"
+                    <Button variant="dangerSoft" size="small"
                       disabled={deletingTopicId === topic.id}
                       onClick={() => handleDelete(topic)}
                     >
                       {deletingTopicId === topic.id ? "Sletter..." : "Slett"}
-                    </button>
+                    </Button>
                   </div>
                 </article>
               );

@@ -162,59 +162,10 @@
   font-size: 0.9rem;
 }
 
-.admin-study-plan-message {
-  margin: 0.75rem 0 0;
-  padding: 0.9rem 1rem;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-.admin-study-plan-error {
-  background: var(--app-danger-surface);
-  color: var(--app-danger-text);
-}
-
-.admin-study-plan-success {
-  background: var(--app-success-surface);
-  color: var(--theme-success-text, #247a3c);
-}
-
 .admin-study-plan-form-actions {
   display: flex;
   gap: 0.75rem;
   margin-top: 1rem;
-}
-
-.admin-study-plan-form-actions button,
-.study-topic-actions button {
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 11px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.admin-study-plan-form-actions button[type="submit"] {
-  background: #9b6ee8;
-  color: #fff;
-}
-
-.cancel-study-topic-button,
-.edit-study-topic-button {
-  background: var(--app-soft);
-  color: #7048bd;
-}
-
-.delete-study-topic-button {
-  background: #d92d20;
-  color: #fff;
-}
-
-.admin-study-plan-form-actions button:disabled,
-.study-topic-actions button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
 }
 
 .study-topic-list-section {
@@ -303,7 +254,7 @@
   }
 
   .admin-study-plan-form-actions button,
-  .study-topic-actions button {
+.study-topic-actions button {
     width: 100%;
   }
 }

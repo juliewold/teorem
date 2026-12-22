@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { PrivateFileLink } from "../../../components/media/PrivateFileLink";
 import "./AdminPdfsPage.css";
@@ -196,18 +198,18 @@ export const AdminPdfsPage = () => {
           />
 
           {errorMessage && (
-            <p className="admin-pdf-message admin-pdf-error">{errorMessage}</p>
+            <Alert>{errorMessage}</Alert>
           )}
 
           {successMessage && (
-            <p className="admin-pdf-message admin-pdf-success">
+            <Alert tone="success">
               {successMessage}
-            </p>
+            </Alert>
           )}
 
-          <button type="submit" disabled={isUploading}>
+          <Button type="submit" disabled={isUploading}>
             {isUploading ? "Laster opp..." : "Last opp PDF"}
-          </button>
+          </Button>
         </form>
       </section>
 
@@ -278,30 +280,27 @@ export const AdminPdfsPage = () => {
                                     autoFocus
                                   />
 
-                                  <button type="submit" disabled={updatingPdfId === pdf.id}>
+                                  <Button size="small" type="submit" disabled={updatingPdfId === pdf.id}>
                                     {updatingPdfId === pdf.id ? "Lagrer..." : "Lagre"}
-                                  </button>
+                                  </Button>
 
-                                  <button
-                                    type="button"
+                                  <Button variant="quiet" size="small"
                                     disabled={updatingPdfId === pdf.id}
                                     onClick={cancelTitleEdit}
                                   >
                                     Avbryt
-                                  </button>
+                                  </Button>
                                 </form>
                               ) : (
                                 <div className="uploaded-pdf-title-edit">
                                   <h3>{pdf.title}</h3>
 
-                                  <button
-                                    type="button"
-                                    className="uploaded-pdf-title-button"
+                                  <Button variant="quiet" size="small"
                                     disabled={updatingPdfId !== null}
                                     onClick={() => startTitleEdit(pdf)}
                                   >
                                     Rediger tittel
-                                  </button>
+                                  </Button>
                                 </div>
                               )}
                             </div>
@@ -370,9 +369,7 @@ export const AdminPdfsPage = () => {
                           <div className="uploaded-pdf-actions">
                             <PrivateFileLink path={pdf.filePath}>Åpne</PrivateFileLink>
 
-                            <button
-                              type="button"
-                              className="delete-pdf-button"
+                            <Button variant="dangerSoft" size="small"
                               disabled={
                                 deletingPdfId === pdf.id ||
                                 updatingPdfId === pdf.id
@@ -382,7 +379,7 @@ export const AdminPdfsPage = () => {
                               {deletingPdfId === pdf.id
                                 ? "Sletter..."
                                 : "Slett"}
-                            </button>
+                            </Button>
                           </div>
                         </div>
                       </article>

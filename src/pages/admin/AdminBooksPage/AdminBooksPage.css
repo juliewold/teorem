@@ -59,37 +59,6 @@
   margin-top: 0.25rem;
 }
 
-.admin-books-actions button,
-.admin-books-item-actions button {
-  border: 0;
-  border-radius: 10px;
-  padding: 0.65rem 1rem;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.admin-books-primary-button {
-  background: #7c3aed;
-  color: #ffffff;
-}
-
-.admin-books-secondary-button {
-  background: var(--theme-soft, #f3f4f6);
-  color: var(--theme-text, #374151);
-}
-
-.admin-books-delete-button {
-  background: var(--theme-danger-surface, #fee2e2);
-  color: var(--app-danger-text);
-}
-
-.admin-books-actions button:disabled,
-.admin-books-item-actions button:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 .admin-books-list {
   display: flex;
   flex-direction: column;
@@ -126,21 +95,6 @@
   display: flex;
   flex-shrink: 0;
   gap: 0.5rem;
-}
-
-.admin-books-message {
-  padding: 0.85rem 1rem;
-  border-radius: 10px;
-}
-
-.admin-books-error {
-  background: var(--app-danger-surface);
-  color: var(--app-danger-text);
-}
-
-.admin-books-success {
-  background: var(--app-success-surface);
-  color: var(--theme-success-text, #166534);
 }
 
 .admin-books-empty {

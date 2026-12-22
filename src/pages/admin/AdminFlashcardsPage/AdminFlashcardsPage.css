@@ -72,25 +72,6 @@
   background: var(--app-soft);
 }
 
-.admin-flashcards-create-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.6rem 1rem;
-  border: none;
-  border-radius: 10px;
-  background: #9b6ee8;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  font-size: 0.9rem;
-  cursor: pointer;
-}
-
-.admin-flashcards-create-btn:hover {
-  opacity: 0.9;
-}
-
 .admin-flashcards-toast {
   margin: 0 0 1rem;
   padding: 0.8rem 1rem;

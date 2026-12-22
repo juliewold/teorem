@@ -44,36 +44,7 @@
 
 .admin-concepts-form button {
   justify-self: start;
-
   margin-top: 18px;
-  padding: 10px 18px;
-
-  background: #7c3aed;
-  border: 0;
-  border-radius: 8px;
-
-  color: #ffffff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.admin-concepts-form button:disabled {
-  cursor: default;
-  opacity: 0.6;
-}
-
-.admin-concepts-message {
-  margin: 12px 0 0;
-  font-size: 0.9rem;
-}
-
-.admin-concepts-error {
-  color: var(--app-danger-text);
-}
-
-.admin-concepts-success {
-  color: var(--theme-success-text, #15803d);
 }
 
 .admin-concept-links {
@@ -134,20 +105,4 @@
 
 .admin-concept-link-name span {
   color: var(--app-accent);
-}
-
-.admin-concept-link-remove {
-  padding: 4px 8px;
-
-  background: transparent;
-  border: 0;
-
-  color: var(--theme-muted, #71717a);
-  font: inherit;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.admin-concept-link-remove:hover {
-  color: var(--app-danger-text);
 }
