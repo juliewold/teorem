@@ -8,7 +8,7 @@ Kjør alltid med Node 22 og `npm ci` først.
 
 | Kommando | Hva den kontrollerer | I CI |
 | --- | --- | --- |
-| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (82 filer, 880 tester) | Ja |
+| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (88 filer, 934 tester) | Ja |
 | `npm run lint` | ESLint over prosjektet | Ja |
 | `node tests/theme-light-regression.mjs` | Lysetema: CSS-filene mot `tests/theme-light-baseline.json` | Ja |
 | `npx tsc -b` | TypeScript-typer | Ja |
@@ -35,6 +35,7 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 | --- | --- | --- |
 | Notater: redigering, mapper, rekkefølge, import | `note-*.test.mjs`, `note-folder-*.test.mjs` | `note-order.html`, `note-import.html`, `note-admin.html`, `folder-order.html`, `notes-sidebar.html` |
 | Flashcards | `flashcard-*.test.mjs`, `runtime-flashcards.test.mjs`, `theory-flashcards.test.mjs` | `flashcard-drill-rating.html`, `flashcard-summary.html` |
+| Fremdrift: lasting, lagring, feil, fag- og brukerbytte | `progress-safety.test.mjs`, `practice-saving.test.mjs` | — |
 | Øving | `practice-*.test.mjs`, `runtime-answer-grading.test.mjs` | — |
 | Eksamen | `exam-*.test.mjs` | — |
 | TDT4160 (forelesninger, ekstraforelesninger, eksamen) | `tdt4160-*.test.mjs` | — |
