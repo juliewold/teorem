@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type SyntheticEvent } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { FIGURE_KEYS, FlashcardPlot } from "../../../components/flashcards/FlashcardPlot/FlashcardPlot";
+import { Dialog } from "../../../components/ui/Dialog/Dialog";
 import { FlashcardImageField } from "./FlashcardImageField";
 import { FlashcardMarkdownField } from "./FlashcardMarkdownField";
 import { FlashcardEditorPreview } from "./FlashcardEditorPreview";
@@ -60,8 +61,6 @@ export const FlashcardEditModal = ({
   onSubmit,
   onSaveAndNext,
 }: Props) => {
-  const backdropRef = useRef<HTMLDivElement>(null);
-
   // The modal stays mounted between openings, so the baseline is captured per editing session
   // (the opened card, or a new card) rather than once on mount.
   const sessionKey = open ? (editingFlashcard?.id ?? "new") : null;
@@ -104,9 +103,7 @@ export const FlashcardEditModal = ({
     if (!open) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (!isSaving && (!hasChanges || window.confirm(UNSAVED_TO_CLOSE))) onClose();
-      } else if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !isSaving) {
+      if (event.key === "Enter" && (event.ctrlKey || event.metaKey) && !isSaving) {
         event.preventDefault();
         (document.getElementById(FORM_ID) as HTMLFormElement | null)?.requestSubmit();
       }
@@ -114,7 +111,7 @@ export const FlashcardEditModal = ({
 
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [open, isSaving, hasChanges, onClose]);
+  }, [open, isSaving]);
 
   if (!open) return null;
 
@@ -143,18 +140,11 @@ export const FlashcardEditModal = ({
   };
 
   return (
-    <div
-      ref={backdropRef}
-      className="fc-backdrop"
-      onMouseDown={(event) => {
-        if (event.target === backdropRef.current) requestClose();
-      }}
-    >
-      <div className="fc-modal" role="dialog" aria-modal="true" aria-labelledby="flashcard-modal-title">
+    <Dialog title={isEditing ? "Rediger flashcard" : "Nytt flashcard"} header="none" className="fc-modal" busy={isSaving} onClose={requestClose}>
         <header className="fc-modal-header">
           <div className="fc-modal-title">
             <p className="fc-eyebrow">{isEditing ? "Rediger flashcard" : "Nytt flashcard"}</p>
-            <h2 id="flashcard-modal-title" className="fc-title">
+            <h2 className="fc-title">
               {breadcrumb.filter(Boolean).join(" · ") || "Velg fag, tema og undertema"}
             </h2>
           </div>
@@ -483,7 +473,6 @@ export const FlashcardEditModal = ({
             </button>
           </div>
         </footer>
-      </div>
-    </div>
+    </Dialog>
   );
 };

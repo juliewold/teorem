@@ -1,10 +1,12 @@
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useResolvedPath, type LinkProps } from "react-router-dom";
 import { X } from "lucide-react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { LoginPage } from "../../../pages/auth/LoginPage/LoginPage";
 import { RegisterPage } from "../../../pages/auth/RegisterPage/RegisterPage";
 import { ForgotPasswordPage } from "../../../pages/auth/ForgotPasswordPage/ForgotPasswordPage";
+import { IconButton } from "../../ui/Button/Button";
+import { Dialog } from "../../ui/Dialog/Dialog";
 import "./ContentAccess.css";
 
 const AccessContext = createContext<(destination: string) => void>(() => undefined);
@@ -15,16 +17,9 @@ export function ContentAccess({ children }: { children: ReactNode }) {
   const { user } = useContext(AuthContext);
   const [request, setRequest] = useState<{ destination: string; key: string }>();
   const [mode, setMode] = useState<"login" | "register" | "reset">("login");
-  const dialog = useRef<HTMLDialogElement>(null);
   const [dismissedKey, setDismissedKey] = useState<string | null>(null);
   const destination = request?.key === location.key ? request.destination
     : dismissedKey === location.key ? undefined : location.state?.contentAccess as string | undefined;
-
-  useEffect(() => {
-    const element = dialog.current;
-    if (destination && !user && element && !element.open) element.showModal();
-    if ((!destination || user) && element?.open) element.close();
-  }, [destination, user]);
 
   function dismiss() {
     setDismissedKey(location.key);
@@ -47,15 +42,15 @@ export function ContentAccess({ children }: { children: ReactNode }) {
     setRequest({ destination: target, key: location.key });
   }}>
     {children}
-    <dialog ref={dialog} className="content-access-dialog" aria-label={mode === "register" ? "Opprett konto" : mode === "reset" ? "Glemt passord" : "Logg inn"}
-      onCancel={event => { event.preventDefault(); dismiss(); }} onClick={event => { if (event.target === dialog.current) dismiss(); }}>
-      {destination && <>
-        <button type="button" className="folder-modal-close-button content-access-close" aria-label="Lukk" onClick={dismiss}><X size={21} /></button>
+    {destination && !user && (
+      <Dialog title={mode === "register" ? "Opprett konto" : mode === "reset" ? "Glemt passord" : "Logg inn"}
+        header="none" className="content-access-dialog" onClose={dismiss}>
+        <IconButton label="Lukk" className="content-access-close" onClick={dismiss}><X size={21} /></IconButton>
         {mode === "register" ? <RegisterPage destination={destination} onLogin={() => setMode("login")} onSuccess={continueToContent} />
           : mode === "reset" ? <ForgotPasswordPage onLogin={() => setMode("login")} />
           : <LoginPage onSuccess={continueToContent} onRegister={() => setMode("register")} onReset={() => setMode("reset")} />}
-      </>}
-    </dialog>
+      </Dialog>
+    )}
   </AccessContext.Provider>;
 }
 

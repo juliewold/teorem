@@ -11,7 +11,6 @@ import {
   Plus,
   Repeat2,
   Trash2,
-  X,
 } from "lucide-react";
 
 import {
@@ -23,6 +22,10 @@ import {
   type CalendarEventType,
   type CalendarRecurrenceType,
 } from "../../services/calendarService";
+import { Alert } from "../../components/ui/Alert/Alert";
+import { Button } from "../../components/ui/Button/Button";
+import { Dialog, DialogActions } from "../../components/ui/Dialog/Dialog";
+import { Field } from "../../components/ui/Field/Field";
 import { useSemesterSubjects } from "../../hooks/useSemesterSubjects";
 import { subjects } from "../../subjects/registry";
 import { AuthContext } from "../../context/AuthContext/AuthContext";
@@ -614,10 +617,8 @@ export const CalendarPage = () => {
   };
 
   const renderEventForm = () => (
-    <div className="calendar-form">
-      <label className="calendar-form-field">
-        <span>Fag</span>
-
+    <div className="ui-form">
+      <Field label="Fag">
         <select
           value={eventSubjectId}
           disabled={isSavingEvent}
@@ -631,25 +632,21 @@ export const CalendarPage = () => {
             </option>
           ))}
         </select>
-      </label>
+      </Field>
 
-      <label className="calendar-form-field">
-        <span>Tittel</span>
-
+      <Field label="Tittel">
         <input
           type="text"
           value={eventTitle}
           maxLength={120}
-          autoFocus
+          data-autofocus
           disabled={isSavingEvent}
           placeholder="For eksempel Forelesning 3"
           onChange={(event) => setEventTitle(event.target.value)}
         />
-      </label>
+      </Field>
 
-      <label className="calendar-form-field">
-        <span>Type</span>
-
+      <Field label="Type">
         <select
           value={eventType}
           disabled={isSavingEvent}
@@ -663,22 +660,18 @@ export const CalendarPage = () => {
             </option>
           ))}
         </select>
-      </label>
+      </Field>
 
-      <label className="calendar-form-field">
-        <span>Dato</span>
-
+      <Field label="Dato">
         <input
           type="date"
           value={eventDate}
           disabled={isSavingEvent}
           onChange={(event) => setEventDate(event.target.value)}
         />
-      </label>
+      </Field>
 
-      <label className="calendar-form-field">
-        <span>Gjentas</span>
-
+      <Field label="Gjentas">
         <select
           value={eventRecurrenceType}
           disabled={isSavingEvent}
@@ -698,12 +691,10 @@ export const CalendarPage = () => {
             </option>
           ))}
         </select>
-      </label>
+      </Field>
 
       {eventRecurrenceType === "weekly" && (
-        <label className="calendar-form-field">
-          <span>Gjentas til</span>
-
+        <Field label="Gjentas til">
           <input
             type="date"
             value={eventRecurrenceUntil}
@@ -711,7 +702,7 @@ export const CalendarPage = () => {
             disabled={isSavingEvent}
             onChange={(event) => setEventRecurrenceUntil(event.target.value)}
           />
-        </label>
+        </Field>
       )}
 
       <label className="calendar-all-day-field">
@@ -736,33 +727,27 @@ export const CalendarPage = () => {
 
       {!eventAllDay && (
         <div className="calendar-time-grid">
-          <label className="calendar-form-field">
-            <span>Starttid</span>
-
+          <Field label="Starttid">
             <input
               type="time"
               value={eventStartTime}
               disabled={isSavingEvent}
               onChange={(event) => setEventStartTime(event.target.value)}
             />
-          </label>
+          </Field>
 
-          <label className="calendar-form-field">
-            <span>Sluttid</span>
-
+          <Field label="Sluttid">
             <input
               type="time"
               value={eventEndTime}
               disabled={isSavingEvent}
               onChange={(event) => setEventEndTime(event.target.value)}
             />
-          </label>
+          </Field>
         </div>
       )}
 
-      <label className="calendar-form-field">
-        <span>Sted</span>
-
+      <Field label="Sted">
         <input
           type="text"
           value={eventLocation}
@@ -771,11 +756,9 @@ export const CalendarPage = () => {
           placeholder="For eksempel R1"
           onChange={(event) => setEventLocation(event.target.value)}
         />
-      </label>
+      </Field>
 
-      <label className="calendar-form-field">
-        <span>Beskrivelse</span>
-
+      <Field label="Beskrivelse">
         <textarea
           value={eventDescription}
           rows={4}
@@ -783,10 +766,10 @@ export const CalendarPage = () => {
           placeholder="Valgfri beskrivelse..."
           onChange={(event) => setEventDescription(event.target.value)}
         />
-      </label>
+      </Field>
 
       {eventFormError && (
-        <p className="calendar-form-error">{eventFormError}</p>
+        <Alert>{eventFormError}</Alert>
       )}
     </div>
   );
@@ -1218,35 +1201,7 @@ export const CalendarPage = () => {
       )}
 
       {selectedOccurrence && !isDeleteModalOpen && !isEditEventModalOpen && (
-        <div className="calendar-modal-overlay" onClick={closeEventDetails}>
-          <div
-            className="calendar-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="calendar-event-details-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="calendar-modal-header">
-              <div>
-                <p className="calendar-label">
-                  {getEventTypeLabel(selectedOccurrence.eventType)}
-                </p>
-
-                <h2 id="calendar-event-details-title">
-                  {selectedOccurrence.title}
-                </h2>
-              </div>
-
-              <button
-                type="button"
-                className="calendar-modal-close-button"
-                aria-label="Lukk"
-                onClick={closeEventDetails}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+        <Dialog label={getEventTypeLabel(selectedOccurrence.eventType)} title={selectedOccurrence.title} size="medium" onClose={closeEventDetails}>
             <div className="calendar-event-details">
               <div className="calendar-event-detail-subject">
                 <strong>{getSubjectCode(selectedOccurrence.subjectId)}</strong>
@@ -1326,60 +1281,17 @@ export const CalendarPage = () => {
               )}
             </div>
 
-            <div className="calendar-modal-actions">
-              {isAdmin && (
-                <>
-                  <button
-                    type="button"
-                    className="calendar-modal-edit-button"
-                    onClick={openEditEventModal}
-                  >
-                    <Pencil size={17} />
-                    Rediger
-                  </button>
-
-                  <button
-                    type="button"
-                    className="calendar-modal-delete-button"
-                    onClick={openDeleteModal}
-                  >
-                    <Trash2 size={17} />
-                    Slett
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-        </div>
+            {isAdmin && (
+              <DialogActions>
+                <Button variant="dangerSoft" onClick={openDeleteModal}><Trash2 size={17} />Slett</Button>
+                <Button variant="secondary" onClick={openEditEventModal}><Pencil size={17} />Rediger</Button>
+              </DialogActions>
+            )}
+        </Dialog>
       )}
 
       {selectedOccurrence && isDeleteModalOpen && (
-        <div className="calendar-modal-overlay" onClick={closeDeleteModal}>
-          <div
-            className="calendar-modal calendar-delete-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="calendar-delete-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="calendar-modal-header">
-              <div>
-                <p className="calendar-label">Bekreft sletting</p>
-
-                <h2 id="calendar-delete-title">Slett hendelse</h2>
-              </div>
-
-              <button
-                type="button"
-                className="calendar-modal-close-button"
-                aria-label="Lukk"
-                disabled={isDeletingEvent}
-                onClick={closeDeleteModal}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+        <Dialog label="Bekreft sletting" title="Slett hendelse" busy={isDeletingEvent} onClose={closeDeleteModal}>
             <p className="calendar-delete-message">
               Er du sikker på at du vil slette{" "}
               <strong>«{selectedOccurrence.title}»</strong>?
@@ -1391,129 +1303,50 @@ export const CalendarPage = () => {
               </p>
             )}
 
-            {deleteErrorMessage && (
-              <p className="calendar-form-error">{deleteErrorMessage}</p>
-            )}
+            {deleteErrorMessage && <Alert>{deleteErrorMessage}</Alert>}
 
-            <div className="calendar-modal-actions">
-              <button
-                type="button"
-                className="calendar-modal-cancel-button"
-                disabled={isDeletingEvent}
-                onClick={closeDeleteModal}
-              >
-                Avbryt
-              </button>
-
-              <button
-                type="button"
-                className="calendar-modal-delete-button"
-                disabled={isDeletingEvent}
-                onClick={() => {
-                  void handleDeleteEvent();
-                }}
-              >
+            <DialogActions>
+              <Button variant="quiet" disabled={isDeletingEvent} onClick={closeDeleteModal}>Avbryt</Button>
+              <Button variant="danger" disabled={isDeletingEvent} onClick={() => void handleDeleteEvent()}>
                 <Trash2 size={17} />
-
                 {isDeletingEvent
                   ? "Sletter..."
                   : selectedSourceEvent?.recurrenceType === "weekly"
                     ? "Slett hele serien"
                     : "Slett hendelse"}
-              </button>
-            </div>
-          </div>
-        </div>
+              </Button>
+            </DialogActions>
+        </Dialog>
       )}
 
       {isNewEventModalOpen && (
-        <div className="calendar-modal-overlay" onClick={closeNewEventModal}>
+        <Dialog label="Admin" title="Ny kalenderhendelse" size="medium" busy={isSavingEvent} onClose={closeNewEventModal}>
           <form
-            className="calendar-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="calendar-new-event-title"
-            onClick={(event) => event.stopPropagation()}
             onSubmit={(event) => {
               event.preventDefault();
 
               void handleCreateEvent();
             }}
           >
-            <div className="calendar-modal-header">
-              <div>
-                <p className="calendar-label">Admin</p>
-
-                <h2 id="calendar-new-event-title">Ny kalenderhendelse</h2>
-              </div>
-
-              <button
-                type="button"
-                className="calendar-modal-close-button"
-                aria-label="Lukk"
-                disabled={isSavingEvent}
-                onClick={closeNewEventModal}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
             {renderEventForm()}
 
-            <div className="calendar-modal-actions">
-              <button
-                type="button"
-                className="calendar-modal-cancel-button"
-                disabled={isSavingEvent}
-                onClick={closeNewEventModal}
-              >
-                Avbryt
-              </button>
-
-              <button
-                type="submit"
-                className="calendar-modal-submit-button"
-                disabled={isSavingEvent}
-              >
-                {isSavingEvent ? "Lagrer..." : "Lagre hendelse"}
-              </button>
-            </div>
+            <DialogActions>
+              <Button variant="quiet" disabled={isSavingEvent} onClick={closeNewEventModal}>Avbryt</Button>
+              <Button type="submit" disabled={isSavingEvent}>{isSavingEvent ? "Lagrer..." : "Lagre hendelse"}</Button>
+            </DialogActions>
           </form>
-        </div>
+        </Dialog>
       )}
 
       {selectedOccurrence && isEditEventModalOpen && (
-        <div className="calendar-modal-overlay" onClick={closeEditEventModal}>
+        <Dialog label="Admin" title="Rediger hendelse" size="medium" busy={isSavingEvent} onClose={closeEditEventModal}>
           <form
-            className="calendar-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="calendar-edit-event-title"
-            onClick={(event) => event.stopPropagation()}
             onSubmit={(event) => {
               event.preventDefault();
 
               void handleUpdateEvent();
             }}
           >
-            <div className="calendar-modal-header">
-              <div>
-                <p className="calendar-label">Admin</p>
-
-                <h2 id="calendar-edit-event-title">Rediger hendelse</h2>
-              </div>
-
-              <button
-                type="button"
-                className="calendar-modal-close-button"
-                aria-label="Lukk"
-                disabled={isSavingEvent}
-                onClick={closeEditEventModal}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
             {selectedSourceEvent?.recurrenceType === "weekly" && (
               <p className="calendar-edit-series-info">
                 Endringene gjelder hele den gjentakende serien.
@@ -1522,26 +1355,12 @@ export const CalendarPage = () => {
 
             {renderEventForm()}
 
-            <div className="calendar-modal-actions">
-              <button
-                type="button"
-                className="calendar-modal-cancel-button"
-                disabled={isSavingEvent}
-                onClick={closeEditEventModal}
-              >
-                Avbryt
-              </button>
-
-              <button
-                type="submit"
-                className="calendar-modal-submit-button"
-                disabled={isSavingEvent}
-              >
-                {isSavingEvent ? "Lagrer..." : "Lagre endringer"}
-              </button>
-            </div>
+            <DialogActions>
+              <Button variant="quiet" disabled={isSavingEvent} onClick={closeEditEventModal}>Avbryt</Button>
+              <Button type="submit" disabled={isSavingEvent}>{isSavingEvent ? "Lagrer..." : "Lagre endringer"}</Button>
+            </DialogActions>
           </form>
-        </div>
+        </Dialog>
       )}
     </main>
   );

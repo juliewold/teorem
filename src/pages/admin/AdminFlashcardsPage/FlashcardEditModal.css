@@ -1,25 +1,12 @@
-/* Flashcard editor: a two-pane dialog with a live preview beside the form and a fixed footer. */
-
-.fc-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  display: grid;
-  place-items: center;
-  padding: 16px;
-  background: rgb(20 16 26 / 55%);
-}
-.fc-modal {
-  width: min(100%, 1480px);
+.ui-dialog.fc-modal {
+  max-width: 1480px;
   height: min(calc(100dvh - 32px), 980px);
+  padding: 0;
+  overflow: hidden;
+}
+.fc-modal[open] {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--app-border-strong);
-  border-radius: 18px;
-  background: var(--app-surface);
-  box-shadow: 0 24px 70px rgb(20 14 30 / 28%);
-  overflow: hidden;
-  color: var(--app-text-neutral);
 }
 /* Header ----------------------------------------------------------------- */
 
@@ -387,9 +374,7 @@
 .fc-btn-primary:hover:not(:disabled) {
   filter: brightness(1.05);
 }
-@media (max-width: 960px){.fc-backdrop {
-    padding: 8px;
-  }
+@media (max-width: 960px){
 .fc-modal {
     height: calc(100dvh - 16px);
   }
