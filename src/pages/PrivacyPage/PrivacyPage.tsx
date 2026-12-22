@@ -92,6 +92,7 @@ export const PrivacyPage = () => {
           Kontoopplysninger og personlig bruk lagres så lenge kontoen finnes. Når kontoen slettes, fjernes de fra den
           aktive databasen. Sikkerhetskopier og tekniske logger hos tjenesteleverandørene kan beholdes i en begrenset
           periode: Supabase tar daglige sikkerhetskopier og beholder dem i 7 dager.
+          Vi tar i tillegg egne, krypterte sikkerhetskopier. Kopier eldre enn 35 dager slettes når vi tar en ny.
         </p>
       </section>
 
