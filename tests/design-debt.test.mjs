@@ -9,6 +9,8 @@ const LIMITS = {
   hexColours: 1308,
   nonStandardBreakpoints: 106,
   importantRules: 45,
+  radiiOutsideScale: 2,
+  layersOutsideScale: 1,
   uncheckedFiles: 130,
   pageStylesUsedElsewhere: 0,
   componentsImportingPages: 0,
@@ -39,6 +41,19 @@ test("colours in stylesheets come from tokens", () => {
 test("new media queries use the standard breakpoints", () => {
   const widths = stylesheets.flatMap(name => [...css(name).matchAll(/@media[^{]*?width:\s*(\d+)px/g)].map(match => match[1]));
   atMost(widths.filter(width => !STANDARD_BREAKPOINTS.has(width)).length, LIMITS.nonStandardBreakpoints, "Media queries with another width");
+});
+
+// Teaching content keeps its own sizes. It is not part of the scale.
+const TEACHING = /^src\/(subjects|styles\/tokens|components\/(lesson|lecture|animations|common\/(CodeBlock|RichText|MathText)|notes\/(ReadOnlyNote|NoteEditor\/examNoteStyles)|flashcards\/FlashcardPlot))/;
+const appStylesheets = stylesheets.filter(name => !TEACHING.test(name));
+
+test("corners and layers use the scale", () => {
+  const radii = appStylesheets.flatMap(name => [...css(name).matchAll(/border(?:-(?:top|bottom)-(?:left|right))?-radius:\s*([^;}]+)/g)]
+    .filter(match => /(?<![\w-])(?:[4-9]|\d{2,})(?:\.\d+)?px|\d*\.?\d+rem/.test(match[1])).map(match => `${name}: ${match[1]}`));
+  atMost(radii.length, LIMITS.radiiOutsideScale, `Corners without --radius-*\n${radii.join("\n")}\n`);
+  const layers = appStylesheets.flatMap(name => [...css(name).matchAll(/z-index:\s*(\d+)/g)]
+    .filter(match => Number(match[1]) > 5).map(match => `${name}: ${match[1]}`));
+  atMost(layers.length, LIMITS.layersOutsideScale, `Layers without --layer-*\n${layers.join("\n")}\n`);
 });
 
 test("!important is not used to win over another rule", () => {
