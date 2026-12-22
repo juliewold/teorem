@@ -2,13 +2,14 @@ import { Alert } from "../../ui/Alert/Alert";
 import { Button } from "../../ui/Button/Button";
 import "./FlashcardPractice.css";
 
-import { lazy, Suspense, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, type SyntheticEvent } from "react";
+import { createElement, lazy, Suspense, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, type SyntheticEvent } from "react";
 
 import { useFlashcardRating, type FlashcardRatingStore } from "../../../hooks/useFlashcardRating";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
 import type { FlashcardLevel, FlashcardProgress } from "../../../services/study/flashcardProgressService";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import { subjectConfig } from "../../../services/subjects/subjectConfig";
+import { subjectModules } from "../../../subjects/modules";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import { FlashcardExplanation } from "../FlashcardExplanation/FlashcardExplanation";
 import { LearningAidControls, type FlashcardLearningAids } from "../FlashcardLearningAids/FlashcardLearningAids";
@@ -415,15 +416,18 @@ function isRuntimeCard(card: DatabaseFlashcard) {
   return aids !== undefined && card.multipleChoice && card.slug.startsWith(aids.slugPrefix);
 }
 
-const Tdt4120LearningCard = lazy(() => import("../../../subjects/tdt4120/flashcards/Tdt4120LearningCard"));
+// The interactive card of each course that has one. Downloaded when the first such card is shown.
+const learningCards = new Map(Object.entries(subjectModules).flatMap(([id, { flashcards }]) =>
+  flashcards ? [[id, lazy(flashcards.learningCard)] as const] : []));
 
 export function PracticeCard(props: PracticeCardProps) {
-  if (!isRuntimeCard(props.flashcard)) {
+  const learningCard = isRuntimeCard(props.flashcard) ? learningCards.get(props.flashcard.subjectId) : undefined;
+  if (!learningCard) {
     return <PracticeCardBody {...props} />;
   }
   return (
     <Suspense fallback={<LoadingPlaceholder label="Laster kort…" />}>
-      <Tdt4120LearningCard {...props} />
+      {createElement(learningCard, props)}
     </Suspense>
   );
 }

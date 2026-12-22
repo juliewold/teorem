@@ -19,19 +19,17 @@ import {
 } from "../../../services/exams/examAttemptsService";
 import { getExamsBySubject, type DatabaseExam } from "../../../services/exams/examsService";
 import { getProgressForExams } from "../../../services/exams/examTaskProgressService";
-import { getBankSetCards, listBankSets } from "../../../subjects/tdt4120/exams/examSetAccess";
+import type { ExamCardEntry } from "../../../services/exams/examBank/examBankModel";
+import { useExamSources } from "../../../hooks/useExamSources";
 import { ExamBankProgressProvider } from "../../../components/exams/examBank/examBankProgress";
 import { useExamBankProgress } from "../../../components/exams/examBank/examBankContext";
-import { tdt4160SolutionSets } from "../../../subjects/tdt4160/exams/felles/solutionSets";
 import { buildHubRows, groupRowsByYear, type HubRow } from "./examHubRows";
-import { subjectConfig } from "../../../services/subjects/subjectConfig";
 
 type Tab = "sett" | "forsok";
 
 // Fremdriften i banken er kan-godt-nivåer. Den vises som egen linje, aldri blandet med fullførte PDF-oppgaver.
-function BankMastery({ examRef }: { examRef: string }) {
+function BankMastery({ cards }: { cards: ExamCardEntry[] | null | undefined }) {
   const { progress, ready } = useExamBankProgress();
-  const cards = getBankSetCards(examRef);
   if (!ready || !cards?.length) return null;
   const counts = countFlashcardLevels(cards, progress);
   return (
@@ -44,8 +42,10 @@ function BankMastery({ examRef }: { examRef: string }) {
   );
 }
 
-function SetRow({ row, subjectId, pending, onSimulate }: {
+function SetRow({ row, cards, subjectId, pending, onSimulate }: {
   row: HubRow;
+  /** The tasks, when the set is in the exam bank. */
+  cards: ExamCardEntry[] | null | undefined;
   subjectId: string;
   pending: AttemptSummary | undefined;
   onSimulate: (row: HubRow) => void;
@@ -69,7 +69,7 @@ function SetRow({ row, subjectId, pending, onSimulate }: {
           <span className={`exam-cover exam-form tone-${row.form.tone}`}>{row.form.label}</span>
         </div>
         <p className="exam-row-meta">{row.meta}</p>
-        {row.kind === "bank" && row.bankSetId && <BankMastery examRef={`bank:${row.bankSetId}`} />}
+        {row.kind === "bank" && <BankMastery cards={cards} />}
         {row.kind === "pdf" && row.pdfTotal !== undefined && (
           <div className="exam-row-progress">
             <span>Oppgaver fullført {row.pdfCompleted ?? 0} av {row.pdfTotal}</span>
@@ -132,8 +132,7 @@ function ExamHub({ tab }: { tab: Tab }) {
   const { subjectId = "" } = useParams();
   const navigate = useNavigate();
   const base = `/fag/${subjectId}/eksamen`;
-  const examSources = subjectConfig(subjectId).exams ?? {};
-  const hasBank = Boolean(examSources.bank);
+  const { bank, solutionPages } = useExamSources(subjectId);
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -183,27 +182,27 @@ function ExamHub({ tab }: { tab: Tab }) {
   const rows = useMemo(
     () => buildHubRows({
       subjectId,
-      bankSets: hasBank ? listBankSets() : [],
+      bankSets: bank?.sets() ?? [],
       pdfExams,
       pdfCompleted,
       simulatable,
-      solutions: examSources.lecturePageSets ? tdt4160SolutionSets() : [],
+      solutions: solutionPages,
     }),
-    [subjectId, hasBank, examSources.lecturePageSets, pdfExams, pdfCompleted, simulatable],
+    [subjectId, bank, solutionPages, pdfExams, pdfCompleted, simulatable],
   );
 
   const groups = useMemo(() => groupRowsByYear(rows), [rows]);
   const pendingAttempts = attempts.filter((attempt) => attempt.status === "in_progress");
   const pendingFor = (examRef: string | null) => (examRef ? pendingAttempts.find((attempt) => attempt.examRef === examRef) : undefined);
 
-  const dialogTasks = dialogRow?.examRef ? simulationTasksFor(dialogRow.examRef) : null;
+  const dialogTasks = dialogRow?.examRef ? simulationTasksFor(bank?.cards(dialogRow.examRef)) : null;
 
   const start = async (extraMinutes: number) => {
     if (!dialogRow?.examRef) return;
     setStarting(true);
     setStartError("");
     try {
-      const attemptId = await startExamAttempt(dialogRow.examRef, extraMinutes * 60, simulationTasksFor(dialogRow.examRef).tasks);
+      const attemptId = await startExamAttempt(dialogRow.examRef, extraMinutes * 60, simulationTasksFor(bank?.cards(dialogRow.examRef)).tasks);
       navigate(`${base}/forsok/${attemptId}`);
     } catch (caught) {
       setStartError(caught instanceof Error ? caught.message : "Kunne ikke starte eksamen.");
@@ -233,7 +232,7 @@ function ExamHub({ tab }: { tab: Tab }) {
               <h2>{group.year}</h2>
               <ul className="exam-rows">
                 {group.rows.map((row) => (
-                  <SetRow key={row.id} row={row} subjectId={subjectId} pending={pendingFor(row.examRef)} onSimulate={setDialogRow} />
+                  <SetRow key={row.id} row={row} cards={row.bankSetId ? bank?.cards(`bank:${row.bankSetId}`) : null} subjectId={subjectId} pending={pendingFor(row.examRef)} onSimulate={setDialogRow} />
                 ))}
               </ul>
             </section>

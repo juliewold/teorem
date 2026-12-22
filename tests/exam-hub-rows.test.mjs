@@ -14,7 +14,8 @@ registerHooks({
   },
 });
 
-const { buildHubRows, groupRowsByYear, isSameSitting, formatDuration } = await import(
+const { formatDuration } = await import('../src/services/exams/examDuration.ts');
+const { buildHubRows, groupRowsByYear, isSameSitting } = await import(
   '../src/pages/exams/ExamHubPage/examHubRows.ts'
 );
 
