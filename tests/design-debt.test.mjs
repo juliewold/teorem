@@ -1,0 +1,67 @@
+// Guards for the design system (docs/standarder/design-tokens.md). Each number is what the code still has today.
+// A number may only go down: lower the limit when a change removes some, and never raise it to make a test pass.
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const LIMITS = {
+  hexColours: 2720,
+  nonStandardBreakpoints: 111,
+  importantRules: 56,
+  uncheckedFiles: 131,
+  pageStylesUsedElsewhere: 7,
+  componentsImportingPages: 5,
+};
+
+const STANDARD_BREAKPOINTS = new Set(["480", "600", "900", "1100"]);
+const root = new URL("..", import.meta.url).pathname;
+const files = readdirSync(join(root, "src"), { recursive: true })
+  .map(name => join("src", name))
+  .filter(name => /\.(css|tsx?)$/.test(name));
+const source = new Map(files.map(name => [name, readFileSync(join(root, name), "utf8")]));
+const stylesheets = files.filter(name => name.endsWith(".css"));
+const css = name => source.get(name).replace(/\/\*[\s\S]*?\*\//g, "");
+
+const count = (names, pattern) => names.reduce((sum, name) => sum + (css(name).match(pattern) ?? []).length, 0);
+const importsOf = name => [...source.get(name).matchAll(/(?:from|import|@import)\s*\(?\s*["']([^"']+)["']/g)]
+  .filter(([, target]) => target.startsWith("."))
+  .map(([, target]) => join(name, "..", target));
+
+function atMost(actual, limit, what) {
+  assert.ok(actual <= limit, `${what}: ${actual}, the limit is ${limit}. See docs/standarder/design-tokens.md.`);
+}
+
+test("colours in stylesheets come from tokens", () => {
+  atMost(count(stylesheets.filter(name => !name.startsWith("src/styles/")), /#[0-9a-f]{3,8}\b/gi), LIMITS.hexColours, "Hex colours outside src/styles");
+});
+
+test("new media queries use the standard breakpoints", () => {
+  const widths = stylesheets.flatMap(name => [...css(name).matchAll(/@media[^{]*?width:\s*(\d+)px/g)].map(match => match[1]));
+  atMost(widths.filter(width => !STANDARD_BREAKPOINTS.has(width)).length, LIMITS.nonStandardBreakpoints, "Media queries with another width");
+});
+
+test("!important is not used to win over another rule", () => {
+  atMost(count(stylesheets, /!important/g), LIMITS.importantRules, "!important");
+});
+
+test("no new file turns off type checking", () => {
+  const unchecked = files.filter(name => /^\s*\/\/ @ts-nocheck/m.test(source.get(name)));
+  atMost(unchecked.length, LIMITS.uncheckedFiles, "Files with @ts-nocheck");
+  const outside = unchecked.filter(name => !/^src\/subjects\/tdt4120\/(lectures|exams)\//.test(name));
+  assert.deepEqual(outside, [], "@ts-nocheck is only left in the older TDT4120 lecture and exam modules");
+});
+
+test("a page's stylesheet is used by that page only", () => {
+  const shared = files.flatMap(name => importsOf(name)
+    .filter(target => target.startsWith("src/pages/") && target.endsWith(".css"))
+    .filter(target => !join(name, "..").startsWith(join(target, "..")) && !join(target, "..").startsWith(join(name, "..")))
+    .map(target => `${name} -> ${target}`));
+  atMost(shared.length, LIMITS.pageStylesUsedElsewhere, `Page stylesheets used elsewhere\n${shared.join("\n")}\n`);
+});
+
+test("shared components do not import from pages", () => {
+  const imports = files.filter(name => name.startsWith("src/components/"))
+    .flatMap(name => importsOf(name).filter(target => target.startsWith("src/pages/")).map(target => `${name} -> ${target}`));
+  atMost(imports.length, LIMITS.componentsImportingPages, `Components importing pages\n${imports.join("\n")}\n`);
+});
