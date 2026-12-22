@@ -222,7 +222,7 @@
   margin: var(--space-4) 0 0;
   text-align: center;
   color: var(--app-muted-strong);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 /* Follows the Google Identity "Sign in with Google" colours (light: #FFFFFF with #747775 stroke,
@@ -241,7 +241,7 @@
   background: #ffffff;
   color: #1f1f1f;
   font-family: "Google Sans", Roboto, Arial, sans-serif;
-  font-size: 14px;
+  font-size: var(--text-14);
   font-weight: 500;
   line-height: 20px;
   cursor: pointer;

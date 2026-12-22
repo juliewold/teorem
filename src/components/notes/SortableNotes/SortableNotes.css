@@ -10,5 +10,5 @@
 .note-drag-handle:active { cursor: grabbing; }
 .note-drag-handle:focus-visible, .is-drop-target { outline: 2px solid var(--app-accent); outline-offset: 2px; border-radius: var(--radius-16); }
 .note-drag-handle:disabled { cursor: wait; opacity: .5; }
-.note-order-status { color: var(--app-muted); font-size: .85rem; }
+.note-order-status { color: var(--app-muted); font-size: var(--text-14); }
 .note-order-status:empty { display: none; }

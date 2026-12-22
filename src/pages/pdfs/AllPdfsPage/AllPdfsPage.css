@@ -4,7 +4,7 @@
 
   color: #777183;
 
-  font-size: 1rem;
+  font-size: var(--text-16);
   line-height: 1.6;
 }
 .all-pdfs-years {
@@ -20,7 +20,7 @@
 
   color: #241f2d;
 
-  font-size: 1.25rem;
+  font-size: var(--text-20);
   font-weight: 700;
 }
 .all-pdfs-grid {
@@ -37,7 +37,7 @@
   }
 .all-pdfs-year-title {
     margin-bottom: var(--space-16);
-    font-size: 1.1rem;
+    font-size: var(--text-18);
   }
 .all-pdfs-grid {
     grid-template-columns: 1fr;

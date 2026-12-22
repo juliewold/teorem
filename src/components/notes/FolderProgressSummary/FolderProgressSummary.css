@@ -5,7 +5,7 @@
   width: 100%;
   max-width: 360px;
   color: var(--theme-muted, #6b6275);
-  font-size: 0.84rem;
+  font-size: var(--text-13);
   font-weight: 500;
 }
 .folder-progress-bar {
@@ -33,5 +33,5 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-6);
-  font-size: 0.8rem;
+  font-size: var(--text-13);
 }

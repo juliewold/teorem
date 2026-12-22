@@ -33,14 +33,14 @@
   color: var(--attempt-muted);
 }
 .attempt-note {
-  font-size: 0.88rem;
+  font-size: var(--text-14);
 }
 .attempt-submit,
 .attempt-step,
 .attempt-mark,
 .attempt-assess-option {
   font: inherit;
-  font-size: 0.92rem;
+  font-size: var(--text-15);
   cursor: pointer;
   border-radius: var(--radius-pill);
   border: 1px solid var(--attempt-border);
@@ -82,7 +82,7 @@
 }
 .attempt-bar-kicker {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--text-12);
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -90,7 +90,7 @@
 }
 .attempt-bar h1 {
   margin: 0;
-  font-size: 1.02rem;
+  font-size: var(--text-16);
   line-height: 1.3;
 }
 .attempt-bar-progress {
@@ -98,7 +98,7 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-12);
   margin: 0;
-  font-size: 0.86rem;
+  font-size: var(--text-14);
   color: var(--attempt-muted);
   font-variant-numeric: tabular-nums;
 }
@@ -111,11 +111,11 @@
   gap: var(--space-6);
 }
 .attempt-countdown-label {
-  font-size: 0.78rem;
+  font-size: var(--text-12);
   color: var(--attempt-muted);
 }
 .attempt-countdown strong {
-  font-size: 1.15rem;
+  font-size: var(--text-18);
   font-variant-numeric: tabular-nums;
 }
 .attempt-countdown.is-warning strong {
@@ -143,7 +143,7 @@
   justify-content: space-between;
   align-items: center;
   cursor: pointer;
-  font-size: 0.86rem;
+  font-size: var(--text-14);
   font-weight: 700;
   list-style: none;
 }
@@ -170,7 +170,7 @@
   margin: var(--space-10) 0 0;
   padding: 0;
   list-style: none;
-  font-size: 0.76rem;
+  font-size: var(--text-12);
   color: var(--attempt-muted);
 }
 /* Oppgaveflisene: status vises med farge, ikon og ramme samtidig, slik at det ikke bare er farge som skiller dem. */
@@ -190,7 +190,7 @@
   background: transparent;
   color: var(--attempt-muted);
   font: inherit;
-  font-size: 0.88rem;
+  font-size: var(--text-14);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   cursor: pointer;
@@ -244,7 +244,7 @@
   width: 20px;
   height: 20px;
   aspect-ratio: auto;
-  font-size: 0.7rem;
+  font-size: var(--text-12);
   border-radius: var(--radius-4);
   cursor: default;
 }
@@ -281,7 +281,7 @@
   justify-self: end;
 }
 .attempt-pager-position {
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -294,7 +294,7 @@
 .attempt-save {
   margin: var(--space-10) 0 0;
   min-height: 1.2em;
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   color: var(--attempt-muted);
   text-align: right;
 }
@@ -313,11 +313,11 @@
 }
 .attempt-question-header h2 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: var(--text-18);
 }
 .attempt-mark {
   min-height: 32px;
-  font-size: 0.86rem;
+  font-size: var(--text-14);
   padding: 0 var(--space-12);
 }
 .attempt-mark.is-marked {
@@ -328,7 +328,7 @@
 .attempt-question-body p {
   max-width: 68ch;
   margin: 0 0 var(--space-12);
-  font-size: 1.04rem;
+  font-size: var(--text-16);
   line-height: 1.65;
 }
 .attempt-figure {
@@ -349,7 +349,7 @@
 .attempt-options legend {
   padding: 0;
   margin-bottom: var(--space-8);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 700;
 }
 .attempt-option {
@@ -361,7 +361,7 @@
   border: 1px solid var(--attempt-border);
   border-radius: var(--radius-10);
   cursor: pointer;
-  font-size: 1rem;
+  font-size: var(--text-16);
   line-height: 1.5;
 }
 .attempt-option:hover {
@@ -396,7 +396,7 @@
   background: var(--attempt-background);
   color: var(--attempt-text);
   font: inherit;
-  font-size: 1rem;
+  font-size: var(--text-16);
   line-height: 1.6;
   resize: vertical;
 }
@@ -414,7 +414,7 @@
 }
 .attempt-results-header h1 {
   margin: var(--space-2) 0 0;
-  font-size: 1.5rem;
+  font-size: var(--text-24);
 }
 .attempt-summary {
   display: flex;
@@ -427,7 +427,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-6);
-  font-size: 0.92rem;
+  font-size: var(--text-15);
 }
 .attempt-chip + .attempt-chip::before {
   content: "·";
@@ -471,7 +471,7 @@
   background: var(--attempt-surface);
   color: var(--attempt-text);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: var(--text-14);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
 }
@@ -515,7 +515,7 @@
 }
 .attempt-review-block h3 {
   margin: 0 0 var(--space-8);
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--attempt-muted);
@@ -542,13 +542,13 @@
   border-left-color: var(--attempt-wrong);
 }
 .attempt-review-option .tag {
-  font-size: 0.76rem;
+  font-size: var(--text-12);
   font-weight: 700;
   color: var(--attempt-muted);
 }
 .attempt-status {
   display: inline-block;
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   font-weight: 700;
 }
 .attempt-status.tone-right {
@@ -597,6 +597,6 @@
     height: 70vh;
   }
 .attempt-question-body p {
-    font-size: 1rem;
+    font-size: var(--text-16);
   }
 }

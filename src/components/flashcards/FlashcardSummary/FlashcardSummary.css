@@ -18,7 +18,7 @@
 }
 .flashcard-practice-screen .flashcard-summary-head h2 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--text-24);
   line-height: 1.2;
 }
 .flashcard-practice-screen .flashcard-summary-icon {
@@ -28,7 +28,7 @@
 .flashcard-practice-screen .flashcard-summary-count {
   margin: 0;
   color: var(--app-muted-neutral);
-  font-size: 0.95rem;
+  font-size: var(--text-15);
 }
 .flashcard-practice-screen .flashcard-summary-block {
   display: flex;
@@ -55,7 +55,7 @@
 }
 .flashcard-practice-screen .flashcard-summary-figure span {
   color: var(--app-muted-neutral);
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   font-weight: 600;
 }
 .flashcard-practice-screen .flashcard-summary-figure--success strong {
@@ -98,7 +98,7 @@
 .flashcard-practice-screen .flashcard-summary-note {
   margin: 0;
   color: var(--app-muted-neutral);
-  font-size: 0.95rem;
+  font-size: var(--text-15);
 }
 .flashcard-practice-screen .flashcard-summary-actions {
   display: flex;

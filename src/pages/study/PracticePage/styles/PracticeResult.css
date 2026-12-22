@@ -64,12 +64,12 @@
 
 .result-summary-card span {
   color: var(--app-muted-strong);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .result-summary-card strong {
   color: var(--app-text-strong);
-  font-size: 1.45rem;
+  font-size: var(--text-24);
 }
 
 /* -------------------------------------------------- */
@@ -98,7 +98,7 @@
 
 .result-topic-heading > span {
   color: var(--app-muted-strong);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .result-topic-list {
@@ -138,13 +138,13 @@
 
   color: var(--app-accent);
 
-  font-size: 1rem;
+  font-size: var(--text-16);
 }
 
 .result-topic-card-header span {
   color: var(--app-muted-strong);
 
-  font-size: 0.82rem;
+  font-size: var(--text-13);
 }
 
 .result-topic-progress {
@@ -202,7 +202,7 @@
 
   color: var(--app-muted-strong);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .result-question-list {
@@ -255,7 +255,7 @@
 
   color: var(--app-text-strong);
 
-  font-size: 1.05rem;
+  font-size: var(--text-16);
   line-height: 1.6;
 }
 
@@ -293,7 +293,7 @@
 }
 
 .result-question-meta span {
-  font-size: 0.85rem;
+  font-size: var(--text-14);
 }
 
 /* -------------------------------------------------- */
@@ -327,7 +327,7 @@
 .result-answer-grid span {
   color: var(--app-muted-strong);
 
-  font-size: 0.82rem;
+  font-size: var(--text-13);
 }
 
 .result-user-answer-correct {

@@ -57,7 +57,7 @@ a.resource-card:active { transform: translateY(1px); }
   padding: var(--space-8) var(--space-4);
   border-bottom: 1px solid var(--app-border);
   color: var(--theme-text, #211a32);
-  font-size: 0.95rem;
+  font-size: var(--text-15);
   text-decoration: none;
 }
 a.resource-list-item:hover { color: var(--theme-accent, #7950c6); }

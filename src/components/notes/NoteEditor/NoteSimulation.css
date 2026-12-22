@@ -6,7 +6,7 @@
 .note-simulation-missing {
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-12);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 .note-simulation-loading {
   color: var(--app-muted);
@@ -22,7 +22,7 @@
   gap: var(--space-12) var(--space-16);
   align-items: flex-end;
   margin-bottom: var(--space-12);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 .note-simulation-input {
   display: flex;

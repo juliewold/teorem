@@ -6,7 +6,7 @@
 
 .concept-suggestions h2 {
   margin: 0 0 var(--space-16);
-  font-size: 1.25rem;
+  font-size: var(--text-20);
   font-weight: 700;
   color: var(--theme-text, #111827);
 }
@@ -37,8 +37,8 @@
 
 .concept-suggestion-content h3 {
   margin: 0 0 var(--space-6);
-  font-size: 1rem;
-  font-weight: 650;
+  font-size: var(--text-16);
+  font-weight: 600;
   color: var(--theme-text, #111827);
 }
 
@@ -47,7 +47,7 @@
   max-width: 700px;
 
   color: var(--app-muted-neutral);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   line-height: 1.5;
 }
 
@@ -60,7 +60,7 @@
   border-radius: var(--radius-6);
 
   color: var(--theme-muted, #4b5563);
-  font-size: 0.75rem;
+  font-size: var(--text-12);
   font-weight: 600;
 }
 

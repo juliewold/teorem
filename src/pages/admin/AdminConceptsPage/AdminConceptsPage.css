@@ -21,7 +21,7 @@
   margin-top: var(--space-10);
 
   color: var(--theme-text, #374151);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 600;
 }
 
@@ -60,7 +60,7 @@
   margin: 0 0 var(--space-10);
 
   color: var(--app-accent);
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -68,7 +68,7 @@
 .admin-concept-links-empty {
   margin: 0;
   color: var(--theme-muted, #71717a);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .admin-concept-links-list {
@@ -81,7 +81,7 @@
   align-items: center;
   gap: var(--space-8);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .admin-concept-link span {
@@ -94,7 +94,7 @@
   justify-content: space-between;
   gap: var(--space-16);
 
-  font-size: 0.9rem;
+  font-size: var(--text-14);
 }
 
 .admin-concept-link-name {

@@ -20,7 +20,7 @@
 .admin-video-card h2 {
   margin: 0 0 1.25rem;
   color: var(--theme-text, #211a32);
-  font-size: 1.35rem;
+  font-size: var(--text-20);
 }
 
 .admin-video-form {
@@ -31,7 +31,7 @@
 .admin-video-form label {
   margin-top: var(--space-8);
   color: var(--theme-text, #3f3455);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 700;
 }
 
@@ -67,7 +67,7 @@
 .admin-video-field-help {
   margin: var(--space-2) 0 var(--space-6);
   color: var(--theme-muted, #777080);
-  font-size: 0.82rem;
+  font-size: var(--text-13);
   line-height: 1.5;
 }
 
@@ -88,7 +88,7 @@
 .preview-label {
   margin: 0 0 var(--space-16);
   color: var(--app-accent-light);
-  font-size: 0.78rem;
+  font-size: var(--text-12);
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -110,7 +110,7 @@
 
 .video-preview-structure span {
   color: #8c69d0;
-  font-size: 0.72rem;
+  font-size: var(--text-12);
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -170,7 +170,7 @@
   padding-bottom: var(--space-12);
   border-bottom: 2px solid var(--app-border);
   color: var(--theme-text, #35294a);
-  font-size: 1.15rem;
+  font-size: var(--text-18);
 }
 
 .uploaded-video-topic-list {
@@ -197,7 +197,7 @@
 .uploaded-video-topic-heading h4 {
   margin: 0;
   color: #49346f;
-  font-size: 1rem;
+  font-size: var(--text-16);
 }
 
 .uploaded-video-order-label {
@@ -206,7 +206,7 @@
   border-radius: var(--radius-pill);
   background: var(--app-surface);
   color: #7950c6;
-  font-size: 0.75rem;
+  font-size: var(--text-12);
   font-weight: 800;
 }
 
@@ -235,7 +235,7 @@
 .uploaded-video-subtopic-heading h5 {
   margin: 0;
   color: var(--theme-muted, #57426e);
-  font-size: 0.95rem;
+  font-size: var(--text-15);
 }
 
 .uploaded-video-list {
@@ -262,14 +262,14 @@
 .uploaded-video-information h6 {
   margin: 0 0 var(--space-6);
   color: var(--app-text);
-  font-size: 0.95rem;
+  font-size: var(--text-15);
   overflow-wrap: anywhere;
 }
 
 .uploaded-video-information p {
   margin: var(--space-6) 0 0;
   color: var(--theme-muted, #7b7482);
-  font-size: 0.8rem;
+  font-size: var(--text-13);
   overflow-wrap: anywhere;
 }
 
@@ -279,7 +279,7 @@
   border-radius: var(--radius-pill);
   background: var(--app-soft);
   color: #7450b5;
-  font-size: 0.72rem;
+  font-size: var(--text-12);
   font-weight: 800;
 }
 

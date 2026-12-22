@@ -22,7 +22,7 @@
 }
 .admin-flashcard-image-current button {
   font: inherit;
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   padding: var(--space-6) var(--space-12);
   border-radius: var(--radius-8);
   border: 1px solid var(--app-border);

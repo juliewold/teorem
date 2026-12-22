@@ -1,8 +1,8 @@
 .fl-root .exbank { container-type: inline-size; }
 .fl-root .exam-bank-back {
   display: inline-block;
-  font-size: 0.9rem;
-  font-weight: 650;
+  font-size: var(--text-14);
+  font-weight: 600;
   margin-bottom: var(--space-6);
   text-decoration: none;
 }
@@ -14,7 +14,7 @@
   background: var(--purple-soft);
   color: var(--purple);
   border-color: var(--purple-soft);
-  font-weight: 650;
+  font-weight: 600;
 }
 .fl-root .exbank .exam-bank-action:hover { border-color: var(--purple); }
 .fl-root .exam-bank-coverage { color: var(--amber); }
@@ -144,5 +144,5 @@
 .fl-root .exam-bank-task-content > .exam-bank-rating button {
   min-height: 32px;
   padding: 0 var(--space-12);
-  font-size: 0.86rem;
+  font-size: var(--text-14);
 }

@@ -15,7 +15,7 @@
 .folder-topic-name {
   margin: var(--space-8) 0 0;
   color: #817687;
-  font-size: 0.92rem;
+  font-size: var(--text-15);
 }
 .folder-page-progress {
   margin-top: var(--space-14);
@@ -54,7 +54,7 @@
 .notes-label {
   margin: 0 0 var(--space-8);
   color: var(--app-accent-bright);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;

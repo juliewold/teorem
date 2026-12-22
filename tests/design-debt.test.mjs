@@ -9,6 +9,7 @@ const LIMITS = {
   hexColours: 1308,
   nonStandardBreakpoints: 106,
   importantRules: 45,
+  textSizesOutsideScale: 83,
   spacesOutsideScale: 232,
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
@@ -47,6 +48,10 @@ test("new media queries use the standard breakpoints", () => {
 // Teaching content keeps its own sizes. It is not part of the scale.
 const TEACHING = /^src\/(subjects|styles\/tokens|components\/(lesson|lecture|animations|common\/(CodeBlock|RichText|MathText)|notes\/(ReadOnlyNote|NoteEditor\/examNoteStyles)|flashcards\/FlashcardPlot))/;
 const appStylesheets = stylesheets.filter(name => !TEACHING.test(name));
+
+test("text sizes use the scale", () => {
+  atMost(count(appStylesheets, /font-size:\s*\d*\.?\d+(?:px|rem)/g), LIMITS.textSizesOutsideScale, "Text sizes without --text-*");
+});
 
 test("spacing uses the scale", () => {
   const spaces = appStylesheets.flatMap(name => [...css(name).matchAll(/(?<![\w-])(?:margin|padding|gap|row-gap|column-gap)(?:-[a-z-]+)?:\s*([^;}]+)/g)]

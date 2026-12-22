@@ -53,6 +53,17 @@
   --app-shadow-raised: 0 10px 28px rgba(52, 38, 84, 0.1);
   --app-shadow-floating: 0 12px 32px rgba(34, 28, 41, 0.14);
 
+  /* Text sizes, named by size at the browser default. They follow the text size the user has chosen. */
+  --text-12: 0.75rem;
+  --text-13: 0.8125rem;
+  --text-14: 0.875rem;
+  --text-15: 0.9375rem;
+  --text-16: 1rem;
+  --text-18: 1.125rem;
+  --text-20: 1.25rem;
+  --text-24: 1.5rem;
+  --text-32: 2rem;
+
   /* Spacing between and inside elements, named by size. 2, 6, 10 and 14 are half steps for small parts. */
   --space-2: 2px;
   --space-4: 4px;

@@ -5,12 +5,12 @@
 }
 .ui-field-label {
   color: var(--app-text);
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 700;
 }
 .ui-field-hint {
   color: var(--app-muted);
-  font-size: 0.85rem;
+  font-size: var(--text-14);
   line-height: 1.5;
 }
 .ui-field > :is(input, select, textarea) {

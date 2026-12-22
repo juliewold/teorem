@@ -29,7 +29,7 @@ body {
 .subject-code {
   margin: 0 0 var(--space-12);
   color: #8b5cf6;
-  font-size: 0.9rem;
+  font-size: var(--text-14);
   font-weight: 700;
 }
 .notes-search {
@@ -38,6 +38,6 @@ body {
   padding: var(--space-16) 20px;
   border: 1px solid #e2d8f0;
   border-radius: var(--radius-16);
-  font-size: 1rem;
+  font-size: var(--text-16);
   background: white;
 }

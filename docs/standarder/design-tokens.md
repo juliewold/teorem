@@ -46,9 +46,12 @@ komponenter legges inn i `theme.css`.
 ## Typografi
 
 - Skriften er `system-ui`. Ingen skriftfil lastes ned, bortsett fra Google Sans på Google-knappen.
-- Skriftstørrelser er `rem`. De vanligste trinnene er 0.8, 0.85, 0.9, 0.95 og 1rem, samt 1.2rem til overskrifter.
-  Bruk disse i ny CSS.
-- Eksisterende skriftstørrelser (over 100 ulike verdier) endres ikke uten visuell kontroll.
+- Størrelser: `--text-12`, `-13`, `-14`, `-15`, `-16`, `-18`, `-20`, `-24` og `-32`. Tallet er px ved vanlig tekststørrelse.
+  Verdiene er `rem`, så teksten følger størrelsen brukeren har valgt i nettleseren.
+- 14 og 15 er for kontroller og hjelpetekst, 16 for brødtekst, 18–24 for overskrifter i kort og seksjoner, og 32 for sidetittel.
+  12 er den minste størrelsen.
+- Vekter: 400, 500, 600 og 700. 800 bare for korte merkelapper og store tall.
+- Leksjoner, notatinnhold og eksamensnotater har egne størrelser. De endres ikke som del av grensesnittet.
 
 ## Avstander
 
