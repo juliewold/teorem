@@ -6,7 +6,7 @@
 // Pseudokodene og kjøretidsargumentene følger lysarkene for forelesning 9. Definisjonene og argumentene følger CLRS 19.1, 19.3, 21.1 og 21.2.
 import * as React from "react";
 import { rt, Maa } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { SimDisjoint, DSKomprimering, SimGeneric, SimKruskal, SimPrim, SpenntreFig, KortVsMinFig, SammenlignFig, BytteFig } from "./lec9-sim";
 import { SimConnComp } from "./lec9-conncomp-sim";
 import { SimIntro } from "./lec9-felles";

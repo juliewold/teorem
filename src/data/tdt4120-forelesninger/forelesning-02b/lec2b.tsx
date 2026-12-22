@@ -2,7 +2,7 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { Why, rt } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { SimReduction } from "./lec2b-reduksjon-sim";
 import { PseudoBlock } from "../forelesning-02a/lec2a";
 

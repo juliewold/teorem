@@ -6,7 +6,7 @@
 // Lysark 115 sjekker ikke at stien er enkel. Vår utvidelse for det står merket i N13_VERIFY_LONG.
 // HAS-LONG-PATH er en svart boks i lysark 59–70. Vi bruker bare at den svarer riktig.
 import { rt } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { N13KisteSim, N13UniversalSim, N13TersklingSim } from "./lec13-animasjoner";
 import { Sim13, Graf13 } from "./lec13-sim";
 import {

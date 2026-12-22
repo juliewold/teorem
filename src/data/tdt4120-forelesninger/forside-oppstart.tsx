@@ -8,7 +8,7 @@ import { temaNummer } from "../../components/lecture/LectureTopicPage/temaNaviga
 import { FL_BASE, LECTURE_BASE, SUBJECT_HREF, SUBJECT_ID } from "./routes";
 import { getLectures } from "./registry";
 import { mathifyRoot } from "./shared/felles-komponenter";
-import { ExamBank } from "./eksamen/eksamensbank";
+import { ExamBank } from "../../subjects/tdt4120/exams/eksamensbank";
 import { PensumOppsummering } from "./pensumoppsummering";
 import { OverviewPage } from "./oversikt";
 import { laeringsmalForTema } from "./laeringsmal";

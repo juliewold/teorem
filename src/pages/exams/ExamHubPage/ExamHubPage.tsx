@@ -18,10 +18,10 @@ import {
 } from "../../../services/exams/examAttemptsService";
 import { getExamsBySubject, type DatabaseExam } from "../../../services/exams/examsService";
 import { getProgressForExams } from "../../../services/exams/examTaskProgressService";
-import { getBankSetCards, listBankSets } from "../../../data/tdt4120-forelesninger/eksamen/examSetAccess";
+import { getBankSetCards, listBankSets } from "../../../subjects/tdt4120/exams/examSetAccess";
 import { ExamBankProgressProvider } from "../../../components/exams/examBank/examBankProgress";
 import { useExamBankProgress } from "../../../components/exams/examBank/examBankContext";
-import { tdt4160SolutionSets } from "../../../data/tdt4160-forelesninger/eksamen/felles/solutionSets";
+import { tdt4160SolutionSets } from "../../../subjects/tdt4160/exams/felles/solutionSets";
 import { buildHubRows, groupRowsByYear, type HubRow } from "./examHubRows";
 import { subjectConfig } from "../../../services/subjects/subjectConfig";
 

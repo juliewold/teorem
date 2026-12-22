@@ -53,7 +53,7 @@ Statiske figurer: graf og vektmatrise W (tema 1), sti fra 1 til 2 (tema 1), i, j
 
 ## Eksamens- og øvingskort
 
-Kortfilen er `src/data/tdt4120-forelesninger/eksamen/lec11-kort.tsx`, registrert i `registry.ts`. De eldre kortene `e24d-18` og `e23d-12` er i `eksamen/lec11-13-eksamenskort.tsx`.
+Kortfilen er `src/subjects/tdt4120/exams/lec11-kort.tsx`, registrert i `registry.ts`. De eldre kortene `e24d-18` og `e23d-12` er i `eksamen/lec11-13-eksamenskort.tsx`.
 
 | Kort | Oppgave | Tema | Kontroll |
 |---|---|---|---|

@@ -11,7 +11,7 @@ import { test } from "node:test";
 import ts from "typescript";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const kildeMappe = join(root, "src/data/tdt4160-forelesninger/eksamen/k26");
+const kildeMappe = join(root, "src/subjects/tdt4160/exams/k26");
 const tmp = mkdtempSync(join(tmpdir(), "t4160-k26-"));
 
 // Kompilerer en TypeScript-fil uten avhengigheter til React, og importerer den.

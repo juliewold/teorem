@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { FL_BASE } from "../../routes";
+import { FL_BASE } from "../../../../data/tdt4160-forelesninger/routes";
 import { EksamenSettMestring } from "./eksamensbank";
 import { oppgaveAnker } from "./anker";
 import type { SettInfo } from "./eksamenssett";

@@ -5,7 +5,7 @@
 // en forklaring på hvorfor vi er ferdige (`Gjennomregnet`).
 import * as React from "react";
 import { rt, TeX, MstPseudo } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { MSol, Eks } from "../shared/felles-losning";
 import { RekTreeFig } from "./lec3-rectree";
 import { MK, mc } from "./lec3-splitt-og-hersk-farger";

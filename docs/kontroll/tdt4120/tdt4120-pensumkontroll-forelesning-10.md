@@ -61,7 +61,7 @@ Beslutningstreet i tema 6 er HTML med CSS-variabler, og fungerer i lys og mørk 
 
 ## Eksamens- og øvingskort
 
-Kortfilen er `src/data/tdt4120-forelesninger/eksamen/lec10-kort.tsx`, registrert i `registry.ts`.
+Kortfilen er `src/subjects/tdt4120/exams/lec10-kort.tsx`, registrert i `registry.ts`.
 
 **Flyttet hit fra andre filer** (fjernet fra kildefilen, ellers uendret):
 

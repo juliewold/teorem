@@ -2,7 +2,7 @@
 // Oppgavetekst og løsning er kontrollert mot tidligere eksamener og løsningsforslag (losn) og øving 13.
 // Svaralternativer for eksamenskort som ikke er flervalg på eksamen, er laget for kortet (ownOptions).
 import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
-import { N13OvingGrafFig, N13K33Fig } from "../forelesning-13/lec13-figurer";
+import { N13OvingGrafFig, N13K33Fig } from "../../../data/tdt4120-forelesninger/forelesning-13/lec13-figurer";
 import { SRC_17A13, SRC_18A13, SRC_19A13, SRC_21A13, SRC_22A13, SRC_23A13, SRC_O13 } from "./eksamenKilder";
 
 

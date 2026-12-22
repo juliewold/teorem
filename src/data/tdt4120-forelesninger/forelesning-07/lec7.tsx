@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { RuntimeDerivation, rt, Maa, Fordyp } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { Mac5 } from "../forelesning-05/lec5-mac";
 import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";

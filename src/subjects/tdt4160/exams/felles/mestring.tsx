@@ -1,5 +1,5 @@
 import { ExamBankRating } from "../../../../components/exams/examBank/examBankProgress";
-import type { ExamBankCard } from "../../../../components/exams/examBank/examBankData";
+import type { ExamBankCard } from "../../../../services/exams/examBank/examBankModel";
 
 // Mestringsvurderingen for ett deloppgavekort (rød, gul eller grønn). Lagres i den delte eksamensbanken.
 // Id-en må være unik for deloppgaven, for eksempel «k24-3.3». Progresjonen lagres per bruker.

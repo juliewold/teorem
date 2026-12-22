@@ -1,13 +1,13 @@
 // Gir simuleringen tilgang til oppgavene i et Eksamensbanken-sett. Bruker samme bank som øvingssidene,
 // så oppgaveinnholdet og nøklene (id-ene) er like i begge.
-import "../registry";
-import { getExamCards, getLectures } from "../shared/registry-hook";
+import "../../../data/tdt4120-forelesninger/registry";
+import { getExamCards, getLectures } from "../../../data/tdt4120-forelesninger/shared/registry-hook";
 import {
   buildExamBank,
   type ExamBankCard,
   type ExamBankLecture,
   type ExamCardEntry,
-} from "../../../components/exams/examBank/examBankData";
+} from "../../../services/exams/examBank/examBankModel";
 
 let bank: ReturnType<typeof buildExamBank> | undefined;
 const getBank = () =>

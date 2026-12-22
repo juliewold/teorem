@@ -10,7 +10,7 @@ import { test } from "node:test";
 import ts from "typescript";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const eksamenMappe = join(root, "src/data/tdt4160-forelesninger/eksamen");
+const eksamenMappe = join(root, "src/subjects/tdt4160/exams");
 const tmp = mkdtempSync(join(tmpdir(), "t4160-bank-"));
 const SETT = ["k24", "h24", "k25", "h25", "k26"];
 

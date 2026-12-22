@@ -2,7 +2,7 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { CL } from "../shared/felles-algoritmefigurer";
 import { QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "./lec3-sim";

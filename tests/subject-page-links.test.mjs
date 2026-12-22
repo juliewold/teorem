@@ -10,7 +10,7 @@ test("the TDT4160 pages linked from the subject page keep their keys", async () 
   const [forstaFaget, pensum, exams, lectureList, page] = await Promise.all([
     read("data/tdt4160-forelesninger/forsta-faget/forsta-faget.tsx"),
     read("data/tdt4160-forelesninger/pensum/pensumoppsummering.tsx"),
-    read("data/tdt4160-forelesninger/eksamen/felles/eksamenssett.ts"),
+    read("subjects/tdt4160/exams/felles/eksamenssett.ts"),
     read("data/tdt4160-forelesninger/pensum.ts"),
     read("pages/subjects/SubjectPage/SubjectPage.tsx"),
   ]);

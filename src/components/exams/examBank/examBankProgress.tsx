@@ -5,7 +5,7 @@ import { supabase } from "../../../lib/supabase";
 import type { FlashcardLevel } from "../../../services/study/flashcardProgressService";
 import { flashcardStatusFilterLabels } from "../../../services/study/flashcardProgressStats";
 import "../../flashcards/FlashcardPractice/FlashcardPractice.css";
-import { examCardId, type ExamBankCard, type ExamProgress } from "./examBankData";
+import { examCardId, type ExamBankCard, type ExamProgress } from "../../../services/exams/examBank/examBankModel";
 import { ExamBankProgressContext, emptyExamProgress, useExamBankProgress, type ExamBankProgressState } from "./examBankContext";
 
 export function ExamBankProgressProvider({ children }: { children: ReactNode }) {

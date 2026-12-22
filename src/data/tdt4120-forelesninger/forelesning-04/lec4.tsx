@@ -1,7 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { MstPseudo, RuntimeDerivation, TeX, rt } from "../shared/felles-komponenter";
-import { ExamSection } from "../shared/felles-eksamen";
+import { ExamSection } from "../../../subjects/tdt4120/exams/felles-eksamen";
 import { Eks, MSol, Treg } from "../forelesning-03/lec3-splitt-og-hersk";
 
 // ---------- Forelesning 4: Rangering i lineær tid (ordinært eksamenspensum) ----------
