@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components -- the figure map is a constant of components, read by the flashcard plot */
 import type { ComponentType } from "react";
 
-import { Svg } from "../../../data/curriculum/lessons/figureKit";
+import { Svg } from "../../../components/lesson/figureKit";
 import {
   CLTFigure,
   ConfidenceIntervalsFigure,
@@ -10,7 +10,7 @@ import {
   RegressionIntervalsFigure,
   ResidualFigure,
   TypeIIPowerFigure,
-} from "../../../data/curriculum/lessons/tma4240/figures-begreper";
+} from "../lessons/figures-begreper";
 import {
   BinomialFigure,
   Chi2Figure,
@@ -21,17 +21,17 @@ import {
   PoissonFigure,
   TFigure,
   WeibullFigure,
-} from "../../../data/curriculum/lessons/tma4240/figures-fordelinger";
+} from "../lessons/figures-fordelinger";
 import {
   DistributionChoiceFigure,
   IntervalChoiceFigure,
   RegressionMethodFigure,
-} from "../../../data/curriculum/lessons/tma4240/figures-metode";
+} from "../lessons/figures-metode";
 import {
   NormalRegionFigure,
   RegressionFigure,
   TestChoiceFigure,
-} from "../../../data/curriculum/lessons/tma4240/figures";
+} from "../lessons/figures";
 
 function NormalTwoSidedFigure() {
   return (

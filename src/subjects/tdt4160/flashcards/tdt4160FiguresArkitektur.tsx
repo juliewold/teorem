@@ -1,6 +1,6 @@
 // Arkitekturfigurer for TDT4160-flashcards: flersykelprosessorens tilstander og registre, branch prediction,
 // ROB og registerrenaming, SIMD og roofline. Variant-formatet er beskrevet ved hver komponent.
-import { Svg } from "../../../data/curriculum/lessons/figureKit";
+import { Svg } from "../../../components/lesson/figureKit";
 import { AKSENT, Boks, Kant, Linje, NOYTRAL, Rute, stil, Tekst, Tilstand } from "./tdt4160FigureKit";
 
 // ---------------------------------------------------------------------------

@@ -1,4 +1,4 @@
-import { traversalGraph } from "../../data/curriculum/lessons/exampleGraphs";
+import { traversalGraph } from "../../data/exampleGraphs";
 
 // Step-by-step trace of BFS(G, s) from lecture 8, on the example graph of the figures. Each frame
 // is one event of the algorithm (a dequeue, one edge looked at, a discovery), so the view always
