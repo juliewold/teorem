@@ -1,7 +1,7 @@
 // Gir simuleringen tilgang til oppgavene i et Eksamensbanken-sett. Bruker samme bank som øvingssidene,
 // så oppgaveinnholdet og nøklene (id-ene) er like i begge.
-import "../../../data/tdt4120-forelesninger/registry";
-import { getExamCards, getLectures } from "../../../data/tdt4120-forelesninger/shared/registry-hook";
+import "../lectures/registry";
+import { getExamCards, getLectures } from "../lectures/shared/registry-hook";
 import {
   buildExamBank,
   type ExamBankCard,

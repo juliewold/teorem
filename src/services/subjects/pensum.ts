@@ -1,6 +1,6 @@
-import { LECTURE_OUTLINES } from "../../data/lectureOutlines";
+import { LECTURE_OUTLINES } from "../../subjects/generated/lectureOutlines";
 
-// The shape of the pensum on a subject page. A lecture module (src/data/<id>-forelesninger/pensum.ts) and the
+// The shape of the pensum on a subject page. A lecture module (src/subjects/<id>/lectures/pensum.ts) and the
 // curriculum units of a subject both produce these groups.
 
 export type PensumItem = {

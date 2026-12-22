@@ -2,8 +2,8 @@
 // Fargene er Algdat-rollene fra shared/farger, slik at figurene følger lys og mørk modus.
 import type { CSSProperties, ReactNode } from "react";
 
-import "../../../data/tdt4160-forelesninger/shared/farger";
-import type { Rolle } from "../../../data/tdt4160-forelesninger/shared/farger";
+import "../lectures/shared/farger";
+import type { Rolle } from "../lectures/shared/farger";
 
 export type Stil = { fill: string; stroke: string; text: string };
 

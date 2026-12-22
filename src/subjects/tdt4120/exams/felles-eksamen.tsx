@@ -4,13 +4,13 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
-import { AsymFig } from "../../../data/tdt4120-forelesninger/shared/felles-asymptotisk-figur";
+import { AsymFig } from "../lectures/shared/felles-asymptotisk-figur";
 import { examQuestionNumber } from "../../../services/exams/examBank/examBankModel";
 import { ExamBankRating } from "../../../components/exams/examBank/examBankProgress";
-import { getExamCards } from "../../../data/tdt4120-forelesninger/shared/registry-hook";
+import { getExamCards } from "../lectures/shared/registry-hook";
 import { checkBankAnswer, getBankSolution } from "../../../services/exams/examBank/examBankServer";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import { colorPseudo, Steps, VisBlock, rt } from "../../../data/tdt4120-forelesninger/shared/felles-komponenter";
+import { colorPseudo, Steps, VisBlock, rt } from "../lectures/shared/felles-komponenter";
 
 // Løsningsforslaget kommer fra databasen. Klientkoden har ikke løsningsfeltene.
 export function SolutionBlock({ solution }) {

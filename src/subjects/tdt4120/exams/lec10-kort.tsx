@@ -3,7 +3,7 @@
 // Oppgavetekst og fasit er kontrollert mot løsningsforslagene (losn). Svaralternativene er laget for kortene,
 // merket «ownOptions» der oppgaven er fritekst. Kort som ble flyttet hit fra andre filer, står først.
 import { SRC_26A } from "./lec1-eksamenskort";
-import { OppgDijkstra17, OppgBF25, OppgDijkstra26 } from "../../../data/tdt4120-forelesninger/forelesning-10/lec10-oppgavefigurer";
+import { OppgDijkstra17, OppgBF25, OppgDijkstra26 } from "../lectures/forelesning-10/lec10-oppgavefigurer";
 import { SRC_22D, SRC_25D, SRC_O10 } from "./eksamenKilder";
 
 const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };

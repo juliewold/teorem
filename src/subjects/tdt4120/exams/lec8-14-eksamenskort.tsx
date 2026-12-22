@@ -1,8 +1,8 @@
-import { N13K33Fig } from "../../../data/tdt4120-forelesninger/forelesning-13/lec13-figurer";
+import { N13K33Fig } from "../lectures/forelesning-13/lec13-figurer";
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
-import { OppgDAG, OppgBFS, OppgSCC, OppgSti, OppgUrettet, OppgPuslespill } from "../../../data/tdt4120-forelesninger/forelesning-08/lec8-oppgavefigurer";
+import { OppgDAG, OppgBFS, OppgSCC, OppgSti, OppgUrettet, OppgPuslespill } from "../lectures/forelesning-08/lec8-oppgavefigurer";
 import { SRC_25D, SRC_O8 } from "./eksamenKilder";
 
 // Øving 8 (INGInious-arkivet) og løsningsforslaget lf-08.

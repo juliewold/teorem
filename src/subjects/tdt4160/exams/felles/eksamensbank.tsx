@@ -2,7 +2,7 @@ import { FlashcardProgressBar } from "../../../../components/flashcards/Flashcar
 import { flashcardStatusFilterLabels as labels } from "../../../../services/study/flashcardProgressStats";
 import { levels } from "../../../../services/exams/examBank/examBankModel";
 import "../../../../components/exams/examBank/examBank.css";
-import { FL_BASE } from "../../../../data/tdt4160-forelesninger/routes";
+import { FL_BASE } from "../../lectures/routes";
 import { SETT_INFO } from "./eksamenssett";
 import type { EksamensSett } from "./kort";
 import { temaOversikt, type Tema } from "./tema";

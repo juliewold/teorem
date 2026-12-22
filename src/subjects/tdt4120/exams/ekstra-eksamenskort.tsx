@@ -1,7 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_23A, SRC_24A, SRC_26A } from "./lec1-eksamenskort";
-import { FigEksamen2023, FigEksamen2025 } from "../../../data/tdt4120-forelesninger/forelesning-12/lec12-oppgavefigurer";
+import { FigEksamen2023, FigEksamen2025 } from "../lectures/forelesning-12/lec12-oppgavefigurer";
 import { SRC_22D, SRC_23D, SRC_25D } from "./eksamenKilder";
 
 // Ekstra eksamenskort fra løsningsforslagene 2022 des., 2024 aug., 2025 des. og 2026 aug.

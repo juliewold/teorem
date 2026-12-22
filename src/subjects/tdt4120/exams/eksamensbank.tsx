@@ -6,8 +6,8 @@ import { FlashcardProgressBar } from "../../../components/flashcards/FlashcardPr
 import { orderFlashcardsForPractice, type PracticeOrder } from "../../../services/study/flashcardPracticeOrder";
 import { flashcardStatusFilterLabels as labels } from "../../../services/study/flashcardProgressStats";
 import { ExamCard } from "./felles-eksamen";
-import { getExamCards, getLectures } from "../../../data/tdt4120-forelesninger/shared/registry-hook";
-import { FL_BASE } from "../../../data/tdt4120-forelesninger/routes";
+import { getExamCards, getLectures } from "../lectures/shared/registry-hook";
+import { FL_BASE } from "../lectures/routes";
 import { ExamBankDialog } from "../../../components/exams/examBank/ExamBankDialog";
 import { buildExamBank, countExamLevels, examCardId, examMonth, levels, type ExamBankCard, type ExamBankLecture, type ExamCardEntry, type ExamLevel } from "../../../services/exams/examBank/examBankModel";
 import { ExamBankRating } from "../../../components/exams/examBank/examBankProgress";

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { Oppgavekort } from "../../../../data/tdt4160-forelesninger/shared/oppgavekort";
-import { LosningSteg, Steg } from "../../../../data/tdt4160-forelesninger/shared/eksamenskort";
+import { Oppgavekort } from "../../lectures/shared/oppgavekort";
+import { LosningSteg, Steg } from "../../lectures/shared/eksamenskort";
 import { EksamenMestring } from "./mestring";
 import { oppgaveAnker } from "./anker";
 

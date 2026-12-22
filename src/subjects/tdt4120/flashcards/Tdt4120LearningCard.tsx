@@ -3,7 +3,7 @@ import { PracticeCardBody, type PracticeCardProps } from "../../../components/fl
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
 import { runtimeCards } from "./tdt4120RuntimeCards";
 import { runtimeLearningAids } from "./runtimeAids";
-import "../../../data/tdt4120-forelesninger/forelesninger.css";
+import "../../../components/lecture/forelesninger.css";
 import "./Tdt4120LearningAids.css";
 
 type DerivationStep = { lines: string; text: string; cost: string };

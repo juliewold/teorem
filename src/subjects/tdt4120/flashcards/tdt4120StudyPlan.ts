@@ -1,7 +1,7 @@
 // Metadata for existing TDT4120 cards. The list follows the course lecture order.
 import type { FlashcardPriority } from "../../../services/study/flashcardPracticeOrder";
 import type { FlashcardStudyInfo } from "../../../services/study/flashcardTopics.ts";
-import { COURSE_LECTURES } from "../../../data/tdt4120-forelesninger/lectureIndex.ts";
+import { COURSE_LECTURES } from "../lectures/lectureIndex.ts";
 import { theoryCards } from "./tdt4120TheoryCards.ts";
 
 export const runtimeStudyPlan = [
