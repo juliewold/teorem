@@ -178,13 +178,6 @@
   gap: 0.5rem;
   margin-top: 0.9rem;
 }
-.flashcard-learning-aid-controls .flashcard-secondary-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.65rem;
-  font-size: 0.875rem;
-}
 .flashcard-learning-aid-panel:not([hidden]) {
   margin-top: 0.65rem;
 }
@@ -276,9 +269,6 @@ main.flashcard-practice-page {
 .flashcard-practice-screen .flashcard-progress-track {
   height: 6px;
   margin-top: 0.6rem;
-}
-.flashcard-practice-screen .flashcards-error {
-  margin: 0.5rem 0 0;
 }
 /* The card takes all the free height of the screen. */
 /* A card's slot passes its stage and controls through to the screen. A hidden slot takes no room. */
@@ -613,22 +603,9 @@ main.flashcard-practice-page {
   box-shadow: none;
   transform: none;
 }
-.flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button {
-  border: 1px solid var(--app-border);
-  background: transparent;
-  color: var(--app-text-strong);
-}
-.flashcard-practice-screen .flashcard-practice-actions .flashcard-primary-button {
-  border: 1px solid var(--app-accent);
-  background: var(--app-accent);
-  color: #ffffff;
-}
 .flashcard-practice-screen .flashcard-practice-actions > button:hover {
   transform: none;
   box-shadow: none;
-}
-.flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button:hover {
-  background: var(--app-soft);
 }
 .flashcard-practice-screen .flashcard-practice-actions > button:disabled {
   opacity: 0.45;

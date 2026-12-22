@@ -43,15 +43,6 @@
 .attempt-note {
   font-size: 0.88rem;
 }
-.attempt-error {
-  color: var(--attempt-wrong);
-}
-.attempt-notice {
-  margin: 0.6rem 0;
-  padding: 0.6rem 0.8rem;
-  border-radius: 12px;
-  background: var(--attempt-accent-soft);
-}
 .attempt-submit,
 .attempt-step,
 .attempt-mark,

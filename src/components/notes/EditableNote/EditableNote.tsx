@@ -1,3 +1,5 @@
+import { Alert } from "../../ui/Alert/Alert";
+import { Button } from "../../ui/Button/Button";
 import { createNoteEditorData } from "../../../services/notes/noteEditorDataService";
 import { registerNotesNavigationGuard } from "../../../services/notes/notesNavigationEvents";
 import "./EditableNote.css";
@@ -441,22 +443,20 @@ export const EditableNote = ({
             {resourceId && <ResourceProgress resourceId={resourceId} variant="compact" />}
             <span role="status" aria-live="polite">{renderSaveStatus()}</span>
 
-            <button
-              type="button"
-              className="editable-note-save-button"
+            <Button size="small"
               onClick={handleFinishEditing}
               disabled={saveStatus === "saving"}
             >
               <Check size={18} />
               Ferdig
-            </button>
+            </Button>
           </div>
         </header>
 
         {errorMessage && (
-          <p className="editable-note-message editable-note-error">
+          <Alert className="editable-note-message">
             {errorMessage}
-          </p>
+          </Alert>
         )}
 
         <div className="editable-note-editor">
@@ -598,15 +598,13 @@ export const EditableNote = ({
 
         {resourceId && <ResourceProgress resourceId={resourceId} variant="compact" />}
         {canEdit && (
-          <button
-            type="button"
-            className="editable-note-edit-button"
+          <Button variant="quiet" size="small"
             onClick={() => void handleStartEditing()}
             disabled={isLoadingEditor}
           >
             <Edit3 size={17} />
             {isLoadingEditor ? "Henter redigeringsdata…" : "Rediger"}
-          </button>
+          </Button>
         )}
       </header>
   );
@@ -614,9 +612,9 @@ export const EditableNote = ({
   const documentHeader = <>
 
       {errorMessage && (
-        <p className="editable-note-message editable-note-error">
+        <Alert className="editable-note-message">
           {errorMessage}
-        </p>
+        </Alert>
       )}
 
       <div className="editable-note-document-header">

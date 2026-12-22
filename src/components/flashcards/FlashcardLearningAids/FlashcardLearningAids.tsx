@@ -1,3 +1,4 @@
+import { Button } from "../../ui/Button/Button";
 import { useId, useState, type ComponentType, type ReactNode } from "react";
 import { Code, Play } from "lucide-react";
 
@@ -25,16 +26,16 @@ export function LearningAidControls({ aids, answered, children }: {
     <div className="flashcard-learning-aids">
       <div className="flashcard-learning-aid-controls">
         {Pseudocode && (
-          <button type="button" className="flashcard-secondary-button" aria-expanded={showCode}
+          <Button variant="secondary" className="flashcard-secondary-button" aria-expanded={showCode}
             aria-controls={showSimulation ? simulationId : codeId} onClick={() => setShowCode(!showCode)}>
             <Code size={16} aria-hidden="true" /> {showCode ? "Skjul pseudokode" : "Vis pseudokode"}
-          </button>
+          </Button>
         )}
         {Simulation && (
-          <button type="button" className="flashcard-secondary-button" aria-expanded={showSimulation}
+          <Button variant="secondary" className="flashcard-secondary-button" aria-expanded={showSimulation}
             aria-controls={simulationId} onClick={() => setShowSimulation(!showSimulation)}>
             <Play size={16} aria-hidden="true" /> {showSimulation ? "Skjul simulering" : "Vis simulering"}
-          </button>
+          </Button>
         )}
       </div>
 

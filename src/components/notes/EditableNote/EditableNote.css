@@ -42,8 +42,6 @@
 
 /* Knapper */
 
-.editable-note-edit-button,
-.editable-note-save-button,
 .editable-note-cancel-button {
   display: inline-flex;
   align-items: center;
@@ -68,34 +66,6 @@
     transform 0.15s ease;
 }
 
-.editable-note-edit-button {
-  border: 1px solid rgba(139, 92, 246, 0.18);
-
-  background: var(--theme-surface, rgba(255, 255, 255, 0.55));
-  color: var(--app-accent);
-}
-
-.editable-note-edit-button:hover {
-  border-color: rgba(139, 92, 246, 0.35);
-
-  background: var(--app-surface-raised);
-
-  transform: translateY(-1px);
-}
-
-.editable-note-save-button {
-  border: 1px solid transparent;
-
-  background: #7c6ee6;
-  color: #ffffff;
-}
-
-.editable-note-save-button:hover {
-  background: #6f60db;
-
-  transform: translateY(-1px);
-}
-
 .editable-note-cancel-button {
   border: 1px solid var(--app-border-neutral);
 
@@ -109,8 +79,6 @@
   transform: translateY(-1px);
 }
 
-.editable-note-edit-button:disabled,
-.editable-note-save-button:disabled,
 .editable-note-cancel-button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
@@ -222,19 +190,11 @@
 
 .editable-note-message {
   margin: 0 0 1.25rem;
-  padding: 0.75rem 1rem;
-
-  border-radius: 10px;
 }
 
 .editable-note-success {
   background: #dcfce7;
   color: var(--theme-success-text, #166534);
-}
-
-.editable-note-error {
-  background: var(--theme-danger-surface, #fee2e2);
-  color: var(--theme-danger-text, #991b1b);
 }
 
 /* Lagrestatus */
@@ -571,8 +531,6 @@
     line-height: 1.75;
   }
 
-  .editable-note-edit-button,
-  .editable-note-save-button,
   .editable-note-cancel-button {
     min-height: 36px;
     padding: 0.45rem 0.65rem;

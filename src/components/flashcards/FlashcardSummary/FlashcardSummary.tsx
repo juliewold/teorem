@@ -1,3 +1,4 @@
+import { Button } from "../../ui/Button/Button";
 import "./FlashcardSummary.css";
 
 import { CircleCheck } from "lucide-react";
@@ -103,13 +104,13 @@ export const FlashcardSummary = ({ total, answers, ratings, repeat, onExit }: Fl
 
       <div className="flashcard-summary-actions">
         {repeat && (
-          <button type="button" className="flashcard-primary-button" onClick={repeat.onClick}>
+          <Button className="flashcard-primary-button" onClick={repeat.onClick}>
             {repeat.label} ({plural(repeat.count, "oppgave", "oppgaver")})
-          </button>
+          </Button>
         )}
-        <button type="button" className="flashcard-secondary-button" onClick={onExit}>
+        <Button variant="secondary" className="flashcard-secondary-button" onClick={onExit}>
           Til oversikten
-        </button>
+        </Button>
       </div>
     </section>
   );

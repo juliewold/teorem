@@ -1,3 +1,6 @@
+import { Alert } from "../../ui/Alert/Alert";
+import { Button } from "../../ui/Button/Button";
+import { buttonClass } from "../../ui/Button/buttonClass";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import "./ExamNotesPanel.css";
 import { useContext, useEffect, useMemo, useState } from "react";
@@ -216,33 +219,33 @@ export const ExamNotesPanel = ({
 
         <div className="exam-notes-actions">
           {currentNote && (
-            <Link className="exam-notes-action" to={`/fag/${subjectId}/notater/${currentNote.slug}`}>
+            <Link className={buttonClass("quiet", "small")} to={`/fag/${subjectId}/notater/${currentNote.slug}`}>
               Åpne i Notater
             </Link>
           )}
 
           {canEditCourseContent && linkedNoteId && (
             <>
-              <button type="button" className="exam-notes-action" onClick={openPicker} disabled={isWorking}>
+              <Button variant="quiet" size="small" onClick={openPicker} disabled={isWorking}>
                 <Link2 size={15} aria-hidden="true" /> Bytt notat
-              </button>
-              <button type="button" className="exam-notes-action" onClick={removeLink} disabled={isWorking}>
+              </Button>
+              <Button variant="quiet" size="small" onClick={removeLink} disabled={isWorking}>
                 <Unlink size={15} aria-hidden="true" /> Fjern kobling
-              </button>
+              </Button>
             </>
           )}
         </div>
       </div>
 
       {errorText && (
-        <p className="exam-notes-message exam-notes-error" role="alert">
+        <Alert>
           {errorText}
-        </p>
+        </Alert>
       )}
 
       {linkedNoteId && !currentNote && !noteError && <LoadingPlaceholder label="Laster skrevet løsning…" />}
 
-      {linkedNoteId && noteError && <p className="exam-notes-message exam-notes-error">{noteError}</p>}
+      {linkedNoteId && noteError && <Alert>{noteError}</Alert>}
 
       {currentNote && (
         <EditableNote
@@ -262,12 +265,12 @@ export const ExamNotesPanel = ({
 
           {canEditCourseContent ? (
             <div className="exam-notes-actions">
-              <button type="button" className="exam-notes-primary" onClick={openPicker} disabled={isWorking}>
+              <Button size="small" onClick={openPicker} disabled={isWorking}>
                 <Link2 size={16} aria-hidden="true" /> Koble til eksisterende notat
-              </button>
-              <button type="button" className="exam-notes-action" onClick={createNewNote} disabled={isWorking}>
+              </Button>
+              <Button variant="quiet" size="small" onClick={createNewNote} disabled={isWorking}>
                 <Plus size={16} aria-hidden="true" /> Opprett nytt notat
-              </button>
+              </Button>
             </div>
           ) : isAdmin ? (
             <p>Kursinnhold er skrivebeskyttet på nettsiden. Koblinger gjøres i det lokale arbeidsmiljøet.</p>
@@ -281,9 +284,9 @@ export const ExamNotesPanel = ({
         <div className="exam-notes-picker">
           <div className="exam-notes-picker-header">
             <h3>Velg notat for oppgave {taskLabel}</h3>
-            <button type="button" className="exam-notes-action" onClick={() => setIsPickerOpen(false)}>
+            <Button variant="quiet" size="small" onClick={() => setIsPickerOpen(false)}>
               Avbryt
-            </button>
+            </Button>
           </div>
 
           <label className="exam-notes-search">
