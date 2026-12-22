@@ -33,7 +33,7 @@ test("the learning resources use the shared subject page header", async () => {
     "pages/videos/VideosPage/VideosPage.tsx": "Videoer",
     "pages/pdfs/PdfsPage/PdfsPage.tsx": "Forelesningsnotater",
     "pages/notes/NotesPage/NotesPage.tsx": "Notater",
-    "pages/study/PracticePage/PracticePage.tsx": "Oppgaver",
+    "pages/study/PracticePage/PracticeSetupView.tsx": "Oppgaver",
     "pages/study/StudyPlanPage/StudyPlanPage.tsx": "Studieplan og bøker",
   };
   for (const [path, title] of Object.entries(pages)) {
