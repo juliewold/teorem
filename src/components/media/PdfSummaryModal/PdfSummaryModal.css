@@ -1,5 +1,5 @@
 .ui-dialog.pdf-summary-modal {
-  padding: 20px 48px 48px;
+  padding: 20px var(--space-48) var(--space-48);
 }
 .ui-icon-button.pdf-summary-modal-close {
   position: sticky;
@@ -19,6 +19,6 @@
 }
 @media (max-width: 600px) {
   .ui-dialog.pdf-summary-modal {
-    padding: 12px 20px 32px;
+    padding: var(--space-12) 20px var(--space-32);
   }
 }

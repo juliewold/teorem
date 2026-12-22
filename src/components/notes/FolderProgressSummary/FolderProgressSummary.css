@@ -1,7 +1,7 @@
 .folder-progress {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--space-6);
   width: 100%;
   max-width: 360px;
   color: var(--theme-muted, #6b6275);
@@ -27,11 +27,11 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 4px 12px;
+  gap: var(--space-4) var(--space-12);
 }
 .folder-progress-stars {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
   font-size: 0.8rem;
 }

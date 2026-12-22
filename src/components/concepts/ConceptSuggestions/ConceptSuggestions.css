@@ -1,11 +1,11 @@
 .concept-suggestions {
   margin-top: 40px;
-  padding-top: 32px;
+  padding-top: var(--space-32);
   border-top: 1px solid var(--app-border-neutral);
 }
 
 .concept-suggestions h2 {
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-16);
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--theme-text, #111827);
@@ -14,16 +14,16 @@
 .concept-suggestions-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--space-12);
 }
 
 .concept-suggestion {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--space-24);
 
-  padding: 16px 18px;
+  padding: var(--space-16) var(--space-16);
 
   background: var(--app-surface);
   border: 1px solid var(--app-border-neutral);
@@ -36,14 +36,14 @@
 }
 
 .concept-suggestion-content h3 {
-  margin: 0 0 6px;
+  margin: 0 0 var(--space-6);
   font-size: 1rem;
   font-weight: 650;
   color: var(--theme-text, #111827);
 }
 
 .concept-suggestion-content p {
-  margin: 8px 0 0;
+  margin: var(--space-8) 0 0;
   max-width: 700px;
 
   color: var(--app-muted-neutral);
@@ -54,7 +54,7 @@
 .concept-suggestion-type {
   display: inline-block;
 
-  padding: 3px 8px;
+  padding: var(--space-4) var(--space-8);
 
   background: var(--theme-soft, #f3f4f6);
   border-radius: var(--radius-6);
@@ -67,7 +67,7 @@
 .concept-suggestion-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   flex-shrink: 0;
 }
 
@@ -77,7 +77,7 @@
   display: block;
   width: 100%;
 
-  padding: 9px 10px;
+  padding: var(--space-10) var(--space-10);
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #d1d5db);
@@ -88,13 +88,13 @@
 }
 
 .concept-suggestion-content input {
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
   font-weight: 600;
 }
 
 .concept-suggestion-content select {
   width: auto;
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
 }
 
 .concept-suggestion-content textarea {

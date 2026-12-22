@@ -1,6 +1,6 @@
 .ui-field {
   display: grid;
-  gap: 8px;
+  gap: var(--space-8);
   min-width: 0;
 }
 .ui-field-label {
@@ -17,7 +17,7 @@
   box-sizing: border-box;
   width: 100%;
   min-height: 46px;
-  padding: 8px 14px;
+  padding: var(--space-8) var(--space-14);
   border: 1px solid var(--app-control-border);
   border-radius: var(--radius-12);
   background: var(--app-input);
@@ -26,7 +26,7 @@
 }
 .ui-field > textarea {
   min-height: 100px;
-  padding-block: 12px;
+  padding-block: var(--space-12);
   line-height: 1.5;
   resize: vertical;
 }
@@ -43,11 +43,11 @@
 /* Fields below each other, in a dialog or on a page. */
 .ui-form {
   display: grid;
-  gap: 16px;
+  gap: var(--space-16);
 }
 .ui-form > .ui-alert {
   margin-top: 0;
 }
 .ui-form > .ui-dialog-actions {
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }

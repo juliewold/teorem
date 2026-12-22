@@ -1,5 +1,5 @@
 .programming-page {
-  padding-block: 48px;
+  padding-block: var(--space-48);
 
   margin-block: 0;
 }
@@ -14,12 +14,12 @@
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--app-accent);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
 }
 
 .programming-hero h1 {
   font-size: clamp(2.2rem, 5vw, 4rem);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-16);
 }
 
 .programming-hero p {
@@ -31,7 +31,7 @@
 .programming-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 24px;
+  gap: var(--space-24);
 }
 
 .programming-card {
@@ -42,7 +42,7 @@
 }
 
 .programming-card h2 {
-  margin-bottom: 10px;
+  margin-bottom: var(--space-10);
 }
 
 .programming-card p {
@@ -54,13 +54,13 @@
 .programming-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 .programming-tag {
   background: var(--theme-soft, #f3e8ff);
   color: var(--app-accent-strong);
-  padding: 8px 12px;
+  padding: var(--space-8) var(--space-12);
   border-radius: var(--radius-pill);
   font-size: 0.9rem;
   font-weight: 600;

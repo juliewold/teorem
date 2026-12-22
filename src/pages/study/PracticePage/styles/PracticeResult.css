@@ -4,8 +4,8 @@
 
 .result-section {
   width: min(100%, 900px);
-  margin: 2rem auto 0;
-  padding: 2rem;
+  margin: var(--space-32) auto 0;
+  padding: var(--space-32);
 
   background: var(--app-surface);
 
@@ -16,12 +16,12 @@
 }
 
 .result-heading {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
   text-align: center;
 }
 
 .result-heading h1 {
-  margin: 0.35rem 0 0.65rem;
+  margin: var(--space-6) 0 var(--space-10);
 
   color: var(--app-text-strong);
 }
@@ -42,15 +42,15 @@
 .result-summary-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--space-16);
 
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
 }
 
 .result-summary-card {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: var(--space-8);
 
   padding: 1.25rem;
 
@@ -77,7 +77,7 @@
 /* -------------------------------------------------- */
 
 .result-topic-section {
-  margin-top: 2rem;
+  margin-top: var(--space-32);
   text-align: left;
 }
 
@@ -85,13 +85,13 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
 
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .result-topic-heading h2 {
-  margin: 0.25rem 0 0;
+  margin: var(--space-4) 0 0;
 
   color: var(--app-text-strong);
 }
@@ -103,11 +103,11 @@
 
 .result-topic-list {
   display: grid;
-  gap: 0.85rem;
+  gap: var(--space-14);
 }
 
 .result-topic-card {
-  padding: 1rem;
+  padding: var(--space-16);
 
   background: var(--app-surface);
 
@@ -119,14 +119,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .result-topic-card-header > div {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: var(--space-4);
 }
 
 .result-topic-card-header strong {
@@ -150,7 +150,7 @@
 .result-topic-progress {
   height: 7px;
 
-  margin-top: 0.8rem;
+  margin-top: var(--space-12);
 
   overflow: hidden;
 
@@ -171,20 +171,20 @@
 /* -------------------------------------------------- */
 
 .result-review {
-  margin-top: 2rem;
+  margin-top: var(--space-32);
 }
 
 .result-review-heading {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
 
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .result-review-heading h2 {
-  margin: 0.25rem 0 0;
+  margin: var(--space-4) 0 0;
 
   color: var(--app-text-strong);
 }
@@ -194,11 +194,11 @@
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 0.65rem;
+  gap: var(--space-10);
 }
 
 .result-review-actions > span {
-  margin-right: 0.25rem;
+  margin-right: var(--space-4);
 
   color: var(--app-muted-strong);
 
@@ -208,7 +208,7 @@
 .result-question-list {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 /* -------------------------------------------------- */
@@ -235,7 +235,7 @@
 
 .result-question-toggle {
   width: 100%;
-  padding: 1.35rem 1.4rem;
+  padding: 1.35rem var(--space-24);
 
   background: transparent;
   color: inherit;
@@ -251,7 +251,7 @@
 }
 
 .result-question-toggle h3 {
-  margin: 1rem 0 0;
+  margin: var(--space-16) 0 0;
 
   color: var(--app-text-strong);
 
@@ -260,20 +260,20 @@
 }
 
 .result-question-expanded .result-question-toggle {
-  padding-bottom: 1rem;
+  padding-bottom: var(--space-16);
 }
 
 .result-question-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .result-question-header > div {
   display: flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--space-8);
 }
 
 .result-question-correct .result-question-header svg {
@@ -287,7 +287,7 @@
 .result-question-meta {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: var(--space-10);
 
   color: var(--app-muted-strong);
 }
@@ -301,23 +301,23 @@
 /* -------------------------------------------------- */
 
 .result-question-content {
-  padding: 0 1.4rem 1.4rem;
+  padding: 0 var(--space-24) var(--space-24);
 }
 
 .result-answer-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: var(--space-16);
 
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .result-answer-grid > div {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--space-6);
 
-  padding: 0.9rem 1rem;
+  padding: var(--space-14) var(--space-16);
 
   background: var(--app-surface-raised);
 
@@ -343,14 +343,14 @@
 }
 
 .result-explanation {
-  padding-top: 1rem;
+  padding-top: var(--space-16);
 
   border-top: 1px solid var(--app-border);
 }
 
 .result-explanation > strong {
   display: block;
-  margin-bottom: 0.4rem;
+  margin-bottom: var(--space-6);
 
   color: var(--app-text-soft);
 }
@@ -368,7 +368,7 @@
 /* -------------------------------------------------- */
 
 .result-restart-button {
-  margin: 2rem auto 0;
+  margin: var(--space-32) auto 0;
 }
 
 /* -------------------------------------------------- */

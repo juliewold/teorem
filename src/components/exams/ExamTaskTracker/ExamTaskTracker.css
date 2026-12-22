@@ -1,9 +1,9 @@
 .exam-task-tracker {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: var(--space-6);
 
-  padding: 1rem;
+  padding: var(--space-16);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface);
@@ -11,7 +11,7 @@
 }
 
 .exam-task-tracker h2 {
-  margin: 0 0 0.6rem;
+  margin: 0 0 var(--space-10);
   font-size: 1.15rem;
 }
 
@@ -22,10 +22,10 @@
 .exam-task-group-header {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: var(--space-8);
 
   width: 100%;
-  padding: 0.55rem 0.6rem;
+  padding: var(--space-8) var(--space-10);
   border: 1px solid transparent;
   border-radius: var(--radius-10);
   background: transparent;
@@ -66,7 +66,7 @@
 .exam-task-group-count {
   display: inline-flex;
   align-items: center;
-  gap: 0.2rem;
+  gap: var(--space-4);
 
   color: var(--theme-muted, #6b6486);
   font-size: 0.82rem;
@@ -79,15 +79,15 @@
 
 .exam-task-list {
   list-style: none;
-  margin: 0.15rem 0 0.4rem;
-  padding: 0 0 0 0.4rem;
+  margin: var(--space-2) 0 var(--space-6);
+  padding: 0 0 0 var(--space-6);
 }
 
 .exam-task-row {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  margin: 0.15rem 0;
+  gap: var(--space-8);
+  margin: var(--space-2) 0;
 }
 
 .exam-task-checkbox {
@@ -102,7 +102,7 @@
 .exam-task-select {
   flex: 1;
   min-width: 0;
-  padding: 0.5rem 0.65rem;
+  padding: var(--space-8) var(--space-10);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-10);
   background: var(--app-surface-raised);
@@ -130,7 +130,7 @@
 }
 
 .exam-task-progress {
-  margin: 0.6rem 0 0.3rem;
+  margin: var(--space-10) 0 var(--space-4);
   color: var(--theme-muted, #6b6486);
   font-size: 0.9rem;
 }

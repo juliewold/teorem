@@ -9,7 +9,7 @@ body {
 }
 .back-link {
   display: inline-block;
-  margin-bottom: 24px;
+  margin-bottom: var(--space-24);
   text-decoration: none;
   color: #8b5cf6;
   font-weight: 600;
@@ -19,7 +19,7 @@ body {
 }
 .page-container {
   margin-block: 0;
-  padding-block: 48px;
+  padding-block: var(--space-48);
 }
 .page-label {
   color: #8b5cf6;
@@ -27,15 +27,15 @@ body {
   margin: 0;
 }
 .subject-code {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-12);
   color: #8b5cf6;
   font-size: 0.9rem;
   font-weight: 700;
 }
 .notes-search {
   width: 100%;
-  margin-top: 32px;
-  padding: 16px 20px;
+  margin-top: var(--space-32);
+  padding: var(--space-16) 20px;
   border: 1px solid #e2d8f0;
   border-radius: var(--radius-16);
   font-size: 1rem;

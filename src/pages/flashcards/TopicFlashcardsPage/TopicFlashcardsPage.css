@@ -1,18 +1,18 @@
 .flashcard-tema-cards {
   display: grid;
   gap: 1.75rem;
-  margin-top: 1.5rem;
+  margin-top: var(--space-24);
   min-width: 0;
 }
 .flashcard-tema-group h3 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--space-12);
   font-size: 1rem;
   color: var(--theme-muted, #746d79);
 }
 /* Same cards as in practice, stacked. */
 .flashcard-tema-item {
   display: grid;
-  gap: 0.75rem;
+  gap: var(--space-12);
   margin-bottom: 1.25rem;
   min-width: 0;
 }

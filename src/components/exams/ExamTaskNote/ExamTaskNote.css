@@ -11,7 +11,7 @@
   color: var(--app-text);
   max-width: 1200px;
   margin: 0 auto;
-  padding-bottom: 24px;
+  padding-bottom: var(--space-24);
   container-type: inline-size;
 }
 :root[data-theme="dark"] .exam-task-note {
@@ -24,13 +24,13 @@
 }
 /* Verktøyraden over notatet får mindre bunnmarg i eksamensvisningen. */
 .editable-note-reading:has(.exam-task-note) .note-reading-tools {
-  padding-bottom: 4px;
+  padding-bottom: var(--space-4);
 }
 /* Oppgavetittel: venstrejustert, tydelig fet og større enn seksjonsoverskriftene.
    Undertittelen er mindre og grå. Avstanden over tittelen er liten, og under er den god. */
 .exam-task-note .editable-note-document-header {
   max-width: none;
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-16);
   padding: 0;
   text-align: left;
 }
@@ -45,7 +45,7 @@
 }
 .exam-task-note .editable-note-description {
   max-width: none;
-  margin: 4px 0 0;
+  margin: var(--space-4) 0 0;
   color: var(--theme-muted, #7a7480);
   font-size: 0.85rem;
   line-height: 1.45;
@@ -53,7 +53,7 @@
 }
 .exam-task-note .editable-note-classification-display {
   justify-content: flex-start;
-  margin: 6px 0 0;
+  margin: var(--space-6) 0 0;
   font-size: 0.74rem;
   color: var(--theme-muted, #7a7480);
 }
@@ -61,13 +61,13 @@
 .exam-task-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-12);
   align-items: start;
 }
 .exam-task-main,
 .exam-task-support {
   display: grid;
-  gap: 10px;
+  gap: var(--space-10);
   min-width: 0;
 }
 @container (min-width: 1040px){.exam-task-layout {
@@ -89,7 +89,7 @@
 /* Oppgaveboksen og støtteboksene bruker det vanlige boksdesignet, men mindre. */
 .exam-task-section .read-only-note-content > .note-callout,
 .exam-task-support .read-only-note-content > .note-callout {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-8);
   border-radius: var(--radius-10);
 }
 .exam-task-support .read-only-note-content > .note-callout:last-child {
@@ -97,24 +97,24 @@
 }
 .exam-task-note .note-callout-header {
   min-height: 0;
-  padding: 4px 9px;
-  gap: 6px;
+  padding: var(--space-4) var(--space-10);
+  gap: var(--space-6);
 }
 .exam-task-note .note-callout-heading {
   font-size: 0.8rem;
   line-height: 1.25;
   font-weight: 700;
-  gap: 5px;
+  gap: var(--space-6);
 }
 .exam-task-note .note-callout-heading svg {
   width: 14px;
   height: 14px;
 }
 .exam-task-note .note-callout-body {
-  padding: 6px 9px 7px;
+  padding: var(--space-6) var(--space-10) var(--space-8);
 }
 .exam-task-note .note-callout-body p {
-  margin: 0 0 3px;
+  margin: 0 0 var(--space-4);
   line-height: 1.45;
 }
 .exam-task-note .note-callout-body p:last-child {
@@ -126,7 +126,7 @@
   line-height: 1.6;
 }
 .exam-task-section .read-only-note-content p {
-  margin: 0 0 0.35rem;
+  margin: 0 0 var(--space-6);
 }
 /* Støtteboksene: mindre skrift og mindre luft. */
 .exam-task-support .read-only-note-content {
@@ -134,12 +134,12 @@
   line-height: 1.42;
 }
 .exam-task-support .read-only-note-content p {
-  margin: 0 0 0.2rem;
+  margin: 0 0 var(--space-4);
 }
 /* Besvarelsen er hovedfokus: ren bakgrunn, god skrift og tydelige formler. */
 .exam-answer-section {
   border-left: 3px solid var(--exam-answer-border);
-  padding: 0 0 0 12px;
+  padding: 0 0 0 var(--space-12);
   min-width: 0;
 }
 .exam-answer-heading {
@@ -147,13 +147,13 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 6px 10px;
-  margin-bottom: 4px;
+  gap: var(--space-6) var(--space-10);
+  margin-bottom: var(--space-4);
 }
 .exam-answer-title {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-6);
   font-size: 0.98rem;
   font-weight: 700;
   color: var(--exam-answer-accent);
@@ -163,7 +163,7 @@
 .exam-pill {
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 2px 8px;
+  padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-pill);
   white-space: nowrap;
 }
@@ -190,16 +190,16 @@
   line-height: 1.6;
 }
 .exam-answer-body .read-only-note-content > .note-callout {
-  margin: 8px 0 4px;
+  margin: var(--space-8) 0 var(--space-4);
 }
 .exam-answer-body .read-only-note-content h2 {
   counter-increment: exam-step;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   font-size: 1.02rem;
   line-height: 1.3;
-  margin: 12px 0 4px;
+  margin: var(--space-12) 0 var(--space-4);
 }
 .exam-answer-body .read-only-note-content h2:first-child {
   margin-top: 0;
@@ -221,12 +221,12 @@
   color: #1d2e26;
 }
 .exam-answer-body .read-only-note-content p {
-  margin: 0 0 0.4rem;
+  margin: 0 0 var(--space-6);
 }
 /* Formler i besvarelsen skal være godt synlige, men uten ekstra luft rundt. */
 .exam-answer-body .read-only-note-content .tiptap-mathematics-render[data-type="block-math"] {
-  margin: 0.45rem 0;
-  padding: 0.2rem 0;
+  margin: var(--space-8) 0;
+  padding: var(--space-4) 0;
 }
 /* Inline-matematikk i tekst og markeringer: holder seg på linja og gir ikke ekstra høyde. */
 .exam-task-note .tiptap-mathematics-render[data-type="inline-math"] {
@@ -255,8 +255,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 8px;
-  padding: 6px 9px;
+  gap: var(--space-4) var(--space-8);
+  padding: var(--space-6) var(--space-10);
   cursor: pointer;
   list-style: none;
 }
@@ -283,8 +283,8 @@
 }
 .exam-learning-items {
   display: grid;
-  gap: 4px;
-  padding: 0 9px 7px;
+  gap: var(--space-4);
+  padding: 0 var(--space-10) var(--space-8);
   line-height: 1.42;
 }
 .exam-learning-item {
@@ -297,6 +297,6 @@
     font-size: 24px;
   }
 .exam-answer-section {
-    padding-left: 10px;
+    padding-left: var(--space-10);
   }
 }

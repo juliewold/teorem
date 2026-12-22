@@ -1,6 +1,6 @@
 .admin-flashcard-image-field {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-8);
   min-width: 0;
 }
 .admin-flashcard-image-field input[type="file"] {
@@ -8,7 +8,7 @@
 }
 .admin-flashcard-image-current {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-8);
   justify-items: start;
 }
 .admin-flashcard-image-preview {
@@ -23,7 +23,7 @@
 .admin-flashcard-image-current button {
   font: inherit;
   font-size: 0.9rem;
-  padding: 0.35rem 0.7rem;
+  padding: var(--space-6) var(--space-12);
   border-radius: var(--radius-8);
   border: 1px solid var(--app-border);
   background: var(--app-surface);

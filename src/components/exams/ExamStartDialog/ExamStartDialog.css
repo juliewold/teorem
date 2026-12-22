@@ -1,7 +1,7 @@
 .exam-start-facts {
   display: grid;
   gap: 0;
-  margin: 0 0 14px;
+  margin: 0 0 var(--space-14);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-10);
   overflow: hidden;
@@ -10,8 +10,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 9px 12px;
+  gap: var(--space-12);
+  padding: var(--space-10) var(--space-12);
 }
 .exam-start-facts > div + div {
   border-top: 1px solid var(--app-border);
@@ -27,7 +27,7 @@
 }
 .exam-start-facts select {
   min-height: 34px;
-  padding: 0 8px;
+  padding: 0 var(--space-8);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-8);
   background: var(--app-background);
@@ -39,9 +39,9 @@
 }
 .exam-start-info {
   display: grid;
-  gap: 6px;
-  margin: 0 0 16px;
-  padding-left: 18px;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-16);
+  padding-left: var(--space-16);
   color: var(--app-muted);
   font-size: 0.92rem;
   line-height: 1.45;

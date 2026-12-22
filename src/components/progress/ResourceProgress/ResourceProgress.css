@@ -2,21 +2,21 @@
   background: var(--app-surface);
   border-radius: var(--radius-24);
 
-  padding: 24px;
+  padding: var(--space-24);
 
   box-shadow: var(--app-shadow-card);
 }
 
 .resource-progress--default {
-  margin-top: 24px;
+  margin-top: var(--space-24);
 }
 
 .resource-completed {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-12);
 
-  margin-bottom: 24px;
+  margin-bottom: var(--space-24);
 
   font-weight: 600;
 
@@ -31,14 +31,14 @@
 }
 
 .resource-rating p {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-12);
 
   font-weight: 600;
 }
 
 .stars {
   display: flex;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .stars button {
@@ -103,7 +103,7 @@
 
   width: 190px;
 
-  padding: 14px 16px;
+  padding: var(--space-14) var(--space-16);
 
   border: 1px solid var(--theme-border, rgba(139, 92, 246, 0.12));
   border-radius: var(--radius-16);
@@ -117,9 +117,9 @@
 }
 
 .resource-progress--floating .resource-completed {
-  gap: 8px;
+  gap: var(--space-8);
 
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
 
   font-size: 0.88rem;
 }
@@ -130,7 +130,7 @@
 }
 
 .resource-progress--floating .resource-rating p {
-  margin-bottom: 7px;
+  margin-bottom: var(--space-8);
 
   color: var(--theme-muted, #746d79);
 
@@ -139,7 +139,7 @@
 }
 
 .resource-progress--floating .stars {
-  gap: 3px;
+  gap: var(--space-4);
 }
 
 .resource-progress--floating .stars button {
@@ -160,9 +160,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
+    gap: var(--space-16);
 
-    padding: 10px 14px;
+    padding: var(--space-10) var(--space-14);
 
     border-radius: var(--radius-16);
   }
@@ -175,7 +175,7 @@
   .resource-progress--floating .resource-rating {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-10);
   }
 
   .resource-progress--floating .resource-rating p {
@@ -193,9 +193,9 @@
 
     min-height: 44px;
 
-    gap: 0.5rem;
+    gap: var(--space-8);
 
-    padding: 7px 10px;
+    padding: var(--space-8) var(--space-10);
 
     border-radius: var(--radius-12);
 
@@ -204,7 +204,7 @@
   }
 
   .resource-progress--floating .resource-completed {
-    gap: 6px;
+    gap: var(--space-6);
 
     font-size: 0.78rem;
     white-space: nowrap;

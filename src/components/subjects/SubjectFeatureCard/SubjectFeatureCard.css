@@ -2,9 +2,9 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
-  gap: 10px;
+  gap: var(--space-10);
   min-width: 0;
-  padding: 12px 14px;
+  padding: var(--space-12) var(--space-14);
   background: var(--app-surface);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
@@ -37,7 +37,7 @@ a.subject-feature-card:hover {
 
 .subject-feature-copy {
   display: grid;
-  gap: 3px;
+  gap: var(--space-4);
   overflow-wrap: anywhere;
 }
 
@@ -80,5 +80,5 @@ a.subject-feature-card:hover {
   color: var(--app-muted-neutral);
 }
 
-.subject-feature-lock { margin: 2px; }
+.subject-feature-lock { margin: var(--space-2); }
 .subject-feature-count { color: var(--app-muted-neutral); font-size: .875rem; font-weight: 650; }

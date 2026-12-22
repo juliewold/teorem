@@ -3,8 +3,8 @@
 /* -------------------------------------------------- */
 
 .topic-progress-section {
-  margin-top: 1.5rem;
-  padding: 1.5rem;
+  margin-top: var(--space-24);
+  padding: var(--space-24);
 
   background: var(--app-surface);
 
@@ -18,13 +18,13 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--space-24);
 
   margin-bottom: 1.25rem;
 }
 
 .topic-progress-heading .page-label {
-  margin: 0 0 0.3rem;
+  margin: 0 0 var(--space-4);
 
   color: var(--app-accent-bright);
 
@@ -43,7 +43,7 @@
 }
 
 .topic-progress-heading p {
-  margin: 0.4rem 0 0;
+  margin: var(--space-6) 0 0;
 
   color: var(--app-muted-strong);
 
@@ -60,20 +60,20 @@
 .topic-progress-groups {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: var(--space-48);
 }
 
 .topic-progress-group {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .topic-progress-group-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .topic-progress-group-header h3 {
@@ -86,7 +86,7 @@
 }
 
 .topic-progress-group-header span {
-  padding: 0.35rem 0.75rem;
+  padding: var(--space-6) var(--space-12);
 
   border-radius: var(--radius-pill);
 
@@ -100,15 +100,15 @@
 .topic-progress-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: var(--space-14);
 }
 
 .topic-progress-card {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: var(--space-14);
 
-  padding: 1rem;
+  padding: var(--space-16);
 
   background: var(--app-surface);
 
@@ -120,14 +120,14 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  gap: var(--space-16);
 }
 
 .topic-progress-card-header > div {
   display: flex;
   min-width: 0;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: var(--space-4);
 }
 
 .topic-progress-card-header > div > strong {
@@ -174,14 +174,14 @@
 .topic-mastery-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem 1rem;
+  gap: var(--space-10) var(--space-16);
 }
 
 .topic-mastery-list div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: var(--space-12);
 
   min-width: 0;
 }
@@ -215,7 +215,7 @@
   align-items: center;
   justify-content: space-between;
 
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .topic-group-header h3 {
@@ -251,7 +251,7 @@
 
 @media (max-width: 700px) {
   .topic-progress-section {
-    padding: 1.1rem;
+    padding: var(--space-16);
 
     border-radius: var(--radius-16);
   }
@@ -259,7 +259,7 @@
   .topic-progress-heading {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.75rem;
+    gap: var(--space-12);
   }
 
   .topic-progress-heading > span {
@@ -271,13 +271,13 @@
   }
 
   .topic-progress-groups {
-    gap: 2rem;
+    gap: var(--space-32);
   }
 
   .topic-progress-group-header {
     align-items: flex-start;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: var(--space-8);
   }
 }
 

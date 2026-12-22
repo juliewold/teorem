@@ -1,10 +1,10 @@
 .page-container {
   margin-block: 0;
-  padding-block: 2rem 4rem;
+  padding-block: var(--space-32) 4rem;
 }
 
 .page-label {
-  margin: 0 0 0.5rem;
+  margin: 0 0 var(--space-8);
   color: var(--app-accent-light);
   font-size: 0.85rem;
   font-weight: 700;
@@ -13,8 +13,8 @@
 }
 
 .page-description {
-  margin-top: 0.5rem;
-  margin-bottom: 2rem;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-32);
   color: var(--app-muted-grey);
 }
 
@@ -41,11 +41,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
+  gap: var(--space-32);
 }
 
 .setting-row h3 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 var(--space-6);
   font-size: 1.05rem;
 }
 
@@ -58,14 +58,14 @@
   .setting-row {
     align-items: flex-start;
     flex-direction: column;
-    gap: 1rem;
+    gap: var(--space-16);
   }
 }
 
 .account-deletion p { color: var(--app-muted-grey); }
-.account-deletion form { display: grid; gap: 0.75rem; max-width: 38rem; }
-.account-deletion input { padding: 0.75rem; border: 1px solid var(--theme-muted, #777); border-radius: var(--radius-8); background: var(--app-surface); color: var(--theme-text, #222); font: inherit; }
-.account-deletion-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.account-deletion form { display: grid; gap: var(--space-12); max-width: 38rem; }
+.account-deletion input { padding: var(--space-12); border: 1px solid var(--theme-muted, #777); border-radius: var(--radius-8); background: var(--app-surface); color: var(--theme-text, #222); font: inherit; }
+.account-deletion-actions { display: flex; flex-wrap: wrap; gap: var(--space-12); }
 
 /* Dark theme: values that differ from the token used in the light theme. */
 [data-theme="dark"] .settings-card p {

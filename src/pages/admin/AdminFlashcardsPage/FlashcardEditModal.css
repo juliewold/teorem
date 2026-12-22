@@ -13,8 +13,8 @@
 .fc-modal-header {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
+  gap: var(--space-14);
+  padding: var(--space-12) var(--space-16);
   border-bottom: 1px solid var(--app-border-strong);
   flex-shrink: 0;
 }
@@ -42,7 +42,7 @@
 .fc-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-4);
   flex-shrink: 0;
 }
 .fc-nav-count {
@@ -90,13 +90,13 @@
   min-height: 0;
   display: grid;
   align-content: start;
-  gap: 12px;
-  padding: 16px 18px 22px;
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-16) var(--space-24);
   overflow-y: auto;
 }
 .fc-preview {
   min-height: 0;
-  padding: 16px 20px 22px;
+  padding: var(--space-16) 20px var(--space-24);
   overflow-y: auto;
   border-left: 1px solid var(--app-border-strong);
   background: var(--app-surface-raised);
@@ -108,8 +108,8 @@
 }
 .fc-section {
   display: grid;
-  gap: 10px;
-  padding: 14px;
+  gap: var(--space-10);
+  padding: var(--space-14);
   border: 1px solid var(--app-border-strong);
   border-radius: var(--radius-16);
   background: var(--app-surface);
@@ -117,11 +117,11 @@
 .fc-placement {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
+  gap: var(--space-10);
 }
 .fc-field {
   display: grid;
-  gap: 5px;
+  gap: var(--space-6);
   min-width: 0;
 }
 .fc-field > label {
@@ -137,7 +137,7 @@
 .fc-editor select {
   width: 100%;
   min-width: 0;
-  padding: 8px 10px;
+  padding: var(--space-8) var(--space-10);
   border: 1px solid var(--theme-control-border, var(--theme-border, #e7deef));
   border-radius: var(--radius-10);
   background: var(--app-surface);
@@ -158,8 +158,8 @@
 }
 .fc-distractors {
   display: grid;
-  gap: 8px;
-  padding-top: 4px;
+  gap: var(--space-8);
+  padding-top: var(--space-4);
 }
 .fc-subhead {
   margin: 0;
@@ -176,7 +176,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   color: var(--app-text-neutral);
   font-size: 0.82rem;
   font-weight: 600;
@@ -220,7 +220,7 @@
 }
 /* Collapsible sections for less used settings */
 .fc-fold {
-  padding: 0 14px;
+  padding: 0 var(--space-14);
   border: 1px solid var(--app-border-strong);
   border-radius: var(--radius-16);
   background: var(--app-surface);
@@ -228,8 +228,8 @@
 .fc-fold > summary {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 11px 0;
+  gap: var(--space-8);
+  padding: var(--space-12) 0;
   color: var(--app-text-neutral);
   font-size: 0.86rem;
   font-weight: 700;
@@ -255,15 +255,15 @@
 }
 .fc-fold-body {
   display: grid;
-  gap: 10px;
-  padding-bottom: 14px;
+  gap: var(--space-10);
+  padding-bottom: var(--space-14);
 }
 .fc-extras {
-  gap: 12px;
+  gap: var(--space-12);
 }
 .fc-extras .admin-flashcard-image-field {
   display: grid;
-  gap: 6px;
+  gap: var(--space-6);
 }
 .fc-extras .admin-flashcard-image-field > label {
   color: var(--app-text-neutral);
@@ -276,8 +276,8 @@
   color: var(--theme-muted, #6b6370);
 }
 .fc-extras input[type="file"]::file-selector-button {
-  margin-right: 10px;
-  padding: 6px 12px;
+  margin-right: var(--space-10);
+  padding: var(--space-6) var(--space-12);
   border: 1px solid var(--app-border-strong);
   border-radius: var(--radius-8);
   background: var(--app-surface-raised);
@@ -296,9 +296,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-12);
   flex-wrap: wrap;
-  padding: 10px 18px;
+  padding: var(--space-10) var(--space-16);
   border-top: 1px solid var(--app-border-strong);
   background: var(--app-surface);
   flex-shrink: 0;
@@ -329,7 +329,7 @@
 .fc-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   flex-wrap: wrap;
   justify-content: flex-end;
 }
@@ -361,7 +361,7 @@
     font-size: 0.92rem;
   }
 .fc-modal-footer {
-    padding: 10px 12px;
+    padding: var(--space-10) var(--space-12);
   }
 .fc-actions {
     width: 100%;

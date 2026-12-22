@@ -40,10 +40,10 @@
 .note-menu-dropdown button {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-10);
 
   width: 100%;
-  padding: 12px 16px;
+  padding: var(--space-12) var(--space-16);
 
   border: none;
   background: transparent;
@@ -75,7 +75,7 @@
 .note-move-options {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-8);
 
   max-height: 320px;
   overflow-y: auto;
@@ -84,9 +84,9 @@
 .note-move-option {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-12);
 
-  padding: 12px 14px;
+  padding: var(--space-12) var(--space-14);
 
   border: 1px solid var(--theme-border, #e8e8e8);
   border-radius: var(--radius-12);
@@ -104,7 +104,7 @@
 }
 
 .note-delete-warning {
-  margin: 10px 0 0;
+  margin: var(--space-10) 0 0;
 
   color: var(--app-danger-text);
   font-size: 0.9rem;

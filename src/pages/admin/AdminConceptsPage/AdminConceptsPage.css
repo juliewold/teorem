@@ -1,6 +1,6 @@
 .admin-concepts-card {
   max-width: 720px;
-  margin-top: 32px;
+  margin-top: var(--space-32);
   padding: 28px;
 
   background: var(--app-surface);
@@ -9,16 +9,16 @@
 }
 
 .admin-concepts-card h2 {
-  margin: 0 0 24px;
+  margin: 0 0 var(--space-24);
 }
 
 .admin-concepts-form {
   display: grid;
-  gap: 10px;
+  gap: var(--space-10);
 }
 
 .admin-concepts-form label {
-  margin-top: 10px;
+  margin-top: var(--space-10);
 
   color: var(--theme-text, #374151);
   font-size: 0.9rem;
@@ -27,7 +27,7 @@
 
 .admin-concepts-form select {
   width: 100%;
-  padding: 11px 12px;
+  padding: var(--space-12) var(--space-12);
 
   background: var(--app-surface);
   border: 1px solid var(--theme-border, #d1d5db);
@@ -44,12 +44,12 @@
 
 .admin-concepts-form button {
   justify-self: start;
-  margin-top: 18px;
+  margin-top: var(--space-16);
 }
 
 .admin-concept-links {
-  margin: 12px 0 8px;
-  padding: 16px;
+  margin: var(--space-12) 0 var(--space-8);
+  padding: var(--space-16);
 
   background: var(--app-surface-raised);
   border: 1px solid var(--theme-border, #ede9fe);
@@ -57,7 +57,7 @@
 }
 
 .admin-concept-links-label {
-  margin: 0 0 10px;
+  margin: 0 0 var(--space-10);
 
   color: var(--app-accent);
   font-size: 0.8rem;
@@ -73,13 +73,13 @@
 
 .admin-concept-links-list {
   display: grid;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .admin-concept-link {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 
   font-size: 0.9rem;
 }
@@ -92,7 +92,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-16);
 
   font-size: 0.9rem;
 }
@@ -100,7 +100,7 @@
 .admin-concept-link-name {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .admin-concept-link-name span {

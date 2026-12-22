@@ -219,7 +219,7 @@
 }
 
 .auth-divider {
-  margin: 4px 0 0;
+  margin: var(--space-4) 0 0;
   text-align: center;
   color: var(--app-muted-strong);
   font-size: 0.9rem;
@@ -231,10 +231,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--space-12);
   width: 100%;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: var(--space-10) var(--space-16);
   box-sizing: border-box;
   border: 1px solid #747775;
   border-radius: var(--radius-12);

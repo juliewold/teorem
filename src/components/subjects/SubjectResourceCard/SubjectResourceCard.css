@@ -5,9 +5,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--space-10);
   min-width: 0;
-  padding: 14px 8px 12px;
+  padding: var(--space-14) var(--space-8) var(--space-12);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface);
@@ -52,9 +52,9 @@ a.resource-card:active { transform: translateY(1px); }
   display: grid;
   grid-template-columns: 8px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: var(--space-10);
   min-height: 40px;
-  padding: 8px 4px;
+  padding: var(--space-8) var(--space-4);
   border-bottom: 1px solid var(--app-border);
   color: var(--theme-text, #211a32);
   font-size: 0.95rem;
@@ -76,6 +76,6 @@ a.resource-list-item:focus-visible {
 .resource-list-title { min-width: 0; }
 .resource-list-chevron { color: var(--app-muted-neutral); }
 .resource-list-lock { color: var(--app-muted-neutral); }
-@media (max-width: 520px){.resource-card { padding: 14px 8px 12px; }
+@media (max-width: 520px){.resource-card { padding: var(--space-14) var(--space-8) var(--space-12); }
 .resource-card-art { height: 72px; }
 }

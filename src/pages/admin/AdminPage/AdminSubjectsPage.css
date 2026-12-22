@@ -5,7 +5,7 @@
 }
 .admin-deploy-notice a { color: inherit; }
 .admin-subject-grid {
-  margin-top: 1.5rem;
+  margin-top: var(--space-24);
   grid-auto-rows: 1fr;
 }
 .admin-subject-link {
@@ -19,12 +19,12 @@
 }
 .admin-subject-controls {
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: var(--space-16);
 }
 .admin-publication-switch {
   display: inline-flex;
   align-items: center;
-  gap: .65rem;
+  gap: var(--space-10);
   min-height: 44px;
   padding: 0;
   border: 0;
@@ -42,7 +42,7 @@
   flex: 0 0 2.65rem;
   width: 2.65rem;
   height: 1.45rem;
-  padding: .2rem;
+  padding: var(--space-4);
   box-sizing: border-box;
   border-radius: 2rem;
   background: #6b7280;

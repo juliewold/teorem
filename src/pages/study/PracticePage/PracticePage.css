@@ -1,6 +1,6 @@
 .practice-page {
   margin-block: 0;
-  padding-block: 2rem 5rem;
+  padding-block: var(--space-32) 5rem;
 }
 
 /* -------------------------------------------------- */
@@ -9,12 +9,12 @@
 .start-practice-button {
   display: flex;
   width: min(100%, 340px);
-  margin: 1.5rem auto 0;
+  margin: var(--space-24) auto 0;
 }
 
 .practice-summary-start {
   width: 100%;
-  margin-top: 1rem;
+  margin-top: var(--space-16);
 }
 
 /* -------------------------------------------------- */
@@ -25,10 +25,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
+  gap: var(--space-24);
 
   margin-top: 1.25rem;
-  padding: 1.25rem 1.4rem;
+  padding: 1.25rem var(--space-24);
 
   border: 1px solid var(--theme-border, #e4d5f7);
   border-radius: var(--radius-16);
@@ -38,7 +38,7 @@
 
 .active-session-information {
   display: flex;
-  gap: 0.9rem;
+  gap: var(--space-14);
 }
 
 .active-session-icon {
@@ -70,7 +70,7 @@
 }
 
 .active-session-information p {
-  margin: 0.35rem 0;
+  margin: var(--space-6) 0;
 }
 
 .active-session-information span {
@@ -80,7 +80,7 @@
 
 .active-session-actions {
   display: flex;
-  gap: 0.65rem;
+  gap: var(--space-10);
 }
 
 .active-session-continue {
@@ -98,7 +98,7 @@
 /* -------------------------------------------------- */
 
 .practice-stats {
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--space-24);
 }
 
 .practice-stats-header {
@@ -106,11 +106,11 @@
   align-items: center;
   justify-content: space-between;
 
-  margin-bottom: 1rem;
+  margin-bottom: var(--space-16);
 }
 
 .practice-stats-label {
-  margin: 0 0 0.25rem;
+  margin: 0 0 var(--space-4);
 
   color: var(--app-accent-bright);
 
@@ -131,7 +131,7 @@
 .practice-stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  gap: var(--space-12);
 }
 
 .practice-stat-card {
@@ -140,7 +140,7 @@
   flex-direction: column;
   justify-content: center;
 
-  padding: 1rem;
+  padding: var(--space-16);
 
   border: 1px solid var(--theme-border, #eadff5);
   border-radius: var(--radius-16);
@@ -169,7 +169,7 @@
 }
 
 .practice-stat-card span {
-  margin-top: 0.5rem;
+  margin-top: var(--space-8);
 
   color: var(--app-muted-strong);
 
@@ -198,7 +198,7 @@
   justify-content: space-between;
   align-items: center;
 
-  padding: 1rem 0;
+  padding: var(--space-16) 0;
 
   cursor: pointer;
   list-style: none;
@@ -218,18 +218,18 @@
 
 .practice-data-management-content {
   display: grid;
-  gap: 0.65rem;
+  gap: var(--space-10);
 
-  padding-bottom: 1rem;
+  padding-bottom: var(--space-16);
 }
 
 .practice-reset-topic {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--space-8);
 }
 
 .practice-reset-topic select {
-  padding: 0.7rem;
+  padding: var(--space-12);
 
   border: 1px solid var(--theme-border, #ddd2ea);
   border-radius: var(--radius-8);
@@ -254,7 +254,7 @@
 
 @media (max-width: 700px) {
   .practice-page {
-    padding-top: 1rem;
+    padding-top: var(--space-16);
   }
 
   .active-session-card {

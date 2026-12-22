@@ -1,25 +1,25 @@
 /* Tema panels: informative only. Thin border, quiet surface and moderate radius. */
 .flashcard-topic-overview {
-  margin-top: 32px;
+  margin-top: var(--space-32);
   min-width: 0;
 }
 .flashcard-topic-overview h2 {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-12);
   font-size: 1.25rem;
 }
 .flashcard-topic-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--space-10);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .flashcard-topic-panel {
   display: grid;
-  gap: 8px;
+  gap: var(--space-8);
   min-width: 0;
-  padding: 14px 16px;
+  padding: var(--space-14) var(--space-16);
   border: 1px solid var(--app-border);
   border-radius: var(--radius-10);
   background: var(--app-surface);
@@ -34,7 +34,7 @@
 .flashcard-topic-meta {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--space-12);
   color: var(--theme-muted, #6b6578);
   font-size: 0.88rem;
   font-variant-numeric: tabular-nums;

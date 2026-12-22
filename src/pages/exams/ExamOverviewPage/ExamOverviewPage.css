@@ -9,7 +9,7 @@
 .exam-page-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  gap: var(--space-16);
 }
 
 .exam-page-card {
@@ -18,24 +18,24 @@
   border: 1px solid var(--app-border-neutral);
   border-left: 4px solid var(--subject-accent);
   border-radius: var(--radius-20);
-  padding: 24px;
+  padding: var(--space-24);
 
   box-shadow: var(--app-shadow-card);
 }
 
 .exam-page-card .exam-page-code {
-  margin: 0 0 8px;
+  margin: 0 0 var(--space-8);
 
   color: var(--subject-text);
   font-weight: 700;
 }
 
 .exam-page-card h3 {
-  margin: 0 0 16px;
+  margin: 0 0 var(--space-16);
 }
 
 .exam-page-card p {
-  margin: 0 0 12px;
+  margin: 0 0 var(--space-12);
   color: var(--app-muted-strong);
 }
 
@@ -45,7 +45,7 @@
   background: var(--subject-soft);
   color: var(--subject-text);
 
-  padding: 8px 14px;
+  padding: var(--space-8) var(--space-14);
   border-radius: var(--radius-pill);
 
   font-weight: 700;

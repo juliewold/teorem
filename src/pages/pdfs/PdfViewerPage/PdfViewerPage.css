@@ -11,9 +11,9 @@
 .pdf-lecture-navigation {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-6);
 
-  margin: 0.75rem 0 1rem;
+  margin: var(--space-12) 0 var(--space-16);
 }
 
 /* Keeps "Neste" on the right edge when there is no "Forrige" button. */
@@ -22,7 +22,7 @@
 }
 
 .pdf-lecture-file {
-  margin: 0.25rem 0 1.25rem;
+  margin: var(--space-4) 0 1.25rem;
 
   color: var(--app-muted-neutral);
   font-size: 0.9rem;
@@ -32,9 +32,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.75rem;
+  gap: var(--space-12);
 
-  margin-bottom: 0.75rem;
+  margin-bottom: var(--space-12);
 }
 
 .pdf-learning-panel .resource-progress {
@@ -48,7 +48,7 @@
 }
 
 .pdf-mobile-viewer {
-  margin-top: 0.75rem;
+  margin-top: var(--space-12);
 }
 
 @media (max-width: 700px) {
@@ -66,7 +66,7 @@
 
   .pdf-viewer {
     height: 700px;
-    margin-top: 16px;
+    margin-top: var(--space-16);
     border-radius: var(--radius-16);
   }
 
