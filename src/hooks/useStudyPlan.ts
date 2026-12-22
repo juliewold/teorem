@@ -1,5 +1,6 @@
 import { noteProgressId, pdfProgressId, videoProgressId } from "../services/progress/resourceProgressId";
 import { useSavedData } from "./useSavedData";
+import { withReadableNotes } from "../services/study/studyPlanNotesService";
 import { useStudyPlanNoteMetadata } from "./useStudyPlanNoteMetadata";
 import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 
@@ -97,7 +98,7 @@ export const useStudyPlan = (subjectId?: string) => {
       .then(([loadedTopics, loadedPdfs, loadedNotes, loadedVideos]) => {
         if (!isCurrent()) return;
         setErrorMessage("");
-        setTopics(loadedTopics);
+        setTopics(withReadableNotes(loadedTopics, loadedNotes));
         setPdfs(loadedPdfs);
         setNotes(loadedNotes);
         setVideos(loadedVideos);
