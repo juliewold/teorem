@@ -1,0 +1,19 @@
+.ui-alert {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.ui-alert.is-danger {
+  background: var(--app-danger-surface);
+  color: var(--app-danger-text);
+}
+.ui-alert.is-success {
+  background: var(--app-success-surface);
+  color: var(--app-success-text);
+}
+.ui-alert.is-warning {
+  background: var(--app-warning-surface);
+  color: var(--app-warning-text);
+}

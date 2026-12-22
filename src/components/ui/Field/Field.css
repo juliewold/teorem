@@ -1,0 +1,53 @@
+.ui-field {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.ui-field-label {
+  color: var(--app-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.ui-field-hint {
+  color: var(--app-muted);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.ui-field > :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 14px;
+  border: 1px solid var(--app-control-border);
+  border-radius: 12px;
+  background: var(--app-input);
+  color: var(--app-text);
+  font: inherit;
+}
+.ui-field > textarea {
+  min-height: 100px;
+  padding-block: 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.ui-field > :is(input, select, textarea):focus-visible {
+  border-color: var(--app-accent);
+  outline: 2px solid var(--app-accent);
+  outline-offset: 1px;
+}
+.ui-field > :is(input, select, textarea):disabled {
+  background: var(--app-surface-raised);
+  color: var(--app-muted);
+  cursor: not-allowed;
+}
+/* Fields below each other, in a dialog or on a page. */
+.ui-form {
+  display: grid;
+  gap: 16px;
+}
+.ui-form > .ui-alert {
+  margin-top: 0;
+}
+.ui-form > .ui-dialog-actions {
+  margin-top: 8px;
+}
