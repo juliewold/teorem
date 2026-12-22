@@ -1,5 +1,5 @@
 // Pure validation rules for the registration form and password changes. They mirror
-// the input attributes in RegisterPage and UpdatePasswordPage and are kept here so
+// the input attributes in RegisterForm and UpdatePasswordPage and are kept here so
 // they can be tested offline. This module has no imports on purpose.
 //
 // The password policy applies only where a password is chosen (sign-up, reset,

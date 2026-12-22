@@ -5,9 +5,8 @@ import { useEffect, useState, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
 import { supabase } from "../../../lib/supabase";
-import { passwordRules, maxPasswordLength, minPasswordLength } from "../RegisterPage/registerValidation";
+import { passwordRules, maxPasswordLength, minPasswordLength } from "../../../components/auth/RegisterForm/registerValidation";
 import { passwordErrorMessage } from "../../../services/auth/authMessages";
-import "./UpdatePasswordPage.css";
 
 export const UpdatePasswordPage = () => {
   const navigate = useNavigate();
