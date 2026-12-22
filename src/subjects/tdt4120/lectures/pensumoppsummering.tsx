@@ -10,7 +10,7 @@ import { OVERORDNEDE_MAL, FORKUNNSKAPER, GENERELLE_MAL, LAERINGSMAL_PER_FORELESN
 import type { Laeringsmal } from "./laeringsmal";
 import { FORKLARINGER } from "./laeringsmal-forklaringer";
 import { FIGUR_FOR_MAL } from "./laeringsmal-figurer";
-import { rt } from "./shared/felles-tekst";
+import { rt } from "../../../components/lesson/teachingText";
 import { FL_BASE } from "./routes";
 import { temaNummer } from "../../../components/lecture/LectureTopicPage/temaNavigasjon";
 

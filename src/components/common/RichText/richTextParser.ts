@@ -1,5 +1,5 @@
 /**
- * Small Markdown subset for flashcards: **bold**, *italic* (and __ / _), and "-", "*", "+" or
+ * Small Markdown subset for flashcards and lessons: **bold**, *italic* (and __ / _), and "-", "*", "+" or
  * "1." lists. Formulas and their delimiters are protected first, so LaTeX such as $a*b*c$ is
  * never read as emphasis. Code fences are handled before this parser runs.
  *
@@ -15,6 +15,7 @@ export type Block =
   | { type: "list"; ordered: boolean; start: number; items: string[] };
 
 const MATH_PATTERN = /(\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|\$[^$\n]+?\$)/g;
+const CODE_OR_MATH_PATTERN = new RegExp(`${MATH_PATTERN.source}|(?:\`[^\`]+\`)`, "g");
 const PLACEHOLDER_OPEN = "";
 const PLACEHOLDER_CLOSE = "";
 const PLACEHOLDER_PATTERN = /(\d+)/g;
@@ -24,10 +25,10 @@ const WORD_CHARACTER = /[\p{L}\p{N}]/u;
 
 export type ProtectedText = { text: string; math: string[] };
 
-/** Replaces every formula with a placeholder, so Markdown cannot change it. */
-export function protectMath(source: string): ProtectedText {
+/** Replaces every formula with a placeholder, so Markdown cannot change it. With `code`, `text` is protected too. */
+export function protectMath(source: string, code = false): ProtectedText {
   const math: string[] = [];
-  const text = source.replace(MATH_PATTERN, (match) => {
+  const text = source.replace(code ? CODE_OR_MATH_PATTERN : MATH_PATTERN, (match) => {
     math.push(match);
     return `${PLACEHOLDER_OPEN}${math.length - 1}${PLACEHOLDER_CLOSE}`;
   });

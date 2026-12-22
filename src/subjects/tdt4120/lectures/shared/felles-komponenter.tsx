@@ -2,8 +2,6 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import * as React from "react";
 import { LectureFold, SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
-import katex from "katex";
-import "katex/dist/katex.min.css";
 
 // ---------- Felles komponenter ----------
 // Fargekoder for variabler og begreper (brukes overalt):
@@ -12,10 +10,14 @@ export function C(props) { return <span className={"c-" + props.c}>{props.childr
 
 // Verdiboks: samme utseende som elementene i animasjonen (farge, kantlinje og avrunding).
 // Brukes i forklaringer, betingelser, banner og variabler.
-import { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS, medNotasjon } from "./felles-tekst";
+import { VB } from "../../../../components/lesson/ValueBox";
+import { TeX } from "../../../../components/lesson/TeX";
+import { rt } from "../../../../components/lesson/teachingText";
+import { mathifyRoot } from "../../../../components/lesson/mathify";
+import { colorPseudo } from "../../../../components/lesson/pseudocode";
 import { VAR_CLS, VARC } from "./felles-farger";
 export { VAR_CLS, VARC };
-export { VB, TeX, rt, rtPlain, mathSplit, mathifyRoot, katexInto, innerTex, mathTexOf, MATH_SKIP, MATH_RE, VB_ROLE_BY_CLS };
+export { VB, TeX, rt, mathifyRoot, colorPseudo };
 
 export function useStepper(total, speed) {
   const [i, setI] = React.useState(0);
@@ -87,63 +89,6 @@ export function ArrayView({ values, marks, sortedTo, arcs, startAt }) {
   );
 }
 
-export const PSEUDO_COL = { p: "v-p", r: "v-r", q: "v-q", x: "v-x", L: "v-L", R: "v-Rt", j: "v-j", i: "v-i", key: "v-key", A: "v-A", n: "v-n", m: "v-m", k: "v-k", u: "v-i", v: "v-n", Q: "v-j", s: "v-A", d: "v-d", f: "v-k", time: "v-m", w: "v-w", S: "v-m", C: "v-C", B: "v-B", l: "v-L", largest: "v-m", y: "v-y", z: "v-z", root: "v-ptr" };
-
-// Fargelegger variabler (samme farger som forklaringene), nøkkelord i fet skrift og kommentarer i grått.
-// Pekere og tellere i datastrukturene (S.top, head, tail, prev, next, T.size, T.num) får egne farger.
-export const PSEUDO_KW = { for: 1, to: 1, while: 1, and: 1, if: 1, else: 1, return: 1, error: 1 };
-export const PSEUDO_TOK = { "S.top": "v-ptr", "Q.head": "v-ptr", "Q.tail": "v-ptr", "L.head": "v-ptr", "x.prev": "v-ptr", "x.next": "v-ptr",
-  "head": "v-ptr", "tail": "v-ptr", "prev": "v-ptr", "next": "v-ptr", "top": "v-ptr",
-  "T.size": "v-m", "T.num": "v-m", "Q.length": "v-m", "x.key": "",
-  "π": "v-pi", "TRUE": "pk", "FALSE": "pk", "NIL": "pk", "allocate": "pk", "free": "pk", "insert": "pk", "with": "pk" };
-export const PSEUDO_TOK_RE = new RegExp("(?:\\b(" + Object.keys(PSEUDO_TOK).concat(["for", "to", "while", "and", "if", "else", "return", "error", "key", "A", "i", "j", "n", "m", "k", "u", "v", "Q", "s", "d", "f", "time", "w", "S", "p", "q", "r", "x", "L", "R", "C", "B", "l", "largest", "y", "z", "root"])
-  .sort((x, y) => y.length - x.length).map(t => t.replace(/[.]/g, "\\.")).join("|") + ")\\b|(π))", "g");
-export function colorPseudo(text, pal) {
-  // Linjer med senket eller hevet skrift deles først, så merkene ikke vises som tegn.
-  const biter = medNotasjon(text, (tekst, key) => <React.Fragment key={key}>{colorPseudoBit(tekst, pal)}</React.Fragment>);
-  return biter;
-}
-function colorPseudoBit(text, pal) {
-  if (pal) return colorPseudoPal(text, pal);
-  const ci = text.indexOf("//");
-  const code = ci >= 0 ? text.slice(0, ci) : text;
-  const com = ci >= 0 ? text.slice(ci) : "";
-  const out = [];
-  let last = 0, idx = 0, m;
-  PSEUDO_TOK_RE.lastIndex = 0;
-  while ((m = PSEUDO_TOK_RE.exec(code))) {
-    const t = m[1] || m[2];
-    if (m.index > last) out.push(<span key={"t" + idx++}>{code.slice(last, m.index)}</span>);
-    let cls;
-    if (Object.prototype.hasOwnProperty.call(PSEUDO_TOK, t)) cls = PSEUDO_TOK[t];
-    else if (PSEUDO_COL[t]) cls = PSEUDO_COL[t];
-    else if (PSEUDO_KW[t]) cls = "pk";
-    out.push(cls ? <span key={"t" + idx++} className={cls}>{t}</span> : <span key={"t" + idx++}>{t}</span>);
-    last = m.index + t.length;
-  }
-  if (last < code.length) out.push(<span key={"t" + idx++}>{code.slice(last)}</span>);
-  if (com) out.push(<span key="com" className="pcom">{com}</span>);
-  return out;
-}
-
-// Valgfri, lokal palett (opt-in). pal: { navn: CSS-klasse }. Nøkkelord vises i fet skrift som ellers.
-export function colorPseudoPal(text, pal) {
-  const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const names = Object.keys(pal).sort((a, b) => b.length - a.length);
-  const all = names.concat(["for", "to", "downto", "while", "and", "or", "if", "else", "return"]);
-  const re = new RegExp("(?<![A-Za-zÆØÅæøå0-9])(" + all.map(esc).join("|") + ")(?![A-Za-zÆØÅæøå0-9])", "g");
-  const out = [];
-  let last = 0, idx = 0, m;
-  while ((m = re.exec(text))) {
-    if (m.index > last) out.push(<span key={"t" + idx++}>{text.slice(last, m.index)}</span>);
-    const t = m[1];
-    out.push(<span key={"t" + idx++} className={Object.prototype.hasOwnProperty.call(pal, t) ? pal[t] : "pk"}>{t}</span>);
-    last = m.index + t.length;
-  }
-  if (last < text.length) out.push(<span key={"t" + idx++}>{text.slice(last)}</span>);
-  return out;
-}
-
 export function Pseudo({ lines, active, title }) {
   const act = active || [];
   return (
@@ -158,6 +103,9 @@ export function Pseudo({ lines, active, title }) {
     </div>
   );
 }
+
+// Verdiboksens rolle ut fra variabelklassen.
+const VB_ROLE_BY_CLS = { "v-p": "p", "v-r": "r", "v-q": "q", "v-x": "key", "v-L": "L", "v-Rt": "Rt", "v-j": "j", "v-i": "i", "v-key": "key", "v-m": "max", "v-k": "k", "v-ptr": "ptr", "v-n": "n", "v-A": "plain", "v-d": "d", "v-C": "C", "v-B": "B", "v-w": "plain", "v-y": "y", "v-z": "z" };
 
 // items: [[navn, verdi, klasse]] der klasse er v-j, v-i, v-key, v-m, v-k eller v-n
 export function Vars({ items, plain }) {

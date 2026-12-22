@@ -2,7 +2,8 @@ import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useCurriculum } from "../../../components/subjects/CurriculumLayout/curriculumContext";
 import { findSymbols, matchesSearch } from "../../../services/subjects/curriculumContent";
-import { CurriculumPage, CurriculumStatus, Latex, NoteFormulaToggle, SearchField } from "./curriculumShared";
+import { Latex } from "../../../components/common/MathText/Latex";
+import { CurriculumPage, CurriculumStatus, NoteFormulaToggle, SearchField } from "./curriculumShared";
 import { useSubjectFormulas } from "./curriculumHelpers";
 
 const EXAMPLES = 4;

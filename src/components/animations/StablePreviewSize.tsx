@@ -1,5 +1,5 @@
 import { useMemo, type ReactNode } from "react";
-import { RichText } from "../../pages/subjects/curriculum/curriculumShared";
+import { RichText } from "../common/RichText/RichText";
 
 export function StablePreviewSize({ children, alternatives }: {
   children: ReactNode;
@@ -14,8 +14,8 @@ export function StablePreviewSize({ children, alternatives }: {
 }
 
 export function AnimationCaption({ caption, alternatives }: { caption: string; alternatives?: string[] }) {
-  const samples = useMemo(() => alternatives?.map(text => <p className="lp-anim-caption"><RichText>{text}</RichText></p>), [alternatives]);
-  const visible = <p className="lp-anim-caption" aria-live="polite"><RichText>{caption}</RichText></p>;
+  const samples = useMemo(() => alternatives?.map(text => <p className="lp-anim-caption"><RichText code>{text}</RichText></p>), [alternatives]);
+  const visible = <p className="lp-anim-caption" aria-live="polite"><RichText code>{caption}</RichText></p>;
   return samples ? (
     <StablePreviewSize alternatives={samples}>
       {visible}

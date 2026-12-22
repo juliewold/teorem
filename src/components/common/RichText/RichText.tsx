@@ -12,11 +12,13 @@ type Props = {
    * block: paragraphs and lists, with line breaks kept.
    */
   mode?: "inline" | "block";
+  /** Shows `text` as code. Used by lesson text. Flashcards handle code fences themselves. */
+  code?: boolean;
 };
 
 /** Renders text with Markdown emphasis, lists and LaTeX formulas. Formulas use the same MathText as elsewhere. */
-export const RichText = ({ children, mode = "inline" }: Props) => {
-  const { text, math } = protectMath(children);
+export const RichText = ({ children, mode = "inline", code = false }: Props) => {
+  const { text, math } = protectMath(children, code);
 
   if (mode === "inline") {
     return <>{renderInline(parseInline(text), math, false, "i")}</>;
@@ -68,7 +70,8 @@ function renderText(value: string, math: string[], keepLineBreaks: boolean, keyP
     const key = `${keyPrefix}-t${index}`;
 
     if (part.kind === "math") {
-      return [<MathText key={key}>{math[part.index]}</MathText>];
+      const source = math[part.index];
+      return [source.startsWith("`") ? <code key={key}>{source.slice(1, -1)}</code> : <MathText key={key}>{source}</MathText>];
     }
 
     if (!keepLineBreaks) return [part.value];

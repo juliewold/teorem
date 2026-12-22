@@ -9,9 +9,9 @@ const LIMITS = {
   hexColours: 2720,
   nonStandardBreakpoints: 111,
   importantRules: 56,
-  uncheckedFiles: 131,
+  uncheckedFiles: 130,
   pageStylesUsedElsewhere: 7,
-  componentsImportingPages: 5,
+  componentsImportingPages: 4,
 };
 
 const STANDARD_BREAKPOINTS = new Set(["480", "600", "900", "1100"]);
