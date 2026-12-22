@@ -50,9 +50,12 @@ komponenter legges inn i `theme.css`.
   Bruk disse i ny CSS.
 - Eksisterende skriftstørrelser (over 100 ulike verdier) endres ikke uten visuell kontroll.
 
-## Avstander og radius
+## Avstander
 
-- Avstander i `px`. De vanligste verdiene er 4, 6, 8, 10, 12, 14, 16, 20 og 24 px.
+- `margin`, `padding` og `gap` bruker `--space-4`, `-8`, `-12`, `-16`, `-24`, `-32` eller `-48`. Tallet er størrelsen i px.
+- Halvtrinnene `--space-2`, `-6`, `-10` og `-14` er for små deler, som merker, ikonknapper og tette lister.
+- Noen eldre regler har fortsatt 20, 28 eller 40 px. De ligger mer enn 2 px fra et trinn, og flyttes bare når siden likevel
+  endres. Ny kode bruker 16 eller 24, 24 eller 32, og 32 eller 48.
 
 ## Hjørner, skygger og lag
 
