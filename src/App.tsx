@@ -56,6 +56,7 @@ import { SettingsPage } from "./pages/SettingsPage/SettingsPage";
 import { GoogleReauthReturn } from "./components/auth/GoogleReauthReturn/GoogleReauthReturn";
 import { PrivacyPage } from "./pages/PrivacyPage/PrivacyPage";
 import { Footer } from "./components/layout/Footer/Footer";
+import { NotFoundPage } from "./pages/NotFoundPage/NotFoundPage";
 import { TermsPage } from "./pages/TermsPage/TermsPage";
 import { KnowledgeBasePage } from "./pages/admin/AdminPage/KnowledgeBasePage";
 import { AdminPage } from "./pages/admin/AdminPage/AdminPage";
@@ -561,6 +562,7 @@ function App() {
             </AdminRoute>
           }
         />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       </div>
       </SubjectBackProvider>
