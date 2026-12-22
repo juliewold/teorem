@@ -9,7 +9,8 @@ import { PrivateFileLink } from '../src/components/media/PrivateFileLink';
 import { PdfViewerPage } from '../src/pages/pdfs/PdfViewerPage/PdfViewerPage';
 import { ExamViewerPage } from '../src/pages/exams/ExamViewerPage/ExamViewerPage';
 import { getNoteImagePath, noteImageReference } from '../src/services/media/privateStorage';
-import { storeNoteImage, prepareNoteImport } from '../src/components/notes/NoteEditor/noteImport';
+import { prepareNoteImport } from '../src/components/notes/NoteEditor/noteImport';
+import { storeNoteImage } from '../src/services/notes/noteImagesService';
 import { supabase } from '../src/lib/supabase';
 
 const results: string[] = [];

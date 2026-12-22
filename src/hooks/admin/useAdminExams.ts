@@ -6,12 +6,13 @@ import {
   type SyntheticEvent,
 } from "react";
 import { subjects } from "../../subjects/registry";
-import { supabase } from "../../lib/supabase";
+import { discardUploads, removeFiles } from "../../services/media/fileStorage";
 import {
   createExam,
   deleteExam,
   getExamsBySubject,
   updateExam,
+  uploadExamFile,
   type DatabaseExam,
 } from "../../services/exams/examsService";
 
@@ -108,49 +109,6 @@ export const useAdminExams = () => {
     };
   }, [loadUploadedExams]);
 
-  const createSafeFileName = (fileName: string) => {
-    return fileName
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/\s+/g, "-")
-      .replace(/[^a-z0-9.-]/g, "");
-  };
-
-  const uploadExamFile = async (
-    file: File,
-    fileType: "oppgavesett" | "losningsforslag" | "min-besvarelse",
-  ) => {
-    const safeFileName = createSafeFileName(file.name);
-    const safeSemester = createSafeFileName(semester);
-
-    const filePath =
-      `${subjectId}/eksamener/${year}-${safeSemester}` +
-      `/${fileType}-${Date.now()}-${safeFileName}`;
-
-    const { error } = await supabase.storage
-      .from("pdfs")
-      .upload(filePath, file);
-
-    if (error) {
-      throw error;
-    }
-
-    return filePath;
-  };
-
-  const removeFiles = async (filePaths: string[]) => {
-    if (filePaths.length === 0) {
-      return;
-    }
-
-    const { error } = await supabase.storage.from("pdfs").remove(filePaths);
-
-    if (error) {
-      throw error;
-    }
-  };
-
   const parseRelevantTasks = (value: string): string[] => {
     return value
       .split(",")
@@ -191,27 +149,21 @@ export const useAdminExams = () => {
       let mySolutionFilePath = editingExam?.mySolutionFilePath ?? null;
 
       if (examFile) {
-        const uploadedExamPath = await uploadExamFile(examFile, "oppgavesett");
+        const uploadedExamPath = await uploadExamFile({ subjectId, year, semester }, examFile, "oppgavesett");
 
         newlyUploadedPaths.push(uploadedExamPath);
         examFilePath = uploadedExamPath;
       }
 
       if (solutionFile) {
-        const uploadedSolutionPath = await uploadExamFile(
-          solutionFile,
-          "losningsforslag",
-        );
+        const uploadedSolutionPath = await uploadExamFile({ subjectId, year, semester }, solutionFile, "losningsforslag");
 
         newlyUploadedPaths.push(uploadedSolutionPath);
         solutionFilePath = uploadedSolutionPath;
       }
 
       if (mySolutionFile) {
-        const uploadedMySolutionPath = await uploadExamFile(
-          mySolutionFile,
-          "min-besvarelse",
-        );
+        const uploadedMySolutionPath = await uploadExamFile({ subjectId, year, semester }, mySolutionFile, "min-besvarelse");
 
         newlyUploadedPaths.push(uploadedMySolutionPath);
         mySolutionFilePath = uploadedMySolutionPath;
@@ -256,7 +208,7 @@ export const useAdminExams = () => {
           replacedPaths.push(editingExam.mySolutionFilePath);
         }
 
-        await removeFiles(replacedPaths);
+        await removeFiles("pdfs", replacedPaths);
 
         resetForm();
         await refreshUploadedExams();
@@ -280,9 +232,7 @@ export const useAdminExams = () => {
       await refreshUploadedExams();
       setSuccessMessage("Eksamenen ble opprettet.");
     } catch (error) {
-      if (newlyUploadedPaths.length > 0) {
-        await supabase.storage.from("pdfs").remove(newlyUploadedPaths);
-      }
+      await discardUploads("pdfs", newlyUploadedPaths);
 
       console.error(
         editingExam
@@ -350,7 +300,7 @@ export const useAdminExams = () => {
       ].filter((filePath): filePath is string => Boolean(filePath));
 
       await deleteExam(exam.id);
-      await removeFiles(filePaths);
+      await removeFiles("pdfs", filePaths);
 
       setUploadedExams((currentExams) =>
         currentExams.filter((currentExam) => currentExam.id !== exam.id),

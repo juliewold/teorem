@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { discardUploads, removeFiles, safeFileName, uploadFile } from "../media/fileStorage";
 
 export type DatabaseExam = {
   id: string;
@@ -140,37 +141,19 @@ async function setExamMySolutionFilePath(
   }
 }
 
-// Laster opp en ny iPad-PDF til samme bucket og mappe som eksamensfilene. Eksisterende filer slettes ikke.
-async function uploadExamMySolutionPdf(
-  exam: { subjectId: string; year: number; semester: string },
+export type ExamFileType = "oppgavesett" | "losningsforslag" | "min-besvarelse";
+
+/** Laster opp en ny PDF i mappen til eksamenen og returnerer filstien. Eksisterende filer slettes ikke. */
+export async function uploadExamFile(
+  exam: { subjectId: string; year: number | string; semester: string },
   file: File,
+  fileType: ExamFileType,
 ): Promise<string> {
-  const safeSemester = exam.semester
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9.-]/g, "");
-
-  const safeFileName = file.name
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/[^a-z0-9.-]/g, "");
-
   const filePath =
-    `${exam.subjectId}/eksamener/${exam.year}-${safeSemester}` +
-    `/min-besvarelse-${Date.now()}-${safeFileName}`;
+    `${exam.subjectId}/eksamener/${exam.year}-${safeFileName(exam.semester)}` +
+    `/${fileType}-${Date.now()}-${safeFileName(file.name)}`;
 
-  const { error } = await supabase.storage.from("pdfs").upload(filePath, file, {
-    contentType: "application/pdf",
-  });
-
-  if (error) {
-    throw error;
-  }
-
+  await uploadFile("pdfs", filePath, file);
   return filePath;
 }
 
@@ -180,12 +163,12 @@ export async function replaceExamMySolutionPdf(
   exam: { id: string; subjectId: string; year: number; semester: string },
   file: File,
 ): Promise<string> {
-  const filePath = await uploadExamMySolutionPdf(exam, file);
+  const filePath = await uploadExamFile(exam, file, "min-besvarelse");
 
   try {
     await setExamMySolutionFilePath(exam.id, filePath);
   } catch (error) {
-    await supabase.storage.from("pdfs").remove([filePath]);
+    await discardUploads("pdfs", [filePath]);
     throw error;
   }
 
@@ -254,9 +237,9 @@ export async function removeExamMySolutionPdf(exam: {
     };
   }
 
-  const { error: removeError } = await supabase.storage.from("pdfs").remove([path]);
-
-  if (removeError) {
+  try {
+    await removeFiles("pdfs", [path]);
+  } catch {
     return {
       storageRemoved: false,
       warning: "PDF-en er fjernet fra eksamenen, men filen i lagringen kunne ikke slettes.",
