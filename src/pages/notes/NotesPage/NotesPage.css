@@ -3,14 +3,6 @@
   padding-block: 0;
 }
 
-.notes-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: 28px;
-}
-
 .notes-label {
   margin: 0 0 8px;
   color: var(--app-accent-bright);
@@ -18,14 +10,6 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.notes-header h1 {
-  margin: 0 0 8px;
-}
-
-.notes-header p:last-child {
-  margin: 0;
 }
 
 .notes-header-actions {
@@ -128,23 +112,6 @@
   .notes-page {
     margin-block: 24px 48px;
     padding-block: 0;
-  }
-
-  .notes-header {
-    flex-direction: column;
-    gap: 16px;
-
-    margin-top: 24px;
-  }
-
-  .notes-header h1 {
-    font-size: 2rem;
-    line-height: 1.15;
-  }
-
-  .notes-header p:last-child {
-    font-size: 0.95rem;
-    line-height: 1.4;
   }
 
   .notes-header-actions {

@@ -14,7 +14,6 @@
 .product-hero-copy > p:not(.landing-eyebrow) { max-width: 46ch; margin: 16px 0 22px; color: var(--app-muted); font-size: clamp(1rem, 1.5vw, 1.12rem); }
 .landing-eyebrow, .landing-sample-label { color: var(--app-accent); font-size: .83rem; font-weight: 700; margin: 0 0 10px; }
 .product-actions { display: flex; flex-wrap: wrap; gap: 9px; }
-.product-home :is(.logged-out-primary-button, .logged-out-secondary-button) { border-radius: 10px; padding-inline: 16px; box-shadow: none; }
 .product-collage { display: grid; grid-template-columns: 1.7fr 1fr; grid-template-rows: auto auto; gap: 14px; isolation: isolate; padding: clamp(14px, 2.5vw, 27px); border-radius: 22px; background: var(--app-soft); align-items: center; }
 .product-collage > * { min-width: 0; margin: 0; border: 1px solid var(--app-border); background: var(--app-surface); border-radius: 12px; }
 .collage-graph { grid-row: 1 / 3; padding: 13px; }

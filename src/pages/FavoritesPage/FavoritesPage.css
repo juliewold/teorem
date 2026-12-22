@@ -50,12 +50,6 @@
   color: var(--theme-muted, #777);
 }
 
-.favorites-empty {
-  margin: 0;
-  color: var(--theme-muted, #817a89);
-  font-style: normal;
-}
-
 .favorites-label {
   margin: 0 0 10px;
   color: #9168d7;

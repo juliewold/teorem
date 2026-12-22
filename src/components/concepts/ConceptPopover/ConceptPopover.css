@@ -18,14 +18,6 @@
   gap: 12px;
 }
 
-.concept-popover-type {
-  color: var(--app-accent);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
 .concept-popover-close {
   display: flex;
   align-items: center;
@@ -61,43 +53,6 @@
 
   color: var(--theme-muted, #4b5563);
   line-height: 1.6;
-}
-
-.concept-popover-related {
-  margin-top: 14px;
-  padding-top: 12px;
-
-  border-top: 1px solid var(--theme-border, #ede9fe);
-}
-
-.concept-popover-related-label {
-  display: block;
-  margin-bottom: 7px;
-
-  color: var(--app-muted-neutral);
-  font-size: 0.75rem;
-  font-weight: 600;
-}
-
-.concept-popover-related-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.concept-popover-related-item {
-  padding: 5px 8px;
-
-  background: var(--theme-soft, #f5f3ff);
-  border: 0;
-  border-radius: 7px;
-
-  color: var(--app-accent);
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-
-  cursor: pointer;
 }
 
 .concept-popover-explanation {

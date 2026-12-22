@@ -187,10 +187,6 @@
   cursor: pointer;
 }
 
-.exam-uploaded-pdf {
-  margin-top: 0.75rem;
-}
-
 .exam-pdf-toolbar {
   display: flex;
   justify-content: flex-end;

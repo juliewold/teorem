@@ -256,10 +256,6 @@ main.flashcard-practice-page {
   gap: 0.75rem;
   white-space: nowrap;
 }
-.flashcard-previous-button:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
 .flashcard-practice-progress {
   color: var(--app-muted-neutral);
   font-size: 0.9rem;

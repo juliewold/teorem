@@ -36,7 +36,6 @@ source boxes keep the note styles. */
   line-height: 1.4;
   color: inherit;
 }
-.learning-page .learning-entry:first-child { padding-top: 0; }
 .learning-page a:hover { color: var(--app-accent); text-decoration: underline; text-underline-offset: 3px; }
 .learning-page :is(a,summary,button):focus-visible{ outline: 2px solid var(--app-accent); outline-offset: 4px; }
 .learning-page .learning-source-list { list-style: none; padding: 0; margin: 0; }

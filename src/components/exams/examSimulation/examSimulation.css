@@ -29,14 +29,6 @@
   --attempt-answered-bg: #173a2a;
   --attempt-on-accent: #16111f;
 }
-.attempt-sim .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
 .attempt-muted {
   color: var(--attempt-muted);
 }
