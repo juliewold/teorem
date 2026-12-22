@@ -37,6 +37,9 @@ decides what each user can read and change. The only server code is the
 `delete-account` Edge Function. There is no separate application server and no
 external language model.
 
+Supabase backs up the database daily, but not the files in Storage. See the
+[backup and restore guide](docs/drift/backup-and-restore.md).
+
 ## Local development
 
 Use Node.js 22.15 or newer and npm. From the repository root:
