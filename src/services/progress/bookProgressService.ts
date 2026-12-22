@@ -20,6 +20,18 @@ export async function getBookProgress(
     : [];
 }
 
+/** Read pages for several books in one request, by book id. Books without a row have no read pages. */
+export async function getBooksProgress(userId: string, bookIds: string[]): Promise<Record<string, number[]>> {
+  const { data, error } = await supabase
+    .from("book_progress")
+    .select("book_id, checked_pages")
+    .eq("user_id", userId)
+    .in("book_id", bookIds);
+  if (error) throw error;
+  return Object.fromEntries((data ?? []).map(row =>
+    [row.book_id, Array.isArray(row.checked_pages) ? row.checked_pages.map(Number) : []]));
+}
+
 const MAX_ATTEMPTS = 8;
 const lastSave = new Map<string, Promise<void>>();
 

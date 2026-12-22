@@ -37,22 +37,12 @@ import {
 } from "../services/study/booksService";
 
 import { useProgress } from "./useProgress";
-import { useBookProgress } from "./useBookProgress";
-
-type StudyPlanResourceType = "pdf" | "note" | "video";
-
-type TopicProgressItem =
-  | {
-      id: string;
-      type: "study-plan";
-    }
-  | {
-      id: string;
-      type: "resource";
-      resourceType: StudyPlanResourceType;
-    };
+import { useLoadedData } from "./useLoadedData";
+import { getBooksProgress } from "../services/progress/bookProgressService";
+import { bookChapterProgress, summarizeProgress, type ReadPages } from "../services/study/studyPlanProgress";
 
 const NO_COMPLETED_ITEMS: string[] = [];
+const NO_READ_PAGES: ReadPages = {};
 
 const getStudyItemProgressId = (
   topic: DatabaseStudyTopic,
@@ -69,10 +59,12 @@ export const useStudyPlan = (subjectId?: string) => {
   const { getProgress, isLoadingProgress, progressFailed: resourceProgressFailed, reloadProgress: reloadResourceProgress } = useProgress();
 
   const [books, setBooks] = useState<DatabaseBook[]>([]);
-  const [book, setBook] = useState<DatabaseBook | null>(null);
 
-  const { checkedPages, isLoading: isLoadingBookProgress, loadFailed: bookProgressFailed, reload: reloadBookProgress } = useBookProgress(
-    book?.slug ?? "",
+  const bookSlugs = books.map(book => book.slug).join("|");
+  const loadReadPages = useCallback(() => getBooksProgress(userId ?? "", bookSlugs.split("|")), [userId, bookSlugs]);
+  const { status: readPagesStatus, value: readPages = NO_READ_PAGES, reload: reloadReadPages } = useLoadedData(
+    userId && bookSlugs ? `${userId}|${bookSlugs}` : null,
+    loadReadPages,
   );
 
   const [topics, setTopics] = useState<DatabaseStudyTopic[]>([]);
@@ -84,6 +76,7 @@ export const useStudyPlan = (subjectId?: string) => {
   // subject change needs no synchronous state update inside the effects below.
   const [planLoadedFor, setPlanLoadedFor] = useState<string | undefined>();
   const [booksLoadedFor, setBooksLoadedFor] = useState<string | undefined>();
+  const [booksFailed, setBooksFailed] = useState(false);
   const isLoadingPlan = Boolean(subjectId) && planLoadedFor !== subjectId;
   const isLoadingBooks = Boolean(subjectId) && booksLoadedFor !== subjectId;
 
@@ -133,14 +126,14 @@ export const useStudyPlan = (subjectId?: string) => {
 
         if (isCurrent()) {
           setBooks(availableBooks);
-          setBook(availableBooks[0] ?? null);
+          setBooksFailed(false);
         }
       })
       .catch((error: unknown) => {
         console.error("Kunne ikke hente bøker:", error);
         if (isCurrent()) {
           setBooks([]);
-          setBook(null);
+          setBooksFailed(true);
         }
       })
       .finally(() => {
@@ -188,63 +181,10 @@ export const useStudyPlan = (subjectId?: string) => {
     });
   };
 
-  const getBookChapter = (readingTitle: string) => {
-    for (const currentBook of books) {
-      const chapter = currentBook.chapters.find(
-        (currentChapter) => currentChapter.title === readingTitle,
-      );
-
-      if (chapter) {
-        return {
-          book: currentBook,
-          chapter,
-        };
-      }
-    }
-
-    return undefined;
-  };
-
-  const getBookChapterProgress = (readingTitle: string) => {
-    const result = getBookChapter(readingTitle);
-
-    if (!result) {
-      return null;
-    }
-
-    const { book: chapterBook, chapter } = result;
-
-    /*
-     * Foreløpig bruker useBookProgress fremdriften til den
-     * første boka i faget. Dette fungerer for fag med én bok,
-     * som TMA4412.
-     */
-    if (book?.id !== chapterBook.id) {
-      return null;
-    }
-
-    const pages = Array.from(
-      {
-        length: chapter.endPage - chapter.startPage + 1,
-      },
-      (_, index) => chapter.startPage + index,
-    );
-
-    const readPages = pages.filter((page) =>
-      checkedPages.includes(page),
-    ).length;
-
-    const progress =
-      pages.length === 0 ? 0 : Math.round((readPages / pages.length) * 100);
-
-    return {
-      book: chapterBook,
-      chapter,
-      readPages,
-      totalPages: pages.length,
-      progress,
-    };
-  };
+  const getBookChapterProgress = useCallback(
+    (readingTitle: string) => bookChapterProgress(books, readPages, readingTitle),
+    [books, readPages],
+  );
 
   const getResourceProgressId = useCallback((resource: DatabaseStudyTopicResource) => {
     const source = "database";
@@ -272,87 +212,29 @@ export const useStudyPlan = (subjectId?: string) => {
       : `video-${subjectId}-${source}-${resource.resourceId}`;
   }, [subjectId, notes, videos]);
 
-  const isStudyItemCompleted = (
+  const isStudyItemCompleted = useCallback((
     topic: DatabaseStudyTopic,
     item: DatabaseStudyTopicItem,
   ) => {
-    const bookProgress = getBookChapterProgress(item.value);
+    const chapter = item.type === "reading" ? getBookChapterProgress(item.value) : null;
+    return chapter
+      ? chapter.progress === 100
+      : completedStudyPlanItems.includes(getStudyItemProgressId(topic, item));
+  }, [completedStudyPlanItems, getBookChapterProgress]);
 
-    if (item.type === "reading" && bookProgress) {
-      return bookProgress.progress === 100;
-    }
-
-    return completedStudyPlanItems.includes(
-      getStudyItemProgressId(topic, item),
-    );
-  };
-
-  const isResourceCompleted = (resource: DatabaseStudyTopicResource) => {
-    return getProgress(getResourceProgressId(resource), "resource").completed;
-  };
-
-  const getTopicProgressItems = useCallback(
-    (topic: DatabaseStudyTopic): TopicProgressItem[] => {
-      const studyItems: TopicProgressItem[] = topic.items.map((item) => ({
-        id: getStudyItemProgressId(topic, item),
-        type: "study-plan",
-      }));
-
-      const resourceItems: TopicProgressItem[] = topic.resources.map(
-        (resource) => ({
-          id: getResourceProgressId(resource),
-          type: "resource",
-          resourceType: resource.resourceType,
-        }),
-      );
-
-      return [...studyItems, ...resourceItems];
-    },
-    [getResourceProgressId],
+  const isResourceCompleted = useCallback(
+    (resource: DatabaseStudyTopicResource) => getProgress(getResourceProgressId(resource), "resource").completed,
+    [getProgress, getResourceProgressId],
   );
 
-  const isTopicProgressItemCompleted = useCallback(
-    (item: TopicProgressItem) => {
-      if (item.type === "study-plan") {
-        return completedStudyPlanItems.includes(item.id);
-      }
+  const getCompletion = useCallback((topic: DatabaseStudyTopic) => [
+    ...topic.items.map(item => isStudyItemCompleted(topic, item)),
+    ...topic.resources.map(isResourceCompleted),
+  ], [isStudyItemCompleted, isResourceCompleted]);
 
-      return getProgress(item.id, "resource").completed;
-    },
-    [completedStudyPlanItems, getProgress],
-  );
+  const progressSummary = useMemo(() => summarizeProgress(topics.flatMap(getCompletion)), [topics, getCompletion]);
 
-  const progressSummary = useMemo(() => {
-    const allItems = topics.flatMap((topic) => getTopicProgressItems(topic));
-
-    const completedItems = allItems.filter(isTopicProgressItemCompleted);
-
-    const percentage =
-      allItems.length === 0
-        ? 0
-        : Math.round((completedItems.length / allItems.length) * 100);
-
-    return {
-      completed: completedItems.length,
-      total: allItems.length,
-      percentage,
-    };
-  }, [getTopicProgressItems, isTopicProgressItemCompleted, topics]);
-
-  const getTopicProgress = (topic: DatabaseStudyTopic) => {
-    const topicItems = getTopicProgressItems(topic);
-
-    const completedItems = topicItems.filter(isTopicProgressItemCompleted);
-
-    return {
-      completed: completedItems.length,
-      total: topicItems.length,
-      percentage:
-        topicItems.length === 0
-          ? 0
-          : Math.round((completedItems.length / topicItems.length) * 100),
-    };
-  };
+  const getTopicProgress = (topic: DatabaseStudyTopic) => summarizeProgress(getCompletion(topic));
 
   const getPdfById = (id: string) => {
     return pdfs.find((pdf) => pdf.id === id) ?? null;
@@ -398,13 +280,14 @@ export const useStudyPlan = (subjectId?: string) => {
     isLoadingPlan ||
     isLoadingProgress ||
     isLoadingBooks ||
-    isLoadingBookProgress ||
+    readPagesStatus === "loading" ||
     itemsStatus === "loading";
 
-  const progressFailed = resourceProgressFailed || bookProgressFailed || itemsStatus === "error";
+  const progressFailed = resourceProgressFailed || booksFailed || readPagesStatus === "error" || itemsStatus === "error";
   const reloadProgress = () => {
     if (resourceProgressFailed) reloadResourceProgress();
-    if (bookProgressFailed) reloadBookProgress();
+    if (booksFailed) void loadBooks();
+    if (readPagesStatus === "error") reloadReadPages();
     if (itemsStatus === "error") reloadItems();
   };
 
