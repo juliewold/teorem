@@ -1,3 +1,6 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./AdminNotesPage.css";
 
@@ -187,35 +190,33 @@ export const AdminNotesPage = () => {
           </div>
 
           {errorMessage && (
-            <p className="admin-note-message admin-note-error">
+            <Alert>
               {errorMessage}
-            </p>
+            </Alert>
           )}
 
           {successMessage && (
-            <p className="admin-note-message admin-note-success">
+            <Alert tone="success">
               {successMessage}
-            </p>
+            </Alert>
           )}
 
           <div className="admin-note-form-actions">
-            <button type="submit" disabled={isSaving}>
+            <Button type="submit" disabled={isSaving}>
               {isSaving
                 ? "Lagrer..."
                 : editingNote
                   ? "Lagre endringer"
                   : "Opprett notat"}
-            </button>
+            </Button>
 
             {editingNote && (
-              <button
-                type="button"
-                className="cancel-edit-button"
+              <Button variant="quiet"
                 onClick={cancelEdit}
                 disabled={isSaving}
               >
                 Avbryt redigering
-              </button>
+              </Button>
             )}
           </div>
         </form>
@@ -251,7 +252,7 @@ export const AdminNotesPage = () => {
                 </div>
 
                 <div className="uploaded-note-actions">
-                  <a
+                  <a className={buttonClass("quiet", "small")}
                     href={`#/fag/${note.subjectId}/notater/${note.slug}?source=database`}
                   >
                     Åpne
@@ -259,22 +260,18 @@ export const AdminNotesPage = () => {
 
                   {COURSE_CONTENT_EDITABLE && (
                     <>
-                      <button
-                        type="button"
-                        className="edit-note-button"
+                      <Button variant="quiet" size="small"
                         onClick={() => handleEdit(note)}
                       >
                         Rediger
-                      </button>
+                      </Button>
 
-                      <button
-                        type="button"
-                        className="delete-note-button"
+                      <Button variant="dangerSoft" size="small"
                         disabled={deletingNoteId === note.id}
                         onClick={() => handleDelete(note)}
                       >
                         {deletingNoteId === note.id ? "Sletter..." : "Slett"}
-                      </button>
+                      </Button>
                     </>
                   )}
                 </div>

@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import "./AdminBooksPage.css";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { Link } from "react-router-dom";
@@ -23,13 +25,13 @@ export const AdminBooksPage = () => {
       </div>
 
       {errorMessage && (
-        <p className="admin-books-message admin-books-error">{errorMessage}</p>
+        <Alert>{errorMessage}</Alert>
       )}
 
       {successMessage && (
-        <p className="admin-books-message admin-books-success">
+        <Alert tone="success">
           {successMessage}
-        </p>
+        </Alert>
       )}
 
       <section className="admin-books-section">
@@ -101,22 +103,19 @@ export const AdminBooksPage = () => {
               </div>
 
               <div className="admin-books-actions">
-                <button
+                <Button
                   type="submit"
-                  className="admin-books-primary-button"
                   disabled={isSaving}
                 >
                   {editingBookId ? "Lagre bok" : "Legg til bok"}
-                </button>
+                </Button>
 
                 {editingBookId && (
-                  <button
-                    type="button"
-                    className="admin-books-secondary-button"
+                  <Button variant="quiet"
                     onClick={resetBookForm}
                   >
                     Avbryt
-                  </button>
+                  </Button>
                 )}
               </div>
             </form>
@@ -161,21 +160,17 @@ export const AdminBooksPage = () => {
                       </div>
 
                       <div className="admin-books-item-actions">
-                        <button
-                          type="button"
-                          className="admin-books-secondary-button"
+                        <Button variant="quiet" size="small"
                           onClick={() => handleEditBook(book)}
                         >
                           Rediger
-                        </button>
+                        </Button>
 
-                        <button
-                          type="button"
-                          className="admin-books-delete-button"
+                        <Button variant="dangerSoft" size="small"
                           onClick={() => handleDeleteBook(book)}
                         >
                           Slett
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ))}
@@ -247,22 +242,19 @@ export const AdminBooksPage = () => {
               </div>
 
               <div className="admin-books-actions">
-                <button
+                <Button
                   type="submit"
-                  className="admin-books-primary-button"
                   disabled={isSaving}
                 >
                   {editingChapterId ? "Lagre kapittel" : "Legg til kapittel"}
-                </button>
+                </Button>
 
                 {editingChapterId && (
-                  <button
-                    type="button"
-                    className="admin-books-secondary-button"
+                  <Button variant="quiet"
                     onClick={resetChapterForm}
                   >
                     Avbryt
-                  </button>
+                  </Button>
                 )}
               </div>
             </form>
@@ -312,21 +304,17 @@ export const AdminBooksPage = () => {
                       </div>
 
                       <div className="admin-books-item-actions">
-                        <button
-                          type="button"
-                          className="admin-books-secondary-button"
+                        <Button variant="quiet" size="small"
                           onClick={() => handleEditChapter(chapter)}
                         >
                           Rediger
-                        </button>
+                        </Button>
 
-                        <button
-                          type="button"
-                          className="admin-books-delete-button"
+                        <Button variant="dangerSoft" size="small"
                           onClick={() => handleDeleteChapter(chapter)}
                         >
                           Slett
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ))}
@@ -368,22 +356,19 @@ export const AdminBooksPage = () => {
               </div>
 
               <div className="admin-books-actions">
-                <button
+                <Button
                   type="submit"
-                  className="admin-books-primary-button"
                   disabled={isSaving}
                 >
                   {editingTaskId ? "Lagre oppgave" : "Legg til oppgave"}
-                </button>
+                </Button>
 
                 {editingTaskId && (
-                  <button
-                    type="button"
-                    className="admin-books-secondary-button"
+                  <Button variant="quiet"
                     onClick={resetTaskForm}
                   >
                     Avbryt
-                  </button>
+                  </Button>
                 )}
               </div>
             </form>
@@ -407,21 +392,17 @@ export const AdminBooksPage = () => {
                     </div>
 
                     <div className="admin-books-item-actions">
-                      <button
-                        type="button"
-                        className="admin-books-secondary-button"
+                      <Button variant="quiet" size="small"
                         onClick={() => handleEditTask(task)}
                       >
                         Rediger
-                      </button>
+                      </Button>
 
-                      <button
-                        type="button"
-                        className="admin-books-delete-button"
+                      <Button variant="dangerSoft" size="small"
                         onClick={() => handleDeleteTask(task)}
                       >
                         Slett
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 ))}

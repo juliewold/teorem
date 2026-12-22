@@ -1,3 +1,4 @@
+import { Alert } from "../../ui/Alert/Alert";
 import "./FlashcardTopicOverview.css";
 
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
@@ -31,14 +32,14 @@ export const FlashcardTopicOverview = ({ subjectId, topics, isLoading, errorMess
   }
 
   if (rows.length === 0) {
-    return errorMessage ? <p className="flashcards-error">{errorMessage}</p> : null;
+    return errorMessage ? <Alert>{errorMessage}</Alert> : null;
   }
 
   return (
     <section className="flashcard-topic-overview" aria-labelledby="flashcard-topic-overview-title">
       <h2 id="flashcard-topic-overview-title">Temaoversikt</h2>
 
-      {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
+      {errorMessage && <Alert>{errorMessage}</Alert>}
 
       <ul className="flashcard-topic-grid">
         {rows.map(({ key, title, cards }) => {

@@ -1,3 +1,4 @@
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./SemesterPlanPage.css";
 import { Pencil } from "lucide-react";
@@ -50,7 +51,7 @@ export const SemesterPlanPage = () => {
         </div>
 
         {selectedSubjects.length > 0 && (
-          <Link to="/semesterstart" className="edit-semester-subjects-button">
+          <Link className={buttonClass("quiet", "medium", "edit-semester-subjects-button")} to="/semesterstart">
             <Pencil size={17} />
             Endre fag
           </Link>

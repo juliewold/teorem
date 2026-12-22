@@ -84,37 +84,9 @@
   text-decoration: none;
 }
 .subject-overview-progress-link:hover { text-decoration: underline; }
-.subject-overview-resume {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 42px;
-  padding: 9px 16px;
-  border-radius: 12px;
-  background: var(--app-accent);
-  color: #ffffff;
-  font-size: 1rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: filter 0.2s ease, transform 0.2s ease;
-}
-/* In dark mode the accent is light, so the label takes the dark background colour for contrast. */
-[data-theme="dark"] .subject-overview-resume { color: var(--app-background); }
-.subject-overview-resume:hover { filter: brightness(1.06); }
-.subject-overview-resume:active { transform: translateY(1px); }
-.subject-overview-resume:focus-visible {
-  outline: 2px solid var(--app-accent);
-  outline-offset: 3px;
-}
 .subject-overview-save {
   grid-column: 1;
   margin: 0;
-}
-.subject-overview-save .logged-out-primary-button {
-  min-height: 40px;
-  gap: 6px;
 }
 /* Hoveddel */
 
@@ -191,4 +163,7 @@
 .subject-overview-body.is-split .subject-resources { position: static; }
 /* Under innholdet er det plass til flere ressurskort i bredden. */
   .subject-resources-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+.subject-overview-resume {
+  width: 100%;
 }

@@ -74,44 +74,6 @@
 .admin-pdf-form button {
   width: fit-content;
   margin-top: 1rem;
-  padding: 0.85rem 1.25rem;
-  border: none;
-  border-radius: 12px;
-  background: #9b6ee8;
-  color: #ffffff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.admin-pdf-form button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  opacity: 0.9;
-}
-
-.admin-pdf-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.admin-pdf-message {
-  margin: 0.75rem 0 0;
-  padding: 0.9rem 1rem;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-.admin-pdf-error {
-  background: var(--app-danger-surface);
-  color: var(--app-danger-text);
-}
-
-.admin-pdf-success {
-  background: var(--app-success-surface);
-  color: var(--theme-success-text, #247a3c);
 }
 
 .uploaded-pdfs-section {
@@ -377,68 +339,6 @@
   border: 1px solid var(--theme-border, #ddd6fe);
   border-radius: 8px;
   font: inherit;
-}
-
-.uploaded-pdf-title-edit button,
-.uploaded-pdf-title-button {
-  padding: 0.4rem 0.75rem;
-  border: 1px solid var(--theme-border, #ddd6fe);
-  border-radius: 8px;
-  background: var(--app-surface);
-  color: var(--app-accent-strong);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.uploaded-pdf-title-edit button:disabled {
-  cursor: default;
-  opacity: 0.65;
-}
-
-.uploaded-pdf-actions a,
-.uploaded-pdf-actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 42px;
-  padding: 0.65rem 1rem;
-  border-radius: 10px;
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.uploaded-pdf-actions a {
-  background: var(--theme-surface-raised, #f0e9ff);
-  color: #7547d8;
-}
-
-.uploaded-pdf-actions a:hover {
-  transform: translateY(-1px);
-  background: #e7dcff;
-}
-
-.delete-pdf-button {
-  border: none;
-  background: #d92d20;
-  color: #ffffff;
-  cursor: pointer;
-}
-
-.delete-pdf-button:hover:not(:disabled) {
-  transform: translateY(-1px);
-  background: #b42318;
-}
-
-.delete-pdf-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
 }
 
 @media (max-width: 850px) {

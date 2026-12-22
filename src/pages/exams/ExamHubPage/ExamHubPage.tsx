@@ -1,3 +1,4 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
 import "./ExamHubPage.css";
 import "../../../components/exams/examSimulation/examSimulation.css";
 import { useEffect, useMemo, useState } from "react";
@@ -221,7 +222,7 @@ function ExamHub({ tab }: { tab: Tab }) {
         </Link>
       </nav>
 
-      {error && <p className="attempt-notice attempt-error" role="alert">{error}</p>}
+      {error && <Alert>{error}</Alert>}
 
       {tab === "sett" && (
         <>

@@ -1,3 +1,4 @@
+import { Alert } from "../../ui/Alert/Alert";
 import "./examSimulation.css";
 import { useState } from "react";
 import { colorPseudo } from "../../lesson/pseudocode";
@@ -122,7 +123,7 @@ export function AttemptResults({ attempt, resolveCard, solutionHref, hasPdf }: P
         </p>
       </section>
 
-      {error && <p className="attempt-notice attempt-error" role="alert">{error}</p>}
+      {error && <Alert>{error}</Alert>}
 
       <div className="attempt-review">
         <ol className="attempt-review-list" aria-label="Oppgaver">

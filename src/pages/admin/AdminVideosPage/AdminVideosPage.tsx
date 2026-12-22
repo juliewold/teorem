@@ -1,3 +1,6 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./AdminVideosPage.css";
 import { useMemo } from "react";
@@ -325,35 +328,33 @@ export const AdminVideosPage = () => {
             </p>
 
             {errorMessage && (
-              <p className="admin-video-message admin-video-error">
+              <Alert>
                 {errorMessage}
-              </p>
+              </Alert>
             )}
 
             {successMessage && (
-              <p className="admin-video-message admin-video-success">
+              <Alert tone="success">
                 {successMessage}
-              </p>
+              </Alert>
             )}
 
             <div className="admin-video-form-actions">
-              <button type="submit" disabled={isSaving}>
+              <Button type="submit" disabled={isSaving}>
                 {isSaving
                   ? "Lagrer..."
                   : editingVideo
                     ? "Lagre endringer"
                     : "Opprett video"}
-              </button>
+              </Button>
 
               {editingVideo && (
-                <button
-                  type="button"
-                  className="cancel-video-edit-button"
+                <Button variant="quiet"
                   onClick={cancelEdit}
                   disabled={isSaving}
                 >
                   Avbryt redigering
-                </button>
+                </Button>
               )}
             </div>
           </form>
@@ -462,7 +463,7 @@ export const AdminVideosPage = () => {
                                   </div>
 
                                   <div className="uploaded-video-actions">
-                                    <a
+                                    <a className={buttonClass("quiet", "small")}
                                       href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
                                       target="_blank"
                                       rel="noopener noreferrer"
@@ -470,24 +471,20 @@ export const AdminVideosPage = () => {
                                       Åpne
                                     </a>
 
-                                    <button
-                                      type="button"
-                                      className="edit-video-button"
+                                    <Button variant="quiet" size="small"
                                       onClick={() => handleEdit(video)}
                                     >
                                       Rediger
-                                    </button>
+                                    </Button>
 
-                                    <button
-                                      type="button"
-                                      className="delete-video-button"
+                                    <Button variant="dangerSoft" size="small"
                                       disabled={deletingVideoId === video.id}
                                       onClick={() => handleDelete(video)}
                                     >
                                       {deletingVideoId === video.id
                                         ? "Sletter..."
                                         : "Slett"}
-                                    </button>
+                                    </Button>
                                   </div>
                                 </article>
                               ))}

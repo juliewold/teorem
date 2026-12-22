@@ -1,3 +1,5 @@
+import { Button } from "../../../components/ui/Button/Button";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { usePrivateStorageUrl } from "../../../hooks/usePrivateStorageUrl";
@@ -221,9 +223,8 @@ export const PdfViewerPage = () => {
       {lecture && (lecture.previous || lecture.next) && (
         <nav className="pdf-lecture-navigation" aria-label="Navigasjon mellom forelesninger">
           {lecture.previous && (
-            <Link
+            <Link className={buttonClass("quiet", "small")}
               to={`/fag/${subjectId}/pdfs/${lecture.previous.id}`}
-              className="pdf-lecture-navigation-button"
               title={lecture.previous.title}
             >
               ← Forrige
@@ -231,9 +232,8 @@ export const PdfViewerPage = () => {
           )}
 
           {lecture.next && (
-            <Link
+            <Link className={buttonClass("quiet", "small", "pdf-lecture-navigation-next")}
               to={`/fag/${subjectId}/pdfs/${lecture.next.id}`}
-              className="pdf-lecture-navigation-button pdf-lecture-navigation-next"
               title={lecture.next.title}
             >
               Neste →
@@ -263,19 +263,15 @@ export const PdfViewerPage = () => {
 
         <div className="pdf-summary-action">
           {summaryNote ? (
-            <button
-              type="button"
-              className="pdf-summary-button"
+            <Button variant="quiet" className="pdf-summary-button"
               onClick={() => setIsSummaryOpen(true)}
             >
               <FileText size={18} />
               Se oppsummering
-            </button>
+            </Button>
           ) : (
             canEditCourseContent && (
-              <button
-                type="button"
-                className="pdf-summary-button"
+              <Button variant="quiet" className="pdf-summary-button"
                 onClick={handleCreateSummary}
                 disabled={isCreatingSummary}
               >
@@ -284,7 +280,7 @@ export const PdfViewerPage = () => {
                 {isCreatingSummary
                   ? "Oppretter oppsummering..."
                   : "Legg til oppsummering"}
-              </button>
+              </Button>
             )
           )}
         </div>
@@ -292,11 +288,10 @@ export const PdfViewerPage = () => {
 
       {!fileAccess.url ? (fileAccess.loading ? <LoadingPlaceholder label="Laster filtilgang…" height={480} /> : <p role="status">{fileAccess.error}</p>) : useSeparatePdfView ? (
         <div className="pdf-mobile-viewer">
-          <a
+          <a className={buttonClass("quiet", "medium", "pdf-open-button")}
             href={fileAccess.url ?? undefined}
             target="_blank"
             rel="noreferrer"
-            className="pdf-open-button"
           >
             <ExternalLink size={18} />
             Åpne PDF
@@ -312,11 +307,10 @@ export const PdfViewerPage = () => {
           <div className="pdf-viewer-fallback">
             <p>PDF-en kan ikke vises direkte i nettleseren.</p>
 
-            <a
+            <a className={buttonClass("quiet", "medium", "pdf-open-button")}
               href={fileAccess.url ?? undefined}
               target="_blank"
               rel="noreferrer"
-              className="pdf-open-button"
             >
               Åpne PDF
             </a>

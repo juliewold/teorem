@@ -788,14 +788,12 @@ export const CalendarPage = () => {
         </div>
 
         {isAdmin && (
-          <button
-            type="button"
-            className="calendar-new-event-button"
+          <Button className="calendar-new-event-button"
             onClick={openNewEventModal}
           >
             <Plus size={18} />
             Ny hendelse
-          </button>
+          </Button>
         )}
       </section>
 

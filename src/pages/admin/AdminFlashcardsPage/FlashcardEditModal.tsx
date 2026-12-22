@@ -1,3 +1,4 @@
+import { Button } from "../../../components/ui/Button/Button";
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 
@@ -455,22 +456,20 @@ export const FlashcardEditModal = ({
           </div>
 
           <div className="fc-actions">
-            <button type="button" className="fc-btn fc-btn-ghost" disabled={isSaving} onClick={requestClose}>
+            <Button variant="quiet" size="small" disabled={isSaving} onClick={requestClose}>
               Avbryt
-            </button>
+            </Button>
             {isEditing && (
-              <button
-                type="button"
-                className="fc-btn fc-btn-secondary"
+              <Button variant="secondary" size="small"
                 disabled={isSaving}
                 onClick={onSaveAndNext}
               >
                 {isSaving ? "Lagrer…" : "Lagre og neste"}
-              </button>
+              </Button>
             )}
-            <button type="submit" form={FORM_ID} className="fc-btn fc-btn-primary" disabled={isSaving}>
+            <Button size="small" type="submit" form={FORM_ID} disabled={isSaving}>
               {isSaving ? "Lagrer…" : isEditing ? "Lagre" : "Opprett"}
-            </button>
+            </Button>
           </div>
         </footer>
     </Dialog>

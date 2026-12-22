@@ -1,3 +1,4 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
 import { SubjectFeatureCard } from "../../../components/subjects/SubjectFeatureCard/SubjectFeatureCard";
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -51,7 +52,7 @@ export function SubjectProgress({ subjectId }: { subjectId: string }) {
         {isLoading ? (
           <LoadingPlaceholder label="Laster progresjon..." />
         ) : errorMessage ? (
-          <p className="subject-progress-error">{errorMessage}</p>
+          <Alert>{errorMessage}</Alert>
         ) : (
           <>
             <div className="subject-progress-bar">

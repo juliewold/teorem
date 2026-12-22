@@ -75,23 +75,6 @@
 
 .subject-structure-header > button {
   flex-shrink: 0;
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 10px;
-  background: #9b6ee8;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.subject-structure-header > button:hover:not(:disabled) {
-  opacity: 0.9;
-}
-
-.subject-structure-header > button:disabled {
-  cursor: not-allowed;
-  opacity: 0.5;
 }
 
 .subject-structure-form {
@@ -119,30 +102,6 @@
   display: flex;
   gap: 0.75rem;
   margin-top: 0.5rem;
-}
-
-.subject-structure-form-actions button {
-  padding: 0.75rem 1rem;
-  border: none;
-  border-radius: 10px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.subject-structure-form-actions button[type="submit"] {
-  background: #9b6ee8;
-  color: #fff;
-}
-
-.subject-structure-cancel-button {
-  background: var(--theme-surface-raised, #eee8f8);
-  color: var(--theme-accent, #6f4bb5);
-}
-
-.subject-structure-form-actions button:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
 }
 
 .subject-topic-list,
@@ -227,37 +186,6 @@
   gap: 0.5rem;
 }
 
-.subject-structure-item-actions button {
-  padding: 0.55rem 0.75rem;
-  border: none;
-  border-radius: 9px;
-  background: var(--theme-surface-raised, #eee8f8);
-  color: var(--theme-accent, #6f4bb5);
-  font: inherit;
-  font-size: 0.82rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.subject-structure-item-actions button:hover:not(:disabled) {
-  background: #e4d8fa;
-}
-
-.subject-structure-item-actions .subject-structure-delete-button {
-  background: var(--app-danger-surface);
-  color: var(--app-danger-text);
-}
-
-.subject-structure-item-actions
-  .subject-structure-delete-button:hover:not(:disabled) {
-  background: #ffe1e1;
-}
-
-.subject-structure-item-actions button:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
 .selected-subject-topic {
   display: grid;
   gap: 0.2rem;
@@ -295,19 +223,6 @@
 
 .subject-structure-message {
   margin: 0 0 1.5rem;
-  padding: 0.9rem 1rem;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-.subject-structure-error {
-  background: var(--app-danger-surface);
-  color: var(--app-danger-text);
-}
-
-.subject-structure-success {
-  background: var(--app-success-surface);
-  color: var(--theme-success-text, #247a3c);
 }
 
 @media (max-width: 900px) {

@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { useNavigate } from "react-router-dom";
@@ -173,12 +175,12 @@ export const UpdatePasswordPage = () => {
         />
 
         {errorMessage && (
-          <p className="auth-message auth-message-error">{errorMessage}</p>
+          <Alert>{errorMessage}</Alert>
         )}
 
-        <button type="submit" disabled={isLoading}>
+        <Button type="submit" disabled={isLoading}>
           {isLoading ? "Oppdaterer..." : "Oppdater passord"}
-        </button>
+        </Button>
       </form>
     </AuthLayout>
   );

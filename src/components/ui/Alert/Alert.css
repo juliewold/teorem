@@ -17,3 +17,7 @@
   background: var(--app-warning-surface);
   color: var(--app-warning-text);
 }
+.ui-alert.is-info {
+  background: var(--app-soft);
+  color: var(--app-text);
+}

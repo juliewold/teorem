@@ -73,49 +73,6 @@
   border-color: var(--app-accent-light);
 }
 
-.admin-note-form button {
-  width: fit-content;
-  margin-top: 1rem;
-  padding: 0.85rem 1.25rem;
-  border: none;
-  border-radius: 12px;
-  background: #9b6ee8;
-  color: #fff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s ease;
-}
-
-.admin-note-form button:hover:not(:disabled) {
-  transform: translateY(-2px);
-  opacity: 0.9;
-}
-
-.admin-note-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-}
-
-.admin-note-message {
-  margin: 0.75rem 0 0;
-  padding: 0.9rem 1rem;
-  border-radius: 12px;
-  font-weight: 600;
-}
-
-.admin-note-error {
-  background: var(--app-danger-surface);
-  color: var(--app-danger-text);
-}
-
-.admin-note-success {
-  background: var(--app-success-surface);
-  color: var(--theme-success-text, #247a3c);
-}
-
 .note-preview {
   position: sticky;
   top: 110px;
@@ -157,10 +114,6 @@
 @media (max-width: 650px) {
   .admin-note-card {
     padding: 1.25rem;
-  }
-
-  .admin-note-form button {
-    width: 100%;
   }
 }
 
@@ -210,38 +163,6 @@
   align-items: center;
 }
 
-.uploaded-note-actions a {
-  padding: 0.65rem 1rem;
-  border-radius: 10px;
-  background: var(--app-soft);
-  color: var(--app-accent-medium);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.uploaded-note-actions a:hover {
-  background: var(--theme-soft, #e8ddff);
-}
-
-.delete-note-button {
-  padding: 0.65rem 1rem;
-  border: none;
-  border-radius: 10px;
-  background: #d92d20;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.delete-note-button:hover:not(:disabled) {
-  background: #b42318;
-}
-
-.delete-note-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 @media (max-width: 700px) {
   .uploaded-note-item {
     flex-direction: column;
@@ -252,10 +173,8 @@
     width: 100%;
   }
 
-  .uploaded-note-actions a,
-  .delete-note-button {
+  .uploaded-note-actions a {
     flex: 1;
-    text-align: center;
   }
 }
 
@@ -270,37 +189,6 @@
   align-items: center;
   gap: 0.75rem;
   margin-top: 1rem;
-}
-
-.admin-note-form-actions button {
-  margin-top: 0;
-}
-
-.cancel-edit-button,
-.edit-note-button {
-  border: none;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.cancel-edit-button {
-  padding: 0.85rem 1.25rem;
-  border-radius: 12px;
-  background: var(--app-soft);
-  color: var(--theme-accent, #6f4bb5);
-}
-
-.edit-note-button {
-  padding: 0.65rem 1rem;
-  border-radius: 10px;
-  background: var(--app-soft);
-  color: var(--app-accent-medium);
-}
-
-.cancel-edit-button:hover:not(:disabled),
-.edit-note-button:hover {
-  background: var(--theme-soft, #e8ddff);
 }
 
 @media (max-width: 700px) {

@@ -1,3 +1,4 @@
+import { buttonClass } from "../../ui/Button/buttonClass";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import "./Navbar.css";
 import "../../../styles/searchField.css";
@@ -141,7 +142,7 @@ export const Navbar = () => {
             <div className="app-account-menu"><p>{user.email}</p><Link to="/profil" onClick={closeMenus}>Min profil</Link><Link to="/FavoritesPage" onClick={closeMenus}>Favoritter</Link><Link to="/innstillinger" onClick={closeMenus}>Innstillinger</Link><button onClick={handleSignOut}>Logg ut</button></div>
           </details> : <>
             <Link className="app-login" to="/logg-inn">Logg inn</Link>
-            <Link className="landing-signup" to="/registrer">Opprett konto</Link>
+            <Link className={buttonClass("primary", "small", "landing-signup")} to="/registrer">Opprett konto</Link>
           </>}
         </div>
       </div>

@@ -1,3 +1,5 @@
+import { Alert } from "../../components/ui/Alert/Alert";
+import { Button } from "../../components/ui/Button/Button";
 import { LoadingPlaceholder } from "../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./ProfilePage.css";
 import { useContext, useEffect, useState, type SyntheticEvent } from "react";
@@ -150,20 +152,20 @@ export const ProfilePage = () => {
           <input id="email" type="email" value={user?.email ?? ""} disabled />
 
           {errorMessage && (
-            <p className="profile-message profile-message-error">
+            <Alert>
               {errorMessage}
-            </p>
+            </Alert>
           )}
 
           {successMessage && (
-            <p className="profile-message profile-message-success">
+            <Alert tone="success">
               {successMessage}
-            </p>
+            </Alert>
           )}
 
-          <button type="submit" disabled={isSaving}>
+          <Button type="submit" disabled={isSaving}>
             {isSaving ? "Lagrer..." : "Lagre endringer"}
-          </button>
+          </Button>
         </form>
       </section>
     </main>

@@ -34,74 +34,6 @@
   gap: 12px;
 }
 
-.generate-structure-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid #d9c7f7;
-  border-radius: 12px;
-  background: var(--app-soft);
-  color: var(--app-accent-strong);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    border-color 0.2s ease;
-}
-
-.generate-structure-button:hover:not(:disabled) {
-  border-color: #b794f4;
-  background: var(--theme-soft, #eadcff);
-  transform: translateY(-1px);
-}
-
-.generate-structure-button:disabled,
-.new-folder-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
-  transform: none;
-}
-
-.structure-message {
-  margin: 22px 0 0;
-  padding: 13px 15px;
-  border: 1px solid var(--theme-border, #d8c7f3);
-  border-radius: 12px;
-  background: var(--app-soft);
-  color: var(--theme-accent, #5b21b6);
-  font-weight: 600;
-  line-height: 1.5;
-}
-
-.new-folder-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: none;
-  border-radius: 12px;
-  background: #8b5cf6;
-  color: #ffffff;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease;
-}
-
-.new-folder-button:hover {
-  background: #7c3aed;
-  transform: translateY(-1px);
-}
-
 .notes-folders {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -165,14 +97,6 @@
   color: #9a67d2;
 }
 
-.notes-error-message {
-  margin-top: 20px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--theme-danger-surface, #fee2e2);
-  color: var(--theme-danger-text, #991b1b);
-}
-
 .folder-modal-close-button {
   display: grid;
   flex-shrink: 0;
@@ -230,16 +154,8 @@
   }
 
   .generate-structure-button,
-  .new-folder-button {
+.new-folder-button {
     width: 100%;
-    min-height: 46px;
-  }
-
-  .structure-message {
-    margin-top: 16px;
-    padding: 12px 14px;
-
-    font-size: 0.9rem;
   }
 
   .notes-folders {
@@ -270,12 +186,6 @@
   .note-progress-preview {
     flex-wrap: wrap;
     gap: 8px;
-
-    font-size: 0.9rem;
-  }
-
-  .notes-error-message {
-    margin-top: 16px;
 
     font-size: 0.9rem;
   }

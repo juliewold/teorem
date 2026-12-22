@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { useEffect, useState, type SyntheticEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
@@ -156,12 +158,12 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
   if (pendingEmail) {
     return (
       <AuthLayout label="Bekreft e-posten din" title="Sjekk innboksen">
-        <p className="auth-message auth-message-success" role="status">{confirmationSentMessage}</p>
+        <Alert tone="success">{confirmationSentMessage}</Alert>
         <div className="auth-form">
           <button type="button" onClick={handleResend} disabled={resendCooldown > 0}>
             {resendCooldown > 0 ? `Send på nytt om ${resendCooldown} s` : "Send bekreftelsen på nytt"}
           </button>
-          {resendNotice && <p className="auth-message" role="status">{resendNotice}</p>}
+          {resendNotice && <Alert tone="info">{resendNotice}</Alert>}
         </div>
         <p className="auth-switch">
           Har du bekreftet allerede?{" "}
@@ -262,14 +264,14 @@ export const RegisterPage = ({ onLogin, onSuccess, destination }: { onLogin?: ()
         </label>
 
         {errorMessage && (
-          <p className="auth-message auth-message-error">
+          <Alert>
             {errorMessage}
-          </p>
+          </Alert>
         )}
 
-        <button type="submit" disabled={!canSubmit}>
+        <Button type="submit" disabled={!canSubmit}>
           {isLoading ? "Oppretter konto..." : "Registrer deg"}
-        </button>
+        </Button>
       </form>
       <GoogleSignInButton onError={setErrorMessage} />
 

@@ -1,3 +1,4 @@
+import { Button } from "../../ui/Button/Button";
 import "./ConceptSuggestions.css";
 
 import { useState } from "react";
@@ -164,9 +165,7 @@ export const ConceptSuggestions = ({
               <div className="concept-suggestion-actions">
                 {isEditing ? (
                   <>
-                    <button
-                      type="button"
-                      className="concept-suggestion-accept"
+                    <Button size="small"
                       onClick={() => void handleAcceptEdited(suggestion)}
                       disabled={
                         !editedName.trim() ||
@@ -176,19 +175,17 @@ export const ConceptSuggestions = ({
                       }
                     >
                       Lagre og godkjenn
-                    </button>
+                    </Button>
 
-                    <button
-                      type="button"
+                    <Button variant="quiet" size="small"
                       onClick={() => setEditingSuggestionId(null)}
                     >
                       Avbryt
-                    </button>
+                    </Button>
                   </>
                 ) : (
                   <>
-                    <button
-                      type="button"
+                    <Button variant="quiet" size="small"
                       onClick={() => {
                         setEditingSuggestionId(suggestion.id);
                         setEditedName(suggestion.name);
@@ -200,11 +197,9 @@ export const ConceptSuggestions = ({
                       disabled={!suggestion.type || !suggestion.shortDefinition}
                     >
                       Rediger
-                    </button>
+                    </Button>
 
-                    <button
-                      type="button"
-                      className="concept-suggestion-accept"
+                    <Button size="small"
                       onClick={() => void handleAccept(suggestion)}
                       disabled={
                         !suggestion.type ||
@@ -213,14 +208,13 @@ export const ConceptSuggestions = ({
                       }
                     >
                       Godkjenn
-                    </button>
+                    </Button>
 
-                    <button
-                      type="button"
+                    <Button variant="quiet" size="small"
                       onClick={() => void handleReject(suggestion.id)}
                     >
                       Avvis
-                    </button>
+                    </Button>
                   </>
                 )}
               </div>

@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { RESEND_COOLDOWN_SECONDS, confirmationRedirectUrl, resendSentMessage, signInErrorMessage } from "../../../services/auth/authMessages";
 import { registrationDestination } from "../../../services/auth/registrationDestination";
 import { clearOAuthErrorFlash, peekOAuthErrorFlash } from "../../../services/auth/oauthErrorRedirect";
@@ -102,7 +104,7 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
         </Link>}
 
         {errorMessage && (
-          <p className="auth-message auth-message-error">{errorMessage}</p>
+          <Alert>{errorMessage}</Alert>
         )}
 
         {unconfirmedEmail && (
@@ -110,11 +112,11 @@ export const LoginPage = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
             {resendCooldown > 0 ? `Send på nytt om ${resendCooldown} s` : "Send bekreftelsen på nytt"}
           </button>
         )}
-        {resendNotice && <p className="auth-message" role="status">{resendNotice}</p>}
+        {resendNotice && <Alert tone="info">{resendNotice}</Alert>}
 
-        <button type="submit" disabled={isLoading}>
+        <Button type="submit" disabled={isLoading}>
           {isLoading ? "Logger inn..." : "Logg inn"}
-        </button>
+        </Button>
       </form>
       <GoogleSignInButton onError={setErrorMessage} />
       <p className="auth-switch">

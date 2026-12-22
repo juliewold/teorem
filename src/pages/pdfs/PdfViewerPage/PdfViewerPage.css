@@ -16,37 +16,6 @@
   margin: 0.75rem 0 1rem;
 }
 
-.pdf-lecture-navigation-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 36px;
-  padding: 0.45rem 0.75rem;
-
-  border: 1px solid var(--theme-border, #ddd6fe);
-  border-radius: 9px;
-
-  background: var(--app-surface);
-  color: var(--app-accent-strong);
-
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.pdf-lecture-navigation-button:hover {
-  background: var(--theme-soft, #f5f3ff);
-  border-color: var(--theme-control-border, #c4b5fd);
-  transform: translateY(-1px);
-}
-
 /* Keeps "Neste" on the right edge when there is no "Forrige" button. */
 .pdf-lecture-navigation-next {
   margin-left: auto;
@@ -78,73 +47,6 @@
   align-items: center;
 }
 
-.pdf-summary-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-
-  padding: 0.7rem 1rem;
-
-  border: 1px solid var(--theme-border, #ddd6fe);
-  border-radius: 12px;
-
-  background: var(--app-surface);
-  color: var(--app-accent-strong);
-
-  font: inherit;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.pdf-summary-button:hover {
-  background: var(--theme-soft, #f5f3ff);
-  border-color: var(--theme-control-border, #c4b5fd);
-  transform: translateY(-1px);
-}
-
-.pdf-summary-button:disabled {
-  cursor: default;
-  opacity: 0.65;
-  transform: none;
-}
-
-.pdf-open-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-
-  padding: 0.7rem 1rem;
-
-  border: 1px solid var(--theme-border, #ddd6fe);
-  border-radius: 12px;
-
-  background: var(--app-surface);
-  color: var(--app-accent-strong);
-
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.pdf-open-button:hover {
-  background: var(--theme-soft, #f5f3ff);
-  border-color: var(--theme-control-border, #c4b5fd);
-  transform: translateY(-1px);
-}
-
 .pdf-mobile-viewer {
   margin-top: 0.75rem;
 }
@@ -160,7 +62,6 @@
 
   .pdf-summary-button {
     width: 100%;
-    min-height: auto;
   }
 
   .pdf-viewer {

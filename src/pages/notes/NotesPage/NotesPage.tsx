@@ -520,31 +520,27 @@ export const NotesPage = () => {
 
       <SubjectPageHeader subjectId={subject.id} title="Notater" actions={canEditCourseContent ? (
         <div className="notes-header-actions">
-            <button
-              type="button"
-              className="generate-structure-button"
+            <Button variant="secondary" className="generate-structure-button"
               onClick={handleGenerateStructure}
               disabled={isGeneratingStructure}
             >
               <Sparkles size={19} />
 
               {isGeneratingStructure ? "Oppretter..." : "Opprett fagstruktur"}
-            </button>
+            </Button>
 
-            <button
-              type="button"
-              className="new-folder-button"
+            <Button className="new-folder-button"
               onClick={openFolderModal}
               disabled={isGeneratingStructure}
             >
               <Plus size={20} />
               Ny mappe
-            </button>
+            </Button>
           </div>
       ) : undefined} />
 
       {structureMessage && (
-        <p className="structure-message">{structureMessage}</p>
+        <Alert tone="info">{structureMessage}</Alert>
       )}
 
       <div className="notes-view-switch" role="group" aria-label="Notatvisning">
@@ -556,7 +552,7 @@ export const NotesPage = () => {
         <input id="note-title-search" type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Søk etter notat …" />
       </div>
 
-      {foldersError && <p className="notes-error-message">{foldersError}</p>}
+      {foldersError && <Alert>{foldersError}</Alert>}
 
       {isLoadingFolders && <LoadingPlaceholder label="Laster mapper..." />}
 
@@ -603,7 +599,7 @@ export const NotesPage = () => {
 
       {(isLoadingProgress || isLoadingNotes) && <LoadingPlaceholder label="Laster notater..." />}
 
-      {notesError && <p className="notes-error-message">{notesError}</p>}
+      {notesError && <Alert>{notesError}</Alert>}
 
       {!isLoadingNotes &&
         !isLoadingFolders &&

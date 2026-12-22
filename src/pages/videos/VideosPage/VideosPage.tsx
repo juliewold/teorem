@@ -272,13 +272,11 @@ export const VideosPage = () => {
                       ) : (
                         <div className="video-consent">
                           <p>Videoen vises her når du har godtatt YouTube-videoer.</p>
-                          <button
-                            type="button"
-                            className="video-consent-button"
+                          <Button size="small"
                             onClick={() => decideYoutube("granted")}
                           >
                             Godta og vis videoene
-                          </button>
+                          </Button>
                           <a
                             href={`https://www.youtube.com/watch?v=${video.youtubeId}`}
                             target="_blank"

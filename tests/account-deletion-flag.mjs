@@ -16,12 +16,21 @@ for (const value of [undefined, 'false', '', 'TRUE', '1', 'true']) {
  const auth = React.createContext({ user: { id: 'synthetic-only' } });
  const dependencies = {
   'react': React, 'react/jsx-runtime': jsx, './SettingsPage.css': {},
+  '../../components/ui/Button/Button': { Button: ({ variant, size, ...props }) => React.createElement('button', props) },
+  '../../components/ui/Button/buttonClass': { buttonClass: () => 'ui-button' },
   '../../hooks/useTheme': { useTheme: () => ({ dark: false, toggleTheme() {} }) },
   '../../context/AuthContext/AuthContext': { AuthContext: auth },
   '../../services/account/accountDeletionService': {
    deleteOwnAccount() { throw Error('Deletion forbidden in flag tests'); },
+   deleteOwnAccountAfterGoogleSignIn() { throw Error('Deletion forbidden in flag tests'); },
    finishDeletedAccountSession() { throw Error('Deletion forbidden in flag tests'); },
   },
+  '../../services/auth/googleSignInService': {
+   clearGoogleReauth() {}, hasConfirmedGoogleReauth: () => false,
+   startGoogleReauthentication() { throw Error('Sign-in not called in flag tests'); },
+  },
+  '../../services/auth/googleSignInRules': { hasPasswordLogin: () => true },
+  '../../services/media/youtubeConsent': { getYoutubeChoice: () => null, clearYoutubeChoice() {} },
   '../../services/account/accountDataExportService': {
    buildAccountExport() { throw Error('Export not called in flag tests'); },
    downloadAccountExport() { throw Error('Export not called in flag tests'); },
@@ -40,7 +49,7 @@ for (const value of [undefined, 'false', '', 'TRUE', '1', 'true']) {
  await page.evaluate();
  const html = renderToStaticMarkup(React.createElement(page.namespace.SettingsPage));
  assert.equal(html.includes('account-deletion'), value === 'true');
- assert.equal(html.includes('delete-account-button'), value === 'true');
+ assert.equal(html.includes('delete-account-title'), value === 'true');
  assert.ok(html.includes('Innstillinger') && html.includes('Gå til profil'));
  console.log(`PASS: ${String(value)} renders deletion section only when exactly true`);
 }

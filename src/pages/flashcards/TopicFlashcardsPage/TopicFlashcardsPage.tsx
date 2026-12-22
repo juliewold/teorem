@@ -1,3 +1,4 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
 import "../FlashcardsPage/FlashcardsPage.css";
 import "./TopicFlashcardsPage.css";
 
@@ -141,7 +142,7 @@ export const TopicFlashcardsPage = () => {
 
       {isLoading && <LoadingPlaceholder label="Laster flashcards..." />}
 
-      {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
+      {errorMessage && <Alert>{errorMessage}</Alert>}
 
       {!isLoading && !errorMessage && flashcards.length === 0 && <p>Flashcards kommer.</p>}
 
@@ -155,7 +156,7 @@ export const TopicFlashcardsPage = () => {
             </p>
           </section>
 
-          {ratingError && <p className="flashcards-error">{ratingError}</p>}
+          {ratingError && <Alert>{ratingError}</Alert>}
 
           <StatusFilterChips
             flashcards={flashcards}

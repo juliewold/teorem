@@ -1,3 +1,5 @@
+import { Alert } from "../../ui/Alert/Alert";
+import { Button } from "../../ui/Button/Button";
 import "./FlashcardPractice.css";
 
 import { lazy, Suspense, useLayoutEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode, type RefObject, type SyntheticEvent } from "react";
@@ -125,7 +127,7 @@ export const PracticeTopBar = ({ title, onExit, counter, fraction, errorMessage 
       <div className="flashcard-progress-bar" style={{ width: `${fraction * 100}%` }} />
     </div>
 
-    {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
+    {errorMessage && <Alert>{errorMessage}</Alert>}
   </div>
 );
 
@@ -166,22 +168,22 @@ export const PracticeActions = ({ previous, middle, next }: {
 }) => (
   <div className="flashcard-practice-actions">
     {previous ? (
-      <button type="button" className="flashcard-secondary-button flashcard-previous-action" onClick={previous.onClick} disabled={previous.disabled}>
+      <Button variant="secondary" className="flashcard-secondary-button flashcard-previous-action" onClick={previous.onClick} disabled={previous.disabled}>
         {previous.label}
-      </button>
+      </Button>
     ) : (
       <span aria-hidden="true" />
     )}
     {middle ? (
-      <button type="button" className="flashcard-secondary-button" onClick={middle.onClick}>
+      <Button variant="secondary" className="flashcard-secondary-button" onClick={middle.onClick}>
         {middle.label}
-      </button>
+      </Button>
     ) : (
       <span aria-hidden="true" />
     )}
-    <button type="button" className="flashcard-primary-button" onClick={next.onClick}>
+    <Button className="flashcard-primary-button" onClick={next.onClick}>
       {next.label}
-    </button>
+    </Button>
   </div>
 );
 

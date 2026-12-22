@@ -1,3 +1,4 @@
+import { Button } from "../../../components/ui/Button/Button";
 import { ChevronRight, RotateCcw, CheckCircle2, XCircle, ChevronDown } from "lucide-react";
 import { MathText } from "../../../components/common/MathText/MathText";
 import type { PracticeQuestion } from "../../../subjects/practiceQuestions";
@@ -165,9 +166,7 @@ export function PracticeResultView({
             <div className="result-review-actions">
               <span>{sessionQuestions.length} oppgaver</span>
 
-              <button
-                type="button"
-                className="secondary-button"
+              <Button variant="quiet" size="small" className="secondary-button"
                 onClick={() =>
                   setExpandedResultQuestions(
                     new Set(sessionQuestions.map((question) => question.id)),
@@ -175,15 +174,13 @@ export function PracticeResultView({
                 }
               >
                 Åpne alle
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                className="secondary-button"
+              <Button variant="quiet" size="small" className="secondary-button"
                 onClick={() => setExpandedResultQuestions(new Set())}
               >
                 Lukk alle
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -284,14 +281,12 @@ export function PracticeResultView({
           </div>
         </div>
 
-        <button
-          type="button"
-          className="start-practice-button result-restart-button"
+        <Button className="start-practice-button result-restart-button"
           onClick={handleRestart}
         >
           <RotateCcw size={18} />
           Start ny økt
-        </button>
+        </Button>
       </section>
     </main>
   );

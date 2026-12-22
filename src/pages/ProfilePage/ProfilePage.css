@@ -116,44 +116,6 @@
 
 .profile-form button {
   margin-top: 18px;
-  padding: 14px 18px;
-
-  border: none;
-  border-radius: 12px;
-
-  background: #8b6bb3;
-  color: white;
-
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-}
-
-.profile-form button:hover {
-  opacity: 0.9;
-}
-
-.profile-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
-}
-
-.profile-message {
-  margin: 6px 0 0;
-  padding: 12px 14px;
-
-  border-radius: 12px;
-  font-size: 0.95rem;
-}
-
-.profile-message-error {
-  background: var(--app-danger-surface);
-  color: var(--theme-danger-text, #a52a2a);
-}
-
-.profile-message-success {
-  background: var(--app-success-surface);
-  color: var(--theme-success-text, #267a46);
 }
 
 @media (max-width: 600px) {

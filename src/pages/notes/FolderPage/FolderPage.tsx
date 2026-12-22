@@ -340,27 +340,23 @@ export const FolderPage = () => {
 
         {canEditCourseContent && (
           <div className="folder-page-actions">
-            <button
-              type="button"
-              className="new-folder-button"
+            <Button className="new-folder-button"
               onClick={() => setIsCreateSubfolderModalOpen(true)}
               disabled={isCreatingNote}
             >
               <FolderPlus size={20} />
 
               Ny undermappe
-            </button>
+            </Button>
 
-            <button
-              type="button"
-              className="new-folder-button"
+            <Button className="new-folder-button"
               onClick={openCreateNoteModal}
               disabled={isCreatingNote}
             >
               <Plus size={20} />
 
               {isCreatingNote ? "Oppretter..." : "Nytt notat"}
-            </button>
+            </Button>
           </div>
         )}
       </div>

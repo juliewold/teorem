@@ -1,3 +1,4 @@
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./NotePage.css";
@@ -103,9 +104,8 @@ export const NotePage = () => {
         aria-label="Navigasjon mellom notater"
       >
         {previousNote && (
-          <Link
+          <Link className={buttonClass("quiet", "small", "note-navigation-button")}
             to={`/fag/${subject.id}/notater/${previousNote.slug}`}
-            className="note-navigation-button"
             title={previousNote.title}
           >
             ← Forrige
@@ -113,9 +113,8 @@ export const NotePage = () => {
         )}
 
         {nextNote && (
-          <Link
+          <Link className={buttonClass("quiet", "small", "note-navigation-button")}
             to={`/fag/${subject.id}/notater/${nextNote.slug}`}
-            className="note-navigation-button"
             title={nextNote.title}
           >
             Neste →

@@ -1,3 +1,5 @@
+import { Button } from "../../components/ui/Button/Button";
+import { buttonClass } from "../../components/ui/Button/buttonClass";
 import "./SettingsPage.css";
 import { useTheme } from "../../hooks/useTheme";
 import { useContext, useRef, useState, type SyntheticEvent } from "react";
@@ -105,9 +107,9 @@ export const SettingsPage = () => {
               <p>Bytt mellom lyst og mørkt tema.</p>
             </div>
 
-            <button type="button" className="setting-button" onClick={toggleTheme} aria-pressed={dark}>
+            <Button variant="quiet" onClick={toggleTheme} aria-pressed={dark}>
               {dark ? "Bruk lyst tema" : "Bruk mørkt tema"}
-            </button>
+            </Button>
           </div>
         </section>
 
@@ -120,7 +122,7 @@ export const SettingsPage = () => {
               <p>Endre brukernavn og annen profilinformasjon.</p>
             </div>
 
-            <a href="#/profil" className="setting-link">
+            <a className={buttonClass()} href="#/profil">
               Gå til profil
             </a>
           </div>
@@ -135,7 +137,7 @@ export const SettingsPage = () => {
               <p>Oppdater passordet til kontoen din.</p>
             </div>
 
-            <a href="#/oppdater-passord" className="setting-link">
+            <a className={buttonClass()} href="#/oppdater-passord">
               Endre passord
             </a>
           </div>
@@ -149,9 +151,9 @@ export const SettingsPage = () => {
           </p>
           {user ? (
             <div className="setting-row">
-              <button type="button" className="setting-button" onClick={handleExport} disabled={exporting}>
+              <Button variant="quiet" onClick={handleExport} disabled={exporting}>
                 {exporting ? "Lager fil…" : "Last ned mine data"}
-              </button>
+              </Button>
             </div>
           ) : (
             <a href="#/logg-inn">Logg inn for å laste ned dataene dine</a>
@@ -188,13 +190,13 @@ export const SettingsPage = () => {
           <p>Sikkerhetskopier og sikkerhetslogger kan beholdes i en begrenset periode. Nedlastede filer og data i andre nettlesere slettes ikke automatisk.</p>
           <p>Øvingshistorikken og påbegynte økter er knyttet til kontoen din og slettes sammen med den.</p>
           {deleted ? <p role="status">Kontoen er slettet.</p> : !user ? <a href="#/logg-inn">Logg inn for å administrere kontoen</a> : !dialogOpen ? (
-            <button className="delete-account-button" type="button" onClick={() => setConfirming(true)}>Slett konto</button>
+            <Button variant="danger" onClick={() => setConfirming(true)}>Slett konto</Button>
           ) : !hasPassword && !googleConfirmed ? (
             <div aria-label="Bekreft med Google">
               <p>Kontoen logger inn med Google og har ikke passord. Bekreft slettingen med en ny Google-innlogging. Innloggingen må skje de siste fire minuttene før slettingen.</p>
               <div className="account-deletion-actions">
-                <button className="delete-account-button" type="button" disabled={busy} onClick={handleGoogleReauthentication}>Bekreft med Google</button>
-                <button type="button" disabled={busy} onClick={cancelDeletion}>Avbryt</button>
+                <Button variant="danger" disabled={busy} onClick={handleGoogleReauthentication}>Bekreft med Google</Button>
+                <Button variant="quiet" disabled={busy} onClick={cancelDeletion}>Avbryt</Button>
               </div>
             </div>
           ) : (
@@ -207,8 +209,8 @@ export const SettingsPage = () => {
                 <input id="delete-password" type="password" autoComplete="current-password" value={password} onChange={event => setPassword(event.target.value)} required disabled={busy} />
               </>}
               <div className="account-deletion-actions">
-                <button className="delete-account-button" type="submit" disabled={busy || confirmation !== "SLETT" || (hasPassword && !password)}>{busy ? "Sletter konto…" : "Slett kontoen permanent"}</button>
-                <button type="button" disabled={busy} onClick={cancelDeletion}>Avbryt</button>
+                <Button variant="danger" type="submit" disabled={busy || confirmation !== "SLETT" || (hasPassword && !password)}>{busy ? "Sletter konto…" : "Slett kontoen permanent"}</Button>
+                <Button variant="quiet" disabled={busy} onClick={cancelDeletion}>Avbryt</Button>
               </div>
             </form>
           )}

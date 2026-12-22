@@ -1,3 +1,4 @@
+import { Alert } from "../../ui/Alert/Alert";
 import "./examSimulation.css";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Flag } from "lucide-react";
@@ -271,13 +272,13 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
       </header>
 
       {expired && (
-        <p className="attempt-notice" role="status">Tiden er ute. Besvarelsen leveres automatisk.</p>
+        <Alert tone="info">Tiden er ute. Besvarelsen leveres automatisk.</Alert>
       )}
       {message && (
-        <p className="attempt-notice attempt-error" role="alert">
+        <Alert>
           {message}
           {saveStatus === "error" ? " Vi prøver igjen automatisk." : ""}
-        </p>
+        </Alert>
       )}
 
       <div className="attempt-body">

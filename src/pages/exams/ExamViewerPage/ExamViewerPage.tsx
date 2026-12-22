@@ -1,3 +1,5 @@
+import { Button } from "../../../components/ui/Button/Button";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./ExamViewerPage.css";
@@ -62,14 +64,14 @@ const PdfPanel = ({
   return (
     <div className="exam-pdf-panel">
       <div className="exam-pdf-toolbar">
-        <a className="exam-open-pdf-link" href={fileUrl} target="_blank" rel="noreferrer">
+        <a className={buttonClass("quiet", "small")} href={fileUrl} target="_blank" rel="noreferrer">
           Åpne PDF i ny fane
         </a>
       </div>
 
       <iframe className="exam-viewer" src={`${fileUrl}#view=FitH`} title={title} />
 
-      <a className="exam-mobile-pdf-link" href={fileUrl} target="_blank" rel="noreferrer">
+      <a className={buttonClass("primary", "medium", "exam-mobile-pdf-link")} href={fileUrl} target="_blank" rel="noreferrer">
         Åpne PDF i fullskjerm
       </a>
     </div>
@@ -167,7 +169,7 @@ const IpadPanel = ({
     <div className="exam-ipad-panel">
       {isAdmin && (
         <div className="exam-ipad-upload">
-          <label className="exam-notes-primary exam-upload-button">
+          <label className={buttonClass("primary", "small", "exam-upload-button")}>
             {isUploading ? "Laster opp…" : hasFile ? "Erstatt PDF" : "Last opp iPad-løsning (PDF)"}
             <input
               type="file"
@@ -178,14 +180,12 @@ const IpadPanel = ({
             />
           </label>
           {hasFile && (
-            <button
-              type="button"
-              className="exam-notes-action"
+            <Button variant="quiet" size="small"
               onClick={handleDelete}
               disabled={isUploading || isDeleting}
             >
               {isDeleting ? "Sletter…" : "Slett PDF"}
-            </button>
+            </Button>
           )}
           {uploadError && (
             <p className="exam-pane-message exam-pane-error" role="alert">

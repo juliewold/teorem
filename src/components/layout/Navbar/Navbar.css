@@ -68,20 +68,10 @@
   text-decoration: none;
 }
 .topbar-nav a:hover, .topbar-nav a.active, .app-topbar .app-login:hover { text-decoration: underline; }
-.landing-signup {
-  display: inline-flex;
-  align-items: center;
+.ui-button.landing-signup {
   min-height: 44px;
-  padding-inline: 14px;
-  border-radius: 10px;
-  background: #7542c9;
-  color: white;
-  font-size: .875rem;
-  font-weight: 700;
-  text-decoration: none;
   white-space: nowrap;
 }
-.landing-signup:hover { background: #6533b7; }
 .app-topbar .app-topbar-actions { gap: clamp(9px, 2vw, 22px); }
 @media (max-width: 760px){.signed-in-topbar .app-topbar-inner { flex-wrap: wrap; row-gap: 0; padding-block: 6px; }
 .signed-in-topbar .topbar-nav { order: 1; width: 100%; justify-content: space-between; }
@@ -92,6 +82,6 @@
 .topbar-nav { order: 1; width: 100%; }
 .topbar-nav a { min-height: 40px; }
 }
-@media (max-width: 345px){.landing-signup { padding-inline: 9px; }
+@media (max-width: 345px){.ui-button.landing-signup { padding-inline: 9px; }
 .app-topbar .app-brand { gap: 5px; }
 }

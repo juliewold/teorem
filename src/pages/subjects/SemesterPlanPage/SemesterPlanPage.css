@@ -18,36 +18,8 @@
 }
 
 .edit-semester-subjects-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-
   flex-shrink: 0;
-
   margin-top: 0.35rem;
-  padding: 0.7rem 1rem;
-
-  border: 1px solid rgba(139, 92, 246, 0.2);
-  border-radius: 12px;
-
-  background: var(--app-surface);
-  color: var(--app-accent);
-
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-decoration: none;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.15s ease;
-}
-
-.edit-semester-subjects-button:hover {
-  background: var(--app-surface-raised);
-  border-color: rgba(139, 92, 246, 0.4);
-  transform: translateY(-1px);
 }
 
 @media (max-width: 600px) {

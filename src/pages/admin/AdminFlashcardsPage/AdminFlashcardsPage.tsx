@@ -1,3 +1,4 @@
+import { Button } from "../../../components/ui/Button/Button";
 import { useMemo } from "react";
 import { ChevronDown, ChevronRight, Plus, Pencil, Trash2, Search } from "lucide-react";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
@@ -75,9 +76,9 @@ export const AdminFlashcardsPage = () => {
         <div className="admin-flashcards-toolbar-actions">
           <button type="button" className="admin-flashcards-text-btn" onClick={openAll}>Åpne alle</button>
           <button type="button" className="admin-flashcards-text-btn" onClick={closeAll}>Lukk alle</button>
-          <button type="button" className="admin-flashcards-create-btn" onClick={() => openModalForCreate("")}>
+          <Button onClick={() => openModalForCreate("")}>
             <Plus size={16} /> Opprett flashcard
-          </button>
+          </Button>
         </div>
       </div>
 

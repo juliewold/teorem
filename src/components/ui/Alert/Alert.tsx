@@ -2,7 +2,7 @@ import "./Alert.css";
 import type { ReactNode } from "react";
 
 type AlertProps = {
-  tone?: "danger" | "success" | "warning";
+  tone?: "danger" | "success" | "warning" | "info";
   className?: string;
   children: ReactNode;
 };

@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./FlashcardsPage.css";
@@ -230,7 +232,7 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
 
       {isLoadingFlashcards && <LoadingPlaceholder label="Laster flashcards..." />}
 
-      {errorMessage && <p className="flashcards-error">{errorMessage}</p>}
+      {errorMessage && <Alert>{errorMessage}</Alert>}
 
       {!isLoadingFlashcards && !errorMessage && flashcards.length === 0 && (
         <p>Ingen flashcards er lagt til ennå.</p>
@@ -240,13 +242,11 @@ const SubjectFlashcards = ({ subjectId }: { subjectId?: string }) => {
         <FlashcardProgressSummary
           counts={countFlashcardLevels(flashcards, progress)}
           action={
-            <button
-              type="button"
-              className="flashcard-start-button"
+            <Button
               onClick={() => openPractice(subjectTitle, flashcards)}
             >
               Start øving
-            </button>
+            </Button>
           }
         />
       )}
