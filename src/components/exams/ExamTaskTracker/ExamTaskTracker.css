@@ -4,7 +4,7 @@
   gap: 0.35rem;
 
   padding: 1rem;
-  border: 1px solid var(--theme-border, #ece8f7);
+  border: 1px solid var(--app-border);
   border-radius: 18px;
   background: var(--app-surface);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
@@ -38,7 +38,7 @@
 }
 
 .exam-task-group-header:hover {
-  background: var(--theme-soft, #f5efff);
+  background: var(--app-soft);
 }
 
 .exam-task-group-header:focus-visible,
@@ -103,7 +103,7 @@
   flex: 1;
   min-width: 0;
   padding: 0.5rem 0.65rem;
-  border: 1px solid var(--theme-border, #ece8f7);
+  border: 1px solid var(--app-border);
   border-radius: 10px;
   background: var(--app-surface-raised);
 
@@ -117,14 +117,14 @@
 }
 
 .exam-task-select:hover {
-  background: var(--theme-soft, #f5efff);
+  background: var(--app-soft);
   border-color: #d8c7ff;
 }
 
 /* Valgt deloppgave skal være tydelig, også uten farge. */
 .exam-task-select[aria-current="true"] {
   border-color: var(--app-accent);
-  background: var(--theme-soft, #f5efff);
+  background: var(--app-soft);
   box-shadow: inset 3px 0 0 var(--app-accent);
   font-weight: 800;
 }

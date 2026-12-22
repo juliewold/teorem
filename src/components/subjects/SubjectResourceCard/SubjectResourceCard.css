@@ -8,7 +8,7 @@
   gap: 10px;
   min-width: 0;
   padding: 14px 8px 12px;
-  border: 1px solid var(--theme-border, #ece7f5);
+  border: 1px solid var(--app-border);
   border-radius: 14px;
   background: var(--app-surface);
   color: inherit;
@@ -19,7 +19,7 @@
   transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   --art-fill: var(--app-surface);
 }
-a.resource-card:hover { border-color: color-mix(in srgb, var(--app-accent) 35%, var(--theme-border, #ece7f5)); }
+a.resource-card:hover { border-color: color-mix(in srgb, var(--app-accent) 35%, var(--app-border)); }
 a.resource-card:active { transform: translateY(1px); }
 .resource-card:focus-visible {
   outline: 2px solid var(--app-accent);
@@ -55,7 +55,7 @@ a.resource-card:active { transform: translateY(1px); }
   gap: 10px;
   min-height: 40px;
   padding: 8px 4px;
-  border-bottom: 1px solid var(--theme-border, #ece7f5);
+  border-bottom: 1px solid var(--app-border);
   color: var(--theme-text, #211a32);
   font-size: 0.95rem;
   text-decoration: none;

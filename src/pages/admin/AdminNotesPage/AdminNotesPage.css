@@ -182,7 +182,7 @@
   padding: 1rem 1.25rem;
   border: 1px solid rgba(167, 116, 255, 0.15);
   border-radius: 16px;
-  background: var(--theme-surface-raised, #faf9fd);
+  background: var(--app-surface-raised);
 }
 
 .uploaded-note-item h3 {
@@ -213,7 +213,7 @@
 .uploaded-note-actions a {
   padding: 0.65rem 1rem;
   border-radius: 10px;
-  background: var(--theme-soft, #f3efff);
+  background: var(--app-soft);
   color: var(--app-accent-medium);
   text-decoration: none;
   font-weight: 600;
@@ -287,14 +287,14 @@
 .cancel-edit-button {
   padding: 0.85rem 1.25rem;
   border-radius: 12px;
-  background: var(--theme-soft, #f1ecfb);
+  background: var(--app-soft);
   color: var(--theme-accent, #6f4bb5);
 }
 
 .edit-note-button {
   padding: 0.65rem 1rem;
   border-radius: 10px;
-  background: var(--theme-soft, #f3efff);
+  background: var(--app-soft);
   color: var(--app-accent-medium);
 }
 

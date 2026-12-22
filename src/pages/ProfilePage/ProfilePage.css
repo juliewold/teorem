@@ -33,7 +33,7 @@
   margin-bottom: 36px;
   padding: 20px;
 
-  background: var(--theme-surface-raised, #fbf7ff);
+  background: var(--app-surface-raised);
   border-radius: 18px;
 }
 
@@ -98,12 +98,12 @@
 }
 
 .profile-form input:focus {
-  outline: 2px solid var(--theme-control-border, #c7b2e3);
+  outline: 2px solid var(--app-control-border);
   border-color: transparent;
 }
 
 .profile-form input:disabled {
-  background: var(--theme-surface-raised, #f4f1f7);
+  background: var(--app-surface-raised);
   color: var(--theme-muted, #777184);
   cursor: not-allowed;
 }
@@ -152,7 +152,7 @@
 }
 
 .profile-message-success {
-  background: var(--theme-success-surface, #eefbf3);
+  background: var(--app-success-surface);
   color: var(--theme-success-text, #267a46);
 }
 

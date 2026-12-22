@@ -54,7 +54,7 @@
 
   padding: 1.25rem;
 
-  background: linear-gradient(135deg, var(--theme-surface-raised, #faf7ff), var(--app-surface));
+  background: linear-gradient(135deg, var(--app-surface-raised), var(--app-surface));
 
   border: 1px solid var(--theme-border, #eadff5);
   border-radius: 16px;
@@ -154,7 +154,7 @@
 
   overflow: hidden;
 
-  background: var(--theme-soft, #eee7f5);
+  background: var(--app-soft);
   border-radius: 999px;
 }
 
@@ -247,7 +247,7 @@
 }
 
 .result-question-toggle:hover {
-  background: var(--theme-surface-raised, #faf7ff);
+  background: var(--app-surface-raised);
 }
 
 .result-question-toggle h3 {
@@ -319,7 +319,7 @@
 
   padding: 0.9rem 1rem;
 
-  background: var(--theme-surface-raised, #faf7ff);
+  background: var(--app-surface-raised);
 
   border-radius: 12px;
 }
@@ -345,7 +345,7 @@
 .result-explanation {
   padding-top: 1rem;
 
-  border-top: 1px solid var(--theme-border, #eee7f5);
+  border-top: 1px solid var(--app-border);
 }
 
 .result-explanation > strong {

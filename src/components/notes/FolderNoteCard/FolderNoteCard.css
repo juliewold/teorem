@@ -1,7 +1,7 @@
 .folder-note-item {
   position: relative;
   min-width: 0;
-  border: 1px solid var(--theme-border, #e8e1ee);
+  border: 1px solid var(--app-border);
   border-radius: 16px;
   background: var(--app-surface);
   transition:

@@ -79,7 +79,7 @@
 }
 .fc-icon-btn:hover:not(:disabled) {
   border-color: var(--app-border-strong);
-  background: var(--theme-surface-raised, #f7f4fb);
+  background: var(--app-surface-raised);
   color: var(--app-text-neutral);
 }
 .fc-icon-btn:disabled {
@@ -113,7 +113,7 @@
   padding: 16px 20px 22px;
   overflow-y: auto;
   border-left: 1px solid var(--app-border-strong);
-  background: var(--theme-surface-raised, #f7f4fb);
+  background: var(--app-surface-raised);
 }
 .fc-legend {
   margin: 0;
@@ -294,7 +294,7 @@
   padding: 6px 12px;
   border: 1px solid var(--app-border-strong);
   border-radius: 9px;
-  background: var(--theme-surface-raised, #f7f4fb);
+  background: var(--app-surface-raised);
   color: var(--app-text-neutral);
   font: inherit;
   font-weight: 600;
@@ -366,7 +366,7 @@
   color: var(--theme-muted, #6b6370);
 }
 .fc-btn-ghost:hover:not(:disabled) {
-  background: var(--theme-surface-raised, #f7f4fb);
+  background: var(--app-surface-raised);
   color: var(--app-text-neutral);
 }
 .fc-btn-secondary {

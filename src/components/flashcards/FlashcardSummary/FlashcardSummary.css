@@ -75,7 +75,7 @@
   height: 0.6rem;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--theme-border, #e4dfeb);
+  background: var(--app-border);
 }
 .flashcard-practice-screen .flashcard-summary-segment {
   min-width: 0.4rem;

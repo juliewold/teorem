@@ -45,7 +45,7 @@
 }
 
 .edit-semester-subjects-button:hover {
-  background: var(--theme-surface-raised, #f8f5ff);
+  background: var(--app-surface-raised);
   border-color: rgba(139, 92, 246, 0.4);
   transform: translateY(-1px);
 }

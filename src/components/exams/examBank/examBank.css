@@ -60,7 +60,7 @@
 }
 .fl-root .exam-bank-legend li { display: flex; align-items: center; gap: 6px; }
 .fl-root .exam-bank-legend li span { width: 10px; height: 10px; border-radius: 50%; }
-.fl-root .exam-bank-legend .flashcard-progress-segment-unrated { background: var(--theme-border, #e4dfeb); }
+.fl-root .exam-bank-legend .flashcard-progress-segment-unrated { background: var(--app-border); }
 .fl-root .exam-bank-lecture .algkat-hode {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(7rem, auto) auto;

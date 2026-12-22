@@ -60,7 +60,7 @@
 
 .admin-exam-form input:disabled,
 .admin-exam-form select:disabled {
-  background: var(--theme-surface-raised, #f6f3fa);
+  background: var(--app-surface-raised);
   color: var(--theme-muted, #777);
   cursor: not-allowed;
 }
@@ -122,7 +122,7 @@
 }
 
 .cancel-exam-edit-button {
-  background: var(--theme-soft, #f1ecfb);
+  background: var(--app-soft);
   color: var(--theme-accent, #6f4bb5);
 }
 
@@ -154,7 +154,7 @@
   padding: 1.25rem;
   border: 1px solid rgba(167, 116, 255, 0.15);
   border-radius: 16px;
-  background: var(--theme-surface-raised, #faf9fd);
+  background: var(--app-surface-raised);
 }
 
 .uploaded-exam-content h3 {
@@ -207,7 +207,7 @@
 
 .uploaded-exam-actions a,
 .edit-exam-button {
-  background: var(--theme-soft, #f3efff);
+  background: var(--app-soft);
   color: var(--app-accent-medium);
 }
 

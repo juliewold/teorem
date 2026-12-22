@@ -50,7 +50,7 @@
 
   overflow: hidden;
 
-  background: var(--theme-soft, #eee7f5);
+  background: var(--app-soft);
   border-radius: 999px;
 }
 
@@ -89,7 +89,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--theme-border, #e6ddea);
+  border: 1px solid var(--app-border-strong);
   border-radius: 12px;
 
   cursor: pointer;
@@ -176,7 +176,7 @@
 }
 
 .answer-feedback-wrong {
-  background: var(--theme-danger-surface, #fef3f2);
+  background: var(--app-danger-surface);
   color: var(--app-danger-text);
 
   border: 1px solid #fecdca;

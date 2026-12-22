@@ -101,7 +101,7 @@
   padding: 1rem;
   border: 1px solid rgba(167, 116, 255, 0.18);
   border-radius: 14px;
-  background: var(--theme-surface-raised, #faf7ff);
+  background: var(--app-surface-raised);
 }
 
 .subject-structure-form h3 {
@@ -160,12 +160,12 @@
   padding: 0.85rem;
   border: 1px solid rgba(167, 116, 255, 0.14);
   border-radius: 13px;
-  background: var(--theme-surface-raised, #faf9fd);
+  background: var(--app-surface-raised);
 }
 
 .subject-topic-item-selected {
   border-color: var(--app-accent-light);
-  background: var(--theme-soft, #f5f0ff);
+  background: var(--app-soft);
 }
 
 .subject-topic-select-button {
@@ -264,7 +264,7 @@
   margin-bottom: 1rem;
   padding: 0.9rem 1rem;
   border-radius: 12px;
-  background: var(--theme-soft, #f5f0ff);
+  background: var(--app-soft);
 }
 
 .selected-subject-topic span {
@@ -279,7 +279,7 @@
 .subject-structure-empty-text {
   padding: 1.25rem;
   border-radius: 14px;
-  background: var(--theme-surface-raised, #faf7ff);
+  background: var(--app-surface-raised);
   color: var(--theme-muted, #6d6678);
   line-height: 1.5;
 }

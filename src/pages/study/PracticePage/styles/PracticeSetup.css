@@ -37,7 +37,7 @@
   height: 34px;
   place-items: center;
 
-  background: var(--theme-soft, #f4edff);
+  background: var(--app-soft);
   color: var(--app-accent);
 
   border: 1px solid var(--theme-border, #e4d5f7);
@@ -125,7 +125,7 @@
   background: var(--app-surface);
   color: var(--app-text-soft);
 
-  border: 1px solid var(--theme-border, #e6ddea);
+  border: 1px solid var(--app-border-strong);
   border-radius: 13px;
 
   font-size: 0.92rem;
@@ -194,7 +194,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--theme-border, #e6ddea);
+  border: 1px solid var(--app-border-strong);
   border-radius: 14px;
 }
 
@@ -223,8 +223,8 @@
 
   place-items: center;
 
-  background: var(--theme-surface-raised, #f6f2fa);
-  color: var(--theme-muted, #766e83);
+  background: var(--app-surface-raised);
+  color: var(--app-muted);
 
   border-radius: 11px;
 }
@@ -286,7 +286,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--theme-border, #e6ddea);
+  border: 1px solid var(--app-border-strong);
   border-radius: 14px;
 
   text-align: center;
@@ -347,7 +347,7 @@
 
   padding-bottom: 1.15rem;
 
-  border-bottom: 1px solid var(--theme-border, #eee7f5);
+  border-bottom: 1px solid var(--app-border);
 }
 
 .practice-summary-icon {
@@ -396,7 +396,7 @@
 
   min-height: 48px;
 
-  border-bottom: 1px solid var(--theme-border, #f1ebf6);
+  border-bottom: 1px solid var(--app-border);
 }
 
 .practice-summary-row:last-child {
@@ -408,7 +408,7 @@
   align-items: center;
   gap: 0.55rem;
 
-  color: var(--theme-muted, #756d82);
+  color: var(--app-muted);
 }
 
 .practice-summary-row span {
@@ -463,7 +463,7 @@
   margin: 0.75rem 0 0;
   padding: 0.8rem;
 
-  background: var(--theme-surface-raised, #faf7fc);
+  background: var(--app-surface-raised);
   color: var(--theme-muted, #5f5873);
 
   border-radius: 11px;

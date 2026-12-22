@@ -113,7 +113,7 @@
 .flashcard-session-option input:checked + span {
   border-color: var(--theme-accent, #7352a5);
   box-shadow: inset 0 0 0 1px var(--theme-accent, #7352a5);
-  background: var(--theme-soft, #f5effc);
+  background: var(--app-soft);
   color: var(--theme-accent, #7352a5);
   font-weight: 700;
 }

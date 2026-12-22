@@ -114,7 +114,7 @@
 }
 
 .favorite-button:hover {
-  background: var(--theme-soft, #f4ecff);
+  background: var(--app-soft);
   color: #8c63cf;
   transform: scale(1.08);
 }

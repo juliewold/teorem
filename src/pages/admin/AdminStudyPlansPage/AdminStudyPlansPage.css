@@ -67,7 +67,7 @@
 
 .admin-study-plan-form input:disabled,
 .admin-study-plan-form select:disabled {
-  background: var(--theme-surface-raised, #f6f3fa);
+  background: var(--app-surface-raised);
   cursor: not-allowed;
 }
 
@@ -148,7 +148,7 @@
 }
 
 .admin-resource-option:hover {
-  background: var(--theme-soft, #f2edff);
+  background: var(--app-soft);
 }
 
 .admin-resource-option input {
@@ -202,7 +202,7 @@
 
 .cancel-study-topic-button,
 .edit-study-topic-button {
-  background: var(--theme-soft, #f3efff);
+  background: var(--app-soft);
   color: #7048bd;
 }
 
@@ -234,7 +234,7 @@
   padding: 1.2rem;
   border: 1px solid rgba(167, 116, 255, 0.15);
   border-radius: 16px;
-  background: var(--theme-surface-raised, #faf9fd);
+  background: var(--app-surface-raised);
 }
 
 .study-topic-content {

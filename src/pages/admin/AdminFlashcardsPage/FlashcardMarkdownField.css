@@ -29,7 +29,7 @@
 .fc-tag {
   padding: 1px 8px;
   border-radius: 999px;
-  background: var(--theme-soft, #f1ecfb);
+  background: var(--app-soft);
   color: var(--theme-muted, #6b6370);
   font-size: 0.7rem;
   font-weight: 700;
@@ -65,7 +65,7 @@
   padding: 4px;
   border: 1px solid var(--app-border-strong);
   border-radius: 10px;
-  background: var(--theme-surface-raised, #f7f4fb);
+  background: var(--app-surface-raised);
 }
 .fc-tool {
   min-width: 30px;
@@ -83,7 +83,7 @@
   white-space: nowrap;
 }
 .fc-tool:hover {
-  background: var(--theme-soft, #f1ecfb);
+  background: var(--app-soft);
   color: var(--app-accent-medium);
 }
 .fc-tool:focus-visible {

@@ -69,7 +69,7 @@
 }
 
 .admin-flashcards-text-btn:hover {
-  background: var(--theme-soft, #f3efff);
+  background: var(--app-soft);
 }
 
 .admin-flashcards-create-btn {
@@ -144,7 +144,7 @@
 }
 
 .admin-flashcards-subject-header:hover {
-  background: var(--theme-surface-raised, #f8f6fb);
+  background: var(--app-surface-raised);
 }
 
 /* Header row: toggle button and "create" button are siblings (no nested buttons). */
@@ -183,7 +183,7 @@
 .admin-flashcards-count {
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
-  background: var(--theme-soft, #f1ecfb);
+  background: var(--app-soft);
   color: var(--app-accent-medium);
   font-size: 0.78rem;
   font-weight: 700;
@@ -259,7 +259,7 @@
 }
 
 .admin-flashcards-topic-header:hover {
-  background: var(--theme-surface-raised, #f8f6fb);
+  background: var(--app-surface-raised);
 }
 
 .admin-flashcards-topic-name {
@@ -289,7 +289,7 @@
 }
 
 .admin-flashcards-subtopic-header:hover {
-  background: var(--theme-surface-raised, #f8f6fb);
+  background: var(--app-surface-raised);
 }
 
 .admin-flashcards-subtopic-name {
@@ -310,7 +310,7 @@
   padding: 0.65rem 0.85rem;
   border: 1px solid rgba(167, 116, 255, 0.1);
   border-radius: 10px;
-  background: var(--theme-surface-raised, #faf9fd);
+  background: var(--app-surface-raised);
   transition: border-color 0.15s ease;
 }
 
@@ -347,7 +347,7 @@
 .admin-flashcards-meta-tag {
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
-  background: var(--theme-soft, #f1ecfb);
+  background: var(--app-soft);
   color: var(--app-accent-medium);
   font-size: 0.72rem;
   font-weight: 700;
@@ -383,7 +383,7 @@
 }
 
 .admin-flashcards-edit-btn:hover {
-  background: var(--theme-soft, #f1ecfb);
+  background: var(--app-soft);
 }
 
 .admin-flashcards-delete-btn {

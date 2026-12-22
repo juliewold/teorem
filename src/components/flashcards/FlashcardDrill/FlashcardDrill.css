@@ -142,7 +142,7 @@
   font-size: 17px;
   background: var(--theme-soft, #f6f3fb);
   color: var(--app-text-strong);
-  border: 1px solid var(--theme-border, #e4dfeb);
+  border: 1px solid var(--app-border);
   border-radius: 10px;
 }
 

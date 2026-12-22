@@ -8,7 +8,7 @@
   gap: 12px;
   min-height: 78px;
   padding: 18px 64px 18px 20px;
-  border: 1px solid var(--theme-border, #e9e3f1);
+  border: 1px solid var(--app-border);
   border-radius: 16px;
   background: var(--app-surface);
   color: var(--app-text-neutral);
@@ -72,7 +72,7 @@
   display: grid;
   min-width: 200px;
   padding: 8px;
-  border: 1px solid var(--theme-border, #e5dff0);
+  border: 1px solid var(--app-border-strong);
   border-radius: 12px;
   background: var(--app-surface);
   box-shadow: 0 14px 32px rgb(30 20 42 / 12%);
@@ -94,7 +94,7 @@
 }
 
 .folder-card-dropdown button:hover {
-  background: var(--theme-surface-raised, #f5f1fa);
+  background: var(--app-surface-raised);
 }
 
 .folder-card-dropdown button:last-child {
@@ -161,7 +161,7 @@
 }
 
 .folder-modal-close:hover {
-  background: var(--theme-surface-raised, #f4f0f7);
+  background: var(--app-surface-raised);
   color: var(--theme-text, #312a36);
 }
 
@@ -236,7 +236,7 @@
 }
 
 .folder-modal-cancel:hover:not(:disabled) {
-  background: var(--theme-surface-raised, #f7f4f9);
+  background: var(--app-surface-raised);
 }
 
 .folder-modal-submit {
@@ -295,7 +295,7 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
 }
 
 .folder-move-option:hover {
-  background: var(--theme-surface-raised, #f7f4f9);
+  background: var(--app-surface-raised);
 }
 
 .folder-move-option input {

@@ -26,7 +26,7 @@
   padding: 10px 12px 0;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--theme-muted, #6b6680);
+  color: var(--app-muted-strong);
 }
 
 .topic-overview {
@@ -257,7 +257,7 @@
   gap: 0.6rem;
   padding: 1rem;
   text-align: center;
-  background: var(--theme-surface-raised, #f5f1fa);
+  background: var(--app-surface-raised);
   color: var(--theme-text, inherit);
 }
 

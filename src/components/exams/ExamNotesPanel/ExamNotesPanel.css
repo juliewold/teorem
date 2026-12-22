@@ -82,7 +82,7 @@
 .exam-notes-picker {
   margin-top: 1rem;
   padding: 1rem;
-  border: 1px solid var(--theme-border, #ece8f7);
+  border: 1px solid var(--app-border);
   border-radius: 18px;
   background: var(--app-surface);
 }
@@ -137,7 +137,7 @@
   cursor: pointer;
 }
 .exam-notes-picker-item:hover:not(:disabled) {
-  background: var(--theme-soft, #f5efff);
+  background: var(--app-soft);
   border-color: #d8c7ff;
 }
 .exam-notes-picker-item:disabled {

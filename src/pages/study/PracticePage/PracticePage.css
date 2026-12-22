@@ -21,7 +21,7 @@
       rgba(179, 139, 243, 0.2),
       transparent 38%
     ),
-    linear-gradient(135deg, var(--theme-surface-raised, #fbf7ff) 0%, var(--app-surface) 70%);
+    linear-gradient(135deg, var(--app-surface-raised) 0%, var(--app-surface) 70%);
 
   border: 1px solid var(--theme-border, #eadcfb);
   border-radius: 24px;
@@ -94,7 +94,7 @@
 }
 
 .secondary-button:hover {
-  background: var(--theme-surface-raised, #faf7ff);
+  background: var(--app-surface-raised);
   border-color: var(--theme-control-border, #c8b7dd);
 }
 
@@ -276,7 +276,7 @@
   border: 1px solid var(--theme-border, #eadff5);
   border-radius: 16px;
 
-  background: linear-gradient(135deg, var(--theme-surface-raised, #faf7ff), var(--app-surface));
+  background: linear-gradient(135deg, var(--app-surface-raised), var(--app-surface));
 
   transition:
     transform 0.18s,
@@ -310,7 +310,7 @@
 }
 
 .practice-divider {
-  border-top-color: var(--theme-border, #eee7f5);
+  border-top-color: var(--app-border);
 }
 
 /* -------------------------------------------------- */
@@ -376,7 +376,7 @@
 }
 
 .reset-all-data-button:hover {
-  background: var(--theme-danger-surface, #fef3f2);
+  background: var(--app-danger-surface);
 }
 
 /* -------------------------------------------------- */

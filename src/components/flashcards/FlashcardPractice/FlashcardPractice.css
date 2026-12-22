@@ -46,7 +46,7 @@
   padding: 0.75rem 0.9rem;
   border-radius: 10px;
   background: var(--app-surface);
-  border: 1px solid var(--theme-border, #e4dfeb);
+  border: 1px solid var(--app-border);
   text-align: left;
   font-size: 0.95rem;
   line-height: 1.6;
@@ -71,9 +71,9 @@
   line-height: 1.4;
   text-align: left;
   border-radius: 10px;
-  border: 1px solid var(--theme-border, #e4dfeb);
+  border: 1px solid var(--app-border);
   background: var(--app-surface);
-  color: var(--theme-text, #24202a);
+  color: var(--app-text-neutral);
   cursor: pointer;
   overflow-wrap: anywhere;
 }
@@ -308,7 +308,7 @@ main.flashcard-practice-page {
   margin: 0;
   padding: 1.25rem 1.5rem;
   box-sizing: border-box;
-  border: 1px solid var(--theme-border, #e4dfeb);
+  border: 1px solid var(--app-border);
   border-radius: 14px;
   box-shadow: none;
   overflow-y: auto;
@@ -581,7 +581,7 @@ main.flashcard-practice-page {
   gap: 0.5rem;
   margin-top: 0.625rem;
   padding-top: 0.625rem;
-  border-top: 1px solid var(--theme-border, #e4dfeb);
+  border-top: 1px solid var(--app-border);
 }
 .flashcard-practice-screen .flashcard-practice-rating {
   gap: 0.5rem;
@@ -614,7 +614,7 @@ main.flashcard-practice-page {
   transform: none;
 }
 .flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button {
-  border: 1px solid var(--theme-border, #e4dfeb);
+  border: 1px solid var(--app-border);
   background: transparent;
   color: var(--app-text-strong);
 }
@@ -628,7 +628,7 @@ main.flashcard-practice-page {
   box-shadow: none;
 }
 .flashcard-practice-screen .flashcard-practice-actions .flashcard-secondary-button:hover {
-  background: var(--theme-soft, #f4edff);
+  background: var(--app-soft);
 }
 .flashcard-practice-screen .flashcard-practice-actions > button:disabled {
   opacity: 0.45;

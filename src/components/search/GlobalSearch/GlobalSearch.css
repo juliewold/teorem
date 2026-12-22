@@ -10,7 +10,7 @@
   border-radius: 18px;
   padding: 16px 20px;
   background: var(--theme-surface-raised, #eee8ff);
-  color: var(--theme-text, #252133);
+  color: var(--app-text);
   font: inherit;
   outline: none;
   transition:
@@ -50,7 +50,7 @@
 }
 
 .search-result:hover {
-  background: var(--theme-soft, #f4efff);
+  background: var(--app-soft);
 }
 
 .search-icon {
@@ -70,7 +70,7 @@
 
 .search-title {
   overflow: hidden;
-  color: var(--theme-text, #211c2d);
+  color: var(--app-text);
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -79,7 +79,7 @@
 .search-description {
   margin-top: 3px;
   overflow: hidden;
-  color: var(--theme-muted, #756c82);
+  color: var(--app-muted);
   font-size: 13px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -88,7 +88,7 @@
 .search-message {
   margin: 0;
   padding: 18px;
-  color: var(--theme-muted, #756c82);
+  color: var(--app-muted);
   text-align: center;
 }
 

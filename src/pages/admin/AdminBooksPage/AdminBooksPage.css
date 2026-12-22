@@ -81,7 +81,7 @@
 
 .admin-books-delete-button {
   background: var(--theme-danger-surface, #fee2e2);
-  color: var(--theme-danger-text, #b91c1c);
+  color: var(--app-danger-text);
 }
 
 .admin-books-actions button:disabled,
@@ -134,12 +134,12 @@
 }
 
 .admin-books-error {
-  background: var(--theme-danger-surface, #fef2f2);
-  color: var(--theme-danger-text, #b91c1c);
+  background: var(--app-danger-surface);
+  color: var(--app-danger-text);
 }
 
 .admin-books-success {
-  background: var(--theme-success-surface, #f0fdf4);
+  background: var(--app-success-surface);
   color: var(--theme-success-text, #166534);
 }
 

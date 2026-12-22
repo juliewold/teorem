@@ -37,7 +37,7 @@
 
 .lesson-callout-warning {
   border-color: #fb7185;
-  background: var(--theme-danger-surface, #fff1f2);
+  background: var(--app-danger-surface);
 }
 
 .lesson-callout-warning .lesson-callout-header {

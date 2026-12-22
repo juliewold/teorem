@@ -69,7 +69,7 @@
 }
 
 .admin-concepts-error {
-  color: var(--theme-danger-text, #b91c1c);
+  color: var(--app-danger-text);
 }
 
 .admin-concepts-success {
@@ -149,5 +149,5 @@
 }
 
 .admin-concept-link-remove:hover {
-  color: var(--theme-danger-text, #b91c1c);
+  color: var(--app-danger-text);
 }

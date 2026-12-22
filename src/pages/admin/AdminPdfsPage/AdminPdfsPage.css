@@ -62,13 +62,13 @@
 .admin-pdf-form input:disabled,
 .admin-pdf-form select:disabled {
   cursor: not-allowed;
-  background: var(--theme-surface-raised, #f5f3f8);
+  background: var(--app-surface-raised);
   color: var(--theme-muted, #98939f);
 }
 
 .admin-pdf-form input[type="file"] {
   padding: 0.7rem;
-  background: var(--theme-surface-raised, #faf7ff);
+  background: var(--app-surface-raised);
 }
 
 .admin-pdf-form button {
@@ -152,7 +152,7 @@
   padding: 1rem 1.1rem;
   border: 1px solid rgba(167, 116, 255, 0.16);
   border-radius: 14px;
-  background: var(--theme-surface-raised, #faf9fd);
+  background: var(--app-surface-raised);
   cursor: pointer;
   list-style: none;
   transition:
@@ -177,7 +177,7 @@
 
 .uploaded-pdf-subject-heading h3 {
   margin: 0;
-  color: var(--theme-text, #211c31);
+  color: var(--app-text);
   font-size: 1.1rem;
 }
 
@@ -241,7 +241,7 @@
   padding: 1.4rem;
   border: 1px solid rgba(167, 116, 255, 0.16);
   border-radius: 18px;
-  background: var(--theme-surface-raised, #faf9fd);
+  background: var(--app-surface-raised);
 }
 
 .uploaded-pdf-information {
@@ -261,7 +261,7 @@
 
 .uploaded-pdf-heading h3 {
   margin: 0 0 0.35rem;
-  color: var(--theme-text, #211c31);
+  color: var(--app-text);
   font-size: 1.05rem;
   overflow-wrap: anywhere;
 }

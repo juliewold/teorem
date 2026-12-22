@@ -123,7 +123,7 @@
 .subject-progress-card {
   margin-top: 24px;
   padding: 18px 20px;
-  border: 1px solid var(--theme-border, #ece7f5);
+  border: 1px solid var(--app-border);
   border-radius: 16px;
   background: var(--app-surface);
   box-shadow: none;
@@ -192,7 +192,7 @@
   gap: 10px;
   min-width: 0;
   padding: 9px 11px;
-  border: 1px solid var(--theme-border, #ece7f5);
+  border: 1px solid var(--app-border);
   border-radius: 11px;
   background: var(--app-surface-raised);
 }
@@ -219,7 +219,7 @@
 }
 
 .subject-progress-status {
-  background: var(--theme-surface-raised, #f7f4fb);
+  background: var(--app-surface-raised);
   color: var(--theme-muted, #6b6475);
 }
 
@@ -242,7 +242,7 @@
 .subject-topic-progress {
   margin-top: 28px;
   padding: 18px 20px;
-  border: 1px solid var(--theme-border, #ece7f5);
+  border: 1px solid var(--app-border);
   border-radius: 16px;
   background: var(--app-surface);
   box-shadow: none;
@@ -266,7 +266,7 @@
   margin: 0;
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
-  background: var(--theme-soft, #f5f0ff);
+  background: var(--app-soft);
   color: #7950c6;
   font-size: 0.72rem;
   font-weight: 700;
@@ -280,7 +280,7 @@
 .subject-topic-progress-item {
   min-width: 0;
   padding: 12px 14px;
-  border: 1px solid var(--theme-border, #ece7f5);
+  border: 1px solid var(--app-border);
   border-radius: 11px;
   background: var(--app-surface-raised);
 }
@@ -359,7 +359,7 @@
 }
 
 .subject-topic-progress-more-button:hover {
-  background: var(--theme-soft, #f5f0ff);
+  background: var(--app-soft);
 }
 
 .subject-topic-progress-more-button:active {
@@ -579,7 +579,7 @@
   min-height: 64px;
   padding: 14px 16px;
 
-  border: 1px solid var(--theme-border, #ece7f5);
+  border: 1px solid var(--app-border);
   border-radius: 12px;
   background: var(--app-surface);
 

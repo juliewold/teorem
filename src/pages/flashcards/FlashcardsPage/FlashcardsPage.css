@@ -41,7 +41,7 @@
   border-radius: 13px;
 
   color: var(--app-accent);
-  background: var(--theme-soft, #f4edff);
+  background: var(--app-soft);
 }
 
 .flashcard-secondary-button:hover {
