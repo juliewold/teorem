@@ -17,7 +17,7 @@ const initialNote: DatabaseNote = {
 let savedRow = { id: 'preview', subject_id: 'test', slug: 'preview', title: initialNote.title, description: initialNote.description, content: initialNote.content, content_json: null };
 let links: { subtopic_id: string }[] = [];
 let failSave = false;
-// Every request is intercepted. No database, upload or AI request leaves this fixture.
+// Every request is intercepted. No database or upload request leaves this fixture.
 window.fetch = async (input, options) => {
   const request = input instanceof Request ? input : new Request(String(input), options);
   const url = new URL(request.url);

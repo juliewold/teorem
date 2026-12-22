@@ -2,7 +2,7 @@ import { createRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import type { User } from "@supabase/supabase-js";
 // Block all outbound fetches before initializing the real modules. No Auth,
-// Data API, Edge Function or LLM requests can reach a real service in this test.
+// Data API or Edge Function requests can reach a real service in this test.
 let calls = 0;
 let resolveDeletion: ((value: Response) => void) | undefined;
 window.fetch = async (input) => {
