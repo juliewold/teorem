@@ -13,7 +13,7 @@ export const PrivacyPage = () => {
 
       <p className="page-description">
         Her forklarer vi hvilke personopplysninger Teorem behandler, hvorfor, og hvilke rettigheter du har.
-        Sist oppdatert: 18. november 2026.
+        Sist oppdatert: 22. desember 2026.
       </p>
 
       <section className="privacy-section">
@@ -38,10 +38,6 @@ export const PrivacyPage = () => {
             <strong>Personlig bruk:</strong> favoritter, fagvalg, og fremdrift i pensum, oppgaver og eksamensoppgaver
             knyttet til kontoen din. Øvingsøkter, svarene dine på øvingsoppgaver og påbegynte øvinger lagres også
             knyttet til kontoen din, slik at de følger deg mellom enheter.
-          </li>
-          <li>
-            <strong>Tekst du sender til KI-funksjoner:</strong> når du bruker KI-funksjoner i appen, sendes teksten
-            du velger, for eksempel innholdet i et notat, til språkmodelltjenesten til NTNU for å generere resultatet.
           </li>
           <li>
             <strong>Lokal lagring i nettleseren:</strong> innloggingen din og enkelte innstillinger, som tema og
@@ -86,7 +82,6 @@ export const PrivacyPage = () => {
         <ul>
           <li><strong>Supabase:</strong> database, innlogging og lagring av filer. Databasen ligger i EU (region Stockholm). Supabase behandler opplysningene etter en databehandleravtale (DPA) som er en del av vilkårene deres.</li>
           <li><strong>GitHub Pages:</strong> hosting av selve nettsiden.</li>
-          <li><strong>NTNU:</strong> språkmodelltjenesten som brukes til KI-funksjoner. Bare tekst du selv sender inn, sendes dit.</li>
         </ul>
         <p>Vi selger ikke opplysningene dine og deler dem ikke med andre.</p>
       </section>
