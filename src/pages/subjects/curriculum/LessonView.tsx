@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, BookOpen, ExternalLink, Lightbulb, ScrollText } from "lucide-react";
 import type { Lesson, LessonBlock } from "../../../components/lesson/types";
 import { RevealContext } from "../../../components/lesson/reveal";
-import { Latex, RichText } from "./curriculumShared";
+import { Latex } from "../../../components/common/MathText/Latex";
+import { RichText } from "../../../components/common/RichText/RichText";
 
 const boxes = {
   definition: { label: "Definisjon", icon: BookOpen },
@@ -14,18 +15,18 @@ const boxes = {
 
 export function LessonIntro({ lesson }: { lesson: Lesson }) {
   return <div className="lesson-intro">
-    <p className="lesson-summary"><RichText>{lesson.summary}</RichText></p>
+    <p className="lesson-summary"><RichText code>{lesson.summary}</RichText></p>
     <section className="lesson-overview" aria-labelledby="lesson-overview-title">
       <h2 id="lesson-overview-title">Det viktigste</h2>
-      <ul className="lesson-overview-points">{lesson.overview.map(point => <li key={point}><RichText>{point}</RichText></li>)}</ul>
+      <ul className="lesson-overview-points">{lesson.overview.map(point => <li key={point}><RichText code>{point}</RichText></li>)}</ul>
       {lesson.keyFormulas.length > 0 && <dl className="lesson-key-formulas">{lesson.keyFormulas.map(formula => <div key={formula.latex}>
-        <dt><RichText>{formula.label}</RichText></dt>
+        <dt><RichText code>{formula.label}</RichText></dt>
         <dd><Latex latex={formula.latex} /></dd>
       </div>)}</dl>}
     </section>
     <details className="lesson-goals">
       <summary>Læringsmål fra pensumheftet</summary>
-      <ul>{lesson.goals.map(goal => <li key={goal}><RichText>{goal}</RichText></li>)}</ul>
+      <ul>{lesson.goals.map(goal => <li key={goal}><RichText code>{goal}</RichText></li>)}</ul>
     </details>
   </div>;
 }
@@ -80,49 +81,49 @@ export function Block({ block }: { block: LessonBlock }) {
   const reveal = useContext(RevealContext);
   switch (block.type) {
     case "text":
-      return <p className="lesson-text"><RichText>{block.text}</RichText></p>;
+      return <p className="lesson-text"><RichText code>{block.text}</RichText></p>;
     case "list": {
-      const items = block.items.map(item => <li key={item}><RichText>{item}</RichText></li>);
+      const items = block.items.map(item => <li key={item}><RichText code>{item}</RichText></li>);
       return block.ordered ? <ol className="lesson-list">{items}</ol> : <ul className="lesson-list">{items}</ul>;
     }
     case "box": {
       const { label, icon: Icon } = boxes[block.variant];
       return <aside className={`lesson-box is-${block.variant}`}>
-        <p className="lesson-box-label"><Icon size={15} aria-hidden="true" />{label}{block.title && <span><RichText>{block.title}</RichText></span>}</p>
+        <p className="lesson-box-label"><Icon size={15} aria-hidden="true" />{label}{block.title && <span><RichText code>{block.title}</RichText></span>}</p>
         <Blocks blocks={block.blocks} />
       </aside>;
     }
     case "formula":
       return <div className="lesson-formula">
         <Latex latex={block.latex} />
-        {block.caption && <p><RichText>{block.caption}</RichText></p>}
+        {block.caption && <p><RichText code>{block.caption}</RichText></p>}
       </div>;
     case "pseudocode":
       return <figure className="lesson-code">
         <figcaption className="lesson-code-title">{block.title}</figcaption>
         <pre><code>{block.lines.map((line, index) => <span key={index} className={index < reveal ? "lesson-code-line" : "lesson-code-line is-hidden"}><span className="lesson-code-number" aria-hidden="true">{index + 1}</span>{line}{"\n"}</span>)}</code></pre>
-        {block.caption && <p className="lesson-caption"><RichText>{block.caption}</RichText></p>}
+        {block.caption && <p className="lesson-caption"><RichText code>{block.caption}</RichText></p>}
       </figure>;
     case "table":
       return <figure className="lesson-table">
         <div className="lesson-table-scroll"><table>
-          <thead><tr>{block.head.map(cell => <th key={cell} scope="col"><RichText>{cell}</RichText></th>)}</tr></thead>
-          <tbody>{block.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}><RichText>{cell}</RichText></td>)}</tr>)}</tbody>
+          <thead><tr>{block.head.map(cell => <th key={cell} scope="col"><RichText code>{cell}</RichText></th>)}</tr></thead>
+          <tbody>{block.rows.map((row, rowIndex) => <tr key={rowIndex}>{row.map((cell, cellIndex) => <td key={cellIndex}><RichText code>{cell}</RichText></td>)}</tr>)}</tbody>
         </table></div>
-        {block.caption && <figcaption className="lesson-caption"><RichText>{block.caption}</RichText></figcaption>}
+        {block.caption && <figcaption className="lesson-caption"><RichText code>{block.caption}</RichText></figcaption>}
       </figure>;
     case "figure": {
       const Figure = block.component;
-      return <figure className="lesson-figure"><Figure /><figcaption className="lesson-caption"><RichText>{block.caption}</RichText></figcaption></figure>;
+      return <figure className="lesson-figure"><Figure /><figcaption className="lesson-caption"><RichText code>{block.caption}</RichText></figcaption></figure>;
     }
     case "example":
       return <details className="lesson-example" open={block.open}>
-        <summary><RichText>{block.title}</RichText></summary>
+        <summary><RichText code>{block.title}</RichText></summary>
         <div className="lesson-example-body"><Blocks blocks={block.blocks} /></div>
       </details>;
     case "quiz":
       return <ul className="lesson-quiz">{block.items.map(item => <li key={item.question}>
-        <details><summary><RichText>{item.question}</RichText></summary><p><RichText>{item.answer}</RichText></p></details>
+        <details><summary><RichText code>{item.question}</RichText></summary><p><RichText code>{item.answer}</RichText></p></details>
       </li>)}</ul>;
   }
 }

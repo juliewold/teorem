@@ -5,7 +5,8 @@ import { useCurriculum } from "../../../components/subjects/CurriculumLayout/cur
 import { MathText } from "../../../components/common/MathText/MathText";
 import { matchesSearch } from "../../../services/subjects/curriculumContent";
 import type { FormulaBookStatus } from "../../../components/lesson/types";
-import { CurriculumPage, CurriculumStatus, Latex, NoteFormulaToggle, SearchField } from "./curriculumShared";
+import { Latex } from "../../../components/common/MathText/Latex";
+import { CurriculumPage, CurriculumStatus, NoteFormulaToggle, SearchField } from "./curriculumShared";
 import { unitLabel, useSubjectFormulas, type FormulaItem, type UnitFormulas } from "./curriculumHelpers";
 
 type BookFilter = "all" | "must" | "book";

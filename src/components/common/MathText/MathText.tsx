@@ -1,6 +1,5 @@
 import "./MathText.css";
-import katex from "katex";
-import "katex/dist/katex.min.css";
+import { texToHtml } from "./texToHtml";
 
 type Props = {
   children: string;
@@ -76,10 +75,7 @@ export const MathText = ({
         }
 
         try {
-          const html = katex.renderToString(part.content, {
-            throwOnError: false,
-            displayMode: part.type === "block-math",
-          });
+          const html = texToHtml(part.content, part.type === "block-math");
 
           if (part.type === "block-math") {
             return (
