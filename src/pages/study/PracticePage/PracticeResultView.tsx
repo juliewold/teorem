@@ -1,6 +1,6 @@
 import { ChevronRight, RotateCcw, CheckCircle2, XCircle, ChevronDown } from "lucide-react";
 import { MathText } from "../../../components/common/MathText/MathText";
-import type { PracticeQuestion } from "../../../data/practiceQuestions";
+import type { PracticeQuestion } from "../../../subjects/practiceQuestions";
 import type { StoredPracticeAnswer } from "../../../services/practice/practiceStorage";
 import type { SetStateAction } from "react";
 

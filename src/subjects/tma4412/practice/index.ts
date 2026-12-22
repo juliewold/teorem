@@ -1,4 +1,4 @@
-import type { PracticeQuestion } from "../types";
+import type { PracticeQuestion } from "../../../services/practice/practiceQuestionTypes";
 import { funksjonerQuestions } from "./funksjoner";
 import { mengderQuestions } from "./mengder";
 import { relasjonerQuestions } from "./relasjoner";

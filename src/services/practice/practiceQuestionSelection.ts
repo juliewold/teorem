@@ -1,4 +1,4 @@
-import type { PracticeQuestion } from "../../data/practiceQuestions";
+import type { PracticeQuestion } from "../../subjects/practiceQuestions";
 import {
   getQuestionProgressForSubject,
 } from "./practiceQuestionProgress";

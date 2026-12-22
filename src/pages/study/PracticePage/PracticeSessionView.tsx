@@ -1,5 +1,5 @@
 import { MathText } from "../../../components/common/MathText/MathText";
-import type { MultipleChoiceQuestion, NumberAnswerQuestion, PracticeQuestion } from "../../../data/practiceQuestions";
+import type { MultipleChoiceQuestion, NumberAnswerQuestion, PracticeQuestion } from "../../../subjects/practiceQuestions";
 import type { SetStateAction } from "react";
 
 export type PracticeSessionViewProps = {

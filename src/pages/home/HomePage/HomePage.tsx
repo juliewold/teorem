@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Eye, Layers, PencilLine } from "lucide-react";
 import { tdt4120Curriculum } from "../../../data/curriculum/tdt4120";
-import { kongruensQuestions } from "../../../data/practiceQuestions/tma4412/kongruens";
+import { kongruensQuestions } from "../../../subjects/tma4412/practice/kongruens";
 import { BfsView, DijkstraView } from "../../../components/animations/GraphViews";
 import { traceDijkstra } from "../../../components/animations/dijkstra";
 import { InsertionSortView } from "../../../components/animations/InsertionSortView";

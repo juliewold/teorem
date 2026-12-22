@@ -1,4 +1,4 @@
-import type { PracticeQuestion } from "../types";
+import type { PracticeQuestion } from "../../../services/practice/practiceQuestionTypes";
 
 export const delbarhetOgPrimtallQuestions: PracticeQuestion[] = [
   {
