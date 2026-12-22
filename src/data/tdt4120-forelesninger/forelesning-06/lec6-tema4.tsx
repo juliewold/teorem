@@ -5,12 +5,12 @@ import * as React from "react";
 import { VCOL6 } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
 import { rt } from "../shared/felles-komponenter";
+import { SVG_STIL } from "../shared/felles-svg";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
 const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
-const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
 
 // Eksemplet: BCB er felles delsekvens av ABCB og BDCAB, med lengde 3. Posisjonene er 1-basert.
 const X_ORD = "ABCB".split("");

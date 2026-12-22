@@ -6,13 +6,13 @@ import * as React from "react";
 import { VCOL6, GJENSTAND6 } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
 import { Sekk, KW, KV, ENHET_H } from "./lec6-ryggsekk";
+import { SVG_STIL } from "../shared/felles-svg";
 const SEKK_B = 132;
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
 const NEI = "#dc2626";
-const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
 const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 
 // Pil mellom to sirkler, trimmet på radiusen. Brukes i grafene under.

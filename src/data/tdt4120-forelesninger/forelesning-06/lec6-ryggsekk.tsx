@@ -8,6 +8,7 @@ import * as React from "react";
 import { Sim6 } from "./lec6-felles";
 import { VCOL6, GJENSTAND6, GJENSTAND_MK6 } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
+import { SVG_STIL } from "../shared/felles-svg";
 
 export const KW = [2, 3, 4];
 export const KV = [3, 4, 5];
@@ -19,7 +20,6 @@ const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
 const NEI = "#dc2626";
-const SVG_STIL = { display: "block", maxWidth: "100%", height: "auto", overflow: "visible" };
 const tint = (c, p) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 const tall = (t) => String(t).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
 
