@@ -1,3 +1,5 @@
+import { Button } from "../../../components/ui/Button/Button";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import "./SemesterStartPage.css";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
@@ -98,10 +100,10 @@ function SubjectPicker({ edit, initial, allowed }: { edit: boolean; initial: str
     <div className="subject-choice-actions">
       <span role="status">{selected.size} {selected.size === 1 ? "valgt fag" : "valgte fag"}</span>
       <div>
-        {edit ? <Link to="/min-side" className="logged-out-secondary-button" onClick={event => { if (saving) event.preventDefault(); }}>Avbryt</Link>
-          : <button type="button" className="logged-out-secondary-button" disabled={saving} onClick={() => void finish(true)}>Velg senere</button>}
-        <button type="button" className="logged-out-primary-button" disabled={saving || !publications || (!edit && !selected.size)}
-          onClick={() => void finish()}>{saving ? "Lagrer …" : edit ? "Lagre fagvalg" : "Kom i gang"}</button>
+        {edit ? <Link className={buttonClass("quiet")} to="/min-side" onClick={event => { if (saving) event.preventDefault(); }}>Avbryt</Link>
+          : <Button variant="quiet" disabled={saving} onClick={() => void finish(true)}>Velg senere</Button>}
+        <Button disabled={saving || !publications || (!edit && !selected.size)}
+          onClick={() => void finish()}>{saving ? "Lagrer …" : edit ? "Lagre fagvalg" : "Kom i gang"}</Button>
       </div>
     </div>
   </main>;

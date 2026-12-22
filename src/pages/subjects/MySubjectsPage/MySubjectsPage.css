@@ -47,16 +47,6 @@
 .recent-learning h2 { font-size: .95rem; font-weight: 600; color: var(--theme-muted, #655c73); }
 .recent-learning p { margin: .15rem 0 0; font-size: .875rem; }
 .recent-learning strong { display: block; font-size: 1rem; }
-.recent-learning .logged-out-primary-button { min-height: 38px; padding: 0 16px; border-radius: 10px; font-size: .9rem; box-shadow: none; }
-.recent-learning .logged-out-primary-button:hover { transform: none; box-shadow: none; }
-/* Secondary «Legg til fag» button. */
-.my-subjects-add {
-  display: inline-flex; align-items: center; gap: .4rem; min-height: 34px; padding: 0 12px;
-  border: 1px solid var(--theme-border, #e5dcf3); border-radius: 10px;
-  background: var(--app-surface); color: var(--theme-accent, #6d42b1);
-  font-size: .875rem; font-weight: 700; text-decoration: none; box-shadow: none;
-}
-.my-subjects-add:hover { background: var(--app-soft); }
 /* Subject cards: lower, flat, subject-coloured icon without tile, thin border, subject-coloured progress. */
 .personal-subject-card > .subject-card,
 [data-theme="dark"] .personal-subject-card > .subject-card {
@@ -70,8 +60,6 @@
   box-shadow: none;
 }
 .personal-subject-card .admin-subject-link:focus-visible,
-.my-subjects-add:focus-visible,
-.recent-learning .logged-out-primary-button:focus-visible,
 .personal-subject-menu summary:focus-visible {
   outline: 2px solid var(--app-accent); outline-offset: 3px; border-radius: 12px;
 }

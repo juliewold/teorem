@@ -265,16 +265,6 @@
   font-size: 0.9rem;
 }
 
-.video-consent-button {
-  padding: 0.55rem 0.9rem;
-  border: none;
-  border-radius: 10px;
-  background: #6b4fb8;
-  color: #fff;
-  font-weight: 600;
-  cursor: pointer;
-}
-
 .video-consent a {
   color: inherit;
 }

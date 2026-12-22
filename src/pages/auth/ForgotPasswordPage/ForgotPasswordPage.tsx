@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { useState, type SyntheticEvent } from "react";
 import { Link } from "react-router-dom";
 import { AuthLayout } from "../../../components/auth/AuthLayout/AuthLayout";
@@ -51,16 +53,16 @@ export const ForgotPasswordPage = ({ onLogin }: { onLogin?: () => void }) => {
         />
 
         {errorMessage && (
-          <p className="auth-message auth-message-error">{errorMessage}</p>
+          <Alert>{errorMessage}</Alert>
         )}
 
         {successMessage && (
-          <p className="auth-message auth-message-success">{successMessage}</p>
+          <Alert tone="success">{successMessage}</Alert>
         )}
 
-        <button type="submit" disabled={isLoading}>
+        <Button type="submit" disabled={isLoading}>
           {isLoading ? "Sender e-post..." : "Send tilbakestillingslenke"}
-        </button>
+        </Button>
       </form>
 
       <p className="auth-switch">

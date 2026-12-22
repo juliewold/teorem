@@ -1,3 +1,4 @@
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { MoreHorizontal, Plus } from "lucide-react";
@@ -33,7 +34,7 @@ export const MySubjectsPage = () => {
   const recent = readRecentLearning(user?.id);
   const recentSubject = subjects.find(subject => subject.id === recent?.subjectId);
   const canResume = recent && recentSubject && (isAdmin || publications?.get(recent.subjectId) === true);
-  const addLink = <Link className="my-subjects-add" to="/min-side/fag"><Plus size={16} aria-hidden="true" /> Legg til fag</Link>;
+  const addLink = <Link className={buttonClass("quiet", "small")} to="/min-side/fag"><Plus size={16} aria-hidden="true" /> Legg til fag</Link>;
   const empty = !semesterSubjects.length && !semesterSubjectsError;
 
   return <main className="site-container my-subjects personal-home site-heading-page">
@@ -42,7 +43,7 @@ export const MySubjectsPage = () => {
     </header>
     {canResume && <section className="recent-learning" aria-label="Fortsett der du slapp">
       <div><h2>Fortsett der du slapp</h2><p>{recentSubject.code} · {recentSubject.name}</p><strong>{recent.title}</strong></div>
-      <Link className="logged-out-primary-button" to={recent.to}>Fortsett læringen</Link>
+      <Link className={buttonClass()} to={recent.to}>Fortsett læringen</Link>
     </section>}
     <section aria-labelledby="mine-fag">
       <header className="my-subjects-header">

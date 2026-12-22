@@ -24,18 +24,6 @@
 
 .auth-form button {
   margin-top: 12px;
-  padding: 14px 18px;
-  border: none;
-  border-radius: 12px;
-  background: #8b6bb3;
-  color: white;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.auth-form button:hover {
-  opacity: 0.9;
 }
 
 .auth-switch {
@@ -52,28 +40,6 @@
 
 .auth-switch a:hover {
   text-decoration: underline;
-}
-
-.auth-message {
-  margin: 4px 0;
-  padding: 12px 14px;
-  border-radius: 12px;
-  font-size: 0.95rem;
-}
-
-.auth-message-error {
-  background: var(--app-danger-surface);
-  color: var(--theme-danger-text, #a52a2a);
-}
-
-.auth-message-success {
-  background: var(--app-success-surface);
-  color: var(--theme-success-text, #267a46);
-}
-
-.auth-form button:disabled {
-  cursor: not-allowed;
-  opacity: 0.65;
 }
 
 .forgot-password-link {

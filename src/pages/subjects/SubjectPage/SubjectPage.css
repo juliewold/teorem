@@ -210,8 +210,7 @@
   font-size: 0.9rem;
 }
 
-.subject-progress-status,
-.subject-progress-error {
+.subject-progress-status {
   margin: 20px 0 0;
   padding: 14px 16px;
 
@@ -221,11 +220,6 @@
 .subject-progress-status {
   background: var(--app-surface-raised);
   color: var(--theme-muted, #6b6475);
-}
-
-.subject-progress-error {
-  background: var(--app-danger-surface);
-  color: var(--app-danger-text);
 }
 
 /* Funksjonskort */
@@ -325,7 +319,6 @@
   color: var(--theme-muted, #6f6878);
   font-size: 0.76rem;
 }
-
 
 /* Vis flere temaer */
 
@@ -646,7 +639,6 @@ html:has(.subject-page-tabs) { scrollbar-gutter: stable; }
 .subject-page-tabs .public-subject-heading { margin-top: 0; }
 .subject-page-tabs .subject-description { margin-block: 8px 0; }
 .subject-page-tabs .subject-save { margin-top: 12px; }
-.subject-page-tabs .subject-save .logged-out-primary-button { min-height: 40px; gap: 6px; }
 
 .subject-content-section { margin-top: 18px; }
 .subject-content-section h2 { margin: 0 0 9px; font-size: 1.2rem; }

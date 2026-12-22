@@ -1,9 +1,3 @@
-.flashcards-error {
-  color: var(--theme-danger-text, #dc2626);
-}
-
-.flashcard-primary-button,
-.flashcard-secondary-button,
 .flashcard-end-practice {
   border: none;
   cursor: pointer;
@@ -19,42 +13,10 @@
 
 .flashcard-primary-button {
   flex-shrink: 0;
-
-  padding: 13px 20px;
-  border-radius: 14px;
-
-  color: #ffffff;
-  background: linear-gradient(135deg, #8b5cf6, #a855f7);
-
-  box-shadow: 0 8px 18px rgba(139, 92, 246, 0.22);
-}
-
-.flashcard-primary-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 11px 24px rgba(139, 92, 246, 0.28);
 }
 
 .flashcard-secondary-button {
   flex-shrink: 0;
-
-  padding: 11px 16px;
-  border-radius: 13px;
-
-  color: var(--app-accent);
-  background: var(--app-soft);
-}
-
-.flashcard-secondary-button:hover {
-  transform: translateY(-2px);
-  background: #ede1ff;
-}
-
-.flashcard-primary-button:disabled,
-.flashcard-secondary-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-  transform: none;
-  box-shadow: none;
 }
 
 .flashcard-end-practice {
@@ -202,20 +164,12 @@
 @media (max-width: 800px) {
 
   .flashcard-primary-button,
-  .flashcard-secondary-button {
+.flashcard-secondary-button {
     width: 100%;
   }
 }
 
 @media (max-width: 600px) {
-
-  .flashcard-primary-button,
-  .flashcard-secondary-button {
-    min-height: 44px;
-    padding: 11px 14px;
-
-    border-radius: 12px;
-  }
 
   .flashcard-end-practice {
     margin-bottom: 20px;
@@ -279,29 +233,3 @@
     width: 100%;
   }
 }
-
-/* The one start button, inside the progress panel on the right. */
-.flashcard-start-button {
-  min-height: 44px;
-  padding: 0 22px;
-  border: 1px solid #7c3aed;
-  border-radius: 10px;
-  background: #7c3aed;
-  color: #ffffff;
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 650;
-  white-space: nowrap;
-  cursor: pointer;
-}
-
-.flashcard-start-button:hover {
-  border-color: #6d28d9;
-  background: #6d28d9;
-}
-
-.flashcard-start-button:focus-visible {
-  outline: 2px solid var(--app-accent);
-  outline-offset: 2px;
-}
-

@@ -445,20 +445,6 @@
   margin-top: 0.1rem;
 }
 
-.practice-warning {
-  margin: 1rem 0 0;
-  padding: 0.8rem;
-
-  background: var(--theme-warning-surface, #fffaeb);
-  color: var(--theme-warning-text, #b54708);
-
-  border: 1px solid #fedf89;
-  border-radius: 11px;
-
-  font-size: 0.82rem;
-  line-height: 1.45;
-}
-
 .practice-info {
   margin: 0.75rem 0 0;
   padding: 0.8rem;

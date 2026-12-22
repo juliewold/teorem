@@ -1,3 +1,4 @@
+import { Button } from "../../../components/ui/Button/Button";
 import { MathText } from "../../../components/common/MathText/MathText";
 import type { MultipleChoiceQuestion, NumberAnswerQuestion, PracticeQuestion } from "../../../subjects/practiceQuestions";
 import type { SetStateAction } from "react";
@@ -151,24 +152,20 @@ export function PracticeSessionView({
         )}
 
         {!isAnswerChecked ? (
-          <button
-            type="button"
-            className="start-practice-button"
+          <Button className="start-practice-button"
             disabled={!hasAnswer}
             onClick={handleCheckAnswer}
           >
             Sjekk svar
-          </button>
+          </Button>
         ) : (
-          <button
-            type="button"
-            className="start-practice-button"
+          <Button className="start-practice-button"
             onClick={handleNextQuestion}
           >
             {currentQuestionIndex === sessionQuestions.length - 1
               ? "Se resultat"
               : "Neste oppgave"}
-          </button>
+          </Button>
         )}
       </section>
     </main>

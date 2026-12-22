@@ -54,7 +54,7 @@ the light palette and component geometry stay intact. */
 [data-theme="dark"] :is(.topic-page,.subtopic-page,.subject-page,.notes-topic,.resource-progress) :is(h1,h2,h3,h4,label) { color: var(--app-text); }
 [data-theme="dark"] :is(.topic-page-section-header > span,.subtopic-page-empty p,.subtopic-page-concept p,.notes-subtopic > h3,.subject-topic-progress-rating,.subject-progress-summary,.subject-knowledge-base p:not(.subject-progress-label),.resource-rating p,.note-progress-preview,.note-modal-message,.folder-modal-description) { color: var(--app-muted); }
 [data-theme="dark"] :is(.topic-page-label,.subtopic-page-label,.subtopic-page-concept-type,.topic-page .back-link,.subtopic-page .back-link,.subject-progress-label,.subject-progress-percentage){ color: var(--app-accent); }
-[data-theme="dark"] :is(.topic-page-subtopic-number,.structure-message,.generate-structure-button,.notes-view-switch button[aria-pressed="true"]){
+[data-theme="dark"] :is(.topic-page-subtopic-number,.notes-view-switch button[aria-pressed="true"]) {
   background: var(--app-soft);
   border-color: var(--app-border);
   color: var(--app-accent);

@@ -1,3 +1,5 @@
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { BookOpen, Check, ChevronRight, Clock3, Layers3, ListChecks, Play, RotateCcw, SlidersHorizontal, Sparkles, Target, Brain, ChevronDown, History, Trash2 } from "lucide-react";
 import type { StoredActivePracticeSession } from "../../../services/practice/practiceActiveSession";
@@ -119,23 +121,19 @@ export function PracticeSetupView({
           </div>
 
           <div className="active-session-actions">
-            <button
-              type="button"
-              className="start-practice-button active-session-continue"
+            <Button className="start-practice-button active-session-continue"
               onClick={handleContinueActiveSession}
             >
               <Play size={18} />
               Fortsett økten
-            </button>
+            </Button>
 
-            <button
-              type="button"
-              className="secondary-button active-session-delete"
+            <Button variant="quiet" size="small" className="secondary-button active-session-delete"
               onClick={handleDeleteActiveSession}
             >
               <Trash2 size={17} />
               Slett økten
-            </button>
+            </Button>
           </div>
         </section>
       )}
@@ -159,21 +157,17 @@ export function PracticeSetupView({
               </p>
 
               <div className="topic-actions">
-                <button
-                  type="button"
-                  className="secondary-button"
+                <Button variant="quiet" size="small" className="secondary-button"
                   onClick={selectAllTopics}
                 >
                   Velg alle
-                </button>
+                </Button>
 
-                <button
-                  type="button"
-                  className="secondary-button"
+                <Button variant="quiet" size="small" className="secondary-button"
                   onClick={clearAllTopics}
                 >
                   Fjern alle
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -607,16 +601,16 @@ export function PracticeSetupView({
           </div>
 
           {selectedTopics.length === 0 && (
-            <p className="practice-warning">
+            <Alert tone="warning">
               Velg minst ett tema for å starte.
-            </p>
+            </Alert>
           )}
 
           {selectedTopics.length > 0 && modeAvailableQuestions.length === 0 && (
-            <p className="practice-warning">
+            <Alert tone="warning">
               Det finnes ingen oppgaver som passer til temaene, filtrene og
               øvingsmodusen du har valgt.
-            </p>
+            </Alert>
           )}
 
           {selectedTopics.length > 0 && modeAvailableQuestions.length > 0 && (
@@ -661,15 +655,13 @@ export function PracticeSetupView({
               </div>
             </div>
 
-            <button
-              type="button"
-              className="secondary-button mistake-practice-button"
+            <Button variant="quiet" size="small" className="secondary-button mistake-practice-button"
               disabled={incorrectQuestions.length === 0}
               onClick={handleStartMistakePractice}
             >
               Start feiløving
               <ChevronRight size={17} />
-            </button>
+            </Button>
           </div>
 
           <hr className="practice-divider" />
@@ -726,38 +718,30 @@ export function PracticeSetupView({
                   ))}
                 </select>
 
-                <button
-                  type="button"
-                  className="secondary-button reset-data-button"
+                <Button variant="quiet" size="small" className="secondary-button reset-data-button"
                   disabled={!resetTopic}
                   onClick={handleResetTopic}
                 >
                   Nullstill valgt tema
-                </button>
+                </Button>
               </div>
 
-              <button
-                type="button"
-                className="secondary-button reset-data-button"
+              <Button variant="quiet" size="small" className="secondary-button reset-data-button"
                 onClick={handleResetSubject}
               >
                 Nullstill hele faget
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                className="secondary-button reset-data-button reset-all-data-button"
+              <Button variant="quiet" size="small" className="secondary-button reset-data-button reset-all-data-button"
                 onClick={handleResetEverything}
               >
                 <Trash2 size={16} />
                 Slett all oppgavehistorikk
-              </button>
+              </Button>
             </div>
           </details>
 
-          <button
-            type="button"
-            className="start-practice-button practice-summary-start"
+          <Button className="start-practice-button practice-summary-start"
             disabled={
               selectedTopics.length === 0 || modeAvailableQuestions.length === 0
             }
@@ -766,7 +750,7 @@ export function PracticeSetupView({
             <Play size={19} />
             Start øving
             <ChevronRight size={19} />
-          </button>
+          </Button>
         </aside>
       </div>
       <section className="topic-progress-section">

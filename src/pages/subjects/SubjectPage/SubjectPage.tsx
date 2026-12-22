@@ -1,3 +1,5 @@
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
+import { Button } from "../../../components/ui/Button/Button";
 import { ArrowRight, ChevronDown, Plus } from "lucide-react";
 import { ContentLink } from "../../../components/auth/ContentAccess/ContentAccess";
 import "./SubjectPage.css";
@@ -143,19 +145,19 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
             </ContentLink>
           </div>}
 
-          {continueTarget && <ContentLink className="subject-overview-resume" to={continueTarget.to}>
+          {continueTarget && <ContentLink className={buttonClass("primary", "medium", "subject-overview-resume")} to={continueTarget.to}>
             {continueTarget.label} <ArrowRight size={16} aria-hidden="true" />
           </ContentLink>}
         </div>
 
         {(!signedIn || (!saved && subject)) && <div className="subject-save subject-overview-save">
-          {!signedIn ? <ContentLink className="logged-out-primary-button" to={destination}>Logg inn for tilgang</ContentLink>
-            : <button className="logged-out-primary-button" type="button" disabled={saving || Boolean(semesterSubjectsError)}
+          {!signedIn ? <ContentLink className={buttonClass()} to={destination}>Logg inn for tilgang</ContentLink>
+            : <Button disabled={saving || Boolean(semesterSubjectsError)}
               onClick={async () => {
                 setSaving(true);
                 setSaveError(!(await addSubject(subjectId)));
                 setSaving(false);
-              }}><Plus size={18} /> {saving ? "Legger til fag…" : "Legg til i Mine fag"}</button>}
+              }}><Plus size={18} /> {saving ? "Legger til fag…" : "Legg til i Mine fag"}</Button>}
           {signedIn && (semesterSubjectsError || saveError) && <p role="alert">{semesterSubjectsError || "Kunne ikke lagre fagvalget. Prøv igjen."}</p>}
         </div>}
       </header>

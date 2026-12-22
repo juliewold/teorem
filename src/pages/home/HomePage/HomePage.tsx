@@ -1,3 +1,4 @@
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import "./HomePage.css";
 import { homeDescription } from "../../../seo/pages";
 import "../../../components/animations/animations.css";
@@ -93,7 +94,7 @@ export function HomePage() {
           <h1>Komplisert pensum.<br /><em>Enkelt forklart.</em></h1>
           <p>{homeDescription}</p>
           <div className="product-actions">
-            <Link to="/fag" className="logged-out-primary-button">Utforsk fag</Link>
+            <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
           </div>
         </div>
         <div className="product-collage">
@@ -171,7 +172,7 @@ export function HomePage() {
 
       <section className="product-final">
         <div><h2>Klar for å forstå pensum?</h2><p>Finn faget ditt og kom i gang.</p></div>
-        <Link className="logged-out-primary-button" to="/fag">Utforsk fag</Link>
+        <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
       </section>
     </main>
   );
