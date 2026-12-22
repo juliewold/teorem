@@ -15,47 +15,56 @@ import { practiceQuestions, type PracticeQuestion } from "../../../subjects/prac
 import { getPracticeStatistics, getPracticeTopicStatistics } from "../../../services/practice/practiceStatistics";
 import { getTopicMasteryStatistics } from "../../../services/practice/practiceQuestionProgress";
 import { clearPracticeSessions, loadPracticeSessions, clearPracticeSessionsForSubject, clearPracticeSessionsForTopic, savePracticeSession, type StoredPracticeAnswer } from "../../../services/practice/practiceStorage";
-import { clearActivePracticeSession, clearAllActivePracticeSessions, getActivePracticeSession, loadActivePracticeSessions, saveActivePracticeSession, type ActivePracticeMode, type StoredActivePracticeSession } from "../../../services/practice/practiceActiveSession";
+import { clearActivePracticeSession, flushActivePracticeSessions, clearAllActivePracticeSessions, getActivePracticeSession, loadActivePracticeSessions, saveActivePracticeSession, type ActivePracticeMode, type StoredActivePracticeSession } from "../../../services/practice/practiceActiveSession";
 import { getIncorrectQuestionIds } from "../../../services/practice/practiceMistakes";
 import { selectPracticeQuestions, type PracticeSelectionMode } from "../../../services/practice/practiceQuestionSelection";
 import type { QuestionType, Difficulty, QuestionAmount, PracticeStage } from "./practiceTypes";
 import { PracticeSessionView } from "./PracticeSessionView";
 import { PracticeResultView } from "./PracticeResultView";
 import { PracticeSetupView } from "./PracticeSetupView";
+import { PracticeSaveStatus } from "./PracticeSaveStatus";
+import { useLoadedData } from "../../../hooks/useLoadedData";
+import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
+import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
+import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
+
+/** Practice history comes from the account. Practice starts when it has loaded, so nothing stored is overwritten. */
 export const PracticePage = () => {
   const { subjectId } = useParams();
+  const { user } = useContext(AuthContext);
+  const userId = user?.id ?? null;
+  const load = useCallback(() => Promise.all([
+    loadPracticeSessions(userId),
+    loadActivePracticeSessions(userId),
+  ]), [userId]);
+  const { status, reload } = useLoadedData(userId ?? "anonymous", load);
+
+  if (status !== "ready") {
+    return (
+      <main className="practice-page site-container">
+        <SubjectPageHeader subjectId={subjectId} title="Oppgaver" />
+        {status === "error"
+          ? <ProgressLoadError onRetry={reload}>Kunne ikke hente øvingshistorikken din. Den er ikke endret.</ProgressLoadError>
+          : <LoadingPlaceholder label="Laster oppgaver…" height={320} />}
+      </main>
+    );
+  }
+
+  return <SubjectPractice key={`${userId}|${subjectId}`} subjectId={subjectId} />;
+};
+
+const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
 
   const topicGroups = subjectConfig(subjectId).practiceTopicGroups ?? [];
   const topics = topicGroups.flatMap(group => group.topics);
 
   const [statisticsVersion, setStatisticsVersion] = useState(0);
 
-  const { user } = useContext(AuthContext);
-
-  const [practiceDataLoaded, setPracticeDataLoaded] = useState(false);
-
-  // Practice history comes from the account. Nothing is read or written until it has loaded.
   useEffect(() => {
-    let cancelled = false;
-
-    Promise.all([
-      loadPracticeSessions(user?.id ?? null),
-      loadActivePracticeSessions(user?.id ?? null),
-    ])
-      .catch((error: unknown) => {
-        console.error("Kunne ikke laste øvingsdata:", error);
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setPracticeDataLoaded(true);
-          setStatisticsVersion((version) => version + 1);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [user?.id]);
+    const saveWhenHidden = () => { if (document.visibilityState === "hidden") flushActivePracticeSessions(); };
+    document.addEventListener("visibilitychange", saveWhenHidden);
+    return () => document.removeEventListener("visibilitychange", saveWhenHidden);
+  }, []);
 
   const statistics = useMemo(
     () =>
@@ -189,27 +198,12 @@ export const PracticePage = () => {
   >(new Set());
 
   const [activeSession, setActiveSession] =
-    useState<StoredActivePracticeSession | null>(null);
+    useState<StoredActivePracticeSession | null>(() => subjectId ? getActivePracticeSession(subjectId) : null);
 
   const [practiceMode, setPracticeMode] =
     useState<ActivePracticeMode>("standard");
 
   const [resetTopic, setResetTopic] = useState("");
-
-  useEffect(() => {
-    if (!subjectId) {
-      // Begrunnelse: Aktiv økt leses fra localStorage når faget eller datalastingen endres. Synkronisering mot ekstern lagring.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setActiveSession(null);
-      return;
-    }
-
-    if (!practiceDataLoaded) {
-      return;
-    }
-
-    setActiveSession(getActivePracticeSession(subjectId));
-  }, [subjectId, practiceDataLoaded]);
 
   useEffect(() => {
     // Begrunnelse: Valgt tema for nullstilling settes til første tema når faget endres.
@@ -225,8 +219,7 @@ export const PracticePage = () => {
     if (
       stage !== "session" ||
       !subjectId ||
-      sessionQuestions.length === 0 ||
-      !practiceDataLoaded
+      sessionQuestions.length === 0
     ) {
       return;
     }
@@ -262,7 +255,6 @@ export const PracticePage = () => {
     sessionAnswers,
     sessionStartedAt,
     practiceMode,
-    practiceDataLoaded,
   ]);
 
   const availableQuestions = useMemo(() => {
@@ -462,10 +454,12 @@ export const PracticePage = () => {
       setCompletedAnswers(finalAnswers);
 
       if (subjectId && sessionQuestions.length > 0) {
+        const startedAt = sessionStartedAt || new Date().toISOString();
         savePracticeSession({
-          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          // The same session always gets the same id, so finishing it again after a failed save replaces it.
+          id: `${Date.parse(startedAt)}-${subjectId}`,
           subjectId,
-          startedAt: sessionStartedAt || new Date().toISOString(),
+          startedAt,
           completedAt: new Date().toISOString(),
           totalQuestions: sessionQuestions.length,
           correctAnswers: finalCorrectAnswers,
@@ -638,6 +632,7 @@ export const PracticePage = () => {
   if (stage === "session" && currentQuestion) {
     return (
       <PracticeSessionView
+        saveStatus={<PracticeSaveStatus />}
         currentQuestion={currentQuestion}
         isCurrentAnswerCorrect={isCurrentAnswerCorrect}
         selectedOption={selectedOption}
@@ -656,6 +651,7 @@ export const PracticePage = () => {
   if (stage === "result") {
     return (
       <PracticeResultView
+        saveStatus={<PracticeSaveStatus />}
         sessionQuestions={sessionQuestions}
         correctAnswers={correctAnswers}
         completedAnswers={completedAnswers}
@@ -669,6 +665,7 @@ export const PracticePage = () => {
 
   return (
     <PracticeSetupView
+      saveStatus={<PracticeSaveStatus />}
       subjectId={subjectId}
       activeSession={activeSession}
       handleContinueActiveSession={handleContinueActiveSession}

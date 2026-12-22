@@ -1,9 +1,11 @@
 import { Button } from "../../../components/ui/Button/Button";
 import { MathText } from "../../../components/common/MathText/MathText";
 import type { MultipleChoiceQuestion, NumberAnswerQuestion, PracticeQuestion } from "../../../subjects/practiceQuestions";
-import type { SetStateAction } from "react";
+import type { ReactNode, SetStateAction } from "react";
 
 export type PracticeSessionViewProps = {
+  /** Tells the reader if something could not be saved. */
+  saveStatus: ReactNode;
   currentQuestion: MultipleChoiceQuestion | NumberAnswerQuestion;
   isCurrentAnswerCorrect: () => boolean;
   selectedOption: string;
@@ -18,6 +20,7 @@ export type PracticeSessionViewProps = {
 };
 
 export function PracticeSessionView({
+  saveStatus,
   currentQuestion,
   isCurrentAnswerCorrect,
   selectedOption,
@@ -39,6 +42,7 @@ export function PracticeSessionView({
 
   return (
     <main className="practice-page site-container">
+      {saveStatus}
 
       <section className="question-section">
         <div className="question-header">

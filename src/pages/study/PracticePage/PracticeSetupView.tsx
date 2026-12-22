@@ -4,13 +4,15 @@ import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeade
 import { BookOpen, Check, ChevronRight, Clock3, Layers3, ListChecks, Play, RotateCcw, SlidersHorizontal, Sparkles, Target, Brain, ChevronDown, History, Trash2 } from "lucide-react";
 import type { StoredActivePracticeSession } from "../../../services/practice/practiceActiveSession";
 import type { PracticeSelectionMode } from "../../../services/practice/practiceQuestionSelection";
-import type { SetStateAction } from "react";
+import type { ReactNode, SetStateAction } from "react";
 import type { QuestionType, Difficulty, QuestionAmount } from "./practiceTypes";
 import type { PracticeQuestion } from "../../../subjects/practiceQuestions";
 import type { PracticeTopicStatistic } from "../../../services/practice/practiceStatistics";
 import type { TopicMasteryStatistics } from "../../../services/practice/practiceQuestionProgress";
 
 export type PracticeSetupViewProps = {
+  /** Tells the reader if something could not be saved. */
+  saveStatus: ReactNode;
   subjectId: string | undefined;
   activeSession: StoredActivePracticeSession | null;
   handleContinueActiveSession: () => void;
@@ -50,6 +52,7 @@ export type PracticeSetupViewProps = {
 };
 
 export function PracticeSetupView({
+  saveStatus,
   subjectId,
   activeSession,
   handleContinueActiveSession,
@@ -89,6 +92,7 @@ export function PracticeSetupView({
 }: PracticeSetupViewProps) {
   return (
     <main className="practice-page site-container">
+      {saveStatus}
 
       <SubjectPageHeader subjectId={subjectId} title="Oppgaver"
         description="Sett sammen en øvingsøkt. Velg tema, oppgavetype og nivå, så lager vi en variert økt tilpasset valgene dine." />
