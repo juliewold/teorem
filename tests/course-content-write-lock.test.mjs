@@ -1,5 +1,5 @@
 // Guards the course content write lock without a database. The database itself is tested by
-// database/tests/20261221_restrict_course_content_writes_test.sql. This test checks that the production
+// supabase/tests/rules/course-content-writes.sql. This test checks that the production
 // build hides the editing controls, that local editing stays on, and that the migration covers every table.
 
 import assert from "node:assert/strict";
@@ -25,7 +25,7 @@ test("editing stays on unless the flag is explicitly false", () => {
 });
 
 test("migration revokes writes from app accounts on every course table", () => {
-  const migration = read("database/migrations/20261221_restrict_course_content_writes.sql");
+  const migration = read("database/history/migrations/20261221_restrict_course_content_writes.sql");
   const revoke = migration.match(/REVOKE ([A-Z, ]+) ON ([^;]+) FROM anon, authenticated;/);
   assert.ok(revoke, "REVOKE statement for anon and authenticated not found");
   for (const privilege of ["INSERT", "UPDATE", "DELETE", "TRUNCATE"]) {
@@ -37,7 +37,7 @@ test("migration revokes writes from app accounts on every course table", () => {
 });
 
 test("rollback restores the write privileges of authenticated", () => {
-  const rollback = read("database/rollbacks/20261221_restrict_course_content_writes_rollback.sql");
+  const rollback = read("database/history/rollbacks/20261221_restrict_course_content_writes_rollback.sql");
   const grant = rollback.match(/GRANT ([A-Z, ]+) ON ([^;]+) TO authenticated;/);
   assert.ok(grant, "GRANT statement for authenticated not found");
   for (const table of COURSE_TABLES) {
@@ -46,7 +46,7 @@ test("rollback restores the write privileges of authenticated", () => {
 });
 
 test("database test exists for the migration", () => {
-  const sql = read("database/tests/20261221_restrict_course_content_writes_test.sql");
-  assert.match(sql, /20261221_restrict_course_content_writes\.sql/);
+  const sql = read("supabase/tests/rules/course-content-writes.sql");
+  assert.match(sql, /may not write the five course tables/);
   assert.match(sql, /ROLLBACK;/);
 });
