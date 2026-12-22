@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type SyntheticEvent } from "react";
-import { subjects } from "../../data/subjects";
+import { subjects } from "../../subjects/registry";
 import {
   createVideo,
   deleteVideo,

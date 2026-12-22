@@ -24,7 +24,7 @@ import {
   type CalendarRecurrenceType,
 } from "../../services/calendarService";
 import { useSemesterSubjects } from "../../hooks/useSemesterSubjects";
-import { subjects } from "../../data/subjects";
+import { subjects } from "../../subjects/registry";
 import { AuthContext } from "../../context/AuthContext/AuthContext";
 import { createLocalDateTime, getLocalDateValue, getLocalTimeValue, startOfMonth, startOfCalendarGrid, endOfCalendarGrid, addDays, startOfWeek, endOfWeek, addMonths, isSameDay, getDateKey } from "./calendarDates";
 import { expandCalendarEvents } from "./calendarEvents";

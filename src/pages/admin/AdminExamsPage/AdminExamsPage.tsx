@@ -1,7 +1,7 @@
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { PrivateFileLink } from "../../../components/media/PrivateFileLink";
 import "./AdminExamsPage.css";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useAdminExams } from "../../../hooks/admin/useAdminExams";
 import { useAdminUpcomingExams } from "../../../hooks/admin/useAdminUpcomingExams";
 

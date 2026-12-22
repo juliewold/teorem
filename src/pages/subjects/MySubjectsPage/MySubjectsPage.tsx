@@ -6,7 +6,7 @@ import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { readRecentLearning } from "../../../hooks/useRecentLearning";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
 import type { SemesterSubject } from "../../../services/subjects/semesterSubjectsService";
 import "./MySubjectsPage.css";

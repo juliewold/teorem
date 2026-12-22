@@ -8,7 +8,7 @@ import { FlashcardEditorPreview } from "./FlashcardEditorPreview";
 import type { DatabaseFlashcard } from "../../../services/study/flashcardsService";
 import type { FlashcardFormState } from "../../../hooks/admin/useAdminFlashcards";
 import type { DatabaseSubtopic, DatabaseTopic } from "../../../services/subjects/subjectStructureService";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 
 import "./FlashcardEditModal.css";
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { generateTopicsForSubject } from "../../../services/concepts/knowledgeBaseService";
 import "../../subjects/SubjectPage/SubjectPage.css";
 

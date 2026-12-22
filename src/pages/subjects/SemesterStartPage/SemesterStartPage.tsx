@@ -1,7 +1,7 @@
 import "./SemesterStartPage.css";
 import { useEffect, useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { searchSubjects, subjects } from "../../../data/subjects";
+import { searchSubjects, subjects } from "../../../subjects/registry";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";

@@ -1,4 +1,4 @@
-import { subjects } from "../../data/subjects";
+import { subjects } from "../../subjects/registry";
 import type { CalendarOccurrence } from "./calendarEvents";
 
 export type PositionedCalendarOccurrence = {

@@ -3,7 +3,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import "./ExamViewerPage.css";
 import { useCallback, useContext, useEffect, useMemo, useState, type ChangeEvent } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router-dom";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import {
   getExamsBySubject,

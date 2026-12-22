@@ -1,8 +1,8 @@
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
-import { getSubjectFeatures } from "../../../data/subjectFeatures";
-import { subjects } from "../../../data/subjects";
+import { getSubjectFeatures } from "../../../subjects/features";
+import { subjects } from "../../../subjects/registry";
 import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
 import { setFeaturePublication } from "../../../services/subjects/subjectPublications";
 import { PublicationSwitch } from "./PublicationSwitch";

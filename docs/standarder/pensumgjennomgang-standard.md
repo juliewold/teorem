@@ -10,7 +10,7 @@ Tester i `tests/pensumgjennomgang-structure.test.mjs` sjekker de delene som kan 
 ## Begreper
 
 - **Pensumgjennomgang**: fagets pensumfunksjon i Teorem. Den vises som «forelesninger» i fag med forelesningsmodul
-  og som «tema» i øvrige fag (`src/data/subjectFeatures.ts`).
+  og som «tema» i øvrige fag (`src/subjects/features.ts`).
 - **Forelesning**: en samling temaer, for eksempel forelesning 4 i TDT4120.
 - **Tema**: en enhet med egen side, læringsmål og oppgaver. Et tema er en del av en forelesning eller et pensumområde.
 - **Lesson**: den typede beskrivelsen av ett pensumområde (`Lesson` i `src/data/curriculum/lessons/types.ts`).

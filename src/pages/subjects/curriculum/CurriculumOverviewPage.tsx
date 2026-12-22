@@ -1,7 +1,7 @@
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { Link } from "react-router-dom";
 import { BookOpen, Check, ExternalLink, Pi, Sigma } from "lucide-react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { groupUnitsByPart, useCurriculum } from "../../../components/subjects/CurriculumLayout/curriculumContext";
 import { CurriculumPage, CurriculumStatus } from "./curriculumShared";
 

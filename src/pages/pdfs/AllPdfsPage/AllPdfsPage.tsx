@@ -1,7 +1,7 @@
 import "./AllPdfsPage.css";
 
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 
 export const AllPdfsPage = () => {
   const subjectsByYear = subjects.reduce<Record<number, typeof subjects>>(

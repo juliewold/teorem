@@ -4,7 +4,7 @@ import "./NotePage.css";
 import { useContext, useEffect, useState } from "react";
 import { Link, useOutletContext, useParams } from "react-router-dom";
 
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 
 import type { DatabaseNote } from "../../../services/notes/notesService";
 

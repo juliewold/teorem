@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlace
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useParams } from "react-router-dom";
 import { BookOpen, Check, LayoutGrid, Pi, Sigma } from "lucide-react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
 import { loadCurriculumWorkspace, type CurriculumWorkspace } from "../../../services/subjects/curriculumWorkspaceService";
 import { findUnitForTopic } from "../../../services/subjects/curriculumContent";

@@ -1,7 +1,7 @@
 import type * as React from "react";
 
 // Det et fag leverer til forelesningssiden: tittel, rotklasse og sidens innhold. Siden finner modulen etter
-// mappen src/data/<fag>-forelesninger (see services/subjects/lectureApps.ts), så den trenger ikke å kjenne innholdet
+// fagmodulen i src/subjects/<fag>/subject.ts (see services/subjects/lectureApps.ts), så den trenger ikke å kjenne innholdet
 // til hvert fag. Adressen er alltid /fag/<fag>/forelesninger.
 export type LectureAppDefinition = {
   // Tittelen på forelesningen i adressen, brukt til «Fortsett der du slapp».

@@ -1,6 +1,6 @@
-import { getFeatureForPath } from "../../../data/subjectFeatures";
+import { getFeatureForPath } from "../../../subjects/features";
 import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useContext, useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation, useMatch } from "react-router-dom";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";

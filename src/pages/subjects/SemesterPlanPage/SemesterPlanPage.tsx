@@ -4,7 +4,7 @@ import { Pencil } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 
 export const SemesterPlanPage = () => {

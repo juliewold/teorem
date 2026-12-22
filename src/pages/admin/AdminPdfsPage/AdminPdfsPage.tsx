@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { PrivateFileLink } from "../../../components/media/PrivateFileLink";
 import "./AdminPdfsPage.css";
 
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useAdminPdfs } from "../../../hooks/admin/useAdminPdfs";
 
 const categories = [

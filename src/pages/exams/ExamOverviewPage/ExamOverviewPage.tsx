@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import "../../../components/subjects/SubjectCard/SubjectCard.css";
 import "./ExamOverviewPage.css";
 import { useEffect, useMemo, useState } from "react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import {
   getUpcomingExams,
   type UpcomingExam,

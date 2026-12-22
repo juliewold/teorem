@@ -6,7 +6,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useSubjectAvailability } from "../../../hooks/useSubjectAvailability";
 
 export const YearPage = () => {

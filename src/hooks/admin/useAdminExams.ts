@@ -5,7 +5,7 @@ import {
   useState,
   type SyntheticEvent,
 } from "react";
-import { subjects } from "../../data/subjects";
+import { subjects } from "../../subjects/registry";
 import { supabase } from "../../lib/supabase";
 import {
   createExam,

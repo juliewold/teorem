@@ -1,3 +1,6 @@
+// The authoritative list of courses. Every course is listed here once. Courses with code of their own (settings,
+// lectures, practice questions) also have a subject module, which src/subjects/modules.ts registers. Courses without
+// a module have their content from the database only. This file has no imports, so the build can read it cheaply.
 export const subjects = [
   {
     id: "tdt4109",

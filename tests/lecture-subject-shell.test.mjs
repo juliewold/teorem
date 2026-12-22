@@ -29,10 +29,10 @@ test("each lecture module saves progress under its own subject", async () => {
   }
 });
 
-test("the forelesning page finds each subject's module by folder and names no course", async () => {
+test("the forelesning page finds each subject's module in the registry and names no course", async () => {
   const registry = await read("services/subjects/lectureApps.ts");
-  assert.match(registry, /import\.meta\.glob[^;]*data\/\*-forelesninger\/lectureApp\.tsx/, "page modules are found by folder");
-  assert.match(registry, /import\.meta\.glob[^;]*data\/\*-forelesninger\/pensum\.ts/, "pensum modules are found by folder");
+  assert.match(registry, /subjectModule\(subjectId\)\?\.lectures\?\.app/, "page modules come from the subject module");
+  assert.match(registry, /subjectModule\(subjectId\)\?\.lectures\?\.pensum/, "pensum modules come from the subject module");
   const page = await read("pages/subjects/ForelesningerPage/ForelesningerPage.tsx");
   assert.match(page, /loadLectureApp\(subjectId\)/, "the page loads the module of its subject");
   assert.doesNotMatch(page, /data\/tdt\d+-forelesninger\/(lectureApp|pensum|forside-oppstart)/, "the page imports no lecture module");

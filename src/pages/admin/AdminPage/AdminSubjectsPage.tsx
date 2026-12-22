@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { getSubjectPublications, initializeSubjectPublications, setSubjectPublication } from "../../../services/subjects/subjectPublications";
 import { getSubjectCatalogAvailability } from "../../../services/subjects/subjectCatalogAvailability";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";

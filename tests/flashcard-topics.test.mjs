@@ -49,7 +49,7 @@ test("curriculum order of the seeded cards is unchanged", () => {
 test("the shared flashcard topic code imports no course data; the subject's loader supplies the study plan", () => {
   const source = readFileSync("src/services/study/flashcardTopics.ts", "utf8");
   assert.doesNotMatch(source, /from "[./]*data\//, "no course data import");
-  const config = readFileSync("src/services/subjects/subjectConfig.ts", "utf8");
+  const config = readFileSync("src/subjects/tdt4120/subject.ts", "utf8");
   assert.match(config, /flashcardStudy: \(\) => import\("\.\.\/\.\.\/data\/flashcards\/tdt4120StudyPlan\.ts"\)\.then\(module => module\.tdt4120StudyInfo\)/);
 });
 

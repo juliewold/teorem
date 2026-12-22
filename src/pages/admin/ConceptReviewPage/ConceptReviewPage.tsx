@@ -1,5 +1,5 @@
 import { ConceptReviewActions } from "./ConceptReviewActions";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { loadConceptReviewIndex, createConceptReviewSession, type ConceptReview, type ConceptReviewIndex } from "../../../services/concepts/conceptReviewService";
