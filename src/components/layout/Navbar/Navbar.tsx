@@ -9,7 +9,7 @@ import { supabase } from "../../../lib/supabase";
 import { GlobalSearch } from "../../search/GlobalSearch/GlobalSearch";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { useTheme } from "../../../hooks/useTheme";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import "./SemesterSubjects.css";
 
 const mainLinks = [

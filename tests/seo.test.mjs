@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { build } from "vite";
 import { publishedSubjects, staticSeo } from "../scripts/seo/pagesPlugin.ts";
-import { subjects } from "../src/data/subjects.ts";
+import { subjects } from "../src/subjects/registry.ts";
 import { publicPages } from "../src/seo/pages.ts";
 import { appHref, appLocation } from "../src/seo/routing.ts";
 

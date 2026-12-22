@@ -1,4 +1,4 @@
-import { subjects } from "../data/subjects.ts";
+import { subjects } from "../subjects/registry.ts";
 
 export const siteUrl = "https://teorem.no";
 export const siteName = "Teorem";

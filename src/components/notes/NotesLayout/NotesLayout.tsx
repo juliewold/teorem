@@ -5,7 +5,7 @@ import "../FolderCard/folderColors.css";
 import { useContext, useEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { Link, Outlet, useLocation, useMatch, useNavigate, useParams } from "react-router-dom";
 import { ChevronDown, FileText, Folder, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { getNoteFoldersBySubject } from "../../../services/notes/noteFoldersService";
 import { getChildFolders } from "../../../services/notes/folderTree";

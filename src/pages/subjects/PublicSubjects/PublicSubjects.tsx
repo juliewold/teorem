@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
-import { searchSubjects, subjects } from "../../../data/subjects";
+import { searchSubjects, subjects } from "../../../subjects/registry";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
 import { catalogDescription } from "../../../seo/pages";

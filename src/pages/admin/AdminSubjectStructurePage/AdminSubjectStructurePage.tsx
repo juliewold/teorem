@@ -6,7 +6,7 @@ import {
   useState,
   type SyntheticEvent,
 } from "react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { COURSE_CONTENT_EDITABLE } from "../../../config/courseContentEditing";
 import {
   createSubtopic,

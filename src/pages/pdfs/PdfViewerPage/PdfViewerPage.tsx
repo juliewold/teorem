@@ -21,7 +21,7 @@ import {
   type DatabaseNote,
 } from "../../../services/notes/notesService";
 
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 

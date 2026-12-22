@@ -1,6 +1,6 @@
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./AdminStudyPlansPage.css";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useAdminStudyPlans } from "../../../hooks/admin/useAdminStudyPlans";
 
 export const AdminStudyPlansPage = () => {

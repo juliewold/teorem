@@ -1,7 +1,7 @@
 import "./AllNotesPage.css";
 
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 
 export const AllNotesPage = () => {
   const subjectsByYear = subjects.reduce<Record<number, typeof subjects>>(

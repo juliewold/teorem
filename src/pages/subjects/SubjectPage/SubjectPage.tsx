@@ -10,8 +10,8 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { ProtectedRoute } from "../../../components/auth/ProtectedRoute/ProtectedRoute";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
-import { subjects } from "../../../data/subjects";
-import { getSubjectFeatures } from "../../../data/subjectFeatures";
+import { subjects } from "../../../subjects/registry";
+import { getSubjectFeatures } from "../../../subjects/features";
 import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
 import { withSubjectOrigin } from "../../../services/subjects/subjectOrigin";
 import { hasLectureModule, hasStaticLectures } from "../../../services/subjects/subjectContent";

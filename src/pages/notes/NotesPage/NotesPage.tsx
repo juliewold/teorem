@@ -11,7 +11,7 @@ import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Heart, Plus, Sparkles, X } from "lucide-react";
 
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 
 import {
   createNote,

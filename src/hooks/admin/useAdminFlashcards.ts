@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type SyntheticEvent } from "react";
 
-import { subjects } from "../../data/subjects";
+import { subjects } from "../../subjects/registry";
 
 import { storeNoteImage } from "../../components/notes/NoteEditor/noteImport";
 import {

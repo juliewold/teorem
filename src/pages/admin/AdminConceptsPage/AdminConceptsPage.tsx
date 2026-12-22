@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import { Link } from "react-router-dom";
 import "./AdminConceptsPage.css";
 
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useAdminConcepts } from "../../../hooks/admin/useAdminConcepts";
 
 export const AdminConceptsPage = () => {

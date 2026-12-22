@@ -1,7 +1,7 @@
 import "./AdminBooksPage.css";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { Link } from "react-router-dom";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useAdminBooks } from "../../../hooks/admin/useAdminBooks";
 
 export const AdminBooksPage = () => {

@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import "./AllVideosPage.css";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import {
   getVideosBySubject,
   type DatabaseVideo,

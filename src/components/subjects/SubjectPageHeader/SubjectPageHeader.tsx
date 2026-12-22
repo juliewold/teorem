@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import "./SubjectPageHeader.css";
 

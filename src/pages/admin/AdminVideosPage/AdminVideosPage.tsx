@@ -1,7 +1,7 @@
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./AdminVideosPage.css";
 import { useMemo } from "react";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useAdminVideos } from "../../../hooks/admin/useAdminVideos";
 import type { DatabaseVideo } from "../../../services/media/videosService";
 

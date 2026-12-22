@@ -2,7 +2,7 @@ import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholde
 import "./AdminNotesPage.css";
 
 import { NoteEditor } from "../../../components/notes/NoteEditor/NoteEditor";
-import { subjects } from "../../../data/subjects";
+import { subjects } from "../../../subjects/registry";
 import { useAdminNotes } from "../../../hooks/admin/useAdminNotes";
 import { COURSE_CONTENT_EDITABLE } from "../../../config/courseContentEditing";
 

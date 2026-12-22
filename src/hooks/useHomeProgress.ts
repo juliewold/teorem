@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { subjects } from "../data/subjects";
+import { subjects } from "../subjects/registry";
 import type { HomeResourcesSnapshot } from "../services/home/homeResourcesService";
 import { useProgress } from "./useProgress";
 import { useSemesterSubjects } from "./useSemesterSubjects";

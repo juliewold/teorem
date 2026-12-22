@@ -9,7 +9,7 @@ tidligere hash-lenker fortsetter å fungere.
 
 ## Nye fag og avpublisering
 
-1. Legg fagkode, fagnavn og en offentlig fagbeskrivelse i `src/data/subjects.ts`.
+1. Legg fagkode, fagnavn og en offentlig fagbeskrivelse i `src/subjects/registry.ts`.
 2. Publiser faget gjennom **Administrer fag**.
 3. Kjør **Deploy to GitHub Pages** for `main` via **Actions → Run workflow** hvis en
    vanlig deploy fra `main` ikke allerede er på vei. Sjekk nettstedskartet etterpå.
