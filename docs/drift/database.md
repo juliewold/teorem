@@ -416,7 +416,7 @@ testdatabase til automatiske tester som trenger skrivetilgang.
 | Ressurs | Tilgang med dagens regler |
 | --- | --- |
 | Statiske forelesninger, simuleringer, pensumoppsummeringer, Algoritmebanken, Eksamensbanken og Oppgaver | JavaScript og andre offentlige byggeartefakter kan hentes direkte uten innlogging. |
-| Databaseinnhold | Notater, forelesningsnotater, videoer, flashcards, eksamener, studieplaner, bøker, temaer og tilknyttede data følger eksisterende Supabase-grants og RLS. Statusbryterne sperrer fagrutene. Direkte API-lesing og andre innganger, som globale samlesider, søk, begreper og progresjonsvisning, følger dagens tilgang til radene. |
+| Databaseinnhold | Notater, forelesningsnotater, videoer, flashcards, eksamener, studieplaner, bøker, temaer og tilknyttede data følger eksisterende Supabase-grants og RLS. Statusbryterne sperrer fagrutene. Direkte API-lesing og andre innganger, som globale samlesider, søk, begreper og progresjonsvisning, følger dagens tilgang til radene. Notater, notatmapper og notatbilder følger også bryteren `notes` i databasen, så de er stengt for elever når den er av. |
 | PDF-er, eksamensfiler og bilder fra Supabase Storage | Bøttene `pdfs` og `note-images` er private. Signerte lenker får bare brukere med lesetilgang til fila etter [studiefilregelen](#studiefiler-i-storage). Signerte lenker kan brukes fram til utløp. |
 | Eksterne videoer, bilder og dokumenter | Direkte tilgang avgjøres av tjenesten som eier ressursen, også etter at funksjonen er skjult på Teorem. |
 
@@ -533,7 +533,7 @@ kort for kort.
 ### Tester
 
 `python3 supabase/tests/run.py` bygger databasen fra bunnen i en isolert lokal stack og kjører alle testene:
-116 kontroller i `content_read_access.py`, 150 i `access_matrix.py` og 63 i `study_storage_access.py`, i tillegg til
+116 kontroller i `content_read_access.py`, 148 i `access_matrix.py` og 63 i `study_storage_access.py`, i tillegg til
 SQL-testene. Se [database-migrations.md](database-migrations.md).
 
 ### Åpne punkter
