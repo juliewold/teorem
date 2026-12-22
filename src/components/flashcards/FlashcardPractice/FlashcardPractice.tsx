@@ -413,7 +413,7 @@ function isRuntimeCard(card: DatabaseFlashcard) {
   return aids !== undefined && card.multipleChoice && card.slug.startsWith(aids.slugPrefix);
 }
 
-const Tdt4120LearningCard = lazy(() => import("../../../data/tdt4120-forelesninger/flashcards/Tdt4120LearningCard"));
+const Tdt4120LearningCard = lazy(() => import("../../../subjects/tdt4120/flashcards/Tdt4120LearningCard"));
 
 export function PracticeCard(props: PracticeCardProps) {
   if (!isRuntimeCard(props.flashcard)) {

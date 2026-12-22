@@ -43,7 +43,7 @@ registerHooks({
   },
 });
 
-const { inactiveTdt4120CardIds } = await import('../src/data/flashcards/tdt4120StudyPlan.ts');
+const { inactiveTdt4120CardIds } = await import('../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts');
 const { notInList } = await import('../src/services/subjects/subjectConfig.ts');
 const { getSubjectContentCounts } = await import('../src/services/subjects/subjectContentCountService.ts');
 

@@ -1,4 +1,4 @@
-// Generates the TDT4160 flashcard renewal migration from src/data/flashcards/tdt4160Cards.ts.
+// Generates the TDT4160 flashcard renewal migration from src/subjects/tdt4160/flashcards/tdt4160Cards.ts.
 //
 //   node scripts/tdt4160-flashcard-seed.mjs
 //
@@ -14,7 +14,7 @@ import { writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, resolve } from "node:path";
 
-import { tdt4160Cards } from "../src/data/flashcards/tdt4160Cards.ts";
+import { tdt4160Cards } from "../src/subjects/tdt4160/flashcards/tdt4160Cards.ts";
 
 export const MIGRATION_PATH = "database/migrations/20261217_tdt4160_flashcard_reduction.sql";
 

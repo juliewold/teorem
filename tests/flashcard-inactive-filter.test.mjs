@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registerHooks } from 'node:module';
 import { existsSync } from 'node:fs';
-import { activeTdt4120CardIds, inactiveTdt4120CardIds } from '../src/data/flashcards/tdt4120StudyPlan.ts';
+import { activeTdt4120CardIds, inactiveTdt4120CardIds } from '../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts';
 
 const [activeId] = activeTdt4120CardIds;
 const [inactiveId] = inactiveTdt4120CardIds;
