@@ -1,7 +1,7 @@
--- Read-only preflight for database/migrations/20261229_study_object_read_access.sql.
+-- Read-only preflight for database/history/migrations/20261229_study_object_read_access.sql.
 --
 -- Run BEFORE applying the migration, as the postgres role or with a read-only session:
---   supabase db query --remote=<project-ref> --read-only --file tests/security/study-object-access-preflight.sql
+--   supabase db query --remote=<project-ref> --read-only --file database/history/tests/study-object-access-preflight.sql
 --   or paste the file into the SQL editor.
 -- The file is one read-only statement (WITH ... SELECT). It creates no views, tables, policies or grants.
 --
