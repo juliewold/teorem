@@ -68,6 +68,10 @@ Ikke lagre nøkkelen i GitHub, i et notat i klartekst eller på samme disk som k
 
 ### Kopi utenfor Mac-en
 
+> **Gjenstår per 22. desember 2026:** Ingen kopi er lagt utenfor Mac-en ennå, og det er ikke bekreftet at nøkkelen ligger i
+> en passordbehandler. Går Mac-en tapt, finnes bare Supabase sin daglige kopi av databasen, og den har ikke filene i Storage.
+> Fjern denne merknaden når både kopien og nøkkelen er lagret og prøvd.
+
 En kopi på samme disk hjelper ikke hvis Mac-en blir borte eller ødelagt. Kopier derfor den nyeste filen til en ekstern disk etter hver sikkerhetskopi. Filen er allerede kryptert.
 
 1. Koble til disken. Åpne mappen `Teorem-sikkerhetskopier` i hjemmemappen.

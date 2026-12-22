@@ -22,8 +22,8 @@ indekser, rettigheter, RLS og Storage-regler. Filen har ingen rader fra produksj
 - Innloggingsrollen `teorem_publisher` er ikke med, fordi den har et passord. Den opprettes for hånd i et nytt miljø,
   se [publisering av innhold](content-publishing.md).
 
-> **Status:** Produksjon har ennå ikke registrert at grunnskjemaet er på plass. Ikke bruk `supabase db push` eller
-> `supabase migration up` mot produksjon før det er gjort. Registreringen er et eget steg som krever godkjenning.
+> **Status:** Grunnskjemaet ble registrert som kjørt i produksjon 22. desember 2026. Data, struktur og tilgangsregler var
+> uendret etterpå. Historikken ligger i `supabase_migrations.schema_migrations`, og appens roller har ingen tilgang til den.
 
 ## Lage en ny migrasjon
 
