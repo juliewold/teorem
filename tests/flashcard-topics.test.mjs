@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { activeTdt4120CardIds, tdt4120StudyInfo } from "../src/data/flashcards/tdt4120StudyPlan.ts";
+import { activeTdt4120CardIds, tdt4120StudyInfo } from "../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts";
 import { COURSE_LECTURES } from "../src/data/tdt4120-forelesninger/lectureIndex.ts";
 import { compareCurriculumOrder, withTopics } from "../src/services/study/flashcardTopics.ts";
 
@@ -50,7 +50,7 @@ test("the shared flashcard topic code imports no course data; the subject's load
   const source = readFileSync("src/services/study/flashcardTopics.ts", "utf8");
   assert.doesNotMatch(source, /from "[./]*data\//, "no course data import");
   const config = readFileSync("src/subjects/tdt4120/subject.ts", "utf8");
-  assert.match(config, /flashcardStudy: \(\) => import\("\.\.\/\.\.\/data\/flashcards\/tdt4120StudyPlan\.ts"\)\.then\(module => module\.tdt4120StudyInfo\)/);
+  assert.match(config, /flashcardStudy: \(\) => import\("\.\/flashcards\/tdt4120StudyPlan\.ts"\)\.then\(module => module\.tdt4120StudyInfo\)/);
 });
 
 test("the link migration only fills empty links and keeps every card in its lecture", () => {
