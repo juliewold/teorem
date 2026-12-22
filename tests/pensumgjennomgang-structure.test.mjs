@@ -5,14 +5,15 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { LECTURE_OUTLINES } from "../src/data/lectureOutlines.ts";
 
-const lessonsRoot = new URL("../src/data/curriculum/lessons/", import.meta.url);
+const subjectsRoot = new URL("../src/subjects/", import.meta.url);
 const dataRoot = new URL("../src/data/", import.meta.url);
 
-const lessonFiles = () => readdirSync(lessonsRoot, { withFileTypes: true })
-  .filter(entry => entry.isDirectory())
-  .flatMap(folder => readdirSync(new URL(`${folder.name}/`, lessonsRoot))
+// Each subject keeps its lessons in src/subjects/<id>/lessons/; subjects without lessons have no such folder.
+const lessonFiles = () => readdirSync(subjectsRoot, { withFileTypes: true })
+  .filter(entry => entry.isDirectory() && existsSync(new URL(`${entry.name}/lessons/`, subjectsRoot)))
+  .flatMap(folder => readdirSync(new URL(`${folder.name}/lessons/`, subjectsRoot))
     .filter(name => name.endsWith(".ts"))
-    .map(name => ({ subject: folder.name, unit: name.slice(0, -3), text: readFileSync(new URL(`${folder.name}/${name}`, lessonsRoot), "utf8") })));
+    .map(name => ({ subject: folder.name, unit: name.slice(0, -3), text: readFileSync(new URL(`${folder.name}/lessons/${name}`, subjectsRoot), "utf8") })));
 
 test("every lesson names its subject and unit after its folder and file", () => {
   const files = lessonFiles();

@@ -7,7 +7,7 @@ import { MathText } from "../../../components/common/MathText/MathText";
 import { matchesSearch, type CurriculumUnit, type WorkspaceConcept } from "../../../services/subjects/curriculumContent";
 import { CurriculumPage, CurriculumStatus, SearchField } from "./curriculumShared";
 import { conceptTypeLabels } from "./curriculumHelpers";
-import { loadSubjectLessons } from "../../../data/curriculum/lessons";
+import { loadSubjectLessons } from "../../../services/curriculum/lessons";
 
 type Filter = "all" | ConceptType;
 

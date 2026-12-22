@@ -1,8 +1,8 @@
 import { useContext, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, BookOpen, ExternalLink, Lightbulb, ScrollText } from "lucide-react";
-import type { Lesson, LessonBlock } from "../../../data/curriculum/lessons/types";
-import { RevealContext } from "../../../data/curriculum/lessons/reveal";
+import type { Lesson, LessonBlock } from "../../../components/lesson/types";
+import { RevealContext } from "../../../components/lesson/reveal";
 import { Latex, RichText } from "./curriculumShared";
 
 const boxes = {

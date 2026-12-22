@@ -1,4 +1,4 @@
-import { getCurriculumConfig } from "../../data/curriculum";
+import { getCurriculumConfig } from "../curriculum/config";
 import { getPdfsBySubject, type DatabasePdf } from "../media/pdfsService";
 import { lectureSequence, numberedLectureSequence } from "./curriculumContent";
 import { loadCurriculumWorkspace } from "./curriculumWorkspaceService";

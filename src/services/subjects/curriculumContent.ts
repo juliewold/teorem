@@ -1,5 +1,5 @@
 import type { Concept } from "../../data/concepts/types";
-import type { CurriculumConfig, CurriculumUnitConfig } from "../../data/curriculum/types";
+import type { CurriculumConfig, CurriculumUnitConfig } from "../curriculum/types";
 import type { DatabaseSubtopic, DatabaseTopic } from "./subjectStructureService";
 import type { NoteMetadata } from "../notes/notesService";
 import type { NoteSubtopicLink } from "../notes/noteSubtopicsService";

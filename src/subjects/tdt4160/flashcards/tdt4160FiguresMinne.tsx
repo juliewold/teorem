@@ -1,6 +1,6 @@
 // Minnefigurer for TDT4160-flashcards: SRAM- og DRAM-celle, minnehierarkiet, to-veis hurtigbuffer, TLB, UMA/NUMA og MSI.
 // Variant-formatet er beskrevet ved hver komponent. Svar som spørsmålet skal finne, er skjult med «?».
-import { Svg } from "../../../data/curriculum/lessons/figureKit";
+import { Svg } from "../../../components/lesson/figureKit";
 import { Boks, Kant, Linje, NOYTRAL, Rute, stil, Tekst, Tilstand } from "./tdt4160FigureKit";
 
 // ---------------------------------------------------------------------------

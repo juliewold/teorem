@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from "react";
-import type { LessonBlock } from "../../data/curriculum/lessons/types";
-import type { Point } from "../../data/curriculum/lessons/exampleGraphs";
+import type { LessonBlock } from "../lesson/types";
+import type { Point } from "../../data/exampleGraphs";
 import { AnimationCaption } from "./StablePreviewSize";
 
 // Shared drawing for the graph animations. Nodes and edges take their state from the frame that

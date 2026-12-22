@@ -4,7 +4,7 @@ import { Check, Copy, Info } from "lucide-react";
 import { useCurriculum } from "../../../components/subjects/CurriculumLayout/curriculumContext";
 import { MathText } from "../../../components/common/MathText/MathText";
 import { matchesSearch } from "../../../services/subjects/curriculumContent";
-import type { FormulaBookStatus } from "../../../data/curriculum/lessons/types";
+import type { FormulaBookStatus } from "../../../components/lesson/types";
 import { CurriculumPage, CurriculumStatus, Latex, NoteFormulaToggle, SearchField } from "./curriculumShared";
 import { unitLabel, useSubjectFormulas, type FormulaItem, type UnitFormulas } from "./curriculumHelpers";
 

@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import type { ConceptType } from "../../../data/concepts/types";
 import { loadNoteSources, type CurriculumWorkspace } from "../../../services/subjects/curriculumWorkspaceService";
 import { extractFormulas, notesForUnit, OTHER_UNIT_ID, type CurriculumUnit, type NoteSource } from "../../../services/subjects/curriculumContent";
-import { lessonFormulas, loadSubjectLessons } from "../../../data/curriculum/lessons";
-import type { FormulaBookStatus } from "../../../data/curriculum/lessons/types";
+import { lessonFormulas, loadSubjectLessons } from "../../../services/curriculum/lessons";
+import type { FormulaBookStatus } from "../../../components/lesson/types";
 
 export const conceptTypeLabels: Record<ConceptType, string> = {
   definition: "Definisjon", theorem: "Teorem", formula: "Formel", method: "Metode",

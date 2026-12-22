@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { AnimationViewProps } from ".";
-import { shortestPathEdges, shortestPathNodes, shortestPathPositions, traversalGraph, traversalPositions } from "../../data/curriculum/lessons/exampleGraphs";
+import { shortestPathEdges, shortestPathNodes, shortestPathPositions, traversalGraph, traversalPositions } from "../../data/exampleGraphs";
 import { AlgorithmLayout, GraphCanvas, type GraphEdge, type GraphNode } from "./graphCanvas";
 import { traceBfs } from "./bfs";
 import { StablePreviewSize } from "./StablePreviewSize";

@@ -9,7 +9,7 @@ import { CurriculumUnitPage } from "../src/pages/subjects/curriculum/CurriculumU
 import { FormulaCollectionPage } from "../src/pages/subjects/curriculum/FormulaCollectionPage";
 import { SymbolsPage } from "../src/pages/subjects/curriculum/SymbolsPage";
 import { ConceptGlossaryPage } from "../src/pages/subjects/curriculum/ConceptGlossaryPage";
-import { tdt4120Curriculum } from "../src/data/curriculum/tdt4120";
+import { tdt4120Curriculum } from "../src/subjects/tdt4120/curriculum";
 import {
   buildCurriculumUnits, currentNotesForUnit, declaredNumber, exercisesForUnit, extractFormulas, findSymbols, lectureNotesForUnit,
   lectureSequence, matchesSearch, notesForUnit, OTHER_UNIT_ID, type CurriculumTopic,
@@ -18,8 +18,8 @@ import { loadCurriculumWorkspace, loadNoteSources } from "../src/services/subjec
 import type { DatabasePdf } from "../src/services/media/pdfsService";
 import type { NoteMetadata } from "../src/services/notes/notesService";
 import katex from "katex";
-import { hasLesson, lessonFormulas, loadLesson } from "../src/data/curriculum/lessons";
-import type { LessonBlock } from "../src/data/curriculum/lessons/types";
+import { hasLesson, lessonFormulas, loadLesson } from "../src/services/curriculum/lessons";
+import type { LessonBlock } from "../src/components/lesson/types";
 import "../src/index.css";
 import "../src/styles/global.css";
 import "../src/styles/containers.css";

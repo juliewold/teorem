@@ -747,8 +747,8 @@ AI-generering og at ikke-administrator ikke får redigerings-/forslagskall.
 ## Temaside og pensumverktøy
 
 `/tests/curriculum-workspace.html` tester pensuminndelingen fra
-`src/data/curriculum/`, de kvalitetssikrede læringsnotatene i
-`src/data/curriculum/lessons/` (all LaTeX må kunne rendres, figurene står i
+`src/subjects/<fag>/curriculum.ts` og `src/services/curriculum/`, de kvalitetssikrede læringsnotatene i
+`src/subjects/<fag>/lessons/` (all LaTeX må kunne rendres, figurene står i
 avsnittene, navngitte formler går til formelsamlingen), formelsamling, symboler,
 begreper og koblinger til forelesningsnotater, øvinger og løsningsforslag.
 Supabase er simulert. Testene kontrollerer at temasider aldri viser rått

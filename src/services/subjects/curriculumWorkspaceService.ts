@@ -1,6 +1,6 @@
 import { supabase } from "../../lib/supabase";
-import { getCurriculumConfig } from "../../data/curriculum";
-import type { CurriculumConfig } from "../../data/curriculum/types";
+import { getCurriculumConfig } from "../curriculum/config";
+import type { CurriculumConfig } from "../curriculum/types";
 import type { Concept } from "../../data/concepts/types";
 import { getTopicsBySubject } from "./subjectStructureService";
 import { getNoteMetadataBySubject, type NoteMetadata } from "../notes/notesService";

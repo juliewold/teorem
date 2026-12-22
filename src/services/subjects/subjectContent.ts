@@ -1,5 +1,5 @@
 import { supabase } from "../../lib/supabase";
-import { getCurriculumConfig } from "../../data/curriculum";
+import { getCurriculumConfig } from "../curriculum/config";
 
 import { subjectConfig } from "./subjectConfig";
 

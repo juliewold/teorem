@@ -68,6 +68,6 @@ Disse må løses i temasidene, ikke bare i kartleggingen.
 - [x] Pensumavgrensning, emnematrise og øvinger kartlagt (dette dokumentet).
 - [x] Alle 11 Supabase-topics identifisert og koblet til pensumpunkter. Ingen pensumpunkter mangler, bortsett fra gapene over.
 - [ ] Formelbokkartlegging (39 sider, med sidetall). Ikke gjort.
-- [ ] Temasidene 1–11: ingen er fylt ennå (ingen `src/data/curriculum/lessons/tma4240/`-filer).
+- [ ] Temasidene 1–11: ingen er fylt ennå (ingen `src/subjects/tma4240/lessons/`-filer).
 - [ ] Tidligere eksamener (aug 2026, des 2025 m.fl.) analysert og koblet til tema. Ikke gjort.
 - [ ] STACK 1–13 og innleveringer 1–6 gjennomgått i detalj. Kun kartlagt til øving/uke.
