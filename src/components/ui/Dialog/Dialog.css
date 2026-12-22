@@ -1,0 +1,68 @@
+.ui-dialog {
+  box-sizing: border-box;
+  width: calc(100% - 32px);
+  max-width: 460px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 24px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--app-border-strong);
+  border-radius: 20px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  box-shadow: 0 24px 70px rgb(31 22 40 / 24%);
+}
+.ui-dialog.is-medium {
+  max-width: 580px;
+}
+.ui-dialog.is-large {
+  max-width: 1050px;
+}
+.ui-dialog:focus {
+  outline: none;
+}
+.ui-dialog::backdrop {
+  background: rgb(26 20 31 / 45%);
+  backdrop-filter: blur(4px);
+}
+.ui-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.ui-dialog-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.ui-dialog-label {
+  margin: 0 0 4px;
+  color: var(--app-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ui-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+@media (max-width: 600px) {
+  .ui-dialog {
+    padding: 20px;
+  }
+  .ui-dialog-header {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 480px) {
+  .ui-dialog-actions {
+    flex-direction: column-reverse;
+  }
+}

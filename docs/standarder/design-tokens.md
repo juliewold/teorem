@@ -30,6 +30,7 @@ kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendr
 | Tekst og dempet tekst | `--app-text`, `--app-muted` |
 | Linjer og kontroller | `--app-border`, `--app-control-border` |
 | Aksent | `--app-accent` |
+| Fylt knapp og sletteknapp | `--app-action`, `--app-danger-action` med `-hover`, og `--app-on-action` til teksten |
 | Feil, suksess, advarsel | `--app-danger-*`, `--app-success-*`, `--app-warning-*` med `text` og `surface` |
 
 Variantene (`--app-accent-bright`, `--app-muted-neutral` og lignende) bevarer nyanser som allerede er mye brukt. Ny kode
@@ -85,6 +86,29 @@ posisjon som beregnes i nettleseren. Statisk layout i React skrives som klasser 
 
 All LaTeX går gjennom `components/common/MathText/texToHtml`. Ikke kall `katex` direkte andre steder, bortsett fra i
 formeldialogen, som trenger feilmeldingen. `tests/text-rendering.test.mjs` låser formatene og HTML-en de gir.
+
+## Komponenter
+
+Felles komponenter ligger i `src/components/ui/`. Bruk dem i stedet for å lage en ny knapp, dialog eller feilboks.
+
+| Komponent | Bruk |
+| --- | --- |
+| `Button` | `primary` (hovedhandling), `secondary`, `quiet` (avbryt), `danger` (bekrefter sletting), `dangerSoft` (åpner bekreftelsen). `size="small"` i lister og verktøylinjer. |
+| `buttonClass()` | Samme utseende på lenker: `<Link className={buttonClass("primary")}>` |
+| `IconButton` | Knapp med bare et ikon. `label` er påkrevd og leses opp. |
+| `Dialog`, `DialogActions` | Alle dialoger. Vis den bare mens den er åpen. `busy` hindrer lukking under lagring. Uten `onClose` må brukeren velge. |
+| `Field` | Ledetekst rundt ett inndatafelt, med valgfri `hint`. Klassen `ui-form` gir avstand mellom felt. |
+| `Choice`, `ChoiceGroup` | Rektangulære valg: radioknapper med `name`, ellers avkryssing. |
+| `Alert` | Melding om feil, suksess eller advarsel. Feil leses opp med en gang. |
+
+- `Dialog` bruker nettleserens `<dialog>`: fokus holdes inne, Escape og klikk utenfor lukker, og fokus går tilbake til knappen.
+  Merk feltet som skal ha fokus først, med `data-autofocus`. Åpnes dialogen fra en meny som forsvinner, flyttes fokus til
+  menyknappen først.
+- Hovedhandlingen står sist i `DialogActions`. På mobil ligger den øverst.
+- Egne klasser på en felles komponent brukes til plassering, ikke til ny farge, høyde eller avrunding.
+- En ny felles komponent krever minst tre reelle bruk.
+
+`tests/ui-components.test.mjs` sjekker HTML-en og at dialoger bruker den felles komponenten.
 
 ## Kontroll ved endring
 

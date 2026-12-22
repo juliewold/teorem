@@ -33,6 +33,13 @@
   --app-accent-medium: #7b4dd6;
   --app-accent-strong: #6d28d9;
 
+  /* Filled buttons: the same in both themes, with white text (contrast at least 5.7) */
+  --app-action: #7c3aed;
+  --app-action-hover: #6d28d9;
+  --app-on-action: #fff;
+  --app-danger-action: #b42318;
+  --app-danger-action-hover: #922018;
+
   /* Status */
   --app-danger-text: #b42318;
   --app-danger-surface: #fff0f0;

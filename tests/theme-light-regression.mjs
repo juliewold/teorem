@@ -12,7 +12,8 @@ const [, light] = tokens.match(/:root \{([^}]*)\}/);
 const [, dark] = tokens.match(/:root\[data-theme="dark"\] \{([^}]*)\}/);
 const values = block => Object.fromEntries([...block.matchAll(/(--[\w-]+): ([^;]+);/g)].map(([, name, value]) => [name, value]));
 const lightValues = values(light), darkValues = values(dark);
-for (const name of Object.keys(lightValues)) if (/^#|^rgb/.test(lightValues[name]) && !name.startsWith('--app-on-')) assert.ok(name in darkValues, `${name} has no dark value`);
+// Filled buttons (--app-action and the like) are the same in both themes on purpose.
+for (const name of Object.keys(lightValues)) if (/^#|^rgb/.test(lightValues[name]) && !/action/.test(name)) assert.ok(name in darkValues, `${name} has no dark value`);
 
 function effectiveLight(file) {
   let css = withoutComments(readFileSync(file, 'utf8'));

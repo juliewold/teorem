@@ -60,71 +60,11 @@
 }
 
 .note-menu-dropdown .note-menu-delete-option {
-  color: #c62828;
+  color: var(--app-danger-text);
 }
 
 .note-menu-dropdown .note-menu-delete-option:hover {
   background: var(--theme-surface-raised, #fff1f1);
-}
-
-.note-modal-overlay {
-  position: fixed;
-  inset: 0;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 20px;
-
-  background: rgb(0 0 0 / 35%);
-
-  z-index: 1000;
-}
-
-.note-modal {
-  width: min(440px, calc(100vw - 40px));
-  box-sizing: border-box;
-
-  padding: 24px;
-
-  border-radius: 18px;
-  background: var(--app-surface);
-
-  box-shadow: 0 20px 60px rgb(0 0 0 / 20%);
-}
-
-.note-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.note-modal-header h2 {
-  margin: 0;
-  font-size: 1.35rem;
-}
-
-.note-modal-close-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 36px;
-  height: 36px;
-
-  border: none;
-  border-radius: 10px;
-
-  background: transparent;
-  cursor: pointer;
-}
-
-.note-modal-close-button:hover {
-  background: var(--theme-surface-raised, #f2f2f2);
 }
 
 .note-modal-message {
@@ -163,89 +103,9 @@
   height: 18px;
 }
 
-.note-rename-label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  font-weight: 600;
-}
-
-.note-rename-label input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 12px 14px;
-
-  border: 1px solid var(--theme-border, #d8d8d8);
-  border-radius: 10px;
-
-  font: inherit;
-  font-weight: 400;
-}
-
-.note-rename-label input:focus {
-  border-color: #555;
-  outline: none;
-}
-
 .note-delete-warning {
   margin: 10px 0 0;
 
-  color: #c62828;
+  color: var(--app-danger-text);
   font-size: 0.9rem;
-}
-
-.note-modal-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 10px;
-
-  margin-top: 24px;
-}
-
-.note-modal-cancel-button,
-.note-modal-submit-button,
-.note-modal-delete-button {
-  padding: 10px 18px;
-
-  border: none;
-  border-radius: 10px;
-
-  font: inherit;
-  cursor: pointer;
-}
-
-.note-modal-cancel-button {
-  background: var(--theme-surface-raised, #eeeeee);
-}
-
-.note-modal-submit-button {
-  background: #222222;
-  color: white;
-}
-
-.note-modal-delete-button {
-  background: #c62828;
-  color: white;
-}
-
-.note-modal-submit-button:disabled,
-.note-modal-delete-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-@media (max-width: 500px) {
-  .note-modal-overlay {
-    padding: 16px;
-  }
-
-  .note-modal {
-    width: 100%;
-    padding: 20px;
-  }
-
-  .note-modal-actions {
-    flex-wrap: wrap;
-  }
 }

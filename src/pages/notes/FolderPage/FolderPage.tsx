@@ -47,6 +47,10 @@ import {
 import { FolderNoteCard } from "../../../components/notes/FolderNoteCard/FolderNoteCard";
 import { FolderCard } from "../../../components/notes/FolderCard/FolderCard";
 import { FolderProgressSummary } from "../../../components/notes/FolderProgressSummary/FolderProgressSummary";
+import { Alert } from "../../../components/ui/Alert/Alert";
+import { Button } from "../../../components/ui/Button/Button";
+import { Dialog, DialogActions } from "../../../components/ui/Dialog/Dialog";
+import { Field } from "../../../components/ui/Field/Field";
 import { FolderNameModal } from "../../../components/notes/FolderCard/FolderNameModal";
 import { FolderBreadcrumbs } from "../../../components/notes/FolderBreadcrumbs/FolderBreadcrumbs";
 
@@ -457,7 +461,6 @@ export const FolderPage = () => {
 
       {canEditCourseContent && isCreateSubfolderModalOpen && (
         <FolderNameModal
-          idPrefix={`create-subfolder-page-${folder.id}`}
           label="Ny undermappe"
           title={`Opprett i ${folder.name}`}
           fieldLabel="Mappenavn"
@@ -476,28 +479,12 @@ export const FolderPage = () => {
       )}
 
       {canEditCourseContent && isCreateNoteModalOpen && (
-        <div
-          className="folder-modal-backdrop"
-          onMouseDown={closeCreateNoteModal}
-        >
-          <section
-            className="folder-modal"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <div className="folder-modal-header">
-              <div>
-                <p className="folder-modal-label">Nytt notat</p>
-
-                <h2>Opprett notat</h2>
-              </div>
-            </div>
-
-            <div className="folder-modal-form">
-              <label htmlFor="new-note-title">Notattittel</label>
-
+        <Dialog label="Nytt notat" title="Opprett notat" busy={isCreatingNote} onClose={closeCreateNoteModal}>
+          <div className="ui-form">
+            <Field label="Notattittel">
               <input
-                id="new-note-title"
                 type="text"
+                data-autofocus
                 value={newNoteTitle}
                 onChange={(event) => {
                   setNewNoteTitle(event.target.value);
@@ -507,13 +494,14 @@ export const FolderPage = () => {
                   }
                 }}
                 disabled={isCreatingNote}
-                autoFocus
               />
+            </Field>
 
-              <label htmlFor="new-note-subtopic">Undertema</label>
-
+            <Field
+              label="Undertema"
+              hint={folder.topicId && subtopics.length === 0 ? "Dette temaet har ingen undertemaer ennå." : undefined}
+            >
               <select
-                id="new-note-subtopic"
                 value={selectedSubtopicId}
                 onChange={(event) => {
                   setSelectedSubtopicId(event.target.value);
@@ -532,39 +520,18 @@ export const FolderPage = () => {
                   </option>
                 ))}
               </select>
+            </Field>
 
-              {folder.topicId && subtopics.length === 0 && (
-                <p className="folder-modal-error">
-                  Dette temaet har ingen undertemaer ennå.
-                </p>
-              )}
+            {noteModalError && <Alert>{noteModalError}</Alert>}
 
-              {noteModalError && (
-                <p className="folder-modal-error">{noteModalError}</p>
-              )}
-
-              <div className="folder-modal-actions">
-                <button
-                  type="button"
-                  className="folder-modal-cancel-button"
-                  onClick={closeCreateNoteModal}
-                  disabled={isCreatingNote}
-                >
-                  Avbryt
-                </button>
-
-                <button
-                  type="button"
-                  className="folder-modal-submit-button"
-                  onClick={handleCreateNote}
-                  disabled={isCreatingNote}
-                >
-                  {isCreatingNote ? "Oppretter..." : "Opprett notat"}
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
+            <DialogActions>
+              <Button variant="quiet" onClick={closeCreateNoteModal} disabled={isCreatingNote}>Avbryt</Button>
+              <Button onClick={handleCreateNote} disabled={isCreatingNote}>
+                {isCreatingNote ? "Oppretter..." : "Opprett notat"}
+              </Button>
+            </DialogActions>
+          </div>
+        </Dialog>
       )}
     </main>
   );

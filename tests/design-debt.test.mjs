@@ -6,9 +6,9 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 1600,
-  nonStandardBreakpoints: 111,
-  importantRules: 56,
+  hexColours: 1497,
+  nonStandardBreakpoints: 108,
+  importantRules: 45,
   uncheckedFiles: 130,
   pageStylesUsedElsewhere: 7,
   componentsImportingPages: 4,

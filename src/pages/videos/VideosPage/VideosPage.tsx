@@ -1,5 +1,7 @@
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
 import { useRememberLearning } from "../../../hooks/useRecentLearning";
+import { Button } from "../../../components/ui/Button/Button";
+import { Dialog, DialogActions } from "../../../components/ui/Dialog/Dialog";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import "./VideosPage.css";
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
@@ -175,39 +177,19 @@ export const VideosPage = () => {
   return (
     <main className="page-container">
       {youtubeChoice === null && (
-        <div className="consent-overlay">
-          <div
-            className="consent-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="youtube-consent-title"
-          >
+        <Dialog title="Vise YouTube-videoer?" header="none" className="consent-dialog">
             <img src={cookieImage} alt="" className="consent-icon" width={72} height={72} />
-            <h2 id="youtube-consent-title">Vise YouTube-videoer?</h2>
+            <h2>Vise YouTube-videoer?</h2>
             <p>
               Videoene på denne siden ligger på YouTube. Hvis du spiller dem av her, setter YouTube informasjonskapsler i
               nettleseren din og får IP-adressen din.
             </p>
             <p>Valget lagres i nettleseren din til du endrer det under Innstillinger.</p>
-            <div className="consent-actions">
-              <button
-                type="button"
-                className="consent-decline"
-                onClick={() => decideYoutube("declined")}
-              >
-                Nei, ikke vis
-              </button>
-              <button
-                type="button"
-                className="consent-accept"
-                autoFocus
-                onClick={() => decideYoutube("granted")}
-              >
-                Ja, vis videoene
-              </button>
-            </div>
-          </div>
-        </div>
+            <DialogActions>
+              <Button variant="quiet" onClick={() => decideYoutube("declined")}>Nei, ikke vis</Button>
+              <Button data-autofocus onClick={() => decideYoutube("granted")}>Ja, vis videoene</Button>
+            </DialogActions>
+        </Dialog>
       )}
 
       <SubjectPageHeader subjectId={subjectId} title="Videoer" />
