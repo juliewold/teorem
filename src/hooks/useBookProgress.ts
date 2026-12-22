@@ -1,59 +1,28 @@
-import { useContext, useEffect, useState } from "react";
+import { useCallback, useContext } from "react";
 import { AuthContext } from "../context/AuthContext/AuthContext";
-import {
-  getBookProgress,
-  saveBookProgress,
-} from "../services/progress/bookProgressService";
+import { getBookProgress, saveBookPage } from "../services/progress/bookProgressService";
+import { useSavedData } from "./useSavedData";
+
+const NO_PAGES: number[] = [];
 
 export function useBookProgress(bookId: string) {
   const { user } = useContext(AuthContext);
-
-  const [checkedPages, setCheckedPages] = useState<number[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const loadBookProgress = async () => {
-      if (!user) {
-        setCheckedPages([]);
-        setIsLoading(false);
-        return;
-      }
-
-      try {
-        const pages = await getBookProgress(user.id, bookId);
-        setCheckedPages(pages);
-      } catch (error) {
-        console.error("Kunne ikke hente bokfremdrift:", error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    loadBookProgress();
-  }, [user, bookId]);
+  const userId = user?.id;
+  const load = useCallback(() => getBookProgress(userId ?? "", bookId), [userId, bookId]);
+  const { status, value, reload, save, saveFailed } = useSavedData(userId && bookId ? `${userId}|${bookId}` : null, load);
+  const checkedPages = value ?? NO_PAGES;
 
   const togglePage = async (page: number) => {
-    if (!user) {
-      return;
-    }
-
-    const updatedPages = checkedPages.includes(page)
-      ? checkedPages.filter((p) => p !== page)
-      : [...checkedPages, page];
-
-    setCheckedPages(updatedPages);
-
-    try {
-      await saveBookProgress(user.id, bookId, updatedPages);
-    } catch (error) {
-      console.error("Kunne ikke lagre bokfremdrift:", error);
-      setCheckedPages(checkedPages);
-    }
+    if (!userId) return;
+    const isRead = checkedPages.includes(page);
+    await save({
+      field: String(page),
+      value: !isRead,
+      previous: isRead,
+      apply: (pages, read) => read ? [...pages.filter(item => item !== page), page] : pages.filter(item => item !== page),
+      save: read => saveBookPage(userId, bookId, page, read),
+    });
   };
 
-  return {
-    checkedPages,
-    togglePage,
-    isLoading,
-  };
+  return { checkedPages, togglePage, isLoading: status === "loading", loadFailed: status === "error", reload, saveFailed };
 }

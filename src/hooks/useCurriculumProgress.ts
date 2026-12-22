@@ -1,48 +1,41 @@
-import { useCallback, useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useState } from "react";
 import { AuthContext } from "../context/AuthContext/AuthContext";
 import { getCompletedSyllabusTopics, saveSyllabusTopic } from "../services/progress/progressService";
+import { useSavedData } from "./useSavedData";
+
+const NONE: ReadonlySet<string> = new Set();
 
 /** "Gjennomgått" per pensum unit, stored with the existing syllabus progress type. */
 export const useCurriculumProgress = (subjectId: string) => {
   const { user } = useContext(AuthContext);
   const userId = user?.id;
-  const [completed, setCompleted] = useState<Set<string>>(new Set());
-  const [errorMessage, setErrorMessage] = useState("");
-  const [pending, setPending] = useState<Set<string>>(new Set());
+  const load = useCallback(
+    async (): Promise<ReadonlySet<string>> => new Set(await getCompletedSyllabusTopics(userId ?? "", subjectId)),
+    [userId, subjectId],
+  );
+  const { status, value, save, saveFailed } = useSavedData(userId ? `${userId}|${subjectId}` : null, load);
+  const completed = value ?? NONE;
+  const [pending, setPending] = useState<ReadonlySet<string>>(NONE);
 
-  useEffect(() => {
-    let cancelled = false;
-    if (!userId) return;
-    getCompletedSyllabusTopics(userId, subjectId)
-      .then(ids => { if (!cancelled) setCompleted(new Set(ids)); })
-      .catch(error => {
-        console.error("Kunne ikke hente pensumfremdrift:", error);
-        if (!cancelled) setErrorMessage("Kunne ikke hente hva du har gjennomgått.");
-      });
-    return () => { cancelled = true; };
-  }, [userId, subjectId]);
-
-  const toggle = useCallback(async (unitId: string) => {
-    if (!userId) return;
-    const next = !completed.has(unitId);
-    const update = (done: boolean) => setCompleted(current => {
-      const copy = new Set(current);
-      if (done) copy.add(unitId); else copy.delete(unitId);
-      return copy;
-    });
-    update(next);
+  const toggle = async (unitId: string) => {
+    if (!userId || status !== "ready") return;
+    const done = completed.has(unitId);
     setPending(current => new Set(current).add(unitId));
-    setErrorMessage("");
-    try {
-      await saveSyllabusTopic(userId, subjectId, unitId, next);
-    } catch (error) {
-      console.error("Kunne ikke lagre pensumfremdrift:", error);
-      update(!next);
-      setErrorMessage("Kunne ikke lagre endringen. Prøv igjen.");
-    } finally {
-      setPending(current => { const copy = new Set(current); copy.delete(unitId); return copy; });
-    }
-  }, [completed, subjectId, userId]);
+    await save({
+      field: unitId,
+      value: !done,
+      previous: done,
+      apply: (units, reviewed) => {
+        const next = new Set(units);
+        if (reviewed) next.add(unitId); else next.delete(unitId);
+        return next;
+      },
+      save: reviewed => saveSyllabusTopic(userId, subjectId, unitId, reviewed),
+    });
+    setPending(current => { const next = new Set(current); next.delete(unitId); return next; });
+  };
 
-  return { completed: userId ? completed : new Set<string>(), pending, toggle, errorMessage, canSave: Boolean(userId) };
+  const errorMessage = status === "error" ? "Kunne ikke hente hva du har gjennomgått. Last inn siden på nytt for å prøve igjen."
+    : saveFailed ? "Kunne ikke lagre endringen. Prøv igjen." : "";
+  return { completed, pending, toggle, errorMessage, canSave: Boolean(userId), isReady: status === "ready", isKnown: status === "ready" || status === "idle" };
 };
