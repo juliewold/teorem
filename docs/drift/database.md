@@ -58,18 +58,6 @@ check (
 The columns are nullable so existing concept suggestions remain valid.
 
 
-## Subject structure completion
-
-`database/history/migrations/20261012_complete_subject_structure.sql` added the SECURITY INVOKER
-function `complete_subject_structure`. It saves a plan of topics, subtopics and
-note placements in one transaction. The application no longer calls it: topics
-and subtopics are managed by hand on the admin page. The function stays in the
-database until a separate migration removes it. It runs under the caller's
-rights, so it cannot bypass RLS or the course content write lock.
-
-`database/history/tests/subject-structure.sql` validates the function against a disposable local
-PostgreSQL database.
-
 ## Flashcard source notes
 
 Apply `database/history/migrations/20261012_flashcard_source_note.sql` in Supabase before deploying
@@ -184,7 +172,7 @@ psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f database/history/tests/note-sub
 and `PUBLIC` on trigger functions (`handle_new_user`, `protect_profile_admin_role`,
 `guard_concept_review_delete`, `validate_exam_task_note`,
 `validate_note_folder_parent`, `append_note_order`) and on the admin RPCs
-(`delete_note_folder`, `reorder_notes`, `reorder_note_folders`,
+(`delete_note_folder`, `reorder_notes`, `reorder_note_folders`, and the since removed
 `complete_subject_structure`). Signed-in users keep EXECUTE on the admin RPCs; the
 function bodies still check the admin role. `username_available(text)` stays
 callable by `anon` because the registration page calls it before sign-in.
@@ -447,7 +435,7 @@ Regelen for en fil:
 | Forelesningsnotat (`pdfs.file_path`) | `pdfs.subject_id` | Faget publisert og funksjonen `pdfs` publisert |
 | Eksamensfil, løsning og iPad-løsning (`exams.*_file_path`) | `exams.subject_id` | Faget publisert og funksjonen `exams` publisert |
 | Flashcard-bilde (`flashcards.question_image_path`, `answer_image_path`) | `flashcards.subject_id` | Faget publisert og funksjonen `flashcards` publisert |
-| Bilde i notat (referert i `notes.content` eller `notes.content_json`) | `notes.subject_id` | Faget publisert (notatbilder følger faget, fordi notattekst vises på flere sider) |
+| Bilde i notat (referert i `notes.content` eller `notes.content_json`) | `notes.subject_id` | Faget publisert og funksjonen `notes` publisert. Oppslaget bruker indeksen `notes_image_paths_idx` |
 | Fil uten referanse | ingen | Bare administrator |
 
 Bilder som ingen rad refererer til (for eksempel slettede notater) kan bare leses av administrator. Preflight-skriptet viser disse som «orphan».
@@ -496,7 +484,8 @@ flashcards, PDF-rader, videoer, bøker og studieplaner for alle fag, også upubl
 
 | Tabell | Krav for elev |
 | --- | --- |
-| `notes`, `note_folders`, `upcoming_exams`, `concept_suggestions` (via `notes`) | Faget publisert |
+| `notes`, `note_folders`, `concept_suggestions` (via `notes`) | Faget publisert og funksjonen `notes` publisert. Gjelder også notatene som åpnes fra eksamensoppgaver |
+| `upcoming_exams` | Faget publisert |
 | `exams`, `exam_task_notes` (via `exams`) | Faget publisert og funksjonen `exams` publisert |
 | `exam_sets` (eksamensbanken) | Faget publisert og funksjonen `exam_bank` publisert |
 | `pdfs` | Faget publisert og funksjonen `pdfs` publisert |
