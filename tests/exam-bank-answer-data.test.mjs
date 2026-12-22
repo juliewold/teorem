@@ -5,7 +5,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test } from "node:test";
 
-const dir = "src/data/tdt4120-forelesninger/eksamen";
+const dir = "src/subjects/tdt4120/exams";
 const files = (await readdir(dir)).filter((name) => /\.tsx?$/.test(name)).map((name) => join(dir, name));
 
 test("exam bank card files carry no correct-option flags", async () => {
@@ -24,19 +24,19 @@ test("exam bank card files carry no solution fields", async () => {
 });
 
 test("the client grades and loads solutions only through the server functions", async () => {
-  const components = await readFile("src/data/tdt4120-forelesninger/shared/felles-eksamen.tsx", "utf8");
+  const components = await readFile("src/subjects/tdt4120/exams/felles-eksamen.tsx", "utf8");
   assert.doesNotMatch(components, /\.ok\b/);
   assert.match(components, /checkBankAnswer/);
   assert.match(components, /BankSolution/);
 });
 
 test("solutions are not cached in the client, so the server lock applies to every view", async () => {
-  const server = await readFile("src/data/tdt4120-forelesninger/eksamen/examBankServer.ts", "utf8");
+  const server = await readFile("src/services/exams/examBank/examBankServer.ts", "utf8");
   assert.doesNotMatch(server, /new Map\b/, "examBankServer keeps a client-side cache");
 });
 
 test("exam card state is keyed by card and signed-in user", async () => {
-  const components = await readFile("src/data/tdt4120-forelesninger/shared/felles-eksamen.tsx", "utf8");
+  const components = await readFile("src/subjects/tdt4120/exams/felles-eksamen.tsx", "utf8");
   assert.match(components, /useExamCardKey\(props\.card\)/);
   assert.match(components, /key=\{key\}/);
 });

@@ -22,7 +22,7 @@ export default defineConfig([
   {
     // Migrated TDT4120 lecture material (see docs/fag/tdt4120-forelesninger.md). Generated from the original
     // artifact: it is not yet typed or split, and its exports are not React Refresh boundaries.
-    files: ['src/data/tdt4120-forelesninger/**/*.{ts,tsx}'],
+    files: ['src/data/tdt4120-forelesninger/**/*.{ts,tsx}', 'src/subjects/tdt4120/exams/**/*.{ts,tsx}'],
     rules: {
       'react-refresh/only-export-components': 'off',
       '@typescript-eslint/ban-ts-comment': 'off',
