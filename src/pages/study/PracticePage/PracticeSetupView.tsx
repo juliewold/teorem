@@ -4,7 +4,7 @@ import type { StoredActivePracticeSession } from "../../../services/practice/pra
 import type { PracticeSelectionMode } from "../../../services/practice/practiceQuestionSelection";
 import type { SetStateAction } from "react";
 import type { QuestionType, Difficulty, QuestionAmount } from "./practiceTypes";
-import type { PracticeQuestion } from "../../../data/practiceQuestions";
+import type { PracticeQuestion } from "../../../subjects/practiceQuestions";
 import type { PracticeTopicStatistic } from "../../../services/practice/practiceStatistics";
 import type { TopicMasteryStatistics } from "../../../services/practice/practiceQuestionProgress";
 
