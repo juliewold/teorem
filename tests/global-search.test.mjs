@@ -103,21 +103,19 @@ test('content search, Norwegian normalization, ranking, snippets and result limi
   assert.equal(searchGlobalItems(Array.from({ length: 20 }, (_, i) => item(String(i), 'søkeord', '', '')), 'søkeord').length, 12);
 });
 
-test('AI content changes invalidate search only after a successful save', async () => {
-  const { updateNoteConceptLinks } = await import('../src/services/notes/notesService.ts');
+test('content changes invalidate search only after a successful save', async () => {
+  const { updateNote } = await import('../src/services/notes/notesService.ts');
   const previousWindow = globalThis.window;
   globalThis.window = new EventTarget();
   let changes = 0;
   globalThis.window.addEventListener('studienotater:notes-changed', () => changes++);
-  const note = { id: 'n', content: 'before', contentJson: null };
+  const save = () => updateNote('n', { title: 'T', description: '', content: 'after', contentJson: null });
   try {
-    calls = []; response = { data: { id: 'n' }, error: null };
-    await updateNoteConceptLinks(note, 'after', null);
+    calls = []; response = { data: { id: 'n', subject_id: 's', title: 'T', content: 'after', sort_order: 0 }, error: null };
+    await save();
     assert.equal(changes, 1);
-    response = { data: null, error: null };
-    await assert.rejects(updateNoteConceptLinks(note, 'after', null), /Notatet ble endret/);
     response = { data: null, error: new Error('offline') };
-    await assert.rejects(updateNoteConceptLinks(note, 'after', null), /offline/);
+    await assert.rejects(save(), /offline/);
     assert.equal(changes, 1);
   } finally { globalThis.window = previousWindow; }
 });

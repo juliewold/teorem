@@ -148,10 +148,7 @@ test('real CRUD events refresh structural changes but autosave and AI content do
     await service.updateNote('a', { ...input, title: 'Renamed' });
     assert.equal(store.getSnapshot().notes[0].title, 'Renamed');
     assert.equal(loads, 1);
-    response = { data: { id: 'a' }, error: null };
-    await service.updateNoteConceptLinks({ id: 'a', content: 'old', contentJson: null }, 'new', null);
-    assert.equal(loads, 1);
-    assert.equal(searchInvalidations, 3);
+    assert.equal(searchInvalidations, 2);
     globalThis.__metadataTestClient.rpc = (...args) => { calls.push(['rpc', ...args]); return query; };
     for (const mutate of [
       () => service.createNote({ subjectId: 's', slug: 'a', ...input }),

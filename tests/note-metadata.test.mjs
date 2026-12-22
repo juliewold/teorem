@@ -54,7 +54,6 @@ for (const [name, args, filter] of [
 }
 for (const [name, args, single] of [
   ['getAllNotes', [], false], ['getNotesBySubject', ['s'], false],
-  ['getNotesByFolder', ['s', 'f'], false], ['getNotesWithoutFolder', ['s'], false],
   ['getNoteById', ['b'], true], ['getNoteBySlug', ['s', 'slug'], true],
 ]) {
   test(`${name}: existing full-content contract preserved`, async () => {

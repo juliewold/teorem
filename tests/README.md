@@ -8,7 +8,7 @@ Kjør alltid med Node 22 og `npm ci` først.
 
 | Kommando | Hva den kontrollerer | I CI |
 | --- | --- | --- |
-| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (90 filer, 945 tester) | Ja |
+| `npm test` | Alle `tests/*.test.mjs` med Node-testrunneren (89 filer, 935 tester) | Ja |
 | `npm run lint` | ESLint over prosjektet | Ja |
 | `node tests/theme-light-regression.mjs` | Lysetema: CSS-filene mot `tests/theme-light-baseline.json` | Ja |
 | `npx tsc -b` | TypeScript-typer | Ja |
@@ -36,12 +36,13 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 | Notater: redigering, mapper, rekkefølge, import | `note-*.test.mjs`, `note-folder-*.test.mjs` | `note-order.html`, `note-import.html`, `note-admin.html`, `folder-order.html`, `notes-sidebar.html` |
 | Flashcards | `flashcard-*.test.mjs`, `runtime-flashcards.test.mjs`, `theory-flashcards.test.mjs` | `flashcard-drill-rating.html`, `flashcard-summary.html` |
 | Felles tjenester: fremdriftsnøkler, profil og filopplasting | `shared-services.test.mjs` | — |
+| Lange lister og telling | `paging.test.mjs`, `flashcard-count.test.mjs` | — |
 | Fremdrift: lasting, lagring, feil, fag- og brukerbytte | `progress-safety.test.mjs`, `practice-saving.test.mjs` | — |
 | Øving | `practice-*.test.mjs`, `runtime-answer-grading.test.mjs` | — |
 | Eksamen | `exam-*.test.mjs` | — |
 | TDT4160 (forelesninger, ekstraforelesninger, eksamen) | `tdt4160-*.test.mjs` | — |
 | Forelesninger og algoritmebank | `lecture-*.test.mjs`, `algorithm-bank.test.mjs` | — |
-| Fag, navigasjon og forside | `subject-*.test.mjs`, `unknown-routes.test.mjs`, `home-egress.test.mjs`, `global-search.test.mjs` | `subject-structure.html` |
+| Fag, navigasjon og forside | `subject-*.test.mjs`, `unknown-routes.test.mjs`, `global-search.test.mjs` | `subject-structure.html` |
 | Innhold og publisering | `content-publishing.test.mjs`, `course-content-*.test.mjs`, `topic-introduction-*.test.mjs`, `pensumgjennomgang-structure.test.mjs` | `topic-learning.html`, `curriculum-workspace.html` |
 | Innlogging, konto og lagring | `auth-messages.test.mjs`, `google-sign-in-*.test.mjs`, `oauth-error-redirect.test.mjs`, `register-validation.test.mjs`, `account-*.test.mjs` | `account-deletion.html`, `private-storage.html` |
 | Tilgang i databasen | `tests/security/` (SQL og Python) | — |
@@ -50,22 +51,6 @@ Ny ren logikk får en `*.test.mjs`-fil med områdets navn først. En manuell vis
 ## Manuelle kontroller og notater
 
 Resten av dokumentet er notater fra hver funksjon: hva som er testet, hvordan den manuelle kontrollen gjøres, og hva som gjenstår. Seksjonene er ikke sortert etter område. Bruk oversikten over for å finne riktig område.
-
-## Begrepskoblinger og AI-struktur (manuell kontroll)
-
-
-Start `npm run dev` og åpne `/tests/callout-concept-linking.html`
-på adressen Vite oppgir. Siden kjører mot den faktiske TypeScript-tjenesten med
-nettleserens DOMParser og viser antall beståtte tester. Ingen database eller
-AI-tjeneste kalles. Testfilen er ikke inngangspunkt i produksjonsbygget.
-
-Dekker feil plassering av ID-er, gjentatte begreper, eksisterende manuelle
-koblinger, begrepsnavn, ordgrenser, tvetydige navn, nøstede bokser, manglende JSON,
-usamsvar mellom HTML og JSON, uendret originaldata og gjentatt kjøring.
-
-Lagring via Supabase og hele AI-flyten krever separat integrasjonstest med
-passende testdata. Den automatiske koblingen lar notatet være uendret når
-HTML og JSON ikke kan sammenlignes sikkert.
 
 ## Generering og feiltilstander
 
@@ -341,7 +326,7 @@ No new Supabase migration is required beyond the existing completion RPC.
 
 ## Persistent note order
 
-- `/tests/note-order-unit.html`: six automated service tests cover
+- `/tests/note-order-unit.html`: five automated service tests cover
   stored positions, cross-folder Previous/Next sequence, unfiled last, orphan
   fallback, scoped RPC payloads and failed-save notifications.
 - `/tests/note-order.html`: full App mock fixture, order retained in
@@ -569,7 +554,7 @@ sidepanel og forrige/neste skal følge samme oppdaterte rekkefølge.
 ## Forside: delt ressursmetadata og ukentlig flashcard-telling
 
 ```sh
-node --experimental-strip-types --test tests/home-egress.test.mjs tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs
+node --experimental-strip-types --test tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs
 ```
 
 Testene bruker en simulert Supabase-grense uten nettverk eller dataskriving. De dekker
@@ -604,7 +589,7 @@ fortsatt vise sine eksisterende tom-/velkomstvisninger.
 ## Studieplan: notatmetadata
 
 ```sh
-node --experimental-strip-types --test tests/study-plan-egress.test.mjs tests/home-egress.test.mjs tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs
+node --experimental-strip-types --test tests/study-plan-egress.test.mjs tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs
 ```
 
 Studieplanen og adminens ressursvelger bruker eksisterende `getNoteMetadataBySubject`,
@@ -641,7 +626,7 @@ selve notatsiden skal fortsatt hente og vise innhold.
 Kjør de eksisterende Node-testene med:
 
 ```sh
-node --experimental-strip-types --test tests/study-plan-egress.test.mjs tests/home-egress.test.mjs tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs
+node --experimental-strip-types --test tests/study-plan-egress.test.mjs tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs
 ```
 
 Nye tester med ekte DOMParser: start en isolert Vite-testserver med
@@ -676,7 +661,7 @@ begreps-/koblingsendringer ugyldiggjør cachen også når visningen ikke er mont
 Feilede forespørsler beholdes ikke. Begrepssidens tilhørighetsvisning gjenbruker
 koblingsoppslaget fra kildehentingen. Ingen nye AI-kall eller lagringer utføres.
 
-Syntetisk test av `getConceptContent` alene (uten separat side-/popoverinnlasting):
+Syntetisk test av kildehentingen for ett begrep alene (uten separat side-/popoverinnlasting):
 31 testnotater, hvor 9 gir kildeinnhold. Før: 2 kall, 327 042 byte JSON-responsinnhold.
 Første nye lesing: 4 kall, 2 562 byte. Gjentatt lesing i samme scope: 0 kall/0 byte.
 Kalde lesinger kan gjøre flere små koblingsoppslag; antall avhenger av koblinger
@@ -712,7 +697,7 @@ Endrede filer i begreps-Egress-arbeidet:
 
 ## Notatvisning: utsatt redigeringsdata
 
-Kjør `node --experimental-strip-types --test tests/note-editor-egress.test.mjs tests/study-plan-egress.test.mjs tests/home-egress.test.mjs tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs`.
+Kjør `node --experimental-strip-types --test tests/note-editor-egress.test.mjs tests/study-plan-egress.test.mjs tests/note-metadata.test.mjs tests/global-search.test.mjs tests/note-navigation.test.mjs`.
 Åtte nye tjenestetester kjører med simulerte Supabase-svar uten nettverk eller lagring.
 De dekker utsatt lasting, målrettet klassifisering, tomme koblinger, gjenbruk av
 koblinger, samtidige kall, forslag/refresh, feil/retry og noteavgrensning.
