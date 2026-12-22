@@ -1,19 +1,17 @@
 import { supabase } from "../lib/supabase";
+import { allRows } from "../lib/allRows";
 import type {
   FavoriteItem,
   FavoriteType,
 } from "../utils/favorites";
 
 export async function getFavorites(userId: string) {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("favorites")
     .select("*")
     .eq("user_id", userId)
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    throw error;
-  }
+    .order("created_at", { ascending: false }).order("id")
+    .range(from, to));
 
   return data.map(
     (favorite): FavoriteItem => ({

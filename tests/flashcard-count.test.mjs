@@ -1,11 +1,11 @@
-// Offline checks for the subject card content counts; no Supabase or network access.
-// Run: node --experimental-vm-modules --test tests/subject-content-counts.test.mjs
+// Offline checks for the flashcard count; no Supabase or network access.
+// Run: node --experimental-vm-modules --test tests/flashcard-count.test.mjs
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { registerHooks } from 'node:module';
 import { existsSync } from 'node:fs';
 
-const counts = { topics: 2, flashcards: 0, exams: 1, study_topics: 0, books: 0 };
+const counts = { flashcards: 7 };
 const calls = [];
 let failingTable = null;
 
@@ -45,24 +45,25 @@ registerHooks({
 
 const { inactiveTdt4120CardIds } = await import('../src/subjects/tdt4120/flashcards/tdt4120StudyPlan.ts');
 const { notInList } = await import('../src/services/subjects/subjectConfig.ts');
-const { getSubjectContentCounts } = await import('../src/services/subjects/subjectContentCountService.ts');
+const { countFlashcards } = await import('../src/services/study/flashcardsService.ts');
 
-test('counts the five subject tables with head-only queries filtered by subject', async () => {
-  calls.length = 0;
-  const result = await getSubjectContentCounts('tdt4120');
-
-  assert.deepEqual(result, { topics: 2, flashcards: 0, exams: 1, studyTopics: 0, books: 0 });
-  assert.deepEqual(calls.map((call) => call.table).sort(), ['books', 'exams', 'flashcards', 'study_topics', 'topics']);
-  for (const call of calls) {
-    assert.deepEqual(call.options, { count: 'exact', head: true });
-    assert.deepEqual(call.filters, call.table === 'flashcards'
-      ? [['subject_id', 'tdt4120'], ['id', 'in', notInList(inactiveTdt4120CardIds)]]
-      : [['subject_id', 'tdt4120']]);
+test('counts the cards of a subject without downloading them, and leaves out inactive cards', async () => {
+  for (const [subjectId, filters] of [
+    ['tma4240', [['subject_id', 'tma4240']]],
+    ['tdt4120', [['subject_id', 'tdt4120'], ['id', 'in', notInList(inactiveTdt4120CardIds)]]],
+  ]) {
+    calls.length = 0;
+    assert.equal(await countFlashcards(subjectId), 7);
+    assert.equal(calls.length, 1);
+    assert.deepEqual(calls[0].options, { count: 'exact', head: true });
+    assert.deepEqual(calls[0].filters, filters);
   }
 });
 
-test('a failed count rejects, so the page keeps cards active instead of marking them empty', async () => {
-  failingTable = 'exams';
-  await assert.rejects(getSubjectContentCounts('tdt4120'), { message: 'boom' });
+test('a failed or missing count is an error, never zero cards', async () => {
+  failingTable = 'flashcards';
+  await assert.rejects(countFlashcards('tdt4120'), { message: 'boom' });
   failingTable = null;
+  counts.flashcards = null;
+  await assert.rejects(countFlashcards('tdt4120'), /antall flashcards/);
 });

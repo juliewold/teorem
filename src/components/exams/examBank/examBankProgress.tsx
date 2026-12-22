@@ -2,6 +2,7 @@ import { Check } from "lucide-react";
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { supabase } from "../../../lib/supabase";
+import { allRows } from "../../../lib/allRows";
 import type { FlashcardLevel } from "../../../services/study/flashcardProgressService";
 import { flashcardStatusFilterLabels } from "../../../services/study/flashcardProgressStats";
 import "../../flashcards/FlashcardPractice/FlashcardPractice.css";
@@ -25,10 +26,9 @@ function UserProgress({ userId, children }: { userId?: string; children: ReactNo
     let active = true;
     async function load() {
       try {
-        const { data, error } = await supabase.from("exam_bank_progress")
-          .select("card_id, level").eq("user_id", userId);
+        const data = await allRows((from, to) => supabase.from("exam_bank_progress")
+          .select("card_id, level").eq("user_id", userId).order("card_id").range(from, to));
         if (!active) return;
-        if (error) throw error;
         setProgress(new Map(data.map(row => [row.card_id, { level: row.level }])));
         setReady(true);
       } catch {

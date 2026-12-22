@@ -25,12 +25,14 @@ const read = (row, column) => {
   return value === undefined || value === null ? null : String(value);
 };
 
-const matches = (row, filters) => filters.every(([kind, column, value]) => {
+const matches = (row, filters) => filters.every(([kind, column, value, inner]) => {
   const actual = read(row, column);
   if (kind === "eq") return String(actual) === String(value) && actual !== null;
   if (kind === "is") return (actual ?? null) === value;
   if (kind === "in") return value.includes(actual);
   if (kind === "like") return String(actual).startsWith(value.replace(/%$/, ""));
+  if (kind === "not" && inner === "is") return (actual ?? null) !== value;
+  if (kind === "not" && inner === "in") return !value.includes(String(actual));
   throw new Error(`Unknown filter ${kind}`);
 });
 
@@ -45,7 +47,7 @@ const uniqueKeys = {
 };
 
 function builder(table) {
-  const query = { table, op: "select", filters: [], payload: undefined, single: false, returning: false };
+  const query = { table, op: "select", filters: [], payload: undefined, single: false, returning: false, from: 0, to: Infinity };
   const run = async () => {
     db.log.push(query);
     const error = await db.intercept(query);
@@ -54,7 +56,9 @@ function builder(table) {
     const keys = uniqueKeys[table] ?? [];
     const same = (a, b) => keys.length > 0 && keys.every(key => a[key] === b[key]);
     let affected = [];
-    if (query.op === "select") affected = rows.filter(row => matches(row, query.filters));
+    // Like the real API, a request never returns more than 1000 rows, and says nothing about the rest.
+    if (query.op === "select") affected = rows.filter(row => matches(row, query.filters))
+      .slice(query.from, Math.min(query.to + 1, query.from + 1000));
     if (query.op === "update") {
       affected = rows.filter(row => matches(row, query.filters));
       affected.forEach(row => Object.assign(row, structuredClone(query.payload)));
@@ -83,8 +87,9 @@ function builder(table) {
     update(payload) { query.op = "update"; query.payload = payload; return api; },
     delete() { query.op = "delete"; return api; },
     match(values) { for (const [column, value] of Object.entries(values)) query.filters.push(["eq", column, value]); return api; },
+    not(column, kind, value) { query.filters.push(["not", column, value, kind]); return api; },
     order: () => api,
-    range: () => api,
+    range(from, to) { query.from = from; query.to = to; return api; },
     maybeSingle() { query.single = true; return api; },
     single() { query.single = true; return api; },
     then: (resolve, reject) => run().then(resolve, reject),

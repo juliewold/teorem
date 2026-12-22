@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 import { discardUploads, removeFiles, safeFileName, uploadFile } from "./fileStorage";
 
 export type DatabasePdf = {
@@ -94,30 +95,24 @@ const mapPdf = (pdf: PdfRow): DatabasePdf => {
 export async function getPdfsBySubject(
   subjectId: string,
 ): Promise<DatabasePdf[]> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("pdfs")
     .select(pdfSelect)
     .eq("subject_id", subjectId)
-    .order("created_at", { ascending: true });
+    .order("created_at", { ascending: true }).order("id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  return ((data ?? []) as PdfRow[]).map(mapPdf);
+  return (data as PdfRow[]).map(mapPdf);
 }
 
 export async function getAllPdfs(): Promise<DatabasePdf[]> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("pdfs")
     .select(pdfSelect)
-    .order("created_at", { ascending: false });
+    .order("created_at", { ascending: false }).order("id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  return ((data ?? []) as PdfRow[]).map(mapPdf);
+  return (data as PdfRow[]).map(mapPdf);
 }
 
 export async function getPdfById(pdfId: string): Promise<DatabasePdf | null> {

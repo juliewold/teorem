@@ -6,10 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { subjects } from "../../../subjects/registry";
-import {
-  getFlashcardsBySubject,
-  type DatabaseFlashcard,
-} from "../../../services/study/flashcardsService";
+import { countFlashcards } from "../../../services/study/flashcardsService";
 
 type FlashcardSubject = {
   id: string;
@@ -20,32 +17,20 @@ type FlashcardSubject = {
 
 export const AllFlashcardsPage = () => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [flashcards, setFlashcards] = useState<DatabaseFlashcard[]>([]);
+  const [counts, setCounts] = useState<ReadonlyMap<string, number>>(new Map());
   const [isLoadingFlashcards, setIsLoadingFlashcards] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
 
   useEffect(() => {
-    const loadFlashcards = async () => {
-      setIsLoadingFlashcards(true);
-      setErrorMessage("");
-
-      try {
-        const flashcardsBySubject = await Promise.all(
-          subjects.map((subject) =>
-            getFlashcardsBySubject(subject.id),
-          ),
-        );
-
-        setFlashcards(flashcardsBySubject.flat());
-      } catch (error) {
+    let isCurrent = true;
+    Promise.all(subjects.map(async subject => [subject.id, await countFlashcards(subject.id)] as const))
+      .then(loaded => { if (isCurrent) setCounts(new Map(loaded)); })
+      .catch((error: unknown) => {
         console.error("Kunne ikke hente flashcards:", error);
-        setErrorMessage("Kunne ikke hente flashcards.");
-      } finally {
-        setIsLoadingFlashcards(false);
-      }
-    };
-
-    loadFlashcards();
+        if (isCurrent) setErrorMessage("Kunne ikke hente flashcards.");
+      })
+      .finally(() => { if (isCurrent) setIsLoadingFlashcards(false); });
+    return () => { isCurrent = false; };
   }, []);
 
   const flashcardSubjects = useMemo<FlashcardSubject[]>(() => {
@@ -58,9 +43,7 @@ export const AllFlashcardsPage = () => {
         id: subject.id,
         code: subject.code,
         name: subject.name,
-        count: flashcards.filter(
-          (flashcard) => flashcard.subjectId === subject.id,
-        ).length,
+        count: counts.get(subject.id) ?? 0,
       }))
       .filter((subject) => subject.count > 0)
       .filter((subject) =>
@@ -68,7 +51,7 @@ export const AllFlashcardsPage = () => {
           .toLowerCase()
           .includes(normalizedSearchTerm),
       );
-  }, [flashcards, searchTerm]);
+  }, [counts, searchTerm]);
 
   return (
     <main className="page-container">

@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 import {
   dropPracticeWrites,
   enqueuePracticeWrite,
@@ -166,19 +167,20 @@ export const loadPracticeSessions = async (userId: string | null) => {
     if (hasUnsavedPracticeWrites() && cachedUserId === userId) return;
   }
 
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("practice_sessions")
     .select("id, subject_id, started_at, completed_at, total_questions, correct_answers, answers")
-    .eq("user_id", userId);
-
-  if (error) {
+    .eq("user_id", userId)
+    .order("id")
+    .range(from, to),
+  ).catch(() => {
     throw new Error("Kunne ikke hente øvingshistorikken din. Prøv igjen senere.");
-  }
+  });
 
   // The account changed while the history was loading.
   if (load !== latestLoad) return;
 
-  const serverSessions = ((data ?? []) as PracticeSessionRow[]).map(fromRow);
+  const serverSessions = (data as PracticeSessionRow[]).map(fromRow);
   cachedSessions = sortNewestFirst(serverSessions);
   cachedUserId = userId;
 

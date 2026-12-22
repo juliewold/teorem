@@ -1,5 +1,6 @@
 import { notifyConceptsChanged } from "./conceptContentEvents";
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 import type { Concept, ConceptType } from "../../data/concepts/types";
 
 type ConceptRow = {
@@ -25,12 +26,14 @@ function mapConceptRow(row: ConceptRow): Concept {
 }
 
 export async function getConceptsFromDatabase(range?: { from: number; to: number }): Promise<Concept[]> {
-  let query = supabase
+  const readPage = (from: number, to: number) => supabase
     .from("concepts")
     .select("id, name, slug, type, short_definition, explanation")
-    .order("name").order("id");
-  if (range) query = query.range(range.from, range.to);
-  const { data, error } = await query;
+    .order("name").order("id")
+    .range(from, to);
+  if (!range) return (await allRows(readPage)).map((row) => mapConceptRow(row as ConceptRow));
+
+  const { data, error } = await readPage(range.from, range.to);
 
   if (error) {
     throw error;

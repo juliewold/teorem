@@ -3,6 +3,7 @@ import { getConceptsFromDatabase } from "../concepts/conceptService";
 import { resolveSourceConcepts } from "../concepts/sourceConceptResolver";
 import { getConceptContentFromNote, type ConceptContentSource } from "../concepts/conceptContentService";
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 import { getNotesBySubject, type DatabaseNote } from "../notes/notesService";
 import { getSubtopicLinksForNotes, type NoteSubtopicLink } from "../notes/noteSubtopicsService";
 import { getSubtopicsByTopic, getTopicsBySubject } from "./subjectStructureService";
@@ -43,11 +44,11 @@ export async function loadTopicLearning(subjectId: string, topicId: string, subt
   const topicNotes = selectTopicNotes(notes, links, scopedSubtopics.map(subtopic => subtopic.id));
   const concepts: Concept[] = [];
   if (scopedSubtopics.length) {
-    const { data: links, error: linkError } = await supabase.from("concept_subtopics")
+    const links = await allRows((from, to) => supabase.from("concept_subtopics")
       .select("concept_id")
-      .in("subtopic_id", scopedSubtopics.map(subtopic => subtopic.id));
-    if (linkError) throw linkError;
-    const ids = [...new Set((links ?? []).map(link => link.concept_id as string))];
+      .in("subtopic_id", scopedSubtopics.map(subtopic => subtopic.id))
+      .order("concept_id").order("subtopic_id").range(from, to));
+    const ids = [...new Set(links.map(link => link.concept_id as string))];
     // The existing database has no PostgREST relationship for this join.
     for (let start = 0; start < ids.length; start += 100) {
       const { data, error } = await supabase.from("concepts")

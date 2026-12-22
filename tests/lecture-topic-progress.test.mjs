@@ -14,6 +14,8 @@ async function setup(fetch) {
   const client = createClient("https://supabase.example.test", "test-key", { global: { fetch } });
   const service = new vm.SourceTextModule(outputText);
   await service.link((specifier) => {
+    // Paging is tested in paging.test.mjs. These tests only use the reads and writes of single topics.
+    if (specifier.endsWith("/allRows")) return new vm.SyntheticModule(["allRows"], () => {});
     return new vm.SyntheticModule(["supabase"], function () {
       this.setExport("supabase", client);
     });

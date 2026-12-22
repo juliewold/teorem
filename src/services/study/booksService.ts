@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 
 export type DatabaseBookChapter = {
   id: string;
@@ -49,17 +50,15 @@ export async function getBookTasksByChapter(
 export async function getCompletedBookTaskIds(
   userId: string,
 ): Promise<string[]> {
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("book_task_progress")
     .select("task_id")
     .eq("user_id", userId)
-    .eq("completed", true);
+    .eq("completed", true)
+    .order("task_id")
+    .range(from, to));
 
-  if (error) {
-    throw error;
-  }
-
-  return (data ?? []).map((item) => item.task_id);
+  return data.map((item) => item.task_id);
 }
 
 export async function setBookTaskCompleted(

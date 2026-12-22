@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { allRows } from "../../lib/allRows";
 
 export type ExamTaskProgress = {
   taskLabel: string;
@@ -67,15 +68,13 @@ export async function getProgressForExams(
 
   const userId = await getAuthenticatedUserId();
 
-  const { data, error } = await supabase
+  const data = await allRows((from, to) => supabase
     .from("exam_task_progress")
     .select("exam_id, task_label, completed")
     .eq("user_id", userId)
-    .in("exam_id", examIds);
-
-  if (error) {
-    throw error;
-  }
+    .in("exam_id", examIds)
+    .order("exam_id").order("task_label")
+    .range(from, to));
 
   const progressByExam: ExamProgressByExam = {};
 
@@ -83,7 +82,7 @@ export async function getProgressForExams(
     progressByExam[examId] = [];
   }
 
-  for (const row of (data ?? []) as ExamTaskProgressRow[]) {
+  for (const row of data as ExamTaskProgressRow[]) {
     progressByExam[row.exam_id].push({
       taskLabel: row.task_label,
       completed: row.completed,
