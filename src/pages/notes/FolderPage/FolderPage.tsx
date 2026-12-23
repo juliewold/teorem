@@ -2,7 +2,7 @@ import { noteProgressId } from "../../../services/progress/resourceProgressId";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { sortNotes } from "../../../services/notes/noteOrder";
 import { SortableNotes } from "../../../components/notes/SortableNotes/SortableNotes";
-import "./FolderPage.css";
+import "../../../components/notes/FolderLayout/FolderLayout.css";
 import { useContext, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FolderPlus, Plus } from "lucide-react";
@@ -287,9 +287,10 @@ export const FolderPage = () => {
     <main className="page-container">
 
       <FolderBreadcrumbs
-        subjectId={subjectId!}
+        root={{ path: `/fag/${subjectId}/notater`, label: "Notater" }}
+        folderPath={(id) => `/fag/${subjectId}/notater/mappe/${id}`}
         ancestors={ancestors}
-        current={folder}
+        current={folder.name}
       />
 
       <div className="folder-page-header">

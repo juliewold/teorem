@@ -5,6 +5,7 @@ const messages: Record<string, string> = {
   REAUTHENTICATION_REQUIRED: "Bekreft passordet på nytt før du sletter kontoen.",
   MFA_REQUIRED: "Kontoen krever tofaktorbekreftelse. Kontakt ansvarlig for hjelp med kontosletting.",
   STORAGE_REVIEW_REQUIRED: "Kontoen eier opplastede filer. Kontakt ansvarlig for å avklare eierskapet før sletting, slik at fellesmateriale bevares. Kontoen er ikke slettet.",
+  PRIVATE_FILES_REMAIN: "Kunne ikke slette alle bildene i de private notatene. Kontoen er ikke slettet. Prøv igjen.",
   SCHEMA_REVIEW_REQUIRED: "Kontosletting krever en kontroll av datalagringen. Kontakt ansvarlig. Kontoen er ikke slettet.",
 };
 const uncertainOutcome = "Slettingen kunne ikke bekreftes. Kontoen kan være slettet hvis forbindelsen ble brutt. Prøv å logge inn på nytt, eller kontakt ansvarlig.";

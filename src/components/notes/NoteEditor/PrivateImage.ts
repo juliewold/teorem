@@ -1,6 +1,6 @@
 import Image from "@tiptap/extension-image";
 import { mergeAttributes, ResizableNodeView } from "@tiptap/core";
-import { bindPrivateNoteImage, getNoteImagePath } from "../../../services/media/privateStorage";
+import { bindPrivateNoteImage, getNoteImage } from "../../../services/media/privateStorage";
 
 /** Keep the document's permanent src intact; credentials exist only in the view. */
 export const PrivateImage = Image.extend({
@@ -18,7 +18,7 @@ export const PrivateImage = Image.extend({
         const next = typeof attrs.src === "string" ? attrs.src : "";
         if (source === next) return;
         release(); source = next;
-        if (getNoteImagePath(next)) release = bindPrivateNoteImage(image, next);
+        if (getNoteImage(next)) release = bindPrivateNoteImage(image, next);
         else {
           image.removeAttribute("src");
           // Retain existing non-Storage HTTP images, but never fall back for a

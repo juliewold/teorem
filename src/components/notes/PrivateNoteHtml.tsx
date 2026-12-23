@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef } from "react";
-import { bindPrivateNoteImage, getNoteImagePath } from "../../services/media/privateStorage";
+import { bindPrivateNoteImage, getNoteImage } from "../../services/media/privateStorage";
 import { sanitizeNoteHtml } from "./sanitizeNoteHtml";
 
 export function PrivateNoteHtml({ html, className }: { html: string; className: string }) {
@@ -8,7 +8,7 @@ export function PrivateNoteHtml({ html, className }: { html: string; className: 
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("img").forEach(image => {
       const src = image.getAttribute("src") ?? "";
-      if (getNoteImagePath(src) || src.includes("/storage/v1/object/") || src.startsWith("supabase-storage:")) {
+      if (getNoteImage(src) || src.includes("/storage/v1/object/") || src.startsWith("supabase-storage:")) {
         image.dataset.storageSource = src;
         image.removeAttribute("src");
       }

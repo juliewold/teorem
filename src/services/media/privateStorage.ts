@@ -1,6 +1,7 @@
 import { supabase } from "../../lib/supabase";
 
-export type StudyBucket = "pdfs" | "note-images";
+export type NoteImageBucket = "note-images" | "private-notes";
+export type StudyBucket = "pdfs" | NoteImageBucket;
 const STORAGE_URL_LIFETIME = 300;
 export type StorageUrlState = { url: string | null; loading: boolean; error: string | null };
 
@@ -11,18 +12,20 @@ function validPath(path: string): boolean {
 }
 
 /** Permanent document reference, never an access credential. */
-export function noteImageReference(path: string): string {
+export function noteImageReference(path: string, bucket: NoteImageBucket = "note-images"): string {
   if (!validPath(path)) throw new Error("Ugyldig bildebane.");
-  return `supabase-storage://note-images/${path.split("/").map(encodeURIComponent).join("/")}`;
+  return `supabase-storage://${bucket}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
 /** Only this project's Storage URLs are recognized; never sign arbitrary URLs. */
-export function getNoteImagePath(reference: string): string | null {
+export function getNoteImage(reference: string): { bucket: NoteImageBucket; path: string } | null {
   try {
     const url = new URL(reference);
     let encoded: string;
-    if (url.protocol === "supabase-storage:" && url.hostname === "note-images") {
+    let bucket: NoteImageBucket = "note-images";
+    if (url.protocol === "supabase-storage:" && (url.hostname === "note-images" || url.hostname === "private-notes")) {
       if (url.search || url.hash) return null;
+      bucket = url.hostname;
       encoded = url.pathname.slice(1);
     } else {
       const project = new URL(import.meta.env.VITE_SUPABASE_URL);
@@ -32,7 +35,7 @@ export function getNoteImagePath(reference: string): string | null {
       encoded = match[1];
     }
     const path = decodeURIComponent(encoded);
-    return validPath(path) ? path : null;
+    return validPath(path) ? { bucket, path } : null;
   } catch { return null; }
 }
 
@@ -96,10 +99,10 @@ export function watchPrivateStorageUrl(bucket: StudyBucket, path: string, receiv
 }
 
 export function bindPrivateNoteImage(image: HTMLImageElement, reference: string): () => void {
-  const path = getNoteImagePath(reference);
+  const stored = getNoteImage(reference);
   image.removeAttribute("src");
-  if (!path) return () => {};
-  return watchPrivateStorageUrl("note-images", path, ({ url, error }) => {
+  if (!stored) return () => {};
+  return watchPrivateStorageUrl(stored.bucket, stored.path, ({ url, error }) => {
     if (url) image.src = url;
     else image.removeAttribute("src");
     if (error) image.setAttribute("aria-label", error);

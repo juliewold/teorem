@@ -28,10 +28,11 @@ await mod.evaluate();
 const api = mod.namespace;
 const flush = async () => { for(let i=0;i<12;i++) await Promise.resolve(); };
 const path = 'owner/image with space.png';
-assert.equal(api.getNoteImagePath(api.noteImageReference(path)), path);
-assert.equal(api.getNoteImagePath('https://project.supabase.co/storage/v1/object/public/note-images/owner/image%20with%20space.png'), path);
-assert.equal(api.getNoteImagePath('https://project.supabase.co/storage/v1/object/sign/note-images/owner/image.png?token=old'), 'owner/image.png');
-for(const bad of ['https://other.invalid/storage/v1/object/public/note-images/x.png', 'supabase-storage://pdfs/x', 'supabase-storage://note-images/a/%2e%2e%2fx', 'supabase-storage://note-images/a?token=secret']) assert.equal(api.getNoteImagePath(bad), null);
+assert.equal(api.getNoteImage(api.noteImageReference(path))?.path, path);
+assert.deepEqual({...api.getNoteImage(api.noteImageReference(path, 'private-notes'))}, {bucket: 'private-notes', path});
+assert.equal(api.getNoteImage('https://project.supabase.co/storage/v1/object/public/note-images/owner/image%20with%20space.png')?.path ?? null, path);
+assert.equal(api.getNoteImage('https://project.supabase.co/storage/v1/object/sign/note-images/owner/image.png?token=old')?.path ?? null, 'owner/image.png');
+for(const bad of ['https://other.invalid/storage/v1/object/public/note-images/x.png', 'supabase-storage://pdfs/x', 'supabase-storage://note-images/a/%2e%2e%2fx', 'supabase-storage://note-images/a?token=secret']) assert.equal(api.getNoteImage(bad)?.path ?? null, null);
 console.log('PASS permanent/legacy references, encoding and project/bucket boundaries');
 
 for(const bucket of ['pdfs','note-images']) {

@@ -40,6 +40,9 @@ check((imported.match(/<img/g) ?? []).length === 2 && imported.indexOf('Etter bi
 const permanent = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/note-images/test/existing.png`;
 const copied = await prepareNoteImport(`<p>Eksisterende</p><img src="${permanent}">`, [], async () => { throw Error('Skal ikke laste opp på nytt'); });
 check(copied.includes(noteImageReference('test/existing.png')), 'Kopiering av eksisterende permanent notatbilde bevares');
+const privateImage = `<img src="${noteImageReference('test/private.png', 'private-notes')}">`;
+check(await prepareNoteImport(privateImage, [], async () => '').then(() => false, () => true), 'Et bilde fra Mine notater kan ikke legges i et fagnotat');
+check((await prepareNoteImport(privateImage, [], async () => '', 'private-notes')).includes('private-notes/test/private.png'), 'Et bilde fra Mine notater kan kopieres mellom private notater');
 const safe = await prepareNoteImport('<script>bad()</script><p onclick="bad()">Trygt</p><a href="javascript:bad()">Lenke</a>', [], async () => '');
 check(!safe.includes('script') && !safe.includes('onclick'), 'Aktivt HTML-innhold fjernes');
 editor.destroy(); reopened.destroy();

@@ -21,6 +21,8 @@ export const exportTables = [
   { table: "exam_attempts", column: "user_id" },
   { table: "exam_attempt_tasks", column: "user_id" },
   { table: "exam_attempt_answers", column: "user_id" },
+  { table: "private_note_folders", column: "user_id" },
+  { table: "private_notes", column: "user_id" },
 ] as const;
 
 export type ExportUser = {
@@ -37,17 +39,47 @@ export type AccountExport = {
   account: { id: string; email: string | null; createdAt: string | null; username: string | null; fullName: string | null };
   /** Rows per table, one entry for each account-owned personal table. */
   tables: Record<string, unknown[]>;
+  /** Images in the private notes, as data URLs. Empty for accounts without private notes. */
+  files: ExportFile[];
 };
+
+export type ExportFile = { path: string; data: string };
+export type FileFetcher = (userId: string) => Promise<ExportFile[]>;
 
 const fetchRowsFromSupabase: RowFetcher = async (table, column, userId) => {
   const { data, error } = await supabase.from(table).select("*").eq(column, userId);
-  if (error) throw new Error("Kunne ikke hente alle opplysningene dine. Prøv igjen senere.");
+  if (error) throw new Error(EXPORT_FAILED);
   return data ?? [];
 };
 
+const EXPORT_FAILED = "Kunne ikke hente alle opplysningene dine. Prøv igjen senere.";
+
+const fetchPrivateFiles: FileFetcher = async userId => {
+  const bucket = supabase.storage.from("private-notes");
+  const files: ExportFile[] = [];
+  for (;;) {
+    const { data, error } = await bucket.list(userId, { limit: 100, offset: files.length, sortBy: { column: "name", order: "asc" } });
+    if (error) throw new Error(EXPORT_FAILED);
+    for (const { name } of data) {
+      const path = `${userId}/${name}`;
+      const { data: file, error: fileError } = await bucket.download(path);
+      if (fileError) throw new Error(EXPORT_FAILED);
+      files.push({ path, data: await toDataUrl(file) });
+    }
+    if (data.length < 100) return files;
+  }
+};
+
+const toDataUrl = (file: Blob) => new Promise<string>((resolve, reject) => {
+  const reader = new FileReader();
+  reader.onload = () => resolve(reader.result as string);
+  reader.onerror = () => reject(new Error(EXPORT_FAILED));
+  reader.readAsDataURL(file);
+});
+
 const text = (value: unknown) => (typeof value === "string" && value.trim() ? value : null);
 
-export async function buildAccountExport(user: ExportUser, fetchRows: RowFetcher = fetchRowsFromSupabase): Promise<AccountExport> {
+export async function buildAccountExport(user: ExportUser, fetchRows: RowFetcher = fetchRowsFromSupabase, fetchFiles: FileFetcher = fetchPrivateFiles): Promise<AccountExport> {
   const tables: Record<string, unknown[]> = {};
   // Sequential on purpose: a failure stops the export instead of producing a partial file silently.
   for (const { table, column } of exportTables) {
@@ -63,6 +95,7 @@ export async function buildAccountExport(user: ExportUser, fetchRows: RowFetcher
       fullName: text(user.user_metadata?.full_name),
     },
     tables,
+    files: tables.private_notes.length ? await fetchFiles(user.id) : [],
   };
 }
 

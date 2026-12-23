@@ -1,0 +1,38 @@
+.private-notes-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin: var(--space-8) 0 0;
+  color: var(--app-muted);
+  font-size: var(--text-15);
+}
+.private-notes-section { margin-top: var(--space-32); }
+.private-notes-section h2 {
+  margin: 0 0 var(--space-14);
+  font-size: var(--text-18);
+}
+/* The save status and its messages stay in view while writing far down in a long note, on every screen size. */
+.private-note-status {
+  position: fixed;
+  z-index: var(--layer-panel);
+  right: var(--space-16);
+  bottom: var(--space-16);
+  display: flex;
+  max-width: min(420px, calc(100vw - 2 * var(--space-16)));
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+.private-note-status .ui-alert {
+  margin: 0;
+  box-shadow: var(--app-shadow-card);
+}
+.private-note-status .ui-alert .ui-button { margin-top: var(--space-8); }
+.private-note-status .editable-note-save-status {
+  padding: var(--space-8) var(--space-14);
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-12);
+  background: var(--app-surface);
+  font-size: var(--text-14);
+}
+.private-note-page .private-note-topbar { justify-content: flex-end; }

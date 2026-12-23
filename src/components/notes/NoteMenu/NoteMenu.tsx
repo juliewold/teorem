@@ -28,6 +28,22 @@ type NoteMenuProps = {
       | { type: "renamed"; title: string }
       | { type: "deleted" },
   ) => void;
+  /** Set for private notes. Without it, the menu changes a course note. */
+  privateStore?: NoteStore;
+};
+
+export type NoteStore = {
+  loadFolders: (subjectId: string) => Promise<NoteFolder[]>;
+  move: (noteId: string, folderId: string | null) => Promise<unknown>;
+  rename: (noteId: string, title: string) => Promise<unknown>;
+  remove: (noteId: string) => Promise<unknown>;
+};
+
+const courseStore: NoteStore = {
+  loadFolders: getNoteFoldersBySubject,
+  move: moveNoteToFolder,
+  rename: updateNoteTitle,
+  remove: deleteNote,
 };
 
 export const NoteMenu = ({
@@ -36,8 +52,12 @@ export const NoteMenu = ({
   subjectId,
   currentFolderId,
   onNoteChanged,
+  privateStore,
 }: NoteMenuProps) => {
   const { canEditCourseContent } = useContext(AuthContext);
+  // The private notes page is only for the owner, who can always change them.
+  const canEdit = privateStore !== undefined || canEditCourseContent;
+  const store = privateStore ?? courseStore;
   const [isOpen, setIsOpen] = useState(false);
 
   const [isMoveModalOpen, setIsMoveModalOpen] = useState(false);
@@ -86,7 +106,7 @@ export const NoteMenu = ({
     setIsLoadingFolders(true);
 
     try {
-      const data = await getNoteFoldersBySubject(subjectId);
+      const data = await store.loadFolders(subjectId);
 
       setFolders(data);
       setSelectedFolderId(currentFolderId);
@@ -96,7 +116,7 @@ export const NoteMenu = ({
     } finally {
       setIsLoadingFolders(false);
     }
-  }, [subjectId, currentFolderId]);
+  }, [store, subjectId, currentFolderId]);
 
   const openMoveModal = async () => {
     setIsOpen(false);
@@ -146,7 +166,7 @@ export const NoteMenu = ({
   };
 
   const handleMove = async () => {
-    if (!canEditCourseContent) return;
+    if (!canEdit) return;
     // Keeping the note where it is is not a move: close without a change, so the list keeps the note.
     if (selectedFolderId === currentFolderId) {
       setIsMoveModalOpen(false);
@@ -155,7 +175,7 @@ export const NoteMenu = ({
     setIsMoving(true);
 
     try {
-      await moveNoteToFolder(noteId, selectedFolderId);
+      await store.move(noteId, selectedFolderId);
 
       setIsMoveModalOpen(false);
 
@@ -174,7 +194,7 @@ export const NoteMenu = ({
   };
 
   const handleRename = async () => {
-    if (!canEditCourseContent) return;
+    if (!canEdit) return;
     const trimmedTitle = newTitle.trim();
 
     if (!trimmedTitle) {
@@ -184,7 +204,7 @@ export const NoteMenu = ({
     setIsRenaming(true);
 
     try {
-      await updateNoteTitle(noteId, trimmedTitle);
+      await store.rename(noteId, trimmedTitle);
 
       setIsRenameModalOpen(false);
 
@@ -206,11 +226,11 @@ export const NoteMenu = ({
   };
 
   const handleDelete = async () => {
-    if (!canEditCourseContent) return;
+    if (!canEdit) return;
     setIsDeleting(true);
 
     try {
-      await deleteNote(noteId);
+      await store.remove(noteId);
 
       setIsDeleteModalOpen(false);
 
@@ -228,7 +248,7 @@ export const NoteMenu = ({
     }
   };
 
-  if (!canEditCourseContent) return null;
+  if (!canEdit) return null;
 
   return (
     <>

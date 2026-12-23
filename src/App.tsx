@@ -105,6 +105,14 @@ const ProgrammingTopicPage = lazy(() =>
   import("./pages/programming/ProgrammingTopicPage/ProgrammingTopicPage").then(module => ({ default: module.ProgrammingTopicPage }))
 );
 
+// Private notater finnes bare for administratoren, så studentene laster dem aldri.
+const PrivateNotesPage = lazy(() =>
+  import("./pages/notes/PrivateNotes/PrivateNotesPage").then(module => ({ default: module.PrivateNotesPage }))
+);
+const PrivateNotePage = lazy(() =>
+  import("./pages/notes/PrivateNotes/PrivateNotePage").then(module => ({ default: module.PrivateNotePage }))
+);
+
 function PageSuspense({ children, label = "Laster side…" }: { children: ReactNode; label?: string }) {
   return <Suspense fallback={<LoadingPlaceholder label={label} />}>{children}</Suspense>;
 }
@@ -125,6 +133,9 @@ function App() {
       <SubjectNavigation />
       <div className="app-page">
       <Routes>
+        <Route path="/mine-notater" element={<AdminRoute><PageSuspense><PrivateNotesPage /></PageSuspense></AdminRoute>} />
+        <Route path="/mine-notater/mappe/:folderId" element={<AdminRoute><PageSuspense><PrivateNotesPage /></PageSuspense></AdminRoute>} />
+        <Route path="/mine-notater/:noteId" element={<AdminRoute><PageSuspense><PrivateNotePage /></PageSuspense></AdminRoute>} />
         <Route path="/admin/fag/:subjectId" element={<AdminRoute><AdminSubjectFeaturesPage /></AdminRoute>} />
         <Route path="/admin/fag" element={<AdminRoute><AdminSubjectsPage /></AdminRoute>} />
         <Route

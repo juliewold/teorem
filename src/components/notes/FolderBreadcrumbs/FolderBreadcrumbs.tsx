@@ -3,25 +3,27 @@ import type { NoteFolder } from "../../../services/notes/noteFoldersService";
 import "./FolderBreadcrumbs.css";
 
 type FolderBreadcrumbsProps = {
-  subjectId: string;
+  /** The page that lists the top folders. */
+  root: { path: string; label: string };
+  folderPath: (folderId: string) => string;
   ancestors: NoteFolder[];
-  current: NoteFolder;
+  current: string;
 };
 
-export const FolderBreadcrumbs = ({ subjectId, ancestors, current }: FolderBreadcrumbsProps) => (
+export const FolderBreadcrumbs = ({ root, folderPath, ancestors, current }: FolderBreadcrumbsProps) => (
   <nav className="folder-breadcrumbs" aria-label="Brødsmulesti">
     <ol>
       <li>
-        <Link to={`/fag/${subjectId}/notater`}>Notater</Link>
+        <Link to={root.path}>{root.label}</Link>
       </li>
 
       {ancestors.map((ancestor) => (
         <li key={ancestor.id}>
-          <Link to={`/fag/${subjectId}/notater/mappe/${ancestor.id}`}>{ancestor.name}</Link>
+          <Link to={folderPath(ancestor.id)}>{ancestor.name}</Link>
         </li>
       ))}
 
-      <li aria-current="page">{current.name}</li>
+      <li aria-current="page">{current}</li>
     </ol>
   </nav>
 );

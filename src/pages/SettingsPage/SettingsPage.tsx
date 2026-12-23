@@ -8,6 +8,7 @@ import { deleteOwnAccount, deleteOwnAccountAfterGoogleSignIn, finishDeletedAccou
 import { clearGoogleReauth, hasConfirmedGoogleReauth, startGoogleReauthentication } from "../../services/auth/googleSignInService";
 import { hasPasswordLogin } from "../../services/auth/googleSignInRules";
 import { buildAccountExport, downloadAccountExport } from "../../services/account/accountDataExportService";
+import { removeDrafts } from "../../services/notes/privateNoteDrafts";
 import { clearYoutubeChoice, getYoutubeChoice, type YoutubeChoice } from "../../services/media/youtubeConsent";
 
 export const SettingsPage = () => {
@@ -73,6 +74,7 @@ export const SettingsPage = () => {
       else await deleteOwnAccountAfterGoogleSignIn(user.id);
       clearGoogleReauth();
       setDeleted(true);
+      removeDrafts(user.id);
       const cleared = await finishDeletedAccountSession();
       if (cleared) {
         // Unmount authenticated views and clear in-memory personal state.
