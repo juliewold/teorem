@@ -8,7 +8,7 @@ import { ReadOnlyNote } from '../src/components/notes/ReadOnlyNote/ReadOnlyNote'
 import { PrivateFileLink } from '../src/components/media/PrivateFileLink';
 import { PdfViewerPage } from '../src/pages/pdfs/PdfViewerPage/PdfViewerPage';
 import { ExamViewerPage } from '../src/pages/exams/ExamViewerPage/ExamViewerPage';
-import { getNoteImagePath, noteImageReference } from '../src/services/media/privateStorage';
+import { getNoteImage, noteImageReference } from '../src/services/media/privateStorage';
 import { prepareNoteImport } from '../src/components/notes/NoteEditor/noteImport';
 import { storeNoteImage } from '../src/services/notes/noteImagesService';
 import { supabase } from '../src/lib/supabase';
@@ -54,7 +54,7 @@ try {
  const copied=await prepareNoteImport(`<img src="${old}">`,[],async()=>{throw Error('duplicate upload');});
  check(copied.includes('supabase-storage://note-images/admin/old.png')&&uploads===0,'Copying legacy images reuses objects without uploading');
  const stored=await storeNoteImage(new File(['image'],'new.png',{type:'image/png'}));
- check(uploads===1&&getNoteImagePath(stored.url)===stored.path&&!stored.url.includes('token='),'Uploads return permanent references, not signed URLs');
+ check(uploads===1&&getNoteImage(stored.url)?.path===stored.path&&!stored.url.includes('token='),'Uploads return permanent references, not signed URLs');
  const pdfRoot=createRoot(document.querySelector('#pdf')!);
  pdfRoot.render(<MemoryRouter initialEntries={['/fag/tma4412/pdfs/pdf']}><Routes><Route path="/fag/:subjectId/pdfs/:pdfId" element={<PdfViewerPage/>}/></Routes></MemoryRouter>);
  const examRoot=createRoot(document.querySelector('#exam')!);
