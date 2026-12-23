@@ -35,7 +35,7 @@ export function TemaKjenteLokker() {
       <h3>Del opp i faktorer</h3>
       <p>Hvilke primtall kan ganges sammen til 84? Prøv å dele på 2 så mange ganger det går, så på 3, og så videre:</p>
       <Runder kode={PROGRAM.faktorer} linje={3} variabler={["d", "n"]} utskrift />
-      <p>Den indre <code>while</code> sørger for at 2 blir tatt med to ganger. 4 og 6 gir ingen utskrift, for da er alle toerne og treerne allerede delt bort. Til slutt er <code>n</code> lik 1.</p>
+      <p>Tabellen viser verdiene etter runden, så <code>d</code> har allerede økt til neste tall. Den indre <code>while</code> sørger for at 2 blir tatt med to ganger. 4 og 6 gir ingen utskrift, for da er alle toerne og treerne allerede delt bort. Til slutt er <code>n</code> lik 1.</p>
 
       <h3>Er tallet et primtall?</h3>
       <p>Et primtall er større enn 1 og kan bare deles på 1 og seg selv. Det betyr at <i>ingen</i> tall fra 2 opp til <code>n - 1</code> går opp i det. Da kjenner du igjen mønsteret fra tema 4.7:</p>

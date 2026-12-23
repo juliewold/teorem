@@ -53,6 +53,18 @@ export const LECTURE_OUTLINES: Record<string, Record<string, LectureOutlineTheme
       {"id":10,"label":"10","title":"Oppgaver på eksamensnivå"},
       {"id":11,"label":"","title":"Oppsummering"},
     ],
+    "f5": [
+      {"id":1,"label":"1","title":"Lokale variabler"},
+      {"id":2,"label":"2","title":"Globale variabler"},
+      {"id":3,"label":"3","title":"Returner flere verdier"},
+      {"id":4,"label":"4","title":"Standardverdier og navngitte argumenter"},
+      {"id":5,"label":"5","title":"Når slutter funksjonen?"},
+      {"id":6,"label":"6","title":"Funksjoner som bruker hverandre"},
+      {"id":7,"label":"7","title":"Del problemet i funksjoner"},
+      {"id":8,"label":"8","title":"Test funksjonen og finn feilen"},
+      {"id":9,"label":"9","title":"Oppgaver på eksamensnivå"},
+      {"id":10,"label":"","title":"Oppsummering"},
+    ],
   },
   tdt4120: {
     "1": [

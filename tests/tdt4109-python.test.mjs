@@ -156,8 +156,9 @@ test("every program in the lectures prints the same and stops with the same erro
 });
 
 test("the expressions on the lecture pages are found", () => {
-  for (const { key, shown, tables, EKSAMEN } of LECTURES) {
-    assert.ok(shown.length > 10, `${key}: only ${shown.length} found`);
+  for (const { key, shown, tables, PROGRAM, EKSAMEN } of LECTURES) {
+    // Lecture 5 is about functions, so it shows programs instead of single expressions.
+    assert.ok(shown.length > 10 || (key === "f5" && Object.keys(PROGRAM).length > 40), `${key}: only ${shown.length} found`);
     assert.equal(tables.length, Object.keys(EKSAMEN).length, key);
   }
 });

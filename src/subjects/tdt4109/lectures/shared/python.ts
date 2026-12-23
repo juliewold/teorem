@@ -1398,7 +1398,7 @@ class Programleser {
           const [navn, standard] = p.split("=").map(x => x.trim());
           return { navn, standard: standard === undefined ? undefined : lesUttrykk(standard) };
         });
-        if (param.some((p, i) => !p.standard && param[i - 1]?.standard)) throw syntaksfeil("Parametre med standardverdi må stå sist.");
+        if (param.some((p, i) => !p.standard && param[i - 1]?.standard)) throw syntaksfeil("Parametre med standardverdi må stå sist.", "parameter without a default follows parameter with a default");
         return { slag: "def", linje: l.nr, navn: m[1], param, kropp: this.kropp(l, m[3], "function definition") };
       }
       if (ord === "while") {
