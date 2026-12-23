@@ -7,7 +7,7 @@ import { minneFra, PythonFeil, regnUt, repr, type Feil, type TypeNavn, type Verd
 export function VerdiTekst({ verdi, utenType }: { verdi: Verdi; utenType?: boolean }) {
   return (
     <span className="itgk-verdi">
-      <code className={verdi.type === "str" ? "is-tekst" : verdi.type === "type" || verdi.type === "NoneType" ? undefined : "is-tall"}>{repr(verdi)}</code>
+      <code className={verdi.type === "str" ? "is-tekst" : ["int", "float", "bool"].includes(verdi.type) ? "is-tall" : undefined}>{repr(verdi)}</code>
       {!utenType && verdi.type !== "type" && verdi.type !== "NoneType" && <small>{verdi.type}</small>}
     </span>
   );

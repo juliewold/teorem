@@ -9,7 +9,7 @@ function StegRad({ steg }: { steg: Steg }) {
     <li>
       <code className="itgk-uttrykk">
         {steg.bits.map((bit, i) => (
-          <span key={i} className={[bit.aktiv && (steg.feil ? "is-markert is-feil" : "is-markert"), bit.type && (bit.type === "str" ? "is-tekst" : "is-tall")].filter(Boolean).join(" ") || undefined}>{bit.tekst}</span>
+          <span key={i} className={[bit.aktiv && (steg.feil ? "is-markert is-feil" : "is-markert"), bit.type && (bit.type === "str" ? "is-tekst" : ["int", "float", "bool"].includes(bit.type) && "is-tall")].filter(Boolean).join(" ") || undefined}>{bit.tekst}</span>
         ))}
       </code>
       <span className="itgk-grunn">{steg.feil ? steg.feil.forklaring : steg.grunn}</span>
@@ -41,7 +41,7 @@ export function EgetUttrykk({ start }: { start: string }) {
   let resultat: Resultat | undefined;
   let feil: Feil | undefined;
   try {
-    lesUttrykk(uttrykk);
+    lesUttrykk(uttrykk, true);
     resultat = regnUt(uttrykk);
   } catch (e) {
     if (!(e instanceof PythonFeil)) throw e;

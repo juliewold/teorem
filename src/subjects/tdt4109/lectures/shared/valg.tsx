@@ -1,6 +1,6 @@
 import { Kode, Utskrift } from "./kode";
 import { erSann, kjorProgram, minneFra, regnUt, repr, type Verdi } from "./python";
-import { VerdiTekst } from "./verdier";
+import { FeilTekst, VerdiTekst } from "./verdier";
 
 // Figurer for betingelser: hvilken vei koden tar, hvilke verdier som gjør en betingelse sann, og hvor tegnene i en tekst står.
 // Alt regnes ut av tolken.
@@ -76,20 +76,23 @@ export function Betingelser({ kode, starter }: { kode: string; starter: readonly
 
 /** Prøver en funksjon med flere kall, og sammenligner svaret med det som er ventet. */
 export function Testtabell({ kode, tester }: { kode: string; tester: readonly (readonly [kall: string, ventet: string])[] }) {
-  const { steg } = kjorProgram(`${kode}\n${tester.map(([kall]) => kall).join("\n")}`);
-  const svar = steg.filter(s => s.slag === "uttrykk" && !s.ramme).map(s => s.svar as Verdi);
+  const svar = tester.map(([kall]) => {
+    const { steg, feil } = kjorProgram(`${kode}\n${kall}`);
+    return feil ?? steg[steg.length - 1].svar as Verdi;
+  });
   return (
     <div className="itgk-tabell">
       <table>
         <thead><tr><th scope="col">Kall</th><th scope="col">Skal gi</th><th scope="col">Gir</th><th scope="col">Riktig?</th></tr></thead>
         <tbody>
           {tester.map(([kall, ventet], i) => {
-            const ok = repr(svar[i]) === repr(regnUt(ventet).svar as Verdi);
+            const s = svar[i];
+            const ok = "type" in s && repr(s) === repr(regnUt(ventet).svar as Verdi);
             return (
               <tr key={kall}>
                 <td><code>{kall}</code></td>
                 <td><VerdiTekst verdi={regnUt(ventet).svar as Verdi} utenType /></td>
-                <td><VerdiTekst verdi={svar[i]} utenType /></td>
+                <td>{"type" in s ? <VerdiTekst verdi={s} utenType /> : <FeilTekst feil={s} />}</td>
                 <td>{ok ? "Ja" : <strong className="itgk-nei">Nei</strong>}</td>
               </tr>
             );
