@@ -134,7 +134,7 @@
 .fl-root .itgk-utdrag tr > :last-child { padding-left: 22px; border-bottom-color: transparent; text-align: left; }
 .fl-root .itgk-navnefigur { display: grid; gap: 20px; }
 .fl-root .itgk-navnefigur > div { display: grid; gap: 8px; justify-items: start; }
-.fl-root .itgk-navnegruppe { display: grid; grid-template-columns: minmax(4.5rem, auto) 34px auto; gap: 12px; align-items: center; }
+.fl-root .itgk-navnegruppe { display: grid; grid-template-columns: minmax(2rem, auto) 34px auto; gap: 12px; align-items: center; }
 .fl-root .itgk-navnegruppe > :first-child { display: grid; gap: 2px; font-weight: 650; }
 .fl-root .itgk-navnegruppe.is-delt > :first-child { border-right: 2px solid var(--accent); }
 
@@ -168,5 +168,12 @@
   .fl-root .itgk-tallinje i { width: 10px; height: 10px; }
   .fl-root .itgk-tabell table { font-size: 0.88rem; }
   .fl-root .itgk-tabell :is(th,td) { padding-right: 10px; }
+  /* Lange uttrykk brytes ved mellomrom, så hele raden får plass. */
+  .fl-root .itgk-tabell :is(td > code, .itgk-verdi, .itgk-variabel) { white-space: normal; }
+  .fl-root .itgk-utdrag td { min-width: 0; }
+  .fl-root .itgk-utdrag :is(th,td) { padding: 6px 4px; }
+  .fl-root .itgk-utdrag .is-tegn code { font-size: 0.85rem; }
+  .fl-root .itgk-utdrag tr > :first-child { padding-right: 8px; }
+  .fl-root .itgk-utdrag tr > :last-child { padding-left: 10px; }
   .fl-root .itgk-kryss legend { float: none; width: auto; padding: 0 0 4px; }
 }

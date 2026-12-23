@@ -9,7 +9,7 @@ function StegRad({ steg }: { steg: Steg }) {
     <li>
       <code className="itgk-uttrykk">
         {steg.bits.map((bit, i) => (
-          <span key={i} className={[bit.aktiv && (steg.feil ? "is-markert is-feil" : "is-markert"), bit.type && (bit.type === "str" ? "is-tekst" : "is-tall")].filter(Boolean).join(" ") || undefined}>{bit.tekst}</span>
+          <span key={i} className={[bit.aktiv && (steg.feil ? "is-markert is-feil" : "is-markert"), bit.type && (bit.type === "str" ? "is-tekst" : ["int", "float", "bool"].includes(bit.type) && "is-tall")].filter(Boolean).join(" ") || undefined}>{bit.tekst}</span>
         ))}
       </code>
       <span className="itgk-grunn">{steg.feil ? steg.feil.forklaring : steg.grunn}</span>
