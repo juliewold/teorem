@@ -85,7 +85,8 @@ Hvert kort må ha en rad i `exam_bank_card_subjects`. Uten den kan bare administ
 ## Lagrede eksamenssett
 
 Sett med flere svarfelt, delpoeng og kode ligger i databasen, med referansen `set:<navn>`. Appen får oppgavene når eksamen startes,
-og fasit og løsninger først etter innlevering. Kode rettes ikke automatisk. Eleven vurderer den selv mot kriteriene i settet.
+og fasit og løsninger først når eleven har et levert forsøk og ingen pågående. Regelen ligger i databasen og gjelder også direkte
+API-kall og administratorer. Kode rettes ikke automatisk. Eleven vurderer den selv mot kriteriene i settet.
 
 Innholdet skrives som JSON **utenfor repoet**, fordi alt i repoet er offentlig. `python3 scripts/exam-sets/exam_set_sql.py <sett.json>`
 kontrollerer settet og skriver SQL-en som legger det inn. Formatet er beskrevet i `src/components/exams/examSet/examSetModel.ts`.

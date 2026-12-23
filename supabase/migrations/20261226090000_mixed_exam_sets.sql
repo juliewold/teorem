@@ -117,7 +117,8 @@ BEGIN
     ), '[]'::jsonb));
 END $$;
 
--- Keys, criteria and solution for one task. Refused while the student has an attempt at the same set in progress.
+-- Keys, criteria and solution for one task. The caller must have a finished attempt at the set and none in progress,
+-- so a direct call gives nothing before the exam is handed in. An attempt whose time has run out counts as finished.
 CREATE FUNCTION public.get_exam_set_solution(p_exam_ref text, p_task_key text) RETURNS jsonb
   LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path TO '' AS $$
 DECLARE
@@ -135,8 +136,8 @@ BEGIN
   IF NOT study_access.can_read_exam_ref(v_subject, p_exam_ref) THEN
     RAISE EXCEPTION 'Eksamen er ikke tilgjengelig' USING ERRCODE = '42501';
   END IF;
-  IF EXISTS (SELECT 1 FROM public.exam_attempts
-              WHERE user_id = uid AND exam_ref = p_exam_ref AND status = 'in_progress' AND now() < deadline_at) THEN
+  IF NOT COALESCE((SELECT bool_and(status <> 'in_progress' OR now() >= deadline_at) FROM public.exam_attempts
+                    WHERE user_id = uid AND exam_ref = p_exam_ref), false) THEN
     RAISE EXCEPTION 'Løsningsforslaget vises først etter innlevering' USING ERRCODE = '42501';
   END IF;
   SELECT jsonb_build_object(

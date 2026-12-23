@@ -47,7 +47,7 @@ DECLARE s jsonb := public.get_exam_set('set:test-1');
 BEGIN
   IF jsonb_array_length(s->'tasks') <> 2 OR jsonb_array_length(s->'tasks'->0->'fields') <> 3 THEN RAISE EXCEPTION 'Wrong tasks: %', s; END IF;
   IF s::text ~ 'hemmelig|accepted|criteria|Retur' THEN RAISE EXCEPTION 'The set shows keys or solutions'; END IF;
-  IF public.get_exam_set_solution('set:test-1', 't1')->'fields'->'t1-b'->'accepted'->>0 <> '2' THEN RAISE EXCEPTION 'Solution lacks the key'; END IF;
+  PERFORM pg_temp.must_fail('solution before any attempt', '42501', $q$SELECT public.get_exam_set_solution('set:test-1', 't1')$q$);
   PERFORM pg_temp.must_fail('direct read of tasks', '42501', 'SELECT 1 FROM public.exam_set_tasks');
   PERFORM pg_temp.must_fail('direct read of fields', '42501', 'SELECT 1 FROM public.exam_set_fields');
   PERFORM pg_temp.must_fail('own task list', '22023', $q$SELECT public.start_exam_attempt('set:test-1', 0, '[{"key":"t1-a"}]')$q$);
@@ -89,7 +89,30 @@ BEGIN
   PERFORM pg_temp.must_fail('criterion that does not exist', '22023', format($q$SELECT public.set_exam_criteria(%L, 't2-kode', '{2}')$q$, a));
   PERFORM pg_temp.must_fail('criteria for a choice', '22023', format($q$SELECT public.set_exam_criteria(%L, 't1-a', '{0}')$q$, a));
   IF public.set_exam_criteria(a, 't2-kode', NULL) IS NOT NULL THEN RAISE EXCEPTION 'The assessment must be removable'; END IF;
-  PERFORM public.get_exam_set_solution('set:test-1', 't2');
+  IF public.get_exam_set_solution('set:test-1', 't1')->'fields'->'t1-b'->'accepted'->>0 <> '2' THEN RAISE EXCEPTION 'Solution lacks the key'; END IF;
+  -- A new attempt locks the solutions again.
+  PERFORM public.start_exam_attempt('set:test-1', 0, NULL);
+  PERFORM pg_temp.must_fail('solution during a second attempt', '42501', $q$SELECT public.get_exam_set_solution('set:test-1', 't1')$q$);
+END $$;
+
+-- 3b. When the time runs out the answers are graded without a submission, and late saves are refused.
+RESET ROLE;
+ALTER TABLE public.exam_attempts DISABLE TRIGGER USER;
+UPDATE public.exam_attempts SET started_at = now() - interval '3 hours', deadline_at = now() - interval '2 hours'
+ WHERE exam_ref = 'set:test-1' AND status = 'in_progress';
+ALTER TABLE public.exam_attempts ENABLE TRIGGER USER;
+INSERT INTO public.exam_attempt_answers (attempt_id, user_id, task_key, choice_key)
+  SELECT id, user_id, 't1-a', '3' FROM public.exam_attempts WHERE exam_ref = 'set:test-1' AND status = 'in_progress';
+SELECT pg_temp.as_user('00000000-0000-4000-8000-000000000061');
+DO $$
+DECLARE a uuid; r jsonb;
+BEGIN
+  SELECT id INTO a FROM public.exam_attempts WHERE status = 'in_progress' AND exam_ref = 'set:test-1';
+  r := public.save_exam_answer(a, 't1-b', '2', NULL, false);
+  IF r->>'ok' <> 'false' OR r->>'status' <> 'expired' THEN RAISE EXCEPTION 'A late save was accepted: %', r; END IF;
+  r := public.get_exam_attempt(a)->'tasks';
+  IF (r->0->>'awarded')::numeric <> 0.8 OR r->1->>'choiceKey' IS NOT NULL THEN RAISE EXCEPTION 'Wrong grading after the time ran out: %', r; END IF;
+  PERFORM public.get_exam_set_solution('set:test-1', 't1');
 END $$;
 
 -- 4. Another student cannot assess or read the attempt.
@@ -97,7 +120,8 @@ RESET ROLE;
 CREATE TEMP TABLE attempt AS SELECT id FROM public.exam_attempts WHERE exam_ref = 'set:test-1';
 GRANT SELECT ON attempt TO authenticated;
 SELECT pg_temp.as_user('00000000-0000-4000-8000-000000000062');
-SELECT pg_temp.must_fail('another attempt', 'P0002', format($q$SELECT public.set_exam_criteria(%L, 't2-kode', '{0}')$q$, (SELECT id FROM attempt)));
+SELECT pg_temp.must_fail('another attempt', 'P0002', format($q$SELECT public.set_exam_criteria(%L, 't2-kode', '{0}')$q$, id)) FROM attempt;
+SELECT pg_temp.must_fail('solution after the attempt of another student', '42501', $q$SELECT public.get_exam_set_solution('set:test-1', 't1')$q$);
 
 -- 5. An unpublished course is closed for students, also for the list of sets.
 RESET ROLE;
