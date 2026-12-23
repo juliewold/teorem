@@ -673,7 +673,11 @@ function navngitt(navn: string, args: Verdi[], nokler: string[], lov: string[]):
 function listemetode(obj: Extract<Verdi, { type: "list" | "tuple" }>, navn: string, alle: Verdi[], nokler: string[]): Verdi {
   const { args, valg } = navngitt(navn, alle, nokler, navn === "sort" ? ["reverse"] : []);
   const [a, b] = args;
-  const krev = (...antall: number[]) => { if (!antall.includes(args.length)) throw antallFeil(navn, args.length); };
+  const krev = (...antall: number[]) => {
+    if (antall.includes(args.length)) return;
+    if (antall.length === 1 && antall[0] === 1) throw new PythonFeil("TypeError", `list.${navn}() takes exactly one argument (${args.length} given)`, `${navn}() skal ha én verdi i parentesen, men får ${args.length}.`);
+    throw antallFeil(navn, args.length);
+  };
   const finn = () => {
     const i = obj.v.findIndex(e => like(e, a));
     if (i < 0) throw new PythonFeil("ValueError", navn === "index" ? `${repr(a)} is not in ${obj.type}` : `${obj.type}.${navn}(x): x not in ${obj.type}`, `${repr(a)} finnes ikke i ${obj.type === "list" ? "listen" : "tuppelet"}.`);

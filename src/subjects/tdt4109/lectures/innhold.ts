@@ -9,6 +9,8 @@ import { OversiktF4 } from "./forelesning-04/oversikt";
 import { TEMAER_F4 } from "./forelesning-04/temaer";
 import { OversiktF5 } from "./forelesning-05/oversikt";
 import { TEMAER_F5 } from "./forelesning-05/temaer";
+import { OversiktF6 } from "./forelesning-06/oversikt";
+import { TEMAER_F6 } from "./forelesning-06/temaer";
 
 // Innholdet i hver ferdige forelesning. Temaene vises i denne rekkefølgen.
 export type Tema = { id: number; label: string; title: string; C: () => JSX.Element };
@@ -20,4 +22,5 @@ export const CONTENT: Record<string, LectureContent> = {
   f3: { themes: TEMAER_F3, Oversikt: OversiktF3 },
   f4: { themes: TEMAER_F4, Oversikt: OversiktF4 },
   f5: { themes: TEMAER_F5, Oversikt: OversiktF5 },
+  f6: { themes: TEMAER_F6, Oversikt: OversiktF6 },
 };

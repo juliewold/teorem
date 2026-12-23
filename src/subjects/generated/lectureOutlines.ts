@@ -65,6 +65,20 @@ export const LECTURE_OUTLINES: Record<string, Record<string, LectureOutlineTheme
       {"id":9,"label":"9","title":"Oppgaver på eksamensnivå"},
       {"id":10,"label":"","title":"Oppsummering"},
     ],
+    "f6": [
+      {"id":1,"label":"1","title":"Lag lister og hent verdier"},
+      {"id":2,"label":"2","title":"Endre en liste"},
+      {"id":3,"label":"3","title":"Metodene, og hva de gir tilbake"},
+      {"id":4,"label":"4","title":"Gå gjennom en liste"},
+      {"id":5,"label":"5","title":"Hent et utdrag med slicing"},
+      {"id":6,"label":"6","title":"To navn på samme liste"},
+      {"id":7,"label":"7","title":"Lister som argumenter"},
+      {"id":8,"label":"8","title":"Fjern verdier uten å hoppe over noen"},
+      {"id":9,"label":"9","title":"Tupler"},
+      {"id":10,"label":"10","title":"Lister i lister"},
+      {"id":11,"label":"11","title":"Oppgaver på eksamensnivå"},
+      {"id":12,"label":"","title":"Oppsummering"},
+    ],
   },
   tdt4120: {
     "1": [

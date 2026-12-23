@@ -9,7 +9,7 @@ import { FeilTekst } from "./verdier";
 /** Utregningen når uttrykket er lov Python, ellers forklaringen på syntaksfeilen. */
 function Forklaring({ uttrykk, med }: { uttrykk: string; med?: string }) {
   try {
-    lesUttrykk(uttrykk);
+    lesUttrykk(uttrykk, true);
   } catch (e) {
     if (e instanceof PythonFeil) return <p><FeilTekst feil={e.feil} /> {e.feil.forklaring}</p>;
     throw e;

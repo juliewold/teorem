@@ -41,7 +41,7 @@ export function EgetUttrykk({ start }: { start: string }) {
   let resultat: Resultat | undefined;
   let feil: Feil | undefined;
   try {
-    lesUttrykk(uttrykk);
+    lesUttrykk(uttrykk, true);
     resultat = regnUt(uttrykk);
   } catch (e) {
     if (!(e instanceof PythonFeil)) throw e;
