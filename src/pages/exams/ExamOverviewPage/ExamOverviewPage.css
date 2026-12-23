@@ -66,6 +66,6 @@
 /* Dark theme: values that differ from the token used in the light theme. */
 [data-theme="dark"] .exam-page-card {
   --subject-text: color-mix(in srgb, var(--subject-accent) 72%, var(--app-text));
-  --subject-soft: color-mix(in srgb, var(--subject-accent) 18%, var(--app-surface));
+  --subject-soft: color-mix(in srgb, var(--subject-accent) 13%, var(--app-surface));
   border-left-color: var(--subject-accent);
 }
