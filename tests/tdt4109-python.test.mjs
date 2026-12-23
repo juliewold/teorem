@@ -55,7 +55,7 @@ def shown(v):
     return repr(v)
 def value(job):
     try:
-        names = {"np": np, "json": json} if "np." in job[0] + job[1] or "json." in job[0] else {}
+        names = {"np": np, "json": json} if "np." in job[0] + job[1] or "json." in job[0] + job[1] else {}
         if np is None and names and "np." in job[0] + job[1]: return None
         exec(job[1], names)
         v = eval(job[0], names)
