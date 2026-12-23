@@ -7,7 +7,7 @@ DECLARE
   personal text[] := ARRAY[
     'profiles', 'progress', 'favorites', 'semester_subjects', 'book_progress', 'book_task_progress',
     'exam_task_progress', 'flashcard_progress', 'exam_bank_progress', 'practice_sessions',
-    'practice_active_sessions'];
+    'practice_active_sessions', 'private_note_folders', 'private_notes'];
   t text;
   violations text := '';
 BEGIN

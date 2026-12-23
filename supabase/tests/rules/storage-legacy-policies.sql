@@ -21,11 +21,13 @@ BEGIN
   END LOOP;
 
   -- Policies that must remain: the four restrictive guards, the admin write policies, the policy that
-  -- lets students read files in published subjects, and the admin delete policy for pdfs.
+  -- lets students read files in published subjects, the admin delete policy for pdfs, and the owner's rules for
+  -- images in private notes.
   FOREACH legacy IN ARRAY ARRAY[
     'study_files_read_guard', 'study_files_insert_guard', 'study_files_update_guard', 'study_files_delete_guard',
     'study_files_read_published', 'study_files_admin_insert', 'study_files_admin_update', 'study_files_admin_delete',
-    'Admins can delete pdf files'
+    'Admins can delete pdf files',
+    'private_note_files_read', 'private_note_files_insert', 'private_note_files_delete', 'private_note_files_guard'
   ] LOOP
     IF NOT EXISTS (SELECT 1 FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects' AND policyname = legacy) THEN
       missing := missing || ' ' || legacy || ';';
@@ -33,8 +35,8 @@ BEGIN
   END LOOP;
 
   SELECT count(*) INTO remaining FROM pg_policies WHERE schemaname = 'storage' AND tablename = 'objects';
-  IF remaining <> 9 THEN
-    leftover := leftover || format(' expected 9 storage.objects policies, found %s;', remaining);
+  IF remaining <> 13 THEN
+    leftover := leftover || format(' expected 13 storage.objects policies, found %s;', remaining);
   END IF;
 
   IF leftover <> '' OR missing <> '' THEN

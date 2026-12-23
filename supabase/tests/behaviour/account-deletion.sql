@@ -31,6 +31,8 @@ INSERT INTO public.exam_attempt_tasks (attempt_id, user_id, task_key, label, sor
   SELECT a.id, a.user_id, 'e26a-1', 'Oppgave 1', 0, 'choice' FROM public.exam_attempts a JOIN t_users u ON u.id = a.user_id;
 INSERT INTO public.exam_attempt_answers (attempt_id, user_id, task_key, choice_key)
   SELECT a.id, a.user_id, 'e26a-1', '0' FROM public.exam_attempts a JOIN t_users u ON u.id = a.user_id;
+INSERT INTO public.private_note_folders (user_id, name) SELECT id, 'Eget fag' FROM t_users;
+INSERT INTO public.private_notes (user_id, folder_id, title) SELECT u.id, f.id, 'Privat' FROM t_users u JOIN public.private_note_folders f ON f.user_id = u.id;
 
 -- Rows per personal table for one user. The table list comes from the database itself, so a new personal
 -- table without a row above fails the setup check.
@@ -96,6 +98,24 @@ EXCEPTION WHEN raise_exception THEN
 END $$;
 DROP TRIGGER fail_delete ON public.progress;
 SELECT pg_temp.expect('gone', true), pg_temp.expect('kept', true) \g /dev/null
+
+-- 3b. Private images block the deletion until they are removed through the Storage API. Shared uploads are reported first.
+INSERT INTO storage.objects (bucket_id, name, owner_id) VALUES
+  ('private-notes', '20000000-0000-4000-8000-0000000000d1/a.png', '20000000-0000-4000-8000-0000000000d1'),
+  ('pdfs', 'synthetic-owned.pdf', '20000000-0000-4000-8000-0000000000d1');
+SET LOCAL storage.allow_delete_query = 'true';
+CREATE FUNCTION pg_temp.expect_refusal(p_code text) RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+  DELETE FROM auth.users WHERE id = '20000000-0000-4000-8000-0000000000d1';
+  RAISE EXCEPTION 'The account was deleted while files remained';
+EXCEPTION WHEN raise_exception THEN
+  IF SQLERRM <> p_code THEN RAISE; END IF;
+END $$;
+SELECT pg_temp.expect_refusal('ACCOUNT_STORAGE_OWNERSHIP') \g /dev/null
+DELETE FROM storage.objects WHERE name = 'synthetic-owned.pdf';
+SELECT pg_temp.expect_refusal('ACCOUNT_PRIVATE_FILES') \g /dev/null
+DELETE FROM storage.objects WHERE bucket_id = 'private-notes';
+SELECT pg_temp.expect('gone', true) \g /dev/null
 
 -- 4. A normal deletion removes every personal row for that account only.
 DELETE FROM auth.users WHERE id = '20000000-0000-4000-8000-0000000000d1';

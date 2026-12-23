@@ -14,7 +14,9 @@ BEGIN
     'public.validate_exam_task_note()',
     'public.validate_note_folder_parent()',
     'public.append_note_order()',
-    'public.set_calendar_event_updated_at()'
+    'public.set_calendar_event_updated_at()',
+    'public.check_private_note_folder()',
+    'public.check_private_note()'
   ] LOOP
     IF to_regprocedure(sig) IS NULL THEN violations := violations || ' missing:' || sig; CONTINUE; END IF;
     IF has_function_privilege('anon', sig, 'EXECUTE') THEN violations := violations || ' anon:' || sig; END IF;
@@ -28,6 +30,7 @@ BEGIN
   -- Admin RPCs: signed-in users keep EXECUTE (the function checks the admin role); anon and PUBLIC lose it.
   FOREACH sig IN ARRAY ARRAY[
     'public.delete_note_folder(uuid)',
+    'public.delete_private_note_folder(uuid)',
     'public.reorder_notes(text,uuid,uuid[])',
     'public.reorder_note_folders(text,uuid[])'
   ] LOOP
