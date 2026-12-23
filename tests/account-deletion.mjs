@@ -76,6 +76,23 @@ user={id,is_anonymous:true};await check(request(),403,'REGISTERED_ACCOUNT_REQUIR
 user={id,is_anonymous:false,factors:[{status:'verified'}]};await check(request(),409,'MFA_REQUIRED');user={id,is_anonymous:false};
 rpcStatus=400;rpcMessage='ACCOUNT_STORAGE_OWNERSHIP';await check(request(),409,'STORAGE_REVIEW_REQUIRED');
 rpcMessage='unknown schema with private details';await check(request(),503,'SCHEMA_REVIEW_REQUIRED');rpcStatus=204;
+// Private images are removed only when they are the last obstacle, and the account stays if one cannot be removed.
+{
+ let files=[...Array(130).keys()].map(n=>n+'.png');let removeStatus=200;let shared=false;let steps=[];
+ const fake=async(url,init)=>{
+  const path=url.slice('https://project.invalid'.length);const body=init.body?JSON.parse(init.body):{};
+  if(path==='/auth/v1/user')return Response.json({id});
+  if(path.endsWith('preflight')){const message=shared?'ACCOUNT_STORAGE_OWNERSHIP':files.length?'ACCOUNT_PRIVATE_FILES':null;return message?Response.json({message},{status:400}):new Response(null,{status:204});}
+  if(path==='/storage/v1/object/list/private-notes'){assert.equal(body.prefix,id);return Response.json(files.slice(0,body.limit).map(name=>({name})));}
+  if(path==='/storage/v1/object/private-notes'){steps.push('files');assert.ok(body.prefixes.every(name=>name.startsWith(id+'/')));if(removeStatus===200)files=files.filter(name=>!body.prefixes.includes(id+'/'+name));return Response.json([],{status:removeStatus});}
+  if(init.method==='DELETE'){steps.push('account');return Response.json({});}
+  return Response.json({code:'user_not_found'},{status:404});
+ };
+ const run=async()=>{steps=[];const r=await createDeleteAccountHandler(config,fake,()=>seconds*1000)(request());return (await r.json()).code;};
+ shared=true;assert.equal(await run(),'STORAGE_REVIEW_REQUIRED');assert.deepEqual(steps,[]);assert.equal(files.length,130);shared=false;
+ removeStatus=500;assert.equal(await run(),'PRIVATE_FILES_REMAIN');assert.deepEqual(steps,['files']);removeStatus=200;
+ assert.equal(await run(),'ACCOUNT_DELETED');assert.deepEqual(steps,['files','files','account']);assert.equal(files.length,0);
+}
 deleteStatus=500;await check(request(),503,'DELETION_NOT_CONFIRMED',true);deleteStatus=200;
 throwDelete=true;await check(request(),503,'DELETION_NOT_CONFIRMED',true);throwDelete=false;
 absenceStatus=200;absenceBody={id};await check(request(),503,'DELETION_NOT_CONFIRMED',true);

@@ -73,14 +73,29 @@ export function createDeleteAccountHandler(config: Config, transport: Fetch = fe
       // Modern secret keys are API keys, not JWTs. The gateway maps apikey to
       // service_role; never put an sb_secret value in a Bearer JWT header.
       if (!config.secretKey.startsWith("sb_secret_")) adminHeaders.Authorization = `Bearer ${config.secretKey}`;
-      const preflight = await call("/rest/v1/rpc/account_deletion_preflight", {
-        method: "POST", headers: adminHeaders, body: JSON.stringify({ p_user_id: user.id }),
-      });
-      if (!preflight.ok) {
-        const problem = await preflight.json().catch(() => null);
-        if (problem?.message === "ACCOUNT_STORAGE_OWNERSHIP") return reply(409, "STORAGE_REVIEW_REQUIRED");
-        return reply(503, "SCHEMA_REVIEW_REQUIRED");
+      const post = (path: string, body: unknown, method = "POST") => call(path, { method, headers: adminHeaders, body: JSON.stringify(body) });
+      const findProblem = async (): Promise<string | null> => {
+        const preflight = await post("/rest/v1/rpc/account_deletion_preflight", { p_user_id: user.id });
+        return preflight.ok ? null : (await preflight.json().catch(() => null))?.message ?? "UNKNOWN";
+      };
+      let problem = await findProblem();
+      // The database reports private images only when nothing else stops the deletion, so no image is
+      // removed from an account that stays. The database refuses the deletion as long as images remain.
+      if (problem === "ACCOUNT_PRIVATE_FILES") {
+        for (let batch = 0; batch < 100; batch += 1) {
+          const listed = await post("/storage/v1/object/list/private-notes", { prefix: user.id, limit: 100 });
+          const files = listed.ok ? await listed.json() : null;
+          if (!Array.isArray(files)) return reply(503, "PRIVATE_FILES_REMAIN");
+          if (!files.length) break;
+          const removed = await post("/storage/v1/object/private-notes",
+            { prefixes: files.map((file: { name: string }) => `${user.id}/${file.name}`) }, "DELETE");
+          if (!removed.ok) return reply(503, "PRIVATE_FILES_REMAIN");
+        }
+        problem = await findProblem();
+        if (problem === "ACCOUNT_PRIVATE_FILES") return reply(503, "PRIVATE_FILES_REMAIN");
       }
+      if (problem === "ACCOUNT_STORAGE_OWNERSHIP") return reply(409, "STORAGE_REVIEW_REQUIRED");
+      if (problem) return reply(503, "SCHEMA_REVIEW_REQUIRED");
       // Hard deletion through the supported Auth API. The installed BEFORE DELETE
       // trigger cleans personal rows in this same transaction, or rolls it all back.
       const deleted = await call(`/auth/v1/admin/users/${user.id}`, {
