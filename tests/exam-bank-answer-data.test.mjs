@@ -1,4 +1,4 @@
-// Fasit og løsningsforslag for eksamensbanken ligger på serveren (database/history/migrations/20261225_*).
+// Fasit og løsningsforslag for eksamensbanken ligger på serveren.
 // Kortfilene i eksamensbanken skal bare ha oppgavetekst og alternativer, ikke fasit.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";

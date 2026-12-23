@@ -1,6 +1,6 @@
 // Flashcards for TDT4160 (Datamaskiner). Kildene er læringsmålene for 2026, forelesningene F1–F12 (E1 og E2 der de støtter F4–F8),
 // læreboken og tidligere eksamensoppgaver med løsningsforslag (H24, K25, H25, K26). Kortene lagres i databasen med
-// scripts/tdt4160-flashcard-seed.mjs, som lager database/history/migrations/20261217_tdt4160_flashcard_reduction.sql.
+// scripts/tdt4160-flashcard-seed.mjs, som lager tests/fixtures/flashcards/20261217_tdt4160_flashcard_reduction.sql.
 //
 // Feltene:
 //   topic / subtopic  navnene på tema og undertema i databasen. Manglende undertemaer opprettes av migrasjonen.

@@ -2,7 +2,10 @@
 //
 //   node scripts/tdt4160-flashcard-seed.mjs
 //
-// The output is database/history/migrations/20261217_tdt4160_flashcard_reduction.sql. The migration brings the TDT4160 bank in
+// The file is the last version run in production, and the tests compare it with the cards. After a change in the cards,
+// run the script and copy the result to a new migration in supabase/migrations.
+//
+// The output is tests/fixtures/flashcards/20261217_tdt4160_flashcard_reduction.sql. The migration brings the TDT4160 bank in
 // the database in line with the source, by slug:
 //   - cards that exist keep their ID and their progress, and get the new text, choices, explanation and figure;
 //   - cards that are missing are inserted with a stable ID derived from the slug;
@@ -16,7 +19,7 @@ import { dirname, resolve } from "node:path";
 
 import { tdt4160Cards } from "../src/subjects/tdt4160/flashcards/tdt4160Cards.ts";
 
-export const MIGRATION_PATH = "database/history/migrations/20261217_tdt4160_flashcard_reduction.sql";
+export const MIGRATION_PATH = "tests/fixtures/flashcards/20261217_tdt4160_flashcard_reduction.sql";
 
 const URL_NAMESPACE = "6ba7b811-9dad-11d1-80b4-00c04fd430c8";
 
