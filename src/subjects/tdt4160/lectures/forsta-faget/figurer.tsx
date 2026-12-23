@@ -34,7 +34,7 @@ function Tx({ x, y, size = 13, bold = false, fill = INK, anchor = "start", mono 
   x: number; y: number; size?: number; bold?: boolean; fill?: string; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode;
 }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} style={{ fill, fontSize: size, fontWeight: bold ? 600 : 500, fontFamily: mono ? MONO : undefined }}>
+    <text x={x} y={y} textAnchor={anchor} style={{ fill, fontSize: size, fontWeight: bold ? 600 : 400, fontFamily: mono ? MONO : undefined }}>
       {children}
     </text>
   );

@@ -585,7 +585,7 @@ function PQWindow({ items }) {
         {items.length ? items.map((it, k) => {
           const ch = chip8("p");
           return (
-            <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "5px 12px", background: k === 0 ? "rgba(255, 255, 255, 0.10)" : "transparent", borderLeft: "4px solid " + (k === 0 ? "#e5e7eb" : "transparent"), fontWeight: k === 0 ? 600 : 500 }}>
+            <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "5px 12px", background: k === 0 ? "rgba(255, 255, 255, 0.10)" : "transparent", borderLeft: "4px solid " + (k === 0 ? "#e5e7eb" : "transparent"), fontWeight: k === 0 ? 600 : 400 }}>
               <span style={{ fontSize: 18, fontWeight: 600, minWidth: 28 }}>{it.x}</span>
               <span data-chip="p" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: 40, height: 26, padding: "0 8px", borderRadius: 999, border: "2px solid " + ch.border, background: ch.background, color: ch.color, fontWeight: 600, fontSize: 14, fontVariantNumeric: "tabular-nums" }}>p = {it.p}</span>
               {k === 0 && <span style={{ marginLeft: "auto", color: "#e5e7eb", fontSize: 13 }}>tas ut neste</span>}

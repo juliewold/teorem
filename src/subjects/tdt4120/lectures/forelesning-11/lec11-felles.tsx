@@ -354,7 +354,7 @@ export function MatrixSvg11({ M, n, x0 = 0, y0 = 0, title, cell = 36, cur = null
       els.push(
         <g key={"c" + i + "-" + j}>
           <rect x={cx(j)} y={cy(i)} width={cell} height={cell} rx={6} style={{ fill, stroke }} strokeWidth={sw} strokeDasharray={isUsed && !isCur ? "5 3" : undefined} />
-          <text x={cx(j) + cell / 2} y={cy(i) + cell / 2 + 6} textAnchor="middle" fontSize={17} fontWeight={active ? 600 : 500} style={{ fill: colr, fontVariantNumeric: "tabular-nums" }}>{v === null ? "NIL" : fmt(v)}</text>
+          <text x={cx(j) + cell / 2} y={cy(i) + cell / 2 + 6} textAnchor="middle" fontSize={17} fontWeight={active ? 600 : 400} style={{ fill: colr, fontVariantNumeric: "tabular-nums" }}>{v === null ? "NIL" : fmt(v)}</text>
         </g>
       );
     }

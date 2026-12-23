@@ -287,7 +287,7 @@ export function Hurtigbufferbilde({ f, r, n, visMinne = true }: { f: Format; r: 
                 return (
                   <g key={c.k}>
                     <text x={cx} y={harFoer ? y + 15 : y + 21} textAnchor="middle"
-                      style={{ fill: stil ? stil.tekst : "var(--fg)", fontSize: 13, fontWeight: aktiv || c.k === "sett" ? 600 : 500, fontFamily: c.k === "tag" || c.k === "blokk" ? "ui-monospace, monospace" : undefined }}>
+                      style={{ fill: stil ? stil.tekst : "var(--fg)", fontSize: 13, fontWeight: aktiv || c.k === "sett" ? 600 : 400, fontFamily: c.k === "tag" || c.k === "blokk" ? "ui-monospace, monospace" : undefined }}>
                       {c.tekst}
                     </text>
                     {harFoer && (

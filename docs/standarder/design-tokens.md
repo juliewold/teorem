@@ -80,6 +80,7 @@ komponenter legges inn i `theme.css`.
   `src/styles/fonts.css` laster dem. Kode, matematikk og Google-knappen har egne skrifter.
 - Bokstavavstand på overskrifter: `--tracking-heading`, og `--tracking-display` på hovedoverskriften på forsiden. Inter
   strammer selv inn stor tekst, så verdiene er små.
+- I undervisningsfigurer skiller 600 mot 400 det aktive fra resten. 600 mot 500 er for svakt. Bruk også farge eller ramme.
 - Størrelser: `--text-12`, `-13`, `-14`, `-15`, `-16`, `-18`, `-20`, `-24` og `-32`. Tallet er px ved vanlig tekststørrelse.
   Verdiene er `rem`, så teksten følger størrelsen brukeren har valgt i nettleseren.
 - 14 og 15 er for kontroller og hjelpetekst, 16 for brødtekst, 18–24 for overskrifter i kort og seksjoner, og 32 for sidetittel.

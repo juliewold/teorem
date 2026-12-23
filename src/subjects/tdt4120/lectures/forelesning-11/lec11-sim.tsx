@@ -260,7 +260,7 @@ function PrintFigure(st) {
       <MatrixSvg11 M={FW.Pi} n={5} x0={0} y0={296} title="Π" titleColor={VCOL11.pi} cell={34} cur={{ i: s.i, j: s.j }} used={used} rowRole={rowRole} colRole={colRole} usedColor={VCOL11.pi} updColor={"color-mix(in srgb, var(--c11-pi) 22%, var(--surface))"} />
       <text x={300} y={312} fontSize="15" fontWeight="600" style={{ fill: "var(--fg)" }}>Kallstakken</text>
       {st.stack.map(([a, b], idx) => (
-        <text key={idx} x={300} y={336 + idx * 22} fontSize="15" fontWeight={idx === st.stack.length - 1 ? 600 : 500} style={{ fill: idx === st.stack.length - 1 ? "var(--fg)" : "var(--muted)" }}>
+        <text key={idx} x={300} y={336 + idx * 22} fontSize="15" fontWeight={idx === st.stack.length - 1 ? 600 : 400} style={{ fill: idx === st.stack.length - 1 ? "var(--fg)" : "var(--muted)" }}>
           {"Print(Π, " + a + ", " + b + ")"}
         </text>
       ))}

@@ -62,7 +62,7 @@ const RX_DESC = { i: "siffer (1 = enere)", d: "antall siffer" };
 export function SimRadix() {
   const [v, setV] = React.useState("riktig");
   const cur = RX_VARIANTS.find(x => x.id === v) || RX_VARIANTS[0];
-  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 500, borderColor: on ? "var(--fg)" : undefined });
+  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 400, borderColor: on ? "var(--fg)" : undefined });
   return (
     <div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 0" }}>

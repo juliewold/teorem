@@ -435,7 +435,7 @@ function RecMemoSim({ example }: { example?: "rec" | "memo" } = {}) {
   const mode = example ?? selected;
   const steps = mode === "rec" ? REC_STEG : MEMO_STEG;
   const code = mode === "rec" ? REC_CODE : MEMO_CODE;
-  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 500 });
+  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 400, borderColor: on ? "var(--fg)" : undefined });
   return (
     <div>
       {!example && (

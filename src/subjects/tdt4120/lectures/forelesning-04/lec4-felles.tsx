@@ -207,7 +207,7 @@ export function Sq({ x, y, w = 56, h = 56, role, col, bg, bd, text, bold = true,
       position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center",
       borderRadius: 8, border: `3px ${dashed ? "dashed" : "solid"} ${ch ? ch.border : bd || "var(--fg)"}`,
-      background: ch ? ch.background : bg || "var(--surface)", color: ch ? ch.color : col || "var(--fg)", fontWeight: bold ? 600 : 500,
+      background: ch ? ch.background : bg || "var(--surface)", color: ch ? ch.color : col || "var(--fg)", fontWeight: bold ? 600 : 400,
       fontSize: fsz, fontVariantNumeric: "tabular-nums", opacity,
       transition: "left .45s ease, top .45s ease, background .2s, border-color .2s, opacity .2s", ...style
     }}>{text}{label}</div>

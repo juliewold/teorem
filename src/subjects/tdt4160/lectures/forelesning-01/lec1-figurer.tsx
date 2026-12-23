@@ -32,7 +32,7 @@ function Svg({ label, w, h, children }: { label: string; w: number; h: number; c
 // Tekst i figurene.
 function Tx({ x, y, size = 13, bold = false, fill = INK, anchor = "start", mono = false, children }: { x: number; y: number; size?: number; bold?: boolean; fill?: string; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} style={{ fill, fontSize: size, fontWeight: bold ? 600 : 500, fontFamily: mono ? "ui-monospace, monospace" : undefined }}>
+    <text x={x} y={y} textAnchor={anchor} style={{ fill, fontSize: size, fontWeight: bold ? 600 : 400, fontFamily: mono ? "ui-monospace, monospace" : undefined }}>
       {children}
     </text>
   );

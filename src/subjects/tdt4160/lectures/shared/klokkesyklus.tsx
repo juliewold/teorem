@@ -143,7 +143,7 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
           )}
 
           {Array.from({ length: sykler }, (_, i) => i + 1).map(c => (
-            <text key={`h${c}`} x={cx(c)} y={HODE_H - 9} textAnchor="middle" fontSize={12} fontWeight={aktiv === c ? 600 : 500} fill="var(--muted)">{c}</text>
+            <text key={`h${c}`} x={cx(c)} y={HODE_H - 9} textAnchor="middle" fontSize={12} fontWeight={aktiv === c ? 600 : 400} fill="var(--muted)">{c}</text>
           ))}
           <text x={6} y={HODE_H - 9} fontSize={11} fill="var(--muted)">Instruksjon / sykel</text>
 

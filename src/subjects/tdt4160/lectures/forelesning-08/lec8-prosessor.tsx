@@ -127,7 +127,7 @@ function Boks({ f, linjer, aktiv, rolle, storrelse = 12 }: { f: Form; linjer: Ar
       <rect x={f.x} y={f.y} width={f.w} height={f.h} rx={3} style={{ ...HALO, fill: st.fill, stroke: st.stroke, strokeWidth: st.sw }} />
       {linjer.map((l, n) => (
         <text key={n} x={f.x + (l.fx ?? 0.5) * f.w} y={f.y + l.fy * f.h} textAnchor={l.a ?? "middle"}
-          style={{ fill: st.tekst, fontSize: storrelse, fontWeight: l.fet ? 600 : 500 }}>{l.t}</text>
+          style={{ fill: st.tekst, fontSize: storrelse, fontWeight: l.fet ? 600 : 400 }}>{l.t}</text>
       ))}
     </g>
   );

@@ -173,7 +173,7 @@ export function SimTreeSucc({ example }: { example?: "min" | "suc" } = {}) {
   const [selected, setV] = React.useState("min");
   const v = example ?? selected;
   const cur = MS_VARIANTS.find(x => x.id === v) || MS_VARIANTS[0];
-  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 500, borderColor: on ? "var(--fg)" : undefined });
+  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 400, borderColor: on ? "var(--fg)" : undefined });
   return (
     <div>
       {!example && (
