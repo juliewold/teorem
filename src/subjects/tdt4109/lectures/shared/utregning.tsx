@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { lesUttrykk, PythonFeil, regnUt, type Feil, type Steg, type Utregning as Resultat } from "./python";
+import { lesUttrykk, minneFra, PythonFeil, regnUt, type Feil, type Steg, type Utregning as Resultat } from "./python";
 import { FeilTekst, VerdiTekst } from "./verdier";
 
 // Utregning av et uttrykk, én operasjon per linje. Delen som regnes ut på linjen, er understreket. Grunnen står til høyre.
@@ -29,9 +29,9 @@ function Stige({ resultat }: { resultat: Resultat }) {
   );
 }
 
-/** Hele utregningen, klar til å leses. */
-export function Utregning({ uttrykk }: { uttrykk: string }) {
-  return <Stige resultat={regnUt(uttrykk)} />;
+/** Hele utregningen, klar til å leses. `med` gir variablene verdier, for eksempel «x = 5; y = 2». */
+export function Utregning({ uttrykk, med }: { uttrykk: string; med?: string }) {
+  return <Stige resultat={regnUt(uttrykk, minneFra(med))} />;
 }
 
 /** Leseren skriver sitt eget uttrykk og får hele utregningen. */

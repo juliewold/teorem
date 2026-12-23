@@ -53,6 +53,7 @@
 .fl-root .itgk-utskrift-tittel { display: block; margin-bottom: 2px; color: var(--itgk-kode-svak); font-size: 0.8rem; }
 .fl-root .itgk-utskrift-linjer { font: 0.95rem/1.6 var(--itgk-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .fl-root .itgk-utskrift-linjer > span { display: block; }
+.fl-root .itgk-inndata { color: var(--itgk-kode-funksjon); }
 .fl-root .itgk-utskrift-feil { color: var(--itgk-kode-feil); }
 
 /* ---------- Verdier og små figurer ---------- */
@@ -104,7 +105,26 @@
 .fl-root .itgk-sporing td.is-uendret code { color: var(--muted); font-weight: 400; }
 .fl-root .itgk-kt { display: inline-block; color: var(--muted); font-size: 0.85rem; font-weight: 650; white-space: nowrap; }
 .fl-root .itgk-kt-maa { color: var(--fg); }
+.fl-root .itgk-variabel { display: block; white-space: nowrap; }
+.fl-root .itgk-nei { color: var(--itgk-feil); }
+.fl-root .itgk-sporing .is-inni > td:nth-child(3) { padding-left: 14px; }
 .fl-root .itgk-merk { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Betingelser og tekst ---------- */
+.fl-root .itgk-veier { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 0 16px; align-items: start; }
+.fl-root .itgk-veier .itgk-linjenr { flex-basis: 2rem; padding-right: 12px; }
+.fl-root .itgk-veier .itgk-utskrift { padding-left: 2rem; }
+.fl-root :is(.itgk-tallinje, .itgk-tegnrekke) { overflow-x: auto; }
+.fl-root :is(.itgk-tallinje, .itgk-tegnrekke) table { width: auto; border-collapse: collapse; font-size: 0.9rem; }
+.fl-root :is(.itgk-tallinje, .itgk-tegnrekke) :is(th,td) { padding: 6px 7px; border: 0; background: none; color: var(--muted); font-weight: 400; text-align: center; }
+.fl-root :is(.itgk-tallinje, .itgk-tegnrekke) tr > :first-child { padding: 6px 18px 6px 0; text-align: left; white-space: nowrap; }
+.fl-root .itgk-tallinje tbody th { color: var(--fg); }
+.fl-root .itgk-tallinje i { display: block; width: 13px; height: 13px; margin: 0 auto; border: 1.5px solid var(--muted); border-radius: 50%; box-sizing: border-box; }
+.fl-root .itgk-tallinje i.is-sann { border-color: var(--itgk-tall); background: var(--itgk-tall); }
+.fl-root .itgk-tallinje figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-align: left; }
+.fl-root .itgk-tegnrekke td { min-width: 2.4rem; }
+.fl-root .itgk-tegnrekke .is-tegn td { border-bottom: 2px solid var(--line); }
+.fl-root .itgk-tegnrekke .is-tegn code { font-size: 1.25rem; font-weight: 650; }
 
 /* ---------- Kjør linje for linje, og kryssoppgaver ---------- */
 .fl-root .itgk-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0; }
@@ -127,6 +147,13 @@
   .fl-root .itgk-linjenr { flex-basis: 2rem; padding-right: 12px; }
   .fl-root .itgk-utskrift { padding-left: 2rem; }
   .fl-root .itgk-utregning li, .fl-root .itgk-kjor-steg { grid-template-columns: minmax(0, 1fr); }
+  .fl-root .itgk-veier { grid-template-columns: minmax(0, 1fr); }
+  /* Betingelsen står på egen linje over prikkene, så hele rekken får plass. */
+  .fl-root .itgk-tallinje table, .fl-root .itgk-tallinje :is(thead,tbody) { display: block; width: 100%; }
+  .fl-root .itgk-tallinje tr { display: flex; flex-wrap: wrap; }
+  .fl-root .itgk-tallinje tr > :first-child { flex: 0 0 100%; padding: 6px 0 0; }
+  .fl-root .itgk-tallinje :is(th,td):not(:first-child) { flex: 1 1 0; padding: 5px 0; font-size: 0.75rem; }
+  .fl-root .itgk-tallinje i { width: 10px; height: 10px; }
   .fl-root .itgk-tabell table { font-size: 0.88rem; }
   .fl-root .itgk-tabell :is(th,td) { padding-right: 10px; }
   .fl-root .itgk-kryss legend { float: none; width: auto; padding: 0 0 4px; }

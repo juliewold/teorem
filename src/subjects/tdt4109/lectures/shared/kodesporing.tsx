@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Kode, KodeMedUtskrift, Utskrift } from "./kode";
-import { kjorProgram, repr, type MinneRad as Rad, type ProgramSteg } from "./python";
+import { kjorProgram, repr, type MinneRad as Rad, type ProgramSteg, type Verdi } from "./python";
 import { MinneRad, VerdiTekst } from "./verdier";
 
 // Viser hva som skjer når et program kjører. `Sporing` er en ferdig figur som kan leses, og er standardvalget.
@@ -17,31 +17,51 @@ function forklar(steg: ProgramSteg): ReactNode {
   const regning = regnet(steg);
   const utregning = regning && <><code>{regning}</code><br /></>;
   if (steg.feil) return <>{steg.feil.navn}: {steg.feil.forklaring}</>;
-  if (steg.slag === "print") return <>{utregning}Skriver ut <code>{steg.utskrift[steg.utskrift.length - 1]}</code></>;
-  if (steg.slag === "uttrykk") return <>{utregning}Verdien blir ikke lagret eller vist.</>;
-  const rad = steg.minne.find(r => r.endret) as Rad;
-  return <>{utregning}<code>{rad.navn}</code> får verdien <code>{repr(rad.verdi)}</code></>;
+  switch (steg.slag) {
+    case "print": return <>{utregning}{steg.skrevet ? <>Skriver ut <code>{steg.skrevet}</code></> : "Skriver ut en tom linje"}</>;
+    case "uttrykk": return steg.svar?.type === "NoneType" ? <>{utregning}Ferdig med kallet</> : <>{utregning}Verdien blir ikke lagret eller vist.</>;
+    case "import": return <>Gjør modulen <code>{steg.navn}</code> tilgjengelig</>;
+    case "def": return <>Husker funksjonen <code>{steg.navn}</code>. Koden i den kjøres ikke ennå.</>;
+    case "kall": return <>Kaller <code>{steg.navn}({(steg.args ?? []).map(repr).join(", ")})</code></>;
+    case "retur": return steg.utregninger.length ? <>{utregning}Returnerer <code>{repr(steg.svar as Verdi)}</code></> : <>Funksjonen er slutt uten <code>return</code>. Svaret blir <code>None</code></>;
+    case "betingelse": return <>{utregning}{steg.svar?.v ? "Sann" : "Usann"}: {steg.videre ? `går til linje ${steg.videre}` : "ingenting mer å kjøre"}</>;
+    default: {
+      const rad = steg.minne.find(r => r.endret) as Rad;
+      return <>{utregning}<code>{rad.navn}</code> får verdien <code>{repr(rad.verdi)}</code></>;
+    }
+  }
 }
 
-/** Koden med utskrift, og en sporingstabell under. Verdier som er nye på linjen, er uthevet. */
-export function Sporing({ kode }: { kode: string }) {
-  const { steg } = kjorProgram(kode);
+function MinneCelle({ rad }: { rad?: Rad }) {
+  return <td className={rad?.endret ? "is-ny" : "is-uendret"}>{rad && <VerdiTekst verdi={rad.verdi} utenType />}</td>;
+}
+
+/**
+ * Koden med utskrift, og en sporingstabell under. Verdier som er nye på linjen, er uthevet.
+ * Når programmet kaller egne funksjoner, viser tabellen hvor Python er, og bare variablene som finnes der.
+ */
+export function Sporing({ kode, svar, utenKode }: { kode: string; svar?: string[]; utenKode?: boolean }) {
+  const { steg } = kjorProgram(kode, svar);
   const navn = [...new Set(steg.flatMap(s => s.minne.map(rad => rad.navn)))];
+  const kall = steg.some(s => s.ramme);
   return (
     <div className="itgk-sporing">
-      <KodeMedUtskrift kode={kode} />
+      {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} />}
       <div className="itgk-tabell">
         <table>
-          <thead><tr><th scope="col">Linje</th><th scope="col">Hva som skjer</th>{navn.map(n => <th key={n} scope="col"><code>{n}</code></th>)}</tr></thead>
+          <thead><tr>
+            <th scope="col">Linje</th>{kall && <th scope="col">Hvor</th>}<th scope="col">Hva som skjer</th>
+            {kall ? <th scope="col">Variabler der</th> : navn.map(n => <th key={n} scope="col"><code>{n}</code></th>)}
+          </tr></thead>
           <tbody>
             {steg.map((s, i) => (
-              <tr key={i}>
+              <tr key={i} className={s.ramme ? "is-inni" : undefined}>
                 <td>{s.linje}</td>
+                {kall && <td>{s.ramme ? <code>{s.ramme}</code> : "hoved\u00ADprogram"}</td>}
                 <td>{forklar(s)}</td>
-                {navn.map(n => {
-                  const rad = s.minne.find(r => r.navn === n);
-                  return <td key={n} className={rad?.endret ? "is-ny" : "is-uendret"}>{rad && <VerdiTekst verdi={rad.verdi} utenType />}</td>;
-                })}
+                {kall
+                  ? <td>{s.minne.map(rad => <span key={rad.navn} className="itgk-variabel"><code>{rad.navn} = {repr(rad.verdi)}</code></span>)}</td>
+                  : navn.map(n => <MinneCelle key={n} rad={s.minne.find(r => r.navn === n)} />)}
               </tr>
             ))}
           </tbody>
@@ -52,9 +72,9 @@ export function Sporing({ kode }: { kode: string }) {
 }
 
 /** Forrige, Neste og Nullstill styrer koden, minnet og utskriften samlet. */
-export function Kodesporing({ kode }: { kode: string }) {
+export function Kodesporing({ kode, svar }: { kode: string; svar?: string[] }) {
   const [nr, setNr] = useState(0);
-  const { steg, utskrift } = kjorProgram(kode);
+  const { steg, utskrift } = kjorProgram(kode, svar);
   const na: ProgramSteg | undefined = steg[nr - 1];
   const variabler = Math.max(1, ...steg.map(s => s.minne.length));
   return (
@@ -68,7 +88,7 @@ export function Kodesporing({ kode }: { kode: string }) {
         <span aria-live="polite">Steg {nr}/{steg.length}</span>
       </div>
       <div className="itgk-kjor-steg">
-        <p aria-live="polite">{na ? forklar(na) : "Programmet har ikke startet."}</p>
+        <p aria-live="polite">{na?.ramme && <>I <code>{na.ramme}</code>: </>}{na ? forklar(na) : "Programmet har ikke startet."}</p>
         <div className="itgk-minnefigur" style={{ minHeight: `${variabler * 2.2}rem` }}>
           {na?.minne.map(rad => <MinneRad key={rad.navn} navn={rad.navn}><VerdiTekst verdi={rad.verdi} /></MinneRad>)}
         </div>

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { regnUt, repr, type Feil, type TypeNavn, type Verdi } from "./python";
+import { minneFra, PythonFeil, regnUt, repr, type Feil, type TypeNavn, type Verdi } from "./python";
 
 // Verdier i tekst, tabeller og utregninger. Fargene er de samme som i kodevinduet: tekst er grønn, tall og True/False er
 // oransje. Typen står alltid med ord ved siden av, for int og float har samme farge.
@@ -7,8 +7,8 @@ import { regnUt, repr, type Feil, type TypeNavn, type Verdi } from "./python";
 export function VerdiTekst({ verdi, utenType }: { verdi: Verdi; utenType?: boolean }) {
   return (
     <span className="itgk-verdi">
-      <code className={verdi.type === "str" ? "is-tekst" : verdi.type === "type" ? undefined : "is-tall"}>{repr(verdi)}</code>
-      {!utenType && verdi.type !== "type" && <small>{verdi.type}</small>}
+      <code className={verdi.type === "str" ? "is-tekst" : verdi.type === "type" || verdi.type === "NoneType" ? undefined : "is-tall"}>{repr(verdi)}</code>
+      {!utenType && verdi.type !== "type" && verdi.type !== "NoneType" && <small>{verdi.type}</small>}
     </span>
   );
 }
@@ -18,8 +18,15 @@ export function FeilTekst({ feil }: { feil: Feil }) {
 }
 
 /** Svaret på et uttrykk, regnet ut av tolken. */
-export function Svar({ uttrykk, utenType }: { uttrykk: string; utenType?: boolean }) {
-  const { svar, feil } = regnUt(uttrykk);
+export function Svar({ uttrykk, med, utenType }: { uttrykk: string; med?: string; utenType?: boolean }) {
+  let svar: Verdi | undefined;
+  let feil: Feil | undefined;
+  try {
+    ({ svar, feil } = regnUt(uttrykk, minneFra(med)));
+  } catch (e) {
+    if (!(e instanceof PythonFeil)) throw e;
+    feil = e.feil;
+  }
   return svar ? <VerdiTekst verdi={svar} utenType={utenType} /> : <FeilTekst feil={feil as Feil} />;
 }
 
@@ -27,8 +34,8 @@ export function Svar({ uttrykk, utenType }: { uttrykk: string; utenType?: boolea
 export function Deler({ deler }: { deler: { kode: string; navn: string; type?: TypeNavn }[] }) {
   return (
     <figure className="itgk-deler">
-      {deler.map(del => (
-        <span key={del.navn} className="itgk-del">
+      {deler.map((del, i) => (
+        <span key={i} className="itgk-del">
           <code className={del.type === "str" ? "is-tekst" : del.type ? "is-tall" : undefined}>{del.kode}</code>
           <span>{del.navn}</span>
         </span>
