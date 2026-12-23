@@ -1,0 +1,71 @@
+import type { ReactNode } from "react";
+import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism-light";
+import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
+import { kjorProgram } from "./python";
+
+// Kodevinduet i ITGK: mørk bakgrunn, linjenummer og utskriften i samme vindu. Biblioteket og fargetemaet (One Dark) er det
+// samme som på programmeringssidene. Her lastes bare Python, og fargene ligger som variabler i tdt4109.css.
+// Utskriften kommer fra tolken og skrives aldri for hånd.
+SyntaxHighlighter.registerLanguage("python", python);
+
+type KodeNode = { value?: string | number; properties?: { className?: unknown[] }; children?: KodeNode[] };
+
+const innhold = (node: KodeNode): string => node.value !== undefined ? String(node.value) : (node.children ?? []).map(innhold).join("");
+
+function tegn(node: KodeNode, key: number): ReactNode {
+  if (node.value !== undefined) return node.value;
+  // Prism regner print som et nøkkelord. Den er en vanlig funksjon og skal ha samme farge som int() og str().
+  const klasser = innhold(node) === "print" ? ["token", "builtin"] : node.properties?.className ?? [];
+  return <span key={key} className={klasser.join(" ") || undefined}>{node.children?.map(tegn)}</span>;
+}
+
+function Linjer({ rows, aktiv, ferdig, feilLinje }: { rows: KodeNode[]; aktiv?: number; ferdig?: number; feilLinje?: number }) {
+  return rows.map((rad, i) => {
+    const nr = i + 1;
+    const klasse = ["itgk-linje", nr === aktiv && "is-aktiv", nr === feilLinje && "is-feil", ferdig !== undefined && nr > ferdig && nr !== aktiv && "is-venter"];
+    return (
+      <span key={nr} className={klasse.filter(Boolean).join(" ")} aria-current={nr === aktiv ? "step" : undefined}>
+        <span className="itgk-linjenr" aria-hidden="true">{nr}</span>
+        <span>{tegn(rad, nr)}</span>
+      </span>
+    );
+  });
+}
+
+export function Kode({ kode, aktiv, ferdig, feilLinje, utskrift }: {
+  kode: string;
+  /** Linjen som kjøres nå, talt fra 1. */
+  aktiv?: number;
+  /** Linjer til og med denne er kjørt. */
+  ferdig?: number;
+  feilLinje?: number;
+  utskrift?: ReactNode;
+}) {
+  return (
+    <div className="itgk-kode">
+      <SyntaxHighlighter language="python" useInlineStyles={false} wrapLines
+        renderer={({ rows }) => <Linjer rows={rows as KodeNode[]} aktiv={aktiv} ferdig={ferdig} feilLinje={feilLinje} />}>
+        {kode}
+      </SyntaxHighlighter>
+      {utskrift}
+    </div>
+  );
+}
+
+export function Utskrift({ linjer, feil, reserver = 0 }: { linjer: string[]; feil?: { navn: string; melding: string; linje?: number }; reserver?: number }) {
+  return (
+    <div className="itgk-utskrift">
+      <span className="itgk-utskrift-tittel">Utskrift</span>
+      <div className="itgk-utskrift-linjer" style={reserver ? { minHeight: `${reserver * 1.6}em` } : undefined}>
+        {linjer.map((linje, i) => <span key={i}>{linje || " "}</span>)}
+        {feil && <span className="itgk-utskrift-feil">{feil.linje ? `Linje ${feil.linje}: ` : ""}{feil.navn}: {feil.melding}</span>}
+      </div>
+    </div>
+  );
+}
+
+/** Kode med utskriften rett under. Et program som ikke skriver ut noe, vises uten utskriftsfelt. */
+export function KodeMedUtskrift({ kode }: { kode: string }) {
+  const { utskrift, feil } = kjorProgram(kode);
+  return <Kode kode={kode} feilLinje={feil?.linje} utskrift={(utskrift.length > 0 || feil) && <Utskrift linjer={utskrift} feil={feil} />} />;
+}

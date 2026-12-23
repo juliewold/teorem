@@ -1,0 +1,133 @@
+/* Stiler for TDT4109-forelesningene, over den felles forelesningsstilen i components/lecture.
+   Kodevinduet er den eneste flaten med bakgrunn. Resten bygges av tekst, luft og tynne linjer, i én felles bredde. */
+.fl-root.itgk {
+  /* Kodevinduet er mørkt i begge temaer. Fargene er One Dark, som på programmeringssidene. Kommentarene er lysere enn
+     i originalen, slik at de kan leses. */
+  --itgk-kode-bg: hsl(220 13% 18%);
+  --itgk-kode-linje: hsl(220 13% 28%);
+  --itgk-kode-fg: hsl(220 14% 78%);
+  --itgk-kode-svak: hsl(220 10% 62%);
+  --itgk-kode-tekst: hsl(95 38% 62%);
+  --itgk-kode-tall: hsl(29 54% 65%);
+  --itgk-kode-funksjon: hsl(207 82% 70%);
+  --itgk-kode-ord: hsl(286 60% 74%);
+  --itgk-kode-feil: hsl(355 75% 74%);
+  /* De samme rollene på sidens egen bakgrunn. */
+  --itgk-tekst: color-mix(in srgb, var(--green) 85%, var(--fg));
+  --itgk-tall: color-mix(in srgb, var(--amber) 90%, var(--fg));
+  --itgk-feil: color-mix(in srgb, var(--red) 90%, var(--fg));
+  --itgk-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+/* På mørk side er fargene helt like dem i kodevinduet. */
+:root[data-theme="dark"] .fl-root.itgk {
+  --itgk-tekst: var(--itgk-kode-tekst);
+  --itgk-tall: var(--itgk-kode-tall);
+  --itgk-feil: var(--itgk-kode-feil);
+}
+/* Overskrift, tekst, kode, tabeller og bunnlinje deler én lesebredde, midt i innholdsfeltet. */
+.fl-root.itgk .lec-main { max-width: calc(46rem + 2 * clamp(20px, 3vw, 40px)); }
+.fl-root.itgk .lec-body h3 { margin-top: 2.6rem; }
+.fl-root.itgk code { font-family: var(--itgk-mono); font-size: 0.94em; }
+.fl-root.itgk .itgk-tema :is(p,li) > code { padding: 1px 4px; border-radius: 4px; background: var(--code-bg); }
+.fl-root.itgk .is-tekst { color: var(--itgk-tekst); }
+.fl-root.itgk .is-tall { color: var(--itgk-tall); }
+.fl-root.itgk code.is-feil { color: var(--itgk-feil); }
+.fl-root.itgk figure { margin: 20px 0; }
+
+/* ---------- Kode og utskrift ---------- */
+.fl-root .itgk-kode { margin: 16px 0 20px; border-radius: 10px; background: var(--itgk-kode-bg); color: var(--itgk-kode-fg); overflow: hidden; }
+.fl-root .itgk-kode pre { margin: 0; padding: 14px 0; overflow-x: auto; background: none; color: inherit; }
+.fl-root .itgk-kode :is(pre,code) { font: 0.95rem/1.7 var(--itgk-mono); }
+.fl-root .itgk-kode code { display: block; width: max-content; min-width: 100%; white-space: pre; }
+.fl-root .itgk-linje { display: flex; padding-right: 18px; }
+.fl-root .itgk-linjenr { flex: 0 0 2.8rem; padding-right: 16px; color: var(--itgk-kode-svak); text-align: right; user-select: none; }
+.fl-root .itgk-linje.is-aktiv { background: var(--itgk-kode-linje); box-shadow: inset 3px 0 0 var(--itgk-kode-funksjon); }
+.fl-root .itgk-linje.is-feil { box-shadow: inset 3px 0 0 var(--itgk-kode-feil); }
+.fl-root .itgk-linje.is-venter > :last-child { opacity: 0.55; }
+.fl-root .itgk-kode .string { color: var(--itgk-kode-tekst); }
+.fl-root .itgk-kode :is(.number,.boolean) { color: var(--itgk-kode-tall); }
+.fl-root .itgk-kode :is(.builtin,.function) { color: var(--itgk-kode-funksjon); }
+.fl-root .itgk-kode .keyword { color: var(--itgk-kode-ord); }
+.fl-root .itgk-kode .comment { color: var(--itgk-kode-svak); font-style: italic; }
+.fl-root .itgk-utskrift { padding: 10px 18px 14px 2.8rem; border-top: 1px solid var(--itgk-kode-linje); }
+.fl-root .itgk-utskrift-tittel { display: block; margin-bottom: 2px; color: var(--itgk-kode-svak); font-size: 0.8rem; }
+.fl-root .itgk-utskrift-linjer { font: 0.95rem/1.6 var(--itgk-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fl-root .itgk-utskrift-linjer > span { display: block; }
+.fl-root .itgk-utskrift-feil { color: var(--itgk-kode-feil); }
+
+/* ---------- Verdier og små figurer ---------- */
+.fl-root .itgk-verdi { white-space: nowrap; }
+.fl-root .itgk-verdi code { font-weight: 650; }
+.fl-root .itgk-verdi small { margin-left: 6px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+.fl-root .itgk-deler { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+.fl-root .itgk-del { display: grid; gap: 5px; justify-items: center; color: var(--muted); font-size: 0.85rem; }
+.fl-root .itgk-del code { width: 100%; padding: 0 8px 5px; border-bottom: 2px solid var(--line); box-sizing: border-box; color: var(--fg); font-size: 1.25rem; font-weight: 650; text-align: center; white-space: pre; }
+.fl-root .itgk-del code.is-tekst { color: var(--itgk-tekst); }
+.fl-root .itgk-del code.is-tall { color: var(--itgk-tall); }
+.fl-root .itgk-minnefigur { display: grid; gap: 8px; justify-items: start; align-content: start; }
+.fl-root .itgk-minnerad { display: grid; grid-template-columns: minmax(4.5rem, auto) 34px auto; gap: 12px; align-items: center; }
+.fl-root .itgk-minnerad > code { font-weight: 650; }
+.fl-root .itgk-pil { position: relative; display: block; height: 1px; background: var(--muted); }
+.fl-root .itgk-pil::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid var(--muted); border-right: 1px solid var(--muted); transform: rotate(45deg); }
+.fl-root .itgk-kjede, .fl-root .itgk-kjede-ledd { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
+.fl-root .itgk-pil.has-navn { height: auto; padding: 0 18px 4px 6px; border-bottom: 1px solid var(--muted); background: none; }
+.fl-root .itgk-pil.has-navn::after { top: auto; bottom: -4px; }
+.fl-root .itgk-grupper { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.fl-root .itgk-grupper > span { display: grid; gap: 8px; color: var(--muted); font-size: 0.85rem; }
+.fl-root .itgk-prikker { display: flex; gap: 6px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+.fl-root .itgk-prikker i { width: 14px; height: 14px; border-radius: 50%; background: var(--muted); }
+.fl-root .is-rest .itgk-prikker i { background: var(--itgk-tall); }
+
+/* ---------- Utregning ---------- */
+.fl-root.itgk .itgk-utregning { margin: 14px 0 20px; padding: 0; list-style: none; }
+.fl-root .itgk-utregning li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px 24px; align-items: baseline; margin: 0; padding: 5px 0; }
+.fl-root.itgk .itgk-utregning li > code { padding: 0; background: none; font-size: 1.05rem; line-height: 1.7; white-space: pre-wrap; }
+.fl-root .itgk-uttrykk .is-markert { padding-bottom: 2px; border-bottom: 2px solid var(--accent); }
+.fl-root .itgk-uttrykk .is-markert.is-feil { border-bottom-color: var(--red); }
+.fl-root .itgk-utregning-svar .itgk-verdi code { font-size: 1.05rem; }
+.fl-root .itgk-grunn { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+.fl-root .itgk-eget { margin: 14px 0; }
+.fl-root .itgk-eget label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 600; }
+.fl-root .itgk-eget input { width: 100%; max-width: 26rem; min-height: 42px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--app-control-border); border-radius: 8px; background: var(--surface); color: var(--fg); font: 1rem var(--itgk-mono); }
+.fl-root .itgk-eget > div { min-height: 9rem; }
+
+/* ---------- Tekst og tabeller ---------- */
+.fl-root.itgk .itgk-merknad { margin: 18px 0; padding-left: 14px; border-left: 2px solid var(--accent); }
+.fl-root.itgk .itgk-merknad.is-feil { border-left-color: var(--red); }
+.fl-root .itgk-tabell { margin: 14px 0 20px; overflow-x: auto; }
+.fl-root .itgk-tabell table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.fl-root .itgk-tabell :is(th,td) { padding: 9px 16px 9px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; vertical-align: baseline; line-height: 1.5; }
+.fl-root .itgk-tabell :is(th,td):last-child { padding-right: 0; }
+.fl-root .itgk-tabell th { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.fl-root .itgk-tabell td > code { white-space: nowrap; }
+.fl-root .itgk-sporing td > code { white-space: normal; }
+.fl-root .itgk-sporing td.is-uendret code { color: var(--muted); font-weight: 400; }
+.fl-root .itgk-kt { display: inline-block; color: var(--muted); font-size: 0.85rem; font-weight: 650; white-space: nowrap; }
+.fl-root .itgk-kt-maa { color: var(--fg); }
+.fl-root .itgk-merk { color: var(--muted); font-size: 0.9rem; }
+
+/* ---------- Kjør linje for linje, og kryssoppgaver ---------- */
+.fl-root .itgk-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0; }
+.fl-root .itgk-knapper > span { color: var(--muted); font-size: 0.92rem; }
+.fl-root .itgk-kjor-steg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 24px; align-items: start; }
+.fl-root .itgk-kjor-steg > p { min-height: 5em; margin: 0; }
+.fl-root .itgk-kryss { margin: 14px 0; }
+.fl-root .itgk-kryss fieldset { min-width: 0; margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); }
+.fl-root .itgk-kryss legend { float: left; width: 12rem; max-width: 100%; padding: 6px 12px 0 0; font-weight: 650; }
+.fl-root .itgk-kryss-valg { display: flex; flex-wrap: wrap; gap: 2px 20px; }
+.fl-root .itgk-kryss-valg label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
+.fl-root .itgk-kryss-valg input { accent-color: var(--accent); }
+.fl-root .itgk-kryss-valg label.is-riktig { color: var(--itgk-tekst); font-weight: 700; }
+.fl-root .itgk-kryss-valg label.is-galt { color: var(--itgk-feil); }
+.fl-root .itgk-kryss-svar { clear: both; }
+.fl-root.itgk .itgk-kryss-svar .itgk-utregning { margin: 6px 0; }
+
+@media (max-width: 600px) {
+  .fl-root .itgk-kode :is(pre,code), .fl-root .itgk-utskrift-linjer { font-size: 0.85rem; }
+  .fl-root .itgk-linjenr { flex-basis: 2rem; padding-right: 12px; }
+  .fl-root .itgk-utskrift { padding-left: 2rem; }
+  .fl-root .itgk-utregning li, .fl-root .itgk-kjor-steg { grid-template-columns: minmax(0, 1fr); }
+  .fl-root .itgk-tabell table { font-size: 0.88rem; }
+  .fl-root .itgk-tabell :is(th,td) { padding-right: 10px; }
+  .fl-root .itgk-kryss legend { float: none; width: auto; padding: 0 0 4px; }
+}
