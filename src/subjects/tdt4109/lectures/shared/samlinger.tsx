@@ -89,7 +89,7 @@ export function Navnefigur({ kode, linjer }: { kode: string; linjer: number[] })
         const s = steg.filter(x => x.linje === linje).at(-1);
         const grupper = new Map<number | string, { navn: string[]; verdi: Verdi }>();
         for (const { navn, verdi } of s?.minne ?? []) {
-          const nokkel = verdi.type === "list" ? objektnummer(verdi) : navn;
+          const nokkel = ["list", "dict", "set", "ndarray"].includes(verdi.type) ? objektnummer(verdi) : navn;
           grupper.set(nokkel, { navn: [...(grupper.get(nokkel)?.navn ?? []), navn], verdi });
         }
         return (

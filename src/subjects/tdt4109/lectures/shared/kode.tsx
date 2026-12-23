@@ -75,7 +75,7 @@ export function Utskrift({ linjer, feil, reserver = 0 }: { linjer: string[]; fei
 }
 
 /** Kode med utskriften rett under. Et program som ikke skriver ut noe, vises uten utskriftsfelt. */
-export function KodeMedUtskrift({ kode, svar }: { kode: string; svar?: string[] }) {
-  const { utskrift, feil } = kjorProgram(kode, svar);
+export function KodeMedUtskrift({ kode, svar, filer }: { kode: string; svar?: string[]; filer?: Record<string, string> }) {
+  const { utskrift, feil } = kjorProgram(kode, svar, filer);
   return <Kode kode={kode} feilLinje={feil?.linje} utskrift={(utskrift.length > 0 || feil) && <Utskrift linjer={utskrift} feil={feil} />} />;
 }

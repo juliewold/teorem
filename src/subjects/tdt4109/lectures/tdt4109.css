@@ -28,6 +28,8 @@
 .fl-root.itgk .lec-main { max-width: calc(46rem + 2 * clamp(20px, 3vw, 40px)); }
 .fl-root.itgk .lec-body h3 { margin-top: 2.6rem; }
 .fl-root.itgk code { font-family: var(--itgk-mono); font-size: 0.94em; }
+/* Flere mellomrom på rad betyr noe i kode. */
+.fl-root.itgk .itgk-tema :is(p,li,td) > code { white-space: pre-wrap; }
 .fl-root.itgk .itgk-tema :is(p,li) > code { padding: 1px 4px; border-radius: 4px; background: var(--code-bg); }
 .fl-root.itgk .is-tekst { color: var(--itgk-tekst); }
 .fl-root.itgk .is-tall { color: var(--itgk-tall); }
@@ -108,6 +110,8 @@
 .fl-root .itgk-variabel { display: block; white-space: nowrap; }
 .fl-root .itgk-nei { color: var(--itgk-feil); }
 .fl-root .itgk-sporing .is-inni > td:nth-child(3) { padding-left: 14px; }
+/* Innholdet i en fil, vist som ren tekst. */
+.fl-root .itgk-fil { margin: 14px 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--border); background: none; color: inherit; font: 0.95rem/1.6 var(--itgk-mono); overflow-x: auto; }
 .fl-root .itgk-merk { color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- Betingelser og tekst ---------- */
@@ -137,6 +141,69 @@
 .fl-root .itgk-navnegruppe { display: grid; grid-template-columns: minmax(2rem, auto) 34px auto; gap: 12px; align-items: center; }
 .fl-root .itgk-navnegruppe > :first-child { display: grid; gap: 2px; font-weight: 650; }
 .fl-root .itgk-navnegruppe.is-delt > :first-child { border-right: 2px solid var(--accent); }
+
+/* ---------- Tekst som deles, og arrays ---------- */
+.fl-root .itgk-splitt td.is-skille { min-width: 0; border-bottom-color: transparent; }
+.fl-root .itgk-splitt td.is-skille code { color: var(--accent); }
+.fl-root .itgk-elementvis td code { font-size: 1.05rem; font-weight: 650; }
+.fl-root .itgk-elementvis td code:not([class]) { font-weight: 400; }
+.fl-root .itgk-elementvis td { min-width: 3.2rem; }
+.fl-root .itgk-elementvis tr.is-svar > * { border-top: 1px solid var(--muted); }
+.fl-root .itgk-rutenett { display: flex; flex-wrap: wrap; gap: 22px 34px; }
+.fl-root .itgk-rutenett > div { display: grid; gap: 6px; justify-items: start; align-content: start; max-width: 100%; overflow-x: auto; }
+.fl-root .itgk-rutenett > div > code { font-weight: 650; }
+.fl-root .itgk-rutenett small { color: var(--muted); font-size: 0.85rem; }
+.fl-root .itgk-rutenett table { width: auto; border-collapse: collapse; }
+.fl-root .itgk-rutenett :is(th,td) { min-width: 2.3rem; padding: 6px 8px; border: 0; background: none; color: var(--muted); font-size: 0.8rem; font-weight: 400; text-align: center; box-sizing: border-box; }
+.fl-root .itgk-rutenett tr > :first-child { min-width: 1.4rem; padding-left: 0; }
+.fl-root .itgk-rutenett tbody td { border: 1px solid var(--line); }
+.fl-root .itgk-rutenett td code { font-size: 1rem; }
+.fl-root .itgk-rutenett td code[class] { font-weight: 650; }
+.fl-root .itgk-rutenett tbody td.o { border-top: 2px solid var(--accent); }
+.fl-root .itgk-rutenett tbody td.u { border-bottom: 2px solid var(--accent); }
+.fl-root .itgk-rutenett tbody td.v { border-left: 2px solid var(--accent); }
+.fl-root .itgk-rutenett tbody td.h { border-right: 2px solid var(--accent); }
+
+/* ---------- Ordbøker, mengder og JSON ---------- */
+.fl-root .itgk-ordbok { overflow-x: auto; }
+.fl-root .itgk-ordbok-hode { display: grid; grid-template-columns: 7rem auto; gap: 46px; margin-bottom: 6px; color: var(--muted); font-size: 0.85rem; }
+.fl-root .itgk-niva { display: grid; gap: 8px; justify-items: start; }
+.fl-root .itgk-niva > div { display: grid; grid-template-columns: minmax(7rem, max-content) 34px auto; gap: 6px; align-items: baseline; }
+.fl-root .itgk-niva > div > code { font-weight: 650; }
+.fl-root .itgk-niva .itgk-pil { align-self: start; margin-top: 0.8em; }
+.fl-root .itgk-niva .itgk-niva { padding: 0 0 6px 14px; border-left: 1px solid var(--line); }
+.fl-root .itgk-niva .itgk-niva > div { grid-template-columns: minmax(3rem, max-content) 34px auto; }
+.fl-root .itgk-niva .is-valgt > code { justify-self: start; border-bottom: 2px solid var(--accent); border-radius: 0; }
+.fl-root .itgk-niva .is-valgt > .itgk-pil { background: var(--accent); }
+.fl-root .itgk-niva .is-valgt > .itgk-pil::after { border-color: var(--accent); }
+.fl-root .itgk-mengder { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 22px 28px; }
+.fl-root .itgk-mengder > div { display: grid; gap: 4px; justify-items: start; color: var(--muted); font-size: 0.9rem; }
+.fl-root .itgk-mengder > div > code { color: var(--fg); font-size: 1.05rem; font-weight: 650; }
+.fl-root .itgk-mengder svg { width: 190px; max-width: 100%; }
+.fl-root .itgk-mengder .is-fylt { fill: color-mix(in srgb, var(--accent) 26%, transparent); }
+.fl-root .itgk-mengder .is-ring { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.fl-root .itgk-mengder text { fill: var(--fg); font: 0.85rem var(--itgk-mono); text-anchor: middle; dominant-baseline: central; }
+.fl-root .itgk-jsonvei { display: grid; gap: 26px; }
+.fl-root .itgk-jsonvei > div { display: grid; grid-template-columns: 9rem minmax(13rem, 1fr) 10rem; gap: 18px; align-items: center; }
+.fl-root .itgk-jsonvei small { display: block; color: var(--muted); font-size: 0.85rem; }
+.fl-root .itgk-jsonpiler { display: grid; gap: 10px; }
+.fl-root .itgk-pil.is-tilbake::after { right: auto; left: 0; transform: rotate(-135deg); }
+.fl-root .itgk-pil.is-tilbake { padding: 0 6px 4px 18px; }
+
+/* ---------- Plott ---------- */
+.fl-root .itgk-plott svg { display: block; width: 100%; max-width: 34rem; }
+.fl-root .itgk-plott text { fill: var(--muted); font-size: 0.78rem; }
+.fl-root .itgk-plott .is-tittel { fill: var(--fg); font-size: 0.9rem; font-weight: 650; }
+.fl-root .itgk-plott .is-rute { stroke: var(--line); }
+.fl-root .itgk-plott .is-akse { fill: none; stroke: var(--muted); }
+.fl-root .itgk-plott :is(polyline, g > line:not(.is-rute)) { fill: none; stroke: currentColor; stroke-width: 2; }
+.fl-root .itgk-plott .is-stiplet { stroke-dasharray: 7 5; }
+.fl-root .itgk-plott .is-farge1 { color: var(--accent); }
+.fl-root .itgk-plott .is-farge2 { color: var(--itgk-tekst); }
+.fl-root .itgk-plott .is-farge3 { color: var(--red); }
+.fl-root .itgk-plott :is(circle, rect) { fill: currentColor; }
+.fl-root .itgk-plott .is-kake path { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.fl-root .itgk-plott .is-andel { fill: var(--fg); font-weight: 650; }
 
 /* ---------- Kjør linje for linje, og kryssoppgaver ---------- */
 .fl-root .itgk-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0; }
@@ -175,5 +242,11 @@
   .fl-root .itgk-utdrag .is-tegn code { font-size: 0.85rem; }
   .fl-root .itgk-utdrag tr > :first-child { padding-right: 8px; }
   .fl-root .itgk-utdrag tr > :last-child { padding-left: 10px; }
+  .fl-root .itgk-ordbok-hode { grid-template-columns: 4rem auto; gap: 36px; }
+  .fl-root .itgk-niva > div, .fl-root .itgk-niva .itgk-niva > div { grid-template-columns: minmax(3rem, max-content) 22px auto; }
+  .fl-root .itgk-niva .itgk-niva { padding-left: 8px; }
+  .fl-root .itgk-niva .itgk-verdi { white-space: normal; }
+  .fl-root .itgk-jsonvei > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .fl-root .itgk-rutenett :is(th,td) { min-width: 2rem; padding: 5px 6px; }
   .fl-root .itgk-kryss legend { float: none; width: auto; padding: 0 0 4px; }
 }
