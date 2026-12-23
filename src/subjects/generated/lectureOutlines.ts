@@ -4,6 +4,19 @@
 export type LectureOutlineTheme = { id: number; label: string; title: string };
 
 export const LECTURE_OUTLINES: Record<string, Record<string, LectureOutlineTheme[]>> = {
+  tdt4109: {
+    "f1": [
+      {"id":1,"label":"1","title":"Slik kjører Python et program"},
+      {"id":2,"label":"2","title":"Verdier og typer"},
+      {"id":3,"label":"3","title":"Regneoperatorene"},
+      {"id":4,"label":"4","title":"Rekkefølgen i et uttrykk"},
+      {"id":5,"label":"5","title":"Variabler"},
+      {"id":6,"label":"6","title":"Når typer møtes"},
+      {"id":7,"label":"7","title":"Fra én type til en annen"},
+      {"id":8,"label":"8","title":"Følg koden for hånd"},
+      {"id":9,"label":"","title":"Oppsummering"},
+    ],
+  },
   tdt4120: {
     "1": [
       {"id":1,"label":"1","title":"Hva og hvorfor?"},

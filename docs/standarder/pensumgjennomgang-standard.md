@@ -2,7 +2,7 @@
 
 Dette dokumentet beskriver hvordan innholdet i en pensumgjennomgang bygges opp, uansett fag. Det beskriver de to
 formatene som finnes i dag, hva de må inneholde, og hvordan nytt innhold legges til. Faglige krav står i fagets egen
-pedagogiske standard, for eksempel [TDT4120](tdt4120-pedagogisk-standard.md) og [TDT4160](tdt4160-pedagogisk-standard.md).
+pedagogiske standard, for eksempel [TDT4120](tdt4120-pedagogisk-standard.md), [TDT4160](tdt4160-pedagogisk-standard.md) og [TDT4109](tdt4109-pedagogisk-standard.md).
 
 Standarden setter krav til form, kilder og struktur. Den setter ikke krav til faglig innhold.
 Tester i `tests/pensumgjennomgang-structure.test.mjs` sjekker de delene som kan kontrolleres automatisk.

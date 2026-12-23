@@ -85,7 +85,8 @@ Read [AGENTS.md](AGENTS.md) for repository conventions. The guides are in Norweg
 - **Course content:** [new course](docs/fag/nytt-fag.md),
   [TDT4120 lectures](docs/fag/tdt4120-forelesninger.md),
   [structure of the course reviews](docs/standarder/pensumgjennomgang-standard.md),
-  teaching standards for [TDT4120](docs/standarder/tdt4120-pedagogisk-standard.md) and
+  teaching standards for [TDT4109](docs/standarder/tdt4109-pedagogisk-standard.md),
+  [TDT4120](docs/standarder/tdt4120-pedagogisk-standard.md) and
   [TDT4160](docs/standarder/tdt4160-pedagogisk-standard.md), and the
   [visual standard for simulations](docs/standarder/visuell-standard-simulering.md)
 - **Design:** [design system](docs/standarder/design-tokens.md)
