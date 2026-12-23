@@ -47,6 +47,14 @@ Oppsummeringen introduserer ikke noe nytt.
 | Hvilken verdi en nøkkel viser til, også i nøstede data | `Ordbokfigur`: `sti` markerer oppslaget |
 | Hva mengdeoperasjonene gir | `Mengdefigur` |
 | Hvordan data blir til JSON og tilbake | `Jsonvei` |
+| Hva som skjer når noe feiler i en `try` | `Veier` og `Sporing`: raden med feilen, og raden med `except` |
+| Hvordan et program spør en tjener | `Foresporsel`: svarene fra tjeneren ligger i `FILER`, med adressen som nøkkel |
+| Hvordan rekursive kall venter på hverandre | `Rekursjon`: ett kall per linje, kallene nedover og svarene oppover |
+| Kall som deler seg, eller hvilke funksjoner som bruker hverandre | `Kalltre`, med `bareNavn` for det siste |
+| Hvordan binærsøk krymper området | `Halvering` |
+| Hvordan en liste blir sortert | `Listerader`: listen etter hvert bytte |
+| Hva delene av en oppgavetekst blir til i koden | `Oppgavetekst` |
+| En kjøring av kode som allerede står på siden | `KodeMedUtskrift` med `kjent`, så koden ikke gjentas |
 | Flere korte uttrykk og svar | `Tabell` |
 
 Sporingstabellen er den samme som studenten tegner på eksamen. Derfor brukes den fra første gang en variabel dukker opp.
