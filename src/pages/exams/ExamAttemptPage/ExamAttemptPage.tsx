@@ -1,5 +1,5 @@
 import "../../../components/exams/examSimulation/examSimulation.css";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
 import { ExamSimulationView } from "../../../components/exams/examSimulation/ExamSimulationView";
@@ -11,7 +11,11 @@ import {
   type AttemptTask,
   type ExamAttempt,
 } from "../../../services/exams/examAttemptsService";
+import type { ExamSet } from "../../../components/exams/examSet/examSetModel";
+import { getExamSet, isStoredSet } from "../../../services/exams/examSetsService";
 import { getExamsBySubject, type DatabaseExam } from "../../../services/exams/examsService";
+
+const SetResults = lazy(() => import("../../../components/exams/examSet/SetResults").then(module => ({ default: module.SetResults })));
 
 // Ett forsøk: simuleringen mens det pågår, og resultatet etterpå. Samme adresse for begge.
 export const ExamAttemptPage = () => {
@@ -19,6 +23,7 @@ export const ExamAttemptPage = () => {
   const { bank } = useExamSources(subjectId);
   const [attempt, setAttempt] = useState<ExamAttempt | null>(null);
   const [pdfExam, setPdfExam] = useState<DatabaseExam | null>(null);
+  const [examSet, setExamSet] = useState<ExamSet | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
@@ -35,7 +40,9 @@ export const ExamAttemptPage = () => {
           const exams = await getExamsBySubject(subjectId);
           pdf = exams.find((exam) => exam.id === loaded.examRef.slice(3)) ?? null;
         }
+        const stored = isStoredSet(loaded.examRef) ? await getExamSet(loaded.examRef) : null;
         if (cancelled) return;
+        setExamSet(stored);
         setAttempt(loaded);
         setPdfExam(pdf);
         setError("");
@@ -94,11 +101,22 @@ export const ExamAttemptPage = () => {
         <ExamSimulationView
           key={attempt.id}
           attempt={attempt}
+          examSet={examSet}
           title={attempt.examTitle}
           pdfPath={pdfExam?.examFilePath ?? null}
           resolveCard={resolveCard}
           onFinished={() => setReloadKey((value) => value + 1)}
         />
+      </main>
+    );
+  }
+
+  if (examSet) {
+    return (
+      <main className="page-container attempt-page">
+        <Suspense fallback={<LoadingPlaceholder label="Laster resultatet..." />}>
+          <SetResults attempt={attempt} examSet={examSet} />
+        </Suspense>
       </main>
     );
   }

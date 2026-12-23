@@ -5,11 +5,12 @@ import type { BankCoverage, BankSetSummary, SolutionPageSet } from "../../../ser
 import type { SimulatableExam } from "../../../services/exams/examAttemptsService";
 import type { DatabaseExam } from "../../../services/exams/examsService";
 
-export type HubRowKind = "bank" | "pdf" | "solution";
+export type HubRowKind = "bank" | "set" | "pdf" | "solution";
 
 export type Tag = { label: string; tone: "complete" | "custom" | "partial" | "original" };
 
 const ORIGINAL_FORM: Tag = { label: "Original svarform", tone: "original" };
+const TEOREM_FORM: Tag = { label: "Laget av Teorem", tone: "custom" };
 const CUSTOM_FORM: Tag = { label: "Tilpasset svarform", tone: "custom" };
 
 export type HubRow = {
@@ -97,6 +98,24 @@ export function buildHubRows(input: {
     });
   }
 
+  // Lagrede sett. En PDF fra samme eksamen vises fortsatt på sin egen rad.
+  for (const exam of input.simulatable) {
+    if (!exam.stored) continue;
+    const { year, session, origin } = exam.stored;
+    rows.push({
+      id: exam.examRef,
+      kind: "set",
+      year,
+      title: exam.title,
+      meta: metaParts([session, durationLabel(exam.durationMinutes)]),
+      coverage: COMPLETE_COVERAGE,
+      form: origin === "teorem" ? TEOREM_FORM : ORIGINAL_FORM,
+      examRef: exam.examRef,
+      durationMinutes: exam.durationMinutes,
+      taskCount: null,
+    });
+  }
+
   for (const exam of input.pdfExams) {
     if (usedPdf.has(exam.id)) continue;
     const examRef = `db:${exam.id}`;
@@ -136,7 +155,7 @@ export function buildHubRows(input: {
     });
   }
 
-  const kindOrder: Record<HubRowKind, number> = { bank: 0, pdf: 1, solution: 2 };
+  const kindOrder: Record<HubRowKind, number> = { bank: 0, set: 1, pdf: 2, solution: 3 };
   return rows.sort((a, b) => b.year - a.year || kindOrder[a.kind] - kindOrder[b.kind] || a.title.localeCompare(b.title, "nb", { numeric: true }));
 }
 

@@ -2,7 +2,7 @@ import type { ChangeEvent, ReactNode } from "react";
 import { colorPseudo } from "../../lesson/pseudocode";
 import { rt } from "../../lesson/teachingText";
 import type { ExamCardEntry } from "../../../services/exams/examBank/examBankModel";
-import { choiceLetter } from "./examAttemptModel";
+import { choiceLetter, type AnswerKind } from "./examAttemptModel";
 
 // Innholdsfeltene i Eksamensbanken-kortene. Fasit og løsningsforslag hentes aldri inn i simuleringen.
 export type QuestionCard = ExamCardEntry & {
@@ -15,7 +15,7 @@ export type QuestionCard = ExamCardEntry & {
 
 type Props = {
   label: string;
-  kind: "choice" | "text";
+  kind: AnswerKind;
   card: QuestionCard | null;
   /** True when the exam has an original PDF to read the task from. */
   hasPdf: boolean;

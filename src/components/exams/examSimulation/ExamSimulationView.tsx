@@ -1,6 +1,6 @@
 import { Alert } from "../../ui/Alert/Alert";
 import "./examSimulation.css";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { Check, Flag } from "lucide-react";
 import { useExamPdfUrl } from "../../../hooks/useExamPdfUrl";
 import {
@@ -12,14 +12,24 @@ import {
 import {
   countAttemptTasks,
   formatCountdown,
+  groupAttemptTasks,
   isAnswered as isAnsweredView,
   remainingSeconds,
+  type AnswerKind,
   type TaskAnswerView,
 } from "./examAttemptModel";
+import type { ExamSet } from "../examSet/examSetModel";
 import { AttemptQuestion, type QuestionCard } from "./AttemptQuestion";
+
+// Oppgavetypene i lagrede sett lastes først når et slikt sett åpnes.
+const SetQuestion = lazy(() => import("../examSet/SetQuestion").then(module => ({ default: module.SetQuestion })));
+const SharedSection = lazy(() => import("../examSet/SetQuestion").then(module => ({ default: module.SharedSection })));
+const AidsDialog = lazy(() => import("../examSet/AidsDialog").then(module => ({ default: module.AidsDialog })));
 
 type Props = {
   attempt: ExamAttempt;
+  /** Oppgavene, når eksamenen er et lagret sett. */
+  examSet: ExamSet | null;
   title: string;
   pdfPath: string | null;
   resolveCard: (taskKey: string) => QuestionCard | null;
@@ -40,7 +50,7 @@ const RETRY_DELAY_MS = 4000;
 const WARNING_SECONDS = 300;
 
 function toView(
-  kind: "choice" | "text",
+  kind: AnswerKind,
   answer: AnswerState | undefined,
 ): TaskAnswerView {
   return {
@@ -65,7 +75,7 @@ function ExamPdfPane({ path, title }: { path: string; title: string }) {
   return <iframe className="attempt-pdf" src={`${access.url}#view=FitH`} title={title} />;
 }
 
-export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFinished }: Props) {
+export function ExamSimulationView({ attempt, examSet, title, pdfPath, resolveCard, onFinished }: Props) {
   const tasks = attempt.tasks;
 
   // Klokken er målt mot serverens tid ved innlasting. Fristen håndheves på serveren uansett.
@@ -90,6 +100,7 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
   const [saveStatus, setSaveStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
+  const [showAids, setShowAids] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLElement>(null);
 
@@ -224,11 +235,21 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
     };
   }, [flushAll]);
 
-  const views = tasks.map((task) => toView(task.kind, answers[task.key]));
-  const counts = countAttemptTasks(views);
-  const current = tasks[index];
+  // En oppgave med flere felt er besvart når alle feltene har svar. Markeringen lagres på det første feltet.
+  const groups = groupAttemptTasks(tasks);
+  const groupViews = groups.map((group) => {
+    const fields = group.tasks.map((task) => toView(task.kind, answers[task.key]));
+    const answered = fields.filter(isAnsweredView).length;
+    return { ...(fields.find((field) => !isAnsweredView(field)) ?? fields[0]), marked: fields[0].marked, started: answered > 0 && answered < fields.length };
+  });
+  const counts = countAttemptTasks(groupViews);
+  const group = groups[index];
+  const current = group?.tasks[0];
   const currentCard = current ? resolveCard(current.key) : null;
-  const isLast = index >= tasks.length - 1;
+  const setTask = examSet?.tasks.find((task) => task.key === group?.key);
+  const section = examSet?.sections.find((item) => item.key === setTask?.section);
+  const aids = examSet?.sections.filter((item) => item.aid) ?? [];
+  const isLast = index >= groups.length - 1;
   const expired = remaining <= 0;
 
   // Forrige og Neste sitter under topplinjen. Høyden måles, så de ikke havner under den.
@@ -246,13 +267,13 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
   const handleSubmit = () => {
     const unanswered = counts.unanswered;
     const text = unanswered > 0
-      ? `Du har ${unanswered} ubesvart${unanswered === 1 ? "" : "e"} oppgave${unanswered === 1 ? "" : "r"}. Vil du levere eksamen nå?`
+      ? `Du har ${unanswered} oppgave${unanswered === 1 ? "" : "r"} som mangler svar. Vil du levere eksamen nå?`
       : "Vil du levere eksamen nå? Du kan ikke endre besvarelsen etterpå.";
     if (window.confirm(text)) void submit();
   };
 
   return (
-    <div className={`attempt-sim${pdfPath ? " has-pdf" : ""}`} ref={rootRef}>
+    <div className={`attempt-sim${pdfPath || section ? " has-pdf" : ""}`} ref={rootRef}>
       <header className="attempt-bar" ref={barRef}>
         <div className="attempt-bar-title">
           <p className="attempt-bar-kicker">Eksamenssimulering</p>
@@ -266,10 +287,13 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
           <span className="attempt-countdown-label">Tid igjen</span>
           <strong>{formatCountdown(remaining)}</strong>
         </div>
+        {aids.length > 0 && <button type="button" className="attempt-step" onClick={() => setShowAids(true)}>Hjelpemidler</button>}
         <button type="button" className="attempt-submit" onClick={handleSubmit} disabled={busy || expired}>
           {busy ? "Leverer…" : "Lever inn"}
         </button>
       </header>
+
+      {showAids && <Suspense fallback={null}><AidsDialog sections={aids} onClose={() => setShowAids(false)} /></Suspense>}
 
       {expired && (
         <Alert tone="info">Tiden er ute. Besvarelsen leveres automatisk.</Alert>
@@ -288,16 +312,18 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
               Oppgaver <span>{counts.answered}/{counts.total}</span>
             </summary>
             <ol className="attempt-grid">
-              {tasks.map((task, taskIndex) => {
-                const answer = answers[task.key];
-                const answered = isAnsweredView(toView(task.kind, answer));
-                const marked = Boolean(answer?.marked);
+              {groups.map((task, taskIndex) => {
+                const view = groupViews[taskIndex];
+                const answered = isAnsweredView(view);
+                const marked = view.marked;
                 const current = taskIndex === index;
                 const classes = [
                   "attempt-tile",
                   current && "is-current",
                   answered && "is-answered",
                   marked && "is-marked",
+                  view.started && "is-started",
+                  taskNumber(task.label).length > 3 && "is-long",
                 ].filter(Boolean).join(" ");
                 return (
                   <li key={task.key}>
@@ -305,7 +331,7 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
                       type="button"
                       className={classes}
                       aria-current={current ? "step" : undefined}
-                      aria-label={`${task.label}, ${answered ? "besvart" : "ubesvart"}${marked ? ", markert" : ""}`}
+                      aria-label={`${task.label}, ${answered ? "besvart" : view.started ? "delvis besvart" : "ubesvart"}${marked ? ", markert" : ""}`}
                       onClick={() => setIndex(taskIndex)}
                     >
                       <span>{taskNumber(task.label)}</span>
@@ -320,6 +346,7 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
               <li><span className="attempt-tile is-current" aria-hidden="true">1</span>Aktiv</li>
               <li><span className="attempt-tile is-answered" aria-hidden="true"><Check size={11} /></span>Besvart</li>
               <li><span className="attempt-tile" aria-hidden="true">2</span>Ubesvart</li>
+              {examSet && <li><span className="attempt-tile is-started" aria-hidden="true">3</span>Delvis besvart</li>}
               <li><span className="attempt-tile is-marked" aria-hidden="true"><Flag size={11} className="is-flag" /></span>Markert</li>
             </ul>
           </details>
@@ -331,6 +358,12 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
           </section>
         )}
 
+        {section && (
+          <section className="attempt-pdf-pane" aria-label={section.title}>
+            <Suspense fallback={null}><SharedSection key={section.key} section={section} open /></Suspense>
+          </section>
+        )}
+
         {current && (
           <main className="attempt-main">
             <div className="attempt-workarea">
@@ -338,17 +371,29 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
                 <button type="button" className="attempt-step" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
                   ← Forrige
                 </button>
-                <span className="attempt-pager-position" aria-live="polite">Oppgave {index + 1} av {tasks.length}</span>
+                <span className="attempt-pager-position" aria-live="polite">Oppgave {index + 1} av {groups.length}</span>
                 <button
                   type="button"
                   className="attempt-step"
-                  onClick={() => setIndex((value) => Math.min(tasks.length - 1, value + 1))}
+                  onClick={() => setIndex((value) => Math.min(groups.length - 1, value + 1))}
                   disabled={isLast}
                 >
                   Neste →
                 </button>
               </div>
-              <AttemptQuestion
+              {setTask ? (
+                <Suspense fallback={<p className="attempt-muted" role="status">Laster oppgaven…</p>}>
+                  <SetQuestion
+                    key={setTask.key}
+                    task={setTask}
+                    answers={answers}
+                    marked={answers[current.key]?.marked ?? false}
+                    disabled={expired || busy}
+                    onChange={updateAnswer}
+                    onToggleMark={() => updateAnswer(current.key, { marked: !answers[current.key]?.marked }, 0)}
+                  />
+                </Suspense>
+              ) : <AttemptQuestion
                 label={`Oppgave ${taskNumber(current.label)}`}
                 kind={current.kind}
                 card={currentCard}
@@ -360,7 +405,7 @@ export function ExamSimulationView({ attempt, title, pdfPath, resolveCard, onFin
                 onChoose={(choice) => updateAnswer(current.key, { choiceKey: choice }, 0)}
                 onText={(value) => updateAnswer(current.key, { answerText: value }, SAVE_DELAY_MS)}
                 onToggleMark={() => updateAnswer(current.key, { marked: !answers[current.key]?.marked }, 0)}
-              />
+              />}
               <p className="attempt-save" role="status" aria-live="polite">{saveLabel(saveStatus)}</p>
               </div>
           </main>

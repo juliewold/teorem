@@ -23,6 +23,7 @@ import type { ExamCardEntry } from "../../../services/exams/examBank/examBankMod
 import { useExamSources } from "../../../hooks/useExamSources";
 import { ExamBankProgressProvider } from "../../../components/exams/examBank/examBankProgress";
 import { useExamBankProgress } from "../../../components/exams/examBank/examBankContext";
+import { formatPoints } from "../../../components/exams/examSet/examSetModel";
 import { buildHubRows, groupRowsByYear, type HubRow } from "./examHubRows";
 
 type Tab = "sett" | "forsok";
@@ -102,11 +103,13 @@ function SetRow({ row, cards, subjectId, pending, onSimulate }: {
 }
 
 function AttemptRow({ attempt, subjectId }: { attempt: AttemptSummary; subjectId: string }) {
+  const points = attempt.maxPoints === null ? null
+    : `${formatPoints(attempt.awardedPoints)} av ${formatPoints(attempt.maxPoints)} poeng${attempt.assessedCount < attempt.codeCount ? " så langt" : ""}`;
   const result = attempt.status === "in_progress"
     ? `Besvart ${attempt.answeredCount} av ${attempt.taskCount}`
-    : attempt.choiceCount > 0
+    : points ?? (attempt.choiceCount > 0
       ? `${attempt.correctCount} av ${attempt.choiceCount} flervalg riktige`
-      : `Besvart ${attempt.answeredCount} av ${attempt.taskCount}`;
+      : `Besvart ${attempt.answeredCount} av ${attempt.taskCount}`);
   const dateTime = new Date(attempt.startedAt).toLocaleString("nb-NO", { dateStyle: "medium", timeStyle: "short" });
   return (
     <li className="exam-row exam-row-attempt">
@@ -119,7 +122,7 @@ function AttemptRow({ attempt, subjectId }: { attempt: AttemptSummary; subjectId
             </span>
           </span>
           <span className="exam-row-meta">
-            {dateTime} · {result}{attempt.assessedCount > 0 ? ` · Egenvurdert ${attempt.assessedCount}` : ""}
+            {dateTime} · {result}{attempt.assessedCount > 0 ? ` · Egenvurdert ${attempt.assessedCount}${attempt.codeCount ? ` av ${attempt.codeCount}` : ""}` : ""}
           </span>
         </span>
         <span className="exam-row-button is-primary">{attempt.status === "in_progress" ? "Fortsett" : "Se resultat"}</span>
@@ -242,6 +245,7 @@ function ExamHub({ tab }: { tab: Tab }) {
               title={dialogRow.title}
               durationMinutes={dialogRow.durationMinutes}
               excludedTasks={dialogTasks.excluded}
+              codeCannotRun={dialogRow.kind === "set"}
               busy={starting}
               error={startError}
               onCancel={() => {

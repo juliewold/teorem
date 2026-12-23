@@ -11,6 +11,8 @@ type Props = {
   title: string;
   durationMinutes: number;
   excludedTasks: number;
+  /** Settet har kodeoppgaver. De skrives uten å kunne kjøres. */
+  codeCannotRun?: boolean;
   busy: boolean;
   error: string;
   onCancel: () => void;
@@ -18,7 +20,7 @@ type Props = {
 };
 
 // Startdialogen for en simulering. Tiden starter først når studenten trykker «Start eksamen».
-export function ExamStartDialog({ title, durationMinutes, excludedTasks, busy, error, onCancel, onStart }: Props) {
+export function ExamStartDialog({ title, durationMinutes, excludedTasks, codeCannotRun = false, busy, error, onCancel, onStart }: Props) {
   const [extra, setExtra] = useState(0);
 
   const total = durationMinutes + extra;
@@ -56,6 +58,7 @@ export function ExamStartDialog({ title, durationMinutes, excludedTasks, busy, e
         <li>Svarene lagres automatisk mens du skriver.</li>
         <li>Tiden følger serverens klokke. Eksamen leveres automatisk når tiden er ute.</li>
         <li>Fasit og løsningsforslag vises først etter innlevering.</li>
+        {codeCannotRun && <li>Kode kan ikke kjøres, akkurat som på eksamen. Tillatte hjelpemidler ligger øverst i vinduet.</li>}
         {excludedTasks > 0 && (
           <li>{excludedTasks} oppgaver med flere riktige svar er ikke med i simuleringen.</li>
         )}
