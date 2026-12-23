@@ -155,3 +155,22 @@ test("the writer is told when the device cannot keep a copy", async () => {
   await saver.flush();
   assert.equal(saver.stop().content, "stor");
 });
+
+test("drafts belong to one account, and are removed with that account only", async () => {
+  const values = {};
+  globalThis.localStorage = new Proxy(values, { get: (target, name) => ({
+    getItem: key => target[key] ?? null,
+    setItem: (key, value) => { target[key] = value; },
+    removeItem: key => { delete target[key]; },
+  })[name] });
+  const { noteIdsWithDrafts, readDraft, removeDrafts, writeDraft } = await import("../src/services/notes/privateNoteDrafts.ts");
+  const draft = { title: "T", content: "hemmelig", revision: 1 };
+  writeDraft("anne", "n1", draft);
+  writeDraft("berit", "n2", draft);
+  assert.deepEqual(readDraft("anne", "n1"), draft);
+  assert.equal(readDraft("berit", "n1"), null);
+  assert.deepEqual([...noteIdsWithDrafts("berit")], ["n2"]);
+  removeDrafts("anne");
+  assert.deepEqual([readDraft("anne", "n1"), readDraft("berit", "n2")], [null, draft]);
+  delete globalThis.localStorage;
+});

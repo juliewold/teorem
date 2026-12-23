@@ -25,3 +25,8 @@ export function noteIdsWithDrafts(userId: string): Set<string> {
     return new Set(Object.keys(localStorage).filter(key => key.startsWith(prefix(userId))).map(key => key.slice(prefix(userId).length)));
   } catch { return new Set(); }
 }
+
+/** Used when the account is deleted. */
+export function removeDrafts(userId: string) {
+  noteIdsWithDrafts(userId).forEach(id => writeDraft(userId, id, null));
+}
