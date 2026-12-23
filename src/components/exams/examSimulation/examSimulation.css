@@ -397,7 +397,7 @@
   width: 100%;
   min-height: 260px;
   padding: var(--space-12) var(--space-14);
-  border: 1px solid var(--attempt-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-10);
   background: var(--attempt-background);
   color: var(--attempt-text);

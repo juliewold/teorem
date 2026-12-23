@@ -80,7 +80,7 @@
   padding: var(--space-10) var(--space-10);
 
   background: var(--app-surface);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-8);
 
   color: var(--app-text);
@@ -108,6 +108,7 @@
 .concept-suggestion-content textarea:focus {
   outline: none;
   border-color: var(--app-accent);
+  box-shadow: 0 0 0 1px var(--app-accent);
 }
 
 .concept-suggestion-editing {

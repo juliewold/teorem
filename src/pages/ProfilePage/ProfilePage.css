@@ -90,7 +90,7 @@
   width: 100%;
   padding: var(--space-14) var(--space-16);
 
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
 
   box-sizing: border-box;
@@ -98,7 +98,7 @@
 }
 
 .profile-form input:focus {
-  outline: 2px solid var(--app-control-border);
+  outline: 2px solid var(--app-accent);
   border-color: transparent;
 }
 

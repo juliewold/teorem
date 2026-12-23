@@ -161,7 +161,7 @@
   background: var(--app-surface);
   color: var(--app-on-action);
 
-  border: 1.5px solid var(--app-control-border);
+  border: 1.5px solid var(--app-field-border);
   border-radius: var(--radius-6);
 
   transition:

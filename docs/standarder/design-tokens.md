@@ -26,9 +26,9 @@ kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendr
 | Rolle | Token |
 |---|---|
 | Side, kort, hevet flate, peker over | `--app-background`, `--app-surface`, `--app-surface-raised`, `--app-surface-hover` |
-| Dempet nøytral flate, inndatafelt | `--app-soft`, `--app-input` |
+| Dempet flate, inndatafelt | `--app-soft`, `--app-input` |
 | Tekst og dempet tekst | `--app-text`, `--app-muted` |
-| Linjer og kontroller | `--app-border`, `--app-control-border` |
+| Linjer og kontroller | `--app-border`, `--app-control-border`, `--app-field-border` (skjemafelt, minst 3:1) |
 | Lenker, markert tekst og fokus | `--app-accent` |
 | Fremdrift, ikoner, streker og store overskrifter | `--app-accent-bright` (minst 3:1, ikke til vanlig tekst) |
 | Flate bak noe som er valgt | `--app-accent-soft` |
@@ -37,8 +37,8 @@ kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendr
 | Feil, suksess, advarsel | `--app-danger-*`, `--app-success-*`, `--app-warning-*` med `text` og `surface` |
 
 Profilfargen er den myke lillaen fra logoen, `#b38bf3`. Den er lik i begge temaer og brukes bare i fylte flater med mørk tekst,
-aldri til tekst på lys bakgrunn (2,7:1). Der brukes `--app-accent`, som er en mørkere nyanse av samme farge. Bakgrunner,
-linjer og tekst er nøytrale. Et nytt token krever minst tre reelle bruk og en verdi i begge temaer.
+aldri til tekst på lys bakgrunn (2,7:1). Der brukes `--app-accent`, som er en mørkere nyanse av samme farge. Siden har
+et svakt lilla skjær, kort og innholdsflater er hvite, og i mørkt tema har alle flater et diskret lilla skjær. Et nytt token krever minst tre reelle bruk og en verdi i begge temaer.
 
 Tema står i `data-theme` på `<html>`. Et kort skript i `index.html` setter det før første visning, slik at en mørk side
 ikke starter lys. Deretter eier `ThemeProvider` verdien. 

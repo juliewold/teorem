@@ -137,7 +137,7 @@
 .exam-code .exam-gap {
   --app-input: var(--exam-code-line);
   --app-surface: var(--exam-code-line);
-  --app-control-border: var(--exam-code-weak);
+  --app-field-border: var(--exam-code-weak);
   --app-text: var(--exam-code-fg);
   --app-muted: var(--exam-code-weak);
   --app-accent: var(--exam-code-function);
@@ -145,7 +145,7 @@
 .exam-code textarea {
   --app-input: transparent;
   --app-surface: transparent;
-  --app-control-border: transparent;
+  --app-field-border: transparent;
   --app-text: transparent;
   --app-muted: transparent;
   --app-accent: var(--exam-code-fg);

@@ -210,7 +210,7 @@
 .fl-root .answer { background: var(--green-soft); border: 2px solid var(--green); border-radius: 14px; padding: 12px 16px; margin-top: 8px; }
 .fl-root .answer b { color: var(--green); }
 .fl-root .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
-.fl-root select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); min-height: 42px; }
+.fl-root select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--app-field-border); background: var(--surface); color: var(--fg); min-height: 42px; }
 .fl-root .counter { font-variant-numeric: tabular-nums; color: var(--muted); }
 .fl-root .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.92rem; margin: 6px 0; }
 .fl-root .legend span i { display: inline-block; width: 22px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
@@ -509,7 +509,7 @@ table.c11-tab { width: 100%; }
 /* Algoritmebanken: kompakt forside med sammenleggbare kategorier, faste kort og detaljside. */
 .fl-root .alg-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
 .fl-root .alg-sok { flex: 1 1 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }
-.fl-root .alg-filter select { flex: 1 1 150px; min-height: 42px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }
+.fl-root .alg-filter select { flex: 1 1 150px; min-height: 42px; padding: 6px 10px; border: 1px solid var(--app-field-border); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }
 .fl-root .alg-filter button { flex: 1 1 110px; }
 .fl-root .alg-teller { margin: 4px 0 8px; }
 .fl-root .algkat { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 8px 0; overflow: hidden; }
@@ -712,7 +712,7 @@ table.c11-tab { width: 100%; }
   width: 100%;
   min-height: 42px;
   padding: 6px 30px 6px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--app-field-border);
   border-radius: 10px;
   background: var(--surface);
   color: var(--fg);

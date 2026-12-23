@@ -238,7 +238,7 @@
 .practice-reset-topic select {
   padding: var(--space-12);
 
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-8);
 }
 

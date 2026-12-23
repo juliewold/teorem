@@ -110,7 +110,7 @@
   width: 100%;
   min-height: 2.8em;
   padding: var(--space-10) var(--space-12);
-  border: 1px solid var(--app-control-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-10);
   background: var(--app-surface);
   color: var(--app-text);

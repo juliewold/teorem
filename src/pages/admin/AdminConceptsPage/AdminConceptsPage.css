@@ -30,7 +30,7 @@
   padding: var(--space-12) var(--space-12);
 
   background: var(--app-surface);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-8);
 
   color: var(--app-text);
@@ -39,6 +39,7 @@
 
 .admin-concepts-form select:focus {
   border-color: var(--app-accent);
+  box-shadow: 0 0 0 1px var(--app-accent);
   outline: none;
 }
 

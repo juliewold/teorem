@@ -1,12 +1,12 @@
 /* Dark theme for bare elements. Everything else belongs to its component: use the --app-* tokens,
    and put a rule that only the dark theme needs in the stylesheet of the component. */
 [data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) { color: var(--app-text); }
-[data-theme="dark"] :is(input, textarea, select) { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
+[data-theme="dark"] :is(input, textarea, select) { background: var(--app-surface); color: var(--app-text); border-color: var(--app-field-border); }
 
 /* Extra specificity covers inputs whose component styles include a wrapper. */
 :root[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select) {
   background: var(--app-input);
-  border-color: var(--app-control-border);
+  border-color: var(--app-field-border);
   color: var(--app-text);
   caret-color: var(--app-accent);
 }

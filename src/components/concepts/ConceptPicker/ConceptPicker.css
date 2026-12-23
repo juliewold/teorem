@@ -56,7 +56,7 @@
   padding: var(--space-8) var(--space-10);
 
   background: var(--app-surface);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-8);
   outline: none;
 
@@ -67,6 +67,7 @@
 
 .concept-picker-search:focus {
   border-color: var(--app-accent);
+  box-shadow: 0 0 0 1px var(--app-accent);
 }
 
 .concept-picker-search::placeholder {

@@ -12,7 +12,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: var(--space-12) var(--space-14) var(--space-12) 42px;
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
   background: var(--app-background);
   color: var(--app-text);
@@ -24,8 +24,8 @@
 .site-search-field input::placeholder { color: var(--app-muted); opacity: 1; }
 .site-search-field input:hover { border-color: var(--app-accent); }
 .site-search-field input:focus {
-  border-color: var(--app-accent-bright);
-  box-shadow: 0 0 0 3px var(--app-accent-soft);
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px var(--app-accent);
 }
 @media (max-width: 600px){.site-search-field :is(input[type="search"],.global-search input){ font-size: var(--text-16); padding-left: var(--space-32); }
 .site-search-field > svg { left: 10px; width: 16px; }

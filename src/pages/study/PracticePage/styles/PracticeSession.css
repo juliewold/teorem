@@ -140,7 +140,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-10);
 
   outline: none;
@@ -150,9 +150,9 @@
 }
 
 .number-answer-wrapper input:focus {
-  border-color: var(--app-accent-bright);
+  border-color: var(--app-accent);
 
-  box-shadow: 0 0 0 3px var(--app-accent-soft);
+  box-shadow: 0 0 0 2px var(--app-accent);
 }
 
 .answer-feedback {

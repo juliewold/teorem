@@ -2,21 +2,23 @@
    Components use these names, never a hex value. See docs/standarder/design-tokens.md.
    Teaching colours are separate and live with the lectures (components/lecture/forelesninger.css) and the subjects. */
 :root {
-  /* Surfaces, from the page and up. All of them are neutral: only the brand and the accent are purple. */
-  --app-background: #f7f7f8;
+  /* Surfaces, from the page and up. The page has a faint lilac tint from the brand, cards are white, and the
+     dark theme keeps a discreet tint in every surface. */
+  --app-background: #fbf7ff;
   --app-surface: #fff;
-  --app-surface-raised: #fafafb;
-  --app-surface-hover: #ededf0;
-  --app-soft: #f1f1f3;
+  --app-surface-raised: #fcfafe;
+  --app-surface-hover: #eee9f5;
+  --app-soft: #f4f0f9;
   --app-input: #fff;
 
   /* Text */
   --app-text: #1f1d24;
   --app-muted: #625f6a;
 
-  /* Lines */
-  --app-border: #e4e4e8;
-  --app-control-border: #b4b2bc;
+  /* Lines. A form field needs its own, stronger line (at least 3:1 against every surface). */
+  --app-border: #e6e1ec;
+  --app-control-border: #b6b0c0;
+  --app-field-border: #8b8496;
 
   /* Accent: one purple family, from the logo. Text needs the darker one. The bright one is for progress, lines, icons
      and large headings (at least 3:1). The soft one is the surface behind something selected. */
@@ -89,22 +91,23 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-background: #18171b;
-  --app-surface: #212025;
-  --app-surface-raised: #2a292f;
-  --app-surface-hover: #35343b;
-  --app-soft: #2d2c32;
-  --app-input: #1c1b20;
+  --app-background: #18161c;
+  --app-surface: #222029;
+  --app-surface-raised: #2a2732;
+  --app-surface-hover: #363140;
+  --app-soft: #2d2936;
+  --app-input: #1c1a22;
 
   --app-text: #eeedf1;
-  --app-muted: #b0aeb8;
+  --app-muted: #b3aebd;
 
-  --app-border: #38373e;
-  --app-control-border: #6d6b76;
+  --app-border: #37323f;
+  --app-control-border: #6f687c;
+  --app-field-border: #857e92;
 
   --app-accent: #c6a8fa;
   --app-accent-bright: #b38bf3;
-  --app-accent-soft: #372c4d;
+  --app-accent-soft: #3a2e52;
 
   --app-danger-text: #ffb3ba;
   --app-danger-surface: #422530;

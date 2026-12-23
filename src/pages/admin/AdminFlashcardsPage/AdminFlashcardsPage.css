@@ -33,12 +33,15 @@
   flex: 1;
   min-width: 240px;
   padding: var(--space-10) var(--space-14);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
   color: var(--app-muted);
 }
 
+.admin-flashcards-search:focus-within {
+  outline: 2px solid var(--app-accent);
+}
 .admin-flashcards-search input {
   flex: 1;
   border: none;

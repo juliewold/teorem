@@ -62,9 +62,12 @@
   gap: var(--space-8);
 
   padding: var(--space-8) var(--space-12);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
   color: var(--app-muted);
+}
+.exam-notes-search:focus-within {
+  outline: 2px solid var(--app-accent);
 }
 .exam-notes-search input {
   flex: 1;

@@ -40,14 +40,14 @@
 .auth-form input {
   width: 100%;
   padding: var(--space-14) var(--space-16);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
   font: inherit;
   box-sizing: border-box;
 }
 
 .auth-form input:focus {
-  outline: 2px solid var(--app-control-border);
+  outline: 2px solid var(--app-accent);
   border-color: transparent;
 }
 
