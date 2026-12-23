@@ -40,6 +40,13 @@ Oppsummeringen introduserer ikke noe nytt.
 | Hvilke plasser et utdrag tar med | `Utdrag` |
 | Hva en listemetode gjør, og hva kallet gir | `Metoder`: alle radene starter med samme liste |
 | Hvilke navn som deler en liste | `Navnefigur`: én strek samler navnene som viser til samme liste |
+| Hvordan `split` deler en tekst | `Splitt` |
+| Hvilke celler en indeks henter fra et rutenett | `Rutenett` |
+| Hvordan to arrays regnes sammen | `Elementvis` |
+| Hva et Matplotlib-program tegner | `Kode` og `Plott`: programmene ligger i `PLOTT`, og tallene leses fra koden |
+| Hvilken verdi en nøkkel viser til, også i nøstede data | `Ordbokfigur`: `sti` markerer oppslaget |
+| Hva mengdeoperasjonene gir | `Mengdefigur` |
+| Hvordan data blir til JSON og tilbake | `Jsonvei` |
 | Flere korte uttrykk og svar | `Tabell` |
 
 Sporingstabellen er den samme som studenten tegner på eksamen. Derfor brukes den fra første gang en variabel dukker opp.
@@ -63,6 +70,8 @@ uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står 
 - Programmene ligger i `eksempler.ts` i hver forelesning. Det brukeren skriver til `input()`, ligger i `SVAR` samme sted.
 - Navn på innebygde funksjoner, som `ord` og `sum`, brukes aldri som variabelnavn.
 - `tests/tdt4109-python.test.mjs` kjører programmene og uttrykkene i ekte Python og sammenligner.
+  Eksempler med NumPy sammenlignes bare når Python har NumPy. Velg en slik med `TDT4109_PYTHON=/sti/til/python3`.
+- Filer som programmene leser, ligger i `FILER` i `eksempler.ts`.
 
 ## Pensum og kilder
 
