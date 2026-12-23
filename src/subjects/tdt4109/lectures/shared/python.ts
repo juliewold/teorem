@@ -369,6 +369,11 @@ class Parser {
       this.ta();
       return forenkle({ slag: "minus", arg: this.fortegn() });
     }
+    if (this.se() === "+") {
+      this.ta();
+      if (this.t[this.i] && this.t[this.i].slag !== "tall") throw new PythonFeil("Vises ikke", "+", "Pluss foran noe annet enn et tall er ikke tatt med her.");
+      return this.fortegn();
+    }
     const grunntall = this.etterledd();
     if (this.se() !== "**") return grunntall;
     this.ta();

@@ -40,6 +40,19 @@ export const LECTURE_OUTLINES: Record<string, Record<string, LectureOutlineTheme
       {"id":9,"label":"9","title":"Oppgaver på eksamensnivå"},
       {"id":10,"label":"","title":"Oppsummering"},
     ],
+    "f4": [
+      {"id":1,"label":"1","title":"Oppdater en variabel"},
+      {"id":2,"label":"2","title":"Gjenta med while"},
+      {"id":3,"label":"3","title":"Gå gjennom verdier med for"},
+      {"id":4,"label":"4","title":"Rekker av tall med range"},
+      {"id":5,"label":"5","title":"Samle opp et svar"},
+      {"id":6,"label":"6","title":"Fortsett til noe skjer"},
+      {"id":7,"label":"7","title":"Avbryt en løkke"},
+      {"id":8,"label":"8","title":"Løkker i løkker"},
+      {"id":9,"label":"9","title":"Løkker du bør kjenne igjen"},
+      {"id":10,"label":"10","title":"Oppgaver på eksamensnivå"},
+      {"id":11,"label":"","title":"Oppsummering"},
+    ],
   },
   tdt4120: {
     "1": [
