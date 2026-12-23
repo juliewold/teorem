@@ -93,6 +93,21 @@ def main():
     status, body = call("POST", f"/storage/v1/object/private-notes/{owner_id}/x.html", owner, raw=b"<script>", headers={"Content-Type": "text/html"})
     check("only image files are accepted", status >= 400, body)
 
+    # A subject in the app has one top folder per person.
+    status, course = insert("private_note_folders", owner, {"name": "TMA4240", "subject_id": "tma4240"})
+    check("the owner creates the folder of a subject", status == 201 and course["subject_id"] == "tma4240", course)
+    course_path = f"/rest/v1/private_note_folders?id=eq.{course['id']}"
+    status, body = insert("private_note_folders", owner, {"name": "TMA4240", "subject_id": "tma4240"})
+    check("a subject cannot get two folders", status == 409, body)
+    status, body = insert("private_note_folders", others["another administrator"], {"name": "TMA4240", "subject_id": "tma4240"})
+    check("another administrator has an own folder for the same subject", status == 201 and body["id"] != course["id"], body)
+    status, body = insert("private_note_folders", owner, {"name": "Under", "subject_id": "tdt4120", "parent_id": subject["id"]})
+    check("the folder of a subject is always on top", status == 400, body)
+    status, body = call("PATCH", course_path, owner, {"parent_id": subject["id"]})
+    check("the folder of a subject cannot be moved", status == 400, body)
+    status, body = call("PATCH", course_path, owner, {"subject_id": "tdt4120"})
+    check("the subject of a folder cannot be changed", status == 403, body)
+
     # The owner cannot forge ownership or break the tree.
     for column, value in (("user_id", USERS[1]), ("revision", 99)):
         status, body = call("PATCH", note_path, owner, {column: value})
@@ -106,7 +121,7 @@ def main():
     for who, token in others.items():
         for table in ("private_notes", "private_note_folders"):
             _, rows = call("GET", f"/rest/v1/{table}?select=*", token)
-            check(f"{who} reads nothing from {table}", not isinstance(rows, list) or rows == [], rows)
+            check(f"{who} reads nothing of the owner's from {table}", not isinstance(rows, list) or all(r["user_id"] != owner_id for r in rows), rows)
         _, rows = call("GET", note_path + "&select=title,content", token)
         check(f"{who} cannot open the note by its id", "hemmelig" not in json.dumps(rows).lower() and rows != [{}] and (not isinstance(rows, list) or not rows), rows)
         _, rows = call("GET", "/rest/v1/private_notes?content=ilike.*ny*", token)
@@ -118,6 +133,8 @@ def main():
         check(f"{who} cannot delete the folder", status >= 400, body)
         status, body = insert("private_notes", token, {"folder_id": folder["id"], "title": "inn i en annens mappe"})
         check(f"{who} cannot put a note in the owner's folder", status >= 400, body)
+        status, body = insert("private_notes", token, {"folder_id": course["id"], "title": "inn i en annens fag"})
+        check(f"{who} cannot put a note in the owner's subject", status >= 400, body)
         for label, method, path, data in (("read", "GET", f"/storage/v1/object/authenticated/private-notes/{image}", None),
                                           ("read publicly", "GET", f"/storage/v1/object/public/private-notes/{image}", None),
                                           ("sign", "POST", f"/storage/v1/object/sign/private-notes/{image}", {"expiresIn": 60})):
@@ -131,6 +148,8 @@ def main():
     for who in ("a student", "an anonymous visitor"):
         status, body = insert("private_notes", others[who], {"title": "egen"})
         check(f"{who} cannot create private notes", status >= 400, body)
+        status, body = insert("private_note_folders", others[who], {"name": "TMA4240", "subject_id": "tma4240"})
+        check(f"{who} cannot create the folder of a subject", status >= 400, body)
     status, body = call("POST", f"/storage/v1/object/private-notes/{USERS[2]}/a.png", others["a student"], raw=PNG)
     check("a student cannot upload to an own folder", status >= 400, body)
     after = psql("SELECT md5(string_agg(n::text, '' ORDER BY id)) FROM public.private_notes n") + psql("SELECT md5(string_agg(f::text, '' ORDER BY id)) FROM public.private_note_folders f")

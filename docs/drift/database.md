@@ -304,11 +304,14 @@ from the card menu, move it, and delete it. The confirmation shows what will mov
 
 ## Private notater
 
-`private_note_folders` og `private_notes` er administratorens egne notater på `/mine-notater`. De er skilt fra
+`private_note_folders` og `private_notes` er administratorens egne notater på `/mine-notater` og, for fagene i appen, på
+`/fag/<fag-id>/mine-notater`. De er skilt fra
 fagnotatene i `notes`, og berøres ikke av skrivesperren på kursinnhold. Migrasjon: `20261223120000_private_notes.sql`.
 
 - **Tilgang:** Bare eieren, og bare så lenge eieren er administrator. En annen administrator ser ingenting.
-- **Struktur:** En mappe uten `parent_id` er et fag. Et notat uten `folder_id` er ikke sortert ennå. Det er ingen
+- **Struktur:** En mappe uten `parent_id` er et fag. Står det en fag-id i `subject_id`, er den mappen for et fag i appen
+  (`20261224120000_private_note_subjects.sql`). Appen lager den ved første notat eller mappe i faget, og hver bruker har
+  høyst én per fag. Uten `subject_id` er det et eget fag. Et notat uten `folder_id` er ikke sortert ennå. Det er ingen
   fremmednøkkel mellom tabellene, fordi kontoslettingen avviser ukjente koblinger. Triggere kontrollerer koblingene.
 - **Lagring:** `revision` øker når teksten endres. Appen lagrer bare over revisjonen teksten bygger på, så to faner
   kan ikke overskrive hverandre.
