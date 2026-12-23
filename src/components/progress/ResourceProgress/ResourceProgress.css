@@ -27,7 +27,7 @@
   width: 18px;
   height: 18px;
 
-  accent-color: #7c3aed;
+  accent-color: var(--app-accent);
 }
 
 .resource-rating p {
@@ -105,10 +105,10 @@
 
   padding: var(--space-14) var(--space-16);
 
-  border: 1px solid var(--theme-border, rgba(139, 92, 246, 0.12));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
 
-  background: var(--theme-surface, rgba(255, 255, 255, 0.92));
+  background: var(--app-surface);
 
   box-shadow:
     var(--app-shadow-raised);
@@ -132,7 +132,7 @@
 .resource-progress--floating .resource-rating p {
   margin-bottom: var(--space-8);
 
-  color: var(--theme-muted, #746d79);
+  color: var(--app-muted);
 
   font-size: var(--text-12);
   font-weight: 600;

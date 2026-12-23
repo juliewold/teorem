@@ -49,6 +49,7 @@ body:has(.lec-layout) .footer { display: none; }
   gap: 4px;
   min-height: 36px;
   margin-bottom: 0;
+  color: var(--app-accent);
   font-size: 0.92rem;
 }
 

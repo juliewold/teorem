@@ -16,7 +16,7 @@
 
 .profile-label {
   margin: 0 0 var(--space-8);
-  color: var(--theme-accent, #8b6bb3);
+  color: var(--app-accent);
   font-weight: 600;
 }
 
@@ -47,8 +47,8 @@
   justify-content: center;
 
   border-radius: 50%;
-  background: linear-gradient(135deg, #e9c6ff, #b38bf3);
-  color: white;
+  background: var(--app-action);
+  color: var(--app-on-action);
 
   font-size: var(--text-24);
   font-weight: 700;
@@ -60,7 +60,7 @@
 
 .profile-summary p {
   margin: 0 0 var(--space-8);
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 }
 
 .profile-summary span {
@@ -70,7 +70,7 @@
   background: var(--app-surface);
   border-radius: var(--radius-pill);
 
-  color: var(--theme-accent, #8b6bb3);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 600;
 }
@@ -90,7 +90,7 @@
   width: 100%;
   padding: var(--space-14) var(--space-16);
 
-  border: 1px solid var(--theme-border, #ddd6ea);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
 
   box-sizing: border-box;
@@ -98,19 +98,19 @@
 }
 
 .profile-form input:focus {
-  outline: 2px solid var(--app-control-border);
+  outline: 2px solid var(--app-accent);
   border-color: transparent;
 }
 
 .profile-form input:disabled {
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #777184);
+  color: var(--app-muted);
   cursor: not-allowed;
 }
 
 .profile-help {
   margin: -4px 0 var(--space-4);
-  color: var(--theme-muted, #777184);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 

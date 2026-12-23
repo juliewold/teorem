@@ -15,7 +15,7 @@
 .exam-page-card {
   min-width: 0;
   background: var(--app-surface);
-  border: 1px solid var(--app-border-neutral);
+  border: 1px solid var(--app-border);
   border-left: 4px solid var(--subject-accent);
   border-radius: var(--radius-20);
   padding: var(--space-24);
@@ -36,7 +36,7 @@
 
 .exam-page-card p {
   margin: 0 0 var(--space-12);
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 }
 
 .exam-page-card span {
@@ -65,5 +65,7 @@
 
 /* Dark theme: values that differ from the token used in the light theme. */
 [data-theme="dark"] .exam-page-card {
+  --subject-text: color-mix(in srgb, var(--subject-accent) 72%, var(--app-text));
+  --subject-soft: color-mix(in srgb, var(--subject-accent) 13%, var(--app-surface));
   border-left-color: var(--subject-accent);
 }

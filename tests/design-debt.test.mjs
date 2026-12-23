@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 1305,
+  hexColours: 821,
   nonStandardBreakpoints: 106,
   importantRules: 45,
   textSizesOutsideScale: 83,
@@ -103,6 +103,6 @@ test("shared components do not import the content of one subject", () => {
 test("the shared dark theme names no components", () => {
   const css = readFileSync("src/styles/theme.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   const classes = new Set([...css.matchAll(/\.([a-z][\w-]*)/g)].map(match => match[1]));
-  assert.deepEqual([...classes].sort(), ["back-link", "footer", "footer-content", "page-label"],
+  assert.deepEqual([...classes].sort(), [],
     "Use --app-* tokens, or put the dark rule in the stylesheet of the component");
 });

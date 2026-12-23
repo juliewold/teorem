@@ -5,13 +5,13 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
   background: var(--app-background);
-  color: var(--app-text-strong);
+  color: var(--app-text);
 }
 .back-link {
   display: inline-block;
   margin-bottom: var(--space-24);
   text-decoration: none;
-  color: #8b5cf6;
+  color: var(--app-accent);
   font-weight: 600;
 }
 .back-link:hover {
@@ -22,13 +22,13 @@ body {
   padding-block: var(--space-48);
 }
 .page-label {
-  color: #8b5cf6;
+  color: var(--app-accent);
   font-weight: 700;
   margin: 0;
 }
 .subject-code {
   margin: 0 0 var(--space-12);
-  color: #8b5cf6;
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 700;
 }
@@ -36,8 +36,8 @@ body {
   width: 100%;
   margin-top: var(--space-32);
   padding: var(--space-16) 20px;
-  border: 1px solid #e2d8f0;
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   font-size: var(--text-16);
-  background: white;
+  background: var(--app-surface);
 }

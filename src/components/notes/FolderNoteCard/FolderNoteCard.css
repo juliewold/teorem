@@ -12,7 +12,7 @@
 
 .folder-note-item:hover {
   transform: translateY(-2px);
-  border-color: var(--theme-control-border, #d7c6e5);
+  border-color: var(--app-control-border);
   box-shadow: var(--app-shadow-raised);
 }
 
@@ -33,8 +33,8 @@
   height: 42px;
   place-items: center;
   border-radius: var(--radius-12);
-  background: var(--theme-soft, #f3eef8);
-  color: var(--theme-accent, #75568f);
+  background: var(--app-soft);
+  color: var(--app-accent);
 }
 
 .folder-note-content {
@@ -47,7 +47,7 @@
 
 .folder-note-title {
   overflow: hidden;
-  color: var(--theme-text, #241c2a);
+  color: var(--app-text);
   font-size: var(--text-16);
   font-weight: 600;
   line-height: 1.35;
@@ -57,7 +57,7 @@
 
 .folder-note-description {
   overflow: hidden;
-  color: var(--theme-muted, #807586);
+  color: var(--app-muted);
   font-size: var(--text-14);
   line-height: 1.4;
   text-overflow: ellipsis;

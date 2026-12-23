@@ -10,8 +10,8 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--app-border-neutral);
-  border-left: 4px solid #d1d5db;
+  border: 1px solid var(--app-border);
+  border-left: 4px solid var(--app-border);
   border-radius: var(--radius-20);
 
   text-decoration: none;
@@ -39,8 +39,8 @@
 
   border-radius: var(--radius-16);
 
-  background: #f3f4f6;
-  color: #6b7280;
+  background: var(--app-soft);
+  color: var(--app-muted);
 }
 .subject-card .subject-code {
   margin: 0 0 var(--space-8);
@@ -48,7 +48,7 @@
   font-size: var(--text-14);
   font-weight: 700;
 
-  color: #6b7280;
+  color: var(--app-muted);
 }
 .subject-card h3 {
   margin: 0;
@@ -61,15 +61,15 @@
 
   padding-top: 20px;
 
-  color: #6b7280;
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 /* Purple */
 
 .subject-card-purple {
-  --subject-accent: #8b5cf6;
-  --subject-text: #7c3aed;
-  --subject-soft: #f3ecff;
+  --subject-accent: var(--app-accent-bright);
+  --subject-text: var(--app-accent);
+  --subject-soft: var(--app-accent-soft);
   border-left-color: var(--subject-accent);
 }
 .subject-card-purple .subject-code {
@@ -83,7 +83,7 @@
 
 .subject-card-pink {
   --subject-accent: #ec4899;
-  --subject-text: #db2777;
+  --subject-text: #be185d;
   --subject-soft: #fff0f5;
   border-left-color: var(--subject-accent);
 }
@@ -98,7 +98,7 @@
 
 .subject-card-green {
   --subject-accent: #4ade80;
-  --subject-text: #2f9e55;
+  --subject-text: #237a3b;
   --subject-soft: #eefaf1;
   border-left-color: var(--subject-accent);
 }
@@ -128,7 +128,7 @@
 
 .subject-card-orange {
   --subject-accent: #fb923c;
-  --subject-text: #ea580c;
+  --subject-text: #c2410c;
   --subject-soft: #fff7ed;
   border-left-color: var(--subject-accent);
 }
@@ -143,7 +143,7 @@
 
 .subject-card-teal {
   --subject-accent: #2dd4bf;
-  --subject-text: #0d9488;
+  --subject-text: #0f766e;
   --subject-soft: #f0fdfa;
   border-left-color: var(--subject-accent);
 }
@@ -158,7 +158,7 @@
 
 .subject-card-red {
   --subject-accent: #fb7185;
-  --subject-text: #e11d48;
+  --subject-text: #be123c;
   --subject-soft: #fff1f2;
   border-left-color: var(--subject-accent);
 }
@@ -173,7 +173,7 @@
 
 .subject-card-yellow {
   --subject-accent: #facc15;
-  --subject-text: #ca8a04;
+  --subject-text: #a16207;
   --subject-soft: #fefce8;
   border-left-color: var(--subject-accent);
 }
@@ -188,7 +188,7 @@
 
 .subject-card-default {
   --subject-accent: #d1d5db;
-  --subject-text: #6b7280;
+  --subject-text: var(--app-muted);
   --subject-soft: #f3f4f6;
   border-left-color: var(--subject-accent);
 }
@@ -196,38 +196,40 @@
 :is(.subject-card-unavailable,.subject-feature-card-empty){ cursor: not-allowed; }
 .subject-card.subject-card-unavailable {
   background: color-mix(in srgb, var(--app-surface) 93%, #000000);
-  border-left-color: var(--theme-border, #d1d5db);
+  border-left-color: var(--app-border);
   border-style: dashed;
   box-shadow: none;
 }
 [data-theme="dark"] .subject-card.subject-card-unavailable {
-  background: color-mix(in srgb, var(--theme-surface, #231e2e) 72%, #000000);
+  background: color-mix(in srgb, var(--app-surface) 72%, #000000);
 }
 .subject-card.subject-card-unavailable:hover {
   transform: none;
   box-shadow: none;
 }
 .subject-card.subject-card-unavailable .subject-card-icon {
-  background: color-mix(in srgb, var(--app-muted-neutral) 12%, transparent);
-  color: var(--app-muted-neutral);
+  background: color-mix(in srgb, var(--app-muted) 12%, transparent);
+  color: var(--app-muted);
 }
 .subject-card.subject-card-unavailable .subject-code,
 .subject-card.subject-card-unavailable .subject-year {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
 }
 .subject-card.subject-card-unavailable h3 {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
 }
 .subject-card.subject-card-unavailable > .subject-card-lock {
   position: absolute;
   top: 18px;
   right: 18px;
 
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   opacity: 0.7;
 }
 
 /* Dark theme: values that differ from the token used in the light theme. */
 [data-theme="dark"] .subject-card {
+  --subject-text: color-mix(in srgb, var(--subject-accent) 72%, var(--app-text));
+  --subject-soft: color-mix(in srgb, var(--subject-accent) 13%, var(--app-surface));
   border-left-color: var(--subject-accent);
 }

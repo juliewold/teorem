@@ -28,7 +28,7 @@
 .exam-start-facts select {
   min-height: 34px;
   padding: 0 var(--space-8);
-  border: 1px solid var(--app-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-8);
   background: var(--app-background);
   color: var(--app-text);

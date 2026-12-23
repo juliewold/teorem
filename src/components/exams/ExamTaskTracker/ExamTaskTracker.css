@@ -30,7 +30,7 @@
   border-radius: var(--radius-10);
   background: transparent;
 
-  color: var(--theme-text, #201a39);
+  color: var(--app-text);
   font: inherit;
   font-weight: 700;
   text-align: left;
@@ -44,13 +44,13 @@
 .exam-task-group-header:focus-visible,
 .exam-task-select:focus-visible,
 .exam-task-checkbox:focus-visible {
-  outline: 2px solid var(--app-accent-bright);
+  outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
 
 .exam-task-group-chevron {
   flex-shrink: 0;
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
   transition: transform 0.2s ease;
 }
 
@@ -68,7 +68,7 @@
   align-items: center;
   gap: var(--space-4);
 
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
   font-size: var(--text-13);
   font-variant-numeric: tabular-nums;
 }
@@ -95,7 +95,7 @@
   width: 17px;
   height: 17px;
   margin: 0;
-  accent-color: #8b5cf6;
+  accent-color: var(--app-accent);
   cursor: pointer;
 }
 
@@ -107,7 +107,7 @@
   border-radius: var(--radius-10);
   background: var(--app-surface-raised);
 
-  color: var(--theme-text, #201a39);
+  color: var(--app-text);
   font: inherit;
   font-size: var(--text-15);
   text-align: left;
@@ -118,25 +118,25 @@
 
 .exam-task-select:hover {
   background: var(--app-soft);
-  border-color: #d8c7ff;
+  border-color: var(--app-control-border);
 }
 
 /* Valgt deloppgave skal være tydelig, også uten farge. */
 .exam-task-select[aria-current="true"] {
   border-color: var(--app-accent);
-  background: var(--app-soft);
+  background: var(--app-accent-soft);
   box-shadow: inset 3px 0 0 var(--app-accent);
   font-weight: 800;
 }
 
 .exam-task-progress {
   margin: var(--space-10) 0 var(--space-4);
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 
 .exam-task-tracker progress {
   width: 100%;
   height: 8px;
-  accent-color: #8b5cf6;
+  accent-color: var(--app-accent);
 }

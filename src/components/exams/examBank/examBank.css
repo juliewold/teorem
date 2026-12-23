@@ -11,12 +11,12 @@
 }
 .fl-root .exbank .fl-quick-icon,
 .fl-root .exbank .exam-bank-action {
-  background: var(--purple-soft);
-  color: var(--purple);
-  border-color: var(--purple-soft);
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  border-color: var(--app-accent-soft);
   font-weight: 600;
 }
-.fl-root .exbank .exam-bank-action:hover { border-color: var(--purple); }
+.fl-root .exbank .exam-bank-action:hover { border-color: var(--app-accent); }
 .fl-root .exam-bank-coverage { color: var(--amber); }
 .fl-root .exam-bank-mastery {
   display: grid;
@@ -57,7 +57,7 @@
   color: var(--fg);
   text-decoration: none;
 }
-.fl-root .exam-bank-topics a:hover { background: var(--purple-soft); }
+.fl-root .exam-bank-topics a:hover { background: var(--app-accent-soft); }
 .fl-root .exam-bank-topics li > div { color: var(--muted); }
 .fl-root .exam-bank-rating:where(:not(.exam-bank-toolbar *)) button.flashcard-rating-red {
   background: var(--theme-danger-surface, #f8cfca);
@@ -101,7 +101,7 @@
   scroll-margin-top: calc(var(--app-topbar-height, 77px) + var(--exam-bank-toolbar-height, 116px) + 8px);
 }
 .fl-root .card.exam.exam-bank-task-card {
-  border: 1px solid rgba(139, 92, 246, 0.1);
+  border: 1px solid var(--app-border);
   background: var(--flashcard-card-background, var(--app-surface));
 }
 [data-theme="dark"] .fl-root .card.exam.exam-bank-task-card {

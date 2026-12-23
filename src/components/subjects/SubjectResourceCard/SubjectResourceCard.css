@@ -39,7 +39,7 @@ a.resource-card:active { transform: translateY(1px); }
   fill: var(--art-fill);
 }
 .resource-card-title {
-  color: var(--theme-text, #211a32);
+  color: var(--app-text);
   max-width: 100%;
   /* Følger kortbredden, så lange navn som «Pensumoppsummering» får plass på én linje også i en smal kolonne. */
   font-size: min(0.92rem, 8.4cqi);
@@ -56,17 +56,17 @@ a.resource-card:active { transform: translateY(1px); }
   min-height: 40px;
   padding: var(--space-8) var(--space-4);
   border-bottom: 1px solid var(--app-border);
-  color: var(--theme-text, #211a32);
+  color: var(--app-text);
   font-size: var(--text-15);
   text-decoration: none;
 }
-a.resource-list-item:hover { color: var(--theme-accent, #7950c6); }
+a.resource-list-item:hover { color: var(--app-accent); }
 a.resource-list-item:focus-visible {
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
   border-radius: var(--radius-4);
 }
-.resource-list-item.is-locked { color: var(--app-muted-neutral); }
+.resource-list-item.is-locked { color: var(--app-muted); }
 .resource-list-dot {
   width: 8px;
   height: 8px;
@@ -74,8 +74,8 @@ a.resource-list-item:focus-visible {
   background: var(--app-accent);
 }
 .resource-list-title { min-width: 0; }
-.resource-list-chevron { color: var(--app-muted-neutral); }
-.resource-list-lock { color: var(--app-muted-neutral); }
+.resource-list-chevron { color: var(--app-muted); }
+.resource-list-lock { color: var(--app-muted); }
 @media (max-width: 520px){.resource-card { padding: var(--space-14) var(--space-8) var(--space-12); }
 .resource-card-art { height: 72px; }
 }

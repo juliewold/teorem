@@ -72,7 +72,7 @@
   text-decoration: none;
 }
 .fl-root .lec-menu-list a:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-.fl-root .lec-menu-list a[aria-current="true"] { background: var(--app-soft); }
+.fl-root .lec-menu-list a[aria-current="true"] { background: var(--app-accent-soft); }
 .fl-root .lec-menu-list a[aria-current="true"] .lec-menu-title { font-weight: 700; }
 /* The overview is the first row of the navigation, styled like a theme row: no frame, the icon sits where the
    status circles are, and the current row gets the same soft background. It is pulled out like the theme list. */
@@ -101,7 +101,7 @@
   outline-offset: 2px;
 }
 .fl-root .lec-overview.is-current {
-  background: var(--app-soft);
+  background: var(--app-accent-soft);
   color: var(--app-accent);
 }
 /* Small label above the theme list, so the list reads as a section of the panel. */
@@ -141,7 +141,7 @@
 .fl-root .lec-item:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
 /* The active theme uses Teorem's sidebar pattern: soft lilac background and accent text. */
 .fl-root .lec-item.is-current {
-  background: var(--app-soft);
+  background: var(--app-accent-soft);
   color: var(--app-accent);
   font-weight: 650;
 }
@@ -199,7 +199,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--app-accent);
+  background: var(--app-accent-bright);
 }
 
 .fl-root .lec-progress-text {

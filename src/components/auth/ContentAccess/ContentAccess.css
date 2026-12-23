@@ -2,4 +2,4 @@
 .content-access-dialog .auth-page { display: block; width: 100%; min-height: 0; padding: 0; }
 .content-access-dialog .auth-card { box-shadow: none; }
 .ui-icon-button.content-access-close { position: absolute; top: 12px; right: 12px; }
-.auth-switch .auth-link-button, .auth-form .auth-link-button { font: inherit; color: var(--theme-accent); text-decoration: underline; border: 0; background: none; cursor: pointer; padding: 0; margin: 0; }
+.auth-switch .auth-link-button, .auth-form .auth-link-button { font: inherit; color: var(--app-accent); text-decoration: underline; border: 0; background: none; cursor: pointer; padding: 0; margin: 0; }

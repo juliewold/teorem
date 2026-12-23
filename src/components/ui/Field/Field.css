@@ -18,7 +18,7 @@
   width: 100%;
   min-height: 46px;
   padding: var(--space-8) var(--space-14);
-  border: 1px solid var(--app-control-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
   background: var(--app-input);
   color: var(--app-text);

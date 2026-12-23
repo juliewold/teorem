@@ -1,13 +1,12 @@
-/* Dark theme for bare elements and the shared page labels. Everything else belongs to its component: use the --app-* tokens,
+/* Dark theme for bare elements. Everything else belongs to its component: use the --app-* tokens,
    and put a rule that only the dark theme needs in the stylesheet of the component. */
 [data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) { color: var(--app-text); }
-[data-theme="dark"] :is(input, textarea, select) { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
-html[data-theme="dark"] :is(.page-label, .back-link) { color: var(--app-accent); }
+[data-theme="dark"] :is(input, textarea, select) { background: var(--app-surface); color: var(--app-text); border-color: var(--app-field-border); }
 
 /* Extra specificity covers inputs whose component styles include a wrapper. */
 :root[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select) {
   background: var(--app-input);
-  border-color: var(--app-control-border);
+  border-color: var(--app-field-border);
   color: var(--app-text);
   caret-color: var(--app-accent);
 }
@@ -17,8 +16,3 @@ html[data-theme="dark"] :is(.page-label, .back-link) { color: var(--app-accent);
   outline-color: var(--app-accent);
 }
 :root[data-theme="dark"] body :is(input, textarea, select):disabled { background: var(--app-surface); color: var(--app-muted); }
-
-/* The footer is purple in both themes, so its text is dark here. */
-[data-theme="dark"] .footer,
-[data-theme="dark"] .footer :is(h3, p) { color: var(--app-background); }
-[data-theme="dark"] .footer-content p { opacity: 1; }

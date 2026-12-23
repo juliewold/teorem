@@ -38,9 +38,9 @@
 }
 
 .book-page-cell {
-  border: 1px solid var(--theme-border, #e6d8ff);
+  border: 1px solid var(--app-border);
   background: var(--app-surface);
-  color: var(--theme-text, #17132f);
+  color: var(--app-text);
   border-radius: var(--radius-10);
   padding: var(--space-10) 0;
   cursor: pointer;
@@ -50,12 +50,12 @@
 }
 
 .book-page-cell:hover {
-  background: var(--theme-soft, #f3ebff);
+  background: var(--app-soft);
   transform: translateY(-1px);
 }
 
 .book-page-cell.is-read {
-  background: #a855f7;
-  color: white;
-  border-color: #a855f7;
+  background: var(--app-action);
+  color: var(--app-on-action);
+  border-color: var(--app-action);
 }

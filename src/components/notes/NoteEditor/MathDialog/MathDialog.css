@@ -10,7 +10,7 @@
   width: 100%;
   padding: var(--space-14) var(--space-16);
 
-  border: 1px solid var(--app-control-border);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
 
   background: var(--app-input);
@@ -20,7 +20,7 @@
 }
 .math-dialog-content textarea:focus {
   border-color: var(--app-accent);
-  outline: 3px solid rgba(155, 110, 232, 0.16);
+  outline: 3px solid var(--app-accent);
 }
 
 .math-symbol-groups {
@@ -41,7 +41,7 @@
   min-width: 44px;
   min-height: 40px;
   padding: var(--space-8) var(--space-12);
-  border: 1px solid var(--app-border-strong);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-10);
   background: var(--app-surface-raised);
   color: var(--app-text);
@@ -73,7 +73,7 @@
   padding: var(--space-16) 1.25rem;
   overflow-x: auto;
 
-  border: 1px solid var(--theme-border, rgba(155, 110, 232, 0.16));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
 
   background: var(--app-surface-raised);
@@ -93,7 +93,7 @@
 .math-symbol-groups { gap: var(--space-10); }
 .math-symbol-groups select {
   width: 100%; min-width: 0; padding: var(--space-10) var(--space-12);
-  border: 1px solid var(--app-control-border); border-radius: var(--radius-8);
+  border: 1px solid var(--app-field-border); border-radius: var(--radius-8);
   background: var(--app-surface-raised); color: var(--app-text); font: inherit; font-size: var(--text-14);
 }
 .math-symbol-buttons { max-height: 160px; overflow-y: auto; padding: var(--space-4); }

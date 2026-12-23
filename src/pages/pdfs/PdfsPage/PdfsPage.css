@@ -36,7 +36,7 @@
 .pdf-arrow {
   margin-left: auto;
   font-size: var(--text-20);
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 }
 
 .pdf-category-section {
@@ -65,7 +65,7 @@
 }
 
 .pdf-card-file {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 
@@ -74,7 +74,7 @@
   gap: var(--space-12);
   align-items: center;
 
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
   font-weight: 600;
   font-size: var(--text-14);
 }
@@ -104,7 +104,7 @@
   border: none;
   border-radius: 50%;
 
-  color: var(--theme-muted, #8a8290);
+  color: var(--app-muted);
   cursor: pointer;
 
   transition:
@@ -115,12 +115,12 @@
 
 .favorite-button:hover {
   background: var(--app-soft);
-  color: #8c63cf;
+  color: var(--app-accent);
   transform: scale(1.08);
 }
 
 .favorite-button.is-favorite {
-  color: #9a67d2;
+  color: var(--app-accent);
 }
 .pdf-folder {
   margin-top: var(--space-24);

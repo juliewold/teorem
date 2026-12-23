@@ -24,19 +24,19 @@
 .curriculum-page :is(a,button,summary,input):focus-visible{ outline: 2px solid var(--app-accent); outline-offset: 2px; }
 /* Shared progress bar (also used in the sidebar). */
 .curriculum-page .curriculum-progress-bar { display: block; height: 6px; border-radius: var(--radius-pill); background: var(--app-soft); overflow: hidden; }
-.curriculum-page .curriculum-progress-bar span { display: block; height: 100%; border-radius: inherit; background: var(--app-accent); }
+.curriculum-page .curriculum-progress-bar span { display: block; height: 100%; border-radius: inherit; background: var(--app-accent-bright); }
 .curriculum-overview-progress { display: grid; gap: var(--space-8); margin-top: 20px; max-width: 360px; font-size: var(--text-15); color: var(--app-muted); }
 .curriculum-overview-progress strong { color: var(--app-text); }
 /* Search and filters */
-.curriculum-search { display: flex; align-items: center; gap: var(--space-10); margin-top: var(--space-24); padding: 0 var(--space-14); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); color: var(--app-muted); }
-.curriculum-search:focus-within { border-color: var(--app-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-accent) 18%, transparent); }
+.curriculum-search { display: flex; align-items: center; gap: var(--space-10); margin-top: var(--space-24); padding: 0 var(--space-14); border: 1px solid var(--app-field-border); border-radius: var(--radius-12); background: var(--app-surface); color: var(--app-muted); }
+.curriculum-search:focus-within { border-color: var(--app-accent); box-shadow: 0 0 0 2px var(--app-accent); }
 .curriculum-search input { flex: 1; min-width: 0; padding: var(--space-12) 0; border: 0; outline: 0; background: transparent; font: inherit; color: var(--app-text); }
 .curriculum-search input:focus-visible { outline: 0; }
 .curriculum-search .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .curriculum-filters { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-10); margin-top: var(--space-14); }
 .curriculum-filters [role="group"] { display: flex; flex-wrap: wrap; gap: var(--space-6); }
 .curriculum-filters button { font: inherit; font-size: var(--text-14); padding: var(--space-6) var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--app-border); background: var(--app-surface); color: var(--app-text); cursor: pointer; }
-.curriculum-filters button[aria-pressed="true"] { border-color: var(--app-accent); background: var(--app-soft); color: var(--app-accent); font-weight: 600; }
+.curriculum-filters button[aria-pressed="true"] { border-color: var(--app-accent); background: var(--app-accent-soft); color: var(--app-accent); font-weight: 600; }
 /* Overview */
 .curriculum-tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); }
 .curriculum-tool-card, .curriculum-unit-card { display: grid; gap: var(--space-4); height: 100%; box-sizing: border-box; padding: var(--space-16); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }

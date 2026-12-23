@@ -26,8 +26,13 @@
   background: var(--app-action);
   color: var(--app-on-action);
 }
-.ui-button.is-primary:hover {
+.ui-button.is-primary:hover:not(:disabled) {
   background: var(--app-action-hover);
+}
+.ui-button.is-primary:disabled {
+  background: var(--app-surface-hover);
+  color: var(--app-muted);
+  opacity: 1;
 }
 .ui-button.is-secondary {
   background: var(--app-soft);
@@ -46,7 +51,7 @@
 }
 .ui-button.is-danger {
   background: var(--app-danger-action);
-  color: var(--app-on-action);
+  color: var(--app-on-danger-action);
 }
 .ui-button.is-danger:hover {
   background: var(--app-danger-action-hover);

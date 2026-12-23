@@ -2,43 +2,37 @@
    Components use these names, never a hex value. See docs/standarder/design-tokens.md.
    Teaching colours are separate and live with the lectures (components/lecture/forelesninger.css) and the subjects. */
 :root {
-  /* Surfaces, from the page and up */
+  /* Surfaces, from the page and up. The page has a faint lilac tint from the brand, cards are white, and the
+     dark theme keeps a discreet tint in every surface. */
   --app-background: #fbf7ff;
   --app-surface: #fff;
-  --app-surface-raised: #faf8ff;
-  --app-surface-hover: #f3edfc;
-  --app-soft: #f3edfc;
+  --app-surface-raised: #fcfafe;
+  --app-surface-hover: #eee9f5;
+  --app-soft: #f4f0f9;
   --app-input: #fff;
 
   /* Text */
-  --app-text: #211c30;
-  --app-text-strong: #17142a;
-  --app-text-neutral: #28232d;
-  --app-text-soft: #3f3952;
-  --app-muted: #756b83;
-  --app-muted-strong: #6b647c;
-  --app-muted-neutral: #6b7280;
-  --app-muted-grey: #666;
+  --app-text: #1f1d24;
+  --app-muted: #625f6a;
 
-  /* Lines */
-  --app-border: #ece6f3;
-  --app-border-strong: #e7deef;
-  --app-border-neutral: #e5e7eb;
-  --app-control-border: #cdb6e8;
+  /* Lines. A form field needs its own, stronger line (at least 3:1 against every surface). */
+  --app-border: #e6e1ec;
+  --app-control-border: #b6b0c0;
+  --app-field-border: #8b8496;
 
-  /* Accent. The first is the standard; the others are tints of the same purple. */
-  --app-accent: #7c3aed;
-  --app-accent-bright: #8b5cf6;
-  --app-accent-light: #9b6ee8;
-  --app-accent-medium: #7b4dd6;
-  --app-accent-strong: #6d28d9;
+  /* Accent: one purple family, from the logo. Text needs the darker one. The bright one is for progress, lines, icons
+     and large headings (at least 3:1). The soft one is the surface behind something selected. */
+  --app-accent: #7049b8;
+  --app-accent-bright: #9870df;
+  --app-accent-soft: #f2ecfd;
 
-  /* Filled buttons: the same in both themes, with white text (contrast at least 5.7) */
-  --app-action: #7c3aed;
-  --app-action-hover: #6d28d9;
-  --app-on-action: #fff;
+  /* The brand purple. Filled buttons use it with dark text in both themes (contrast at least 5.2). */
+  --app-action: #b38bf3;
+  --app-action-hover: #a57be8;
+  --app-on-action: #1f1d24;
   --app-danger-action: #b42318;
   --app-danger-action-hover: #922018;
+  --app-on-danger-action: #fff;
 
   /* Status */
   --app-danger-text: #b42318;
@@ -49,9 +43,9 @@
   --app-warning-surface: #fbeab0;
 
   /* Shadows: a card at rest, a card under the pointer, and something that floats over the page */
-  --app-shadow-card: 0 8px 24px rgba(52, 38, 84, 0.06);
-  --app-shadow-raised: 0 10px 28px rgba(52, 38, 84, 0.1);
-  --app-shadow-floating: 0 12px 32px rgba(34, 28, 41, 0.14);
+  --app-shadow-card: 0 8px 24px rgba(31, 29, 36, 0.06);
+  --app-shadow-raised: 0 10px 28px rgba(31, 29, 36, 0.1);
+  --app-shadow-floating: 0 12px 32px rgba(31, 29, 36, 0.14);
 
   /* Text sizes, named by size at the browser default. They follow the text size the user has chosen. */
   --text-12: 0.75rem;
@@ -97,32 +91,23 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --app-background: #191520;
-  --app-surface: #231e2e;
-  --app-surface-raised: #2c2539;
-  --app-surface-hover: #352c44;
-  --app-soft: #30243f;
-  --app-input: #201a2a;
+  --app-background: #211d2a;
+  --app-surface: #2b2636;
+  --app-surface-raised: #342e41;
+  --app-surface-hover: #40384f;
+  --app-soft: #372f45;
+  --app-input: #252030;
 
-  --app-text: #eee9f5;
-  --app-text-strong: var(--app-text);
-  --app-text-neutral: var(--app-text);
-  --app-text-soft: var(--app-text);
-  --app-muted: #b7abc8;
-  --app-muted-strong: var(--app-muted);
-  --app-muted-neutral: var(--app-muted);
-  --app-muted-grey: var(--app-muted);
+  --app-text: #eeedf1;
+  --app-muted: #bdb7c8;
 
-  --app-border: #3b314a;
-  --app-border-strong: var(--app-border);
-  --app-border-neutral: var(--app-border);
-  --app-control-border: #746383;
+  --app-border: #40394c;
+  --app-control-border: #7d758c;
+  --app-field-border: #928aa1;
 
-  --app-accent: #c4a0ff;
-  --app-accent-bright: var(--app-accent);
-  --app-accent-light: var(--app-accent);
-  --app-accent-medium: var(--app-accent);
-  --app-accent-strong: var(--app-accent);
+  --app-accent: #c6a8fa;
+  --app-accent-bright: #b38bf3;
+  --app-accent-soft: #46386a;
 
   --app-danger-text: #ffb3ba;
   --app-danger-surface: #422530;
@@ -131,8 +116,8 @@
   --app-warning-text: #f5d18c;
   --app-warning-surface: #3c3221;
 
-  /* Bridge for older stylesheets: var(--theme-x, <light colour>) follows the dark theme without changing the light one.
-     Do not add new ones. Replace a use with an --app-* token when the colour is one of them. */
+  /* Bridge for teaching content and flashcard ratings only: var(--theme-x, <light colour>) follows the dark theme without changing the light
+     colour of a lesson. The interface uses --app-* tokens. */
   --theme-surface: var(--app-surface);
   --theme-surface-raised: var(--app-surface-raised);
   --theme-soft: var(--app-soft);
@@ -140,7 +125,6 @@
   --theme-muted: var(--app-muted);
   --theme-accent: var(--app-accent);
   --theme-border: var(--app-border);
-  --theme-control-border: var(--app-control-border);
   --theme-danger-surface: var(--app-danger-surface);
   --theme-danger-text: var(--app-danger-text);
   --theme-success-surface: var(--app-success-surface);

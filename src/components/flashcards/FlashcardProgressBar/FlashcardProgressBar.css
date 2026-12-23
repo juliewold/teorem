@@ -26,6 +26,6 @@
 }
 .flashcard-subject-progress p {
   margin: var(--space-8) 0 0;
-  color: var(--theme-muted, #746d79);
+  color: var(--app-muted);
   font-size: var(--text-15);
 }

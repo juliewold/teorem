@@ -42,7 +42,8 @@
   border-radius: 10px; padding: 9px 14px; min-height: 42px; }
 .fl-root button:where(:not(.exam-bank-toolbar .flashcard-rating-button)):hover:not(:disabled) { border-color: var(--accent); }
 .fl-root button:where(:not(.exam-bank-toolbar .flashcard-rating-button)):disabled { opacity: 0.45; cursor: default; }
-.fl-root button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.fl-root button.primary { background: var(--app-action); color: var(--app-on-action); border-color: var(--app-action); }
+.fl-root button.primary:hover:not(:disabled) { background: var(--app-action-hover); border-color: var(--app-action-hover); }
 .fl-root :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .fl-root .muted { color: var(--muted); }
 .fl-root .small { font-size: 0.9rem; }
@@ -119,7 +120,7 @@
 .fl-root .nav-bottom { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .fl-root .nav-top { margin: 10px 0 14px; }
 .fl-root .navbtn { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-decoration: none; color: var(--fg); background: var(--surface); min-height: 42px; display: inline-flex; align-items: center; }
-.fl-root .navbtn.next { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.fl-root .navbtn.next { background: var(--app-action); color: var(--app-on-action); border-color: var(--app-action); font-weight: 600; }
 .fl-root .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .fl-root .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
 .fl-root .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; align-items: start; }
@@ -209,7 +210,7 @@
 .fl-root .answer { background: var(--green-soft); border: 2px solid var(--green); border-radius: 14px; padding: 12px 16px; margin-top: 8px; }
 .fl-root .answer b { color: var(--green); }
 .fl-root .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
-.fl-root select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); min-height: 42px; }
+.fl-root select { font: inherit; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--app-field-border); background: var(--surface); color: var(--fg); min-height: 42px; }
 .fl-root .counter { font-variant-numeric: tabular-nums; color: var(--muted); }
 .fl-root .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.92rem; margin: 6px 0; }
 .fl-root .legend span i { display: inline-block; width: 22px; height: 5px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
@@ -508,7 +509,7 @@ table.c11-tab { width: 100%; }
 /* Algoritmebanken: kompakt forside med sammenleggbare kategorier, faste kort og detaljside. */
 .fl-root .alg-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
 .fl-root .alg-sok { flex: 1 1 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }
-.fl-root .alg-filter select { flex: 1 1 150px; min-height: 42px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }
+.fl-root .alg-filter select { flex: 1 1 150px; min-height: 42px; padding: 6px 10px; border: 1px solid var(--app-field-border); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }
 .fl-root .alg-filter button { flex: 1 1 110px; }
 .fl-root .alg-teller { margin: 4px 0 8px; }
 .fl-root .algkat { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); margin: 8px 0; overflow: hidden; }
@@ -689,14 +690,14 @@ table.c11-tab { width: 100%; }
   text-align: left;
 }
 .fl-root .alg-step-next { justify-content: flex-end; text-align: right; }
-.fl-root .alg-step[href]:hover { border-color: var(--purple); }
+.fl-root .alg-step[href]:hover { border-color: var(--app-accent); }
 .fl-root .alg-step-next[href] {
-  background: var(--purple-soft);
-  color: var(--purple);
-  border-color: var(--purple-soft);
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  border-color: var(--app-accent-soft);
   font-weight: 600;
 }
-.fl-root .alg-step-next[href]:hover { border-color: var(--purple); }
+.fl-root .alg-step-next[href]:hover { border-color: var(--app-accent); }
 .fl-root .alg-step-name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -711,7 +712,7 @@ table.c11-tab { width: 100%; }
   width: 100%;
   min-height: 42px;
   padding: 6px 30px 6px 10px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--app-field-border);
   border-radius: 10px;
   background: var(--surface);
   color: var(--fg);
@@ -721,7 +722,7 @@ table.c11-tab { width: 100%; }
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.fl-root .alg-picker-control select:hover { border-color: var(--purple); }
+.fl-root .alg-picker-control select:hover { border-color: var(--app-accent); }
 .fl-root .alg-picker-control svg {
   position: absolute;
   inset-inline-end: 10px;
@@ -749,7 +750,7 @@ table.c11-tab { width: 100%; }
   border-radius: 2px;
   background: var(--line);
 }
-.fl-root .alg-position-markers .is-current { background: var(--purple); }
+.fl-root .alg-position-markers .is-current { background: var(--app-accent); }
 .fl-root .alg-nav-bottom .alg-step {
   flex-direction: column;
   align-items: flex-start;

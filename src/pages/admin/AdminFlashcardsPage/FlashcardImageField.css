@@ -27,6 +27,6 @@
   border-radius: var(--radius-8);
   border: 1px solid var(--app-border);
   background: var(--app-surface);
-  color: var(--app-text-neutral);
+  color: var(--app-text);
   cursor: pointer;
 }

@@ -30,7 +30,7 @@
 .fl-root .t4160-konverter { margin: 10px 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
 .fl-root .t4160-konverter-felt { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; }
 .fl-root .t4160-konverter label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; font-weight: 600; }
-.fl-root .t4160-konverter input, .fl-root .t4160-konverter select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+.fl-root .t4160-konverter input, .fl-root .t4160-konverter select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--app-field-border); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
 .fl-root .t4160-konverter ul { margin: 0; padding-left: 1.2em; }
 .fl-root .t4160-konverter svg { margin: 8px 0; }
 /* Bit og bitrader i de interaktive figurene i ekstraforelesning 1 */
@@ -50,7 +50,7 @@
 .fl-root .t4160-felt-navn { font-weight: 700; white-space: nowrap; }
 .fl-root .t4160-felt-verdi { font-family: ui-monospace, monospace; word-break: break-all; text-align: center; }
 .fl-root .t4160-feil { color: #b3261e; font-weight: 600; }
-.fl-root .t4160-input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font-family: ui-monospace, monospace; font: inherit; font-family: ui-monospace, monospace; }
+.fl-root .t4160-input { width: 100%; min-height: 40px; padding: 6px 10px; border: 1px solid var(--app-field-border); border-radius: 8px; background: var(--bg); color: var(--fg); font-family: ui-monospace, monospace; font: inherit; font-family: ui-monospace, monospace; }
 .fl-root .t4160-konverter label { width: 100%; }
 .fl-root .t4160-svg { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; }
 .fl-root .t4160-minnetabell td:nth-child(2), .fl-root .t4160-minnetabell td:nth-child(3) { font-family: ui-monospace, monospace; }
@@ -319,7 +319,7 @@
 .fl-root .t4160-pdf-verktoy .t4160-ref-knapp:disabled { opacity: 0.45; cursor: default; }
 .fl-root .t4160-pdf-side { font-size: 0.9rem; color: var(--muted); }
 .fl-root .t4160-pdf-zoom { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 0.9rem; font-weight: 600; }
-.fl-root .t4160-pdf-zoom select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
+.fl-root .t4160-pdf-zoom select { min-height: 36px; padding: 4px 8px; border: 1px solid var(--app-field-border); border-radius: 8px; background: var(--bg); color: var(--fg); font: inherit; }
 @media (max-width: 640px){.fl-root .t4160-ref-bakgrunn { padding: 0; align-items: stretch; }
 .fl-root .t4160-ref-dialog { width: 100%; max-height: 100vh; height: 100%; border-radius: 0; }
 .fl-root .t4160-ref-ramme { height: calc(100vh - 230px); min-height: 360px; }
@@ -590,7 +590,7 @@
 .fl-root .t4160-f10-kontroller label { display: grid; gap: 4px; font-size: 0.9rem; min-width: 0; }
 .fl-root .t4160-f10-kontroller select,
 .fl-root .t4160-f10-kontroller input,
-.fl-root .t4160-f10-fri input { font: inherit; padding: 4px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); min-width: 0; max-width: 100%; }
+.fl-root .t4160-f10-fri input { font: inherit; padding: 4px 6px; border: 1px solid var(--app-field-border); border-radius: 6px; background: var(--surface); color: var(--fg); min-width: 0; max-width: 100%; }
 .fl-root .t4160-f10-kontroller input[type="number"] { width: 6.5rem; }
 .fl-root .t4160-f10-fri { display: grid; gap: 4px; margin: 6px 0; font-size: 0.9rem; }
 .fl-root .t4160-f10-steg { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
@@ -610,7 +610,7 @@
 .fl-root .t4160-f10-brett { display: grid; gap: 8px; margin: 10px 0; overflow-x: auto; }
 .fl-root .t4160-f10-brett table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
 .fl-root .t4160-f10-brett th, .fl-root .t4160-f10-brett td { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: middle; }
-.fl-root .t4160-f10-brett td input { width: 100%; min-width: 0; font: inherit; padding: 3px 4px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--fg); }
+.fl-root .t4160-f10-brett td input { width: 100%; min-width: 0; font: inherit; padding: 3px 4px; box-sizing: border-box; border: 1px solid var(--app-field-border); border-radius: 4px; background: var(--surface); color: var(--fg); }
 .fl-root .t4160-f10-brett td input.is-riktig { border-color: #15803d; box-shadow: inset 0 0 0 1px #15803d; }
 .fl-root .t4160-f10-brett td input.is-feil { border-color: #b91c1c; box-shadow: inset 0 0 0 1px #b91c1c; }
 .fl-root .t4160-f10-brett-status { margin: 4px 0; font-weight: 600; }
@@ -926,7 +926,7 @@
 .fl-root .t4160-m10-to-kol .t4160-m10-svg { margin: 0; }
 .fl-root .t4160-m10-mellom { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg, transparent); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
 .fl-root .t4160-m10-velger { display: inline-flex; align-items: center; gap: 4px; margin: 6px 0; }
-.fl-root .t4160-m10-select { font: inherit; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--fg); }
+.fl-root .t4160-m10-select { font: inherit; padding: 4px 8px; border: 1px solid var(--app-field-border); border-radius: 6px; background: var(--surface); color: var(--fg); }
 .fl-root .t4160-m10-husk { border-left: 5px solid var(--accent); background: var(--surface); border-radius: 10px; padding: 12px 16px; }
 .fl-root .t4160-m10-husk ul { margin: 6px 0 0; padding-left: 1.2em; }
 .fl-root .t4160-m10-husk li + li { margin-top: 4px; }

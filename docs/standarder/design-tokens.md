@@ -10,7 +10,7 @@ kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendr
 | `src/styles/tokens.css` | Alle felles verdier, med lys og mørk verdi. Eneste sted for nye felles farger. |
 | `src/styles/base.css` | Grunnstil for `body` og noen få felles klasser. |
 | `src/styles/layout.css` | Ytre bredde og marger for sider (`.site-container`, `.page-container`, `.site-workspace`). |
-| `src/styles/theme.css` | Mørkt tema for overskrifter, inndatafelt, sidemerkelapp, tilbakelenke og bunnfelt. Ingen komponenter. |
+| `src/styles/theme.css` | Mørkt tema for overskrifter og inndatafelt. Ingen komponenter. |
 
 `main.tsx` laster tokens og grunnstil før appen, og layout og tema etter den. Rekkefølgen har betydning.
 
@@ -19,22 +19,53 @@ kan gjøres uten å lete i gamle verdier, og at eksisterende design holdes uendr
 | Lag | Bruk |
 |---|---|
 | `--app-*` | Produktfarger. Bruk alltid disse i komponenter og sider, aldri hex. |
-| `--theme-*` | Bro for eldre stilark: `var(--theme-muted, #746d79)`. Bruk den bare når den lyse verdien ikke finnes som token. Bytt til `--app-*` når du endrer komponenten. |
+| `--theme-*` | Bro bare for undervisningsinnhold og vurderingsfarger på flashcards: `var(--theme-soft, #f5f3ff)` beholder den lyse fargen. Grensesnittet bruker `--app-*`. |
 | `.fl-root` (`src/components/lecture/forelesninger.css`) | Forelesningssider: egne navn (`--bg`, `--surface`, `--fg`, `--muted`, `--line`) og fagets pedagogiske palett. |
 | Fagfarger | Pedagogisk fargekoding i figurer, pseudokode og simuleringer. Holdes adskilt fra produktfargene, slik at en endring i grensesnittet aldri endrer hva en farge betyr. |
 
 | Rolle | Token |
 |---|---|
 | Side, kort, hevet flate, peker over | `--app-background`, `--app-surface`, `--app-surface-raised`, `--app-surface-hover` |
-| Svak lilla flate, inndatafelt | `--app-soft`, `--app-input` |
+| Dempet flate, inndatafelt | `--app-soft`, `--app-input` |
 | Tekst og dempet tekst | `--app-text`, `--app-muted` |
-| Linjer og kontroller | `--app-border`, `--app-control-border` |
-| Aksent | `--app-accent` |
-| Fylt knapp og sletteknapp | `--app-action`, `--app-danger-action` med `-hover`, og `--app-on-action` til teksten |
+| Linjer og kontroller | `--app-border`, `--app-control-border`, `--app-field-border` (skjemafelt, minst 3:1) |
+| Lenker, markert tekst og fokus | `--app-accent` |
+| Fremdrift, ikoner, streker og store overskrifter | `--app-accent-bright` (minst 3:1, ikke til vanlig tekst) |
+| Flate bak noe som er valgt | `--app-accent-soft` |
+| Fylt knapp | `--app-action` med `-hover`, og mørk tekst fra `--app-on-action` |
+| Sletteknapp | `--app-danger-action` med `-hover`, og `--app-on-danger-action` til teksten |
 | Feil, suksess, advarsel | `--app-danger-*`, `--app-success-*`, `--app-warning-*` med `text` og `surface` |
 
-Variantene (`--app-accent-bright`, `--app-muted-neutral` og lignende) bevarer nyanser som allerede er mye brukt. Ny kode
-bruker hovedtokenet for rollen. Et nytt token krever minst tre reelle bruk og en verdi i begge temaer.
+Profilfargen er den myke lillaen fra logoen, `#b38bf3`. Den er lik i begge temaer og brukes bare i fylte flater med mørk tekst,
+aldri til tekst på lys bakgrunn (2,7:1). Der brukes `--app-accent`, som er en mørkere nyanse av samme farge. Siden har
+et svakt lilla skjær, kort og innholdsflater er hvite, og i mørkt tema har alle flater et diskret lilla skjær. Et nytt token krever minst tre reelle bruk og en verdi i begge temaer.
+
+### Fargepaletten
+
+Godkjent palett. Verdiene står i `tokens.css`, og tabellen oppdateres sammen med dem.
+
+| Bruk | Token | Lys | Mørk |
+| --- | --- | --- | --- |
+| Side | `--app-background` | `#fbf7ff` | `#211d2a` |
+| Kort og innholdsflate | `--app-surface` | `#ffffff` | `#2b2636` |
+| Hevet flate | `--app-surface-raised` | `#fcfafe` | `#342e41` |
+| Peker over | `--app-surface-hover` | `#eee9f5` | `#40384f` |
+| Dempet flate | `--app-soft` | `#f4f0f9` | `#372f45` |
+| Inndatafelt | `--app-input` | `#ffffff` | `#252030` |
+| Tekst | `--app-text` | `#1f1d24` | `#eeedf1` |
+| Dempet tekst | `--app-muted` | `#625f6a` | `#bdb7c8` |
+| Skillelinje | `--app-border` | `#e6e1ec` | `#40394c` |
+| Kontroll | `--app-control-border` | `#b6b0c0` | `#7d758c` |
+| Skjemafelt | `--app-field-border` | `#8b8496` | `#928aa1` |
+| Lenke og aktiv tekst | `--app-accent` | `#7049b8` | `#c6a8fa` |
+| Fremdrift og ikon | `--app-accent-bright` | `#9870df` | `#b38bf3` |
+| Valgt flate | `--app-accent-soft` | `#f2ecfd` | `#46386a` |
+| Fylt knapp | `--app-action` | `#b38bf3` | `#b38bf3` |
+| Fylt knapp, peker over | `--app-action-hover` | `#a57be8` | `#a57be8` |
+| Tekst på fylt knapp | `--app-on-action` | `#1f1d24` | `#1f1d24` |
+
+Kontrastkrav: tekst minst 4,5:1, stor tekst, skjemafelt og fokus minst 3:1. Fagfargene ligger i `SubjectCard.css`, med en mørkere tekstfarge
+i lyst tema og en lysere i mørkt.
 
 Tema står i `data-theme` på `<html>`. Et kort skript i `index.html` setter det før første visning, slik at en mørk side
 ikke starter lys. Deretter eier `ThemeProvider` verdien. 

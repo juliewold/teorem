@@ -3,9 +3,9 @@
   max-height: 340px;
   overflow-y: auto;
   padding: var(--space-6);
-  border: 1px solid #ebe6f2;
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
-  background: white;
+  background: var(--app-surface);
   box-shadow: var(--app-shadow-raised);
 }
 .slash-menu-item {
@@ -22,7 +22,7 @@
 }
 .slash-menu-item:hover,
 .slash-menu-item.is-selected {
-  background: #f5f1fb;
+  background: var(--app-soft);
 }
 .slash-menu-icon {
   display: flex;
@@ -32,27 +32,27 @@
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-8);
-  background: #f4effb;
-  color: #7a54d8;
+  background: var(--app-soft);
+  color: var(--app-accent);
 }
 .slash-menu-text {
   min-width: 0;
 }
 .slash-menu-title {
-  color: #27242d;
+  color: var(--app-text);
   font-size: var(--text-15);
   font-weight: 600;
 }
 .slash-menu-description {
   margin-top: var(--space-2);
   overflow: hidden;
-  color: #8a8494;
+  color: var(--app-muted);
   font-size: var(--text-13);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .slash-menu-empty {
   padding: var(--space-16);
-  color: #8a8494;
+  color: var(--app-muted);
   text-align: center;
 }

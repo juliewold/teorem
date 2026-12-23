@@ -22,7 +22,7 @@ import {
 // Same colours as the subject cards (SubjectCard.css) in light mode, and the
 // dark-mode accents from theme.css in dark mode, so hues don't shift between themes.
 const TOPIC_TILE_PALETTE = [
-  { soft: "#f3ecff", text: "#7c3aed", dark: "#c4a0ff" }, // purple
+  { soft: "var(--app-accent-soft)", text: "var(--app-accent)", dark: "var(--app-accent)" }, // purple
   { soft: "#fff0f5", text: "#db2777", dark: "#f59aca" }, // pink
   { soft: "#eefaf1", text: "#2f9e55", dark: "#86dc9c" }, // green
   { soft: "#eef6ff", text: "#2563eb", dark: "#8cbfff" }, // blue

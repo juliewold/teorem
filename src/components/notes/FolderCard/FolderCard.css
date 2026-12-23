@@ -11,7 +11,7 @@
   border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface);
-  color: var(--app-text-neutral);
+  color: var(--app-text);
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--app-shadow-card);
@@ -22,7 +22,7 @@
 }
 
 .folder-card:hover {
-  border-color: #cbb5e8;
+  border-color: var(--app-control-border);
   box-shadow: var(--app-shadow-raised);
   transform: translateY(-2px);
 }
@@ -52,7 +52,7 @@
   border: none;
   border-radius: var(--radius-8);
   background: transparent;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -60,8 +60,8 @@
 }
 
 .folder-card-menu-button:hover {
-  background: var(--theme-surface-raised, #f3eff8);
-  color: var(--theme-muted, #4b5563);
+  background: var(--app-surface-raised);
+  color: var(--app-muted);
 }
 
 .folder-card-dropdown {
@@ -72,7 +72,7 @@
   display: grid;
   min-width: 200px;
   padding: var(--space-8);
-  border: 1px solid var(--app-border-strong);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
   box-shadow: var(--app-shadow-raised);
@@ -102,7 +102,7 @@
 }
 
 .folder-card-dropdown button:last-child:hover {
-  background: var(--theme-surface-raised, #fff1f0);
+  background: var(--app-surface-raised);
 }
 
 .folder-card-content {
@@ -112,7 +112,7 @@
 }
 
 .folder-card-count {
-  color: var(--theme-muted, #817788);
+  color: var(--app-muted);
   font-size: var(--text-13);
   font-weight: 500;
 }
@@ -125,7 +125,7 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
 
 .folder-move-hint {
   margin: -8px 0 var(--space-16);
-  color: var(--theme-muted, #817788);
+  color: var(--app-muted);
   font-size: var(--text-15);
 }
 
@@ -142,10 +142,10 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
   align-items: center;
   gap: var(--space-10);
   padding: var(--space-10) var(--space-12);
-  border: 1px solid var(--app-border-strong);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
-  color: var(--app-text-neutral);
+  color: var(--app-text);
   font-weight: 600;
   cursor: pointer;
 }
@@ -155,7 +155,7 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
 }
 
 .folder-move-option input {
-  accent-color: #8564a8;
+  accent-color: var(--app-accent);
 }
 
 .notes-folders {
@@ -167,7 +167,7 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
 
 .folder-delete-text {
   margin: 0;
-  color: var(--theme-text, #332c38);
+  color: var(--app-text);
   line-height: 1.6;
 }
 
@@ -176,7 +176,7 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
   padding: var(--space-12) var(--space-14);
   border-radius: var(--radius-12);
   background: var(--app-surface-raised);
-  color: var(--theme-text, #655b6c);
+  color: var(--app-text);
   font-size: var(--text-15);
   line-height: 1.5;
 }

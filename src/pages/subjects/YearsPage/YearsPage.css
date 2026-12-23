@@ -16,7 +16,7 @@
   justify-content: space-between;
   min-height: 130px;
   padding: var(--space-24);
-  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-24);
   background: var(--app-surface);
   box-shadow: var(--app-shadow-card);
@@ -30,7 +30,7 @@
 
 .year-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(167, 116, 255, 0.4);
+  border-color: var(--app-control-border);
   box-shadow: var(--app-shadow-raised);
 }
 
@@ -42,13 +42,13 @@
 .year-card::after {
   content: "→";
   font-size: var(--text-24);
-  color: var(--app-accent-light);
+  color: var(--app-accent);
 }
 
 .page-description {
   margin-top: var(--space-8);
   margin-bottom: var(--space-32);
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
   font-size: var(--text-16);
 }
 

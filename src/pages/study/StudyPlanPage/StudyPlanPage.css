@@ -27,7 +27,7 @@
 .study-plan-grid h3 {
   margin: 0 0 var(--space-12);
 
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 }
 
 .study-plan-item {
@@ -71,7 +71,7 @@
 .study-plan-summary-label {
   margin: 0 0 var(--space-8);
 
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
   font-weight: 700;
 }
 
@@ -82,7 +82,7 @@
 .study-plan-summary > p {
   margin: 0;
 
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
   font-weight: 700;
 }
 
@@ -108,14 +108,14 @@
 .study-plan-card-header p {
   margin: 0;
 
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
   font-weight: 600;
 }
 
 .study-plan-card-header > span {
   flex-shrink: 0;
 
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
   font-weight: 700;
 }
 
@@ -123,7 +123,7 @@
   height: 12px;
   margin-bottom: var(--space-24);
 
-  background: var(--theme-soft, #eee7fb);
+  background: var(--app-soft);
   border-radius: var(--radius-pill);
 
   overflow: hidden;
@@ -132,7 +132,7 @@
 .study-plan-progress-fill {
   height: 100%;
 
-  background: #b38bf3;
+  background: var(--app-accent-bright);
   border-radius: var(--radius-pill);
 
   transition: width 0.3s ease;
@@ -146,7 +146,7 @@
   margin-top: 28px;
   padding-top: var(--space-24);
 
-  border-top: 1px solid var(--theme-border, #eee7fb);
+  border-top: 1px solid var(--app-border);
 }
 
 .study-plan-resources > div {
@@ -156,7 +156,7 @@
 .study-plan-resources h3 {
   margin: 0 0 var(--space-12);
 
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 }
 
 .study-plan-resource-item {
@@ -183,7 +183,7 @@
 }
 
 .study-plan-resource-item:hover {
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 }
 
 .book-progress-card {

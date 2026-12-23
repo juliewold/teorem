@@ -7,7 +7,7 @@
 .sidebar-main { display: grid; gap: var(--space-4); }
 .app-sidebar-link { display: flex; align-items: center; gap: var(--space-12); min-height: 42px; padding: var(--space-10) var(--space-12); border-radius: var(--radius-10); color: var(--app-muted); text-decoration: none; font-size: var(--text-14); font-weight: 500; }
 .app-sidebar-link:hover { background: var(--app-soft); color: var(--app-accent); }
-.app-sidebar-link.active { background: var(--app-soft); color: var(--app-accent); font-weight: 700; }
+.app-sidebar-link.active { background: var(--app-accent-soft); color: var(--app-accent); font-weight: 700; }
 .app-sidebar-link svg { flex-shrink: 0; }
 .sidebar-subjects { border-top: 1px solid var(--app-border); margin-top: var(--space-24); padding-top: 20px; }
 .sidebar-section-title { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--space-12) var(--space-8); }

@@ -91,7 +91,7 @@
 .fl-root .itgk-grunn { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
 .fl-root .itgk-eget { margin: 14px 0; }
 .fl-root .itgk-eget label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 600; }
-.fl-root .itgk-eget input { width: 100%; max-width: 26rem; min-height: 42px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--app-control-border); border-radius: 8px; background: var(--surface); color: var(--fg); font: 1rem var(--itgk-mono); }
+.fl-root .itgk-eget input { width: 100%; max-width: 26rem; min-height: 42px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--app-field-border); border-radius: 8px; background: var(--surface); color: var(--fg); font: 1rem var(--itgk-mono); }
 .fl-root .itgk-eget > div { min-height: 9rem; }
 
 /* ---------- Tekst og tabeller ---------- */

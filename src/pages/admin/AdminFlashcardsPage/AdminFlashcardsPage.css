@@ -5,7 +5,7 @@
 
 .page-label {
   margin: 0 0 var(--space-8);
-  color: var(--app-accent-light);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -15,7 +15,7 @@
 .page-description {
   margin-top: var(--space-8);
   margin-bottom: var(--space-24);
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
 }
 
 .admin-flashcards-toolbar {
@@ -33,12 +33,15 @@
   flex: 1;
   min-width: 240px;
   padding: var(--space-10) var(--space-14);
-  border: 1px solid rgba(167, 116, 255, 0.25);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
 }
 
+.admin-flashcards-search:focus-within {
+  outline: 2px solid var(--app-accent);
+}
 .admin-flashcards-search input {
   flex: 1;
   border: none;
@@ -61,7 +64,7 @@
   border: none;
   border-radius: var(--radius-10);
   background: transparent;
-  color: var(--app-accent-medium);
+  color: var(--app-accent);
   font: inherit;
   font-weight: 700;
   font-size: var(--text-14);
@@ -87,11 +90,11 @@
 
 .admin-flashcards-toast-success {
   background: var(--app-success-surface);
-  color: var(--theme-success-text, #247a3c);
+  color: var(--app-success-text);
 }
 
 .admin-flashcards-empty {
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
   padding: var(--space-32) 0;
 }
 
@@ -101,7 +104,7 @@
 }
 
 .admin-flashcards-subject {
-  border: 1px solid rgba(167, 116, 255, 0.12);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface);
   overflow: hidden;
@@ -115,7 +118,7 @@
   padding: var(--space-14) var(--space-16);
   border: none;
   background: transparent;
-  color: var(--app-text-neutral);
+  color: var(--app-text);
   font: inherit;
   font-weight: 700;
   font-size: var(--text-16);
@@ -153,7 +156,7 @@
 .admin-flashcards-chevron {
   display: grid;
   place-items: center;
-  color: var(--theme-muted, #8a7f94);
+  color: var(--app-muted);
   flex-shrink: 0;
 }
 
@@ -165,7 +168,7 @@
   padding: var(--space-2) var(--space-8);
   border-radius: var(--radius-pill);
   background: var(--app-soft);
-  color: var(--app-accent-medium);
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 700;
   flex-shrink: 0;
@@ -180,7 +183,7 @@
   border: none;
   border-radius: var(--radius-6);
   background: transparent;
-  color: var(--theme-muted, #8a7f94);
+  color: var(--app-muted);
   cursor: pointer;
   flex-shrink: 0;
   opacity: 0;
@@ -194,8 +197,8 @@
 }
 
 .admin-flashcards-inline-btn:hover {
-  background: var(--theme-soft, #e8ddff);
-  color: var(--app-accent-medium);
+  background: var(--app-soft);
+  color: var(--app-accent);
 }
 
 .admin-flashcards-subject-content {
@@ -210,7 +213,7 @@
 
 .admin-flashcards-group-label {
   margin: 0 0 var(--space-6);
-  color: var(--theme-muted, #8a7f94);
+  color: var(--app-muted);
   font-size: var(--text-13);
   font-weight: 700;
   text-transform: uppercase;
@@ -218,7 +221,7 @@
 }
 
 .admin-flashcards-topic {
-  border-left: 2px solid rgba(167, 116, 255, 0.15);
+  border-left: 2px solid var(--app-border);
   margin-left: var(--space-4);
 }
 
@@ -230,7 +233,7 @@
   padding: var(--space-10) var(--space-12);
   border: none;
   background: transparent;
-  color: var(--theme-text, #382d42);
+  color: var(--app-text);
   font: inherit;
   font-weight: 600;
   font-size: var(--text-15);
@@ -263,7 +266,7 @@
   gap: var(--space-6);
   padding: var(--space-6) var(--space-10);
   border-radius: var(--radius-8);
-  color: var(--theme-text, #4a3f55);
+  color: var(--app-text);
   font-size: var(--text-14);
   font-weight: 600;
   transition: background 0.15s ease;
@@ -289,14 +292,14 @@
   align-items: flex-start;
   gap: var(--space-12);
   padding: var(--space-10) var(--space-14);
-  border: 1px solid rgba(167, 116, 255, 0.1);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-10);
   background: var(--app-surface-raised);
   transition: border-color 0.15s ease;
 }
 
 .admin-flashcards-card-item:hover {
-  border-color: rgba(167, 116, 255, 0.25);
+  border-color: var(--app-control-border);
 }
 
 .admin-flashcards-card-content {
@@ -307,14 +310,14 @@
 .admin-flashcards-card-question {
   font-weight: 600;
   font-size: var(--text-15);
-  color: var(--app-text-neutral);
+  color: var(--app-text);
   line-height: 1.5;
   margin-bottom: var(--space-4);
 }
 
 .admin-flashcards-card-answer {
   font-size: var(--text-14);
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
   line-height: 1.5;
 }
 
@@ -329,7 +332,7 @@
   padding: var(--space-2) var(--space-6);
   border-radius: var(--radius-4);
   background: var(--app-soft);
-  color: var(--app-accent-medium);
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 700;
 }
@@ -360,7 +363,7 @@
 }
 
 .admin-flashcards-edit-btn {
-  color: var(--app-accent-medium);
+  color: var(--app-accent);
 }
 
 .admin-flashcards-edit-btn:hover {

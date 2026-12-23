@@ -221,7 +221,7 @@
 .auth-divider {
   margin: var(--space-4) 0 0;
   text-align: center;
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 

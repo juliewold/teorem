@@ -25,7 +25,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   margin: 0;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-14);
   font-weight: 600;
   line-height: 1.3;
@@ -140,15 +140,15 @@
   box-sizing: border-box;
   padding: var(--space-12) var(--space-14);
   font-size: var(--text-18);
-  background: var(--theme-soft, #f6f3fb);
-  color: var(--app-text-strong);
-  border: 1px solid var(--app-border);
+  background: var(--app-soft);
+  color: var(--app-text);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-10);
 }
 
 .drill-input:focus-visible {
-  border-color: var(--app-accent-bright);
-  outline: 2px solid var(--app-accent-bright);
+  border-color: var(--app-accent);
+  outline: 2px solid var(--app-accent);
   outline-offset: 1px;
 }
 
@@ -157,19 +157,19 @@
 }
 
 .drill-input-wrong {
-  border-color: var(--theme-danger-text, #a1362f);
+  border-color: var(--app-danger-text);
 }
 
 .drill-result {
   display: grid;
   gap: var(--space-6);
   padding: var(--space-12) var(--space-14);
-  background: var(--theme-soft, #f6f3fb);
+  background: var(--app-soft);
   border-radius: var(--radius-10);
 }
 
 .drill-result-correct {
-  background: var(--theme-success-surface, #dff5e7);
+  background: var(--app-success-surface);
 }
 
 .drill-result-correct > strong,
@@ -178,12 +178,12 @@
 }
 
 .drill-result-wrong {
-  background: var(--theme-danger-surface, #fde7e4);
+  background: var(--app-danger-surface);
 }
 
 .drill-result-wrong > strong,
 .drill-score-wrong {
-  color: var(--theme-danger-text, #a1362f);
+  color: var(--app-danger-text);
 }
 
 .drill-answer {

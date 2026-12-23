@@ -4,7 +4,7 @@
   padding: 28px;
 
   background: var(--app-surface);
-  border: 1px solid var(--theme-border, #ede9fe);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
 }
 
@@ -20,7 +20,7 @@
 .admin-concepts-form label {
   margin-top: var(--space-10);
 
-  color: var(--theme-text, #374151);
+  color: var(--app-text);
   font-size: var(--text-14);
   font-weight: 600;
 }
@@ -30,15 +30,16 @@
   padding: var(--space-12) var(--space-12);
 
   background: var(--app-surface);
-  border: 1px solid var(--theme-border, #d1d5db);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-8);
 
-  color: var(--theme-text, #18181b);
+  color: var(--app-text);
   font: inherit;
 }
 
 .admin-concepts-form select:focus {
   border-color: var(--app-accent);
+  box-shadow: 0 0 0 1px var(--app-accent);
   outline: none;
 }
 
@@ -52,7 +53,7 @@
   padding: var(--space-16);
 
   background: var(--app-surface-raised);
-  border: 1px solid var(--theme-border, #ede9fe);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-10);
 }
 
@@ -67,7 +68,7 @@
 
 .admin-concept-links-empty {
   margin: 0;
-  color: var(--theme-muted, #71717a);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 

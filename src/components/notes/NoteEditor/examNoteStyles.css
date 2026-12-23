@@ -67,9 +67,9 @@
 :root[data-theme="dark"] .note-callout[data-callout-type="exam-partial"],
 :root[data-theme="dark"] .note-callout[data-callout-type="exam-given"],
 :root[data-theme="dark"] .note-callout[data-callout-type="exam-learning"] {
-  --exam-box-bg: #2a2237;
-  --exam-box-border: #4a3d63;
-  --exam-box-head: #352b47;
+  --exam-box-bg: var(--app-surface-raised);
+  --exam-box-border: var(--app-control-border);
+  --exam-box-head: var(--app-surface-hover);
   --exam-box-text: #d7c8f5;
 }
 :root[data-theme="dark"] .note-callout[data-callout-type="exam-signal"] { --exam-box-bg: #1f2638; --exam-box-border: #34496e; --exam-box-head: #22304a; --exam-box-text: #9cc4f5; }
@@ -77,7 +77,7 @@
 :root[data-theme="dark"] .note-callout[data-callout-type="exam-missing"] { --exam-box-bg: #3a1f26; --exam-box-border: #6b3440; --exam-box-head: #4a2530; --exam-box-text: #ffb3ba; }
 :root[data-theme="dark"] .note-callout[data-callout-type="exam-partial"] { --exam-box-bg: #3a2a1a; --exam-box-border: #6b4d2a; --exam-box-head: #4a3620; --exam-box-text: #f5d18c; }
 :root[data-theme="dark"] .note-callout[data-callout-type="exam-given"] { --exam-box-bg: #3a3420; --exam-box-border: #6b5e2a; --exam-box-head: #4a4226; --exam-box-text: #f5e08c; }
-:root[data-theme="dark"] .note-callout[data-callout-type="exam-learning"] { --exam-box-bg: #201b2b; --exam-box-border: #3b314a; --exam-box-head: #2a2338; --exam-box-text: #b7abc8; }
+:root[data-theme="dark"] .note-callout[data-callout-type="exam-learning"] { --exam-box-bg: var(--app-surface); --exam-box-border: var(--app-border); --exam-box-head: var(--app-surface-raised); --exam-box-text: var(--app-muted); }
 /* Markering i teksten. Forklaringen vises ved hover, og ved klikk på mobil. */
 .note-editor-content mark.exam-mark,
 .read-only-note-content mark.exam-mark {

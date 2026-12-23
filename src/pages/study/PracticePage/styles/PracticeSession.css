@@ -8,7 +8,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--theme-border, #eadff5);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-20);
 
   box-shadow: var(--app-shadow-card);
@@ -24,7 +24,7 @@
 }
 
 .question-counter {
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
   font-size: var(--text-15);
 }
 
@@ -33,13 +33,13 @@
   align-items: center;
   gap: var(--space-8);
 
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 
   font-size: var(--text-14);
 }
 
 .question-meta span:first-child {
-  color: var(--app-text-soft);
+  color: var(--app-text);
   font-weight: 700;
 }
 
@@ -57,7 +57,7 @@
 .question-progress-fill {
   height: 100%;
 
-  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+  background: var(--app-accent-bright);
 
   border-radius: var(--radius-pill);
 
@@ -67,7 +67,7 @@
 .question-section h1 {
   margin: 0;
 
-  color: var(--app-text-strong);
+  color: var(--app-text);
 
   font-size: var(--text-24);
   line-height: 1.55;
@@ -87,9 +87,9 @@
 
   padding: var(--space-16);
 
-  background: var(--theme-surface-raised, var(--app-surface));
+  background: var(--app-surface-raised);
 
-  border: 1px solid var(--app-border-strong);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
 
   cursor: pointer;
@@ -110,14 +110,14 @@
 }
 
 .answer-option-selected {
-  background: var(--theme-soft, #faf5ff);
-  border-color: var(--theme-accent, #a78bfa);
+  background: var(--app-accent-soft);
+  border-color: var(--app-accent);
 
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.08);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
 }
 
 .answer-option input {
-  accent-color: #8b5cf6;
+  accent-color: var(--app-accent);
 }
 
 .number-answer-wrapper {
@@ -129,7 +129,7 @@
 }
 
 .number-answer-wrapper label {
-  color: var(--app-text-soft);
+  color: var(--app-text);
   font-weight: 600;
 }
 
@@ -140,7 +140,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--theme-border, #ddd2ea);
+  border: 1px solid var(--app-field-border);
   border-radius: var(--radius-10);
 
   outline: none;
@@ -150,9 +150,9 @@
 }
 
 .number-answer-wrapper input:focus {
-  border-color: var(--app-accent-bright);
+  border-color: var(--app-accent);
 
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+  box-shadow: 0 0 0 2px var(--app-accent);
 }
 
 .answer-feedback {
@@ -169,8 +169,8 @@
 }
 
 .answer-feedback-correct {
-  background: var(--theme-success-surface, #ecfdf3);
-  color: var(--theme-success-text, #067647);
+  background: var(--app-success-surface);
+  color: var(--app-success-text);
 
   border: 1px solid #abefc6;
 }
