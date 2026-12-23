@@ -1,569 +1,83 @@
-# Database
-
-How to create, test and run a migration is described in [database-migrations.md](database-migrations.md).
-
-This document explains what the parts of the database do and why. Many sections were written when a change was
-rolled out, and phrases such as "apply in Supabase" describe that time. Every migration mentioned here is already
-part of the baseline in `supabase/migrations/`. Do not run the files in `database/history/`.
-
-## Account deletion
-
-See [account-deletion.md](account-deletion.md) for the personal-data inventory,
-schema preflight, Edge Function configuration, manual migration order and
-retention limitations.
-
-The application currently uses Supabase for persistent data storage.
-
-Database changes that are required by application features are documented here.
-
-## Concept suggestions
-
-The `concept_suggestions` table stores concepts suggested from note content.
-Teorem no longer creates suggestions. The existing rows are kept, and an
-administrator can still edit, approve or reject them from the note page.
-
-Each suggestion contains:
-
-- `id` – unique identifier
-- `note_id` – note the suggestion belongs to
-- `name` – suggested concept name
-- `type` – suggested concept type
-- `short_definition` – suggested short definition
-- `status` – `pending`, `accepted`, or `rejected`
-- `created_at` – creation timestamp
-
-The `type` value is either:
-
-- `definition`
-- `theorem`
-- `formula`
-- `method`
-
-The following columns were added later:
-
-```sql
-alter table concept_suggestions
-add column type text,
-add column short_definition text;
-
-alter table concept_suggestions
-add constraint concept_suggestions_type_check
-check (
-  type is null
-  or type in ('definition', 'theorem', 'formula', 'method')
-);
-
-```
-
-The columns are nullable so existing concept suggestions remain valid.
-
-
-## Flashcard source notes
-
-Apply `database/history/migrations/20261012_flashcard_source_note.sql` in Supabase before deploying
-note-generated flashcard saving. It adds nullable `flashcards.note_id` with a
-foreign key and index. Existing rows are not backfilled or reclassified; deleting
-a note preserves its cards and clears their source reference. Existing RLS is
-unchanged. This migration is not automatically applied to the live database.
-
-## Folder order and colors
-
-Apply `database/history/migrations/20261013_note_folder_order.sql` in Supabase before deploying
-this frontend. It adds nullable `sort_order` and `color_index`, preserving the
-sidebar's existing five-color sequence by creation order. New folders append
-after explicitly ordered folders and get a color from the same palette.
-Renaming, deleting or moving another folder does not change a folder's color.
-The invoker RPC saves one complete subject order atomically, validates IDs and
-honors existing RLS. No grants on tables or policies are changed. Sorting controls
-use the same admin permission as existing folder editing. Existing notes and
-folder membership are untouched. This migration was tested locally, not applied
-to the live Supabase database.
-
-## Shared folder administration
-
-Apply `database/history/migrations/20261013_note_folder_admin.sql` after the folder-order migration.
-The role source matches the app: `profiles.role = 'admin'` for `auth.uid()`.
-Restrictive INSERT/UPDATE/DELETE policies deny normal/anonymous clients even if
-legacy permissive policies exist. The reorder RPC explicitly checks admin status.
-SELECT policies, table grants, note contents, membership, colors and order remain
-unchanged. Service-role/database-owner maintenance retains its normal RLS bypass.
-
-Because profile roles authorize these operations, a trigger prevents API clients
-from assigning themselves admin privileges or reassigning profile IDs; normal
-profile fields remain editable under existing policies. Trusted database/service
-provisioning and existing admins can still manage roles. No existing profile rows
-are modified. Tests run on a disposable local database; the migration has **not**
-been applied automatically in Supabase. Until it is applied, UI hiding alone does
-not protect the deployed database.
-
-## Shared subject-note permissions
-
-Manually apply `database/history/migrations/20261013_shared_note_admin.sql` **after**
-`20261013_note_folder_admin.sql` (and its folder-order prerequisite). It reuses
-that migration's protected `profiles.role` admin check. Both `notes` and
-`note_subtopics` receive restrictive INSERT/UPDATE/DELETE policies, so legacy
-permissive/ALL policies cannot authorize reader writes. This includes moving a
-note by changing folder/subject/primary subtopic, and altering secondary links.
-The existing structure RPC runs as invoker and therefore also obeys these rules.
-All rows in these tables are shared subject data; no personal notebook feature
-or ownership column is present in this application.
-
-No SELECT policies, table grants, favorites/progress policies or existing rows
-are modified. Readers retain their current read access and personal study state.
-Normal admin writes remain allowed subject to existing SELECT/restrictive rules.
-Privileged service-role/database-owner maintenance retains its standard bypass.
-The new migration is tested locally and is **not applied to live Supabase**;
-the UI change alone does not protect the database until it is applied.
-
-### Removing legacy note_subtopics write policies
-
-`database/history/migrations/20261217_note_subtopics_drop_public_policies.sql` drops three
-legacy PERMISSIVE write policies on `note_subtopics` that Supabase Security
-Advisor reports as "RLS Policy Always True": `Allow public insert access to
-note_subtopics`, `Allow public update access to note_subtopics` and `Allow public
-delete access to note_subtopics`. These policies are not defined in this
-repository. Their names come from the production advisor.
-
-The migration compares the complete `note_subtopics` policy set with the state
-verified in production with `pg_policies` on 2026-12-17: policy names, PERMISSIVE
-or RESTRICTIVE type, command, roles, and the `USING` (`qual`) and `WITH CHECK`
-(`with_check`) expressions. Any extra policy, missing policy or mismatch aborts
-the transaction before anything is dropped. After the drops it checks that
-exactly seven policies remain. It does not change SELECT policies
-(`Allow public read access to note_subtopics` is kept), table grants, `notes`
-policies or the `profiles` role protection.
-
-Rollback: `database/history/rollbacks/20261217_note_subtopics_drop_public_policies_rollback.sql`
-recreates the three legacy policies exactly as they were in production. It
-restores the advisor finding but no data, since the migration changes no rows.
-Use it only if the migration itself causes a regression that cannot be fixed
-forward.
-
-Read-only check of table grants before and after applying (anon and
-authenticated, with PUBLIC shown separately):
-
-```sql
-SELECT c.relname AS table_name,
-       CASE WHEN a.grantee = 0 THEN 'PUBLIC' ELSE r.rolname END AS grantee,
-       a.privilege_type,
-       a.is_grantable
-FROM pg_catalog.pg_class c
-JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
-CROSS JOIN LATERAL aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
-LEFT JOIN pg_catalog.pg_roles r ON r.oid = a.grantee
-WHERE n.nspname = 'public'
-  AND c.relname = 'note_subtopics'
-  AND (a.grantee = 0 OR r.rolname IN ('anon', 'authenticated'))
-ORDER BY 1, 2, 3;
-```
-
-Test: `database/history/tests/note-subtopics-public-policies.sql`, run only in an empty disposable
-database. It checks anonymous users and readers before and after the migration,
-role escalation through `profiles`, administrator writes and reads. The test
-creates no Supabase fixtures.
-
-```sh
-psql -v ON_ERROR_STOP=1 -d <tom-testdatabase> -f database/history/tests/note-subtopics-public-policies.sql
-```
-
-## Function EXECUTE grants
-
-`database/history/migrations/20261217_revoke_anon_function_execute.sql` removes EXECUTE from `anon`
-and `PUBLIC` on trigger functions (`handle_new_user`, `protect_profile_admin_role`,
-`guard_concept_review_delete`, `validate_exam_task_note`,
-`validate_note_folder_parent`, `append_note_order`) and on the admin RPCs
-(`delete_note_folder`, `reorder_notes`, `reorder_note_folders`, and the since removed
-`complete_subject_structure`). Signed-in users keep EXECUTE on the admin RPCs; the
-function bodies still check the admin role. `username_available(text)` stays
-callable by `anon` because the registration page calls it before sign-in.
-`can_manage_note_folders()` stays callable by `anon` because RLS guard policies
-evaluate it for anonymous requests. The migration also sets `search_path = ''` on
-`set_calendar_event_updated_at()`, which is not tracked in this repository. Check
-its production definition before merging.
-
-Rollback: `database/history/rollbacks/20261217_revoke_anon_function_execute_rollback.sql` restores
-the grants the Security Advisor listed before the migration.
-
-Test: `supabase/tests/rules/function-execute-grants.sql`.
-
-## Legacy storage policies
-
-`database/history/migrations/20261217_drop_legacy_storage_policies.sql` removes four PERMISSIVE
-policies on `storage.objects` that are not defined in this repository:
-`Enable read access for all users` and `Public can view images 6bl3n7_0` (SELECT to
-`public`), `Enable insert for authenticated users only` and `Authenticated users can
-upload images 6bl3n7_0` (INSERT to `authenticated`). Both buckets are private and the
-restrictive `study_files_*_guard` policies already block anonymous reads and
-non-admin writes, so the migration changes no access that the guards allow today. It
-removes the policies that would open the buckets if a guard were dropped.
-
-The app reads files through signed URLs created by the signed-in caller, which
-`study_files_registered_read` allows. Admin uploads use `study_files_admin_insert`.
-
-The pre-check requires the 13 current policies to match production, verified on
-2026-12-17 with a count and md5 over name, type, command, roles, USING and WITH CHECK.
-Rollback: `database/history/rollbacks/20261217_drop_legacy_storage_policies_rollback.sql`.
-
-Test: `supabase/tests/rules/storage-legacy-policies.sql` and the signed-URL checks in
-`supabase/tests/access/access_matrix.py`.
-
-## Table grants for anon and authenticated
-
-`database/history/migrations/20261217_revoke_table_grants.sql` removes privileges that PostgREST never
-uses from `anon` and `authenticated` on every public table: TRUNCATE, REFERENCES,
-TRIGGER and MAINTAIN. It also removes INSERT, UPDATE and DELETE from `anon`, because
-no policy allows anonymous writes. The three `*_backup_20260910` tables lose all
-privileges for both roles. Default privileges for tables created by `postgres` stop
-granting those privileges to `anon`, and the unused ones to `authenticated`.
-
-Row access is unchanged. RLS still decides what `authenticated` users see and change,
-and `authenticated` keeps SELECT, INSERT, UPDATE and DELETE. `anon` keeps SELECT, which
-the public catalog pages use.
-
-The migration first copies the exact `anon` and `authenticated` privileges on public
-tables into `security_backup.grant_snapshot_20261217`. The schema is not exposed by
-PostgREST, and neither API role has privileges on it. The snapshot is kept for audit.
-
-Rollback: `database/history/rollbacks/20261217_revoke_table_grants_rollback.sql` restores the snapshot
-exactly and resets the default privileges. It was checked locally: the grant fingerprint
-after rollback matches the fingerprint before the migration.
-
-Test: `supabase/tests/rules/table-grants.sql`.
-
-## Persistent note ordering
-
-Manually apply `database/history/migrations/20261013_note_order.sql` after the folder-order,
-folder-admin and shared-note-admin migrations. It adds `notes.sort_order` and
-initializes existing rows once by title/ID within subject + folder (including
-NULL/unfiled). Subsequent reads/navigation use only the saved position, with ID
-as a deterministic tie-breaker, never title, topic or creation time.
-New or moved notes append to the destination group via an invoker trigger.
-Concurrent appends can share a position; ID breaks the tie until the next reorder.
-
-`reorder_notes` requires the protected admin role, validates a complete list from
-one subject/folder, and commits the whole permutation atomically. RLS continues
-to reject normal users' direct writes. Stale/incomplete/foreign IDs fail; a partial
-RLS update rolls back. No contents, favorites, read states or folder memberships
-are changed by sorting. Existing saved positions survive migration reruns.
-
-The common navigation helper flattens stored folder order, each folder's saved
-note order, then unfiled notes. Sidebar and Previous/Next use that same helper.
-Empty folders contribute no notes. Unknown/inaccessible folder references use the
-sidebar's existing unfiled fallback. Sorting controls are disabled during title
-search so a filtered list cannot overwrite a full group's order.
-
-The migration is tested in a disposable local database and has **not** been run
-on the live Supabase database. Apply it before deploying these frontend changes.
-
-## Nested note folders (undermapper)
-
-Apply `database/history/migrations/20261110_note_subfolders.sql` in Supabase **before** deploying the
-updated frontend. It requires `20261013_note_folder_order.sql` and
-`20261013_note_folder_admin.sql` to be applied already.
-
-What it does:
-
-- Adds `note_folders.parent_id` (nullable, FK to `note_folders.id`, `ON DELETE RESTRICT`).
-  Existing folders get `NULL`, so they stay top-level with the same notes and order.
-- Adds the trigger `validate_note_folder_parent`: a folder cannot be its own parent,
-  cannot be moved into one of its own subfolders, and must have a parent in the same
-  subject. A folder's `subject_id` cannot change after creation, so a subfolder can never
-  end up in a different subject from its parent. The trigger applies to every writer.
-- Adds the RPC `delete_note_folder(p_folder_id)`: in one transaction it moves direct
-  subfolders and notes up one level (to the parent folder, or to the top level), then
-  deletes the folder. No content is deleted. Admin only, through the existing RLS.
-  Each move is counted and checked. If RLS blocks any move, the call raises and rolls
-  back, so the folder is kept. A missing folder raises instead of reporting success.
-- Replaces `reorder_note_folders(text, uuid[])` with the same signature. Drag sorting
-  now covers top-level folders only, which matches the top-level list it sends.
-
-It does not change existing rows beyond the new `parent_id` column, and it does not
-change RLS policies or grants other than the new function grants.
-
-Verify on a disposable database only (never on Supabase with existing data):
-
-```sh
-psql -v ON_ERROR_STOP=1 -d <empty-test-db> -f database/history/tests/note-subfolders.sql
-psql -v ON_ERROR_STOP=1 -d <another-empty-test-db> -f database/history/tests/note-subfolders-rls.sql
-```
-
-Both scripts create the Supabase roles `anon` and `authenticated` when they are missing.
-`note-subfolders.sql` runs the migration twice and checks cycle and cross-subject
-rejection, reader RLS, content moving up on delete, a missing folder, and root-only reordering.
-`note-subfolders-rls.sql` uses the repo's real folder and shared-note migrations with
-production-style note policies. It covers notes created by another user, a subject change
-on folders with and without children, and a delete that must roll back when the admin's
-notes UPDATE policy is missing. Each prints a `... tests passed` line.
-
-Note: the notes SELECT policy must let admins see all notes in a folder, or the
-delete's count check cannot see them. Production policies have not been inspected from
-here; check them before applying.
-
-Manual check after applying: as an admin, open a top-level folder, create a subfolder
-from the card menu, move it, and delete it. The confirmation shows what will move.
+# Databasen
+
+Hva delene av databasen gjør, og hvem som har tilgang. Hele strukturen ligger i `supabase/migrations/`. Slik endrer du den:
+[nye migrasjoner](database-migrations.md).
+
+Row Level Security (RLS) avgjør hva hver bruker kan lese og endre. Bryterne i appen skjuler bare kontroller. Administrator er
+`profiles.role = 'admin'`, og en trigger hindrer at noen gir seg selv rollen.
+
+## Hvem kan lese faginnhold
+
+Et fag har en bryter for hele faget (`subject_publications`) og én per funksjon (`subject_feature_publications`). Begge styres under
+**Administrer fag**. En elev kan lese innholdet når begge er på. Administrator leser alt. Uinnloggede leser ingen notater, eksamener
+eller filer.
+
+| Innhold | Funksjonen som må være på |
+| --- | --- |
+| `notes`, `note_folders`, `concept_suggestions` | `notes` |
+| `pdfs` | `pdfs` |
+| `exams`, `exam_task_notes` | `exams` |
+| `exam_sets` og eksamensbanken | `exam_bank` |
+| `flashcards` | `flashcards` |
+| `videos` | `videos` |
+| `books`, `book_chapters`, `book_chapter_tasks`, `study_topics`, `study_topic_items`, `study_topic_resources` | `study` |
+| `upcoming_exams` | Bare at faget er publisert |
+
+- Tabeller, Storage og eksamensfunksjonene bruker de samme hjelpefunksjonene i skjemaet `study_access`, som ikke er tilgjengelig i API-et.
+- `topics`, `subtopics`, `concepts` og `concept_subtopics` brukes på tvers av fag og følger ikke bryterne.
+- `calendar_events` og koblingene i `note_subtopics` kan leses uten innlogging. Kalenderen er delt etter en egen beslutning.
+- Forelesninger, simuleringer og oppgavetekster som ligger i koden, er **offentlige filer**. Innlogging skjuler dem bare i appen.
+- Skal innhold koste penger, må tilgangen kontrolleres med egne rettigheter i databasen, ikke med publiseringsbryterne.
+
+## Hvem kan skrive
+
+- **Fagnotater, mapper, temaer og temaintroduksjoner** kan ingen skrive fra appen, heller ikke administrator. De endres bare gjennom
+  [publisering](content-publishing.md).
+- Annet faginnhold kan bare administrator endre.
+- Brukere kan bare lese og endre egne rader i persontabellene.
+- `anon` har ingen skriverettigheter. Nye tabeller får ingen rettigheter automatisk.
+
+## Filer i Storage
+
+Bøttene `pdfs`, `note-images` og `private-notes` er private. Appen lager lenker som varer i fem minutter. Den som får en slik lenke,
+kan åpne filen til den går ut.
+
+- En elev kan lese en fil når en rad i et publisert fag viser til den. Filer uten referanse kan bare administrator lese.
+- Bare administrator kan laste opp, endre og slette i `pdfs` og `note-images`.
+- Bilder i notater lagres som `supabase-storage://note-images/<sti>`. Eldre notater har hele adressen, og appen håndterer begge.
+
+## Notater og mapper
+
+- `sort_order` bestemmer rekkefølgen, med ID som avgjørelse ved likhet. Nye og flyttede notater havner sist. `reorder_notes` og
+  `reorder_note_folders` lagrer en hel rekkefølge samlet.
+- `parent_id` gir undermapper. En trigger hindrer løkker og mapper på tvers av fag.
+- `delete_note_folder` flytter innholdet ett nivå opp før mappen slettes.
+- `exam_task_notes` kobler én deloppgave til ett løsningsnotat i samme fag. Slettes eksamenen, beholdes notatet.
+- `flashcards.note_id` viser hvilket notat et kort kommer fra. Slettes notatet, beholdes kortet.
 
 ## Private notater
 
-`private_note_folders` og `private_notes` er administratorens egne notater på `/mine-notater` og, for fagene i appen, på
-`/fag/<fag-id>/mine-notater`. De er skilt fra
-fagnotatene i `notes`, og berøres ikke av skrivesperren på kursinnhold. Migrasjon: `20261223120000_private_notes.sql`.
+`private_note_folders` og `private_notes` er administratorens egne notater på `/mine-notater` og `/fag/<fag-id>/mine-notater`.
+De er skilt fra fagnotatene i `notes`.
 
 - **Tilgang:** Bare eieren, og bare så lenge eieren er administrator. En annen administrator ser ingenting.
-- **Struktur:** En mappe uten `parent_id` er et fag. Står det en fag-id i `subject_id`, er den mappen for et fag i appen
-  (`20261224120000_private_note_subjects.sql`). Appen lager den ved første notat eller mappe i faget, og hver bruker har
-  høyst én per fag. Uten `subject_id` er det et eget fag. Et notat uten `folder_id` er ikke sortert ennå. Det er ingen
-  fremmednøkkel mellom tabellene, fordi kontoslettingen avviser ukjente koblinger. Triggere kontrollerer koblingene.
-- **Lagring:** `revision` øker når teksten endres. Appen lagrer bare over revisjonen teksten bygger på, så to faner
-  kan ikke overskrive hverandre.
-- **Bilder:** Den private bøtten `private-notes`, med stien `<bruker-id>/<uuid>.<type>`. Siden bruker signerte lenker
-  som varer i fem minutter. Den som får en slik lenke, kan åpne bildet til den går ut.
-- **Test:** `supabase/tests/access/private_notes_access.py` prøver alt som eier, annen administrator, student og anonym.
+- **Struktur:** En mappe uten `parent_id` er et fag. Står det en fag-ID i `subject_id`, hører den til et fag i appen, og hver bruker
+  har høyst én per fag. Et notat uten `folder_id` er ikke sortert ennå. Tabellene har ingen fremmednøkkel til hverandre, fordi
+  kontoslettingen avviser ukjente koblinger. Triggere kontrollerer koblingene.
+- **Lagring:** `revision` øker når teksten endres. Appen lagrer bare over revisjonen teksten bygger på, så to faner kan ikke
+  overskrive hverandre.
+- **Bilder:** Bøtten `private-notes`, med stien `<bruker-id>/<uuid>.<type>`.
 
-## Exam task solutions
+## Begreper
 
-`database/history/migrations/20261117_exam_task_notes.sql` adds `exam_task_notes`, which links one
-exam sub-task (`exam_id`, `task_label`, for example `1a`) to one written solution
-note (`note_id`). `note_id` is unique, so a note answers one sub-task. A trigger
-requires the note and the exam to belong to the same subject. Signed-in users can
-read the links, and only admins can write them, the same as notes and note folders.
+Begreper skrives og endres for hånd. Navnet skal være en term som står i kilden, og etablerte engelske termer beholdes. ID og slug
+endres ikke, fordi notater og adresser viser til dem. Et begrep som notater bruker, kan ikke slettes. `concept_suggestions` får ingen
+nye rader, men administrator kan fortsatt behandle de som finnes.
 
-The migration adds one table and changes no existing rows. Apply it in Supabase
-**before** deploying the exam pages. Until it is applied, the PDF tabs still work,
-but the «Mine skrevne løsninger» tab shows an error for links. Check that
-`exams.id` and `notes.id` are `uuid` before applying it. If they are not, the
-transaction fails and rolls back.
+## Eksamensbanken
 
-Deleting an exam or a note removes only its link row. The note content and the
-notes in Notater are kept. Unlinking a sub-task deletes only the link.
+Fasit og løsninger ligger bare i databasen og hentes med `check_exam_bank_answer` og `get_exam_bank_solution`. Et levert forsøk kan
+alltid avsluttes, også når funksjonen er slått av.
 
-## Manual subject publication
-
-`database/history/migrations/20261202_subject_publications.sql` was applied to the production
-Supabase project on 2 December 2026. Do not rerun it against production.
-For a fresh database, apply it after the existing administrator-role migration
-(`20261013_note_folder_admin.sql`), which supplies
-`public.can_manage_note_folders()`.
-
-The migration creates only `public.subject_publications`. Its public rows contain
-`subject_id` and `is_published`. RLS permits authenticated administrators to
-insert or update statuses. Catalogue readers have SELECT only through the
-anonymous role, and ordinary signed-in users cannot write statuses. The
-migration does not seed status rows or modify learning resources, storage
-permissions, or user data.
-
-Manage statuses in Teorem under **Administrer fag**. The first visit as an
-administrator fills any missing statuses based on legacy availability and
-leaves previously saved choices intact. Unpublishing changes only the status
-row. It does not remove subject selections or progress. Publication governs
-catalogue and in-app routes, while existing API and storage permissions remain
-in place. Paid access will require server-side entitlement checks and moving
-protected material out of public browser bundles.
-
-Run `psql -d <disposable-database> -f database/history/tests/subject-publications.sql` from the
-repository root with the Supabase roles present. The fixture checks public
-reads, administrator writes, and rejection of non-administrator writes.
-
-## Publiseringsstatus per fagfunksjon
-
-`20261203_subject_feature_publications.sql` forutsetter
-`20261202_subject_publications.sql` og den eksisterende adminfunksjonen
-`public.can_manage_note_folders()`. Migreringen oppretter
-`public.subject_feature_publications` med nøkkel på fag og funksjon. Anonyme og
-innloggede kan lese status, og bare administratorer kan sette den. Migreringen
-tar et engangsgrunnlag fra funksjonene med innhold og fra statiske funksjoner
-som allerede har materiale. Manglende status betyr «Under utvikling».
-Etterpå bestemmer bryteren status uavhengig av innholdsmengden.
-
-Migreringen skriver bare til den nye tabellen. Den endrer verken rader, tilganger
-eller regler for eksisterende tabeller, inkludert fagstatus, innhold, flashcards,
-brukerprofiler, fagvalg, favoritter og progresjon. Fagstatus og funksjonsstatus er
-uavhengige. Det ordinære fagområdet og fagets undersider krever at begge nivåer
-er åpne, med administratorunntak og gjeldende krav om innlogging.
-
-### Produksjonsgrunnlag kontrollert 3. desember 2026
-
-Fagstatus ble lest fra produksjons-API-et. Samletellingene fra de åtte
-innholdstabellene ble sjekket i Supabase SQL Editor med `SELECT`, både som
-databaseeier og med en vanlig autentisert brukeridentitet i en skrivebeskyttet
-transaksjon. Tellingene samsvarte for alle fag. Produksjon har adminfunksjonen,
-og statustabellen ble opprettet i produksjon 3. desember 2026.
-
-| Fag | Hel fagstatus | Funksjoner med publisert startstatus |
-| --- | --- | --- |
-| EXPH0300 | Under utvikling | — |
-| IT1901 | Under utvikling | Pensumgjennomgang, Notater, Forelesningsnotater |
-| TDT4100 | Under utvikling | — |
-| TDT4109 | Under utvikling | — |
-| TDT4120 | Publisert | Pensumgjennomgang, Notater, Videoer, Flashcards, Algoritmebanken, Eksamensbanken |
-| TDT4140 | Under utvikling | — |
-| TDT4145 | Under utvikling | — |
-| TDT4160 | Publisert | Pensumgjennomgang, Notater, Flashcards, Studieplan og bøker |
-| TDT4180 | Under utvikling | Forelesningsnotater |
-| TDT4186 | Under utvikling | — |
-| TMA4240 | Publisert | Pensumgjennomgang, Notater, Forelesningsnotater, Videoer, Flashcards, Tidligere eksamener |
-| TMA4400 | Publisert | Forelesningsnotater |
-| TMA4412 | Publisert | Pensumgjennomgang, Notater, Forelesningsnotater, Videoer, Oppgaver, Tidligere eksamener, Studieplan og bøker |
-| TMA4422 | Publisert | Forelesningsnotater, Tidligere eksamener |
-| TTM4100 | Under utvikling | — |
-| TTT4203 | Publisert | Forelesningsnotater |
-
-IT1901 og TDT4180 beholder hele faget stengt for vanlige brukere. De får
-startstatus for eksisterende materiale slik at en senere fagpublisering bruker
-samme innholdsgrunnlag. Studieplan og bøker, Algoritmebanken og Eksamensbanken
-får egne kort der det er relevant. Eksisterende innhold der var tilgjengelig
-via undersider tidligere.
-
-Ved produksjonskjøringen samsvarte radantall og kontrollsummer før og etter
-for 28 eksisterende tabeller. Alle 16 fag beholdt fagstatusen, og de 31
-publiserte funksjonsradene samsvarte med matrisen. Ikke kjør migreringen på nytt
-i produksjon. Kjør SQL-regresjonstesten i en tom lokal database med
-`psql -d <tom-lokal-database> -f database/history/tests/subject-feature-publications.sql`.
-
-### Lokal forhåndsvisning
-
-For manuell forhåndsvisning, bruk ekte Supabase-innhold med vanlig innlogging
-via en lokal proxy som tillater innholdslesing og signering av eksisterende
-filer, og sperrer innholdsskriving til produksjon. Legg testendringer av
-publiseringsstatus i lokal lagring. Hold proxy, lokale testdata og
-forhåndsvisningskonfigurasjon utenfor produksjonsbygget. Bruk disponibel
-testdatabase til automatiske tester som trenger skrivetilgang.
-
-### Ressurser som kan hentes utenom fagrutene
-
-| Ressurs | Tilgang med dagens regler |
-| --- | --- |
-| Statiske forelesninger, simuleringer, pensumoppsummeringer, Algoritmebanken, Eksamensbanken og Oppgaver | JavaScript og andre offentlige byggeartefakter kan hentes direkte uten innlogging. |
-| Databaseinnhold | Notater, forelesningsnotater, videoer, flashcards, eksamener, studieplaner, bøker, temaer og tilknyttede data følger eksisterende Supabase-grants og RLS. Statusbryterne sperrer fagrutene. Direkte API-lesing og andre innganger, som globale samlesider, søk, begreper og progresjonsvisning, følger dagens tilgang til radene. Notater, notatmapper og notatbilder følger også bryteren `notes` i databasen, så de er stengt for elever når den er av. |
-| PDF-er, eksamensfiler og bilder fra Supabase Storage | Bøttene `pdfs` og `note-images` er private. Signerte lenker får bare brukere med lesetilgang til fila etter [studiefilregelen](#studiefiler-i-storage). Signerte lenker kan brukes fram til utløp. |
-| Eksterne videoer, bilder og dokumenter | Direkte tilgang avgjøres av tjenesten som eier ressursen, også etter at funksjonen er skjult på Teorem. |
-
-Serverstyrt publiseringskontroll for disse ressursene hører til den separate oppgaven før betaling.
-
-## Studiefiler i Storage
-
-Migrasjonen `20261229_study_object_read_access.sql` erstatter den tidligere regelen der alle
-innloggede brukere kunne lese alle filer i `pdfs` og `note-images`. Lesetilgang følger nå
-publiseringsmodellen i appen. Skriving er uendret: bare administrator kan laste opp, endre og slette.
-
-Regelen for en fil:
-
-| Fil | Eies av | Krav for elev |
-| --- | --- | --- |
-| Forelesningsnotat (`pdfs.file_path`) | `pdfs.subject_id` | Faget publisert og funksjonen `pdfs` publisert |
-| Eksamensfil, løsning og iPad-løsning (`exams.*_file_path`) | `exams.subject_id` | Faget publisert og funksjonen `exams` publisert |
-| Flashcard-bilde (`flashcards.question_image_path`, `answer_image_path`) | `flashcards.subject_id` | Faget publisert og funksjonen `flashcards` publisert |
-| Bilde i notat (referert i `notes.content` eller `notes.content_json`) | `notes.subject_id` | Faget publisert og funksjonen `notes` publisert. Oppslaget bruker indeksen `notes_image_paths_idx` |
-| Fil uten referanse | ingen | Bare administrator |
-
-Bilder som ingen rad refererer til (for eksempel slettede notater) kan bare leses av administrator. Preflight-skriptet viser disse som «orphan».
-
-Administrator kan lese alle filer, også for upubliserte fag. Anonyme innlogginger får ingen filtilgang.
-Funksjonene ligger i skjemaet `study_access`, som ikke er eksponert i Data API.
-Ved betaling skal tilgangen utvides i `study_access.can_read_study_object` med en egen
-rettighetstabell. Publiseringsstatus skal ikke brukes som betalingsvilkår.
-
-### Produksjonskjøring (utført 2026-12-21)
-
-Migrasjonene `20261229` og `20261230` er utrullet til produksjon 2026-12-21. Etter utrulling finnes
-`study_files_read_published`, og `study_files_registered_read` er borte. Preflight gir samme tall som før
-utrulling: 428 notatbilder og 162 PDF-er er lesbare for elever. 2 PDF-er under upubliserte fag er ikke lesbare for elever.
-De 174 urefererte notatbildene beholdes, og de er bare lesbare for administrator. Ingenting er slettet.
-
-Steg for en eventuell ny kjøring:
-
-
-1. Kjør `database/history/tests/study-object-access-preflight.sql` i SQL-editoren som `postgres`. Skriptet
-   endrer ingenting og viser hvilke filer elever mister tilgang til, og om noen fag mangler
-   publiseringsrad.
-2. Vurder listen. Filer under upubliserte fag og funksjoner skal ikke være synlige for elever.
-3. Kjør migrasjonen én gang, og kjør deretter `supabase/tests/access/study_storage_access.py` mot en isolert
-   lokal stack. Testen oppretter syntetiske brukere og filer, og fjerner dem til slutt.
-4. Ved regresjon: `database/history/rollbacks/20261229_study_object_read_access_rollback.sql` gjenoppretter
-   den gamle, åpne regelen. Den brukes bare hvis feilen ikke kan rettes framover.
-
-### Anonym lesetilgang
-
-| Tabell | Tilgang for anonym | Begrunnelse |
-| --- | --- | --- |
-| `calendar_events` | Lesbar | Delt fagkalender uten eier-kolonne. Beslutning fra 2026-12-17. |
-| `note_subtopics` | Lesbar (`note_id`, `subtopic_id`) | Kun UUID-koblinger uten innhold. Ingen notattekst er lesbar for anonym. Beholdes inntil det er kontrollert hvilke offentlige sider som bruker den; da kan leseretten innskrenkes til innloggede. |
-| `notes`, `note_folders`, `exam_task_notes`, `concept_suggestions` | Ingen rader | Krever innlogging. |
-| Brukerdata (`profiles`, `progress`, `favorites`, `flashcard_progress`, eksamensøvinger m.fl.) | Ingen tilgang | Fjernet i `20261217_revoke_anon_personal_reads`. |
-
-Endre denne tabellen når en av beslutningene endres.
-
-
-## Innholdstabeller og eksamens-RPC-er
-
-Migrasjonen `20261231_study_content_read_access.sql` bruker samme publiseringsmodell som Storage på
-lesing av innholdstabeller. Før migrasjonen kunne alle innloggede brukere lese notater, eksamener,
-flashcards, PDF-rader, videoer, bøker og studieplaner for alle fag, også upubliserte.
-
-| Tabell | Krav for elev |
-| --- | --- |
-| `notes`, `note_folders`, `concept_suggestions` (via `notes`) | Faget publisert og funksjonen `notes` publisert. Gjelder også notatene som åpnes fra eksamensoppgaver |
-| `upcoming_exams` | Faget publisert |
-| `exams`, `exam_task_notes` (via `exams`) | Faget publisert og funksjonen `exams` publisert |
-| `exam_sets` (eksamensbanken) | Faget publisert og funksjonen `exam_bank` publisert |
-| `pdfs` | Faget publisert og funksjonen `pdfs` publisert |
-| `flashcards` | Faget publisert og funksjonen `flashcards` publisert |
-| `videos` | Faget publisert og funksjonen `videos` publisert |
-| `books`, `book_chapters`, `book_chapter_tasks`, `study_topics`, `study_topic_items`, `study_topic_resources` | Faget publisert og funksjonen `study` publisert |
-
-Eksamens-RPC-ene `start_exam_attempt`, `get_exam_attempt`, `list_exam_attempts`, `save_exam_answer` og
-`set_exam_self_assessment` krever at funksjonen for eksamensreferansen er publisert. Referansen `bank:…`
-gir funksjonen `exam_bank`, og `db:…` gir `exams`. `submit_exam_attempt` er ikke begrenset, slik at en elev
-alltid kan avslutte et forsøk som allerede er startet. Den setter bare status og `is_correct` på elevens egne
-svar, og returnerer ingen fasit. Administrator leser alt.
-
-Helperne ligger i `study_access`, som ikke er eksponert i Data API, og har ingen EXECUTE for `anon`.
-Storage, tabeller og RPC-er bruker samme helpere: `study_access.can_read_subject`, `can_read_feature`,
-`can_read_exam_ref`, `can_read_exam_attempt` og `can_read_bank_card`.
-
-### Eksamensbanken: fag per kort
-
-Hvert kort i eksamensbanken har en rad i `public.exam_bank_card_subjects`, som gir kortets fag.
-Kilden er `getExamCards()` i `src/subjects/tdt4120/lectures/registry.ts`: de 387 kortene i registeret er
-de samme som i `exam_bank_keys`. Radene legges ikke inn etter regel som «alle bankkort er TDT4120», men
-kort for kort.
-
-- `check_exam_bank_answer` og `get_exam_bank_solution` krever at funksjonen `exam_bank` er publisert for
-  kortets fag. Fasit og løsning returneres ikke ellers.
-- Et kort uten rad kan bare administrator se. Det er bevisst: et nytt kort skal ikke være åpent før fag er satt.
-- Nye kort: legg dem til i registeret, kjør `node scripts/exam-bank/registry-card-ids.mjs --sql` og legg
-  radene inn i en ny migrasjon. Migrasjonen `20261231` stopper hvis et kort i `exam_bank_keys` mangler fag,
-  eller hvis et settkort hører til et annet fag enn settet.
-
-### Utrulling og verifisering (2026-12-21)
-
-- Utrullet til produksjon: `20261229` og `20261230` fra PR #297, deretter `20261231`.
-- Etter `20261231`: 387 rader i `exam_bank_card_subjects`, RLS på, ingen rettigheter for `anon` eller
-  `authenticated`. Helperne er ikke eksekverbare for `anon`. Kall-gatene er bekreftet i funksjonsdefinisjonene.
-- Politikk-fingeravtrykket er `153|4e2dfa72ed4086b3763a12ee942c2566`, det samme som lokal baseline.
-- Eksamensforsøk: 0 rader i `exam_attempts`, så ingen forsøk ble berørt. Progresjon er uendret
-  (360 rader i `progress`, 380 i `flashcard_progress`). Ingen av migrasjonene endrer disse tabellene.
-- Konsekvens for elever, målt skrivebeskyttet før utrulling: bare rader under upubliserte fag mister tilgang.
-  Notater: 5 (`it1901`). Notatmapper: 2 (`it1901`). PDF-er: 2 (`it1901`, `tdt4180`). Kommende eksamener: 2
-  (`it1901`, `tdt4109`). Ingen rader under publiserte fag mister tilgang. Alle 387 bankkort tilhører `tdt4120`,
-  der `exam_bank` er publisert.
-
-### Tester
-
-`python3 supabase/tests/run.py` bygger databasen fra bunnen i en isolert lokal stack og kjører alle testene:
-116 kontroller i `content_read_access.py`, 148 i `access_matrix.py` og 63 i `study_storage_access.py`, i tillegg til
-SQL-testene. Se [database-migrations.md](database-migrations.md).
-
-### Åpne punkter
-
-- **Overflødig regel i Storage.** Regelen `Admins can delete pdf files` (bare administrator, `pdfs`) dekkes av
-  `study_files_admin_delete`. Den er med i grunnskjemaet fordi den finnes i produksjon, og kan fjernes i en egen migrasjon.
-- **Publiseringsrolle.** `content_publisher_read` på `notes` og `note_folders` gjelder rollen `content_publisher`
-  for publisering, ikke elever. Den er bevisst.
-- **Statisk innhold er offentlig gjennom frontend-bundelen.** Dette gjelder hele `dist/`-bundelen, som inneholder
-  innholdet i `src/data` for TDT4120 og TDT4160: forelesninger, notater, simuleringer, øvingsoppgaver og teksten i
-  eksamensbankkortene. Alternativene i kortene er bare tekst, uten riktig/galt-merking. Riktige svar og løsninger
-  hentes bare via RPC. Bilder i `public/tdt4160/` (eksamensfigurer, 26 filer) og `public/` ligger som statiske filer
-  uten innlogging. Arkitekturendringen for dette tas i neste fase.
-- **Katalogtabeller er åpne etter design.** `topics`, `subtopics`, `concepts` og `concept_subtopics` brukes på tvers
-  av fag og er ikke knyttet til publisering.
-- **Submit og finish er ikke gatet.** Det er bevisst; se over.
+Hvert kort må ha en rad i `exam_bank_card_subjects`. Uten den kan bare administrator se kortet. Nye kort legges i
+`src/subjects/tdt4120/lectures/registry.ts`. Kjør så `node scripts/exam-bank/registry-card-ids.mjs --sql`, og legg radene i en ny migrasjon.

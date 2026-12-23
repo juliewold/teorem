@@ -9,7 +9,6 @@ Slik lager, tester og kjører du en databaseendring. Alt databasen består av, l
 | `supabase/tests/` | Databasetestene og skriptet som bygger testdatabasen. |
 | `supabase/functions/` | Edge Function `delete-account`. |
 | `supabase/config.toml` | Supabase-konfigurasjonen for prosjektet. |
-| `database/history/` | Migrasjoner, tilbakerullinger og tester fra før grunnskjemaet. Bare historikk. Skal ikke kjøres eller endres. |
 
 ## Grunnskjemaet
 
@@ -22,18 +21,10 @@ indekser, rettigheter, RLS og Storage-regler. Filen har ingen rader fra produksj
 - Innloggingsrollen `teorem_publisher` er ikke med, fordi den har et passord. Den opprettes for hånd i et nytt miljø,
   se [publisering av innhold](content-publishing.md).
 
-> **Status:** Grunnskjemaet ble registrert som kjørt i produksjon 22. desember 2026. Data, struktur og tilgangsregler var
-> uendret etterpå. Historikken ligger i `supabase_migrations.schema_migrations`, og appens roller har ingen tilgang til den.
+Grunnskjemaet står som kjørt i produksjon. Historikken ligger i `supabase_migrations.schema_migrations`.
 
-## Kjørt etter grunnskjemaet
-
-| Migrasjon | Kjørt | Hva den gjør |
-|---|---|---|
-| `20261223090000_note_access_and_images` | 22. desember 2026 | Notater, mapper og notatbilder følger bryteren `notes` for faget. Oppslag av bilder bruker en indeks. |
-| `20261223090100_subject_choices_and_links` | 22. desember 2026 | Slettet 3 dupliserte fagvalg og 3 ødelagte koblinger, og hindrer nye med én unik nøkkel og to fremmednøkler. |
-| `20261223090200_drop_complete_subject_structure` | 22. desember 2026 | Fjernet en ubrukt funksjon. |
-
-Kontrollert etterpå: Bare de seks radene og historikken var endret. Strukturen er lik en database bygget fra bunnen.
+Filene fra før grunnskjemaet (`database/history/`) er fjernet fra repositoryet, fordi alt i dem er med i grunnskjemaet. De finnes i
+Git-historikken fram til commit `9f99b73b`.
 
 ## Lage en ny migrasjon
 
@@ -72,9 +63,9 @@ produksjon, og skriptet nekter å lese produksjon når det kjøres i CI.
 Produksjon endres bare etter godkjenning, og først når pull requesten er merget og CI er grønn.
 
 1. Ta en ny sikkerhetskopi, og kontroller den. Se [sikkerhetskopiering](backup-and-restore.md).
-2. Se hvilke migrasjoner som mangler: `supabase migration list --remote=<ref>`. Bare den nye filen skal mangle.
-   Stopp hvis grunnskjemaet står på listen over filer som ikke er kjørt.
-3. Kjør den nye migrasjonen: `supabase migration up --remote=<ref>`.
+2. Se hva som blir kjørt: `supabase db push --remote=<ref> --dry-run`. Bare den nye filen skal stå der.
+   Stopp hvis grunnskjemaet er på listen.
+3. Kjør den nye migrasjonen: `supabase db push --remote=<ref>`.
 4. Sammenlign strukturen med produksjon. Kommandoen leser bare:
 
    ```bash
