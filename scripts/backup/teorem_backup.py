@@ -17,7 +17,7 @@ from pathlib import Path
 HOME = Path(os.environ.get("TEOREM_BACKUP_HOME", Path.home() / ".teorem-backup"))
 SETTINGS = HOME / "settings.json"
 KEYCHAIN_ITEM = "teorem-backup"
-BUCKETS = ("pdfs", "note-images")
+BUCKETS = ("pdfs", "note-images", "private-notes")
 # Which migrations have run. The CLI leaves this table out of the ordinary export, so it gets its own files.
 HISTORY = "supabase_migrations"
 # Supabase's own services create and fill these. They are the only tables that may be left out without a warning.
@@ -205,6 +205,8 @@ def export_storage(remote, folder, problems):
     folder.mkdir()
     before = remote.query(OBJECTS)
     for bucket in BUCKETS:
+        if not any(o["bucket_id"] == bucket for o in before):
+            continue  # an empty bucket has nothing to copy, and the CLI stops on it
         remote.cli("storage", "cp", "-r", f"ss:///{bucket}", folder, "-j", "8", "--experimental")
     objects = remote.query(OBJECTS)
     (folder / "objects.json").write_text(json.dumps(objects, indent=1, ensure_ascii=False))
