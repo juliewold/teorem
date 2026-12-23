@@ -169,14 +169,14 @@ export const PracticeActions = ({ previous, middle, next }: {
 }) => (
   <div className="flashcard-practice-actions">
     {previous ? (
-      <Button variant="secondary" className="flashcard-secondary-button flashcard-previous-action" onClick={previous.onClick} disabled={previous.disabled}>
+      <Button variant="quiet" className="flashcard-secondary-button flashcard-previous-action" onClick={previous.onClick} disabled={previous.disabled}>
         {previous.label}
       </Button>
     ) : (
       <span aria-hidden="true" />
     )}
     {middle ? (
-      <Button variant="secondary" className="flashcard-secondary-button" onClick={middle.onClick}>
+      <Button variant="quiet" className="flashcard-secondary-button" onClick={middle.onClick}>
         {middle.label}
       </Button>
     ) : (

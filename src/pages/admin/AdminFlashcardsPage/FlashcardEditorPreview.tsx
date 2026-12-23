@@ -1,3 +1,4 @@
+import { Button } from "../../../components/ui/Button/Button";
 import "../../../components/flashcards/FlashcardPractice/FlashcardPractice.css";
 import "../../../components/flashcards/FlashcardExplanation/FlashcardExplanation.css";
 import "./FlashcardEditorPreview.css";
@@ -99,9 +100,9 @@ export const FlashcardEditorPreview = ({ form, breadcrumb }: Props) => {
           <p className="fc-preview-title">Forhåndsvisning</p>
           <p className="fc-preview-subtitle">Slik ser studenten kortet i øving</p>
         </div>
-        <button type="button" className="fc-preview-restart" onClick={restart}>
+        <Button variant="quiet" size="small" onClick={restart}>
           Start på nytt
-        </button>
+        </Button>
       </div>
 
       {breadcrumb.some(Boolean) && (

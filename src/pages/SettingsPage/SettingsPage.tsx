@@ -100,7 +100,7 @@ export const SettingsPage = () => {
       </p>
 
       <div className="settings-sections">
-        <section className="settings-card">
+        <section className="ui-panel settings-card">
           <h2>Utseende</h2>
 
           <div className="setting-row">
@@ -115,7 +115,7 @@ export const SettingsPage = () => {
           </div>
         </section>
 
-        <section className="settings-card">
+        <section className="ui-panel settings-card">
           <h2>Profil</h2>
 
           <div className="setting-row">
@@ -124,13 +124,13 @@ export const SettingsPage = () => {
               <p>Endre brukernavn og annen profilinformasjon.</p>
             </div>
 
-            <a className={buttonClass()} href="#/profil">
+            <a className={buttonClass("quiet")} href="#/profil">
               Gå til profil
             </a>
           </div>
         </section>
 
-        <section className="settings-card">
+        <section className="ui-panel settings-card">
           <h2>Konto</h2>
 
           <div className="setting-row">
@@ -139,13 +139,13 @@ export const SettingsPage = () => {
               <p>Oppdater passordet til kontoen din.</p>
             </div>
 
-            <a className={buttonClass()} href="#/oppdater-passord">
+            <a className={buttonClass("quiet")} href="#/oppdater-passord">
               Endre passord
             </a>
           </div>
         </section>
 
-        <section className="settings-card" aria-labelledby="my-data-title">
+        <section className="ui-panel settings-card" aria-labelledby="my-data-title">
           <h2 id="my-data-title">Dine data</h2>
           <p>
             Last ned opplysningene som er knyttet til kontoen din: profil, favoritter, fremdrift, fagvalg,
@@ -164,7 +164,7 @@ export const SettingsPage = () => {
           <p><a href="#/personvern">Les personvernerklæringen</a></p>
         </section>
 
-        <section className="settings-card" aria-labelledby="youtube-title">
+        <section className="ui-panel settings-card" aria-labelledby="youtube-title">
           <h2 id="youtube-title">YouTube-videoer</h2>
           {youtubeChoice === "granted" ? (
             <p>Du har godtatt at YouTube kan sette informasjonskapsler og behandle IP-adressen din når videoene spilles av.</p>
@@ -174,19 +174,19 @@ export const SettingsPage = () => {
             <p>Du har ikke tatt stilling ennå. Du får spørsmålet første gang du åpner en videoside.</p>
           )}
           {youtubeChoice !== null && (
-            <button
-              type="button"
+            <Button
+              variant="quiet"
               onClick={() => {
                 clearYoutubeChoice();
                 setYoutubeChoice(null);
               }}
             >
               Tilbakestill valget
-            </button>
+            </Button>
           )}
         </section>
 
-        {import.meta.env.VITE_ACCOUNT_DELETION_ENABLED === "true" && <section className="settings-card account-deletion" aria-labelledby="delete-account-title">
+        {import.meta.env.VITE_ACCOUNT_DELETION_ENABLED === "true" && <section className="ui-panel settings-card account-deletion" aria-labelledby="delete-account-title">
           <h2 id="delete-account-title">Slett konto</h2>
           <p>Kontoen, profilen, favorittene, fagvalgene og den personlige fremdriften slettes permanent. Felles notater, PDF-er, bilder og eksamensfiler bevares.</p>
           <p>Sikkerhetskopier og sikkerhetslogger kan beholdes i en begrenset periode. Nedlastede filer og data i andre nettlesere slettes ikke automatisk.</p>

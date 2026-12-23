@@ -66,14 +66,6 @@
   color: var(--app-muted);
 }
 .admin-subject-feedback[role="alert"] { color: var(--app-danger-text); }
-.admin-subject-retry {
-  border: 0;
-  background: transparent;
-  color: var(--app-accent);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
-}
 .admin-content-link {
   width: fit-content;
   margin: 0;

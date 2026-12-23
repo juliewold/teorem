@@ -4,6 +4,7 @@ import type { AnswerState } from "../../../services/exams/examAttemptsService";
 import { AnswersContext, NO_ANSWER, type Answers } from "./answers";
 import { Blocks } from "./Blocks";
 import { formatPoints, type ExamSetSection, type ExamSetTask } from "./examSetModel";
+import { Button } from "../../ui/Button/Button";
 
 /** En oppgave fra et lagret eksamenssett, med alle svarfeltene. */
 export function SetQuestion({ task, answers, marked, disabled, onChange, onToggleMark }: {
@@ -24,9 +25,9 @@ export function SetQuestion({ task, answers, marked, disabled, onChange, onToggl
     <article className="attempt-question exam-set" aria-labelledby="attempt-question-title">
       <header className="attempt-question-header">
         <h2 id="attempt-question-title">{task.label} {task.title}</h2>
-        <button type="button" className={`attempt-mark${marked ? " is-marked" : ""}`} aria-pressed={marked} onClick={onToggleMark} disabled={disabled}>
+        <Button variant="quiet" size="small" className={marked ? "attempt-mark is-marked" : "attempt-mark"} aria-pressed={marked} onClick={onToggleMark} disabled={disabled}>
           {marked ? "Markert for gjennomgang" : "Marker"}
-        </button>
+        </Button>
       </header>
       <p className="attempt-muted exam-points">
         Maks {formatPoints(points)} poeng{task.fields.length > 1 ? ` · ${task.fields.length} felt` : ""}

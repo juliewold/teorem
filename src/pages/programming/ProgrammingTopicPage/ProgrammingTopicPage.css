@@ -32,21 +32,10 @@
 
 .programming-sidebar {
   position: sticky;
-
   top: 120px;
-
   align-self: start;
-
   max-height: calc(100vh - 144px);
   overflow-y: auto;
-
-  background: var(--app-surface);
-
-  border-radius: var(--radius-24);
-
-  padding: var(--space-24);
-
-  box-shadow: var(--app-shadow-raised);
 }
 
 .programming-sidebar h2 {
@@ -83,18 +72,12 @@
 }
 
 .topic-lesson-card {
-  background: var(--app-surface);
-  border-radius: var(--radius-16);
-  padding: 20px;
   text-decoration: none;
   color: var(--app-text);
   font-weight: var(--weight-semibold);
-  box-shadow: var(--app-shadow-raised);
-  transition: 0.2s ease;
 }
 
 .topic-lesson-card:hover {
-  transform: translateY(-3px);
   color: var(--app-accent);
 }
 

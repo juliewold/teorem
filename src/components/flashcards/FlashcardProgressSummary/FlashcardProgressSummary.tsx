@@ -35,7 +35,7 @@ export const FlashcardProgressSummary = ({ counts, action }: { counts: Flashcard
   const percent = counts.total === 0 ? 0 : Math.round((counts.green / counts.total) * 100);
 
   return (
-    <section className="flashcard-progress-summary" aria-label="Fremdrift">
+    <section className="ui-panel flashcard-progress-summary" aria-label="Fremdrift">
       <div className="flashcard-progress-ring" role="img" aria-label={`${percent} % av kortene kan godt`}>
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle className="flashcard-progress-ring-track" cx="60" cy="60" r={RING_RADIUS} />

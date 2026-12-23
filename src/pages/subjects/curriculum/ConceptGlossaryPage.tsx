@@ -46,7 +46,7 @@ export function ConceptGlossaryPage() {
       { key: "uplassert", concepts: visible.filter(concept => !unitsByConcept.get(concept.id)?.length) }];
   const card = (concept: WorkspaceConcept) => {
     const units = unitsByConcept.get(concept.id) ?? [];
-    return <li key={concept.id}><Link className="curriculum-concept-card" to={`/concepts/${concept.slug}`}>
+    return <li key={concept.id}><Link className="ui-card curriculum-concept-card" to={`/concepts/${concept.slug}`}>
       <span className="curriculum-concept-type">{conceptTypeLabels[concept.type] ?? concept.type}</span>
       <strong><MathText>{concept.name}</MathText></strong>
       {concept.shortDefinition && <span className="curriculum-concept-definition"><MathText>{concept.shortDefinition}</MathText></span>}

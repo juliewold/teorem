@@ -4,13 +4,6 @@
   gap: var(--space-32);
 }
 
-.admin-books-section {
-  padding: var(--space-24);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface);
-}
-
 .admin-books-section h2 {
   margin-top: 0;
   margin-bottom: var(--space-16);
@@ -60,9 +53,6 @@
 }
 
 .admin-books-list {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-12);
   margin-top: var(--space-16);
 }
 
@@ -71,10 +61,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-
-  padding: var(--space-16) var(--space-16);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-12);
 }
 
 .admin-books-item-content {
@@ -102,9 +88,6 @@
 }
 
 @media (max-width: 700px) {
-  .admin-books-section {
-    padding: var(--space-16);
-  }
 
   .admin-books-row {
     grid-template-columns: 1fr;

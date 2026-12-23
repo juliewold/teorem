@@ -103,7 +103,7 @@ export const AdminPdfsPage = () => {
         Last opp PDF-er og knytt dem til fag og kategori. Tema og undertema er valgfritt.
       </p>
 
-      <section className="admin-pdf-card">
+      <section className="ui-panel admin-pdf-card">
         <h2>Last opp ny PDF</h2>
 
         <form className="admin-pdf-form" onSubmit={handleSubmit}>
@@ -213,7 +213,7 @@ export const AdminPdfsPage = () => {
         </form>
       </section>
 
-      <section className="admin-pdf-card uploaded-pdfs-section">
+      <section className="ui-panel admin-pdf-card uploaded-pdfs-section">
         <div className="uploaded-pdfs-heading">
           <div>
             <h2>Opplastede PDF-er</h2>
@@ -249,7 +249,7 @@ export const AdminPdfsPage = () => {
                   <span className="uploaded-pdf-subject-toggle">Åpne</span>
                 </summary>
 
-                <div className="uploaded-pdf-list">
+                <div className="ui-rows uploaded-pdf-list">
                   {pdfs.map((pdf) => {
                     const pdfTopics = topics.filter(
                       (topic) => topic.subjectId === pdf.subjectId,

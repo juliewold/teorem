@@ -14,13 +14,7 @@
 
 .exam-page-card {
   min-width: 0;
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
   border-left: 4px solid var(--subject-accent);
-  border-radius: var(--radius-20);
-  padding: var(--space-24);
-
-  box-shadow: var(--app-shadow-card);
 }
 
 .exam-page-card .exam-page-code {

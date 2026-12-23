@@ -25,9 +25,9 @@ export function CurriculumOverviewPage() {
     <section className="curriculum-section" aria-labelledby="curriculum-tools">
       <h2 id="curriculum-tools">Verktøy</h2>
       <div className="curriculum-tool-grid">
-        <Link className="curriculum-tool-card" to={`${base}/formler`}><Sigma aria-hidden="true" /><strong>Formelsamling</strong></Link>
-        <Link className="curriculum-tool-card" to={`${base}/symboler`}><Pi aria-hidden="true" /><strong>Symboler</strong></Link>
-        <Link className="curriculum-tool-card" to={`${base}/begreper`}><BookOpen aria-hidden="true" /><strong>Begreper</strong></Link>
+        <Link className="ui-card curriculum-tool-card" to={`${base}/formler`}><Sigma aria-hidden="true" /><strong>Formelsamling</strong></Link>
+        <Link className="ui-card curriculum-tool-card" to={`${base}/symboler`}><Pi aria-hidden="true" /><strong>Symboler</strong></Link>
+        <Link className="ui-card curriculum-tool-card" to={`${base}/begreper`}><BookOpen aria-hidden="true" /><strong>Begreper</strong></Link>
       </div>
     </section>
 
@@ -37,7 +37,7 @@ export function CurriculumOverviewPage() {
         <ol className="curriculum-unit-grid">{part.units.map(unit => {
           const completed = progress.completed.has(unit.id);
           return <li key={unit.id}>
-            <Link className={`curriculum-unit-card${completed ? " is-done" : ""}`} to={`${base}/pensum/${unit.id}`}>
+            <Link className={`ui-card curriculum-unit-card${completed ? " is-done" : ""}`} to={`${base}/pensum/${unit.id}`}>
               <span className="curriculum-unit-card-top">
                 {unit.number && <span className="curriculum-number">{unit.number}</span>}
                 {completed && <span className="curriculum-done-badge"><Check size={13} aria-hidden="true" />Gjennomgått</span>}

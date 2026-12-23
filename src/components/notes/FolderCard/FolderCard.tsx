@@ -185,7 +185,7 @@ export const FolderCard = ({
       <div className={`folder-card-wrapper ${folderToneClass(folder)}`}>
         <Link
           to={store.path(folder.id)}
-          className="folder-card"
+          className="ui-card folder-card"
         >
           <span className="folder-card-icon" aria-hidden="true">
             <Folder size={24} />

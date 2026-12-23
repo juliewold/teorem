@@ -260,7 +260,7 @@ export const VideosPage = () => {
                   subtopicGroup.videos.map((video) => (
                     <div
                       key={video.id}
-                      className="video-card"
+                      className="ui-card video-card"
                     >
                       <p className="video-subtopic-label">{subtopicGroup.subtopic}</p>
 

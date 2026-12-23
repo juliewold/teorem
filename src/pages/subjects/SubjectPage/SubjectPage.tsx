@@ -157,7 +157,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
 
         {(!signedIn || (!saved && subject)) && <div className="subject-save subject-overview-save">
           {!signedIn ? <ContentLink className={buttonClass()} to={destination}>Logg inn for tilgang</ContentLink>
-            : <Button disabled={saving || Boolean(semesterSubjectsError)}
+            : <Button variant="quiet" disabled={saving || Boolean(semesterSubjectsError)}
               onClick={async () => {
                 setSaving(true);
                 setSaveError(!(await addSubject(subjectId)));

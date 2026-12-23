@@ -4,14 +4,6 @@
 
 .question-section {
   margin-top: var(--space-32);
-  padding: var(--space-32);
-
-  background: var(--app-surface);
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-20);
-
-  box-shadow: var(--app-shadow-card);
 }
 
 .question-header {
@@ -94,19 +86,12 @@
 
   cursor: pointer;
 
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    transform 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .answer-option:hover {
   border-color: var(--app-control-border);
 
-  box-shadow: var(--app-shadow-card);
-
-  transform: translateY(-1px);
 }
 
 .answer-option-selected {
@@ -189,9 +174,6 @@
 @media (max-width: 700px) {
   .question-section {
     margin-top: var(--space-24);
-    padding: 1.25rem;
-
-    border-radius: var(--radius-16);
   }
 
   .question-section h1 {

@@ -135,12 +135,7 @@
   justify-content: space-between;
   gap: var(--space-16);
 
-  padding: var(--space-14) var(--space-16);
 
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-
-  background: var(--app-surface-raised);
 }
 
 .calendar-event-detail-subject strong {
@@ -159,12 +154,7 @@
   align-items: flex-start;
   gap: var(--space-12);
 
-  padding: var(--space-14) var(--space-16);
 
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-
-  background: var(--app-surface);
 }
 
 .calendar-event-detail-row > svg {
@@ -198,12 +188,7 @@
 }
 
 .calendar-event-detail-description {
-  padding: var(--space-16);
 
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-
-  background: var(--app-surface-raised);
 }
 
 .calendar-event-detail-description p {
@@ -220,15 +205,8 @@
 
 .calendar-card {
   margin-top: var(--space-32);
-
   overflow: hidden;
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-24);
-
-  background: var(--app-surface);
-
-  box-shadow: var(--app-shadow-card);
+  padding: 0;
 }
 
 .calendar-toolbar {
@@ -258,66 +236,10 @@
   gap: var(--space-8);
 }
 
-.calendar-navigation-button,
-.calendar-today-button,
-.calendar-view-button {
-  min-height: 38px;
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-10);
-
-  background: var(--app-surface);
-  color: var(--app-muted);
-
-  font: inherit;
-  font-weight: var(--weight-medium);
-
-  cursor: pointer;
-}
-
-.calendar-navigation-button {
-  display: grid;
-
-  width: 38px;
-  padding: 0;
-
-  place-items: center;
-}
-
-.calendar-today-button {
-  padding: 0 var(--space-14);
-}
-
-.calendar-navigation-button:hover,
-.calendar-today-button:hover,
-.calendar-view-button:hover:not(:disabled) {
-  border-color: var(--app-control-border);
-
-  background: var(--app-soft);
-
-  color: var(--app-accent);
-}
-
 .calendar-view-switcher {
   display: flex;
   justify-content: flex-end;
   gap: var(--space-6);
-}
-
-.calendar-view-button {
-  padding: 0 var(--space-12);
-}
-
-.calendar-view-button-active {
-  border-color: var(--app-control-border);
-
-  background: var(--app-accent-soft);
-  color: var(--app-accent);
-}
-
-.calendar-view-button:disabled {
-  cursor: default;
-  opacity: 0.45;
 }
 
 .calendar-weekdays {
@@ -431,7 +353,6 @@
 }
 
 .calendar-event:hover {
-  transform: translateY(-1px);
 
   background: var(--app-soft);
 }

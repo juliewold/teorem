@@ -6,13 +6,14 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 813,
+  hexColours: 812,
   nonStandardBreakpoints: 102,
   importantRules: 45,
-  textSizesOutsideScale: 79,
-  spacesOutsideScale: 202,
+  textSizesOutsideScale: 78,
+  spacesOutsideScale: 170,
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
+  ownCardFrames: 5,
   uncheckedFiles: 121,
   pageStylesUsedElsewhere: 0,
   componentsImportingPages: 0,
@@ -68,6 +69,13 @@ test("only src/styles defines the shared page frame", () => {
     .flatMap(match => match[1].split(",")).map(selector => selector.replace(/\/\*[\s\S]*?\*\//g, "").trim())
     .filter(selector => shared.test(selector)).map(selector => `${name}: ${selector}`));
   assert.deepEqual(redefined, [], "Page stylesheets load on every page. Scope the rule to a class of the page itself.");
+});
+
+test("cards get their frame from src/styles/card.css", () => {
+  const frames = appStylesheets.filter(name => !/^src\/(styles|components\/ui)\//.test(name)).flatMap(name => [...css(name).matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+    .filter(([, , body]) => /border:\s*1px solid var\(--app-border\)/.test(body) && /border-radius:\s*var\(--radius-(16|20|24)\)/.test(body) && /background:\s*var\(--app-surface\)/.test(body) && !/box-shadow/.test(body)) // A shadow means it floats above the page.
+    .map(([, selector]) => `${name}: ${selector.trim()}`));
+  atMost(frames.length, LIMITS.ownCardFrames, `Use ui-card or ui-panel\n${frames.join("\n")}\n`);
 });
 
 test("spacing uses the scale", () => {

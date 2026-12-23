@@ -59,8 +59,7 @@
 
 /* Same lift as the subject cards. */
 .topic-tile:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--app-shadow-raised);
+  border-color: var(--tile-text, var(--app-accent-bright));
 }
 
 .topic-tile-title {
@@ -93,22 +92,10 @@
 }
 
 .video-card {
-  background: var(--app-surface);
-  border: none;
-  border-radius: var(--radius-16);
   padding: 0;
   overflow: hidden;
   text-align: left;
   color: inherit;
-  box-shadow: var(--app-shadow-card);
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.video-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--app-shadow-raised);
 }
 
 .video-card iframe {
@@ -181,10 +168,6 @@
   .topic-tile {
     min-height: 130px;
     padding: var(--space-16) var(--space-14);
-  }
-
-  .video-card {
-    border-radius: var(--radius-16);
   }
 
   .video-card h4 {

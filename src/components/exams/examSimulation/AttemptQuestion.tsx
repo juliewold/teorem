@@ -3,6 +3,7 @@ import { colorPseudo } from "../../lesson/pseudocode";
 import { rt } from "../../lesson/teachingText";
 import type { ExamCardEntry } from "../../../services/exams/examBank/examBankModel";
 import { choiceLetter, type AnswerKind } from "./examAttemptModel";
+import { Button } from "../../ui/Button/Button";
 
 // Innholdsfeltene i Eksamensbanken-kortene. Fasit og løsningsforslag hentes aldri inn i simuleringen.
 export type QuestionCard = ExamCardEntry & {
@@ -47,15 +48,13 @@ export function AttemptQuestion({
     <article className="attempt-question" aria-labelledby="attempt-question-title">
       <header className="attempt-question-header">
         <h2 id="attempt-question-title">{label}</h2>
-        <button
-          type="button"
-          className={`attempt-mark${marked ? " is-marked" : ""}`}
+        <Button variant="quiet" size="small" className={marked ? "attempt-mark is-marked" : "attempt-mark"}
           aria-pressed={marked}
           onClick={onToggleMark}
           disabled={disabled}
         >
           {marked ? "Markert for gjennomgang" : "Marker"}
-        </button>
+        </Button>
       </header>
 
       {card ? (

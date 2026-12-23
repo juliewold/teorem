@@ -199,7 +199,7 @@ export const ConceptSuggestions = ({
                       Rediger
                     </Button>
 
-                    <Button size="small"
+                    <Button variant="quiet" size="small"
                       onClick={() => void handleAccept(suggestion)}
                       disabled={
                         !suggestion.type ||

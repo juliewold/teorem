@@ -161,8 +161,8 @@ export function SubjectResourceCard({ id, title, link, locked = false, tone }: {
     <span className="resource-card-title">{title}</span>
   </>;
   return locked
-    ? <div className="resource-card is-locked">{content}</div>
-    : <ContentLink to={link} className="resource-card">{content}</ContentLink>;
+    ? <div className="ui-card resource-card is-locked">{content}</div>
+    : <ContentLink to={link} className="ui-card resource-card">{content}</ContentLink>;
 }
 
 /** A compact row for resources under development, shown in the collapsible list. */

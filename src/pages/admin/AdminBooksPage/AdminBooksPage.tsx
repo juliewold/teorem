@@ -34,7 +34,7 @@ export const AdminBooksPage = () => {
         </Alert>
       )}
 
-      <section className="admin-books-section">
+      <section className="ui-panel admin-books-section">
         <h2>Fag</h2>
 
         <div className="admin-books-form">
@@ -61,7 +61,7 @@ export const AdminBooksPage = () => {
 
       {subjectId && (
         <>
-          <section className="admin-books-section">
+          <section className="ui-panel admin-books-section">
             <h2>{editingBookId ? "Rediger bok" : "Legg til bok"}</h2>
 
             <form className="admin-books-form" onSubmit={handleBookSubmit}>
@@ -121,7 +121,7 @@ export const AdminBooksPage = () => {
             </form>
           </section>
 
-          <section className="admin-books-section">
+          <section className="ui-panel admin-books-section">
             <h2>Bøker</h2>
 
             {isLoadingBooks ? (
@@ -151,7 +151,7 @@ export const AdminBooksPage = () => {
                   </div>
                 </div>
 
-                <div className="admin-books-list">
+                <div className="ui-rows admin-books-list">
                   {books.map((book) => (
                     <div className="admin-books-item" key={book.id}>
                       <div className="admin-books-item-content">
@@ -183,7 +183,7 @@ export const AdminBooksPage = () => {
 
       {selectedBookId && (
         <>
-          <section className="admin-books-section">
+          <section className="ui-panel admin-books-section">
             <h2>
               {editingChapterId ? "Rediger kapittel" : "Legg til kapittel"}
             </h2>
@@ -260,7 +260,7 @@ export const AdminBooksPage = () => {
             </form>
           </section>
 
-          <section className="admin-books-section">
+          <section className="ui-panel admin-books-section">
             <h2>Kapitler</h2>
 
             {isLoadingChapters ? (
@@ -293,7 +293,7 @@ export const AdminBooksPage = () => {
                   </div>
                 </div>
 
-                <div className="admin-books-list">
+                <div className="ui-rows admin-books-list">
                   {chapters.map((chapter) => (
                     <div className="admin-books-item" key={chapter.id}>
                       <div className="admin-books-item-content">
@@ -327,7 +327,7 @@ export const AdminBooksPage = () => {
 
       {selectedChapterId && (
         <>
-          <section className="admin-books-section">
+          <section className="ui-panel admin-books-section">
             <h2>{editingTaskId ? "Rediger oppgave" : "Legg til oppgave"}</h2>
 
             <form className="admin-books-form" onSubmit={handleTaskSubmit}>
@@ -374,7 +374,7 @@ export const AdminBooksPage = () => {
             </form>
           </section>
 
-          <section className="admin-books-section">
+          <section className="ui-panel admin-books-section">
             <h2>Oppgaver</h2>
 
             {isLoadingTasks ? (
@@ -384,7 +384,7 @@ export const AdminBooksPage = () => {
                 Ingen oppgaver er lagt til ennå.
               </p>
             ) : (
-              <div className="admin-books-list">
+              <div className="ui-rows admin-books-list">
                 {tasks.map((task) => (
                   <div className="admin-books-item" key={task.id}>
                     <div className="admin-books-item-content">

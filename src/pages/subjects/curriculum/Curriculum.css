@@ -39,8 +39,7 @@
 .curriculum-filters button[aria-pressed="true"] { border-color: var(--app-accent); background: var(--app-accent-soft); color: var(--app-accent); font-weight: var(--weight-medium); }
 /* Overview */
 .curriculum-tool-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); }
-.curriculum-tool-card, .curriculum-unit-card { display: grid; gap: var(--space-4); height: 100%; box-sizing: border-box; padding: var(--space-16); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
-.curriculum-tool-card:hover, .curriculum-unit-card:hover { border-color: var(--app-accent); transform: translateY(-1px); }
+.curriculum-tool-card, .curriculum-unit-card { display: grid; gap: var(--space-4); height: 100%; box-sizing: border-box; color: inherit; text-decoration: none; }
 .curriculum-tool-card svg { color: var(--app-accent); margin-bottom: var(--space-6); }
 .curriculum-tool-card span, .curriculum-unit-readings, .curriculum-unit-meta { font-size: var(--text-14); color: var(--app-muted); line-height: 1.5; }
 .curriculum-unit-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
@@ -51,11 +50,8 @@
 [data-theme="dark"] .curriculum-done-badge { color: #86dc9c; }
 /* Unit page */
 .curriculum-unit-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-10); margin-top: var(--space-16); min-height: 40px; }
-.curriculum-mark { display: inline-flex; align-items: center; gap: var(--space-6); font: inherit; font-size: var(--text-14); font-weight: var(--weight-medium); padding: var(--space-8) var(--space-14); border-radius: var(--radius-pill); border: 1px solid var(--app-border); background: var(--app-surface); color: var(--app-text); cursor: pointer; }
-.curriculum-mark:hover { border-color: var(--app-accent); color: var(--app-accent); }
-.curriculum-mark.is-done { border-color: #16a34a; background: #16a34a; color: #fff; }
-.curriculum-mark:disabled { opacity: .7; cursor: wait; }
-[data-theme="dark"] .curriculum-mark.is-done { border-color: #86dc9c; background: transparent; color: #86dc9c; }
+.ui-button.curriculum-mark.is-done { border-color: #16a34a; background: #16a34a; color: #fff; }
+[data-theme="dark"] .ui-button.curriculum-mark.is-done { border-color: #86dc9c; background: transparent; color: #86dc9c; }
 .curriculum-badge { padding: var(--space-4) var(--space-10); border-radius: var(--radius-pill); background: var(--app-soft); color: var(--app-accent); font-size: var(--text-12); font-weight: var(--weight-medium); }
 .curriculum-readings { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-6) var(--space-10); margin-top: var(--space-16); font-size: var(--text-14); }
 .curriculum-readings > span { font-weight: var(--weight-semibold); font-size: var(--text-12); letter-spacing: .08em; text-transform: uppercase; color: var(--app-muted); }
@@ -71,15 +67,13 @@
 .curriculum-source-link:hover { color: var(--app-accent); text-decoration: underline; }
 .curriculum-page .katex-display { overflow-x: auto; overflow-y: hidden; }
 .curriculum-concept-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-10); }
-.curriculum-concept-card { display: grid; gap: var(--space-4); height: 100%; box-sizing: border-box; padding: var(--space-12) var(--space-14); border: 1px solid var(--app-border); border-radius: var(--radius-10); background: var(--app-surface); color: inherit; text-decoration: none; }
-.curriculum-concept-card:hover { border-color: var(--app-accent); }
+.curriculum-concept-card { display: grid; gap: var(--space-4); height: 100%; box-sizing: border-box; padding: var(--space-12) var(--space-14); color: inherit; text-decoration: none; }
 .curriculum-concept-type { font-size: var(--text-12); font-weight: var(--weight-semibold); letter-spacing: .07em; text-transform: uppercase; color: var(--app-accent); }
 .curriculum-concept-definition { font-size: .88rem; line-height: 1.5; color: var(--app-muted); }
 .curriculum-concept-units { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-12); color: var(--app-muted); }
 .curriculum-chip-list a { display: inline-block; padding: var(--space-6) var(--space-12); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: var(--app-text); font-size: var(--text-14); text-decoration: none; }
 .curriculum-chip-list a:hover { border-color: var(--app-accent); color: var(--app-accent); }
 .curriculum-resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-12); }
-.curriculum-resource-card { padding: var(--space-14) var(--space-16); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); }
 .curriculum-resource-card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-6); }
 .curriculum-resource-card a { display: flex; gap: var(--space-8); align-items: flex-start; color: var(--app-text); font-size: var(--text-14); line-height: 1.45; text-decoration: none; }
 .curriculum-resource-card a svg { flex: none; margin-top: var(--space-2); color: var(--app-accent); }
@@ -89,7 +83,7 @@
 .curriculum-more-links a { color: var(--app-accent); text-decoration: none; }
 /* Formula collection */
 .curriculum-formula-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-10); }
-.curriculum-formula-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-12); align-items: start; padding: var(--space-14) var(--space-16); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); }
+.curriculum-formula-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) var(--space-12); align-items: start; }
 .curriculum-formula-math { min-width: 0; overflow-x: auto; }
 .curriculum-formula-math .katex-display { margin: 0; text-align: left; }
 .curriculum-formula-math .katex-display > .katex { text-align: left; }
@@ -98,11 +92,8 @@
 .curriculum-formula-text strong { display: block; color: var(--app-text); }
 .curriculum-formula-text p { margin: var(--space-2) 0 0; }
 .curriculum-formula-text .curriculum-source-link { margin-top: var(--space-4); }
-.curriculum-icon-button { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: var(--radius-8); border: 1px solid transparent; background: transparent; color: var(--app-muted); cursor: pointer; }
-.curriculum-icon-button:hover { border-color: var(--app-border); background: var(--app-soft); color: var(--app-accent); }
 /* Symbols */
 .curriculum-symbol-grid { list-style: none; margin: var(--space-24) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--space-10); }
-.curriculum-symbol-card { padding: var(--space-14); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); }
 .curriculum-symbol-head { display: flex; align-items: center; gap: var(--space-14); }
 .curriculum-symbol-glyph { display: grid; place-items: center; min-width: 52px; height: 52px; padding-inline: var(--space-6); box-sizing: border-box; border-radius: var(--radius-10); background: var(--app-soft); font-size: 1.3rem; }
 .curriculum-symbol-head strong { display: block; font-size: .95rem; }
@@ -134,9 +125,7 @@
 .lesson-goals ul { margin: var(--space-8) 0 0; padding-left: 20px; }
 .lesson-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); margin-top: var(--space-32); }
 .lesson-toolbar h2 { flex: 1; margin: 0; font-size: 1.3rem; }
-.curriculum-retry { font: inherit; font-size: var(--text-14); margin: 0 0 var(--space-16); padding: var(--space-6) var(--space-14); border-radius: var(--radius-pill); border: 1px solid var(--app-accent); background: var(--app-soft); color: var(--app-accent); cursor: pointer; }
-.lesson-toolbar button { font: inherit; font-size: .85rem; padding: var(--space-6) var(--space-12); border-radius: var(--radius-pill); border: 1px solid var(--app-border); background: var(--app-surface); color: var(--app-text); cursor: pointer; }
-.lesson-toolbar button:hover { border-color: var(--app-accent); color: var(--app-accent); }
+.curriculum-retry { margin-bottom: var(--space-16); }
 details.lesson-part { margin-top: var(--space-12); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); }
 details.lesson-part > summary { display: flex; align-items: center; gap: var(--space-10); padding: var(--space-14) var(--space-16); cursor: pointer; list-style: none; }
 details.lesson-part > summary::-webkit-details-marker { display: none; }

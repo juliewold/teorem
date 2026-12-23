@@ -8,6 +8,7 @@ import { loadCurriculumWorkspace, type CurriculumWorkspace } from "../../../serv
 import { findUnitForTopic } from "../../../services/subjects/curriculumContent";
 import { groupUnitsByPart, type CurriculumContext } from "./curriculumContext";
 import "./CurriculumLayout.css";
+import { Button } from "../../ui/Button/Button";
 
 export function CurriculumLayout() {
   const { subjectId = "" } = useParams();
@@ -51,9 +52,9 @@ function SubjectCurriculum({ subjectId }: { subjectId: string }) {
           <span className="curriculum-progress-count">{showCount ? `${completedCount}/${units.length}` : "\u00a0"}</span>
         </div>
       </header>
-      <button className="curriculum-toggle" aria-expanded={outlineOpen} aria-controls="curriculum-navigation" onClick={() => setOutlineOpen(!outlineOpen)}>
+      <Button variant="quiet" size="small" className="curriculum-toggle" aria-expanded={outlineOpen} aria-controls="curriculum-navigation" onClick={() => setOutlineOpen(!outlineOpen)}>
         {outlineOpen ? "Skjul innholdsliste" : "Vis innholdsliste"}
-      </button>
+      </Button>
       <nav id="curriculum-navigation" aria-label="Pensum" className={outlineOpen ? "curriculum-navigation is-open" : "curriculum-navigation"}>
         <ul>
           <li><NavLink end to={base} onClick={close} className="curriculum-tool"><LayoutGrid size={17} aria-hidden="true" />Oversikt</NavLink></li>

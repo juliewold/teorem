@@ -8,6 +8,7 @@ import type { FormulaBookStatus } from "../../../components/lesson/types";
 import { Latex } from "../../../components/common/MathText/Latex";
 import { CurriculumPage, CurriculumStatus, NoteFormulaToggle, SearchField } from "./curriculumShared";
 import { unitLabel, useSubjectFormulas, type FormulaItem, type UnitFormulas } from "./curriculumHelpers";
+import { IconButton } from "../../../components/ui/Button/Button";
 
 type BookFilter = "all" | "must" | "book";
 const bookFilters: { value: BookFilter; label: string }[] = [
@@ -92,7 +93,7 @@ function FormulaCard({ formula }: { formula: FormulaItem }) {
     } catch { setCopied(false); }
   };
   const mustLearn = formula.book?.status === "missing";
-  const cardClass = ["curriculum-formula-card", !formula.reviewed && "is-unreviewed", mustLearn && "is-must-learn"].filter(Boolean).join(" ");
+  const cardClass = ["ui-card curriculum-formula-card", !formula.reviewed && "is-unreviewed", mustLearn && "is-must-learn"].filter(Boolean).join(" ");
   return <li className={cardClass}>
     <div className="curriculum-formula-math"><Latex latex={formula.latex} /></div>
     <div className="curriculum-formula-text">
@@ -101,8 +102,8 @@ function FormulaCard({ formula }: { formula: FormulaItem }) {
       {formula.description && <p><MathText>{formula.description}</MathText></p>}
       <Link className="curriculum-source-link" to={formula.source.to}>{formula.reviewed ? "Se" : "Fra"} {formula.source.label} →</Link>
     </div>
-    <button type="button" className="curriculum-icon-button" onClick={() => void copy()} aria-label={copied ? "LaTeX kopiert" : "Kopier LaTeX"} title="Kopier LaTeX">
+    <IconButton className="curriculum-icon-button" onClick={() => void copy()} label={copied ? "LaTeX kopiert" : "Kopier LaTeX"}>
       {copied ? <Check size={17} aria-hidden="true" /> : <Copy size={17} aria-hidden="true" />}
-    </button>
+    </IconButton>
   </li>;
 }

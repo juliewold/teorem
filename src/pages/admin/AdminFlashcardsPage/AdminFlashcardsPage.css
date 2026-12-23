@@ -39,22 +39,6 @@
   flex-wrap: wrap;
 }
 
-.admin-flashcards-text-btn {
-  padding: var(--space-8) var(--space-14);
-  border: none;
-  border-radius: var(--radius-10);
-  background: transparent;
-  color: var(--app-accent);
-  font: inherit;
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-14);
-  cursor: pointer;
-}
-
-.admin-flashcards-text-btn:hover {
-  background: var(--app-soft);
-}
-
 .admin-flashcards-toast {
   margin: 0 0 var(--space-16);
   padding: var(--space-12) var(--space-16);

@@ -87,7 +87,7 @@ export function PracticeResultView({
     <main className="practice-page page-container">
       {saveStatus}
 
-      <section className="result-section">
+      <section className="ui-panel result-section">
         <div className="result-heading">
           <p className="page-label">Resultat</p>
 
@@ -126,7 +126,7 @@ export function PracticeResultView({
             <span>{sortedTopicResults.length} temaer</span>
           </div>
 
-          <div className="result-topic-list">
+          <div className="ui-rows result-topic-list">
             {sortedTopicResults.map(([topic, topicResult]) => {
               const topicPercentage = Math.round(
                 (topicResult.correct / topicResult.total) * 100,

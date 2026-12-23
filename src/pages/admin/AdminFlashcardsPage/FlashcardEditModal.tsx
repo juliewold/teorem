@@ -371,9 +371,9 @@ export const FlashcardEditModal = ({
                   </select>
                 </div>
                 {form.figureKey && (
-                  <button type="button" className="fc-secondary" onClick={() => onUpdateForm({ figureKey: null })}>
+                  <Button variant="quiet" size="small" onClick={() => onUpdateForm({ figureKey: null })}>
                     Fjern figur
-                  </button>
+                  </Button>
                 )}
                 <p className="fc-hint">Forhåndsvisning av figuren slik studenten ser den:</p>
                 <FlashcardPlot figureKey={form.figureKey} />
@@ -460,7 +460,7 @@ export const FlashcardEditModal = ({
               Avbryt
             </Button>
             {isEditing && (
-              <Button variant="secondary" size="small"
+              <Button variant="quiet" size="small"
                 disabled={isSaving}
                 onClick={onSaveAndNext}
               >

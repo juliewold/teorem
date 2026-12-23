@@ -1,10 +1,4 @@
-.admin-pdf-card {
-  padding: var(--space-32);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-24);
-  background: var(--app-surface);
-  box-shadow: var(--app-shadow-card);
-}
+
 
 .admin-pdf-card h2 {
   margin: 0;
@@ -168,11 +162,6 @@
   margin-top: var(--space-4);
 }
 
-.uploaded-pdf-list {
-  display: grid;
-  gap: var(--space-16);
-}
-
 .uploaded-pdf-item {
   display: grid;
   grid-template-columns:
@@ -180,10 +169,6 @@
     minmax(260px, 340px);
   gap: var(--space-32);
   align-items: center;
-  padding: var(--space-24);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface-raised);
 }
 
 .uploaded-pdf-information {
@@ -323,9 +308,6 @@
 }
 
 @media (max-width: 650px) {
-  .admin-pdf-card {
-    padding: 1.25rem;
-  }
 
   .admin-pdf-form button {
     width: 100%;

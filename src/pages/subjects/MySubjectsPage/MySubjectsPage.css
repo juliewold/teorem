@@ -8,7 +8,7 @@
 .personal-subject-card { position: relative; display: flex; min-width: 0; max-width: 17rem; }
 @media (max-width: 520px){.personal-subject-card { max-width: none; }
 }
-.personal-subject-card > .subject-card { width: 100%; min-height: 12rem; padding: var(--space-16); overflow-wrap: anywhere; }
+.personal-subject-card > .subject-card { width: 100%; min-height: 12rem; overflow-wrap: anywhere; }
 .personal-subject-card > .subject-card.subject-card-unavailable { border-left-color: var(--app-muted); }
 .personal-subject-card > .subject-card.subject-card-unavailable > .subject-card-lock { right: 3.125rem; }
 .personal-subject-card .admin-subject-link { padding-right: var(--space-32); }
@@ -36,29 +36,23 @@
 }
 .personal-subject-menu :is(a,button):hover{ background: var(--app-soft); }
 .personal-subject-menu p { margin: var(--space-6); font-size: var(--text-14); }
-.personal-home-empty, .recent-learning {
-  padding: 1.25rem; border: 1px solid var(--app-border);
-  border-radius: var(--radius-16); background: var(--app-surface);
-}
 .personal-home-empty h3 { margin: 0; }
 .recent-learning { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-16); margin-bottom: var(--space-32); }
 .recent-learning p { margin: var(--space-6) 0; }
 /* Compact «Fortsett der du slapp» strip. */
-.recent-learning { gap: var(--space-12) var(--space-16); margin-bottom: var(--space-24); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); }
+.recent-learning { gap: var(--space-12) var(--space-16); margin-bottom: var(--space-24); padding: var(--space-12) var(--space-16); }
 .recent-learning h2 { font-size: var(--text-15); font-weight: var(--weight-medium); color: var(--app-muted); }
 .recent-learning p { margin: var(--space-2) 0 0; font-size: var(--text-14); }
 .recent-learning strong { display: block; font-size: var(--text-16); }
 /* Subject cards: lower, flat, subject-coloured icon without tile, thin border, subject-coloured progress. */
 .personal-subject-card > .subject-card,
 [data-theme="dark"] .personal-subject-card > .subject-card {
-  min-height: 9.75rem; padding: var(--space-16) var(--space-16); box-shadow: none; transition: transform .15s ease, border-color .15s ease;
+  min-height: 9.75rem; padding: var(--space-16) var(--space-16);
   border-left: 1px solid var(--app-border);
 }
-/* Subtle hover: the border takes the subject colour and the card lifts 2px. Unavailable cards do not react. */
+/* Subtle hover: the border takes the subject colour. Unavailable cards do not react. */
 .personal-subject-card > .subject-card:not(.subject-card-unavailable):hover {
   border-color: color-mix(in srgb, var(--subject-accent, var(--app-accent)) 45%, var(--app-border));
-  transform: translateY(-2px);
-  box-shadow: none;
 }
 .personal-subject-card .admin-subject-link:focus-visible,
 .personal-subject-menu summary:focus-visible {

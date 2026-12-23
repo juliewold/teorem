@@ -11,6 +11,7 @@ import { currentNotesForUnit, exercisesForUnit, lectureNotesForUnit, type Curric
 import { CurriculumPage, CurriculumStatus } from "./curriculumShared";
 import { unitLabel } from "./curriculumHelpers";
 import { LessonIntro, LessonSections, LessonSources } from "./LessonView";
+import { Button } from "../../../components/ui/Button/Button";
 
 export function CurriculumUnitPage() {
   const { unitId = "" } = useParams();
@@ -61,10 +62,10 @@ function UnitDetails({ unit }: { unit: CurriculumUnit }) {
 
   return <CurriculumPage label={unitLabel(unit, Boolean(data.config))} title={unit.title} className="curriculum-unit-page">
     <div className="curriculum-unit-actions">
-      {progress.canSave && <button type="button" className={done ? "curriculum-mark is-done" : "curriculum-mark"} aria-pressed={done}
+      {progress.canSave && <Button variant="quiet" size="small" className={done ? "curriculum-mark is-done" : "curriculum-mark"} aria-pressed={done}
         disabled={!progress.isReady || progress.pending.has(unit.id)} onClick={() => void progress.toggle(unit.id)}>
-        <Check size={16} aria-hidden="true" />{done ? "Gjennomgått" : "Marker som gjennomgått"}
-      </button>}
+        <Check aria-hidden="true" />{done ? "Gjennomgått" : "Marker som gjennomgått"}
+      </Button>}
       {unit.supporting && <span className="curriculum-badge">Støttelitteratur</span>}
     </div>
     {progress.errorMessage && <CurriculumStatus alert>{progress.errorMessage}</CurriculumStatus>}
@@ -75,7 +76,7 @@ function UnitDetails({ unit }: { unit: CurriculumUnit }) {
 
     {expectsLesson && !lesson ? <>
       <CurriculumStatus alert={Boolean(lessonError)}>{lessonError || "Laster læringsnotat…"}</CurriculumStatus>
-      {lessonError && <button type="button" className="curriculum-retry" onClick={() => window.location.reload()}>Prøv igjen</button>}
+      {lessonError && <Button variant="quiet" size="small" className="curriculum-retry" onClick={() => window.location.reload()}>Prøv igjen</Button>}
     </>
       : lesson ? <LessonIntro lesson={lesson} />
       : <p className="curriculum-note lesson-missing">Læringsnotatet for dette temaet er ikke skrevet ennå. Bruk forelesningene, øvingene og notatene under for fullstendige forklaringer.</p>}
@@ -133,7 +134,7 @@ function Section({ id, title, children }: { id: string; title: string; children:
 
 function ResourceList({ title, empty, children }: { title: string; empty: string; children: ReactNode }) {
   const items = (Array.isArray(children) ? children.flat() : [children]).filter(Boolean);
-  return <div className="curriculum-resource-card"><h3>{title}</h3>
+  return <div className="ui-card curriculum-resource-card"><h3>{title}</h3>
     {items.length ? <ul>{items}</ul> : <p>{empty}</p>}
   </div>;
 }

@@ -500,7 +500,7 @@ export const AdminSubjectStructurePage = () => {
         og flashcards.
       </p>
 
-      <section className="subject-structure-subject-card">
+      <section className="ui-panel subject-structure-subject-card">
         <label htmlFor="structure-subject">Velg fag</label>
 
         <select
@@ -540,7 +540,7 @@ export const AdminSubjectStructurePage = () => {
         </section>
       ) : (
         <div className="subject-structure-layout">
-          <section className="subject-structure-card">
+          <section className="ui-panel subject-structure-card">
             <div className="subject-structure-header">
               <div>
                 <p className="subject-structure-card-label">Nivå 1</p>
@@ -663,7 +663,7 @@ export const AdminSubjectStructurePage = () => {
             )}
           </section>
 
-          <section className="subject-structure-card">
+          <section className="ui-panel subject-structure-card">
             <div className="subject-structure-header">
               <div>
                 <p className="subject-structure-card-label">Nivå 2</p>

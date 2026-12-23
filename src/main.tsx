@@ -4,6 +4,7 @@ import "./styles/fonts.css";
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./styles/layout.css";
+import "./styles/card.css";
 import App from "./App.tsx";
 import "./styles/theme.css";
 import { AuthProvider } from "./context/AuthContext/AuthProvider";

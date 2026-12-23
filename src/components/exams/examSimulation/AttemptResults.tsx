@@ -18,6 +18,7 @@ import {
   type TaskAnswerView,
 } from "./examAttemptModel";
 import type { QuestionCard } from "./AttemptQuestion";
+import { Button } from "../../ui/Button/Button";
 
 type Props = {
   attempt: ExamAttempt;
@@ -148,18 +149,16 @@ export function AttemptResults({ attempt, resolveCard, solutionHref, hasPdf }: P
         {task && (
           <article className="attempt-review-card" aria-label={task.label}>
             <div className="attempt-pager">
-              <button type="button" className="attempt-step" onClick={() => setSelected((value) => Math.max(0, value - 1))} disabled={selected === 0}>
+              <Button variant="quiet" size="small" onClick={() => setSelected((value) => Math.max(0, value - 1))} disabled={selected === 0}>
                 ← Forrige
-              </button>
+              </Button>
               <span className="attempt-pager-position">Oppgave {selected + 1} av {tasks.length}</span>
-              <button
-                type="button"
-                className="attempt-step"
+              <Button variant="quiet" size="small"
                 onClick={() => setSelected((value) => Math.min(tasks.length - 1, value + 1))}
                 disabled={selected >= tasks.length - 1}
               >
                 Neste →
-              </button>
+              </Button>
             </div>
 
             <section className="attempt-review-block">
@@ -224,15 +223,16 @@ export function AttemptResults({ attempt, resolveCard, solutionHref, hasPdf }: P
                   : <p className="attempt-muted">Ikke besvart</p>}
                 <div className="attempt-assess" role="group" aria-label={`Egenvurdering for ${task.label}`}>
                   {SELF_ASSESSMENT_OPTIONS.map((option) => (
-                    <button
+                    <Button
                       key={option.value}
-                      type="button"
-                      className={`attempt-assess-option${assessment === option.value ? " is-selected" : ""}`}
+                      variant="quiet"
+                      size="small"
+                      className={assessment === option.value ? "is-selected" : undefined}
                       aria-pressed={assessment === option.value}
                       onClick={() => void assess(task.key, option.value)}
                     >
                       {option.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </section>

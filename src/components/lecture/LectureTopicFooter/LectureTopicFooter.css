@@ -11,39 +11,3 @@
 /* On the overview there is no read status, so the line and the room above it are left out. */
 .fl-root .lec-footer:not(:has(.lecture-topic-progress)) { margin-top: 24px; padding-top: 0; border-top: 0; }
 .fl-root .lec-footer:not(:has(.lecture-topic-progress)) .lec-pager { margin-top: 0; }
-
-.fl-root .lec-pager-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 10px 16px;
-  border: 1px solid var(--app-border);
-  border-radius: 10px;
-  background: var(--app-surface);
-  color: var(--app-text);
-  font-weight: var(--weight-semibold);
-  text-decoration: none;
-}
-
-.fl-root .lec-pager-link:hover {
-  border-color: var(--app-accent);
-  color: var(--app-accent);
-}
-
-.fl-root .lec-pager-link.is-primary {
-  border-color: var(--app-action);
-  background: var(--app-action);
-  color: var(--app-on-action);
-}
-
-.fl-root .lec-pager-link.is-primary:hover {
-  border-color: var(--app-action-hover);
-  background: var(--app-action-hover);
-  color: var(--app-on-action);
-}
-
-.fl-root .lec-pager-link:focus-visible {
-  outline: 2px solid var(--app-accent);
-  outline-offset: 2px;
-}

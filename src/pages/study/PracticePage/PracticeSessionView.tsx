@@ -44,7 +44,7 @@ export function PracticeSessionView({
     <main className="practice-page page-container">
       {saveStatus}
 
-      <section className="question-section">
+      <section className="ui-panel question-section">
         <div className="question-header">
           <span className="question-counter">
             Oppgave {currentQuestionIndex + 1} av {sessionQuestions.length}

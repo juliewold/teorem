@@ -79,7 +79,7 @@ export const AdminNotesPage = () => {
       )}
 
       {COURSE_CONTENT_EDITABLE && (
-      <section className="admin-note-card admin-note-editor-card">
+      <section className="ui-panel admin-note-card admin-note-editor-card">
         <h2>{editingNote ? "Rediger notat" : "Opprett nytt notat"}</h2>
 
         <form className="admin-note-form" onSubmit={handleSubmit}>
@@ -223,7 +223,7 @@ export const AdminNotesPage = () => {
       </section>
       )}
 
-      <section className="admin-note-card uploaded-notes-section">
+      <section className="ui-panel admin-note-card uploaded-notes-section">
         <h2>Opprettede notater</h2>
 
         {isLoadingNotes || isLoadingStructure ? (
@@ -231,7 +231,7 @@ export const AdminNotesPage = () => {
         ) : uploadedNotes.length === 0 ? (
           <p>Ingen notater er opprettet gjennom adminpanelet ennå.</p>
         ) : (
-          <div className="uploaded-note-list">
+          <div className="ui-rows uploaded-note-list">
             {uploadedNotes.map((note) => (
               <article key={note.id} className="uploaded-note-item">
                 <div>

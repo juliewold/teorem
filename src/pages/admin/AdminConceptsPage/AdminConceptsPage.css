@@ -1,11 +1,6 @@
 .admin-concepts-card {
   max-width: 720px;
   margin-top: var(--space-32);
-  padding: 28px;
-
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
 }
 
 .admin-concepts-card h2 {

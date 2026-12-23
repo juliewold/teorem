@@ -10,6 +10,7 @@ import { Blocks, Text } from "./Blocks";
 import { PythonCode } from "./PythonCode";
 import { SharedSection } from "./SetQuestion";
 import { formatPoints, scoreOf, type Criterion, type ExamSet, type TaskSolution } from "./examSetModel";
+import { Button } from "../../ui/Button/Button";
 
 type Tone = "right" | "partial" | "wrong" | "open";
 const TONE_LABELS: Record<Tone, string> = { right: "full uttelling", partial: "delvis riktig", wrong: "ingen poeng", open: "ikke vurdert" };
@@ -191,9 +192,9 @@ export function SetResults({ attempt, examSet }: { attempt: ExamAttempt; examSet
         {group && task && (
           <article className="attempt-review-card" aria-label={group.label}>
             <div className="attempt-pager">
-              <button type="button" className="attempt-step" onClick={() => go(selected - 1)} disabled={selected === 0}>← Forrige</button>
+              <Button variant="quiet" size="small" onClick={() => go(selected - 1)} disabled={selected === 0}>← Forrige</Button>
               <span className="attempt-pager-position">Oppgave {selected + 1} av {groups.length}</span>
-              <button type="button" className="attempt-step" onClick={() => go(selected + 1)} disabled={selected >= groups.length - 1}>Neste →</button>
+              <Button variant="quiet" size="small" onClick={() => go(selected + 1)} disabled={selected >= groups.length - 1}>Neste →</Button>
             </div>
             <section className="attempt-review-block">
               <h2>{task.label} {task.title}</h2>

@@ -77,7 +77,7 @@ export function ProgrammingPage() {
 
       <section className="programming-grid">
         {programmingSections.map((section) => (
-          <article className="programming-card" key={section.title}>
+          <article className="ui-panel programming-card" key={section.title}>
             <h2>{section.title}</h2>
             <p>{section.description}</p>
 

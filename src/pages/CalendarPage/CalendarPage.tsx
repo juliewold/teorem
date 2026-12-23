@@ -23,7 +23,7 @@ import {
   type CalendarRecurrenceType,
 } from "../../services/calendarService";
 import { Alert } from "../../components/ui/Alert/Alert";
-import { Button } from "../../components/ui/Button/Button";
+import { Button, IconButton } from "../../components/ui/Button/Button";
 import { Dialog, DialogActions } from "../../components/ui/Dialog/Dialog";
 import { Field } from "../../components/ui/Field/Field";
 import { useSemesterSubjects } from "../../hooks/useSemesterSubjects";
@@ -802,13 +802,11 @@ export const CalendarPage = () => {
       ) : errorMessage ? (
         <p>{errorMessage}</p>
       ) : (
-        <section className="calendar-card">
+        <section className="ui-panel calendar-card">
           <div className="calendar-toolbar">
             <div className="calendar-month-navigation">
-              <button
-                type="button"
-                className="calendar-navigation-button"
-                aria-label={
+              <IconButton
+                label={
                   calendarView === "week" ? "Forrige uke" : "Forrige måned"
                 }
                 onClick={() => {
@@ -822,11 +820,11 @@ export const CalendarPage = () => {
                 }}
               >
                 <ChevronLeft size={19} />
-              </button>
+              </IconButton>
 
-              <button
-                type="button"
-                className="calendar-today-button"
+              <Button
+                variant="quiet"
+                size="small"
                 onClick={() => {
                   if (calendarView === "day") {
                     setCurrentDay(new Date());
@@ -838,12 +836,10 @@ export const CalendarPage = () => {
                 }}
               >
                 I dag
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                className="calendar-navigation-button"
-                aria-label={
+              <IconButton
+                label={
                   calendarView === "week" ? "Neste uke" : "Neste måned"
                 }
                 onClick={() => {
@@ -857,7 +853,7 @@ export const CalendarPage = () => {
                 }}
               >
                 <ChevronRight size={19} />
-              </button>
+              </IconButton>
             </div>
 
             <h2>
@@ -884,41 +880,35 @@ export const CalendarPage = () => {
             </h2>
 
             <div className="calendar-view-switcher">
-              <button
-                type="button"
-                className={
-                  calendarView === "month"
-                    ? "calendar-view-button calendar-view-button-active"
-                    : "calendar-view-button"
-                }
+              <Button
+                variant="quiet"
+                size="small"
+                className={calendarView === "month" ? "is-selected" : undefined}
+                aria-pressed={calendarView === "month"}
                 onClick={() => setCalendarView("month")}
               >
                 Måned
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                className={
-                  calendarView === "week"
-                    ? "calendar-view-button calendar-view-button-active"
-                    : "calendar-view-button"
-                }
+              <Button
+                variant="quiet"
+                size="small"
+                className={calendarView === "week" ? "is-selected" : undefined}
+                aria-pressed={calendarView === "week"}
                 onClick={() => setCalendarView("week")}
               >
                 Uke
-              </button>
+              </Button>
 
-              <button
-                type="button"
-                className={
-                  calendarView === "day"
-                    ? "calendar-view-button calendar-view-button-active"
-                    : "calendar-view-button"
-                }
+              <Button
+                variant="quiet"
+                size="small"
+                className={calendarView === "day" ? "is-selected" : undefined}
+                aria-pressed={calendarView === "day"}
                 onClick={() => setCalendarView("day")}
               >
                 Dag
-              </button>
+              </Button>
             </div>
           </div>
 
@@ -1002,7 +992,7 @@ export const CalendarPage = () => {
       )}
 
       {calendarView === "week" && (
-        <section className="calendar-card">
+        <section className="ui-panel calendar-card">
           <div className="calendar-week-schedule">
             <div className="calendar-week-time-column">
               <div className="calendar-week-time-spacer" />
@@ -1108,7 +1098,7 @@ export const CalendarPage = () => {
       )}
 
       {calendarView === "day" && (
-        <section className="calendar-card">
+        <section className="ui-panel calendar-card">
           <div className="calendar-day-schedule">
             <div className="calendar-week-time-column">
               <div className="calendar-week-time-spacer" />
@@ -1282,7 +1272,7 @@ export const CalendarPage = () => {
             {isAdmin && (
               <DialogActions>
                 <Button variant="dangerSoft" onClick={openDeleteModal}><Trash2 size={17} />Slett</Button>
-                <Button variant="secondary" onClick={openEditEventModal}><Pencil size={17} />Rediger</Button>
+                <Button variant="quiet" onClick={openEditEventModal}><Pencil size={17} />Rediger</Button>
               </DialogActions>
             )}
         </Dialog>

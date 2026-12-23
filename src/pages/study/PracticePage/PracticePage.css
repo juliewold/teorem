@@ -28,14 +28,7 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-24);
-
   margin-top: 1.25rem;
-  padding: 1.25rem var(--space-24);
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-
-  background: var(--app-surface);
 }
 
 .active-session-information {
@@ -79,12 +72,6 @@
   margin: 0;
 }
 
-.active-session-delete {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
 /* -------------------------------------------------- */
 /* Statistikk */
 /* -------------------------------------------------- */
@@ -123,34 +110,12 @@
 .practice-stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-12);
+  gap: var(--space-16);
 }
 
 .practice-stat-card {
   display: flex;
-  min-height: 100px;
   flex-direction: column;
-  justify-content: center;
-
-  padding: var(--space-16);
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-
-  background: var(--app-surface);
-
-  transition:
-    transform 0.18s,
-    border-color 0.18s,
-    box-shadow 0.18s;
-}
-
-.practice-stat-card:hover {
-  transform: translateY(-2px);
-
-  border-color: var(--app-control-border);
-
-  box-shadow: var(--app-shadow-raised);
 }
 
 .practice-stat-card strong {
@@ -171,7 +136,9 @@
 }
 
 .practice-divider {
-  border-top-color: var(--app-border);
+  margin: var(--space-24) 0;
+  border: 0;
+  border-top: 1px solid var(--app-border);
 }
 
 /* -------------------------------------------------- */
@@ -181,8 +148,8 @@
 .practice-data-management {
   margin-top: 1.25rem;
 
-  border-top: 1px solid var(--border-color);
-  border-bottom: 1px solid var(--border-color);
+  border-top: 1px solid var(--app-border);
+  border-bottom: 1px solid var(--app-border);
 }
 
 .practice-data-management summary {
@@ -231,15 +198,6 @@
   width: 100%;
 }
 
-.reset-all-data-button {
-  color: var(--app-danger-text);
-  border-color: #fecdca;
-}
-
-.reset-all-data-button:hover {
-  background: var(--app-danger-surface);
-}
-
 /* -------------------------------------------------- */
 /* Mobil */
 /* -------------------------------------------------- */
@@ -262,12 +220,3 @@
   }
 }
 
-@media (max-width: 460px) {
-  .practice-stats-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .practice-stat-card {
-    min-height: 96px;
-  }
-}

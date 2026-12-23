@@ -3,7 +3,7 @@
 .public-subject-catalog > label { display: block; margin-bottom: var(--space-8); font-weight: var(--weight-medium); }
 .catalog-search { position: relative; max-width: 520px; }
 .catalog-subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr)); grid-auto-rows: 1fr; gap: var(--space-12); margin-top: 20px; }
-.catalog-subject-grid .subject-card { min-height: 128px; padding: var(--space-14); border-radius: var(--radius-16); }
+.catalog-subject-grid .subject-card { min-height: 128px; }
 .catalog-subject-grid .subject-card-icon { width: 32px; height: 32px; margin-bottom: var(--space-8); border-radius: var(--radius-8); }
 .catalog-subject-grid .subject-card-icon svg { width: 18px; height: 18px; }
 .catalog-subject-grid .subject-code { margin-bottom: var(--space-4); }

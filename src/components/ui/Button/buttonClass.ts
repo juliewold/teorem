@@ -1,15 +1,15 @@
+import "./Button.css";
+
 /**
- * primary: the main action on a page or in a dialog.
- * secondary: another purple action beside it.
- * quiet: cancel and other neutral choices.
+ * primary: the most important action in a view. Normally one, and never one per row in a list.
+ * quiet: every other action. Neutral, with a discreet border.
  * danger: confirms a deletion. dangerSoft: opens that confirmation, or sits in a list.
  */
-export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger" | "dangerSoft";
+export type ButtonVariant = "primary" | "quiet" | "danger" | "dangerSoft";
 export type ButtonSize = "medium" | "small";
 
 const variants: Record<ButtonVariant, string> = {
   primary: "is-primary",
-  secondary: "is-secondary",
   quiet: "is-quiet",
   danger: "is-danger",
   dangerSoft: "is-danger-soft",

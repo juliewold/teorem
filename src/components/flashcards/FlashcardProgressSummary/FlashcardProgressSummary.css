@@ -5,10 +5,6 @@ the colours are the rating colours. */
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 28px;
   align-items: center;
-  padding: 20px var(--space-24);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface);
   min-width: 0;
 }
 .flashcard-progress-ring {
@@ -118,7 +114,6 @@ the colours are the rating colours. */
 @media (max-width: 600px){.flashcard-progress-summary {
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--space-16);
-    padding: var(--space-16);
   }
 .flashcard-progress-ring {
     width: 108px;

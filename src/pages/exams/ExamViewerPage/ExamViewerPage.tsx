@@ -169,7 +169,7 @@ const IpadPanel = ({
     <div className="exam-ipad-panel">
       {isAdmin && (
         <div className="exam-ipad-upload">
-          <label className={buttonClass("primary", "small", "exam-upload-button")}>
+          <label className={buttonClass("quiet", "small", "exam-upload-button")}>
             {isUploading ? "Laster opp…" : hasFile ? "Erstatt PDF" : "Last opp iPad-løsning (PDF)"}
             <input
               type="file"
@@ -366,7 +366,7 @@ export const ExamViewerPage = () => {
           </p>
         </div>
 
-        <div className="exam-page-progress" aria-label="Fremgang for denne eksamenen">
+        <div className="ui-card exam-page-progress" aria-label="Fremgang for denne eksamenen">
           <span className="exam-page-progress-label">
             Fremgang: {completedCount} / {tasks.length} oppgaver ({progressPercent} %)
           </span>

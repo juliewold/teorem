@@ -2,11 +2,6 @@
 
 .subject-progress-card {
   margin-top: var(--space-24);
-  padding: var(--space-16) 20px;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface);
-  box-shadow: none;
 }
 
 .subject-progress-header {
@@ -61,8 +56,10 @@
 .subject-progress-categories {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-10);
+  gap: var(--space-10) var(--space-24);
   margin-top: var(--space-12);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--app-border);
 }
 
 .subject-progress-category {
@@ -71,10 +68,6 @@
   align-items: center;
   gap: var(--space-10);
   min-width: 0;
-  padding: var(--space-10) var(--space-12);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-10);
-  background: var(--app-surface-raised);
 }
 
 .subject-progress-category span {
@@ -94,11 +87,6 @@
 
 .subject-topic-progress {
   margin-top: 28px;
-  padding: var(--space-16) 20px;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface);
-  box-shadow: none;
 }
 
 .subject-topic-progress-header {
@@ -127,15 +115,13 @@
 
 .subject-topic-progress-list {
   display: grid;
-  gap: var(--space-8);
+  gap: var(--space-14) var(--space-32);
 }
 
 .subject-topic-progress-item {
   min-width: 0;
-  padding: var(--space-12) var(--space-14);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-10);
-  background: var(--app-surface-raised);
+  padding-top: var(--space-12);
+  border-top: 1px solid var(--app-border);
 }
 
 .subject-topic-progress-top {
@@ -171,7 +157,7 @@
   margin-top: var(--space-8);
   overflow: hidden;
   border-radius: var(--radius-pill);
-  background: var(--app-surface-raised);
+  background: var(--app-soft);
 }
 
 .subject-topic-progress-rating {
@@ -234,8 +220,6 @@
 
   .subject-progress-card {
     margin-top: 20px;
-    padding: var(--space-16);
-    border-radius: var(--radius-16);
   }
 
   .subject-progress-header {
@@ -262,16 +246,6 @@
     font-size: var(--text-13);
   }
 
-  .subject-progress-categories {
-    gap: var(--space-8);
-    margin-top: var(--space-12);
-  }
-
-  .subject-progress-category {
-    padding: var(--space-10) var(--space-12);
-    border-radius: var(--radius-10);
-  }
-
   .subject-progress-category span {
     font-size: var(--text-13);
   }
@@ -282,9 +256,6 @@
 
   .subject-topic-progress {
     margin-top: var(--space-24);
-    padding: var(--space-16);
-
-    border-radius: var(--radius-20);
   }
 
   .subject-topic-progress-header {
@@ -305,16 +276,6 @@
 
     font-size: var(--text-12);
     line-height: 1.4;
-  }
-
-  .subject-topic-progress-list {
-    gap: var(--space-8);
-  }
-
-  .subject-topic-progress-item {
-    padding: var(--space-12) var(--space-14);
-
-    border-radius: var(--radius-12);
   }
 
   .subject-topic-progress-top {
@@ -351,18 +312,14 @@ html:has(.subject-page-tabs) { scrollbar-gutter: stable; }
   gap: var(--space-12);
   margin-top: var(--space-16);
 }
-.subject-study-overview > .subject-progress-card { margin: 0; padding: var(--space-16) var(--space-16); }
+.subject-study-overview > .subject-progress-card { margin: 0; }
 .subject-study-overview > .subject-feature-card { align-items: center; padding: var(--space-16) var(--space-16); }
 .subject-study-overview .subject-progress-summary p { margin: 0; }
-.subject-study-overview .subject-progress-categories { gap: var(--space-6); }
-.subject-study-overview .subject-progress-category { padding: var(--space-8) var(--space-8); }
 .subject-study-overview .subject-progress-summary { align-items: center; }
-.subject-page-tabs .subject-topic-progress { margin-top: var(--space-16); padding: var(--space-16) var(--space-16); }
+.subject-page-tabs .subject-topic-progress { margin-top: var(--space-16); }
 .subject-page-tabs .subject-topic-progress-header { margin-bottom: var(--space-10); }
 .subject-page-tabs .subject-topic-progress-header > p { color: var(--app-accent); }
-.subject-page-tabs .subject-topic-progress-item { padding: var(--space-10) var(--space-12); }
 .subject-page-tabs .subject-topic-progress-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.subject-page-tabs .subject-topic-progress-bar { background: var(--app-soft); }
 .subject-exam-progress > h2 { margin: 0; font-size: var(--text-20); }
 
 @media (max-width: 950px) {
@@ -374,6 +331,8 @@ html:has(.subject-page-tabs) { scrollbar-gutter: stable; }
 }
 @media (max-width: 460px) {
   .subject-page-tabs .subject-topic-progress-list { grid-template-columns: 1fr; }
+  .subject-study-overview .subject-progress-categories { grid-template-columns: 1fr; }
+  .subject-study-overview .subject-progress-category { align-items: center; flex-direction: row; }
 }
 
 .subject-page-tabs :is(.subject-progress-fill, .subject-topic-progress-fill) {

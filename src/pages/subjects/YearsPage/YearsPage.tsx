@@ -14,7 +14,7 @@ export const YearsPage = () => {
 
       <div className="years-grid">
         {years.map((year) => (
-          <Link key={year} to={`/klassetrinn/${year}`} className="year-card">
+          <Link key={year} to={`/klassetrinn/${year}`} className="ui-card year-card">
             <h2>{year}. klasse</h2>
           </Link>
         ))}
