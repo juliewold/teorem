@@ -22,16 +22,16 @@ export function GrafNabo() {
         <Graph nodes={nodes} edges={edges} W={490} H={300} directed />
       </div>
       <div>
-        <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>Nabolister</div>
+        <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Nabolister</div>
         {EX_V.map(a => (
           <div key={a} style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 4 }}>
-            <span style={{ width: 30, height: 30, borderRadius: 999, background: "var(--line)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 900 }}>{a}</span>
+            <span style={{ width: 30, height: 30, borderRadius: 999, background: "var(--line)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 600 }}>{a}</span>
             {EX_ADJ[a].length ? EX_ADJ[a].map(b => (
-              <span key={b} style={{ width: 30, height: 30, borderRadius: 8, border: "2px solid var(--fg)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 900, background: hi(a, b) ? "#fef3c7" : "var(--surface)", color: hi(a, b) ? "#422006" : "var(--fg)" }}>{b}</span>
+              <span key={b} style={{ width: 30, height: 30, borderRadius: 8, border: "2px solid var(--fg)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 600, background: hi(a, b) ? "#fef3c7" : "var(--surface)", color: hi(a, b) ? "#422006" : "var(--fg)" }}>{b}</span>
             )) : <span style={{ color: "var(--muted)" }}>–</span>}
           </div>
         ))}
-        <div style={{ fontSize: 14, fontWeight: 800, margin: "10px 0 4px" }}>Nabomatrise</div>
+        <div style={{ fontSize: 14, fontWeight: 600, margin: "10px 0 4px" }}>Nabomatrise</div>
         <TabellBoks ids={EX_V} rows={EX_V.map(a => ({ label: a, key: "d", get: b => (EX_EDGES.some(([x, y]) => x === a && y === b) ? 1 : 0) }))} />
       </div>
     </div>
@@ -66,7 +66,7 @@ function KantEksempel({ kind, vState, vTekst, forklaring }) {
   const edges = [{ u: "u", v: "v", kind }];
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 10px", background: "var(--surface)" }}>
-      <div style={{ fontWeight: 900, fontSize: 15, color: EDGE[kind] }}>{forklaring[0]}</div>
+      <div style={{ fontWeight: 600, fontSize: 15, color: EDGE[kind] }}>{forklaring[0]}</div>
       <Graph nodes={nodes} edges={edges} W={200} H={100} directed radius={18} />
       <div style={{ fontSize: 14, marginTop: 4 }}>{rt(forklaring[1])}</div>
     </div>

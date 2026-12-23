@@ -21,7 +21,7 @@
   color: var(--app-text);
 
   font-size: var(--text-20);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .all-pdfs-grid {
   display: grid;

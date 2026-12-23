@@ -87,7 +87,7 @@ const RECURSIVE_TREE_SEARCH = [
 export function SimBSTSearch() {
   const [v, setV] = React.useState("treff");
   const cur = BSTS_VARIANTS.find(x => x.id === v) || BSTS_VARIANTS[0];
-  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 800 : 600, borderColor: on ? "var(--fg)" : undefined });
+  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 400, borderColor: on ? "var(--fg)" : undefined });
   return (
     <div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 0" }}>

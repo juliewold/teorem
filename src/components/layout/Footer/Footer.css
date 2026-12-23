@@ -1,5 +1,5 @@
 .footer {
-  margin-top: 56px;
+  margin-top: var(--space-24);
   padding-block: var(--space-32);
 
   background-color: var(--app-action);
@@ -27,7 +27,7 @@
   font-size: var(--text-13);
 }
 @media (max-width: 600px){.footer {
-    margin-top: 40px;
+    margin-top: var(--space-16);
     padding-block: 28px;
   }
 .footer .footer-content h3 {

@@ -36,7 +36,7 @@ export function MinneLab() {
         {SEGMENTER.map(s => (
           <g key={s.navn}>
             <rect x={SEG_X} y={s.y} width={SEG_W} height={s.h} rx={10} style={{ fill: s.fill, stroke: s.kant }} strokeWidth={1.5} />
-            <text x={SEG_X + SEG_W / 2} y={s.y + (s.h > 60 ? 28 : 22)} textAnchor="middle" fontWeight={700} style={{ fill: s.fg, fontSize: 15 }}>
+            <text x={SEG_X + SEG_W / 2} y={s.y + (s.h > 60 ? 28 : 22)} textAnchor="middle" fontWeight={600} style={{ fill: s.fg, fontSize: 15 }}>
               {s.navn}{s.pil === "ned" ? "  ↓" : s.pil === "opp" ? "  ↑" : ""}
             </text>
             <text x={SEG_X + SEG_W / 2} y={s.y + (s.h > 60 ? 50 : 38)} textAnchor="middle" style={{ fill: s.fg, fontSize: 13 }}>{s.tekst}</text>
@@ -51,13 +51,13 @@ export function MinneLab() {
         <g>
           <line x1={SEG_X + SEG_W + 10} y1={40} x2={SEG_X + SEG_W + 40} y2={40} strokeWidth={2} style={{ stroke: rolleFarge("rs1") }} />
           <polygon points={`${SEG_X + SEG_W + 40},34 ${SEG_X + SEG_W + 48},40 ${SEG_X + SEG_W + 40},46`} style={{ fill: rolleFarge("rs1") }} />
-          <text x={SEG_X + SEG_W + 56} y={37} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>sp (x2)</text>
+          <text x={SEG_X + SEG_W + 56} y={37} fontWeight={600} style={{ fill: "var(--fg)", fontSize: 14 }}>sp (x2)</text>
           <text x={SEG_X + SEG_W + 56} y={55} className="t4160-svg-tekst" style={{ fontSize: 12 }}>starter øverst</text>
         </g>
         <g>
           <line x1={SEG_X + SEG_W + 10} y1={368} x2={SEG_X + SEG_W + 40} y2={368} strokeWidth={2} style={{ stroke: rolleFarge("pc") }} />
           <polygon points={`${SEG_X + SEG_W + 40},362 ${SEG_X + SEG_W + 48},368 ${SEG_X + SEG_W + 40},374`} style={{ fill: rolleFarge("pc") }} />
-          <text x={SEG_X + SEG_W + 56} y={365} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>pc</text>
+          <text x={SEG_X + SEG_W + 56} y={365} fontWeight={600} style={{ fill: "var(--fg)", fontSize: 14 }}>pc</text>
           <text x={SEG_X + SEG_W + 56} y={383} className="t4160-svg-tekst" style={{ fontSize: 12 }}>starter i tekst</text>
         </g>
         <text x={SEG_X} y={450} className="t4160-svg-tekst" style={{ fontSize: 12 }}>Adressene er 64-bit, som i læreboka. I RV32 er de 32-bit.</text>
@@ -160,13 +160,13 @@ export function StakkSteg() {
               <g key={a}>
                 <text x={158} y={c.y + 38} textAnchor="end" fontFamily="ui-monospace, monospace" className="t4160-svg-tekst" style={{ fontSize: 15 }}>{a}</text>
                 <rect x={c.x} y={c.y} width={c.w} height={c.h} rx={10} style={{ fill, stroke: kant }} strokeWidth={cel.status === "gammel" ? 1.5 : 2} strokeDasharray={cel.status === "ledig" || cel.status === "gammel" ? "5 4" : undefined} />
-                <text x={c.x + c.w / 2} y={c.y + 38} textAnchor="middle" fontWeight={700} style={{ fill: tekstFarge, fontSize: 15 }}>
+                <text x={c.x + c.w / 2} y={c.y + 38} textAnchor="middle" fontWeight={600} style={{ fill: tekstFarge, fontSize: 15 }}>
                   {cel.status === "ledig" ? (a === 256 ? "sp startet her" : "ledig") : cel.status === "reservert" ? "reservert" : `${cel.navn} = ${cel.verdi}`}
                 </text>
                 {erSp && (
                   <g>
                     <rect x={14} y={c.y + 16} width={92} height={32} rx={16} style={{ fill: rolleStil("rs1").bg, stroke: rolleStil("rs1").c }} strokeWidth={1.5} />
-                    <text x={60} y={c.y + 37} textAnchor="middle" fontWeight={700} style={{ fill: rolleStil("rs1").tekst, fontSize: 14 }}>sp</text>
+                    <text x={60} y={c.y + 37} textAnchor="middle" fontWeight={600} style={{ fill: rolleStil("rs1").tekst, fontSize: 14 }}>sp</text>
                   </g>
                 )}
               </g>
@@ -174,12 +174,12 @@ export function StakkSteg() {
           })}
           <g>
             <rect x={470} y={regY.ra} width={230} height={64} rx={10} strokeWidth={s.regs.ra_farge ? 3 : 1.5} style={{ fill: "var(--surface)", stroke: s.regs.ra_farge ?? "var(--muted)" }} />
-            <text x={486} y={regY.ra + 26} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>ra (x1)</text>
+            <text x={486} y={regY.ra + 26} fontWeight={600} style={{ fill: "var(--fg)", fontSize: 14 }}>ra (x1)</text>
             <text x={486} y={regY.ra + 48} fontFamily="ui-monospace, monospace" style={{ fill: "var(--fg)", fontSize: 15 }}>{s.regs.ra}</text>
           </g>
           <g>
             <rect x={470} y={regY.s0} width={230} height={64} rx={10} strokeWidth={s.regs.s0_farge ? 3 : 1.5} style={{ fill: "var(--surface)", stroke: s.regs.s0_farge ?? "var(--muted)" }} />
-            <text x={486} y={regY.s0 + 26} fontWeight={700} style={{ fill: "var(--fg)", fontSize: 14 }}>s0 (x8)</text>
+            <text x={486} y={regY.s0 + 26} fontWeight={600} style={{ fill: "var(--fg)", fontSize: 14 }}>s0 (x8)</text>
             <text x={486} y={regY.s0 + 48} fontFamily="ui-monospace, monospace" style={{ fill: "var(--fg)", fontSize: 15 }}>{s.regs.s0}</text>
           </g>
           {(s.piler ?? []).map((p, n) => {

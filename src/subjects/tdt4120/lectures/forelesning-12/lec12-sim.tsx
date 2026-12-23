@@ -432,7 +432,7 @@ export function SimSteps({ steps, render, renderCode }) {
   const st = steps[Math.min(i, steps.length - 1)];
   return (
     <div>
-      {showExplanation && <ReservertHoyde steg={steps} st={st} vis={x => <div className="banner" aria-live="polite" style={{ padding: "6px 12px", fontSize: 18, fontWeight: 700, margin: "6px 0" }}>{rt(x.banner)}</div>} />}
+      {showExplanation && <ReservertHoyde steg={steps} st={st} vis={x => <div className="banner" aria-live="polite" style={{ padding: "6px 12px", fontSize: 18, fontWeight: 600, margin: "6px 0" }}>{rt(x.banner)}</div>} />}
       <ReservertHoyde steg={steps} st={st} vis={x => render(x)} />
       <div className="row" style={{ marginTop: 6, flexWrap: "wrap", gap: 6 }}>
         <button onClick={() => setI(0)} style={{ minHeight: 34 }}>⏮ Start på nytt</button>

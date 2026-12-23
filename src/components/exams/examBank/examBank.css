@@ -2,7 +2,7 @@
 .fl-root .exam-bank-back {
   display: inline-block;
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   margin-bottom: var(--space-6);
   text-decoration: none;
 }
@@ -14,7 +14,7 @@
   background: var(--app-accent-soft);
   color: var(--app-accent);
   border-color: var(--app-accent-soft);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .fl-root .exbank .exam-bank-action:hover { border-color: var(--app-accent); }
 .fl-root .exam-bank-coverage { color: var(--amber); }
@@ -42,7 +42,7 @@
   grid-template-columns: auto minmax(0, 1fr) minmax(7rem, auto) auto;
   line-height: 1.35;
 }
-.fl-root .exam-bank-lecture .algkat-navn small { font-weight: 400; }
+.fl-root .exam-bank-lecture .algkat-navn small { font-weight: var(--weight-regular); }
 .fl-root .exam-bank-lecture .algkat-hode[aria-expanded="true"] .exam-bank-chevron { transform: rotate(180deg); }
 .fl-root .exam-bank-topics { padding: 0 var(--space-12) var(--space-10); }
 .fl-root .exam-bank-topics ul { padding: 0; margin: var(--space-8) 0 0; list-style: none; }

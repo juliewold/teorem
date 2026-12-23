@@ -28,6 +28,7 @@
   margin: 0 0 var(--space-12);
 
   color: var(--app-accent);
+  font-weight: var(--weight-medium);
 }
 
 .study-plan-item {
@@ -37,7 +38,7 @@
 
   padding: var(--space-10) 0;
 
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   line-height: 1.4;
   cursor: pointer;
 }
@@ -72,7 +73,7 @@
   margin: 0 0 var(--space-8);
 
   color: var(--app-accent);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 
 .study-plan-summary h2 {
@@ -83,7 +84,7 @@
   margin: 0;
 
   color: var(--app-muted);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .study-plan-card-header {
@@ -109,14 +110,14 @@
   margin: 0;
 
   color: var(--app-muted);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .study-plan-card-header > span {
   flex-shrink: 0;
 
   color: var(--app-muted);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 
 .study-plan-progress-bar {
@@ -169,7 +170,7 @@
 
   text-decoration: none;
   color: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   line-height: 1.4;
 }
 
@@ -243,7 +244,7 @@
   justify-content: space-between;
   gap: var(--space-16);
 
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 
 .study-plan-book-item-header span:first-child {

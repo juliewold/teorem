@@ -24,7 +24,7 @@
 }
 .folder-breadcrumbs a {
   color: var(--app-accent);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   text-decoration: none;
 }
 .folder-breadcrumbs a:hover {
@@ -33,7 +33,7 @@
 .folder-breadcrumbs [aria-current="page"] {
   overflow: hidden;
   color: var(--app-text);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

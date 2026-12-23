@@ -41,7 +41,7 @@ export const PracticePage = () => {
 
   if (status !== "ready") {
     return (
-      <main className="practice-page site-container">
+      <main className="practice-page page-container">
         <SubjectPageHeader subjectId={subjectId} title="Oppgaver" />
         {status === "error"
           ? <ProgressLoadError onRetry={reload}>Kunne ikke hente øvingshistorikken din. Den er ikke endret.</ProgressLoadError>

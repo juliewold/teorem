@@ -35,8 +35,8 @@
 .fl-root .pens-toggle:focus-visible { outline-offset: -3px; }
 .fl-root .pens-pil { color: var(--muted); }
 .fl-root .pens-toggle[aria-expanded="true"] .pens-pil { transform: rotate(180deg); }
-.fl-root .pens-nr, .fl-root .pens-antall { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
-.fl-root .pens-tittel { font-weight: 700; overflow-wrap: anywhere; }
+.fl-root .pens-nr, .fl-root .pens-antall { color: var(--muted); font-size: 0.875rem; font-weight: var(--weight-semibold); }
+.fl-root .pens-tittel { font-weight: var(--weight-semibold); overflow-wrap: anywhere; }
 .fl-root .pens-antall { white-space: nowrap; }
 .fl-root .pens-innhold { min-width: 0; padding: 12px 16px 8px; border-top: 1px solid var(--line); }
 @container (max-width: 620px){.fl-root .pens-toggle {
@@ -55,18 +55,18 @@
 .fl-root .pens-undergruppe + .pens-undergruppe { margin-top: 10px; }
 .fl-root .pens-undertittel { font-size: 0.95rem; color: var(--muted); margin: 8px 0 4px; }
 .fl-root .pens-kort { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 10px; margin: 10px 0; }
-.fl-root .pens-kort-hode { margin: 0; padding: 9px 12px; border: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; display: flex; align-items: flex-start; gap: 8px; border-bottom: 1px dashed var(--line); }
-.fl-root .pens-kode { font-weight: 800; color: var(--c); white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 2.6em; }
-.fl-root .pens-prio { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1.5px solid var(--fg); font-weight: 900; font-size: 0.8rem; line-height: 1; margin-top: 2px; }
+.fl-root .pens-kort-hode { margin: 0; padding: 9px 12px; border: 0; font-size: 1rem; font-weight: var(--weight-semibold); line-height: 1.4; display: flex; align-items: flex-start; gap: 8px; border-bottom: 1px dashed var(--line); }
+.fl-root .pens-kode { font-weight: var(--weight-semibold); color: var(--c); white-space: nowrap; font-variant-numeric: tabular-nums; min-width: 2.6em; }
+.fl-root .pens-prio { display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; border-radius: 50%; border: 1.5px solid var(--fg); font-weight: var(--weight-semibold); font-size: 0.8rem; line-height: 1; margin-top: 2px; }
 .fl-root .pens-ordlyd { flex: 1 1 auto; min-width: 0; }
 .fl-root .pens-kort-innhold { padding: 8px 12px 12px 12px; }
 .fl-root .pens-merk { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
-.fl-root .pens-etikett { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 2px; }
+.fl-root .pens-etikett { font-size: 0.75rem; font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 2px; }
 .fl-root .pens-forklaring { margin: 0 0 10px; padding-left: 10px; border-left: 2px solid var(--line); }
 .fl-root .pens-forklaring p { margin: 0; line-height: 1.55; }
 .fl-root .pens-figur { margin: 10px 0; }
 .fl-root .pens-figur-boks { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; padding: 8px; background: var(--bg); }
-.fl-root .pens-tema-lenke { display: inline-block; margin-top: 4px; font-weight: 700; font-size: 0.9rem; color: var(--c); text-decoration: none; }
+.fl-root .pens-tema-lenke { display: inline-block; margin-top: 4px; font-weight: var(--weight-semibold); font-size: 0.9rem; color: var(--c); text-decoration: none; }
 .fl-root .pens-tema-lenke:hover { text-decoration: underline; }
 .fl-root .pens-stotte-hode { margin: 14px 0 4px; }
 /* TDT4160-tillegg: hurtigmeny, læringsmål med lenker, begrepsliste, formler, eksempler og adressedeling. */
@@ -79,16 +79,16 @@
 .fl-root .pens-mal { margin: 0 0 8px; font-size: 1rem; line-height: 1.5; }
 .fl-root .pens-mal-liste { list-style: none; margin: 4px 0 10px; padding: 0; display: grid; gap: 6px; }
 .fl-root .pens-mal-liste li { display: grid; grid-template-columns: 3.4em 1fr; gap: 0 8px; padding: 6px 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); }
-.fl-root .pens-mal-kode { font-weight: 800; color: var(--c); font-variant-numeric: tabular-nums; }
+.fl-root .pens-mal-kode { font-weight: var(--weight-semibold); color: var(--c); font-variant-numeric: tabular-nums; }
 .fl-root .pens-mal-lenker { grid-column: 2; display: flex; flex-wrap: wrap; gap: 2px 12px; margin-top: 2px; font-size: 0.85rem; }
-.fl-root .pens-mal-lenker a { color: var(--c); font-weight: 700; text-decoration: none; }
+.fl-root .pens-mal-lenker a { color: var(--c); font-weight: var(--weight-semibold); text-decoration: none; }
 .fl-root .pens-mal-lenker a:hover { text-decoration: underline; }
 .fl-root .pens-delvis { grid-column: 2; color: var(--muted); font-size: 0.85rem; }
 .fl-root .pens-figurer { display: grid; gap: 4px; margin: 6px 0 12px; }
 .fl-root .pens-figurer .t4160-figur-wrap { margin: 6px 0; }
 .fl-root .pens-begreper { display: grid; gap: 6px; margin: 6px 0 12px; }
 .fl-root .pens-begreper > div { display: grid; grid-template-columns: minmax(150px, 230px) 1fr; gap: 4px 12px; }
-.fl-root .pens-begreper dt { font-weight: 700; }
+.fl-root .pens-begreper dt { font-weight: var(--weight-semibold); }
 .fl-root .pens-begreper dd { margin: 0; line-height: 1.5; }
 .fl-root .pens-formler { margin: 8px 0 12px; }
 .fl-root .pens-formel-tekst { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.95rem; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); }
@@ -119,11 +119,11 @@
 .fl-root .pens-svar p { margin: 2px 0 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .fl-root .pens-adresse { margin: 8px 0 12px; overflow-x: auto; }
 .fl-root .pens-adresse-rad { display: flex; gap: 4px; align-items: stretch; min-width: 560px; }
-.fl-root .pens-adresse-hex { flex: 0 0 110px; display: flex; align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+.fl-root .pens-adresse-hex { flex: 0 0 110px; display: flex; align-items: center; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: var(--weight-semibold); }
 .fl-root .pens-adresse-felt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 4px; border: 1px solid; border-radius: 8px; min-width: 0; }
 .fl-root .pens-adresse-felt span { font-size: 0.8rem; }
 .fl-root .pens-adresse-verdier { margin-top: 6px; }
 .fl-root .pens-adresse-verdi { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
-.fl-root .pens-adresse-verdi code { font-weight: 700; }
+.fl-root .pens-adresse-verdi code { font-weight: var(--weight-semibold); }
 .fl-root .pens-adresse-verdi span { color: var(--muted); font-size: 0.8rem; text-align: center; }
 .fl-root .pens-eks-tom { color: var(--muted); }

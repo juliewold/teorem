@@ -225,7 +225,7 @@ function Stav({ n, i = null, rest = null, t = null, best = null, rv = null, y = 
   const cB = i !== null ? LCOL[rest] : null;
   return (
     <g>
-      <text x={x0} y={y - 40} style={{ fontSize: 16, fontWeight: 900, fill: FG }}>Staven: {n} cm</text>
+      <text x={x0} y={y - 40} style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Staven: {n} cm</text>
       {cells.map(k => {
         const col = i === null ? FG : k < i ? cA : cB;
         return (
@@ -233,12 +233,12 @@ function Stav({ n, i = null, rest = null, t = null, best = null, rv = null, y = 
         );
       })}
       {i !== null && i < n && <line x1={cutX} y1={y - 12} x2={cutX} y2={y + 56} style={{ stroke: FG, strokeWidth: 3, strokeDasharray: "6 4" }} />}
-      {i !== null && <text x={x0 + (i * w) / 2} y={y - 12} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: cA }}>{i} cm</text>}
-      {i !== null && rest > 0 && <text x={x0 + i * w + 8} y={y - 12} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: cB }}>{rest} cm igjen</text>}
-      {labels && i !== null && <text x={x0 + i * w - 4} y={y + 72} textAnchor="end" style={{ fontSize: 15, fontWeight: 900, fill: cA }}>p[{i}] = {P[i]} kr</text>}
-      {labels && i !== null && rv !== null && rest > 0 && <text x={x0 + i * w + 4} y={y + 72} textAnchor="start" style={{ fontSize: 15, fontWeight: 900, fill: cB }}>r[{rest}] = {rv} kr</text>}
-      {t !== null && i !== null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 900, fill: VCOL6.t }}>t = {t}</text>}
-      {best !== null && i === null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 900, fill: VCOL6.r }}>beste: {best} cm</text>}
+      {i !== null && <text x={x0 + (i * w) / 2} y={y - 12} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: cA }}>{i} cm</text>}
+      {i !== null && rest > 0 && <text x={x0 + i * w + 8} y={y - 12} textAnchor="start" style={{ fontSize: 15, fontWeight: 600, fill: cB }}>{rest} cm igjen</text>}
+      {labels && i !== null && <text x={x0 + i * w - 4} y={y + 72} textAnchor="end" style={{ fontSize: 15, fontWeight: 600, fill: cA }}>p[{i}] = {P[i]} kr</text>}
+      {labels && i !== null && rv !== null && rest > 0 && <text x={x0 + i * w + 4} y={y + 72} textAnchor="start" style={{ fontSize: 15, fontWeight: 600, fill: cB }}>r[{rest}] = {rv} kr</text>}
+      {t !== null && i !== null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 600, fill: VCOL6.t }}>t = {t}</text>}
+      {best !== null && i === null && <text x={x0 + n * w + 14} y={y + 26} style={{ fontSize: 16, fontWeight: 600, fill: VCOL6.r }}>beste: {best} cm</text>}
     </g>
   );
 }
@@ -267,21 +267,21 @@ function TreFig({ st }) {
         return (
           <g key={nd.id} style={{ opacity: off ? 0.35 : 1 }}>
             <circle cx={nd.x} cy={nd.y} r={RR} style={{ fill: isAct ? tint(VCOL6.j, 24) : hit ? "transparent" : SURF, stroke: col, strokeWidth: isAct || hit ? 3.2 : 2, strokeDasharray: hit || off ? "4 3" : undefined }} />
-            <text x={nd.x} y={nd.y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: col }}>{nd.n}</text>
-            {v !== undefined && <text x={nd.x + RR + 3} y={nd.y + 5} style={{ fontSize: 13, fontWeight: 900, fill: LCOL[nd.n] }}>{v}</text>}
-            {hit && <text x={nd.x} y={nd.y + RR + 13} textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: VCOL6.b }}>slå opp</text>}
+            <text x={nd.x} y={nd.y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: col }}>{nd.n}</text>
+            {v !== undefined && <text x={nd.x + RR + 3} y={nd.y + 5} style={{ fontSize: 13, fontWeight: 600, fill: LCOL[nd.n] }}>{v}</text>}
+            {hit && <text x={nd.x} y={nd.y + RR + 13} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: VCOL6.b }}>slå opp</text>}
           </g>
         );
       })}
       {cache && (
         <g>
           <rect x={522} y={58} width={160} height={40 + Object.keys(cache).length * 30} rx={10} style={{ fill: SURF, stroke: VCOL6.key, strokeWidth: 2.4 }} />
-          <text x={602} y={82} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.key }}>cache</text>
+          <text x={602} y={82} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.key }}>cache</text>
           {Object.keys(cache).map(Number).sort((a, b) => a - b).map((k, idx) => (
             <g key={k}>
-              <text x={550} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: LCOL[k] }}>n={k}</text>
-              <text x={590} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: FG }}>→</text>
-              <text x={625} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: LCOL[k] }}>{cache[k]} kr</text>
+              <text x={550} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: LCOL[k] }}>n={k}</text>
+              <text x={590} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: FG }}>→</text>
+              <text x={625} y={118 + idx * 30} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[k] }}>{cache[k]} kr</text>
             </g>
           ))}
         </g>
@@ -356,8 +356,8 @@ function BuFig({ st }) {
   return (
     <svg viewBox="0 0 700 390" width="700" height="390" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tabellene r og s for bottom-up og utskrift">
       <LenMarkers id="bu-arr" />
-      <text x={78} y={rTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 900, fill: FG }}>r</text>
-      <text x={78} y={sTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 900, fill: FG }}>{isPrint ? "s" : "p"}</text>
+      <text x={78} y={rTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 600, fill: FG }}>r</text>
+      <text x={78} y={sTop + sz / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 600, fill: FG }}>{isPrint ? "s" : "p"}</text>
       {[0, 1, 2, 3, 4].map(k => {
         const v = st.r[k];
         const cur = st.cur === k && !isPrint;
@@ -367,9 +367,9 @@ function BuFig({ st }) {
         return (
           <g key={"r" + k}>
             <rect x={xOf(k)} y={rTop} width={sz} height={sz} rx={10} style={{ fill: cur ? tint(VCOL6.j, 24) : src ? tint(c, 24) : known ? SURF : "transparent", stroke: cur ? VCOL6.j : known || src ? c : "#94a3b8", strokeWidth: cur || src ? 3.4 : 2.2, strokeDasharray: known || cur || src ? undefined : "5 4" }} />
-            <text x={xOf(k) + sz / 2} y={rTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: cur ? VCOL6.j : known || src ? c : MUTED }}>{known ? v : (cur ? "?" : "")}</text>
+            <text x={xOf(k) + sz / 2} y={rTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: cur ? VCOL6.j : known || src ? c : MUTED }}>{known ? v : (cur ? "?" : "")}</text>
             <circle cx={xOf(k) + sz / 2} cy={rTop + sz + 20} r={12} style={{ fill: SURF, stroke: FG, strokeWidth: 2 }} />
-            <text x={xOf(k) + sz / 2} y={rTop + sz + 25} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: FG }}>{k}</text>
+            <text x={xOf(k) + sz / 2} y={rTop + sz + 25} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: FG }}>{k}</text>
           </g>
         );
       })}
@@ -381,7 +381,7 @@ function BuFig({ st }) {
         return (
           <g key={"s" + k}>
             <rect x={xOf(k)} y={sTop} width={sz} height={sz} rx={10} style={{ fill: cur ? tint(VCOL6.j, 24) : known ? tint(c, 22) : "transparent", stroke: cur ? VCOL6.j : c, strokeWidth: cur ? 3.4 : 2.2, strokeDasharray: known || cur ? undefined : "5 4" }} />
-            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: cur ? VCOL6.j : known ? c : MUTED }}>{known ? sv : ""}</text>
+            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: cur ? VCOL6.j : known ? c : MUTED }}>{known ? sv : ""}</text>
           </g>
         );
       })}
@@ -393,7 +393,7 @@ function BuFig({ st }) {
         return (
           <g key={"p" + k}>
             <rect x={xOf(k)} y={sTop} width={sz} height={sz} rx={10} style={{ fill: kandidat ? tint(c, 24) : known ? SURF : "transparent", stroke: known ? c : "#94a3b8", strokeWidth: kandidat ? 3.4 : 2.2, strokeDasharray: known ? undefined : "5 4" }} />
-            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 900, fill: known ? c : MUTED }}>{known ? P[k] : "–"}</text>
+            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: known ? c : MUTED }}>{known ? P[k] : "–"}</text>
           </g>
         );
       })}
@@ -401,28 +401,28 @@ function BuFig({ st }) {
         <path d={`M${xOf(st.src) + sz / 2},${rTop - 4} Q${(xOf(st.src) + xOf(st.cur)) / 2 + sz / 2},${rTop - 34} ${xOf(st.cur) + sz / 2},${rTop - 4}`} style={{ fill: "none", stroke: LCOL[st.cur - st.src], strokeWidth: 3 }} markerEnd={`url(#bu-arr-${st.cur - st.src})`} />
       )}
       {!isPrint && sa.n > 0 && <Stav n={sa.n} i={sa.i} rest={sa.rest} best={sa.best} rv={sa.rv} y={282} unit={Math.min(58, Math.floor(480 / sa.n))} x0={left} labels={false} />}
-      {isPrint && <text x={left} y={sTop + sz + 34} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>n = {st.n}</text>}
+      {isPrint && <text x={left} y={sTop + sz + 34} style={{ fontSize: 16, fontWeight: 600, fill: MUTED }}>n = {st.n}</text>}
       {cmp && cmp.kind === "cand" && (
         <g>
-          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.i] }}>{`p[${cmp.i}] = ${cmp.p} kr`}</text>
-          <text x={360} y={324} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.rest] }}>{`r[${cmp.rest}] = ${cmp.rv} kr`}</text>
-          <text x={360} y={348} style={{ fontSize: 18, fontWeight: 900, fill: VCOL6.t }}>{`t = ${cmp.p} + ${cmp.rv} = ${cmp.t} kr`}</text>
-          <text x={360} y={372} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>{`${cmp.t} > ${cmp.qFor === -Infinity ? "−∞" : cmp.qFor}? ${cmp.ja ? `ja, q blir ${cmp.t}` : `nei, q er fortsatt ${cmp.qFor}`}`}</text>
+          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 600, fill: LCOL[cmp.i] }}>{`p[${cmp.i}] = ${cmp.p} kr`}</text>
+          <text x={360} y={324} style={{ fontSize: 18, fontWeight: 600, fill: LCOL[cmp.rest] }}>{`r[${cmp.rest}] = ${cmp.rv} kr`}</text>
+          <text x={360} y={348} style={{ fontSize: 18, fontWeight: 600, fill: VCOL6.t }}>{`t = ${cmp.p} + ${cmp.rv} = ${cmp.t} kr`}</text>
+          <text x={360} y={372} style={{ fontSize: 18, fontWeight: 600, fill: FG }}>{`${cmp.t} > ${cmp.qFor === -Infinity ? "−∞" : cmp.qFor}? ${cmp.ja ? `ja, q blir ${cmp.t}` : `nei, q er fortsatt ${cmp.qFor}`}`}</text>
         </g>
       )}
       {cmp && cmp.kind === "store" && (
         <g>
-          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.j] }}>{`r[${cmp.j}] = ${cmp.q} kr`}</text>
-          <text x={360} y={324} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{`Første bit i beste løsning: ${cmp.arg} cm`}</text>
+          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 600, fill: LCOL[cmp.j] }}>{`r[${cmp.j}] = ${cmp.q} kr`}</text>
+          <text x={360} y={324} style={{ fontSize: 16, fontWeight: 600, fill: MUTED }}>{`Første bit i beste løsning: ${cmp.arg} cm`}</text>
         </g>
       )}
       {cmp && cmp.kind === "ret" && (
-        <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: LCOL[cmp.n] }}>{`Svar: r[${cmp.n}] = ${cmp.q} kr`}</text>
+        <text x={360} y={300} style={{ fontSize: 18, fontWeight: 600, fill: LCOL[cmp.n] }}>{`Svar: r[${cmp.n}] = ${cmp.q} kr`}</text>
       )}
       {isPrint && (
         <g>
-          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 900, fill: FG }}>{st.bits.length ? `Utskrift: ${st.bits.map(b => `${b} cm`).join(" + ")}` : "Utskrift: –"}</text>
-          <text x={360} y={324} style={{ fontSize: 16, fontWeight: 800, fill: MUTED }}>{st.bits.length ? `Til sammen ${st.bits.reduce((a, b) => a + P[b], 0)} kr` : ""}</text>
+          <text x={360} y={300} style={{ fontSize: 18, fontWeight: 600, fill: FG }}>{st.bits.length ? `Utskrift: ${st.bits.map(b => `${b} cm`).join(" + ")}` : "Utskrift: –"}</text>
+          <text x={360} y={324} style={{ fontSize: 16, fontWeight: 600, fill: MUTED }}>{st.bits.length ? `Til sammen ${st.bits.reduce((a, b) => a + P[b], 0)} kr` : ""}</text>
         </g>
       )}
     </svg>
@@ -435,7 +435,7 @@ function RecMemoSim({ example }: { example?: "rec" | "memo" } = {}) {
   const mode = example ?? selected;
   const steps = mode === "rec" ? REC_STEG : MEMO_STEG;
   const code = mode === "rec" ? REC_CODE : MEMO_CODE;
-  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 800 : 600 });
+  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 400, borderColor: on ? "var(--fg)" : undefined });
   return (
     <div>
       {!example && (
@@ -497,7 +497,7 @@ function MiniTre({ inkl, w = 360, h = 230, stiplet = new Set(), aria }) {
         return (
           <g key={"n" + id}>
             <circle cx={pos[id].x} cy={pos[id].y} r={13} style={{ fill: stiplet.has(id) ? "transparent" : SURF, stroke: c, strokeWidth: 2.2, strokeDasharray: stiplet.has(id) ? "4 3" : undefined }} />
-            <text x={pos[id].x} y={pos[id].y + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: c }}>{TREE[id].n}</text>
+            <text x={pos[id].x} y={pos[id].y + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: c }}>{TREE[id].n}</text>
           </g>
         );
       })}

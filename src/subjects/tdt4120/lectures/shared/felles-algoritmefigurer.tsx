@@ -101,7 +101,7 @@ export function NestedGrid({ g }: { g: GridState }) {
                 : { border: "2px dashed var(--muted)", background: "transparent", color: "var(--muted)" };
               return (
                 <td key={c} style={{ textAlign: "center" }}>
-                  <span style={{ display: "inline-block", minWidth: 40, padding: "4px 6px", borderRadius: 8, boxSizing: "border-box", fontWeight: 800, ...style }}>
+                  <span style={{ display: "inline-block", minWidth: 40, padding: "4px 6px", borderRadius: 8, boxSizing: "border-box", fontWeight: 600, ...style }}>
                     {v ? v : "·"}
                   </span>
                 </td>
@@ -111,9 +111,9 @@ export function NestedGrid({ g }: { g: GridState }) {
         })}</tbody>
       </table>
       <div style={{ marginTop: 6 }}>
-        <span className="c-blue" style={{ fontWeight: 800 }}>i = {cur ? cur[0] : 0}</span>{" "}
-        <span className="c-orange" style={{ fontWeight: 800 }}>j = {cur ? cur[1] : 0}</span>{" "}
-        <span className="c-mcol" style={{ fontWeight: 800 }}>m = {g.m}</span>
+        <span className="c-blue" style={{ fontWeight: 600 }}>i = {cur ? cur[0] : 0}</span>{" "}
+        <span className="c-orange" style={{ fontWeight: 600 }}>j = {cur ? cur[1] : 0}</span>{" "}
+        <span className="c-mcol" style={{ fontWeight: 600 }}>m = {g.m}</span>
       </div>
     </div>
   );

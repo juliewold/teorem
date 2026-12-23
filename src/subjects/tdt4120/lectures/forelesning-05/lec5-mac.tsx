@@ -23,17 +23,17 @@ export function Mac5({ lines, active: activeIn, next: nextIn, title = "Pseudokod
         <span style={dot("#ff5f57")} aria-hidden="true" />
         <span style={dot("#febc2e")} aria-hidden="true" />
         <span style={dot("#28c840")} aria-hidden="true" />
-        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
+        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 600, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
       </div>
       <div style={{ padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: codeFont }}>
         {lines.map((l, k) => {
-          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 800, color: "var(--muted)" }}>{l.t}</div>;
+          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 600, color: "var(--muted)" }}>{l.t}</div>;
           const on = active.includes(String(l.n));
           const nx = next.find(x => String(x.n) === String(l.n));
           const bg = on ? "rgba(250, 204, 21, 0.22)" : nx ? (nx.c === "ja" ? "rgba(34, 197, 94, 0.18)" : "rgba(248, 113, 113, 0.18)") : "transparent";
           const edge = on ? "#facc15" : nx ? (nx.c === "ja" ? "#22c55e" : "#f87171") : "transparent";
           return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight }}>
+            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 600 : 400, lineHeight }}>
               <div style={{ display: "flex", alignItems: "flex-start" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: on ? "#c9cfdd" : "var(--muted)", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
                 <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorCode(l.t, varColors)}</span>

@@ -136,7 +136,7 @@ function BisectFig({ st, cur, A, rounds }) {
   return (
     <div ref={wrap} style={{ width: "100%" }}>
     <div style={{ position: "relative", width: W, height: H, margin: "6px 0", zoom: S }} aria-label="Søkeintervallet i tabellen A, én rad per runde">
-      {A.map((_, k) => <div key={"ix" + k} style={{ position: "absolute", left: boxX(k), width: 52, top: 0, textAlign: "center", fontSize: 16, fontWeight: 800, color: "var(--muted)", borderRadius: 999, border: "2px solid var(--muted)", lineHeight: "20px", height: 20, boxSizing: "border-box" }}>{k + 1}</div>)}
+      {A.map((_, k) => <div key={"ix" + k} style={{ position: "absolute", left: boxX(k), width: 52, top: 0, textAlign: "center", fontSize: 16, fontWeight: 600, color: "var(--muted)", borderRadius: 999, border: "2px solid var(--muted)", lineHeight: "20px", height: 20, boxSizing: "border-box" }}>{k + 1}</div>)}
       {rounds.map((R, m) => {
         const vis = m < started;
         const top = BS_TOP + m * BS_RH;
@@ -154,7 +154,7 @@ function BisectFig({ st, cur, A, rounds }) {
               const col = isF ? BOX_GREEN : isC ? BOX_ORANGE : "var(--fg)";
               const bg = isF ? BOX_GREEN_BG : isC ? BOX_ORANGE_BG : "var(--surface)";
               return (
-                <div key={"bx" + k} data-box="1" style={{ position: "absolute", left: boxX(k), top, width: 52, height: 52, boxSizing: "border-box", border: "2px solid " + col, borderRadius: 8, background: bg, color: col, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 20, opacity: !vis ? 0 : inR ? 1 : 0.3 }}>{val}</div>
+                <div key={"bx" + k} data-box="1" style={{ position: "absolute", left: boxX(k), top, width: 52, height: 52, boxSizing: "border-box", border: "2px solid " + col, borderRadius: 8, background: bg, color: col, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 20, opacity: !vis ? 0 : inR ? 1 : 0.3 }}>{val}</div>
               );
             })}
             {A.map((_, k) => {
@@ -165,7 +165,7 @@ function BisectFig({ st, cur, A, rounds }) {
               if (idx === R.r) names.push(["r", VAR3.r]);
               if (!vis || !names.length) return null;
               return (
-                <div key={"tg" + k} style={{ position: "absolute", left: boxX(k), width: 52, top: top + 58, textAlign: "center", fontSize: 17, fontWeight: 900, lineHeight: 1 }}>
+                <div key={"tg" + k} style={{ position: "absolute", left: boxX(k), width: 52, top: top + 58, textAlign: "center", fontSize: 17, fontWeight: 600, lineHeight: 1 }}>
                   {names.map(([nm, col], j) => <span key={j} style={{ color: col, marginLeft: j ? 3 : 0 }}>{nm}</span>)}
                 </div>
               );
@@ -387,7 +387,7 @@ function MsFigure({ st }) {
   const nodes = st.nodes || {}, edges = st.edges || [];
   const H = MS_WS + 100;
   const cellX = (node, idx) => node.cx + (idx - (node.len - 1) / 2) * MS_SP;
-  const boxStyle = s => Object.assign({ position: "absolute", width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16 }, MS_STYLE[s] || MS_STYLE.b);
+  const boxStyle = s => Object.assign({ position: "absolute", width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 16 }, MS_STYLE[s] || MS_STYLE.b);
   const act = st.act ? nodes[st.act] : null;
   const pq = (st.vars || []).reduce((o, [name, v, col]) => (["p", "q", "r"].includes(name) ? Object.assign(o, { [name]: { v, col } }) : o), {});
   const wsX = (side, idx) => (side === "L" ? 10 : 230) + idx * 40;
@@ -434,7 +434,7 @@ function MsFigure({ st }) {
                 const x = cellX(node, ci);
                 return (
                   <React.Fragment key={ci}>
-                    {node.cells.length > 0 && <div style={{ position: "absolute", left: x - 20, width: 40, top: top - 14, textAlign: "center", fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{node.start + ci}</div>}
+                    {node.cells.length > 0 && <div style={{ position: "absolute", left: x - 20, width: 40, top: top - 14, textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>{node.start + ci}</div>}
                     <div style={Object.assign(boxStyle(cl.st), { left: x - 20, top })}>{cl.v === null ? "" : cl.v}</div>
                   </React.Fragment>
                 );
@@ -449,7 +449,7 @@ function MsFigure({ st }) {
                   (byIdx[idx] = byIdx[idx] || []).push([nm, pq[nm].col]);
                 });
                 return Object.keys(byIdx).map(ix => (
-                  <div key={"pq" + ix} style={{ position: "absolute", left: cellX(node, Number(ix)) - 20, width: 40, top: msRowTop(node.row) + 60, textAlign: "center", fontSize: 14, fontWeight: 900, lineHeight: 1 }}>
+                  <div key={"pq" + ix} style={{ position: "absolute", left: cellX(node, Number(ix)) - 20, width: 40, top: msRowTop(node.row) + 60, textAlign: "center", fontSize: 14, fontWeight: 600, lineHeight: 1 }}>
                     {byIdx[ix].map(([nm, col], k) => <span key={k} style={{ color: col, marginLeft: k ? 2 : 0 }}>{nm}</span>)}
                   </div>
                 ));
@@ -457,7 +457,7 @@ function MsFigure({ st }) {
               {st.kt && st.kt.node === node.id && (
                 <React.Fragment>
                   <div style={{ position: "absolute", left: cellX(node, st.kt.idx) - 24, top: top - 4, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + VAR3.k, borderRadius: 10 }} />
-                  <div style={{ position: "absolute", left: cellX(node, st.kt.idx) - 20, width: 40, top: msRowTop(node.row) + 78, textAlign: "center", fontSize: 14, fontWeight: 900, color: VAR3.k, lineHeight: 1 }}>k</div>
+                  <div style={{ position: "absolute", left: cellX(node, st.kt.idx) - 20, width: 40, top: msRowTop(node.row) + 78, textAlign: "center", fontSize: 14, fontWeight: 600, color: VAR3.k, lineHeight: 1 }}>k</div>
                 </React.Fragment>
               )}
             </React.Fragment>
@@ -470,13 +470,13 @@ function MsFigure({ st }) {
           const len = w.cells.length;
           return (
             <React.Fragment key={side}>
-              <div style={{ position: "absolute", left: x0 - 34, top: MS_WS + 22, fontSize: 18, fontWeight: 900, color: col }}>{side}</div>
+              <div style={{ position: "absolute", left: x0 - 34, top: MS_WS + 22, fontSize: 18, fontWeight: 600, color: col }}>{side}</div>
               {w.cells.map((cl, t) => {
                 const isCmp = st.ws.cmp && w.ptr === t;
                 const sty = isCmp ? (side === "L" ? MS_STYLE.i : MS_STYLE.j) : MS_STYLE.b;
                 return (
                   <React.Fragment key={t}>
-                    <div style={{ position: "absolute", left: x0 + t * 40, width: 40, top: MS_WS - 2, textAlign: "center", fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{t + 1}</div>
+                    <div style={{ position: "absolute", left: x0 + t * 40, width: 40, top: MS_WS - 2, textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>{t + 1}</div>
                     <div style={Object.assign({}, boxStyle("b"), sty, { left: x0 + t * 40, top: MS_WS + 14 })}>{cl.v}</div>
                   </React.Fragment>
                 );
@@ -489,7 +489,7 @@ function MsFigure({ st }) {
               {w.ptr <= len && (
                 <React.Fragment>
                   <div style={{ position: "absolute", left: x0 + w.ptr * 40 - 4, top: MS_WS + 10, width: 48, height: 48, boxSizing: "border-box", border: "2px dashed " + ptrCol, borderRadius: 10 }} />
-                  <div style={{ position: "absolute", left: x0 + w.ptr * 40, width: 40, top: MS_WS + 64, textAlign: "center", fontSize: 14, fontWeight: 900, color: ptrCol, lineHeight: 1 }}>{side === "L" ? "i" : "j"}</div>
+                  <div style={{ position: "absolute", left: x0 + w.ptr * 40, width: 40, top: MS_WS + 64, textAlign: "center", fontSize: 14, fontWeight: 600, color: ptrCol, lineHeight: 1 }}>{side === "L" ? "i" : "j"}</div>
                 </React.Fragment>
               )}
             </React.Fragment>

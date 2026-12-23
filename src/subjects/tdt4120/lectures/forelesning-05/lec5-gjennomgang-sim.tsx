@@ -78,7 +78,7 @@ function TreeFig({ st }) {
       <svg width={700} height={280} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{edges}</svg>
       {nodes}
       {marks}
-      <div style={{ position: "absolute", left: 0, top: 254, width: 700, fontSize: 16, fontWeight: 800, color: "var(--fg)" }}>
+      <div style={{ position: "absolute", left: 0, top: 254, width: 700, fontSize: 16, fontWeight: 600, color: "var(--fg)" }}>
         {f.label || ""}
       </div>
     </div>
@@ -173,7 +173,7 @@ export function SimTreeSucc({ example }: { example?: "min" | "suc" } = {}) {
   const [selected, setV] = React.useState("min");
   const v = example ?? selected;
   const cur = MS_VARIANTS.find(x => x.id === v) || MS_VARIANTS[0];
-  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 800 : 600, borderColor: on ? "var(--fg)" : undefined });
+  const btn = (on) => ({ minHeight: 32, padding: "4px 10px", fontSize: 14, fontWeight: on ? 600 : 400, borderColor: on ? "var(--fg)" : undefined });
   return (
     <div>
       {!example && (

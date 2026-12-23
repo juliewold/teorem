@@ -88,7 +88,7 @@ function autoPlain10(s, pal, pfx) {
   RE10.lastIndex = 0;
   while ((m = RE10.exec(s))) {
     if (m.index > last) out.push(s.slice(last, m.index));
-    out.push(<span key={pfx + "a" + k++} style={{ color: colOf10(m[1], pal), fontWeight: 800 }}>{m[1]}</span>);
+    out.push(<span key={pfx + "a" + k++} style={{ color: colOf10(m[1], pal), fontWeight: 600 }}>{m[1]}</span>);
     last = m.index + m[1].length;
   }
   if (last < s.length) out.push(s.slice(last));
@@ -102,12 +102,12 @@ export function lt10(s, pal = VCOL10) {
   while ((m = MARK10.exec(s))) {
     if (m.index > last) out.push(...autoPlain10(s.slice(last, m.index), pal, "p" + k));
     if (m[1] !== undefined) {
-      out.push(<span key={"c" + k} style={{ color: colOf10(m[1], pal), fontWeight: 800 }}>{m[2]}</span>);
+      out.push(<span key={"c" + k} style={{ color: colOf10(m[1], pal), fontWeight: 600 }}>{m[2]}</span>);
     } else if (m[3] === "t") {
-      out.push(<span key={"c" + k} data-chip="t" style={{ display: "inline-block", padding: "0 5px", margin: "0 2px", borderRadius: 6, border: "1px solid #78716c", background: "#ffffff", color: "#1c1917", fontWeight: 800 }}>{m[4]}</span>);
+      out.push(<span key={"c" + k} data-chip="t" style={{ display: "inline-block", padding: "0 5px", margin: "0 2px", borderRadius: 6, border: "1px solid #78716c", background: "#ffffff", color: "#1c1917", fontWeight: 600 }}>{m[4]}</span>);
     } else {
       const col = colOf10(m[3], pal);
-      out.push(<span key={"c" + k} data-chip={m[3]} style={{ display: "inline-block", padding: "0 5px", margin: "0 2px", borderRadius: 6, border: "2px solid " + col, background: "#ffffff", color: col, fontWeight: 800 }}>{m[4]}</span>);
+      out.push(<span key={"c" + k} data-chip={m[3]} style={{ display: "inline-block", padding: "0 5px", margin: "0 2px", borderRadius: 6, border: "2px solid " + col, background: "#ffffff", color: col, fontWeight: 600 }}>{m[4]}</span>);
     }
     k++;
     last = m.index + m[0].length;
@@ -145,12 +145,12 @@ export function VarsPanel10({ vars }) {
         const col = VCOL10[varKey(name)] || "var(--fg)";
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: col }}>{name}</span>
+            <span style={{ fontWeight: 600, fontSize: 15, color: col }}>{name}</span>
             <span style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: 34, minHeight: 30, maxWidth: "100%", padding: "3px 8px", lineHeight: 1.35, textAlign: "center",
               borderRadius: 8, border: "2px solid " + col, color: col,
-              background: "var(--surface)", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", whiteSpace: "normal"
+              background: "var(--surface)", fontWeight: 600, fontSize: 15, fontVariantNumeric: "tabular-nums", whiteSpace: "normal"
             }}>{val === null || val === undefined ? "–" : String(val)}</span>
           </span>
         );
@@ -164,7 +164,7 @@ export function VarsPanel10({ vars }) {
 export function YellowBox10({ eq, txt, minH = 96, extra = null, final = false }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{final && <span style={{ color: YBOX10.ok, fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt10(eq, YBOX10)}</div>}
+      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: YBOX10.ok, fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt10(eq, YBOX10)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt10(txt, YBOX10)}</div>}
       {extra}
     </div>

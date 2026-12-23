@@ -84,7 +84,7 @@ export function PracticeResultView({
           : "Se gjennom forklaringene under og prøv gjerne en ny økt.";
 
   return (
-    <main className="practice-page site-container">
+    <main className="practice-page page-container">
       {saveStatus}
 
       <section className="result-section">

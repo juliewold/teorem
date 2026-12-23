@@ -57,6 +57,20 @@
   --text-20: 1.25rem;
   --text-24: 1.5rem;
   --text-32: 2rem;
+  /* The page title. Smaller on phones. */
+  --text-title: var(--text-32);
+
+  /* Inter is hosted by us (src/styles/fonts.css). Code and mathematics keep their own fonts. */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Letter spacing of large headings. Inter already tightens large text, so these stay small. */
+  --tracking-heading: -0.01em;
+  --tracking-display: -0.015em;
+
+  /* Weights: running text, controls and labels, headings and emphasis. */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
 
   /* Spacing between and inside elements, named by size. 2, 6, 10 and 14 are half steps for small parts. */
   --space-2: 2px;
@@ -131,4 +145,6 @@
   --theme-success-text: var(--app-success-text);
   --theme-warning-surface: var(--app-warning-surface);
   --theme-warning-text: var(--app-warning-text);
+}
+@media (max-width: 600px){:root { --text-title: 1.75rem; }
 }

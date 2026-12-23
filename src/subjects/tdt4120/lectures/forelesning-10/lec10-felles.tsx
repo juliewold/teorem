@@ -46,7 +46,7 @@ export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, li
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
       </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
+      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
       <div className="sim10-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
           <div className="sim10-figure-values">

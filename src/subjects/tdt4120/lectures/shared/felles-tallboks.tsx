@@ -39,7 +39,7 @@ export function ValueBox({ role = "neutral", shape = "square", size = 44, dashed
     background: dashed ? "transparent" : r.bg,
     color: dashed ? "var(--muted)" : r.fg,
     fontSize: isIndex ? Math.round(font * 0.9) : font,
-    fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums",
+    fontWeight: 600, lineHeight: 1, fontVariantNumeric: "tabular-nums",
     transition: "left .45s ease, background .2s, border-color .2s, color .2s",
     verticalAlign: inline ? "middle" : undefined,
     margin: inline ? "0 2px" : undefined
@@ -51,7 +51,7 @@ export function ValueBox({ role = "neutral", shape = "square", size = 44, dashed
 export function IndexLabel({ role = "i", label, value, size = 30 }: { role?: string; label: React.ReactNode; value: React.ReactNode; size?: number }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 4, verticalAlign: "middle" }}>
-      <span style={{ fontWeight: 800, color: TB_ROLE[role].fg, fontSize: Math.round(size * 0.5) }}>{label}</span>
+      <span style={{ fontWeight: 600, color: TB_ROLE[role].fg, fontSize: Math.round(size * 0.5) }}>{label}</span>
       <ValueBox role={role} shape="index" size={size}>{value}</ValueBox>
     </span>
   );

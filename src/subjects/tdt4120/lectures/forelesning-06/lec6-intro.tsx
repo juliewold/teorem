@@ -51,7 +51,7 @@ function Vei({ moves, x0, base, sw = 28, sh = 20, lastColor = null, label = "" }
         const [x, y] = posXY(x0, sw, base, sh, k + 1);
         return <circle key={k} cx={x} cy={y - 12} r={7} style={{ fill: SURF, stroke: FG, strokeWidth: 1.4 }} />;
       })}
-      {label && <text x={x0 + (n * sw) / 2} y={base + 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{label}</text>}
+      {label && <text x={x0 + (n * sw) / 2} y={base + 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{label}</text>}
     </g>
   );
 }
@@ -72,7 +72,7 @@ export function TrappMaater() {
       items.push(<Vei key={g.t + "-" + w.join("")} moves={w} x0={x + 16} base={170} sw={28} sh={20} label={w.join(" + ")} />);
       x += n * 28 + 34;
     });
-    items.push(<text key={"t" + g.t} x={startX} y={28} textAnchor="start" style={{ fontSize: 17, fontWeight: 800, fill: TRIN[g.t] }}>trinn {g.t}: {g.txt}</text>);
+    items.push(<text key={"t" + g.t} x={startX} y={28} textAnchor="start" style={{ fontSize: 17, fontWeight: 600, fill: TRIN[g.t] }}>trinn {g.t}: {g.txt}</text>);
     x = Math.max(x - 34, startX + 200);
     items.push(<line key={"s" + g.t} x1={startX} y1={44} x2={x - 14} y2={44} style={{ stroke: TRIN[g.t], strokeWidth: 3 }} />);
     x += 14;
@@ -106,9 +106,9 @@ export function TrappFire() {
   place(orange, VCOL6.j);
   const endOr = x - 24;
   items.unshift(
-    <text key="tb" x={(startBlue + endBlue) / 2} y={28} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.i }}>3 måter: siste steg er ett steg fra trinn 3</text>,
+    <text key="tb" x={(startBlue + endBlue) / 2} y={28} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: VCOL6.i }}>3 måter: siste steg er ett steg fra trinn 3</text>,
     <line key="lb" x1={startBlue} y1={42} x2={endBlue} y2={42} style={{ stroke: VCOL6.i, strokeWidth: 3 }} />,
-    <text key="to" x={(startOr + endOr) / 2} y={28} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.j }}>2 måter: siste steg er hopp fra trinn 2</text>,
+    <text key="to" x={(startOr + endOr) / 2} y={28} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: VCOL6.j }}>2 måter: siste steg er hopp fra trinn 2</text>,
     <line key="lo" x1={startOr} y1={42} x2={endOr} y2={42} style={{ stroke: VCOL6.j, strokeWidth: 3 }} />
   );
   return (
@@ -123,11 +123,11 @@ export function TrappFire() {
 export function SumFig() {
   const box = (label, val, col) => (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", minWidth: 112 }}>
-      <div style={{ fontSize: 15, fontWeight: 800, color: col }}>{label}</div>
-      <div style={{ border: "3px solid " + col, borderRadius: 10, padding: "6px 0", width: 96, textAlign: "center", fontSize: 26, fontWeight: 900, color: GREEN, background: SURF }}>{val}</div>
+      <div style={{ fontSize: 15, fontWeight: 600, color: col }}>{label}</div>
+      <div style={{ border: "3px solid " + col, borderRadius: 10, padding: "6px 0", width: 96, textAlign: "center", fontSize: 26, fontWeight: 600, color: GREEN, background: SURF }}>{val}</div>
     </div>
   );
-  const op = (t) => <div style={{ fontSize: 30, fontWeight: 900, color: FG, alignSelf: "center" }}>{t}</div>;
+  const op = (t) => <div style={{ fontSize: 30, fontWeight: 600, color: FG, alignSelf: "center" }}>{t}</div>;
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", justifyContent: "center", margin: "10px 0" }}>
       {box("f(3): trinn 3", 3, TRIN[3])}
@@ -144,11 +144,11 @@ export function DelSvarFig() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 12, alignItems: "stretch" }}>
       <div style={{ border: "3px solid " + TRIN[3], borderRadius: 12, padding: "10px 12px", background: SURF }}>
-        <div style={{ fontWeight: 900, color: TRIN[3], fontSize: 17 }}>Delproblem: trinn 3</div>
+        <div style={{ fontWeight: 600, color: TRIN[3], fontSize: 17 }}>Delproblem: trinn 3</div>
         <div style={{ fontSize: 16, marginTop: 4 }}>Spørsmålet vi løser nå: hvor mange måter finnes det å nå trinn 3?</div>
       </div>
       <div style={{ border: "3px solid " + GREEN, borderRadius: 12, padding: "10px 12px", background: SURF }}>
-        <div style={{ fontWeight: 900, color: GREEN, fontSize: 17 }}>Svar på delproblemet: 3</div>
+        <div style={{ fontWeight: 600, color: GREEN, fontSize: 17 }}>Svar på delproblemet: 3</div>
         <div style={{ fontSize: 16, marginTop: 4 }}>Det er ett tall. Vi lagrer det, så det kan brukes igjen når trinn 4 trenger det.</div>
       </div>
     </div>
@@ -229,12 +229,12 @@ export function FTre({ nodes, width = 460, height = 300, hitIds = [], dimIds = [
         return (
           <g key={nd.id}>
             <circle cx={nd.x} cy={nd.y} r={R} style={{ fill: hit ? "transparent" : SURF, stroke: col, strokeWidth: 3, strokeDasharray: hit || off ? "4 3" : undefined }} />
-            <text x={nd.x} y={nd.y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 900, fill: col }}>{nd.n}</text>
+            <text x={nd.x} y={nd.y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: col }}>{nd.n}</text>
             {showOrder && !off && <g>
               <circle cx={nd.x - R + 2} cy={nd.y - R + 2} r={9} style={{ fill: FG, stroke: SURF, strokeWidth: 1.4 }} />
-              <text x={nd.x - R + 2} y={nd.y - R + 6} textAnchor="middle" style={{ fontSize: 11, fontWeight: 800, fill: SURF }}>{nd.ord}</text>
+              <text x={nd.x - R + 2} y={nd.y - R + 6} textAnchor="middle" style={{ fontSize: 11, fontWeight: 600, fill: SURF }}>{nd.ord}</text>
             </g>}
-            {hit && <text x={nd.x} y={nd.y + R + 15} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: VCOL6.b }}>slå opp</text>}
+            {hit && <text x={nd.x} y={nd.y + R + 15} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: VCOL6.b }}>slå opp</text>}
           </g>
         );
       })}
@@ -270,8 +270,8 @@ export function LagringFig() {
     const txt = e.type === "call" ? `kall f(${e.n})` : e.type === "store" ? `lagre f(${e.n}) = ${e.v}` : `slå opp f(${e.n}) = ${e.v}`;
     return (
       <div key={k} style={{ border: "2px solid " + col, borderRadius: 10, padding: "6px 8px", minWidth: 0, background: e.type === "hit" ? "color-mix(in srgb, var(--v-ptr) 14%, transparent)" : SURF }}>
-        <div style={{ fontSize: 12, color: MUTED, fontWeight: 800 }}>{k + 1}.</div>
-        <div style={{ fontSize: 15, fontWeight: 900, color: col }}>{txt}</div>
+        <div style={{ fontSize: 12, color: MUTED, fontWeight: 600 }}>{k + 1}.</div>
+        <div style={{ fontSize: 15, fontWeight: 600, color: col }}>{txt}</div>
       </div>
     );
   });
@@ -283,9 +283,9 @@ export function LagringFig() {
         <b>Lageret til slutt:</b>
         {keys.map(k => (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
-            <span style={{ border: "2px solid " + VCOL6.key, borderRadius: 999, padding: "2px 9px", fontWeight: 900, color: VCOL6.key }}>{k}</span>
-            <span style={{ fontWeight: 900 }}>→</span>
-            <span style={{ border: "2px solid " + GREEN, borderRadius: 6, padding: "2px 8px", fontWeight: 900, color: GREEN }}>{cache[k]}</span>
+            <span style={{ border: "2px solid " + VCOL6.key, borderRadius: 999, padding: "2px 9px", fontWeight: 600, color: VCOL6.key }}>{k}</span>
+            <span style={{ fontWeight: 600 }}>→</span>
+            <span style={{ border: "2px solid " + GREEN, borderRadius: 6, padding: "2px 8px", fontWeight: 600, color: GREEN }}>{cache[k]}</span>
           </span>
         ))}
       </div>
@@ -302,11 +302,11 @@ export function RekursjonVsMemo() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start" }}>
       <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-        <div style={{ fontWeight: 900, fontSize: 17, marginBottom: 4 }}>Rekursjon: {nodes.length} kall</div>
+        <div style={{ fontWeight: 600, fontSize: 17, marginBottom: 4 }}>Rekursjon: {nodes.length} kall</div>
         <FTre nodes={nodes} width={460} height={300} showOrder />
       </div>
       <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-        <div style={{ fontWeight: 900, fontSize: 17, marginBottom: 4 }}>Memoisering: {computed} utregninger, {hits} oppslag</div>
+        <div style={{ fontWeight: 600, fontSize: 17, marginBottom: 4 }}>Memoisering: {computed} utregninger, {hits} oppslag</div>
         <FTre nodes={nodes} width={460} height={300} hitIds={hit} dimIds={skipped} showOrder={false} />
       </div>
     </div>
@@ -319,8 +319,8 @@ const TKEY = ["q", "p", "j", "i", "n"];
 function Panel({ tittel, undertittel, children }) {
   return (
     <div style={{ flex: "1 1 300px", minWidth: 0, border: "1px solid var(--line)", borderRadius: 12, padding: "10px 12px", background: SURF }}>
-      <div style={{ fontWeight: 900, fontSize: 17 }}>{tittel}</div>
-      <div style={{ fontSize: 15, color: MUTED, fontWeight: 700, marginBottom: 6 }}>{undertittel}</div>
+      <div style={{ fontWeight: 600, fontSize: 17 }}>{tittel}</div>
+      <div style={{ fontSize: 15, color: MUTED, fontWeight: 600, marginBottom: 6 }}>{undertittel}</div>
       {children}
     </div>
   );
@@ -374,12 +374,12 @@ export function DelGraf() {
         return (
           <g key={k}>
             <circle cx={x} cy={y} r={R} style={{ fill: SURF, stroke: col, strokeWidth: 3 }} />
-            <text x={x} y={y - 2} textAnchor="middle" style={{ fontSize: 17, fontWeight: 900, fill: col }}>{k}</text>
-            <text x={x} y={y + 17} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: GREEN }}>= {f[k]}</text>
+            <text x={x} y={y - 2} textAnchor="middle" style={{ fontSize: 17, fontWeight: 600, fill: col }}>{k}</text>
+            <text x={x} y={y + 17} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: GREEN }}>= {f[k]}</text>
           </g>
         );
       })}
-      <text x={280} y={322} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>Pilene peker på delproblemene svaret bruker.</text>
+      <text x={280} y={322} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: MUTED }}>Pilene peker på delproblemene svaret bruker.</text>
     </svg>
   );
 }
@@ -399,7 +399,7 @@ export function KortesteVei() {
             <g key={k}>
               <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: onPath ? VCOL6.j : "#94a3b8", strokeWidth: onPath ? 6 : 2.4 }} />
               <rect x={(x1 + x2) / 2 - 15} y={(y1 + y2) / 2 - 13} width={30} height={24} rx={6} style={{ fill: SURF, stroke: VCOL6.v, strokeWidth: 2 }} />
-              <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 + 4} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: VCOL6.v }}>{w}</text>
+              <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 + 4} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.v }}>{w}</text>
             </g>
           );
         })}
@@ -408,7 +408,7 @@ export function KortesteVei() {
           return (
             <g key={k}>
               <circle cx={x} cy={y} r={R} style={{ fill: SURF, stroke: FG, strokeWidth: 2.4 }} />
-              <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 900, fill: FG }}>{k}</text>
+              <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: FG }}>{k}</text>
             </g>
           );
         })}
@@ -436,7 +436,7 @@ export function Gjenkjenn() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8 }}>
         {q.map((t, k) => (
           <div key={k} style={{ border: "2px solid " + cols[k], borderRadius: 12, padding: "8px 10px", background: SURF }}>
-            <div style={{ fontWeight: 900, color: cols[k], fontSize: 18 }}>{k + 1}</div>
+            <div style={{ fontWeight: 600, color: cols[k], fontSize: 18 }}>{k + 1}</div>
             <div style={{ fontSize: 15, lineHeight: 1.4 }}>{t}</div>
           </div>
         ))}
@@ -455,18 +455,18 @@ export function RekursjonOgLager() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start" }}>
       <div style={{ flex: "1 1 320px", minWidth: 0 }}>
-        <div style={{ fontWeight: 900, fontSize: 16, marginBottom: 4 }}>Kalltreet med lagring</div>
+        <div style={{ fontWeight: 600, fontSize: 16, marginBottom: 4 }}>Kalltreet med lagring</div>
         <FTre nodes={nodes} width={460} height={300} hitIds={hit} dimIds={skipped} showOrder={false} />
       </div>
       <div style={{ flex: "1 1 200px", minWidth: 0 }}>
-        <div style={{ fontWeight: 900, fontSize: 16, marginBottom: 4 }}>Lagringstabellen</div>
+        <div style={{ fontWeight: 600, fontSize: 16, marginBottom: 4 }}>Lagringstabellen</div>
         <table className="tab" style={{ fontSize: 16 }}>
           <thead><tr><th>n</th><th>f(n)</th><th>lagret</th></tr></thead>
           <tbody>
             {rows.map(r => (
               <tr key={r.n}>
-                <td style={{ color: TRIN[r.n], fontWeight: 900 }}>{r.n}</td>
-                <td style={{ color: GREEN, fontWeight: 900 }}>{r.v}</td>
+                <td style={{ color: TRIN[r.n], fontWeight: 600 }}>{r.n}</td>
+                <td style={{ color: GREEN, fontWeight: 600 }}>{r.v}</td>
                 <td style={{ color: MUTED }}>{r.n < 2 ? "grunnlag" : `f(${r.n - 1}) + f(${r.n - 2})`}</td>
               </tr>
             ))}
@@ -484,8 +484,8 @@ export function RekursjonOgLager() {
 // ---------- Bottom-up regner ut hver verdi ----------
 // Hver linje er én utregning. Tallene som brukes, har samme farge som delproblemet de kommer fra.
 export function BottomUpRegning() {
-  const f = (n) => <span style={{ color: TRIN[n], fontWeight: 900 }}>f({n})</span>;
-  const val = (v) => <span style={{ color: GREEN, fontWeight: 900 }}>{v}</span>;
+  const f = (n) => <span style={{ color: TRIN[n], fontWeight: 600 }}>f({n})</span>;
+  const val = (v) => <span style={{ color: GREEN, fontWeight: 600 }}>{v}</span>;
   const line = (lhs, sym, num, res) => (
     <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 10, alignItems: "center", padding: "8px 10px", border: "2px solid var(--line)", borderRadius: 10, background: SURF, fontSize: 18 }}>
       <div>{lhs}</div>

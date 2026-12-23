@@ -74,7 +74,7 @@ export function ArrayView({ values, marks, sortedTo, arcs, startAt }: {
               <g key={k}>
                 <path d={"M" + x1 + " 40 Q " + mid + " 2 " + x2 + " 40"} fill="none" stroke={a.color} strokeWidth="3" markerEnd="" />
                 <circle cx={x2} cy="40" r="4" fill={a.color} />
-                {a.label && <text x={mid} y="12" textAnchor="middle" fill={a.color} style={{ fontWeight: 800, fontSize: 12 }}>{a.label}</text>}
+                {a.label && <text x={mid} y="12" textAnchor="middle" fill={a.color} style={{ fontWeight: 600, fontSize: 12 }}>{a.label}</text>}
               </g>
             );
           })}
@@ -103,7 +103,7 @@ export function Pseudo({ lines, active, title }: {
   const act = active || [];
   return (
     <div className="pseudo" role="region" aria-label="Pseudokode">
-      {title && <div style={{ fontWeight: 800, marginBottom: 4 }}>{title}</div>}
+      {title && <div style={{ fontWeight: 600, marginBottom: 4 }}>{title}</div>}
       {lines.map((ln, k) => (
         <span key={k} className={"ln" + (ln.n !== null && act.indexOf(ln.n) >= 0 ? " active" : "")}
           style={{ paddingLeft: 8 + (ln.d || 0) * 22 + "px" }}>
@@ -217,7 +217,7 @@ export function RuntimeDerivation({ title, code, cols, rows, sums, result, lineC
       <b>Slik finner du kjøretiden: {title}</b>
       <div className="pseudo" style={{ margin: "8px 0" }}>
         {code.map((l, k) => (
-          <span key={k} className="ln"><span className={"num " + lc(l[0])} style={{ fontWeight: 800 }}>{l[0]}</span>{colorPseudo(l[1])}</span>
+          <span key={k} className="ln"><span className={"num " + lc(l[0])} style={{ fontWeight: 600 }}>{l[0]}</span>{colorPseudo(l[1])}</span>
         ))}
       </div>
       <div style={{ overflowX: "auto" }}>
@@ -227,7 +227,7 @@ export function RuntimeDerivation({ title, code, cols, rows, sums, result, lineC
           {rows.map((r, k) => (
             <tr key={k}>
               <td><b className={lc(r.line)}>{r.line}</b></td><td style={{ whiteSpace: "pre" }}>{colorPseudo(r.code)}</td>
-              {r.counts.map((c, j) => <td key={j}><span className={lc(r.line)} style={{ fontWeight: 800 }}>{rt(c)}</span></td>)}
+              {r.counts.map((c, j) => <td key={j}><span className={lc(r.line)} style={{ fontWeight: 600 }}>{rt(c)}</span></td>)}
               <td>{rt(r.why)}</td>
             </tr>
           ))}

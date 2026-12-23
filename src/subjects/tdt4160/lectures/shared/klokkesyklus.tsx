@@ -143,7 +143,7 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
           )}
 
           {Array.from({ length: sykler }, (_, i) => i + 1).map(c => (
-            <text key={`h${c}`} x={cx(c)} y={HODE_H - 9} textAnchor="middle" fontSize={12} fontWeight={aktiv === c ? 800 : 600} fill="var(--muted)">{c}</text>
+            <text key={`h${c}`} x={cx(c)} y={HODE_H - 9} textAnchor="middle" fontSize={12} fontWeight={aktiv === c ? 600 : 400} fill="var(--muted)">{c}</text>
           ))}
           <text x={6} y={HODE_H - 9} fontSize={11} fill="var(--muted)">Instruksjon / sykel</text>
 
@@ -154,10 +154,10 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
                 <text x={6} y={cy(i) + 4} fontSize={12} fill={r.feilVei ? "var(--muted)" : "var(--fg)"} fontStyle={r.feilVei ? "italic" : "normal"}>
                   {r.feilVei ? <tspan>Feil vei (tømt)</tspan> : (
                     <>
-                      <tspan fontWeight={800} style={{ fill: instrFarge }}>{r.navn}</tspan>
+                      <tspan fontWeight={600} style={{ fill: instrFarge }}>{r.navn}</tspan>
                       <tspan dx={6} fontFamily="ui-monospace, monospace">
                         {segmenter(r.tekst, farger).map((s, n) => (
-                          <tspan key={n} style={{ fill: s.farge }} fontWeight={s.farge ? 800 : undefined}>{s.t}</tspan>
+                          <tspan key={n} style={{ fill: s.farge }} fontWeight={s.farge ? 600 : undefined}>{s.t}</tspan>
                         ))}
                       </tspan>
                     </>
@@ -172,7 +172,7 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
                     <g key={`c${i}-${k.c}`}>
                       <rect x={x(k.c) + 3} y={cy(i) - CELLE_H / 2} width={KOL_B - 6} height={CELLE_H} rx={6}
                         style={{ fill: stil.fill, stroke: feilLesing ? FEIL : stil.stroke, strokeWidth: feilLesing ? 2.5 : 1.6, strokeDasharray: tomt || k.s === "S" ? "4 3" : undefined }} />
-                      <text x={cx(k.c)} y={cy(i) + 4} textAnchor="middle" fontSize={k.s === "M" || k.s === "S" || k.s === "F" ? 9 : 10} fontWeight={700}
+                      <text x={cx(k.c)} y={cy(i) + 4} textAnchor="middle" fontSize={k.s === "M" || k.s === "S" || k.s === "F" ? 9 : 10} fontWeight={600}
                         fill={tomt ? FEIL : feilLesing ? FEIL : rs.tekst}>
                         {feilLesing ? "ID!" : STEG_TEKST[k.s]}
                       </text>

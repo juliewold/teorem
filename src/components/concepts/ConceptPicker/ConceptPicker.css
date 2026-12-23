@@ -22,7 +22,7 @@
 
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .concept-picker-close {
@@ -114,13 +114,13 @@
 .concept-picker-name {
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .concept-picker-type {
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   text-transform: uppercase;
 }
 

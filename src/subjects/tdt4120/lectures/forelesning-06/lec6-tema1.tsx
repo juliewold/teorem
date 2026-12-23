@@ -32,7 +32,7 @@ function Nod({ x, y, t, r = 18, col = FG, tekst = 16 }) {
   return (
     <g>
       <circle cx={x} cy={y} r={r} style={{ fill: SURF, stroke: col, strokeWidth: 2.4 }} />
-      <text x={x} y={y + tekst / 2 - 1} textAnchor="middle" style={{ fontSize: tekst, fontWeight: 800, fill: col }}>{t}</text>
+      <text x={x} y={y + tekst / 2 - 1} textAnchor="middle" style={{ fontSize: tekst, fontWeight: 600, fill: col }}>{t}</text>
     </g>
   );
 }
@@ -58,7 +58,7 @@ function Linje({ a, b, col = GRA, bred = 2.4 }) {
 function Panel({ tittel, forklaring, bredde = 260, children }) {
   return (
     <figure style={{ margin: 0, width: bredde, maxWidth: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
-      {tittel && <figcaption style={{ fontSize: 17, fontWeight: 800, color: FG, lineHeight: 1.4 }}>{rt(tittel)}</figcaption>}
+      {tittel && <figcaption style={{ fontSize: 17, fontWeight: 600, color: FG, lineHeight: 1.4 }}>{rt(tittel)}</figcaption>}
       {children}
       {forklaring && <div style={{ fontSize: 17, lineHeight: 1.6, color: FG }}>{rt(forklaring)}</div>}
     </figure>
@@ -103,8 +103,8 @@ export function TrappDelFig() {
         ))}
         <Pil a={p[2]} b={p[3]} col={BLA} r={22} />
         <path d={`M${p[1][0] + 16},${p[1][1] - 12} Q280,8 ${p[3][0] - 18},${p[3][1] - 6}`} style={{ fill: "none", stroke: ORANJE, strokeWidth: 2.4 }} markerEnd={`url(#${PIL_ID[ORANJE]})`} />
-        <text x={250} y={22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: ORANJE }}>to trinn</text>
-        <text x={372} y={116} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: BLA }}>ett trinn</text>
+        <text x={250} y={22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: ORANJE }}>to trinn</text>
+        <text x={372} y={116} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: BLA }}>ett trinn</text>
         {[0, 1, 2, 3].map(k => <Nod key={k} x={p[k][0]} y={p[k][1]} t={String(k)} r={22} tekst={16} />)}
       </svg>
     </Panel>
@@ -131,8 +131,8 @@ export function DagFig() {
           <Nod x={n2[0]} y={n2[1]} t="f(2)" r={22} tekst={15} />
           <Nod x={n1[0]} y={n1[1]} t="f(1)" r={22} tekst={15} />
           <Nod x={n0[0]} y={n0[1]} t="f(0)" r={22} tekst={15} />
-          <text x={200} y={156} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>grunntilfelle</text>
-          <text x={92} y={206} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>grunntilfelle</text>
+          <text x={200} y={156} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: MUTED }}>grunntilfelle</text>
+          <text x={92} y={206} style={{ fontSize: 14, fontWeight: 600, fill: MUTED }}>grunntilfelle</text>
         </svg>
       </Panel>
       <Panel
@@ -176,7 +176,7 @@ export function TreDagFig() {
           ].map(([k, t]) => (
             <g key={k}>
               <rect x={trePos[k][0] - (erBlad(k) ? 28 : 36)} y={trePos[k][1] - 15} width={erBlad(k) ? 56 : 72} height={30} rx={6} style={{ fill: SURF, stroke: FG, strokeWidth: 2 }} />
-              <text x={trePos[k][0]} y={trePos[k][1] + 5} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{t}</text>
+              <text x={trePos[k][0]} y={trePos[k][1] + 5} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{t}</text>
             </g>
           ))}
         </svg>
@@ -225,7 +225,7 @@ export function OptDelFig() {
   // Symbolet står i samme gruppe som figuren etter seg, så det aldri blir alene ved linjeskift.
   const Med = ({ symbol, children }) => (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      {symbol && <span style={{ fontSize: 28, fontWeight: 800, color: FG }}>{symbol}</span>}
+      {symbol && <span style={{ fontSize: 28, fontWeight: 600, color: FG }}>{symbol}</span>}
       {children}
     </div>
   );

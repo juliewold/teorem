@@ -65,9 +65,9 @@ const programmingSections = [
 
 export function ProgrammingPage() {
   return (
-    <main className="programming-page site-container">
+    <main className="programming-page page-container">
       <section className="programming-hero">
-        <p className="eyebrow">Programmering</p>
+        <p className="page-label">Programmering</p>
         <h1>Programmeringsbibliotek</h1>
         <p>
           En samlet oversikt over språk, frontend, backend og verktøy jeg lærer

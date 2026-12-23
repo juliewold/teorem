@@ -67,7 +67,7 @@ export function Tegnforklaring({ vis }: { vis?: Tilstand[] }) {
 export function FigurArkitektur() {
   const b = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-bg)`, stroke: `var(--f3-${ROLLE_FOR[r]}-c)` });
   const t = (r: keyof typeof ROLLE_FOR) => ({ fill: `var(--f3-${ROLLE_FOR[r]}-tekst)` });
-  const hoved = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 16, fontWeight: 700 });
+  const hoved = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 16, fontWeight: 600 });
   const liten = (r: keyof typeof ROLLE_FOR) => ({ ...t(r), fontSize: 14 });
   return (
     <svg viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arkitektur for ut-av-rekkefølge: henting, dekoding, renaming, dispatch til ROB og issue buffer, enheter, ROB og WB" className="t4160-f9-svg">
@@ -151,7 +151,7 @@ export function FigurMinnehierarki() {
         return (
           <g key={n.navn}>
             <rect x={x} y={y} width={n.bredde} height={56} rx={10} fill={s.bg} stroke={s.c} strokeWidth={2} />
-            <text x={360} y={y + 26} textAnchor="middle" className="t4160-f9-svg-tekst" style={{ fill: s.tekst, fontWeight: 700 }}>{n.navn}</text>
+            <text x={360} y={y + 26} textAnchor="middle" className="t4160-f9-svg-tekst" style={{ fill: s.tekst, fontWeight: 600 }}>{n.navn}</text>
             <text x={360} y={y + 44} textAnchor="middle" className="t4160-f9-svg-liten" style={{ fill: s.tekst }}>{n.tekst}</text>
           </g>
         );
@@ -226,7 +226,7 @@ export function FigurAvhengigheter({ prog }: { prog: Instr[] }) {
       {prog.map((j, k) => (
         <g key={j.id}>
           <rect x={x0} y={sentrum(k) - h / 2} width={bw} height={h} rx={8} strokeWidth={1.5} style={{ fill: "var(--surface)", stroke: "var(--line)" }} />
-          <text x={x0 + 12} y={sentrum(k) + 5} style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 700 }}>{j.id}</text>
+          <text x={x0 + 12} y={sentrum(k) + 5} style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 600 }}>{j.id}</text>
           <text x={x0 + 48} y={sentrum(k) + 5} style={{ fill: "var(--fg)", fontSize: 14, fontFamily: "ui-monospace, monospace" }}>{j.tekst}</text>
         </g>
       ))}
@@ -242,7 +242,7 @@ export function FigurAvhengigheter({ prog }: { prog: Instr[] }) {
         return (
           <g key={`${a.type}-${a.fra}-${a.til}-${a.reg}`}>
             <path d={`M${hoyre},${sy} H${lx} V${ey} H${hoyre + 2}`} fill="none" strokeWidth={2} style={{ stroke: farge }} markerEnd={`url(#f9-avh-${a.type})`} />
-            <text x={lx + 7} y={(sy + ey) / 2 + 4} style={{ fill: farge, fontSize: 12, fontWeight: 700, paintOrder: "stroke", stroke: "var(--bg, #fff)", strokeWidth: 4 }}>{a.type} {a.reg}</text>
+            <text x={lx + 7} y={(sy + ey) / 2 + 4} style={{ fill: farge, fontSize: 12, fontWeight: 600, paintOrder: "stroke", stroke: "var(--bg, #fff)", strokeWidth: 4 }}>{a.type} {a.reg}</text>
           </g>
         );
       })}
@@ -260,7 +260,7 @@ export function KodeTekst({ j }: { j: Instr }) {
   const deler = rest.split(/([A-Za-z]\w*|-?\d+)/).filter(d => d !== "");
   return (
     <code className="t4160-f9-kodetekst">
-      <span style={{ color: rolleStil("opcode").side, fontWeight: 700 }}>{mnem}</span>
+      <span style={{ color: rolleStil("opcode").side, fontWeight: 600 }}>{mnem}</span>
       {deler.map((d, n) => {
         if (/^x\d+$|^p\d+$/.test(d)) {
           const rolle: Rolle = d === j.rd ? "rd" : lesRoller[lesIdx++] ?? "rs1";
@@ -284,14 +284,14 @@ export function FigurLokalitet() {
           <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" />
         </marker>
       </defs>
-      <text x="360" y="24" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 700 }}>Adressene i tabellen, én per iterasjon</text>
+      <text x="360" y="24" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 600 }}>Adressene i tabellen, én per iterasjon</text>
       {adr.map((a, k) => {
         const x = 60 + k * 160;
         const s = rolleStil("minne");
         return (
           <g key={a}>
             <rect x={x} y={48} width={120} height={50} rx={8} fill={s.bg} stroke={s.c} strokeWidth={2} />
-            <text x={x + 60} y={79} textAnchor="middle" style={{ fill: s.tekst, fontSize: 15, fontWeight: 700 }}>{a}</text>
+            <text x={x + 60} y={79} textAnchor="middle" style={{ fill: s.tekst, fontSize: 15, fontWeight: 600 }}>{a}</text>
             <text x={x + 60} y={124} textAnchor="middle" style={{ fill: "var(--f3-opcode-side)", fontSize: 13, fontWeight: 600 }}>lw og sw</text>
             <text x={x + 60} y={142} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>iterasjon {k + 1}</text>
           </g>

@@ -26,20 +26,20 @@ export function LcsStrengFig() {
   const boks = (x, y, bokstav, match) => (
     <g key={"b" + x + "-" + y}>
       <rect x={x} y={y} width={bs} height={bs} rx={8} style={{ fill: match ? tint(VCOL6.j, 22) : SURF, stroke: match ? VCOL6.j : "#94a3b8", strokeWidth: match ? 3 : 2 }} />
-      <text x={x + bs / 2} y={y + bs / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 800, fill: match ? VCOL6.j : MUTED }}>{bokstav}</text>
+      <text x={x + bs / 2} y={y + bs / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: match ? VCOL6.j : MUTED }}>{bokstav}</text>
     </g>
   );
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={SVG_STIL} role="img" aria-label="ABCB og BDCAB. Den felles delsekvensen BCB er markert i begge, og lengden er 3.">
-      <text x={4} y={yX + bs / 2 + 6} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>X = ABCB</text>
-      <text x={4} y={yY + bs / 2 + 6} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Y = BDCAB</text>
+      <text x={4} y={yX + bs / 2 + 6} style={{ fontSize: 17, fontWeight: 600, fill: FG }}>X = ABCB</text>
+      <text x={4} y={yY + bs / 2 + 6} style={{ fontSize: 17, fontWeight: 600, fill: FG }}>Y = BDCAB</text>
       {PAR.map(([a, b], k) => (
         <line key={"l" + k} x1={xOf(a) + bs / 2} y1={yX + bs + 2} x2={xOf(b) + bs / 2} y2={yY - 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4, strokeDasharray: "5 4" }} />
       ))}
       {X_ORD.map((t, k) => boks(xOf(k + 1), yX, t, iX.has(k + 1)))}
       {Y_ORD.map((t, k) => boks(xOf(k + 1), yY, t, iY.has(k + 1)))}
-      <text x={470} y={yX + 22} style={{ fontSize: 22, fontWeight: 900, fill: VCOL6.j }}>BCB</text>
-      <text x={470} y={yX + 46} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>lengde 3</text>
+      <text x={470} y={yX + 22} style={{ fontSize: 22, fontWeight: 600, fill: VCOL6.j }}>BCB</text>
+      <text x={470} y={yX + 46} style={{ fontSize: 17, fontWeight: 600, fill: FG }}>lengde 3</text>
     </svg>
   );
 }
@@ -50,7 +50,7 @@ function Rute({ x, y, tekst, farge, tom = false }) {
   return (
     <g>
       <rect x={x} y={y} width={s} height={s} rx={8} style={{ fill: tom ? "transparent" : tint(farge, 18), stroke: tom ? "#94a3b8" : farge, strokeWidth: tom ? 2 : 3, strokeDasharray: tom ? "5 4" : undefined }} />
-      {!tom && <text x={x + s / 2} y={y + s / 2 + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 800, fill: farge }}>{tekst}</text>}
+      {!tom && <text x={x + s / 2} y={y + s / 2 + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: farge }}>{tekst}</text>}
     </g>
   );
 }
@@ -70,7 +70,7 @@ function LikFig() {
   return (
     <svg viewBox="0 0 230 196" width={230} height={196} style={SVG_STIL} role="img" aria-label="Like tegn: cellen (i, j) får verdien fra diagonalen pluss 1">
       <ArrowDefs />
-      <text x={115} y={22} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>Like tegn</text>
+      <text x={115} y={22} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Like tegn</text>
       <Rute x={RUTE_X[0]} y={RUTE_Y[0]} tekst="k" farge={VCOL6.i} />
       <Rute x={RUTE_X[1]} y={RUTE_Y[0]} tom />
       <Rute x={RUTE_X[0]} y={RUTE_Y[1]} tom />
@@ -84,7 +84,7 @@ function UlikFig() {
   return (
     <svg viewBox="0 0 230 196" width={230} height={196} style={SVG_STIL} role="img" aria-label="Ulike tegn: cellen (i, j) får den største av verdien over og verdien til venstre">
       <ArrowDefs />
-      <text x={115} y={22} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: FG }}>Ulike tegn</text>
+      <text x={115} y={22} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Ulike tegn</text>
       <Rute x={RUTE_X[0]} y={RUTE_Y[0]} tom />
       <Rute x={RUTE_X[1]} y={RUTE_Y[0]} tekst="a" farge={VCOL6.n} />
       <Rute x={RUTE_X[0]} y={RUTE_Y[1]} tekst="b" farge={VCOL6.p} />

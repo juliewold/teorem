@@ -33,7 +33,7 @@ export function PublicSubjectCatalog() {
   })).sort((first, second) => Number(second.published === true) - Number(first.published === true));
 
   return (
-    <main className="public-subject-catalog site-container site-heading-page">
+    <main className="public-subject-catalog page-container">
       <header className="site-page-heading">
         <h1>Fag</h1>
         <p>{catalogDescription}</p>

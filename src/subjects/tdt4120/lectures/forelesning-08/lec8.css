@@ -35,7 +35,7 @@
 }
 .lec8-node-values th, .lec8-node-values td { padding: 0; white-space: nowrap; }
 .lec8-node-values th[scope="row"] span,
-.lec8-node-values td span { display: block; padding: 2px 6px; font-weight: 800; }
+.lec8-node-values td span { display: block; padding: 2px 6px; font-weight: var(--weight-semibold); }
 .lec8-node-values th[scope="row"] span {
   border: 1px solid #78716c;
   border-radius: 999px;

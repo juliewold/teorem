@@ -7,20 +7,20 @@ import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
 import { Sekk as Sekk6, sekkH } from "../forelesning-06/lec6-ryggsekk";
 
 const frame = { border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: "10px 12px", margin: "10px 0" };
-const rowLbl = { fontSize: 14, fontWeight: 800, marginBottom: 4 };
+const rowLbl = { fontSize: 14, fontWeight: 600, marginBottom: 4 };
 
 // Mynter fra Øving 7, spørsmål 18 (1, 15, 30, 45, 50, 60, 100). Beløpet er 65, og det er den minste summen der grådig tar feil.
 // Grådig tar 60 først (størst under 65), og må så ta fem 1-kroner: 6 mynter. Optimalt er 50 og 15: 2 mynter.
 export function CoinFig() {
   const coin = (v, col) => (
-    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 900, fontSize: 18, background: "var(--surface)" }}>{v}</span>
+    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 600, fontSize: 18, background: "var(--surface)" }}>{v}</span>
   );
   const row = (label, vals, col, note) => (
     <div style={{ marginBottom: 12 }}>
       <div style={{ ...rowLbl, color: col }}>{label}</div>
       <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
         {vals.map((v, i) => <span key={i}>{coin(v, col)}</span>)}
-        <span style={{ marginLeft: 8, fontSize: 15, fontWeight: 800 }}>{note}</span>
+        <span style={{ marginLeft: 8, fontSize: 15, fontWeight: 600 }}>{note}</span>
       </div>
     </div>
   );
@@ -49,7 +49,7 @@ function TimeRows({ rows, max }) {
           <div style={{ position: "relative", height: 28 * Math.max(1, r.bars.length) + 4 }}>
             {r.bars.map((b, bi) => (
               <div key={bi} style={{ position: "absolute", top: bi * 28 + 2, left: pct(b.s) + "%", width: pct(b.f - b.s) + "%", height: 22, boxSizing: "border-box", borderRadius: 6, display: "flex", alignItems: "center", overflow: "hidden", whiteSpace: "nowrap", ...barStyle(b.kind) }}>
-                <span style={{ fontSize: 12, lineHeight: 1, fontWeight: 800, paddingLeft: 5 }}>{b.label}</span>
+                <span style={{ fontSize: 12, lineHeight: 1, fontWeight: 600, paddingLeft: 5 }}>{b.label}</span>
               </div>
             ))}
           </div>
@@ -57,7 +57,7 @@ function TimeRows({ rows, max }) {
       ))}
       <div style={{ position: "relative", height: 18, marginLeft: 0, marginRight: 0 }}>
         {Array.from({ length: max / 2 + 1 }, (_, k) => k * 2).map(t => (
-          <div key={t} style={{ position: "absolute", left: pct(t) + "%", transform: "translateX(-50%)", fontSize: 11, color: "var(--muted)", fontWeight: 700 }}>{t}</div>
+          <div key={t} style={{ position: "absolute", left: pct(t) + "%", transform: "translateX(-50%)", fontSize: 11, color: "var(--muted)", fontWeight: 600 }}>{t}</div>
         ))}
       </div>
     </div>
@@ -121,8 +121,8 @@ export function ActCounterFig() {
 function Nivaa({ tegn, dybde, col }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginRight: 10 }}>
-      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 900, fontSize: 16 }}>{tegn}</span>
-      <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 800 }}>dybde {dybde}</span>
+      <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 600, fontSize: 16 }}>{tegn}</span>
+      <span style={{ fontSize: 13, color: "var(--muted)", fontWeight: 600 }}>dybde {dybde}</span>
     </span>
   );
 }
@@ -134,14 +134,14 @@ export function HuffBytteFig() {
         <div style={{ ...rowLbl, color: "#16a34a" }}>Riktig: D (35) grunt, A (5) dypt</div>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
           <Nivaa tegn="D" dybde={1} col="#16a34a" /><Nivaa tegn="A" dybde={3} col="#16a34a" />
-          <span style={{ fontWeight: 900, fontSize: 16 }}>35 · 1 + 5 · 3 = 50</span>
+          <span style={{ fontWeight: 600, fontSize: 16 }}>35 · 1 + 5 · 3 = 50</span>
         </div>
       </div>
       <div>
         <div style={{ ...rowLbl, color: "#dc2626" }}>Byttet: A (5) grunt, D (35) dypt</div>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
           <Nivaa tegn="A" dybde={1} col="#dc2626" /><Nivaa tegn="D" dybde={3} col="#dc2626" />
-          <span style={{ fontWeight: 900, fontSize: 16 }}>5 · 1 + 35 · 3 = 110</span>
+          <span style={{ fontWeight: 600, fontSize: 16 }}>5 · 1 + 35 · 3 = 110</span>
         </div>
       </div>
     </div>
@@ -161,7 +161,7 @@ export function HuffProblemFig() {
       const el = (
         <g key={t}>
           <rect x={x} y={0} width={w} height={44} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />
-          <text x={x + w / 2} y={28} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>{t}</text>
+          <text x={x + w / 2} y={28} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>{t}</text>
         </g>
       );
       x += w;
@@ -170,12 +170,12 @@ export function HuffProblemFig() {
   };
   return (
     <svg viewBox="0 0 680 230" width="680" height="230" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Fast og variabel kodelengde for fire tegn med ulik frekvens">
-      <text x="20" y="24" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Frekvens: A 5, B 9, C 12, D 35. Totalt 61 tegn.</text>
-      <text x="20" y="74" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Fast lengde: 2 bit per tegn = 122 bit</text>
+      <text x="20" y="24" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>Frekvens: A 5, B 9, C 12, D 35. Totalt 61 tegn.</text>
+      <text x="20" y="74" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>Fast lengde: 2 bit per tegn = 122 bit</text>
       <g transform="translate(0,84)">{deler(fast)}</g>
-      <text x="20" y="160" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Variabel lengde: D får 1 bit, og de sjeldne får lange koder = 101 bit</text>
+      <text x="20" y="160" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>Variabel lengde: D får 1 bit, og de sjeldne får lange koder = 101 bit</text>
       <g transform="translate(0,170)">{deler(tegn)}</g>
-      <text x="20" y="226" style={{ fontSize: 15, fontWeight: 700, fill: "var(--muted)" }}>Hver rute har bredde = frekvens · kodelengde. Den vanlige D blir kort, og det sparer mest.</text>
+      <text x="20" y="226" style={{ fontSize: 15, fontWeight: 600, fill: "var(--muted)" }}>Hver rute har bredde = frekvens · kodelengde. Den vanlige D blir kort, og det sparer mest.</text>
     </svg>
   );
 }
@@ -195,23 +195,23 @@ export function AntenneFig() {
   const rader = [3, 4].map(d => ({ d, valgt: grådig(d), ok: grådig(d).length >= k }));
   return (
     <svg viewBox="0 0 680 230" width="680" height="230" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Grådig test av antenneplasseringer for d = 3 og d = 4 med k = 3">
-      <text x="20" y="24" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Tunnelen er {m} m lang. Vi vil ha k = {k} antenner.</text>
+      <text x="20" y="24" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>Tunnelen er {m} m lang. Vi vil ha k = {k} antenner.</text>
       {rader.map((r, j) => {
         const y = 80 + j * 72;
         return (
           <g key={r.d}>
-            <text x="20" y={y + 4} style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>d = {r.d}</text>
+            <text x="20" y={y + 4} style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>d = {r.d}</text>
             <line x1={xOf(0)} y1={y} x2={xOf(m)} y2={y} style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
             {punkter.map(p => {
               const on = r.valgt.includes(p);
               return <circle key={p} cx={xOf(p)} cy={y} r={9} style={{ fill: on ? "var(--surface)" : "transparent", stroke: on ? "var(--fg)" : "var(--muted)", strokeWidth: on ? 3 : 1.6, strokeDasharray: on ? undefined : "4 3" }} />;
             })}
-            {punkter.map(p => <text key={"t" + p} x={xOf(p)} y={y + 28} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{p}</text>)}
-            <text x={xOf(m) + 12} y={y + 5} style={{ fontSize: 15, fontWeight: 800, fill: r.ok ? "var(--fg)" : "#b91c1c" }}>{r.valgt.length} antenner: {r.ok ? "ok" : "for få"}</text>
+            {punkter.map(p => <text key={"t" + p} x={xOf(p)} y={y + 28} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{p}</text>)}
+            <text x={xOf(m) + 12} y={y + 5} style={{ fontSize: 15, fontWeight: 600, fill: r.ok ? "var(--fg)" : "#b91c1c" }}>{r.valgt.length} antenner: {r.ok ? "ok" : "for få"}</text>
           </g>
         );
       })}
-      <text x="20" y="218" style={{ fontSize: 15, fontWeight: 700, fill: "var(--muted)" }}>Største d som fungerer er 3. Binærsøk over d finner den.</text>
+      <text x="20" y="218" style={{ fontSize: 15, fontWeight: 600, fill: "var(--muted)" }}>Største d som fungerer er 3. Binærsøk over d finner den.</text>
     </svg>
   );
 }
@@ -236,21 +236,21 @@ export function RyggsekkForskjellFig() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8, justifyItems: "center" }}>
         {kolonner.map((k, ki) => (
           <svg key={ki} viewBox="0 0 200 384" style={{ display: "block", width: "100%", maxWidth: 240, height: "auto", overflow: "visible" }} role="img" aria-label={`${k.tittel}: ${k.verdi}`}>
-            <text x={100} y="24" textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>{k.tittel}</text>
+            <text x={100} y="24" textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>{k.tittel}</text>
             <Sekk6 x={SEKK_X} y={SEKK_Y} kap={4} deler={k.deler} farge={farge7} tekstFarge={tekst7} etikett={etikett7} enhetTekst=" kg" id={"rf7-" + ki} />
-            <text x={100} y={B + 62} textAnchor="middle" style={{ fontSize: 18, fontWeight: 900, fill: "var(--fg)" }}>{k.verdi}</text>
-            <text x={100} y={B + 84} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk[0]}</text>
-            <text x={100} y={B + 101} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>{k.merk[1]}</text>
+            <text x={100} y={B + 62} textAnchor="middle" style={{ fontSize: 18, fontWeight: 600, fill: "var(--fg)" }}>{k.verdi}</text>
+            <text x={100} y={B + 84} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{k.merk[0]}</text>
+            <text x={100} y={B + 101} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{k.merk[1]}</text>
           </svg>
         ))}
       </div>
       <div style={{ marginTop: 12, maxWidth: 480 }}>
-        <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 6 }}>Gjenstand 2 er 3 kg og kan deles: 2 kg tas med, 1 kg blir igjen</div>
+        <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 6 }}>Gjenstand 2 er 3 kg og kan deles: 2 kg tas med, 1 kg blir igjen</div>
         <div style={{ display: "flex", height: 28 }}>
           <div style={{ flex: 2, borderRadius: "6px 0 0 6px", border: `2px solid ${c2}`, borderRight: "none", background: `repeating-linear-gradient(45deg, color-mix(in srgb, ${c2} 22%, transparent) 0 4px, ${c2} 4px 7px)` }} />
           <div style={{ flex: 1, borderRadius: "0 6px 6px 0", border: `2px dashed ${c2}` }} />
         </div>
-        <div style={{ display: "flex", fontSize: 13, fontWeight: 800, marginTop: 4 }}>
+        <div style={{ display: "flex", fontSize: 13, fontWeight: 600, marginTop: 4 }}>
           <div style={{ flex: 2, textAlign: "center" }}>2 kg med i sekken</div>
           <div style={{ flex: 1, textAlign: "center", color: "var(--muted)" }}>1 kg igjen</div>
         </div>

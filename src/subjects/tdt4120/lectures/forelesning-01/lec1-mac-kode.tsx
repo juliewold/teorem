@@ -37,13 +37,13 @@ const KEYWORDS = new Set(["for", "to", "while", "and", "if", "else", "return", "
 export function colorWin(text, map = VAR_COLOR) {
   return medNotasjon(String(text),
     (tekst, key) => <React.Fragment key={key}>{colorWinBit(tekst, map)}</React.Fragment>,
-    (symbol, helt) => (map[helt] || map[symbol] ? { color: map[helt] || map[symbol], fontWeight: 800 } : undefined));
+    (symbol, helt) => (map[helt] || map[symbol] ? { color: map[helt] || map[symbol], fontWeight: 600 } : undefined));
 }
 function colorWinBit(text, map) {
   const parts = String(text).match(/[A-Za-z_]+|\s+|[^A-Za-z_\s]/g) || [];
   return parts.map((p, k) => {
-    if (KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "var(--fg)" }}>{p}</span>;
-    if (map[p]) return <span key={k} style={{ color: map[p], fontWeight: 800 }}>{p}</span>;
+    if (KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 600, color: "var(--fg)" }}>{p}</span>;
+    if (map[p]) return <span key={k} style={{ color: map[p], fontWeight: 600 }}>{p}</span>;
     return <span key={k}>{p}</span>;
   });
 }
@@ -70,17 +70,17 @@ export function MacKode({ lines, active: activeIn, next: nextIn, title = "Pseudo
         <span style={dot("#ff5f57")} aria-hidden="true" />
         <span style={dot("#febc2e")} aria-hidden="true" />
         <span style={dot("#28c840")} aria-hidden="true" />
-        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
+        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 600, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
       </div>
       <div ref={boxRef} style={{ maxHeight: maxH, overflow: "auto", padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: codeFont }}>
         {lines.map((l, k) => {
-          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 800, color: "var(--muted)" }}>{l.t}</div>;
+          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 600, color: "var(--muted)" }}>{l.t}</div>;
           const on = active.some(a => String(a) === String(l.n));
           const nx = next.find(x => String(x.n) === String(l.n));
           const bg = on ? "rgba(250, 204, 21, 0.22)" : nx ? (nx.c === "ja" ? "rgba(34, 197, 94, 0.18)" : "rgba(248, 113, 113, 0.18)") : "transparent";
           const edge = on ? "#facc15" : nx ? (nx.c === "ja" ? "#22c55e" : "#f87171") : "transparent";
           return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 800 : 400, lineHeight: lineH }}>
+            <div key={k} data-active={on ? "1" : undefined} style={{ background: bg, borderLeft: "4px solid " + edge, fontWeight: on ? 600 : 400, lineHeight: lineH }}>
               <div style={{ display: "flex" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: on ? "#e5e7eb" : "#8b93a7", userSelect: "none" }}>{l.ln !== undefined ? l.ln : l.n}</span>
                 <span style={{ whiteSpace: "pre" }}>{colorWin(l.t, varColors || VAR_COLOR)}</span>

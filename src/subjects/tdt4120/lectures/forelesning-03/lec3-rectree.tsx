@@ -72,21 +72,21 @@ export function RekTreeFig({ n, split, f, aName, sizeTex = "n/b^i", costTex = "f
           <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0 }}>{edges}</svg>
           {levels.map((lvl, k) => (
             <React.Fragment key={"lv" + k}>
-              <div style={{ position: "absolute", left: 0, top: k * LH + 14 + 6, width: PAD_L - 10, textAlign: "right", fontSize: 13, fontWeight: 800, color: "var(--fg)" }}>
+              <div style={{ position: "absolute", left: 0, top: k * LH + 14 + 6, width: PAD_L - 10, textAlign: "right", fontSize: 13, fontWeight: 600, color: "var(--fg)" }}>
                 nivå {k}
-                <div style={{ fontWeight: 700, fontSize: 12, color: MK.a }}>{lvl.length} kall</div>
+                <div style={{ fontWeight: 600, fontSize: 12, color: MK.a }}>{lvl.length} kall</div>
               </div>
               {lvl.map((node, i) => {
                 const x = pos(k, i);
                 const leaf = node.size === 1;
                 return (
                   <React.Fragment key={"n" + k + "-" + i}>
-                    <div style={{ position: "absolute", left: x - BOX / 2, top: k * LH + 14, width: BOX, height: BOX, boxSizing: "border-box", border: "3px solid " + MK.b, borderRadius: 9, background: leaf ? "var(--surface)" : "var(--surface)", color: MK.b, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 17 }}>{node.size}</div>
-                    <div style={{ position: "absolute", left: x - 28, width: 56, top: k * LH + 14 + BOX + 3, textAlign: "center", fontSize: 13, fontWeight: 800, color: MK.f, lineHeight: 1.1 }}>+{node.cost}</div>
+                    <div style={{ position: "absolute", left: x - BOX / 2, top: k * LH + 14, width: BOX, height: BOX, boxSizing: "border-box", border: "3px solid " + MK.b, borderRadius: 9, background: leaf ? "var(--surface)" : "var(--surface)", color: MK.b, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 17 }}>{node.size}</div>
+                    <div style={{ position: "absolute", left: x - 28, width: 56, top: k * LH + 14 + BOX + 3, textAlign: "center", fontSize: 13, fontWeight: 600, color: MK.f, lineHeight: 1.1 }}>+{node.cost}</div>
                   </React.Fragment>
                 );
               })}
-              <div style={{ position: "absolute", left: W - PAD_R + 6, top: k * LH + 14 + 4, width: PAD_R - 8, fontSize: 15, fontWeight: 900, color: MK.tot, lineHeight: 1.1 }}>
+              <div style={{ position: "absolute", left: W - PAD_R + 6, top: k * LH + 14 + 4, width: PAD_R - 8, fontSize: 15, fontWeight: 600, color: MK.tot, lineHeight: 1.1 }}>
                 Σ {sums[k]}
                 <div style={{ height: 8, marginTop: 4, borderRadius: 4, background: MK.tot, width: Math.max(4, (sums[k] / maxSum) * (PAD_R - 14)), opacity: 0.85 }} />
               </div>
@@ -94,7 +94,7 @@ export function RekTreeFig({ n, split, f, aName, sizeTex = "n/b^i", costTex = "f
           ))}
         </div>
       </div>
-      <div style={{ marginTop: 8, fontWeight: 800, color: MK.tot }}>
+      <div style={{ marginTop: 8, fontWeight: 600, color: MK.tot }}>
         {rt("Høyde: " + levels.length + " nivåer. Total: " + sums.join(" + ") + " = " + total + ".")}
       </div>
       <ol className="plain" style={{ marginTop: 6 }}>
@@ -126,21 +126,21 @@ export function MtCasesFig() {
         const case1 = fv < water, case3 = fv > water;
         return (
           <div key={idx} style={{ flex: "1 1 300px", minWidth: 280, border: "2px solid " + cs.col, borderRadius: 12, padding: 12, background: "var(--surface)", display: "flex", flexDirection: "column", gap: 8 }}>
-            <div style={{ fontWeight: 900, color: cs.col, fontSize: 16 }}>{cs.t}: {cs.head}</div>
+            <div style={{ fontWeight: 600, color: cs.col, fontSize: 16 }}>{cs.t}: {cs.head}</div>
             <div style={{ fontSize: 16 }}>
               <TeX s={"T(n) = " + mc("a", String(cs.a)) + "\\,T\\!\\left(\\frac{n}{" + mc("b", String(cs.b)) + "}\\right) + " + mc("f", cs.fTex)} />
             </div>
             <div><b>1.</b> {rt("Vannskillen: $" + mc("c", "n^{\\log_{" + cs.b + "} " + cs.a + "}") + " = " + mc("c", "8^{" + Math.round(Math.log(cs.a) / Math.log(cs.b) * 1000) / 1000 + "}") + " = " + mc("c", String(water)) + "$.")}</div>
             <div><b>2.</b> {rt("Arbeidet utenfor kallene for $n = 8$: $" + mc("f", "f(8)") + " = " + fv + "$.")}</div>
             <div><b>3.</b> {rt(fv + (case1 ? " < " : case3 ? " > " : " = ") + water + ": " + (case1 ? "f(n) er mindre, så bunnen dominerer." : case3 ? "f(n) er større, så toppen dominerer." : "f(n) er lik, så like mye hvert nivå.") + " Svar: $" + mc("tot", cs.ans) + "$.")}</div>
-            <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{rt("Kostnad per nivå:")}</div>
+            <div style={{ fontSize: 13, fontWeight: 600, color: "var(--muted)" }}>{rt("Kostnad per nivå:")}</div>
             {levels.map((lvl, k) => (
               <div key={k} style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13 }}>
-                <div style={{ width: 62, textAlign: "right", fontWeight: 800 }}>nivå {k}</div>
+                <div style={{ width: 62, textAlign: "right", fontWeight: 600 }}>nivå {k}</div>
                 <div style={{ flex: 1, height: 14, borderRadius: 4, background: "var(--line)", overflow: "hidden" }}>
                   <div style={{ width: (sums[k] / maxSum) * 100 + "%", height: "100%", background: MK.f }} />
                 </div>
-                <div style={{ width: 40, fontWeight: 900, color: MK.tot }}>{sums[k]}</div>
+                <div style={{ width: 40, fontWeight: 600, color: MK.tot }}>{sums[k]}</div>
               </div>
             ))}
           </div>

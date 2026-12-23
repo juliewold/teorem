@@ -14,6 +14,7 @@
 .personal-subject-card .admin-subject-link { padding-right: var(--space-32); }
 .personal-subject-progress { min-height: 2.85rem; margin-top: auto; padding-top: var(--space-14); }
 .personal-subject-progress span { display: flex; justify-content: space-between; gap: var(--space-8); font-size: var(--text-14); }
+.personal-subject-progress strong { font-weight: var(--weight-medium); }
 .personal-subject-progress progress { display: block; width: 100%; height: .45rem; margin-top: var(--space-8); accent-color: var(--app-accent); }
 .personal-subject-menu { position: absolute; top: .75rem; right: .75rem; }
 .personal-subject-menu[open] { z-index: 2; }
@@ -44,7 +45,7 @@
 .recent-learning p { margin: var(--space-6) 0; }
 /* Compact «Fortsett der du slapp» strip. */
 .recent-learning { gap: var(--space-12) var(--space-16); margin-bottom: var(--space-24); padding: var(--space-12) var(--space-16); border-radius: var(--radius-12); }
-.recent-learning h2 { font-size: var(--text-15); font-weight: 600; color: var(--app-muted); }
+.recent-learning h2 { font-size: var(--text-15); font-weight: var(--weight-medium); color: var(--app-muted); }
 .recent-learning p { margin: var(--space-2) 0 0; font-size: var(--text-14); }
 .recent-learning strong { display: block; font-size: var(--text-16); }
 /* Subject cards: lower, flat, subject-coloured icon without tile, thin border, subject-coloured progress. */

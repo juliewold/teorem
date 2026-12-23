@@ -24,7 +24,7 @@ const BOX = 40;
 // Elementboks: svart standard, lilla når elementet behandles, oransje når det flyttes eller tas ut.
 // «empty» er en stiplet grå rute. «idx» er en indeks (tall i grått, ingen verdi).
 function Box({ x, y, v, kind }) {
-  const base = { position: "absolute", left: x, top: y, width: BOX, height: BOX, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 18 };
+  const base = { position: "absolute", left: x, top: y, width: BOX, height: BOX, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 18 };
   if (kind === "idx") return <div style={{ ...base, border: "2px solid var(--muted)", color: "var(--muted)", fontSize: 14 }}>{v}</div>;
   if (kind === "empty" || v === null || v === undefined) return <div style={{ ...base, border: "2px dashed var(--muted)" }} />;
   const look = kind === "key" ? { border: "2px solid var(--v-key)", background: "var(--purple-soft)", color: "var(--v-key)" }
@@ -40,7 +40,7 @@ function Frame({ x, y, color }) {
 
 // Variabelmarkering: farget tekst uten boks.
 function Tag({ x, y, color, children }) {
-  return <div style={{ position: "absolute", left: x, top: y, fontSize: 13, fontWeight: 900, color, lineHeight: 1, whiteSpace: "nowrap" }}>{children}</div>;
+  return <div style={{ position: "absolute", left: x, top: y, fontSize: 13, fontWeight: 600, color, lineHeight: 1, whiteSpace: "nowrap" }}>{children}</div>;
 }
 
 // Piler og pekere. Stiplet linje brukes for bakoverpekere (prev).
@@ -76,7 +76,7 @@ function VarsPanel({ items }) {
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
       {items.map((it, k) => (
-        <div key={k} style={{ fontSize: 16, fontWeight: 800, color: it[2] }}>{it[0]} = {it[1] === null || it[1] === undefined ? "–" : String(it[1])}</div>
+        <div key={k} style={{ fontSize: 16, fontWeight: 600, color: it[2] }}>{it[0]} = {it[1] === null || it[1] === undefined ? "–" : String(it[1])}</div>
       ))}
     </div>
   );
@@ -121,9 +121,9 @@ function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
           {showExplanation && (
             <ReservertHoyde steg={steps} st={st} vis={s => (
               <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
-                <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
+                <div style={{ fontSize: 17, fontWeight: 600 }}>{rich(s.eq)}</div>
                 {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
-                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 600 }}>Svar: {s.cond}</div>}
               </div>
             )} />
           )}
@@ -172,7 +172,7 @@ function StackFig({ st }) {
   return (
     <>
       {[1, 2, 3, 4].map(s => (
-        <div key={s} style={{ position: "absolute", left: 0, top: slotY(s) + 12, width: 28, textAlign: "right", fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{s}</div>
+        <div key={s} style={{ position: "absolute", left: 0, top: slotY(s) + 12, width: 28, textAlign: "right", fontSize: 13, fontWeight: 600, color: "var(--muted)" }}>{s}</div>
       ))}
       {xPresent && <Box x={SF.X} y={0} v={st.xv} kind={st.xk || "key"} />}
       {xPresent && <Tag x={SF.X + BOX + 10} y={12} color={C.key}>x</Tag>}
@@ -264,7 +264,7 @@ function QueueFig({ st }) {
   return (
     <>
       {[0, 1, 2, 3].map(i => (
-        <div key={i} style={{ position: "absolute", left: qX(i), top: 0, width: BOX, textAlign: "center", fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{i + 1}</div>
+        <div key={i} style={{ position: "absolute", left: qX(i), top: 0, width: BOX, textAlign: "center", fontSize: 13, fontWeight: 600, color: "var(--muted)" }}>{i + 1}</div>
       ))}
       {Array.from({ length: QROWS }, (_, r) => {
         if (r > st.row) return null;
@@ -665,8 +665,8 @@ export function DirectFig() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 8 }}>
         {Array.from({ length: 10 }, (_, k) => (
           <div key={k} style={{ textAlign: "center", width: 40 }}>
-            <div style={{ fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{k}</div>
-            <div style={{ width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 18,
+            <div style={{ fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>{k}</div>
+            <div style={{ width: 40, height: 40, boxSizing: "border-box", borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 18,
               border: used[k] !== undefined ? "2px solid var(--fg)" : "2px dashed var(--muted)", background: used[k] !== undefined ? "var(--surface)" : "transparent", color: "var(--fg)" }}>{used[k] !== undefined ? used[k] : ""}</div>
           </div>
         ))}

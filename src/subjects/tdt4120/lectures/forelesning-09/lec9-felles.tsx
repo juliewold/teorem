@@ -109,10 +109,10 @@ export function G9({ nodes, edges, W = 340, H = 280, R = 20, labels = true, cutP
           {n.ring && <circle cx={n.x} cy={n.y} r={R + 6} fill="none" strokeWidth="3" strokeDasharray="5 3" style={{ stroke: n.ring }} />}
           {/* Nøytrale noder er uten fyll og får fargen fra teksten. Rollenoder har lys tint i rollens farge. */}
           <circle cx={n.x} cy={n.y} r={R} strokeWidth={2.5} style={{ fill: n.fill ? tint9(n.fill) : "none", stroke: n.stroke || (n.fill ? n.fill : "var(--fg)") }} strokeDasharray={n.dashed ? "4 3" : undefined} />
-          {(n.label === undefined || n.label !== "") && <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="900" style={{ fill: n.fill ? n.fill : "var(--fg)" }}>{n.label !== undefined ? n.label : n.id}</text>}
+          {(n.label === undefined || n.label !== "") && <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="600" style={{ fill: n.fill ? n.fill : "var(--fg)" }}>{n.label !== undefined ? n.label : n.id}</text>}
           {n.sub && subAt[n.id] && (n.subCol
             ? <Pill9 x={subAt[n.id].x} y={subAt[n.id].y} anchor={subAt[n.id].anchor} text={n.sub} col={n.subCol} fs={12} />
-            : <text x={subAt[n.id].x} y={subAt[n.id].y} textAnchor={subAt[n.id].anchor} fontSize="13" fontWeight="800" style={{ fill: "var(--fg)" }}>{n.sub}</text>)}
+            : <text x={subAt[n.id].x} y={subAt[n.id].y} textAnchor={subAt[n.id].anchor} fontSize="13" fontWeight="600" style={{ fill: "var(--fg)" }}>{n.sub}</text>)}
         </g>
       ))}
     </svg>
@@ -145,7 +145,7 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
       </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
+      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
       <div className="sim9-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
           <div className={nodeValues ? "sim9-figure-values" : undefined}>

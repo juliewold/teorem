@@ -5,7 +5,7 @@ import { rt } from "../shared/felles-komponenter";
 
 const card = (extra = {}) => ({
   width: 54, height: 72, border: "2px solid var(--fg)", borderRadius: 10, background: "var(--surface)", color: "var(--fg)",
-  fontSize: 26, fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", ...extra
+  fontSize: 26, fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", ...extra
 });
 
 // ---------- Brute force mot Ford-Fulkerson (lysark 63–66) ----------
@@ -22,20 +22,20 @@ export function BruteFigur() {
       <div className="viz-head"><b className="viz-title">Hvor mye arbeid?</b><span className="counter">Logaritmisk skala</span></div>
       {rows.map(r => (
         <div key={r.n} style={{ margin: "12px 0" }}>
-          <div style={{ fontWeight: 800, marginBottom: 4 }}>{rt("$n = " + r.n + "$")}</div>
+          <div style={{ fontWeight: 600, marginBottom: 4 }}>{rt("$n = " + r.n + "$")}</div>
           <div style={{ display: "grid", gridTemplateColumns: "130px 1fr", gap: 8, alignItems: "center", fontSize: 14 }}>
-            <span style={{ color: "var(--red)", fontWeight: 800 }}>Brute force</span>
+            <span style={{ color: "var(--red)", fontWeight: 600 }}>Brute force</span>
             <div style={{ height: 26, background: "var(--red-soft)", borderRadius: 6, overflow: "hidden" }}><div style={{ width: w(r.brute), height: "100%", background: "var(--red)" }} /></div>
             <span style={{ color: "var(--muted)" }} />
-            <span style={{ fontWeight: 700 }}>{r.bruteLbl}</span>
-            <span style={{ color: "var(--blue)", fontWeight: 800 }}>Ford-Fulkerson</span>
+            <span style={{ fontWeight: 600 }}>{r.bruteLbl}</span>
+            <span style={{ color: "var(--blue)", fontWeight: 600 }}>Ford-Fulkerson</span>
             <div style={{ height: 26, background: "var(--blue-soft)", borderRadius: 6, overflow: "hidden" }}><div style={{ width: w(r.ff), height: "100%", background: "var(--blue)" }} /></div>
             <span style={{ color: "var(--muted)" }} />
-            <span style={{ fontWeight: 700 }}>{r.ffLbl}</span>
+            <span style={{ fontWeight: 600 }}>{r.ffLbl}</span>
           </div>
         </div>
       ))}
-      <p style={{ margin: "8px 0 0", fontWeight: 700 }}>
+      <p style={{ margin: "8px 0 0", fontWeight: 600 }}>
         I de to viste nettverkene bruker Ford–Fulkerson 36 og 70 operasjoner. Ved uttømmende søk har vi henholdsvis 24 og 40 320 mulige paringer å sjekke.
       </p>
     </section>
@@ -74,7 +74,7 @@ export function StigeFigur() {
             const on = row.i === s.i;
             return (
               <div key={row.i} style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 8, opacity: row.i <= s.i ? 1 : 0.35 }}>
-                <span style={{ width: 62, fontSize: 13, fontWeight: 800, color: on ? "var(--amber)" : "var(--muted)" }}>{row.i === 1 ? "P(1)" : "P(" + row.i + ")"}</span>
+                <span style={{ width: 62, fontSize: 13, fontWeight: 600, color: on ? "var(--amber)" : "var(--muted)" }}>{row.i === 1 ? "P(1)" : "P(" + row.i + ")"}</span>
                 {row.arr.map((v, idx) => (
                   <div key={idx} style={card({ width: 44, height: 44, fontSize: 19, borderColor: idx < row.sorted && row.i <= s.i ? "var(--green)" : "var(--fg)", borderWidth: 2 })}>{v}</div>
                 ))}
@@ -83,7 +83,7 @@ export function StigeFigur() {
           })}
         </div>
       </div>
-      <p style={{ margin: "10px 0 0", padding: "8px 10px", borderRadius: 10, background: "var(--surface)", border: "1px solid var(--line)", fontWeight: 700, minHeight: 48 }} aria-live="polite">{s.txt}</p>
+      <p style={{ margin: "10px 0 0", padding: "8px 10px", borderRadius: 10, background: "var(--surface)", border: "1px solid var(--line)", fontWeight: 600, minHeight: 48 }} aria-live="polite">{s.txt}</p>
       <div className="row" style={{ gap: 6, marginTop: 8, flexWrap: "wrap" }}>
         <button style={btn} onClick={() => setK(0)}>⏮ Start</button>
         <button style={btn} onClick={() => setK(Math.max(0, k - 1))} disabled={k === 0}>◀ Forrige sprosse</button>

@@ -95,7 +95,7 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
 
       {/* Kontrollenheten, Imm Gen og ALU-kontroll */}
       {ellipse("ctrl", 655, 532, 37, 102)}
-      <text x={655} y={538} textAnchor="middle" style={{ fill: komp.has("ctrl") ? kompStil("ctrl").tekst : "var(--fg)", fontSize: 16, fontWeight: 700, opacity: komp.has("ctrl") ? 1 : 0.7 }}>Control</text>
+      <text x={655} y={538} textAnchor="middle" style={{ fill: komp.has("ctrl") ? kompStil("ctrl").tekst : "var(--fg)", fontSize: 16, fontWeight: 600, opacity: komp.has("ctrl") ? 1 : 0.7 }}>Control</text>
       <ImmGenSymbol {...sym("immgen", { x: 708, y: 883, w: 74, h: 114 })} />
       <AluControlSymbol {...sym("actrl", { x: 893, y: 895, w: 76, h: 110 })} />
 
@@ -109,9 +109,9 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       {/* MemtoReg-multiplekseren, PCSrc-multiplekseren og AND-porten */}
       <MuxSymbol {...sym("mmux", { x: 1250, y: 757, w: 33, h: 95 })} topp="1" bunn="0" />
       <MuxSymbol {...sym("pcmux", { x: 1115, y: 275, w: 33, h: 125 })} topp="0" bunn="1" />
-      <text x={1131} y={262} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>PCSrc</text>
+      <text x={1131} y={262} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 600 }}>PCSrc</text>
       <path key="and" d="M1073 435 H1093 A27 27.5 0 0 1 1093 490 H1073 Z" fill={kompStil("and").fill} stroke={kompStil("and").stroke} strokeWidth={komp.has("and") ? 2.6 : 1.8} opacity={kompStil("and").op} />
-      <text x={1100} y={466} textAnchor="middle" style={{ fill: komp.has("and") ? kompStil("and").tekst : "var(--fg)", fontSize: 18, fontWeight: 700, opacity: komp.has("and") ? 1 : 0.7 }}>&amp;</text>
+      <text x={1100} y={466} textAnchor="middle" style={{ fill: komp.has("and") ? kompStil("and").tekst : "var(--fg)", fontSize: 18, fontWeight: 600, opacity: komp.has("and") ? 1 : 0.7 }}>&amp;</text>
 
       {/* Branch-adderen (PC + imm) */}
       <AddSymbol {...sym("bradd", { x: 953, y: 310, w: 107, h: 148 })} sum />
@@ -131,7 +131,7 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
       {signaler.map(s => {
         const aktiv = s.vei !== undefined && veier.has(s.vei);
         return (
-          <text key={s.navn} x={s.x} y={s.y} textAnchor="start" style={{ fill: aktiv ? rolleFarge("opcode") : "var(--muted)", fontSize: 15, fontWeight: aktiv ? 700 : 400, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>
+          <text key={s.navn} x={s.x} y={s.y} textAnchor="start" style={{ fill: aktiv ? rolleFarge("opcode") : "var(--muted)", fontSize: 15, fontWeight: aktiv ? 600 : 400, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>
             {s.navn} {aluSignal(s.v)}
           </text>
         );
@@ -147,7 +147,7 @@ export function DatastiTegning({ komp, veier, aria, kompTekst = [], signaler = [
 
       {/* Verdier og merker som hører til ledningene */}
       {verdier.map((v, i) => (
-        <text key={`v-${i}`} x={v.x} y={v.y} textAnchor={v.anchor} style={{ fill: rolleFarge(v.rolle), fontSize: 16, fontWeight: 700, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>
+        <text key={`v-${i}`} x={v.x} y={v.y} textAnchor={v.anchor} style={{ fill: rolleFarge(v.rolle), fontSize: 16, fontWeight: 600, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>
           {v.tekst}
         </text>
       ))}

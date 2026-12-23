@@ -85,10 +85,10 @@ export function msRich(s) {
     const kind = m[1], val = m[2];
     if (kind[0] === "i" && COL[kind.slice(1)]) {
       const key = kind.slice(1);
-      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 24, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: "2px solid " + COL[key], background: SOFT[key], color: COL[key], fontWeight: 800, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 24, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: "2px solid " + COL[key], background: SOFT[key], color: COL[key], fontWeight: 600, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
     }
     if (kind === "p" || kind === "q" || kind === "r" || kind === "k" || kind === "L" || kind === "R" || kind === "i" || kind === "j") {
-      return <span key={k} style={{ color: COL[kind], fontWeight: 800 }}>{val}</span>;
+      return <span key={k} style={{ color: COL[kind], fontWeight: 600 }}>{val}</span>;
     }
     const st = kind === "bi" ? { b: COL.i, bg: SOFT.i, f: COL.i }
       : kind === "bj" ? { b: COL.j, bg: SOFT.j, f: COL.j }
@@ -97,7 +97,7 @@ export function msRich(s) {
       : kind === "bR" ? { b: COL.R, bg: SOFT.R, f: "var(--fg)" }
       : kind === "bg" ? { b: "var(--green)", bg: "var(--green-soft)", f: "var(--green)" }
       : { b: "var(--muted)", bg: "transparent", f: "var(--fg)" };
-    return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: "2px solid " + st.b, background: st.bg, color: st.f, fontWeight: 900, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+    return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: "2px solid " + st.b, background: st.bg, color: st.f, fontWeight: 600, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
   });
 }
 
@@ -258,7 +258,7 @@ export const MS_STEPS_NEW = msStepsNew();
 
 // Fyll for en celle, med bakgrunn og ramme.
 function cellStyle(fill) {
-  const base = { position: "absolute", width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 20, transition: "all .3s ease" };
+  const base = { position: "absolute", width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 20, transition: "all .3s ease" };
   switch (fill) {
     case "L": return { ...base, border: "3px solid " + COL.L, background: SOFT.L, color: "var(--fg)" };
     case "R": return { ...base, border: "3px solid " + COL.R, background: SOFT.R, color: "var(--fg)" };
@@ -338,7 +338,7 @@ export function MsTree({ st }) {
       const col = COL[m.key];
       markerEls.push(
         <React.Fragment key={key + "-" + n}>
-          <div style={{ position: "absolute", left: pos.x + dx - 15, top: pos.top - 42, width: 30, height: 24, boxSizing: "border-box", borderRadius: 999, border: "2px solid " + col, background: SOFT[m.key] || "var(--surface)", color: col, fontWeight: 900, fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>{m.key}</div>
+          <div style={{ position: "absolute", left: pos.x + dx - 15, top: pos.top - 42, width: 30, height: 24, boxSizing: "border-box", borderRadius: 999, border: "2px solid " + col, background: SOFT[m.key] || "var(--surface)", color: col, fontWeight: 600, fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>{m.key}</div>
           <div style={{ position: "absolute", left: pos.x + dx - 1, top: pos.top - 18, width: 2, height: 14, background: col }} />
         </React.Fragment>
       );
@@ -371,7 +371,7 @@ export function MsTree({ st }) {
                 <div key={t} style={{ ...cellStyle(cell.v === null ? "e" : cell.fill), left: cellX(node, t) - CELL / 2, top }}>{cell.v === null ? "" : cell.v}</div>
               ))}
               {node.id === sid(0, 0) && node.cells.map((_, t) => (
-                <div key={"ix" + t} style={{ position: "absolute", left: cellX(node, t) - 10, top: top + CELL + 4, width: 20, textAlign: "center", fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{node.start + t}</div>
+                <div key={"ix" + t} style={{ position: "absolute", left: cellX(node, t) - 10, top: top + CELL + 4, width: 20, textAlign: "center", fontSize: 13, fontWeight: 600, color: "var(--muted)" }}>{node.start + t}</div>
               ))}
             </React.Fragment>
           );
@@ -382,11 +382,11 @@ export function MsTree({ st }) {
           const fills = st.ws[side === "L" ? "fillL" : "fillR"] || [];
           return (
             <React.Fragment key={side}>
-              <div style={{ position: "absolute", left: WS_X[side], top: wsTop - 30, fontWeight: 900, fontSize: 18, color: COL[side] }}>{side}</div>
+              <div style={{ position: "absolute", left: WS_X[side], top: wsTop - 30, fontWeight: 600, fontSize: 18, color: COL[side] }}>{side}</div>
               {data.vals.map((v, t) => (
                 <React.Fragment key={t}>
                   <div style={{ ...cellStyle(fills[t] || side), left: wsCellX(side, t), top: wsTop }}>{v}</div>
-                  <div style={{ position: "absolute", left: wsCellX(side, t) + CELL / 2 - 10, top: wsTop + CELL + 4, width: 20, textAlign: "center", fontSize: 12, fontWeight: 800, color: "var(--muted)" }}>{t + 1}</div>
+                  <div style={{ position: "absolute", left: wsCellX(side, t) + CELL / 2 - 10, top: wsTop + CELL + 4, width: 20, textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>{t + 1}</div>
                 </React.Fragment>
               ))}
               <div style={{ ...cellStyle("e"), left: wsCellX(side, data.vals.length), top: wsTop, opacity: 0.5, fontSize: 18 }}>∞</div>
@@ -431,10 +431,10 @@ export function SimMergeNew() {
           {showExplanation && (
             <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => (
               <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 96, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
-                {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{msRich(s.eq)}</div>}
+                {s.eq && <div style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.45 }}>{msRich(s.eq)}</div>}
                 {s.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(s.txt)}</div>}
                 {s.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(s.note)}</div>}
-                {s.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {s.cond}</div>}
+                {s.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {s.cond}</div>}
               </div>
             )} />
           )}
@@ -456,8 +456,8 @@ function MsVars({ vars }) {
         const soft = SOFT[name] || "rgba(120,120,130,0.10)";
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-            <span style={{ fontWeight: 900, fontSize: 16, color: col }}>{name}{tag ? <span style={{ fontSize: 10, fontWeight: 700, marginLeft: 2 }}>({tag})</span> : null}</span>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 30 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: soft, fontWeight: 800, fontSize: 15 }}>{val === null || val === undefined ? "–" : String(val)}</span>
+            <span style={{ fontWeight: 600, fontSize: 16, color: col }}>{name}{tag ? <span style={{ fontSize: 10, fontWeight: 600, marginLeft: 2 }}>({tag})</span> : null}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 30 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: soft, fontWeight: 600, fontSize: 15 }}>{val === null || val === undefined ? "–" : String(val)}</span>
           </span>
         );
       })}

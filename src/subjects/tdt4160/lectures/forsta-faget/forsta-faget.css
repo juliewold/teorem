@@ -48,7 +48,7 @@
   flex: 0 0 auto;
 }
 .fl-root .forsta-tema dl { margin: 0; display: grid; gap: 4px; }
-.fl-root .forsta-tema dt { font-weight: 700; font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+.fl-root .forsta-tema dt { font-weight: var(--weight-semibold); font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
 .fl-root .forsta-tema dt:first-child { margin-top: 0; }
 .fl-root .forsta-tema dd { margin: 0; line-height: 1.5; color: var(--fg); }
 .fl-root .forsta-tema-tekst { min-width: 0; }

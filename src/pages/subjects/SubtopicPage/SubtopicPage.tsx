@@ -26,11 +26,11 @@ function SubtopicDetails({ subjectId, topicId, subtopicId }: { subjectId: string
     }).catch(() => { if (!cancelled) setError("Kunne ikke hente undertemaet."); });
     return () => { cancelled = true; };
   }, [subjectId, topicId, subtopicId]);
-  if (error || !data) return <main className="subtopic-page learning-page site-container">{error ? <p role="alert">{error}</p> : <LoadingPlaceholder label="Laster undertema..." height={300} />}</main>;
+  if (error || !data) return <main className="subtopic-page learning-page page-container">{error ? <p role="alert">{error}</p> : <LoadingPlaceholder label="Laster undertema..." height={300} />}</main>;
   const sections = groupSubtopicContent(data.content, data.sourceContent);
   const sourced = data.concepts.filter(concept => data.content.some(block => block.conceptId === concept.id));
   const fallback = data.concepts.filter(concept => !sourced.some(item => item.id === concept.id));
-  return <main className="subtopic-page learning-page site-container">
+  return <main className="subtopic-page learning-page page-container">
     <header><p className="learning-label">Undertema</p><h1>{data.subtopics[0].name}</h1></header>
     {sections.length > 1 && <nav className="subtopic-sections-nav" aria-label="På denne siden">
       <span>På denne siden</span>

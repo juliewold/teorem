@@ -97,7 +97,7 @@ function box(pill, name, val, idx) {
       display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
       minWidth: pill ? 26 : 30, height: pill ? 24 : 28, padding: "0 6px", margin: "0 3px", verticalAlign: "middle",
       borderRadius: pill ? 999 : 6, border: "2px solid " + ch.border, background: ch.background, color: ch.color,
-      fontWeight: 800, fontSize: pill ? 14 : 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
+      fontWeight: 600, fontSize: pill ? 14 : 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
     }}>{val}</span>
   );
 }
@@ -114,7 +114,7 @@ export function lt(s) {
     if (m[2] !== undefined) {
       out.push(box(m[1] === "p" && m[2] !== "p", m[2], m[3], idx++));
     } else {
-      out.push(<span key={"c" + idx++} data-chip={m[4]} style={{ color: chip5(m[4]).color, fontWeight: 800 }}>{m[5]}</span>);
+      out.push(<span key={"c" + idx++} data-chip={m[4]} style={{ color: chip5(m[4]).color, fontWeight: 600 }}>{m[5]}</span>);
     }
     last = m.index + m[0].length;
   }
@@ -139,14 +139,14 @@ export function VarsPanel5({ vars, desc }) {
         const idx = isIdx !== undefined ? isIdx : INDEKS[name];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: navnFarge(role || name) }}>{name}</span>
+            <span style={{ fontWeight: 600, fontSize: 15, color: navnFarge(role || name) }}>{name}</span>
             <span data-chip={role || name} style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: idx ? 30 : 38, height: idx ? 26 : 34, padding: "0 8px",
               borderRadius: idx ? 999 : 8, border: "2px solid " + ch.border, color: ch.color,
-              background: ch.background, fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
+              background: ch.background, fontWeight: 600, fontSize: 15, fontVariantNumeric: "tabular-nums"
             }}>{val === null || val === undefined ? "–" : String(val)}</span>
-            {desc && desc[name] && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{desc[name]}</span>}
+            {desc && desc[name] && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{desc[name]}</span>}
           </span>
         );
       })}
@@ -158,9 +158,9 @@ export function VarsPanel5({ vars, desc }) {
 export function YellowBox5({ st, minH = 96 }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt(st.eq)}</div>}
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.txt)}</div>}
-      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
+      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {st.cond}</div>}
     </div>
   );
 }

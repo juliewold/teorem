@@ -242,7 +242,7 @@
   color: #1f1f1f;
   font-family: "Google Sans", Roboto, Arial, sans-serif;
   font-size: var(--text-14);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
   line-height: 20px;
   cursor: pointer;
 }

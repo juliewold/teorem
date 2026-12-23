@@ -108,17 +108,17 @@ function rb(s) {
     const m = t.match(/^\[\[([a-z]+):([^\]]*)\]\]$/);
     if (!m) return <React.Fragment key={k}>{t}</React.Fragment>;
     const kind = m[1], val = m[2];
-    if (kind === "p" || kind === "q" || kind === "r" || kind === "v") return <span key={k} style={{ color: BS_VARC[kind], fontWeight: 800 }}>{val}</span>;
+    if (kind === "p" || kind === "q" || kind === "r" || kind === "v") return <span key={k} style={{ color: BS_VARC[kind], fontWeight: 600 }}>{val}</span>;
     if (kind === "ip" || kind === "iq" || kind === "ir") {
       const col = BS_VARC[kind.slice(1)];
-      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 24, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: "2px solid " + col, background: BS_SOFT[kind.slice(1)], color: col, fontWeight: 800, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 24, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: "2px solid " + col, background: BS_SOFT[kind.slice(1)], color: col, fontWeight: 600, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
     }
     // Verdier: firkanter
     const st = kind === "vv" ? { border: "var(--v-B)", bg: BS_SOFT.v, fg: "var(--v-B)" }
       : kind === "vq" ? { border: "var(--v-q)", bg: BS_SOFT.q, fg: "var(--v-q)" }
       : kind === "vg" ? { border: "var(--green)", bg: "var(--green-soft)", fg: "var(--green)" }
       : { border: "var(--fg)", bg: "var(--surface)", fg: "var(--fg)" };
-    return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: "2px solid " + st.border, background: st.bg, color: st.fg, fontWeight: 900, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+    return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: "2px solid " + st.border, background: st.bg, color: st.fg, fontWeight: 600, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
   });
 }
 
@@ -164,8 +164,8 @@ export function BsFigure({ st, cur, A }) {
         {/* Søkeverdien v som en farget tallboks */}
         {showV && (
           <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 10 }}>
-            <span style={{ fontWeight: 900, fontSize: 22, color: "var(--v-B)" }}>v</span>
-            <span style={{ width: 62, height: 50, boxSizing: "border-box", border: "3px solid var(--v-B)", borderRadius: 10, background: BS_SOFT.v, color: "var(--v-B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 24 }}>{BS_V}</span>
+            <span style={{ fontWeight: 600, fontSize: 22, color: "var(--v-B)" }}>v</span>
+            <span style={{ width: 62, height: 50, boxSizing: "border-box", border: "3px solid var(--v-B)", borderRadius: 10, background: BS_SOFT.v, color: "var(--v-B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 24 }}>{BS_V}</span>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>søkeverdi</span>
           </div>
         )}
@@ -178,7 +178,7 @@ export function BsFigure({ st, cur, A }) {
           const inR = inRange(idx);
           const isQ = qIdx === idx && found === null;
           const isF = found === idx;
-          const base = { position: "absolute", left: x(k), top: CT, width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 30, transition: "all .35s ease" };
+          const base = { position: "absolute", left: x(k), top: CT, width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 30, transition: "all .35s ease" };
           let style;
           if (isF) style = { ...base, border: "4px solid var(--green)", background: "var(--green-soft)", color: "var(--green)" };
           else if (isQ) style = { ...base, border: "4px solid var(--v-q)", background: "rgba(14,116,144,0.16)", color: "var(--v-q)" };
@@ -188,7 +188,7 @@ export function BsFigure({ st, cur, A }) {
         })}
         {/* Indeksmarkører: avrundede piller under tallboksene */}
         {A.map((_, k) => (
-          <div key={"ix" + k} style={{ position: "absolute", left: x(k) + CELL / 2 - 16, top: CT + CELL + 10, width: 32, height: 24, boxSizing: "border-box", borderRadius: 999, border: "2px solid var(--muted)", color: "var(--muted)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 800 }}>{k + 1}</div>
+          <div key={"ix" + k} style={{ position: "absolute", left: x(k) + CELL / 2 - 16, top: CT + CELL + 10, width: 32, height: 24, boxSizing: "border-box", borderRadius: 999, border: "2px solid var(--muted)", color: "var(--muted)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 600 }}>{k + 1}</div>
         ))}
         {/* p, q og r under indeksene, i sine egne farger */}
         {A.map((_, k) => {
@@ -201,7 +201,7 @@ export function BsFigure({ st, cur, A }) {
           return (
             <div key={"tg" + k} style={{ position: "absolute", left: Math.max(0, Math.min(FIG_W - 124, x(k) + CELL / 2 - 62)), width: 124, top: CT + CELL + 38, display: "flex", justifyContent: "center", gap: 4 }}>
               {tags.map(([nm, col], j) => (
-                <span key={j} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 26, height: 26, padding: "0 6px", borderRadius: 7, border: "2px solid " + col, color: col, fontWeight: 900, fontSize: 16, background: "var(--surface)", boxSizing: "border-box" }}>{nm}</span>
+                <span key={j} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 26, height: 26, padding: "0 6px", borderRadius: 7, border: "2px solid " + col, color: col, fontWeight: 600, fontSize: 16, background: "var(--surface)", boxSizing: "border-box" }}>{nm}</span>
               ))}
             </div>
           );
@@ -216,9 +216,9 @@ const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57
 function ExplB({ st }) {
   return (
     <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 120, boxSizing: "border-box", color: "#1c1917", ...YELLOW_VARS }} aria-live="polite">
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.45 }}>{rb(st.eq)}</div>}
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.45 }}>{rb(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 16, marginTop: 4, lineHeight: 1.5 }}>{rb(st.txt)}</div>}
-      {st.cond && <div style={{ fontSize: 15, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
+      {st.cond && <div style={{ fontSize: 15, marginTop: 4, fontWeight: 600 }}>Svar: {st.cond}</div>}
     </div>
   );
 }
@@ -232,8 +232,8 @@ function VarsB({ vars }) {
         const shown = val === null || val === undefined ? "–" : String(val);
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 16, color: col }}>{name}</span>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 32 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: BS_SOFT[name === "A[q]" ? "A" : name], fontWeight: 800, fontSize: 16 }}>{shown}</span>
+            <span style={{ fontWeight: 600, fontSize: 16, color: col }}>{name}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 32 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: BS_SOFT[name === "A[q]" ? "A" : name], fontWeight: 600, fontSize: 16 }}>{shown}</span>
           </span>
         );
       })}

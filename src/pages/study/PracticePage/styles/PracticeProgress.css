@@ -23,17 +23,6 @@
   margin-bottom: 1.25rem;
 }
 
-.topic-progress-heading .page-label {
-  margin: 0 0 var(--space-4);
-
-  color: var(--app-accent);
-
-  font-size: var(--text-12);
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-}
-
 .topic-progress-heading h2 {
   margin: 0;
 
@@ -82,7 +71,7 @@
   color: var(--app-text);
 
   font-size: var(--text-18);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .topic-progress-group-header span {
@@ -94,7 +83,7 @@
   color: var(--app-accent);
 
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .topic-progress-grid {
@@ -134,6 +123,7 @@
   color: var(--app-accent);
 
   font-size: var(--text-14);
+  font-weight: var(--weight-medium);
 }
 
 .topic-progress-card-header > strong {
@@ -224,7 +214,7 @@
   color: var(--app-text);
 
   font-size: var(--text-18);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .topic-group-header span {

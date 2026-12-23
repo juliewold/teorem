@@ -20,7 +20,7 @@ export function Gjennomregnet({ tittel, oppgave, finn, steg, svar, ferdig, figur
         <div className="rule"><b>Vi skal finne:</b> {rt(finn)}</div>
         {figur}
         <MSol steps={steg.map((st, i) => (i === steg.length - 1 && typeof st === "object" ? { ...st, res: undefined } : st))} />
-        <div style={{ border: "3px solid " + MK.tot, borderRadius: 10, padding: "8px 12px", background: "var(--surface)", fontWeight: 800 }}>
+        <div style={{ border: "3px solid " + MK.tot, borderRadius: 10, padding: "8px 12px", background: "var(--surface)", fontWeight: 600 }}>
           {rt("Endelig svar: " + svar)}
         </div>
         <div className="small">{rt("Hvorfor er vi ferdige: " + ferdig)}</div>

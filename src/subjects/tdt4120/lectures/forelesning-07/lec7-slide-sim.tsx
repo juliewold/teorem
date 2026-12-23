@@ -85,11 +85,11 @@ export function ActTimeline({ view }) {
   return (
     <div style={{ position: "relative", height: H, margin: "0 0 10px", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", overflow: "hidden" }}>
       {ACT_NAMES.map((nm, i) => (
-        <div key={"l" + i} style={{ position: "absolute", left: 6, top: TOP + i * rowH + 5, fontWeight: 800, fontSize: 13 }}>{nm}</div>
+        <div key={"l" + i} style={{ position: "absolute", left: 6, top: TOP + i * rowH + 5, fontWeight: 600, fontSize: 13 }}>{nm}</div>
       ))}
       <div style={{ position: "absolute", left: labW, right: 8, top: TOP, bottom: 20 }}>
         {view.band && <div data-chip="dim" style={{ position: "absolute", left: pct(view.band[0]) + "%", width: pct(view.band[1] - view.band[0]) + "%", top: 0, bottom: 0, background: "var(--tl-band)", borderLeft: "2px dotted var(--n7-border)", borderRight: "2px dotted var(--n7-border)" }} />}
-        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: -19, transform: "translateX(-50%)", fontSize: 13, fontWeight: 900, color: "var(--t7-f)", background: "var(--surface)", border: "1.5px solid var(--t7-f)", borderRadius: 6, padding: "0 4px", lineHeight: "16px", whiteSpace: "nowrap" }}>f[k] = {view.kT}</div>}
+        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: -19, transform: "translateX(-50%)", fontSize: 13, fontWeight: 600, color: "var(--t7-f)", background: "var(--surface)", border: "1.5px solid var(--t7-f)", borderRadius: 6, padding: "0 4px", lineHeight: "16px", whiteSpace: "nowrap" }}>f[k] = {view.kT}</div>}
         {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: 0, bottom: 0, borderLeft: "2.5px solid var(--t7-f)" }} />}
         {ACT_NAMES.map((nm, i) => {
           const selected = view.sel.includes(i), rejected = view.rej.includes(i) && view.cur !== i, current = view.cur === i;
@@ -100,14 +100,14 @@ export function ActTimeline({ view }) {
             : { background: tint(role), border: "2px solid var(--t7-" + role + ")", color: `color-mix(in srgb, var(--t7-${role}) 60%, var(--fg))` };
           return (
             <div key={"b" + i} data-chip={role} style={{ position: "absolute", top: i * rowH + 3, left: pct(ACT_S[i]) + "%", width: pct(ACT_F[i] - ACT_S[i]) + "%", height: 20, boxSizing: "border-box", borderRadius: 6, display: "flex", alignItems: "center", overflow: "hidden", whiteSpace: "nowrap", ...style }}>
-              <span style={{ fontSize: 11, lineHeight: 1, fontWeight: 800, paddingLeft: 4 }}>{ACT_S[i]}–{ACT_F[i]}</span>
+              <span style={{ fontSize: 11, lineHeight: 1, fontWeight: 600, paddingLeft: 4 }}>{ACT_S[i]}–{ACT_F[i]}</span>
             </div>
           );
         })}
       </div>
       <div style={{ position: "absolute", left: labW, right: 8, bottom: 2, height: 16 }}>
         {[0, 2, 4, 6, 8, 10, 12, 14, 16].map(t => (
-          <div key={"t" + t} style={{ position: "absolute", left: pct(t) + "%", transform: "translateX(-50%)", fontSize: 11, color: "var(--muted)", fontWeight: 700 }}>{t}</div>
+          <div key={"t" + t} style={{ position: "absolute", left: pct(t) + "%", transform: "translateX(-50%)", fontSize: 11, color: "var(--muted)", fontWeight: 600 }}>{t}</div>
         ))}
       </div>
     </div>
@@ -266,7 +266,7 @@ export function HuffFigure({ st }) {
       edges.push(
         <g key={id + "-" + kid}>
           <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: lit ? "var(--t7-C)" : "var(--fg)" }} strokeWidth={lit ? 4 : 2} />
-          <text x={(x1 + x2) / 2 + (j === 0 ? -10 : 10)} y={(y1 + y2) / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: lit ? "var(--t7-C)" : "var(--fg)" }}>{j}</text>
+          <text x={(x1 + x2) / 2 + (j === 0 ? -10 : 10)} y={(y1 + y2) / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="600" style={{ fill: lit ? "var(--t7-C)" : "var(--fg)" }}>{j}</text>
         </g>
       );
     });
@@ -289,11 +289,11 @@ export function HuffFigure({ st }) {
         const kode = st.codes && d.kids === null ? huffPath(id).bits : null;
         return (
           <g key={id} opacity={dim ? 0.4 : 1}>
-            {navn && <text data-chip={role} x={cx} y={cy - R - 7} textAnchor="middle" fontSize="15" fontWeight="900" style={{ fill: `var(--t7-${role})` }}>{navn}</text>}
+            {navn && <text data-chip={role} x={cx} y={cy - R - 7} textAnchor="middle" fontSize="15" fontWeight="600" style={{ fill: `var(--t7-${role})` }}>{navn}</text>}
             <circle data-chip={role || "t"} cx={cx} cy={cy} r={R} style={{ fill, stroke }} strokeWidth={active ? 4 : 2.5} />
-            <text data-chip={role || "t"} x={cx} y={cy + 6} textAnchor="middle" fontSize="17" fontWeight="800" style={{ fill: numCol }}>{d.f}</text>
-            {d.kids === null && <text data-chip="tegn" x={cx} y={cy + R + 20} textAnchor="middle" fontSize="18" fontWeight="800" style={{ fill: txt7("tegn") }}>{id}</text>}
-            {kode && <text data-chip="C" x={cx} y={cy + R + 42} textAnchor="middle" fontSize="16" fontWeight="900" style={{ fill: "var(--t7-C)" }}>{kode}</text>}
+            <text data-chip={role || "t"} x={cx} y={cy + 6} textAnchor="middle" fontSize="17" fontWeight="600" style={{ fill: numCol }}>{d.f}</text>
+            {d.kids === null && <text data-chip="tegn" x={cx} y={cy + R + 20} textAnchor="middle" fontSize="18" fontWeight="600" style={{ fill: txt7("tegn") }}>{id}</text>}
+            {kode && <text data-chip="C" x={cx} y={cy + R + 42} textAnchor="middle" fontSize="16" fontWeight="600" style={{ fill: "var(--t7-C)" }}>{kode}</text>}
           </g>
         );
       })}
@@ -307,7 +307,7 @@ export function HuffExtra(st) {
   const roles = st.roles || {};
   return (
     <div>
-      {st.formula && <div style={{ textAlign: "center", fontSize: 17, fontWeight: 800, margin: "2px 0 6px" }}>{lt(st.formula, true)}</div>}
+      {st.formula && <div style={{ textAlign: "center", fontSize: 17, fontWeight: 600, margin: "2px 0 6px" }}>{lt(st.formula, true)}</div>}
       {st.table && (() => {
         // Tabellen snus til én rad per egenskap og én kolonne per tegn, så den blir lav og bred (kompakt layout).
         const kolonner = ["", ...st.table.rows.map(r => r[0])];
@@ -316,19 +316,19 @@ export function HuffExtra(st) {
           <div style={{ overflowX: "auto", margin: "0 0 4px" }}>
             <table className="tab" style={{ margin: "0 auto", fontSize: 13 }}>
               <thead><tr>{kolonner.map((c, k) => <th key={k}>{c}</th>)}</tr></thead>
-              <tbody>{rader.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={{ fontWeight: j === 0 ? 800 : 400, padding: "1px 6px" }}>{c}</td>)}</tr>)}</tbody>
+              <tbody>{rader.map((r, i) => <tr key={i}>{r.map((c, j) => <td key={j} style={{ fontWeight: j === 0 ? 600 : 400, padding: "1px 6px" }}>{c}</td>)}</tr>)}</tbody>
             </table>
           </div>
         );
       })()}
       {!st.table && queue.length > 0 && (
         <div>
-          <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700, marginBottom: 4 }}>Prioritetskø Q (minst frekvens først)</div>
+          <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 600, marginBottom: 4 }}>Prioritetskø Q (minst frekvens først)</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
             {queue.map(id => {
               const role = roles[id] || "Q";
               return (
-                <span key={"q" + id} data-chip={role} style={{ border: "2px solid var(--t7-" + role + ")", background: rolleBakgrunn(role), color: rolleTekst(role), borderRadius: 10, padding: "2px 8px", fontWeight: 800 }}>{id} = {htF(id)}</span>
+                <span key={"q" + id} data-chip={role} style={{ border: "2px solid var(--t7-" + role + ")", background: rolleBakgrunn(role), color: rolleTekst(role), borderRadius: 10, padding: "2px 8px", fontWeight: 600 }}>{id} = {htF(id)}</span>
               );
             })}
           </div>

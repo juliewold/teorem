@@ -20,7 +20,7 @@
   align-items: center;
   gap: 0 var(--space-8);
   color: var(--muted);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 }
 .fl-root .lecture-topic-progress .stars {
   gap: 0;

@@ -18,7 +18,7 @@
 .flashcard-status-chip-active {
   border-color: var(--app-control-border);
   background: var(--app-accent-soft);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .flashcard-status-count {
   margin-left: var(--space-4);

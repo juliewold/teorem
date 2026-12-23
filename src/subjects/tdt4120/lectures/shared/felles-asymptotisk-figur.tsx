@@ -128,7 +128,7 @@ export function AsymFig(props: AsymFigProps) {
             {n0s[k] !== null && n0s[k] <= X && (
               <g>
                 <line x1={sx(n0s[k])} x2={sx(n0s[k])} y1={pt} y2={H - pb} stroke={AF_COL[b.type]} strokeWidth="1.5" strokeDasharray="3 4" />
-                <text x={sx(n0s[k]) + 5} y={pt + 14 + k * 16} style={{ fill: AF_COL[b.type] }} fontSize="13" fontWeight="700">n₀ = {n0s[k]} ({AF_SYM[b.type]})</text>
+                <text x={sx(n0s[k]) + 5} y={pt + 14 + k * 16} style={{ fill: AF_COL[b.type] }} fontSize="13" fontWeight="600">n₀ = {n0s[k]} ({AF_SYM[b.type]})</text>
               </g>
             )}
           </g>

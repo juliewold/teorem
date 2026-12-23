@@ -10,7 +10,7 @@
 .subtopic-page .subtopic-sections-nav ul,
 .subtopic-page .subtopic-concept-links ul { display: flex; flex-wrap: wrap; gap: var(--space-6) 20px; list-style: none; padding: 0; margin: var(--space-4) 0 0; }
 .subtopic-page .subtopic-sections-nav ul { gap: var(--space-8); margin-top: var(--space-8); }
-.subtopic-page .subtopic-sections-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: var(--space-4) var(--space-12); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: var(--app-text); text-decoration: none; font-size: var(--text-15); font-weight: 600; }
+.subtopic-page .subtopic-sections-nav a { display: inline-flex; align-items: center; min-height: 36px; padding: var(--space-4) var(--space-12); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: var(--app-text); text-decoration: none; font-size: var(--text-15); font-weight: var(--weight-medium); }
 .subtopic-page .subtopic-sections-nav a:hover { color: var(--app-accent); text-decoration: underline; }
 .subtopic-page .subtopic-sections-nav a:hover { border-color: var(--app-accent); }
 .subtopic-page .subtopic-sections-nav + .subtopic-content-section { margin-top: 20px; }

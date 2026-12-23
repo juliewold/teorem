@@ -41,7 +41,7 @@ export function PracticeSessionView({
       : numberAnswer.trim() !== "";
 
   return (
-    <main className="practice-page site-container">
+    <main className="practice-page page-container">
       {saveStatus}
 
       <section className="question-section">

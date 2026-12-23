@@ -74,7 +74,7 @@ export function FigurToBitPrediktor() {
         return (
           <g key={t.kode}>
             <circle cx={t.x} cy={y} r={38} fill={"var(--surface)"} stroke={predikerTatt ? farge("rd") : farge("imm")} strokeWidth={2.5} />
-            <text x={t.x} y={y + 6} textAnchor="middle" style={{ ...TEKST, fontWeight: 700, fontSize: 18 }}>{t.kode}</text>
+            <text x={t.x} y={y + 6} textAnchor="middle" style={{ ...TEKST, fontWeight: 600, fontSize: 18 }}>{t.kode}</text>
             <text x={t.x} y={y + 62} textAnchor="middle" style={TEKST}>{t.tekst}</text>
             <text x={t.x} y={y + 80} textAnchor="middle" style={{ ...SVAK, fill: predikerTatt ? farge("rd") : farge("imm") }}>
               {predikerTatt ? "predikerer tatt" : "predikerer ikke tatt"}
@@ -132,7 +132,7 @@ export function FigurVirtuellTilFysisk() {
   const boks = (x: number, y: number, w: number, h: number, tekst: string, rolle: Rolle, under?: string) => (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={8} fill={rolleStil(rolle).bg} stroke={rolleStil(rolle).c} strokeWidth={1.5} />
-      <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ ...TEKST, fill: rolleStil(rolle).tekst, fontWeight: 700 }}>{tekst}</text>
+      <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ ...TEKST, fill: rolleStil(rolle).tekst, fontWeight: 600 }}>{tekst}</text>
       {under && <text x={x + w / 2} y={y + h + 16} textAnchor="middle" style={SVAK}>{under}</text>}
     </g>
   );
@@ -173,7 +173,7 @@ export function FigurSramDram() {
   return (
     <svg className="t4160-figur" viewBox="0 0 680 260" role="img" aria-label="En SRAM-celle med seks transistorer og en DRAM-celle med én transistor og én kondensator">
       <rect x={20} y={20} width={300} height={220} rx={10} fill="none" stroke="var(--line)" />
-      <text x={170} y={46} textAnchor="middle" style={{ ...TEKST, fontWeight: 700 }}>SRAM-celle</text>
+      <text x={170} y={46} textAnchor="middle" style={{ ...TEKST, fontWeight: 600 }}>SRAM-celle</text>
       <rect x={70} y={70} width={200} height={70} rx={8} fill={rolleStil("rd").bg} stroke={rolleStil("rd").c} />
       <text x={170} y={100} textAnchor="middle" style={{ ...TEKST, fill: rolleStil("rd").tekst }}>2 kryssforbundne invertere</text>
       <text x={170} y={120} textAnchor="middle" style={{ ...SVAK, fill: rolleStil("rd").tekst }}>(4 transistorer)</text>
@@ -183,7 +183,7 @@ export function FigurSramDram() {
       <text x={170} y={234} textAnchor="middle" style={SVAK}>Raskt, men dyrt per bit.</text>
 
       <rect x={360} y={20} width={300} height={220} rx={10} fill="none" stroke="var(--line)" />
-      <text x={510} y={46} textAnchor="middle" style={{ ...TEKST, fontWeight: 700 }}>DRAM-celle</text>
+      <text x={510} y={46} textAnchor="middle" style={{ ...TEKST, fontWeight: 600 }}>DRAM-celle</text>
       <rect x={410} y={70} width={200} height={70} rx={8} fill={rolleStil("minne").bg} stroke={rolleStil("minne").c} />
       <text x={510} y={100} textAnchor="middle" style={{ ...TEKST, fill: rolleStil("minne").tekst }}>1 transistor</text>
       <text x={510} y={120} textAnchor="middle" style={{ ...SVAK, fill: rolleStil("minne").tekst }}>(styrt av ordlinjen)</text>

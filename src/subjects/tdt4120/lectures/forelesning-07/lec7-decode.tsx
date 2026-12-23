@@ -48,8 +48,8 @@ function BitRad({ i }) {
         return (
           <g key={k} opacity={lest ? 0.5 : 1}>
             <rect x={x + 2} y={BIT_Y} width={BIT_W - 4} height="28" rx="6" style={{ fill: nu || lest ? c.background : t.background, stroke: nu || lest ? c.border : t.border, strokeWidth: nu ? 3.5 : 2 }} />
-            <text x={x + BIT_W / 2} y={BIT_Y + 20} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: nu || lest ? c.color : t.color }}>{b}</text>
-            <text x={x + BIT_W / 2} y={BIT_Y + 46} textAnchor="middle" style={{ fontSize: 11, fontWeight: 700, fill: "var(--muted)" }}>{n}</text>
+            <text x={x + BIT_W / 2} y={BIT_Y + 20} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: nu || lest ? c.color : t.color }}>{b}</text>
+            <text x={x + BIT_W / 2} y={BIT_Y + 46} textAnchor="middle" style={{ fontSize: 11, fontWeight: 600, fill: "var(--muted)" }}>{n}</text>
             {nu && <path d={`M ${x + BIT_W / 2 - 5} ${BIT_Y - 2} L ${x + BIT_W / 2 + 5} ${BIT_Y - 2} L ${x + BIT_W / 2} ${BIT_Y + 4} Z`} style={{ fill: c.border }} />}
           </g>
         );
@@ -77,7 +77,7 @@ function Tre({ x, hot, path, node }) {
       edges.push(
         <g key={id + "-" + kid} opacity={onPath || lit ? 1 : 0.5}>
           <line x1={sx} y1={sy} x2={ex} y2={ey} style={{ stroke: lit ? bit.border : "var(--fg)" }} strokeWidth={lit ? 4 : 2} />
-          <text x={(x1 + x2) / 2 + (j === 0 ? -9 : 9)} y={(y1 + y2) / 2 + 5} textAnchor={j === 0 ? "end" : "start"} style={{ fontSize: 15, fontWeight: 900, fill: lit ? bit.color : "var(--fg)" }}>{j}</text>
+          <text x={(x1 + x2) / 2 + (j === 0 ? -9 : 9)} y={(y1 + y2) / 2 + 5} textAnchor={j === 0 ? "end" : "start"} style={{ fontSize: 15, fontWeight: 600, fill: lit ? bit.color : "var(--fg)" }}>{j}</text>
         </g>
       );
     });
@@ -94,8 +94,8 @@ function Tre({ x, hot, path, node }) {
         return (
           <g key={id} opacity={onPath || isNode ? 1 : 0.5}>
             <circle data-chip={isNode ? "x" : "t"} cx={cx} cy={cy} r={R} style={{ fill: (c || NOYTRAL7).background, stroke: (c || NOYTRAL7).border }} strokeWidth={isNode ? 4 : 2} />
-            <text x={cx} y={cy + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: (c || NOYTRAL7).color }}>{d.f}</text>
-            {d.kids === null && <text x={cx} y={cy + R + 20} textAnchor="middle" style={{ fontSize: 17, fontWeight: 900, fill: txt7("tegn") }}>{id}</text>}
+            <text x={cx} y={cy + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: (c || NOYTRAL7).color }}>{d.f}</text>
+            {d.kids === null && <text x={cx} y={cy + R + 20} textAnchor="middle" style={{ fontSize: 17, fontWeight: 600, fill: txt7("tegn") }}>{id}</text>}
           </g>
         );
       })}
@@ -107,14 +107,14 @@ function Tre({ x, hot, path, node }) {
 function Melding({ skrevet, ferdig }) {
   return (
     <g>
-      <text x={BIT_X0} y={MEL_Y + 22} style={{ fontSize: 14, fontWeight: 800, fill: "var(--fg)" }}>Melding:</text>
+      <text x={BIT_X0} y={MEL_Y + 22} style={{ fontSize: 14, fontWeight: 600, fill: "var(--fg)" }}>Melding:</text>
       {skrevet.length === 0 && <text x={112} y={MEL_Y + 22} style={{ fontSize: 14, fill: "var(--muted)" }}>ingenting ennå</text>}
       {skrevet.map((ch, k) => {
         const c = chip7(ferdig ? "ok" : "tegn");
         return (
           <g key={k}>
             <rect x={112 + k * 32} y={MEL_Y} width="28" height="28" rx="6" style={{ fill: c.background, stroke: c.border, strokeWidth: 2 }} />
-            <text x={112 + k * 32 + 14} y={MEL_Y + 20} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: c.color }}>{ch}</text>
+            <text x={112 + k * 32 + 14} y={MEL_Y + 20} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: c.color }}>{ch}</text>
           </g>
         );
       })}

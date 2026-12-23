@@ -229,7 +229,7 @@ function T({ x, y, children, size = 26, bold = false, anchor = "middle", farge =
   x: number; y: number; children: ReactNode; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; farge?: string; mono?: boolean;
 }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} style={{ fill: farge, fontSize: size, fontWeight: bold ? 700 : 400, fontFamily: mono ? "ui-monospace, monospace" : undefined }}>
+    <text x={x} y={y} textAnchor={anchor} style={{ fill: farge, fontSize: size, fontWeight: bold ? 600 : 400, fontFamily: mono ? "ui-monospace, monospace" : undefined }}>
       {children}
     </text>
   );
@@ -253,7 +253,7 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
   const sig = (navn: string, v: string | number | undefined, veiId: string, x: number, y: number, anchor: "start" | "end") => {
     const aktivt = veier.has(veiId);
     return (
-      <text x={x} y={y} textAnchor={anchor} style={{ fill: aktivt ? rolleFarge("opcode") : "var(--muted)", fontSize: 24, fontWeight: aktivt ? 700 : 400 }}>
+      <text x={x} y={y} textAnchor={anchor} style={{ fill: aktivt ? rolleFarge("opcode") : "var(--muted)", fontSize: 24, fontWeight: aktivt ? 600 : 400 }}>
         {navn}{v !== undefined ? ` = ${v}` : ""}
       </text>
     );
@@ -524,8 +524,8 @@ export function FlersyklusTilstander({ tilstand, forrige }: { tilstand?: number;
         return (
           <g key={id}>
             <circle cx={n.x} cy={n.y} r={RADIUS} style={{ fill: aktiv ? rolleStil(ROLLE_FOR.tilstand).bg : "var(--surface)", stroke: aktiv ? rolleStil(ROLLE_FOR.tilstand).c : "var(--muted)" }} strokeWidth={aktiv ? 4 : 1.8} opacity={aktiv || tilstand === undefined ? 1 : 0.6} />
-            <text x={n.x} y={n.y + 7} textAnchor="middle" style={{ fill: aktiv ? rolleStil(ROLLE_FOR.tilstand).tekst : "var(--fg)", fontSize: 18, fontWeight: 700 }}>{id}</text>
-            <text x={n.plass === "venstre" ? n.x - RADIUS - 6 : n.plass === "hoyre-over" ? n.x + RADIUS + 6 : n.x} y={n.plass === "venstre" ? n.y + 4 : n.plass === "hoyre-over" ? n.y - 10 : n.y + RADIUS + 16} textAnchor={n.plass === "venstre" ? "end" : n.plass === "hoyre-over" ? "start" : "middle"} style={{ fill: aktiv ? "var(--fg)" : "var(--muted)", fontSize: 12, fontWeight: aktiv ? 700 : 400 }}>{n.navn}</text>
+            <text x={n.x} y={n.y + 7} textAnchor="middle" style={{ fill: aktiv ? rolleStil(ROLLE_FOR.tilstand).tekst : "var(--fg)", fontSize: 18, fontWeight: 600 }}>{id}</text>
+            <text x={n.plass === "venstre" ? n.x - RADIUS - 6 : n.plass === "hoyre-over" ? n.x + RADIUS + 6 : n.x} y={n.plass === "venstre" ? n.y + 4 : n.plass === "hoyre-over" ? n.y - 10 : n.y + RADIUS + 16} textAnchor={n.plass === "venstre" ? "end" : n.plass === "hoyre-over" ? "start" : "middle"} style={{ fill: aktiv ? "var(--fg)" : "var(--muted)", fontSize: 12, fontWeight: aktiv ? 600 : 400 }}>{n.navn}</text>
           </g>
         );
       })}

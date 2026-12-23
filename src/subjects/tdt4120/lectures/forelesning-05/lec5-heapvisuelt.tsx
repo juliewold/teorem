@@ -19,7 +19,7 @@ function HeapTre({ verdier, brudd = [] }) {
         return (
           <g key={p}>
             <circle cx={x} cy={y} r={18} fill="var(--surface)" stroke={feil ? "#dc2626" : "#2563eb"} strokeWidth={3} />
-            <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--fg)">{verdier[p - 1]}</text>
+            <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--fg)">{verdier[p - 1]}</text>
           </g>
         );
       })}
@@ -36,7 +36,7 @@ function Tabell({ verdier, brudd = [] }) {
         const feil = brudd.some(([a, b]) => a === p || b === p);
         return (
           <div key={p} style={{ textAlign: "center" }}>
-            <div style={{ width: 36, height: 36, lineHeight: "36px", border: `2px solid ${feil ? "#dc2626" : "#2563eb"}`, borderRadius: 6, fontWeight: 800, background: "var(--surface)" }}>{v}</div>
+            <div style={{ width: 36, height: 36, lineHeight: "36px", border: `2px solid ${feil ? "#dc2626" : "#2563eb"}`, borderRadius: 6, fontWeight: 600, background: "var(--surface)" }}>{v}</div>
             <div style={{ fontSize: 14, color: "var(--muted)" }}>{p}</div>
           </div>
         );
@@ -53,12 +53,12 @@ export function HeapPar() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 14, margin: "10px 0" }}>
       <div style={{ flex: "1 1 280px", minWidth: 0, border: "1px solid var(--line)", borderRadius: 10, padding: 10, background: "var(--surface)" }}>
-        <div style={{ fontWeight: 900, color: "#15803d" }}>Maks-heap: alle forelder er minst like store som barna</div>
+        <div style={{ fontWeight: 600, color: "#15803d" }}>Maks-heap: alle forelder er minst like store som barna</div>
         <HeapTre verdier={gyldig} />
         <Tabell verdier={gyldig} />
       </div>
       <div style={{ flex: "1 1 280px", minWidth: 0, border: "1px solid var(--line)", borderRadius: 10, padding: 10, background: "var(--surface)" }}>
-        <div style={{ fontWeight: 900, color: "#dc2626" }}>Ikke en heap: 4 har barnet 9, som er større</div>
+        <div style={{ fontWeight: 600, color: "#dc2626" }}>Ikke en heap: 4 har barnet 9, som er større</div>
         <HeapTre verdier={ugyldig} brudd={brudd} />
         <Tabell verdier={ugyldig} brudd={brudd} />
       </div>

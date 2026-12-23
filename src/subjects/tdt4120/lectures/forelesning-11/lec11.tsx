@@ -84,7 +84,7 @@ export const LECTURE11 = {
             <table className="tab c11-tab" style={{ maxWidth: 520 }}>
               <thead><tr><th style={{ color: VCOL11.k }}>k</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
               <tbody>
-                <tr><td>{rtc11("$d_{12}^{(k)}$")}</td><Td>3</Td><Td>3</Td><Td>3</Td><Td>3</Td><Td>3</Td><td style={{ color: "var(--c11-d)", fontWeight: 900 }}>1</td></tr>
+                <tr><td>{rtc11("$d_{12}^{(k)}$")}</td><Td>3</Td><Td>3</Td><Td>3</Td><Td>3</Td><Td>3</Td><td style={{ color: "var(--c11-d)", fontWeight: 600 }}>1</td></tr>
                 <tr><td>Tillatte mellomnoder</td><Td>ingen</Td><Td>1</Td><Td>1, 2</Td><Td>1, 2, 3</Td><Td>1, 2, 3, 4</Td><Td>1, 2, 3, 4, 5</Td></tr>
               </tbody>
             </table>

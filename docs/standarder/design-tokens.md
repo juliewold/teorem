@@ -76,12 +76,20 @@ komponenter legges inn i `theme.css`.
 
 ## Typografi
 
-- Skriften er `system-ui`. Ingen skriftfil lastes ned, bortsett fra Google Sans på Google-knappen.
+- Skriften er Inter (`--font-sans`), i grensesnittet og i undervisningen. Filene ligger i `public/fonts/inter/`, og
+  `src/styles/fonts.css` laster dem. Kode, matematikk og Google-knappen har egne skrifter.
+- Bokstavavstand på overskrifter: `--tracking-heading`, og `--tracking-display` på hovedoverskriften på forsiden. Inter
+  strammer selv inn stor tekst, så verdiene er små.
+- I undervisningsfigurer skiller 600 mot 400 det aktive fra resten. 600 mot 500 er for svakt. Bruk også farge eller ramme.
 - Størrelser: `--text-12`, `-13`, `-14`, `-15`, `-16`, `-18`, `-20`, `-24` og `-32`. Tallet er px ved vanlig tekststørrelse.
   Verdiene er `rem`, så teksten følger størrelsen brukeren har valgt i nettleseren.
 - 14 og 15 er for kontroller og hjelpetekst, 16 for brødtekst, 18–24 for overskrifter i kort og seksjoner, og 32 for sidetittel.
   12 er den minste størrelsen.
-- Vekter: 400, 500, 600 og 700. 800 bare for korte merkelapper og store tall.
+- Sidetittelen bruker `--text-title`: 32 px, og 28 px på mobil. Seksjonsoverskrifter er 20. Standardene ligger i
+  `src/styles/base.css`, så en side trenger ikke egne størrelser.
+- Tre vekter: `--weight-regular` (400) for løpende tekst, `--weight-medium` (500) for kontroller, merkelapper, fagkoder og
+  titler som gjentas i kort og rader, og `--weight-semibold` (600) for overskrifter, hovedknapper og utheving. Ingen
+  stilark bruker tall eller tyngre vekter.
 - Leksjoner, notatinnhold og eksamensnotater har egne størrelser. De endres ikke som del av grensesnittet.
 
 ## Avstander
@@ -90,6 +98,14 @@ komponenter legges inn i `theme.css`.
 - Halvtrinnene `--space-2`, `-6`, `-10` og `-14` er for små deler, som merker, ikonknapper og tette lister.
 - Noen eldre regler har fortsatt 20, 28 eller 40 px. De ligger mer enn 2 px fra et trinn, og flyttes bare når siden likevel
   endres. Ny kode bruker 16 eller 24, 24 eller 32, og 32 eller 48.
+
+## Sideramme
+
+- `src/styles/layout.css` eier `.page-container`, `.page-label`, `.page-description` og `.back-link`. Alle sidestilark er
+  globale, så en side avgrenser egne regler med sin egen klasse.
+- Siden er en `<main className="page-container">`. Rammen gir marg og luft over og under. Siden setter ikke dette selv.
+- Tre bredder: oversikter bruker full bredde (1280 px), arbeidssider i én spalte `--page-width-reading` (880 px), og
+  løpende tekst `--page-width-text` (760 px). Undervisningen har egen lesebredde.
 
 ## Hjørner, skygger og lag
 

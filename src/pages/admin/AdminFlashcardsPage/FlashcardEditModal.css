@@ -26,7 +26,7 @@
   margin: 0;
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -35,7 +35,7 @@
   overflow: hidden;
   color: var(--app-text);
   font-size: var(--text-16);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -127,7 +127,7 @@
 .fc-field > label {
   color: var(--app-text);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .fc-required {
   color: var(--app-accent);
@@ -165,11 +165,11 @@
   margin: 0;
   color: var(--app-text);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .fc-hint-inline {
   color: var(--app-muted);
-  font-weight: 400;
+  font-weight: var(--weight-regular);
 }
 /* Switch used for "Flervalgskort" */
 .fc-switch {
@@ -179,7 +179,7 @@
   gap: var(--space-8);
   color: var(--app-text);
   font-size: var(--text-13);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   cursor: pointer;
   user-select: none;
 }
@@ -232,7 +232,7 @@
   padding: var(--space-12) 0;
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   list-style: none;
   cursor: pointer;
 }
@@ -268,7 +268,7 @@
 .fc-extras .admin-flashcard-image-field > label {
   color: var(--app-text);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .fc-extras input[type="file"] {
   font: inherit;
@@ -283,7 +283,7 @@
   background: var(--app-surface-raised);
   color: var(--app-text);
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   cursor: pointer;
 }
 .fc-extras input[type="file"]::file-selector-button:hover {
@@ -313,15 +313,15 @@
 }
 .fc-status-error {
   color: var(--app-danger-text);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .fc-status-success {
   color: var(--app-success-text);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .fc-status-changes {
   color: var(--app-accent);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .fc-status-muted {
   color: var(--app-muted);

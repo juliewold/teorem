@@ -31,7 +31,7 @@
   background: transparent;
   color: inherit;
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   text-align: left;
   cursor: pointer;
 }

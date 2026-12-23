@@ -29,7 +29,7 @@
   background: var(--theme-surface);
   color: var(--theme-text);
   border-radius: 0.4rem;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .runtime-example .runtime-pivot {
   border: 2px solid #db2777;
@@ -54,7 +54,7 @@
 .runtime-lines {
   color: var(--theme-accent);
   font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .runtime-cost {
   grid-column: 2;
@@ -62,7 +62,7 @@
 .runtime-result {
   overflow-x: auto;
   margin-bottom: 0;
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
 }
 .runtime-example {
   flex-wrap: wrap;

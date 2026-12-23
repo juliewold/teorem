@@ -57,14 +57,14 @@ export function FigurVideresending() {
         return (
           <g key={s.navn}>
             <rect x={s.x} y={40} width={120} height={60} rx={10} style={{ fill: r.bg, stroke: r.c, strokeWidth: 2 }} />
-            <text x={s.x + 60} y={76} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fill: r.tekst, fontWeight: 800, fontSize: 18 }}>{s.navn}</text>
+            <text x={s.x + 60} y={76} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fill: r.tekst, fontWeight: 600, fontSize: 18 }}>{s.navn}</text>
           </g>
         );
       })}
       {register.map(r => (
         <g key={r.navn}>
           <rect x={r.x - 4} y={34} width={8} height={74} style={{ fill: "var(--muted)", opacity: 0.6 }} />
-          <text x={r.x} y={26} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fontWeight: 700, fill: "var(--muted)" }}>{r.navn}</text>
+          <text x={r.x} y={26} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fontWeight: 600, fill: "var(--muted)" }}>{r.navn}</text>
         </g>
       ))}
 
@@ -72,22 +72,22 @@ export function FigurVideresending() {
       <path d="M309 128 H350 V150 M309 128 H426 V150" fill="none" strokeWidth={1.6} style={{ stroke: "var(--muted)" }} />
       <path d="M455 108 V118 H368 V150 M455 118 H444 V150" fill="none" strokeWidth={3} style={{ stroke: aKilde.c }} markerEnd="url(#f8-pil-a)" />
       <path d="M605 108 V140 H386 V150 M462 140 V150" fill="none" strokeWidth={3} strokeDasharray="7 5" style={{ stroke: bKilde.c }} markerEnd="url(#f8-pil-b)" />
-      <text x={520} y={114} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: aKilde.c }}>10 · EX/MEM</text>
-      <text x={556} y={162} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: bKilde.c }}>01 · MEM/WB</text>
+      <text x={520} y={114} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: aKilde.c }}>10 · EX/MEM</text>
+      <text x={556} y={162} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: bKilde.c }}>01 · MEM/WB</text>
       <text x={250} y={122} textAnchor="end" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fill: "var(--muted)" }}>00 · ID/EX</text>
 
       {/* To multipleksere, en for hver ALU-inngang */}
       <rect x={336} y={150} width={64} height={56} rx={10} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />
-      <text x={368} y={183} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 800, fill: "var(--fg)" }}>Mux A</text>
+      <text x={368} y={183} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 600, fill: "var(--fg)" }}>Mux A</text>
       <rect x={412} y={150} width={64} height={56} rx={10} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />
-      <text x={444} y={183} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 800, fill: "var(--fg)" }}>Mux B</text>
+      <text x={444} y={183} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 600, fill: "var(--fg)" }}>Mux B</text>
       <path d="M368 206 V262 M444 206 V262" fill="none" strokeWidth={1.6} style={{ stroke: "var(--fg)" }} />
       <text x={368} y={224} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: "var(--muted)" }}>ForwardA</text>
       <text x={444} y={224} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: "var(--muted)" }}>ForwardB</text>
 
       {/* ALU i EX med inngangene A og B */}
       <rect x={336} y={262} width={140} height={40} rx={8} style={{ fill: rolleStil(STEG_ROLLE.EX).bg, stroke: rolleStil(STEG_ROLLE.EX).c, strokeWidth: 2 }} />
-      <text x={406} y={288} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: rolleStil(STEG_ROLLE.EX).tekst }}>ALU</text>
+      <text x={406} y={288} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 600, fill: rolleStil(STEG_ROLLE.EX).tekst }}>ALU</text>
 
       <text x={400} y={322} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fill: "var(--muted)" }}>00 = ingen videresending, verdien fra registerfila</text>
     </svg>
@@ -112,8 +112,8 @@ export function FigurFaredeteksjon() {
       </defs>
 
       {/* Stegene */}
-      <text x={176} y={158} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "var(--muted)" }}>IF</text>
-      <text x={360} y={118} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "var(--muted)" }}>ID</text>
+      <text x={176} y={158} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "var(--muted)" }}>IF</text>
+      <text x={360} y={118} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "var(--muted)" }}>ID</text>
 
       {/* Datastien: PC, instruksjonsminne og registerfila */}
       <PcSymbol x={20} y={220} w={56} h={60} aktiv rolle="pc" />
@@ -125,26 +125,26 @@ export function FigurFaredeteksjon() {
 
       {/* IF/ID og ID/EX */}
       <rect x={252} y={130} width={12} height={210} style={{ fill: "var(--muted)", opacity: 0.6 }} />
-      <text x={246} y={122} textAnchor="end" style={{ fontSize: 12, fontWeight: 700, fill: "var(--muted)" }}>IF/ID</text>
+      <text x={246} y={122} textAnchor="end" style={{ fontSize: 12, fontWeight: 600, fill: "var(--muted)" }}>IF/ID</text>
       <rect x={500} y={110} width={12} height={230} style={{ fill: "var(--muted)", opacity: 0.6 }} />
-      <text x={506} y={358} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: "var(--muted)" }}>ID/EX</text>
+      <text x={506} y={358} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: "var(--muted)" }}>ID/EX</text>
 
       {/* Kontroll, mux som setter 0 ved stans, og faredeteksjon */}
       <rect x={290} y={44} width={110} height={34} rx={17} style={{ fill: kontroll.bg, stroke: kontroll.c, strokeWidth: 2 }} />
-      <text x={345} y={66} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: kontroll.tekst }}>Kontroll</text>
+      <text x={345} y={66} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: kontroll.tekst }}>Kontroll</text>
       <path d="M400 61 H428 V122 H446" {...linje} markerEnd={pil} />
       <MuxSymbol x={446} y={104} w={36} h={60} aktiv rolle="funct3" topp="1" bunn="0" />
       <path d="M482 134 H500" {...linje} markerEnd={pil} />
       <rect x={470} y={30} width={150} height={56} rx={14} style={{ fill: stans.bg, stroke: stans.c, strokeWidth: 2.4 }} />
-      <text x={545} y={53} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: stans.tekst }}>Faredeteksjon</text>
-      <text x={545} y={71} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: stans.tekst }}>enhet</text>
+      <text x={545} y={53} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: stans.tekst }}>Faredeteksjon</text>
+      <text x={545} y={71} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: stans.tekst }}>enhet</text>
       <path d="M470 58 H464 V104" fill="none" strokeWidth={2} style={{ stroke: valg.c }} markerEnd={pil} />
 
       {/* PCWrite og IF/IDWrite: stans av PC og IF/ID */}
       <path d="M520 30 V14 H48 V220" fill="none" strokeWidth={2} style={{ stroke: stans.c }} markerEnd={pil} />
-      <text x={250} y={10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: stans.c }}>PCWrite</text>
+      <text x={250} y={10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: stans.c }}>PCWrite</text>
       <path d="M500 86 V96 H258 V130" fill="none" strokeWidth={2} style={{ stroke: stans.c }} markerEnd={pil} />
-      <text x={300} y={90} style={{ fontSize: 13, fontWeight: 800, fill: stans.c }}>IF/IDWrite</text>
+      <text x={300} y={90} style={{ fontSize: 13, fontWeight: 600, fill: stans.c }}>IF/IDWrite</text>
 
       {/* Inngangene til faredeteksjon: registerne i IF/ID, og Rd og MemRead i ID/EX */}
       <path d="M258 340 V372 H545 V86" {...linje} strokeWidth={1.6} style={{ stroke: "var(--muted)" }} markerEnd={pil} />
@@ -170,18 +170,18 @@ export function FigurLoadUse() {
   return (
     <svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="lw og en avhengig add: verdien er klar etter MEM, så add må stanse én sykel" className="t4160-f8-svg">
       {[1, 2, 3, 4, 5, 6, 7].map(c => (
-        <text key={c} x={kolonne(c) + 36} y={24} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 700, fill: "var(--muted)" }}>{c}</text>
+        <text key={c} x={kolonne(c) + 36} y={24} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 14, fontWeight: 600, fill: "var(--muted)" }}>{c}</text>
       ))}
       {rader.map(r => (
         <g key={r.navn}>
-          <text x={12} y={r.y + 22} className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 700, fill: "var(--fg)" }}>{r.navn}</text>
+          <text x={12} y={r.y + 22} className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>{r.navn}</text>
           {r.celler.map(cel => {
             const x = kolonne(cel.c) + 6;
             if (cel.s === "S") {
               return (
                 <g key={cel.c}>
                   <rect x={x} y={r.y} width={68} height={40} rx={8} style={{ fill: "transparent", stroke: "var(--muted)", strokeWidth: 2, strokeDasharray: "5 4" }} />
-                  <text x={x + 34} y={r.y + 27} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--muted)" }}>S</text>
+                  <text x={x + 34} y={r.y + 27} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 600, fill: "var(--muted)" }}>S</text>
                 </g>
               );
             }
@@ -189,7 +189,7 @@ export function FigurLoadUse() {
             return (
               <g key={cel.c}>
                 <rect x={x} y={r.y} width={68} height={40} rx={8} style={{ fill: st.bg, stroke: st.c, strokeWidth: 2 }} />
-                <text x={x + 34} y={r.y + 27} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: st.tekst }}>{cel.s}</text>
+                <text x={x + 34} y={r.y + 27} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 600, fill: st.tekst }}>{cel.s}</text>
               </g>
             );
           })}
@@ -198,8 +198,8 @@ export function FigurLoadUse() {
       {/* Verdien er først klar i MEM/WB i sykel 5, og da kan den videresendes til ALU i EX */}
       <line x1={kolonne(4) + 40} y1={104} x2={kolonne(4) + 40} y2={176} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "4 3" }} />
       <line x1={kolonne(5) + 40} y1={104} x2={kolonne(5) + 40} y2={176} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "4 3" }} />
-      <text x={kolonne(4) + 40} y={196} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>sykel 4</text>
-      <text x={kolonne(5) + 40} y={196} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 700, fill: "var(--muted)" }}>sykel 5</text>
+      <text x={kolonne(4) + 40} y={196} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>sykel 4</text>
+      <text x={kolonne(5) + 40} y={196} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>sykel 5</text>
       <text x={12} y={222} className="t4160-f8-svg-tekst" style={{ fontSize: 14, fill: "var(--fg)" }}>I sykel 4 er lw i MEM, og verdien er ikke klar. Først i sykel 5 er den i MEM/WB, og da kan den videresendes til ALU.</text>
     </svg>
   );
@@ -255,34 +255,34 @@ export function FigurTreTyperFarer() {
 
       {/* Datafare: produsenten skriver x1, konsumenten leser før verdien er klar */}
       <rect x={0} y={0} width={220} height={220} rx={12} style={panel} />
-      <text x={110} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Datafare</text>
+      <text x={110} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>Datafare</text>
       <rect x={14} y={62} width={70} height={52} rx={8} style={{ fill: mål.bg, stroke: mål.c, strokeWidth: 2 }} />
       <text x={49} y={84} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: mål.tekst }}>skriver</text>
-      <text x={49} y={102} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: mål.tekst }}>x1</text>
+      <text x={49} y={102} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 600, fill: mål.tekst }}>x1</text>
       <rect x={136} y={62} width={70} height={52} rx={8} style={{ fill: kilde.bg, stroke: kilde.c, strokeWidth: 2 }} />
       <text x={171} y={84} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: kilde.tekst }}>leser</text>
-      <text x={171} y={102} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: kilde.tekst }}>x1</text>
+      <text x={171} y={102} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 600, fill: kilde.tekst }}>x1</text>
       <path d="M86 88 H134" fill="none" strokeWidth={2} strokeDasharray="6 4" style={{ stroke: "var(--muted)" }} markerEnd="url(#f8-tf-pil)" />
       <text x={110} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 11, fill: "var(--muted)" }}>for tidlig</text>
       <text x={110} y={156} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fill: "var(--fg)" }}>Leser før verdien er klar</text>
 
       {/* Strukturfare: to instruksjoner trenger samme minne i samme sykel */}
       <rect x={240} y={0} width={220} height={220} rx={12} style={panel} />
-      <text x={350} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Strukturfare</text>
+      <text x={350} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>Strukturfare</text>
       <rect x={262} y={56} width={68} height={38} rx={8} style={{ fill: instr.bg, stroke: instr.c, strokeWidth: 2 }} />
-      <text x={296} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: instr.tekst }}>I1</text>
+      <text x={296} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: instr.tekst }}>I1</text>
       <rect x={370} y={56} width={68} height={38} rx={8} style={{ fill: instr.bg, stroke: instr.c, strokeWidth: 2 }} />
-      <text x={404} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: instr.tekst }}>I2</text>
+      <text x={404} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: instr.tekst }}>I2</text>
       <path d="M296 96 V124 M404 96 V124" fill="none" strokeWidth={2} style={{ stroke: "var(--muted)" }} markerEnd="url(#f8-tf-pil)" />
       <rect x={270} y={126} width={160} height={36} rx={8} style={{ fill: minne.bg, stroke: minne.c, strokeWidth: 2 }} />
-      <text x={350} y={149} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: minne.tekst }}>Ett minne</text>
+      <text x={350} y={149} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: minne.tekst }}>Ett minne</text>
       <text x={350} y={190} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fill: "var(--fg)" }}>To trenger samme enhet</text>
 
       {/* Kontrollfare: hoppet er ikke avgjort, så det er uklart hvilken instruksjon som kommer neste */}
       <rect x={480} y={0} width={220} height={220} rx={12} style={panel} />
-      <text x={590} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 800, fill: "var(--fg)" }}>Kontrollfare</text>
+      <text x={590} y={34} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 16, fontWeight: 600, fill: "var(--fg)" }}>Kontrollfare</text>
       <rect x={540} y={56} width={100} height={38} rx={8} style={{ fill: instr.bg, stroke: instr.c, strokeWidth: 2 }} />
-      <text x={590} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: instr.tekst }}>bne</text>
+      <text x={590} y={80} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: instr.tekst }}>bne</text>
       <path d="M566 96 L530 124 M614 96 L650 124" fill="none" strokeWidth={2} style={{ stroke: "var(--muted)" }} markerEnd="url(#f8-tf-pil)" />
       <rect x={490} y={126} width={84} height={36} rx={8} style={{ fill: tilst.bg, stroke: tilst.c, strokeWidth: 2 }} />
       <text x={532} y={149} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 12, fill: tilst.tekst }}>hopp: H</text>
@@ -306,7 +306,7 @@ export function FigurHoppstrategier() {
     ruter.map((r, i) => {
       const x = x0 + i * 50;
       const stil = r.kind === "bne" ? { fill: instr.bg, stroke: instr.c, strokeWidth: 2 } : r.kind === "neste" ? { fill: tilst.bg, stroke: tilst.c, strokeWidth: 2 } : tapt;
-      const tekst = r.kind === "bne" ? { fontSize: 12, fontWeight: 800, fill: instr.tekst } : r.kind === "neste" ? { fontSize: 12, fontWeight: 800, fill: tilst.tekst } : tekstTapt;
+      const tekst = r.kind === "bne" ? { fontSize: 12, fontWeight: 600, fill: instr.tekst } : r.kind === "neste" ? { fontSize: 12, fontWeight: 600, fill: tilst.tekst } : tekstTapt;
       return (
         <g key={i}>
           <rect x={x} y={y} width={44} height={36} rx={7} style={stil} />
@@ -319,21 +319,21 @@ export function FigurHoppstrategier() {
     <svg viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tre måter å håndtere hopp på: stans, predict-not-taken og avgjør i ID. Grå ruter er tapte sykler." className="t4160-f8-svg t4160-f8-svg-bred">
       {/* Stans: samlebåndet venter, uansett om hoppet tas */}
       <rect x={0} y={0} width={226} height={190} rx={12} style={panel} />
-      <text x={113} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Stans</text>
+      <text x={113} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>Stans</text>
       {rad(16, 70, [{ t: "bne", kind: "bne" }, { t: "vent", kind: "tapt" }, { t: "vent", kind: "tapt" }, { t: "neste", kind: "neste" }])}
-      <text x={113} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>2 sykler, alltid</text>
+      <text x={113} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: "var(--fg)" }}>2 sykler, alltid</text>
 
       {/* Predict-not-taken: neste instruksjon hentes, og tømmes hvis hoppet tas */}
       <rect x={247} y={0} width={226} height={190} rx={12} style={panel} />
-      <text x={360} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Predict-not-taken</text>
+      <text x={360} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>Predict-not-taken</text>
       {rad(263, 70, [{ t: "bne", kind: "bne" }, { t: "tømt", kind: "tapt" }, { t: "tømt", kind: "tapt" }, { t: "H", kind: "neste" }])}
-      <text x={360} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>2 sykler per tatt hopp</text>
+      <text x={360} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: "var(--fg)" }}>2 sykler per tatt hopp</text>
 
       {/* Avgjør i ID: hoppet er avgjort tidligere, så bare én instruksjon tømmes */}
       <rect x={494} y={0} width={226} height={190} rx={12} style={panel} />
-      <text x={607} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Avgjør i ID</text>
+      <text x={607} y={28} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>Avgjør i ID</text>
       {rad(510, 70, [{ t: "bne", kind: "bne" }, { t: "tømt", kind: "tapt" }, { t: "H", kind: "neste" }])}
-      <text x={607} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>1 sykel per tatt hopp</text>
+      <text x={607} y={140} textAnchor="middle" className="t4160-f8-svg-tekst" style={{ fontSize: 13, fontWeight: 600, fill: "var(--fg)" }}>1 sykel per tatt hopp</text>
     </svg>
   );
 }

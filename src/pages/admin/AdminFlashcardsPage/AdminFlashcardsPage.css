@@ -1,23 +1,3 @@
-.page-container {
-  margin-block: 0;
-  padding-block: var(--space-32) 4rem;
-}
-
-.page-label {
-  margin: 0 0 var(--space-8);
-  color: var(--app-accent);
-  font-size: var(--text-14);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.page-description {
-  margin-top: var(--space-8);
-  margin-bottom: var(--space-24);
-  color: var(--app-muted);
-}
-
 .admin-flashcards-toolbar {
   display: flex;
   align-items: center;
@@ -66,7 +46,7 @@
   background: transparent;
   color: var(--app-accent);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   font-size: var(--text-14);
   cursor: pointer;
 }
@@ -79,7 +59,7 @@
   margin: 0 0 var(--space-16);
   padding: var(--space-12) var(--space-16);
   border-radius: var(--radius-12);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   font-size: var(--text-15);
 }
 
@@ -120,7 +100,7 @@
   background: transparent;
   color: var(--app-text);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--weight-medium);
   font-size: var(--text-16);
   text-align: left;
   cursor: pointer;
@@ -170,7 +150,7 @@
   background: var(--app-soft);
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
   flex-shrink: 0;
 }
 
@@ -215,7 +195,7 @@
   margin: 0 0 var(--space-6);
   color: var(--app-muted);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -235,7 +215,7 @@
   background: transparent;
   color: var(--app-text);
   font: inherit;
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   font-size: var(--text-15);
   text-align: left;
   cursor: pointer;
@@ -268,7 +248,7 @@
   border-radius: var(--radius-8);
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   transition: background 0.15s ease;
 }
 
@@ -308,7 +288,7 @@
 }
 
 .admin-flashcards-card-question {
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   font-size: var(--text-15);
   color: var(--app-text);
   line-height: 1.5;
@@ -334,7 +314,7 @@
   background: var(--app-soft);
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .admin-flashcards-card-actions {

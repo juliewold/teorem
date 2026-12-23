@@ -39,7 +39,7 @@ export function Tekst({ x, y, children, anker = "middle", størrelse = 13, fet =
   x: number; y: number; children: ReactNode; anker?: "start" | "middle" | "end"; størrelse?: number; fet?: boolean; farge?: string;
 }) {
   return (
-    <text x={x} y={y} textAnchor={anker} className="lf-text" fontSize={størrelse} fontWeight={fet ? 700 : 400} style={{ fill: farge ?? "var(--tekst, var(--app-text))" }}>
+    <text x={x} y={y} textAnchor={anker} className="lf-text" fontSize={størrelse} fontWeight={fet ? 600 : 400} style={{ fill: farge ?? "var(--tekst, var(--app-text))" }}>
       {children}
     </text>
   );

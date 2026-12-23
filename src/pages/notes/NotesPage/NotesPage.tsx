@@ -429,7 +429,7 @@ export const NotesPage = () => {
 
   if (!subject) {
     return (
-      <main className="notes-page site-container">
+      <main className="notes-page page-container">
         <h1>Fant ikke faget</h1>
       </main>
     );
@@ -515,7 +515,7 @@ export const NotesPage = () => {
   };
 
   return (
-    <main className="notes-page site-container">
+    <main className="notes-page page-container">
 
       <SubjectPageHeader subjectId={subject.id} title="Notater" actions={canEditCourseContent ? (
         <div className="notes-header-actions">

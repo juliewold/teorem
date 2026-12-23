@@ -40,7 +40,7 @@
 
 .question-meta span:first-child {
   color: var(--app-text);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .question-progress {
@@ -130,7 +130,7 @@
 
 .number-answer-wrapper label {
   color: var(--app-text);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .number-answer-wrapper input {

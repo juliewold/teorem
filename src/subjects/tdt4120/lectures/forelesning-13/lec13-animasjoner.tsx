@@ -26,7 +26,7 @@ function N13KisteFig({ st }) {
       <rect x={x} y={100} width={110} height={60} rx={8} style={{ fill: lys, stroke: farge, strokeWidth: 2.5 }} />
       <rect data-role="lid" x={x} y={74} width={110} height={26} rx={8} transform={aapen ? `rotate(-22 ${x} 100)` : undefined} style={{ fill: lys, stroke: farge, strokeWidth: 2.5 }} />
       {!aapen && <rect x={x + 46} y={140} width={18} height={14} rx={3} style={{ fill: farge }} />}
-      <text data-role="label" x={x + 55} y={186} textAnchor="middle" style={{ fill: farge, fontSize: 18, fontWeight: 800 }}>{navn}</text>
+      <text data-role="label" x={x + 55} y={186} textAnchor="middle" style={{ fill: farge, fontSize: 18, fontWeight: 600 }}>{navn}</text>
     </g>
   );
   const nokkel = (x, y) => (
@@ -44,7 +44,7 @@ function N13KisteFig({ st }) {
         <defs>
           <marker id="n13kp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--fg)" /></marker>
         </defs>
-        <text data-role="label" x="180" y="24" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>{st.topp}</text>
+        <text data-role="label" x="180" y="24" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>{st.topp}</text>
         {kiste(20, "A", pageCol("A"), st.a)}
         {kiste(230, "B", pageCol("B"), st.b)}
         {st.pil && <line data-role="arrow" x1="226" y1="130" x2="138" y2="130" style={{ stroke: "var(--fg)", strokeWidth: 2, strokeDasharray: "6 4" }} markerEnd="url(#n13kp)" />}
@@ -88,18 +88,18 @@ function N13UniversalFig({ st }) {
           <marker id="n13ug" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)" /></marker>
           <marker id="n13ua" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" /></marker>
         </defs>
-        <text data-role="label" x="60" y="22" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 13, fontWeight: 800 }}>NP</text>
+        <text data-role="label" x="60" y="22" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 13, fontWeight: 600 }}>NP</text>
         {xs.map(y => (
           <g key={y}>
             <circle data-role="node" cx="40" cy={y} r="14" style={{ fill: "var(--surface)", stroke: "var(--blue)", strokeWidth: 2 }} />
-            <text data-role="label" x="40" y={y + 4} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>X</text>
+            <text data-role="label" x="40" y={y + 4} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>X</text>
             {s >= 1 && <line data-role="line" x1="56" y1={y} x2="150" y2="115" style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "5 4" }} markerEnd="url(#n13ua)" />}
           </g>
         ))}
         {s >= 1 && (
           <g>
             <rect x="150" y="85" width="80" height="60" rx="10" style={{ fill: "rgba(219,39,119,0.14)", stroke: "var(--pink)", strokeWidth: 2.5 }} />
-            <text data-role="label" x="190" y="110" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 18, fontWeight: 800 }}>C</text>
+            <text data-role="label" x="190" y="110" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 18, fontWeight: 600 }}>C</text>
             {nokkel(170, 132)}
             <text data-role="label" x="190" y="162" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>alle X ≤P C</text>
           </g>
@@ -107,17 +107,17 @@ function N13UniversalFig({ st }) {
         {s >= 2 && (
           <g>
             <line data-role="arrow" x1="230" y1="115" x2="268" y2="115" style={{ stroke: "var(--green)", strokeWidth: 3 }} markerEnd="url(#n13ug)" />
-            <text data-role="label" x="250" y="72" textAnchor="middle" style={{ fill: "var(--green)", fontSize: 12, fontWeight: 800 }}>C ≤P D</text>
+            <text data-role="label" x="250" y="72" textAnchor="middle" style={{ fill: "var(--green)", fontSize: 12, fontWeight: 600 }}>C ≤P D</text>
             <rect x="270" y="85" width="80" height="60" rx="10" style={{ fill: s >= 4 ? "rgba(217,119,6,0.22)" : "var(--surface)", stroke: "var(--amber)", strokeWidth: 2.5, strokeDasharray: s >= 4 ? "none" : "6 4" }} />
-            <text data-role="label" x="310" y="110" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 18, fontWeight: 800 }}>D</text>
+            <text data-role="label" x="310" y="110" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 18, fontWeight: 600 }}>D</text>
             {s >= 3 && s < 4 && nokkel(282, 132)}
             {s >= 3 && s < 4 && <text data-role="label" x="310" y="162" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>nøkkel fra C</text>}
             {s === 2 && <text data-role="label" x="310" y="162" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>?</text>}
-            {s >= 4 && <text data-role="label" x="310" y="162" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 12, fontWeight: 800 }}>NP-hard</text>}
+            {s >= 4 && <text data-role="label" x="310" y="162" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 12, fontWeight: 600 }}>NP-hard</text>}
           </g>
         )}
         {s >= 5 && <rect data-role="box" x="14" y="200" width="332" height="30" rx="10" style={{ fill: "var(--surface)", stroke: "var(--green)", strokeWidth: 1.5 }} />}
-        {s >= 5 && <text data-role="label" x="180" y="220" textAnchor="middle" style={{ fill: "var(--green)", fontSize: 12, fontWeight: 800 }}>Ferdig: D er NP-komplett, når D er i NP</text>}
+        {s >= 5 && <text data-role="label" x="180" y="220" textAnchor="middle" style={{ fill: "var(--green)", fontSize: 12, fontWeight: 600 }}>Ferdig: D er NP-komplett, når D er i NP</text>}
       </svg>
     </figure>
   );

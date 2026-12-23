@@ -84,7 +84,7 @@ export const CELL11 = {
 // Variabel som vises i tekst og overskrifter. Brukes i variabelpanelet, gul boks og forklaringer.
 export function Sub({ c, base, sub }) {
   return (
-    <span style={{ color: VCOL11[c] || "var(--fg)", fontWeight: 800 }}>
+    <span style={{ color: VCOL11[c] || "var(--fg)", fontWeight: 600 }}>
       {base}<sub style={{ fontSize: "0.72em", lineHeight: 0 }}>{sub}</sub>
     </span>
   );
@@ -93,7 +93,7 @@ export function Sub({ c, base, sub }) {
 // Farge for et tall som er negativt (rød) eller variabel (fargen fra variabelen).
 export function Num({ v, c = "d" }) {
   const neg = typeof v === "number" && v < 0;
-  return <span style={{ color: neg ? VCOL11.neg : VCOL11[c], fontWeight: 800 }}>{fmt(v)}</span>;
+  return <span style={{ color: neg ? VCOL11.neg : VCOL11[c], fontWeight: 600 }}>{fmt(v)}</span>;
 }
 
 // ∞, NIL og tall i ren tekst. Brukes i matriser og i variabelpanelet.
@@ -128,17 +128,17 @@ export function rtc11(t) {
 // Variabler i den gule boksen. Den gule boksen har lys bakgrunn i begge moduser, så her brukes de mørke variantene.
 export function BSub({ c, base, sub }) {
   return (
-    <span style={{ color: YBOX11[c] || "#1c1917", fontWeight: 800 }}>
+    <span style={{ color: YBOX11[c] || "#1c1917", fontWeight: 600 }}>
       {base}<sub style={{ fontSize: "0.72em", lineHeight: 0 }}>{sub}</sub>
     </span>
   );
 }
 export function BNum({ v, c = "d" }) {
   const neg = typeof v === "number" && v < 0;
-  return <span style={{ color: neg ? YBOX11.neg : YBOX11[c], fontWeight: 800 }}>{fmt(v)}</span>;
+  return <span style={{ color: neg ? YBOX11.neg : YBOX11[c], fontWeight: 600 }}>{fmt(v)}</span>;
 }
 export function BVar({ c, children }) {
-  return <span style={{ color: YBOX11[c] || "#1c1917", fontWeight: 800 }}>{children}</span>;
+  return <span style={{ color: YBOX11[c] || "#1c1917", fontWeight: 600 }}>{children}</span>;
 }
 
 // Brikker (visuell standard, avsnitt 31). Samme utseende i variabelpanel, figur og gul boks, og i begge temaer:
@@ -158,7 +158,7 @@ export function Val11({ c = "d", children, minW = 30 }) {
       display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
       minWidth: minW, height: 26, padding: "0 6px", margin: "0 1px", borderRadius: 7, lineHeight: 1,
       border: "2px solid " + ch.border, color: ch.color, background: ch.background,
-      fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", verticalAlign: "middle", whiteSpace: "nowrap"
+      fontWeight: 600, fontSize: 15, fontVariantNumeric: "tabular-nums", verticalAlign: "middle", whiteSpace: "nowrap"
     }}>{children}</span>
   );
 }
@@ -170,7 +170,7 @@ export function Idx11({ c, children }) {
       display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
       minWidth: 26, height: 24, padding: "0 7px", margin: "0 1px", borderRadius: 999, lineHeight: 1,
       border: "2px solid " + ch.border, color: ch.color, background: ch.background,
-      fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", verticalAlign: "middle", whiteSpace: "nowrap"
+      fontWeight: 600, fontSize: 15, fontVariantNumeric: "tabular-nums", verticalAlign: "middle", whiteSpace: "nowrap"
     }}>{children}</span>
   );
 }
@@ -190,7 +190,7 @@ export function VarsPanel11({ vars }) {
         const isIdx = INDEKS11[key];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: key && YBOX11[key] ? col : "var(--fg)" }}>{name}</span>
+            <span style={{ fontWeight: 600, fontSize: 15, color: key && YBOX11[key] ? col : "var(--fg)" }}>{name}</span>
             {isIdx ? <Idx11 c={key}>{String(val)}</Idx11> : <Val11 c={key && YBOX11[key] ? (typeof val === "string" && val.startsWith("−") ? "neg" : key) : ""} minW={38}>{val === null || val === undefined ? "–" : String(val)}</Val11>}
           </span>
         );
@@ -204,7 +204,7 @@ export function VarsPanel11({ vars }) {
 export function YellowBox11({ eq, txt, minH = 96, extra = null, final = false }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{final && <span style={{ color: OK11, fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{eq}</div>}
+      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: OK11, fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{eq}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{txt}</div>}
       {extra}
     </div>
@@ -214,14 +214,14 @@ export function YellowBox11({ eq, txt, minH = 96, extra = null, final = false })
 // Subskript der hver indeks har sin egen rolle (visuell standard, avsnitt 33). parts: [[rolle, verdi], ...].
 export function SubR({ c, base, parts }) {
   return (
-    <span style={{ color: VCOL11[c] || "var(--fg)", fontWeight: 800 }}>
+    <span style={{ color: VCOL11[c] || "var(--fg)", fontWeight: 600 }}>
       {base}<sub style={{ fontSize: "0.72em", lineHeight: 0 }}>{parts.map(([r, v], n) => <span key={n} style={{ color: VCOL11[r] || "var(--fg)" }}>{v}</span>)}</sub>
     </span>
   );
 }
 export function BSubR({ c, base, parts }) {
   return (
-    <span style={{ color: YBOX11[c] || "#1c1917", fontWeight: 800 }}>
+    <span style={{ color: YBOX11[c] || "#1c1917", fontWeight: 600 }}>
       {base}<sub style={{ fontSize: "0.72em", lineHeight: 0 }}>{parts.map(([r, v], n) => <span key={n} style={{ color: YBOX11[r] || "#1c1917" }}>{v}</span>)}</sub>
     </span>
   );

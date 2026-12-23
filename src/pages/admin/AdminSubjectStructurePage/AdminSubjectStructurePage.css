@@ -11,7 +11,7 @@
 }
 
 .subject-structure-subject-card label {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .subject-structure-subject-card select,
@@ -68,7 +68,7 @@
   margin: 0 0 var(--space-4);
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -95,7 +95,7 @@
 
 .subject-structure-form label {
   margin-top: var(--space-4);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .subject-structure-form-actions {
@@ -166,7 +166,7 @@
   background: var(--app-surface-raised);
   color: var(--app-accent);
   font-size: var(--text-14);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
 }
 
 .subject-structure-item-information {
@@ -198,7 +198,7 @@
 .selected-subject-topic span {
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }

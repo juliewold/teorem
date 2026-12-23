@@ -775,10 +775,10 @@ export const CalendarPage = () => {
   );
 
   return (
-    <main className="calendar-page site-container">
+    <main className="calendar-page page-container">
       <section className="calendar-header">
         <div>
-          <p className="calendar-label">Mine studier</p>
+          <p className="page-label">Mine studier</p>
 
           <h1>Kalender</h1>
 

@@ -69,16 +69,16 @@ export const ProfilePage = () => {
 
   if (isLoading) {
     return (
-      <main className="profile-page site-container">
+      <main className="profile-page page-container">
         <LoadingPlaceholder label="Laster profil..." />
       </main>
     );
   }
 
   return (
-    <main className="profile-page site-container">
+    <main className="profile-page page-container">
       <section className="profile-card">
-        <p className="profile-label">Min konto</p>
+        <p className="page-label">Min konto</p>
         <h1>Min profil</h1>
 
         <div className="profile-summary">

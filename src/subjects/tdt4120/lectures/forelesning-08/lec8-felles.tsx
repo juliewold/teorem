@@ -27,7 +27,7 @@ export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, f
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
       </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14, display: "inline-block" }}>Fase {st.phase.n} av {st.phase.total}: {st.phase.name}</div>}
+      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>Fase {st.phase.n} av {st.phase.total}: {st.phase.name}</div>}
       <div className="sim8-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
           <div className={nodeValues ? "lec8-figure-values" : undefined}>

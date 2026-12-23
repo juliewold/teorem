@@ -52,8 +52,8 @@ export function FkView({ st }) {
   return (
     <svg viewBox="0 0 380 380" width="380" height="380" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Sekken på 20 kg og gjenstandene, med det som er tatt">
       <defs>{[0, 1, 2].map(i => <Hatch key={i} i={i} />)}</defs>
-      <text x={16} y="22" style={{ fontSize: 15, fontWeight: 800, fill: "var(--fg)" }}>Sekken: {FK_CAP} kg</text>
-      <text x={370} y="22" textAnchor="end" style={{ fontSize: 15, fontWeight: 900, fill: txt7("verdi") }}>verdi {kg(verdi)}</text>
+      <text x={16} y="22" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>Sekken: {FK_CAP} kg</text>
+      <text x={370} y="22" textAnchor="end" style={{ fontSize: 15, fontWeight: 600, fill: txt7("verdi") }}>verdi {kg(verdi)}</text>
       <Sekk6 x={16} y={52} kap={FK_CAP} enhet={SEK_ENHET} deler={deler} farge={farge} tekstFarge={n => txt7("g" + n)} etikett={etikett} enhetTekst=" kg" id="fk7" />
       {ord.map((i, k) => {
         const y0 = 52 + k * 100, x0 = 170;
@@ -64,11 +64,11 @@ export function FkView({ st }) {
         const status = vurderes ? "vurderes" : t === 0 ? "ingen plass" : t === FK_W[i] ? "tatt hel" : `tatt ${kg(t)} av ${FK_W[i]} kg`;
         return (
           <g key={i} opacity={tom ? 0.6 : 1}>
-            <text x={x0} y={y0 + 12} style={{ fontSize: 13, fontWeight: 900, fill: txt7(gRolle(i)) }}>{`Gjenstand ${i + 1} · ${kg(FK_V[i] / FK_W[i])} kr/kg`}</text>
+            <text x={x0} y={y0 + 12} style={{ fontSize: 13, fontWeight: 600, fill: txt7(gRolle(i)) }}>{`Gjenstand ${i + 1} · ${kg(FK_V[i] / FK_W[i])} kr/kg`}</text>
             {vurderes && <rect x={x0 - 6} y={y0 + 18} width={FK_W[i] * SEK_ENHET + 12} height="30" rx="8" style={{ fill: "none", stroke: c.border, strokeWidth: 2.5 }} />}
             <rect x={x0} y={y0 + 22} width={FK_W[i] * SEK_ENHET} height="22" rx="5" style={{ fill: "var(--surface)", stroke: c.border, strokeWidth: 1.6, strokeDasharray: t === FK_W[i] ? undefined : "5 4" }} />
             {t > 0 && <rect x={x0} y={y0 + 22} width={t * SEK_ENHET} height="22" rx="5" style={{ fill: t < FK_W[i] ? `url(#fkh${i})` : liq7(gRolle(i)), stroke: c.border, strokeWidth: 1.6 }} />}
-            <text x={x0} y={y0 + 64} style={{ fontSize: 13, fontWeight: 800, fill: vurderes ? "var(--fg)" : t > 0 ? txt7(gRolle(i)) : "var(--muted)" }}>{status}</text>
+            <text x={x0} y={y0 + 64} style={{ fontSize: 13, fontWeight: 600, fill: vurderes ? "var(--fg)" : t > 0 ? txt7(gRolle(i)) : "var(--muted)" }}>{status}</text>
           </g>
         );
       })}
@@ -84,7 +84,7 @@ function Tabell({ st }) {
       <tbody>
         {st.ord.map(i => (
           <tr key={i}>
-            <td style={{ fontWeight: 900, color: txt7(gRolle(i)) }}>{i + 1}</td>
+            <td style={{ fontWeight: 600, color: txt7(gRolle(i)) }}>{i + 1}</td>
             <td>{FK_V[i]}</td>
             <td>{FK_W[i]}</td>
             <td>{kg(FK_V[i] / FK_W[i])}</td>

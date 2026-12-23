@@ -24,7 +24,7 @@
 .admin-books-form label {
   display: block;
   margin-bottom: var(--space-6);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .admin-books-form input,

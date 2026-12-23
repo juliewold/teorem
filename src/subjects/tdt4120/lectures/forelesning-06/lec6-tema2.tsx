@@ -34,11 +34,11 @@ function StavFig({ st }) {
   const bl = 352;
   return (
     <svg viewBox="0 0 680 380" width="680" height="380" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Stav på 4 cm: alle første kutt, prisen for hver bit, og totalen for hvert kutt">
-      <text x="20" y="22" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Stav på 4 cm: priser for hver bit</text>
+      <text x="20" y="22" style={{ fontSize: 17, fontWeight: 600, fill: FG }}>Stav på 4 cm: priser for hver bit</text>
       {alle.map(k => (
         <g key={"pt" + k}>
           <rect x={40 + (k - 1) * 160} y={34} width={140} height={32} rx={8} style={{ fill: SURF, stroke: LCOL[k], strokeWidth: 2 }} />
-          <text x={110 + (k - 1) * 160} y={56} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: LCOL[k] }}>{k} cm = {SP[k]} kr</text>
+          <text x={110 + (k - 1) * 160} y={56} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: LCOL[k] }}>{k} cm = {SP[k]} kr</text>
         </g>
       ))}
       {i === null ? (
@@ -49,24 +49,24 @@ function StavFig({ st }) {
           {i < 4 && <rect x={x0 + i * u} y={y} width={(4 - i) * u} height={h} rx={6} style={{ fill: tint(LCOL[4 - i], 24), stroke: LCOL[4 - i], strokeWidth: 2.4 }} />}
         </g>
       )}
-      {[0, 1, 2, 3, 4].map(k => <text key={"tk" + k} x={x0 + k * u} y={y + h + 18} textAnchor="middle" style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>{k}</text>)}
+      {[0, 1, 2, 3, 4].map(k => <text key={"tk" + k} x={x0 + k * u} y={y + h + 18} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: MUTED }}>{k}</text>)}
       {i !== null && i < 4 && <line x1={x0 + i * u} y1={y - 14} x2={x0 + i * u} y2={y + h + 6} style={{ stroke: FG, strokeWidth: 3, strokeDasharray: "6 4" }} />}
-      {i !== null && i < 4 && <text x={x0 + i * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: LCOL[i] }}>kutt etter {i} cm</text>}
-      {i === 4 && <text x={x0 + 2 * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: LCOL[4] }}>ingen kutt</text>}
-      {i !== null && <text x={x0 + (i * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[i] }}>{i} cm</text>}
-      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[4 - i] }}>{4 - i} cm</text>}
-      {i !== null && <text x={x0 + (i * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[i] }}>p[{i}] = {SP[i]} kr</text>}
-      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[4 - i] }}>r[{4 - i}] = {RS[4 - i]} kr</text>}
-      {i === 4 && <text x={x0 + 3 * u} y={y + h + 40} textAnchor="middle" style={{ fontSize: 15, fontWeight: 700, fill: MUTED }}>ingen rest</text>}
-      {i !== null && <text x="360" y={y + h + 70} textAnchor="middle" style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.t }}>t = {SP[i]} + {RS[4 - i]} = {T(i)} kr</text>}
+      {i !== null && i < 4 && <text x={x0 + i * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: LCOL[i] }}>kutt etter {i} cm</text>}
+      {i === 4 && <text x={x0 + 2 * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: LCOL[4] }}>ingen kutt</text>}
+      {i !== null && <text x={x0 + (i * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[i] }}>{i} cm</text>}
+      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[4 - i] }}>{4 - i} cm</text>}
+      {i !== null && <text x={x0 + (i * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[i] }}>p[{i}] = {SP[i]} kr</text>}
+      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[4 - i] }}>r[{4 - i}] = {RS[4 - i]} kr</text>}
+      {i === 4 && <text x={x0 + 3 * u} y={y + h + 40} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: MUTED }}>ingen rest</text>}
+      {i !== null && <text x="360" y={y + h + 70} textAnchor="middle" style={{ fontSize: 17, fontWeight: 600, fill: VCOL6.t }}>t = {SP[i]} + {RS[4 - i]} = {T(i)} kr</text>}
       {vis.map(k => {
         const cx = 130 + (k - 1) * 150, top = bl - T(k) * 7;
         const best = fin && k === 2;
         return (
           <g key={"b" + k}>
             <rect x={cx - 40} y={top} width={80} height={bl - top} rx={6} style={{ fill: tint(LCOL[k], best ? 34 : 22), stroke: LCOL[k], strokeWidth: best ? 3.4 : 2 }} />
-            <text x={cx} y={top - 8} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: LCOL[k] }}>{T(k)}</text>
-            <text x={cx} y={bl + 20} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: best ? LCOL[k] : FG }}>{best ? "i = " + k + ", størst" : "i = " + k}</text>
+            <text x={cx} y={top - 8} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[k] }}>{T(k)}</text>
+            <text x={cx} y={bl + 20} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: best ? LCOL[k] : FG }}>{best ? "i = " + k + ", størst" : "i = " + k}</text>
           </g>
         );
       })}
@@ -96,7 +96,7 @@ export function DelgrafStavFig() {
       <g key={"k" + a + b}>
         <path d={`M${x1},${Y - 8} A${rx},${ry} 0 0 1 ${x2},${Y - 8}`} style={{ fill: "none", stroke: LCOL[i], strokeWidth: 2.4 }} markerEnd={`url(#dg-arr-${i})`} />
         <circle cx={xm} cy={ym} r={11} style={{ fill: SURF, stroke: LCOL[i], strokeWidth: 2 }} />
-        <text x={xm} y={ym + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: LCOL[i] }}>{i}</text>
+        <text x={xm} y={ym + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: LCOL[i] }}>{i}</text>
       </g>
     );
   };
@@ -107,7 +107,7 @@ export function DelgrafStavFig() {
       {[4, 3, 2, 1, 0].map(k => (
         <g key={"n" + k}>
           <circle cx={xs(k)} cy={Y} r={rad} style={{ fill: SURF, stroke: k === 0 ? LCOL[0] : FG, strokeWidth: 2.4 }} />
-          <text x={xs(k)} y={Y + 6} textAnchor="middle" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>{`r[${k}]`}</text>
+          <text x={xs(k)} y={Y + 6} textAnchor="middle" style={{ fontSize: 17, fontWeight: 600, fill: FG }}>{`r[${k}]`}</text>
         </g>
       ))}
     </svg>

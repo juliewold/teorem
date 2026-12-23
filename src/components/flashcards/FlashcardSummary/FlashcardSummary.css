@@ -56,7 +56,7 @@
 .flashcard-practice-screen .flashcard-summary-figure span {
   color: var(--app-muted);
   font-size: var(--text-13);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .flashcard-practice-screen .flashcard-summary-figure--success strong {
   color: var(--app-success-text);

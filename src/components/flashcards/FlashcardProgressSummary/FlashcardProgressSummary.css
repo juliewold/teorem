@@ -61,7 +61,7 @@ the colours are the rating colours. */
   margin: 0 0 var(--space-12);
   color: var(--app-text);
   font-size: var(--text-16);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .flashcard-segment-bar {
   display: flex;

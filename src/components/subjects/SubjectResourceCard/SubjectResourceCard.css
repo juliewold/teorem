@@ -43,7 +43,7 @@ a.resource-card:active { transform: translateY(1px); }
   max-width: 100%;
   /* Følger kortbredden, så lange navn som «Pensumoppsummering» får plass på én linje også i en smal kolonne. */
   font-size: min(0.92rem, 8.4cqi);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
   line-height: 1.25;
 }
 /* Kompakt rad for ressurser under utvikling, i den sammenleggbare seksjonen. */

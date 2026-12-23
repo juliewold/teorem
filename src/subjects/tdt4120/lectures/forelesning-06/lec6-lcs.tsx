@@ -102,16 +102,16 @@ function Tabell({ st }) {
     <div>
       <svg viewBox={`0 0 ${BREDDE} ${hoyde}`} width={BREDDE} height={hoyde} style={{ display: "block", overflow: "visible", maxWidth: "100%", height: "auto" }} role="img" aria-label={tittel}>
         <ArrowDefs />
-        <text x={0} y={20} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{tittel}</text>
-        {cur && cur.j > 0 && <text x={kolX(1)} y={52} style={{ fontSize: 14, fontWeight: 800, fill: VCOL6.Y }}>{`Y[1..${cur.j}]`}</text>}
-        {cur && cur.i > 0 && <text x={4} y={(radY(1) + radY(cur.i) + SK) / 2 + 5} style={{ fontSize: 14, fontWeight: 800, fill: VCOL6.X }}>{`X[1..${cur.i}]`}</text>}
+        <text x={0} y={20} style={{ fontSize: 16, fontWeight: 600, fill: FG }}>{tittel}</text>
+        {cur && cur.j > 0 && <text x={kolX(1)} y={52} style={{ fontSize: 14, fontWeight: 600, fill: VCOL6.Y }}>{`Y[1..${cur.j}]`}</text>}
+        {cur && cur.i > 0 && <text x={4} y={(radY(1) + radY(cur.i) + SK) / 2 + 5} style={{ fontSize: 14, fontWeight: 600, fill: VCOL6.X }}>{`X[1..${cur.i}]`}</text>}
         {Y.map((y, k) => {
           const on = cur ? k + 1 <= cur.j : false;
           const akt = cur && cur.j === k + 1;
           return (
             <g key={"y" + k}>
               <rect x={kolX(k + 1)} y={66} width={SK} height={30} rx={6} style={{ fill: on ? tint(VCOL6.Y, 18) : "transparent", stroke: akt ? VCOL6.j : on ? VCOL6.Y : "#94a3b8", strokeWidth: akt ? 3 : 2 }} />
-              <text x={kolX(k + 1) + SK / 2} y={87} textAnchor="middle" style={{ fontSize: 19, fontWeight: 800, fill: on ? VCOL6.Y : MUTED }}>{y}</text>
+              <text x={kolX(k + 1) + SK / 2} y={87} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: on ? VCOL6.Y : MUTED }}>{y}</text>
             </g>
           );
         })}
@@ -121,7 +121,7 @@ function Tabell({ st }) {
           return (
             <g key={"x" + k}>
               <rect x={82} y={radY(k + 1)} width={SK} height={SK} rx={6} style={{ fill: on ? tint(VCOL6.X, 18) : "transparent", stroke: akt ? VCOL6.j : on ? VCOL6.X : "#94a3b8", strokeWidth: akt ? 3 : 2 }} />
-              <text x={82 + SK / 2} y={radY(k + 1) + SK / 2 + 7} textAnchor="middle" style={{ fontSize: 20, fontWeight: 800, fill: on ? VCOL6.X : MUTED }}>{x}</text>
+              <text x={82 + SK / 2} y={radY(k + 1) + SK / 2 + 7} textAnchor="middle" style={{ fontSize: 20, fontWeight: 600, fill: on ? VCOL6.X : MUTED }}>{x}</text>
             </g>
           );
         })}
@@ -136,8 +136,8 @@ function Tabell({ st }) {
           return (
             <g key={"c" + r + "-" + k}>
               <rect x={x} y={y} width={SK} height={SK} rx={8} style={{ fill, stroke, strokeWidth: akt || src ? 3.4 : 2.2, strokeDasharray: todo ? "5 4" : undefined }} />
-              <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? c.color : FG }}>{todo ? "" : String(c.val)}</text>
-              {b && <text x={x + SK - 4} y={y + 12} textAnchor="end" style={{ fontSize: 13, fontWeight: 800, fill: VCOL6.b }}>{b}</text>}
+              <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? c.color : FG }}>{todo ? "" : String(c.val)}</text>
+              {b && <text x={x + SK - 4} y={y + 12} textAnchor="end" style={{ fontSize: 13, fontWeight: 600, fill: VCOL6.b }}>{b}</text>}
             </g>
           );
         }))}
@@ -152,15 +152,15 @@ function Tabell({ st }) {
           <g>
             <line x1={kolX(cur.j) + SK / 2} y1={cur.j > 0 ? 114 : 138} x2={kolX(cur.j) + SK / 2} y2={cur.j > 0 ? 98 : 148} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
             <rect x={kolX(cur.j) + SK / 2 - 30} y={114} width={60} height={22} rx={11} style={{ fill: VCOL6.j }} />
-            <text x={kolX(cur.j) + SK / 2} y={129} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "#ffffff" }}>{`j = ${cur.j}`}</text>
+            <text x={kolX(cur.j) + SK / 2} y={129} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "#ffffff" }}>{`j = ${cur.j}`}</text>
             <line x1={kolX(NN) + SK + 20} y1={radY(cur.i) + SK / 2} x2={kolX(NN) + SK + 4} y2={radY(cur.i) + SK / 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
             <rect x={kolX(NN) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={60} height={22} rx={11} style={{ fill: VCOL6.j }} />
-            <text x={kolX(NN) + SK + 50} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "#ffffff" }}>{`i = ${cur.i}`}</text>
+            <text x={kolX(NN) + SK + 50} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "#ffffff" }}>{`i = ${cur.i}`}</text>
           </g>
         )}
       </svg>
       {st.utskrift !== undefined && (
-        <div style={{ marginTop: 12, fontSize: 17, fontWeight: 800, color: FG }}>
+        <div style={{ marginTop: 12, fontSize: 17, fontWeight: 600, color: FG }}>
           Utskrift så langt: <span style={{ fontFamily: "var(--mono, monospace)", color: VCOL6.j, letterSpacing: "0.08em" }}>{st.utskrift || "ingenting ennå"}</span>
         </div>
       )}
@@ -229,22 +229,22 @@ export function DelsekvensFig() {
   const X1 = "ABCB".split("");
   const rad = (valgte, navn, tekst, y) => (
     <g>
-      <text x={20} y={y + 36} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>{navn}</text>
+      <text x={20} y={y + 36} style={{ fontSize: 17, fontWeight: 600, fill: FG }}>{navn}</text>
       {X1.map((b, k) => {
         const on = valgte.includes(k);
         return (
           <g key={navn + k}>
             <rect x={150 + k * 62} y={y} width={50} height={50} rx={8} style={{ fill: on ? "color-mix(in srgb, var(--v-j) 18%, transparent)" : SURF, stroke: on ? VCOL6.j : "#94a3b8", strokeWidth: on ? 3 : 2 }} />
-            <text x={150 + k * 62 + 25} y={y + 34} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: on ? VCOL6.j : MUTED }}>{b}</text>
+            <text x={150 + k * 62 + 25} y={y + 34} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: on ? VCOL6.j : MUTED }}>{b}</text>
           </g>
         );
       })}
-      <text x={150} y={y + 84} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{tekst}</text>
+      <text x={150} y={y + 84} style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{tekst}</text>
     </g>
   );
   return (
     <svg viewBox="0 0 700 250" width={700} height={250} style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Delsekvens og delstreng av ABCB">
-      <text x={20} y={22} style={{ fontSize: 15, fontWeight: 700, fill: MUTED }}>Tegnene i X = ABCB, med posisjon 1 til 4 fra venstre.</text>
+      <text x={20} y={22} style={{ fontSize: 15, fontWeight: 600, fill: MUTED }}>Tegnene i X = ABCB, med posisjon 1 til 4 fra venstre.</text>
       {rad([1, 3], "Delsekvens", "B og B (posisjon 2 og 4). Vi hopper over C, men rekkefølgen er bevart.", 40)}
       {rad([1, 2], "Delstreng", "BC (posisjon 2 og 3). Tegnene ligger etter hverandre, uten hull.", 150)}
     </svg>

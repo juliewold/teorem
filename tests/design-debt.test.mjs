@@ -6,11 +6,11 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 821,
-  nonStandardBreakpoints: 106,
+  hexColours: 813,
+  nonStandardBreakpoints: 102,
   importantRules: 45,
-  textSizesOutsideScale: 83,
-  spacesOutsideScale: 232,
+  textSizesOutsideScale: 79,
+  spacesOutsideScale: 202,
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
   uncheckedFiles: 121,
@@ -51,6 +51,23 @@ const appStylesheets = stylesheets.filter(name => !TEACHING.test(name));
 
 test("text sizes use the scale", () => {
   atMost(count(appStylesheets, /font-size:\s*\d*\.?\d+(?:px|rem)/g), LIMITS.textSizesOutsideScale, "Text sizes without --text-*");
+});
+
+test("font weights use the scale", () => {
+  const weights = stylesheets.filter(name => !name.startsWith("src/styles/")).flatMap(name => [...css(name).replace(/@font-face\s*\{[^}]*\}/g, "").matchAll(/font-weight:\s*([^;}!]+)/g)]
+    .filter(match => !/^(var\(--weight-(regular|medium|semibold)\)|inherit)$/.test(match[1].trim())).map(match => `${name}: ${match[1]}`));
+  assert.deepEqual(weights, [], "Use --weight-regular, --weight-medium or --weight-semibold.");
+  const inline = files.filter(name => name.endsWith("x")).flatMap(name => [...source.get(name).matchAll(/fontWeight\s*[=:]\s*(?:\{[^{}]*\}|[^,;}>]*)/g)]
+    .filter(match => /\b(6[1-9]0|[789]\d0|bold")/.test(match[0])).map(match => `${name}: ${match[0]}`));
+  assert.deepEqual(inline, [], "Figures use 400, 500 and 600 too.");
+});
+
+test("only src/styles defines the shared page frame", () => {
+  const shared = /^\.(page-container|site-container|page-label|page-description|back-link)(:[\w-]+)?$/;
+  const redefined = stylesheets.filter(name => !name.startsWith("src/styles/")).flatMap(name => [...css(name).matchAll(/([^{};]+)\{/g)]
+    .flatMap(match => match[1].split(",")).map(selector => selector.replace(/\/\*[\s\S]*?\*\//g, "").trim())
+    .filter(selector => shared.test(selector)).map(selector => `${name}: ${selector}`));
+  assert.deepEqual(redefined, [], "Page stylesheets load on every page. Scope the rule to a class of the page itself.");
 });
 
 test("spacing uses the scale", () => {

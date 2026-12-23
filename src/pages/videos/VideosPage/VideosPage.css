@@ -25,7 +25,7 @@
   margin: 0;
   padding: var(--space-10) var(--space-12) 0;
   font-size: var(--text-12);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   color: var(--app-muted);
 }
 
@@ -65,7 +65,7 @@
 
 .topic-tile-title {
   font-size: var(--text-16);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -76,7 +76,7 @@
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.7);
   font-size: var(--text-13);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   color: var(--app-text);
 }
 

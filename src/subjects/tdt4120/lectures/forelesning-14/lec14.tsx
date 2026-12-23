@@ -186,7 +186,7 @@ export function N14Graph({ nodes, edges, hi, he, lab, w, h, ew, sw }) {
         return (
           <g key={"n" + id}>
             <circle cx={p[0]} cy={p[1]} r="17" style={{ fill: c || "var(--surface)", stroke: c || "var(--fg)", strokeWidth: 2 }} />
-            <text x={p[0]} y={p[1] + 5} textAnchor="middle" style={{ fill: c ? "#ffffff" : "var(--fg)", fontSize: 13, fontWeight: 800 }}>{L[id] !== undefined ? L[id] : id}</text>
+            <text x={p[0]} y={p[1] + 5} textAnchor="middle" style={{ fill: c ? "#ffffff" : "var(--fg)", fontSize: 13, fontWeight: 600 }}>{L[id] !== undefined ? L[id] : id}</text>
           </g>
         );
       })}
@@ -225,7 +225,7 @@ function rich14(text) {
   if (typeof text !== "string") return text;
   return text.split(/(\[\[[a-zA-Z0-9]+:[^\]]+\]\])/).map((p, i) => {
     const m = p.match(/^\[\[([a-zA-Z0-9]+):([^\]]+)\]\]$/);
-    if (m && ROLLE14[m[1]]) return <span key={i} style={{ color: ROLLE14[m[1]].c, fontWeight: 800 }}>{rt(m[2])}</span>;
+    if (m && ROLLE14[m[1]]) return <span key={i} style={{ color: ROLLE14[m[1]].c, fontWeight: 600 }}>{rt(m[2])}</span>;
     return <React.Fragment key={i}>{rt(p)}</React.Fragment>;
   });
 }
@@ -235,8 +235,8 @@ function YellowBox14({ eq, txt, final = false, minH = 110 }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box" }}>
       {eq && (
-        <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>
-          {final && <span style={{ color: ROLLE14.ok.c, fontWeight: 900, marginRight: 8 }}>✓ Ferdig!</span>}
+        <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>
+          {final && <span style={{ color: ROLLE14.ok.c, fontWeight: 600, marginRight: 8 }}>✓ Ferdig!</span>}
           {rich14(final ? String(eq).replace(/^Ferdig!\s*/, "") : eq)}
         </div>
       )}
@@ -340,15 +340,15 @@ function N14CircuitFig({ step }) {
         <line key={e.id} x1={e.fra[0]} y1={e.fra[1]} x2={e.til[0]} y2={e.til[1]} data-role="line" style={{ stroke: e.aktiv ? SOLID.ok : GRA, strokeWidth: e.aktiv ? 3 : 2 }} />
       ))}
       <line x1={utKant.fra[0]} y1={utKant.fra[1]} x2={utKant.til[0]} y2={utKant.til[1]} data-role="line" style={{ stroke: step >= 8 ? SOLID.ok : GRA, strokeWidth: step >= 8 ? 4 : 2 }} />
-      <text data-role="label" x={utKant.til[0] + 4} y={utKant.til[1] + 5} style={{ fill: pageCol("B"), fontSize: 13, fontWeight: 800 }}>y</text>
+      <text data-role="label" x={utKant.til[0] + 4} y={utKant.til[1] + 5} style={{ fill: pageCol("B"), fontSize: 13, fontWeight: 600 }}>y</text>
       {inn.map(n => {
         const [x, y] = CIRC_POS[n];
         const vis = step >= 1;
         return (
           <g key={n}>
             <circle cx={x} cy={y} r="16" style={{ fill: "var(--surface)", stroke: pageCol("i"), strokeWidth: 2.5 }} />
-            <text data-role="label" x={x} y={y + 5} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 13, fontWeight: 800 }}>{n}</text>
-            {vis && <text data-role="label" x={x} y={y - 22} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 900 }}>{CIRC_VERDI[n]}</text>}
+            <text data-role="label" x={x} y={y + 5} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 13, fontWeight: 600 }}>{n}</text>
+            {vis && <text data-role="label" x={x} y={y - 22} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 600 }}>{CIRC_VERDI[n]}</text>}
           </g>
         );
       })}
@@ -360,12 +360,12 @@ function N14CircuitFig({ step }) {
         return (
           <g key={n}>
             <rect x={cx - 31} y={cy - 22} width="62" height="44" rx="8" style={{ fill: "var(--surface)", stroke: aktiv ? pageCol("B") : "var(--fg)", strokeWidth: aktiv ? 4 : 2 }} />
-            <text data-role="label" x={cx} y={cy - 3} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>{type} {n}</text>
-            {vis && <text data-role="label" x={cx} y={cy + 14} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 900 }}>= {CIRC_VERDI[n]}</text>}
+            <text data-role="label" x={cx} y={cy - 3} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>{type} {n}</text>
+            {vis && <text data-role="label" x={cx} y={cy + 14} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 600 }}>= {CIRC_VERDI[n]}</text>}
           </g>
         );
       })}
-      {step === 8 && <text data-role="label" x="240" y="212" textAnchor="middle" style={{ fill: SOLID.ok, fontSize: 14, fontWeight: 800 }}>x10 = 1: utgangen er 1</text>}
+      {step === 8 && <text data-role="label" x="240" y="212" textAnchor="middle" style={{ fill: SOLID.ok, fontSize: 14, fontWeight: 600 }}>x10 = 1: utgangen er 1</text>}
     </svg>
   );
 }
@@ -376,7 +376,7 @@ export function N14CircuitStepper() {
 
 // ---------- SAT og 3-CNF-SAT ----------
 export function N14LogicFig() {
-  const cell = { textAlign: "center", padding: "2px 8px", fontWeight: 700 };
+  const cell = { textAlign: "center", padding: "2px 8px", fontWeight: 600 };
   const cellV = (v) => ({ ...cell, color: v === 1 ? K.ok : K.bad });
   const rows = [[0, 0], [0, 1], [1, 0], [1, 1]];
   return (
@@ -423,8 +423,8 @@ function N14SatTreeFig({ step }) {
         return (
           <g key={id}>
             <circle cx={n.x} cy={n.y} r="15" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageCol("m3"), strokeWidth: on ? 3 : 2.5 }} />
-            <text data-role="label" x={n.x} y={n.y + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : "var(--fg)", fontSize: 14, fontWeight: 800 }}>{n.op}</text>
-            {step >= 1 && <text data-role="label" x={n.x + 20} y={n.y + 4} style={{ fill: pageCol("m3"), fontSize: 13, fontWeight: 800 }}>{id}</text>}
+            <text data-role="label" x={n.x} y={n.y + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : "var(--fg)", fontSize: 14, fontWeight: 600 }}>{n.op}</text>
+            {step >= 1 && <text data-role="label" x={n.x + 20} y={n.y + 4} style={{ fill: pageCol("m3"), fontSize: 13, fontWeight: 600 }}>{id}</text>}
           </g>
         );
       })}
@@ -433,7 +433,7 @@ function N14SatTreeFig({ step }) {
         return (
           <g key={id}>
             <circle cx={b.x} cy={b.y} r="16" style={{ fill: "var(--surface)", stroke: pageCol("i"), strokeWidth: 2 }} />
-            <text data-role="label" x={b.x} y={b.y + 4} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 11, fontWeight: 800 }}>{id}</text>
+            <text data-role="label" x={b.x} y={b.y + 4} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 11, fontWeight: 600 }}>{id}</text>
           </g>
         );
       })}
@@ -498,7 +498,7 @@ function N14CliqueFig({ step }) {
   return (
     <svg viewBox="0 0 360 255" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Graf med én node per literal i formelen, og kanter mellom literaler i ulike ledd">
       {step >= 1 && [["ledd 1", 60], ["ledd 2", 180], ["ledd 3", 300]].map(([t, x]) => (
-        <text key={t} data-role="label" x={x} y="245" textAnchor="middle" style={{ fill: pageCol("k"), fontSize: 12, fontWeight: 800 }}>{t}</text>
+        <text key={t} data-role="label" x={x} y="245" textAnchor="middle" style={{ fill: pageCol("k"), fontSize: 12, fontWeight: 600 }}>{t}</text>
       ))}
       {synlige.map((e, i) => {
         const k = N14Kant(P[e[0]], P[e[1]], 17);
@@ -510,7 +510,7 @@ function N14CliqueFig({ step }) {
         return (
           <g key={v.id}>
             <circle cx={v.p[0]} cy={v.p[1]} r="17" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageCol("i"), strokeWidth: 2 }} />
-            <text data-role="label" x={v.p[0]} y={v.p[1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageCol("i"), fontSize: 12, fontWeight: 800 }}>{v.t}</text>
+            <text data-role="label" x={v.p[0]} y={v.p[1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageCol("i"), fontSize: 12, fontWeight: 600 }}>{v.t}</text>
           </g>
         );
       })}
@@ -553,7 +553,7 @@ function N14VcFig({ step }) {
         return (
           <g key={id}>
             <circle cx={P[id][0]} cy={P[id][1]} r="17" style={{ fill, stroke: "var(--fg)", strokeWidth: 2 }} />
-            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: txt, fontSize: 13, fontWeight: 800 }}>{id}</text>
+            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: txt, fontSize: 13, fontWeight: 600 }}>{id}</text>
           </g>
         );
       })}
@@ -597,14 +597,14 @@ function N14WidgetFig({ step }) {
   return (
     <svg viewBox="0 0 360 170" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Widgeten for kanten uv, gjennomgått via u, via v eller via begge sider">
       <rect x="115" y="45" width="130" height="50" rx="10" style={{ fill: "var(--surface)", stroke: pageCol("B"), strokeWidth: 2 }} />
-      <text data-role="label" x="180" y="75" textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 16, fontWeight: 800 }}>uv</text>
+      <text data-role="label" x="180" y="75" textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 16, fontWeight: 600 }}>uv</text>
       <line data-role="line" x1="135" y1="27" x2="135" y2="45" style={linje(viaU)} />
       <line data-role="line" x1="135" y1="95" x2="135" y2="120" style={linje(viaU)} />
       <line data-role="line" x1="225" y1="27" x2="225" y2="45" style={linje(viaV)} />
       <line data-role="line" x1="225" y1="95" x2="225" y2="120" style={linje(viaV)} />
-      <text data-role="label" x="135" y="17" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 13, fontWeight: 800 }}>u</text>
-      <text data-role="label" x="225" y="17" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 13, fontWeight: 800 }}>v</text>
-      <text data-role="label" x="180" y="152" textAnchor="middle" style={{ fill: step === 0 ? "var(--muted)" : SOLID.ok, fontSize: 13, fontWeight: 700 }}>{tekst}</text>
+      <text data-role="label" x="135" y="17" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 13, fontWeight: 600 }}>u</text>
+      <text data-role="label" x="225" y="17" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 13, fontWeight: 600 }}>v</text>
+      <text data-role="label" x="180" y="152" textAnchor="middle" style={{ fill: step === 0 ? "var(--muted)" : SOLID.ok, fontSize: 13, fontWeight: 600 }}>{tekst}</text>
     </svg>
   );
 }
@@ -632,18 +632,18 @@ function N14VcHamFig({ step }) {
         return (
           <g key={"p" + id}>
             <circle cx={P[id][0]} cy={P[id][1]} r="15" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageCol("A"), strokeWidth: 2 }} />
-            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageCol("A"), fontSize: 14, fontWeight: 800 }}>{id}</text>
+            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageCol("A"), fontSize: 14, fontWeight: 600 }}>{id}</text>
           </g>
         );
       })}
-      {vis && <text data-role="label" x="80" y="222" textAnchor="middle" style={{ fill: pageCol("n"), fontSize: 14, fontWeight: 800 }}>k = 2</text>}
+      {vis && <text data-role="label" x="80" y="222" textAnchor="middle" style={{ fill: pageCol("n"), fontSize: 14, fontWeight: 600 }}>k = 2</text>}
       {vis && <line data-role="line" x1="200" y1="54" x2="200" y2="75" style={liste(valgtW)} />}
       {vis && <line data-role="line" x1="200" y1="109" x2="200" y2="130" style={liste(valgtW)} />}
       {vis && <line data-role="line" x1="200" y1="164" x2="200" y2="185" style={liste(valgtY)} />}
       {vis && Object.keys(W).map(t => (
         <g key={"w" + t}>
           <rect x={W[t][0] - 40} y={W[t][1]} width="80" height="34" rx="6" style={{ fill: "var(--surface)", stroke: ferdig ? SOLID.ok : pageCol("B"), strokeWidth: 2 }} />
-          <text data-role="label" x={W[t][0]} y={W[t][1] + 22} textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 14, fontWeight: 800 }}>{t}</text>
+          <text data-role="label" x={W[t][0]} y={W[t][1] + 22} textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 14, fontWeight: 600 }}>{t}</text>
         </g>
       ))}
       {sel && <line data-role="line" x1="286" y1="37" x2="240" y2="37" style={ferdig ? grønn : grå} />}
@@ -651,7 +651,7 @@ function N14VcHamFig({ step }) {
       {sel && [["1", 37], ["2", 202]].map(([t, y]) => (
         <g key={"s" + t}>
           <circle cx="300" cy={y} r="14" style={{ fill: "var(--surface)", stroke: pageCol("m3"), strokeWidth: 2.5 }} />
-          <text data-role="label" x="300" y={y + 5} textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 14, fontWeight: 800 }}>{t}</text>
+          <text data-role="label" x="300" y={y + 5} textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 14, fontWeight: 600 }}>{t}</text>
         </g>
       ))}
     </svg>
@@ -685,7 +685,7 @@ export function N14CycleCompareFig() {
         const ew = N14_HAM_G.map(([a, b]) => (p.dash && p.edges.includes(key(a, b)) ? "dash" : undefined));
         return (
           <div key={i} style={{ width: 200, textAlign: "center" }}>
-            <div className="small" style={{ fontWeight: 800, color: p.col }}>{p.t}</div>
+            <div className="small" style={{ fontWeight: 600, color: p.col }}>{p.t}</div>
             <N14Graph nodes={N14_P} edges={N14_HAM_G} hi={hi} he={he} ew={ew} w={300} h={250} />
             <div className="small muted">{p.note}</div>
           </div>
@@ -746,10 +746,10 @@ function N14TspFig({ step }) {
       {Object.keys(N).map(id => (
         <g key={id}>
           <circle cx={N[id][0]} cy={N[id][1]} r="17" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-          <text data-role="label" x={N[id][0]} y={N[id][1] + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{id}</text>
+          <text data-role="label" x={N[id][0]} y={N[id][1] + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{id}</text>
         </g>
       ))}
-      {step === 4 && <text data-role="label" x="165" y="18" textAnchor="middle" style={{ fontSize: 13, fontWeight: 800 }}><tspan style={{ fill: SOLID.ok }}>total kostnad 0 ≤ </tspan><tspan style={{ fill: pageCol("n") }}>k = 0</tspan></text>}
+      {step === 4 && <text data-role="label" x="165" y="18" textAnchor="middle" style={{ fontSize: 13, fontWeight: 600 }}><tspan style={{ fill: SOLID.ok }}>total kostnad 0 ≤ </tspan><tspan style={{ fill: pageCol("n") }}>k = 0</tspan></text>}
     </svg>
   );
 }
@@ -790,18 +790,18 @@ export function N14SubsetTable() {
           {SS_ROWS.map((r, i) => (
             <tr key={i} style={{ background: r.sel ? "var(--green-soft)" : "transparent" }}>
               <td className={r.n.startsWith("slakk") ? "c-orange" : undefined} style={{ whiteSpace: "nowrap", fontSize: 12 }}>{r.n}</td>
-              {r.v.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: v ? 800 : 400, color: v ? "inherit" : "var(--muted)", minWidth: 22 }}>{v}</td>)}
-              <td style={{ textAlign: "center", color: K.ok, fontWeight: 800 }}>{r.sel ? "✓" : ""}</td>
+              {r.v.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: v ? 600 : 400, color: v ? "inherit" : "var(--muted)", minWidth: 22 }}>{v}</td>)}
+              <td style={{ textAlign: "center", color: K.ok, fontWeight: 600 }}>{r.sel ? "✓" : ""}</td>
             </tr>
           ))}
           <tr>
-            <td style={{ fontWeight: 800 }}>t</td>
-            {SS_T.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 800 }}>{v}</td>)}
+            <td style={{ fontWeight: 600 }}>t</td>
+            {SS_T.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600 }}>{v}</td>)}
             <td />
           </tr>
           <tr>
             <td style={{ fontSize: 12 }}>sum av valgte</td>
-            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", color: v === SS_T[j] ? K.ok : K.bad, fontWeight: 800 }}>{v}</td>)}
+            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", color: v === SS_T[j] ? K.ok : K.bad, fontWeight: 600 }}>{v}</td>)}
             <td style={{ fontSize: 12 }}>{ok ? "stemmer med t" : "stemmer ikke"}</td>
           </tr>
         </tbody>
@@ -865,20 +865,20 @@ function N14SubsetBuild({ step }) {
               <tr key={r} style={{ background: on ? "var(--green-soft)" : "transparent" }}>
                 <td className={row.n.startsWith("slakk") ? "c-orange" : undefined} style={{ whiteSpace: "nowrap", fontSize: 12, color: row.n.startsWith("slakk") ? undefined : pageCol("i") }}>{row.n}</td>
                 {row.v.map((v, j) => (
-                  <td key={j} style={{ textAlign: "center", fontWeight: 800, minWidth: 22, opacity: vis(r, j) ? 1 : 0, color: v ? (j < 3 ? pageCol("i") : pageCol("k")) : "var(--muted)" }}>{v}</td>
+                  <td key={j} style={{ textAlign: "center", fontWeight: 600, minWidth: 22, opacity: vis(r, j) ? 1 : 0, color: v ? (j < 3 ? pageCol("i") : pageCol("k")) : "var(--muted)" }}>{v}</td>
                 ))}
-                <td style={{ textAlign: "center", color: K.ok, fontWeight: 800, minWidth: 18 }}>{on ? "✓" : ""}</td>
+                <td style={{ textAlign: "center", color: K.ok, fontWeight: 600, minWidth: 18 }}>{on ? "✓" : ""}</td>
               </tr>
             );
           })}
           <tr>
-            <td style={{ fontWeight: 800, color: pageCol("n") }}>t</td>
-            {SS_T.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 800, color: pageCol("n"), opacity: step >= 4 ? 1 : 0 }}>{v}</td>)}
+            <td style={{ fontWeight: 600, color: pageCol("n") }}>t</td>
+            {SS_T.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600, color: pageCol("n"), opacity: step >= 4 ? 1 : 0 }}>{v}</td>)}
             <td />
           </tr>
           <tr>
             <td style={{ fontSize: 12 }}>sum av valgte</td>
-            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 800, opacity: step >= 6 ? 1 : 0, color: v === SS_T[j] ? K.ok : K.bad }}>{v}</td>)}
+            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600, opacity: step >= 6 ? 1 : 0, color: v === SS_T[j] ? K.ok : K.bad }}>{v}</td>)}
             <td />
           </tr>
         </tbody>
@@ -916,13 +916,13 @@ function N14MetodeFig({ step }) {
         <marker id="n14mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: K.red }} /></marker>
       </defs>
       {kjent && <rect x="16" y="50" width="120" height="50" rx="10" style={{ fill: "var(--pink-soft)", stroke: SOLID.A, strokeWidth: 2.5 }} />}
-      {kjent && <text data-role="label" x="76" y="81" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 18, fontWeight: 800 }}>{"L′"}</text>}
-      {kjent && <text data-role="label" x="76" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>NP-komplett</text>}
+      {kjent && <text data-role="label" x="76" y="81" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 18, fontWeight: 600 }}>{"L′"}</text>}
+      {kjent && <text data-role="label" x="76" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>NP-komplett</text>}
       <rect x="224" y="50" width="120" height="50" rx="10" style={{ fill: "var(--surface)", stroke: ny ? pageCol("B") : GRA, strokeWidth: 2.5, strokeDasharray: ny ? "none" : "5 4" }} />
-      <text data-role="label" x="284" y="81" textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 18, fontWeight: 800 }}>{"L"}</text>
-      {ny && <text data-role="label" x="284" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>{"i NP ✓"}</text>}
+      <text data-role="label" x="284" y="81" textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 18, fontWeight: 600 }}>{"L"}</text>
+      {ny && <text data-role="label" x="284" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>{"i NP ✓"}</text>}
       {f && <line data-role="arrow" x1="140" y1="75" x2="220" y2="75" style={{ stroke: K.red, strokeWidth: 3 }} markerEnd="url(#n14mf)" />}
-      {f && <text data-role="label" x="180" y="66" textAnchor="middle" style={{ fill: K.red, fontSize: 14, fontWeight: 800 }}>{"f"}</text>}
+      {f && <text data-role="label" x="180" y="66" textAnchor="middle" style={{ fill: K.red, fontSize: 14, fontWeight: 600 }}>{"f"}</text>}
       {ekv && <text data-role="label" x="180" y="146" textAnchor="middle" style={{ fontSize: 12 }}><tspan style={{ fill: pageCol("A") }}>x ∈ L′</tspan><tspan style={{ fill: "var(--fg)" }}> ⇔ </tspan><tspan style={{ fill: K.red }}>f</tspan><tspan style={{ fill: "var(--fg)" }}>(</tspan><tspan style={{ fill: pageCol("A") }}>x</tspan><tspan style={{ fill: "var(--fg)" }}>) ∈ </tspan><tspan style={{ fill: pageCol("B") }}>L</tspan></text>}
       {poly && <text data-role="label" x="180" y="166" textAnchor="middle" style={{ fontSize: 12 }}><tspan style={{ fill: K.red }}>f</tspan><tspan style={{ fill: "var(--fg)" }}> kjører i polynomisk tid · </tspan><tspan style={{ fill: pageCol("B") }}>L</tspan><tspan style={{ fill: "var(--fg)" }}> er NP-komplett</tspan></text>}
     </svg>
@@ -971,7 +971,7 @@ export function N14DomFig() {
       {Object.keys(P).map(id => (
         <g key={id}>
           <circle cx={P[id][0]} cy={P[id][1]} r="17" style={{ fill: id === "w" ? NODE.amber : "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-          <text x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: id === "w" ? "#ffffff" : "var(--fg)", fontSize: 13, fontWeight: 800 }}>{id}</text>
+          <text x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: id === "w" ? "#ffffff" : "var(--fg)", fontSize: 13, fontWeight: 600 }}>{id}</text>
         </g>
       ))}
       <text x="120" y="165" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>Figur 6: w har bare naboene u og v.</text>
@@ -984,7 +984,7 @@ export function N14ChainFig() {
   const box = (x, y, t, cls, soft, col) => (
     <g key={t + x + y}>
       <rect x={x} y={y} width="96" height="36" rx="10" style={{ fill: soft, stroke: col, strokeWidth: 2 }} />
-      <text className={cls} x={x + 48} y={y + 23} textAnchor="middle" style={{ fontSize: 10.5, fontWeight: 800 }}>{t}</text>
+      <text className={cls} x={x + 48} y={y + 23} textAnchor="middle" style={{ fontSize: 10.5, fontWeight: 600 }}>{t}</text>
     </g>
   );
   const npc = { col: K.npc, soft: "var(--pink-soft)", cls: "n14-t-npc" };
@@ -1039,7 +1039,7 @@ const DETALJERT_STIL14 = { margin: "12px 0", border: "1px solid var(--line)", bo
 function DetaljertReduksjon14({ children }) {
   return (
     <details style={DETALJERT_STIL14}>
-      <summary style={{ cursor: "pointer", fontWeight: 800 }}>Vis detaljert reduksjon</summary>
+      <summary style={{ cursor: "pointer", fontWeight: 600 }}>Vis detaljert reduksjon</summary>
       <div style={{ marginTop: 8 }}>{children}</div>
     </details>
   );

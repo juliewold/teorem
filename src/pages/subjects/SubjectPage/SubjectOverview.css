@@ -2,9 +2,6 @@
    og læringsressursene til høyre. Uten pensum blir ressursene full bredde, og omvendt. */
 
 .subject-overview {
-  margin-block: 0 56px;
-  padding-block: 0;
-
   /* Gruppefargene fra forelesningsmodulen, også for pensumlisten på fagsiden. */
   --blue: #2563eb;
   --teal: #0b736a;
@@ -32,9 +29,8 @@
 .subject-overview-title { min-width: 0; }
 .subject-overview-title h1 {
   margin: var(--space-2) 0 0;
-  font-size: var(--text-32);
   line-height: 1.1;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-heading);
 }
 .subject-overview-title .subject-description {
   max-width: 66ch;

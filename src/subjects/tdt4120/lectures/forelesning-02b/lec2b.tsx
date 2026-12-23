@@ -68,7 +68,7 @@ export function Direction() {
         <div key={k} className="row" style={{ margin: "8px 0", alignItems: "flex-start" }}>
           <button onClick={() => setOpen({ ...open, [k]: !open[k] })} style={{ textAlign: "left" }}>{r.t}</button>
           {open[k] && (
-            <span className={r.ok ? "c-green" : "c-red"} style={{ fontWeight: 700 }}>
+            <span className={r.ok ? "c-green" : "c-red"} style={{ fontWeight: 600 }}>
               {r.ok ? "Følger. " : "Følger ikke. "}<span style={{ color: "var(--fg)", fontWeight: 400 }}>{r.why}</span>
             </span>
           )}
@@ -94,8 +94,8 @@ function Flyt({ label, children }) {
 function Boks({ tittel, tekst, farge }) {
   return (
     <div style={{ border: "2px solid " + farge, borderRadius: 10, padding: "6px 10px", minWidth: 120, textAlign: "center", background: "var(--surface)" }}>
-      <div style={{ fontWeight: 800, color: farge, fontSize: 13 }}>{tittel}</div>
-      <div style={{ fontSize: 16, fontWeight: 800 }}>{tekst}</div>
+      <div style={{ fontWeight: 600, color: farge, fontSize: 13 }}>{tittel}</div>
+      <div style={{ fontSize: 16, fontWeight: 600 }}>{tekst}</div>
     </div>
   );
 }

@@ -14,7 +14,7 @@ function Markor({ x, y, n }: { x: number; y: number; n: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r={11} style={{ fill: "var(--accent)" }} />
-      <text x={x} y={y + 4} textAnchor="middle" style={{ fill: "#fff", fontSize: 12, fontWeight: 700 }}>{n}</text>
+      <text x={x} y={y + 4} textAnchor="middle" style={{ fill: "#fff", fontSize: 12, fontWeight: 600 }}>{n}</text>
     </g>
   );
 }
@@ -28,7 +28,7 @@ export function FigurHierarki() {
     <div className="t4160-f10-bred">
       <svg viewBox="0 0 640 160" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="CPU spør først cachen (SRAM, 0,5 til 2,5 ns). Ved bom hentes dataen fra hovedminnet (DRAM, 50 til 70 ns), og sendes tilbake via cachen til CPU.">
         <rect x={10} y={30} width={160} height={80} rx={10} fill={cpu.bg} stroke={cpu.c} strokeWidth={2} />
-        <text x={90} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700 }}>CPU</text>
+        <text x={90} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 600 }}>CPU</text>
         <text x={90} y={86} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>1 ns per syklus</text>
 
         <line x1={170} y1={60} x2={236} y2={60} stroke="var(--fg)" strokeWidth={2.5} />
@@ -36,7 +36,7 @@ export function FigurHierarki() {
         <text x={203} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>spør først</text>
 
         <rect x={240} y={30} width={170} height={80} rx={10} fill={sram.bg} stroke={sram.c} strokeWidth={2} />
-        <text x={325} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 700 }}>Cache (SRAM)</text>
+        <text x={325} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 600 }}>Cache (SRAM)</text>
         <text x={325} y={80} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>0,5–2,5 ns, lite</text>
         <text x={325} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>og raskt</text>
 
@@ -45,8 +45,8 @@ export function FigurHierarki() {
         <text x={443} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>bom: hent</text>
 
         <rect x={480} y={30} width={150} height={80} rx={10} fill={dram.bg} stroke={dram.c} strokeWidth={2} />
-        <text x={555} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hovedminne</text>
-        <text x={555} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>(DRAM)</text>
+        <text x={555} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Hovedminne</text>
+        <text x={555} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>(DRAM)</text>
         <text x={555} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>50–70 ns, stort</text>
 
         <path d="M555 112 V132 H325 V116" fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" />
@@ -84,7 +84,7 @@ export function FigurTidsforskjell() {
           const y = 18 + k * 36;
           return (
             <g key={r.navn}>
-              <text x={8} y={y + 16} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>{r.navn}</text>
+              <text x={8} y={y + 16} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{r.navn}</text>
               <text x={8} y={y + 31} style={{ fill: "var(--muted)", fontSize: 11 }}>{r.tekst}</text>
               <rect x={x(r.lav)} y={y + 4} width={Math.max(x(r.hoy) - x(r.lav), 6)} height={20} rx={4} fill={s.bg} stroke={s.c} strokeWidth={2} />
             </g>
@@ -130,8 +130,8 @@ export function SammenlignMinne() {
           <line x1={12} y1={55} x2={60} y2={55} stroke="var(--muted)" strokeWidth={2} />
           <text x={36} y={46} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>strøm</text>
           <rect x={60} y={25} width={110} height={60} rx={8} fill={s.bg} stroke={s.c} strokeWidth={2.5} />
-          <text x={115} y={48} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>latch</text>
-          <text x={115} y={72} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 20, fontWeight: 700 }}>1</text>
+          <text x={115} y={48} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>latch</text>
+          <text x={115} y={72} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 20, fontWeight: 600 }}>1</text>
           <line x1={170} y1={55} x2={208} y2={55} stroke="var(--muted)" strokeWidth={2} />
           <text x={189} y={46} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>ut</text>
           <text x={110} y={102} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>holder verdien med strøm på</text>
@@ -149,7 +149,7 @@ export function SammenlignMinne() {
           <line x1={120} y1={55} x2={176} y2={55} stroke="var(--muted)" strokeWidth={2} />
           <line x1={176} y1={55} x2={176} y2={82} stroke="var(--muted)" strokeWidth={2} />
           <line x1={164} y1={82} x2={188} y2={82} stroke="var(--muted)" strokeWidth={2} />
-          <text x={110} y={24} textAnchor="middle" style={{ fill: d.c, fontSize: 11, fontWeight: 700 }}>ladning</text>
+          <text x={110} y={24} textAnchor="middle" style={{ fill: d.c, fontSize: 11, fontWeight: 600 }}>ladning</text>
           <text x={110} y={92} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 10 }}>kondensator</text>
           <text x={110} y={108} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>ladningen lekker ut</text>
         </svg>
@@ -220,13 +220,13 @@ export function SimSram() {
         <div className="t4160-f10-figur-boks">
           <svg viewBox="0 0 440 270" width={440} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="4 gange 2 SRAM: adressen velger en rad via en dekoder, og rad-latchene leser eller skriver Din og Dout">
             <rect x={8} y={40} width={72} height={170} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-            <text x={44} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
-            <text x={44} y={120} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 700 }}>{adr.toString(2).padStart(2, "0")}</text>
+            <text x={44} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Adresse</text>
+            <text x={44} y={120} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 600 }}>{adr.toString(2).padStart(2, "0")}</text>
             <text x={44} y={146} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>binært</text>
             <line x1={80} y1={125} x2={104} y2={125} stroke="var(--muted)" strokeWidth={2} />
             <rect x={104} y={40} width={84} height={170} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-            <text x={146} y={66} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>2-til-4</text>
-            <text x={146} y={84} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>dekoder</text>
+            <text x={146} y={66} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>2-til-4</text>
+            <text x={146} y={84} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>dekoder</text>
             {[0, 1, 2, 3].map(i => {
               const aktiv = aktivRad === i;
               const s = aktiv ? rolleStil(ROLLE_FOR.valg) : null;
@@ -239,7 +239,7 @@ export function SimSram() {
                     return (
                       <g key={k.navn}>
                         <rect x={k.x} y={rad(i) - 15} width={50} height={30} rx={6} fill={aktiv ? s!.bg : "var(--surface)"} stroke={aktiv ? s!.c : "var(--line)"} strokeWidth={aktiv ? 2.5 : 1.5} />
-                        <text x={k.x + 25} y={rad(i) + 5} textAnchor="middle" style={{ fill: aktiv ? s!.tekst : "var(--fg)", fontSize: 15, fontWeight: 700 }}>{bit}</text>
+                        <text x={k.x + 25} y={rad(i) + 5} textAnchor="middle" style={{ fill: aktiv ? s!.tekst : "var(--fg)", fontSize: 15, fontWeight: 600 }}>{bit}</text>
                       </g>
                     );
                   })}
@@ -328,13 +328,13 @@ export function SimDram() {
             <line x1={194} y1={104} x2={194} y2={130} stroke="var(--muted)" strokeWidth={2} />
             <rect x={150} y={130} width={88} height={130} rx={4} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
             <rect x={152} y={258 - hoyde} width={84} height={hoyde} fill={rolleStil(ROLLE_FOR.instruksjon).bg} />
-            <text x={194} y={200} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>{ladning}</text>
+            <text x={194} y={200} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{ladning}</text>
             <text x={260} y={150} style={{ fill: "var(--fg)", fontSize: 13 }}>Kondensator</text>
             <text x={260} y={168} style={{ fill: "var(--muted)", fontSize: 12 }}>ladning: {ladning} av 100</text>
             <text x={360} y={60} style={{ fill: "var(--fg)", fontSize: 13 }}>Lagret verdi tolkes som</text>
-            <text x={360} y={90} style={{ fill: "var(--fg)", fontSize: 26, fontWeight: 700 }}>{verdi(ladning)}</text>
+            <text x={360} y={90} style={{ fill: "var(--fg)", fontSize: 26, fontWeight: 600 }}>{verdi(ladning)}</text>
             <text x={360} y={116} style={{ fill: "var(--muted)", fontSize: 12 }}>grense: {DRAM_TERSKEL} av 100</text>
-            {lest !== null && <text x={460} y={90} style={{ fill: rolleStil(ROLLE_FOR.mål).c, fontSize: 16, fontWeight: 700 }}>Les: {lest}</text>}
+            {lest !== null && <text x={460} y={90} style={{ fill: rolleStil(ROLLE_FOR.mål).c, fontSize: 16, fontWeight: 600 }}>Les: {lest}</text>}
           </svg>
         </div>
       </div>
@@ -361,7 +361,7 @@ export function FigurSramCelle() {
         <path d="M20 160 H120" style={linje} />
 
         <rect x={120} y={120} width={50} height={48} rx={6} fill={aktiv.bg} stroke={aktiv.c} strokeWidth={2} />
-        <text x={145} y={149} textAnchor="middle" style={{ fill: aktiv.tekst, fontSize: 13, fontWeight: 700 }}>OG</text>
+        <text x={145} y={149} textAnchor="middle" style={{ fill: aktiv.tekst, fontSize: 13, fontWeight: 600 }}>OG</text>
         <path d="M170 144 H200 V160 H230" style={linje} />
         <text x={180} y={138} style={{ fill: "var(--muted)", fontSize: 10 }}>C</text>
 
@@ -369,7 +369,7 @@ export function FigurSramCelle() {
         <path d="M200 100 V112 H230" style={linje} />
 
         <rect x={230} y={88} width={100} height={84} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-        <text x={280} y={128} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>latch</text>
+        <text x={280} y={128} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>latch</text>
         <text x={280} y={148} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>lagrer 1 bit</text>
         <text x={236} y={112} style={{ fill: "var(--muted)", fontSize: 10 }}>D</text>
         <text x={236} y={164} style={{ fill: "var(--muted)", fontSize: 10 }}>C</text>
@@ -377,11 +377,11 @@ export function FigurSramCelle() {
 
         <path d="M330 112 H356" style={linje} />
         <rect x={356} y={96} width={64} height={32} rx={4} fill="var(--surface)" stroke={aktiv.c} strokeWidth={2} />
-        <text x={388} y={116} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11, fontWeight: 700 }}>Tristate</text>
+        <text x={388} y={116} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11, fontWeight: 600 }}>Tristate</text>
         <path d="M388 60 V96" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
         <circle cx={388} cy={60} r={3.5} fill="var(--fg)" />
         <path d="M420 112 H500" style={linje} />
-        <text x={512} y={116} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Dout</text>
+        <text x={512} y={116} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Dout</text>
         <text x={420} y={90} style={{ fill: "var(--muted)", fontSize: 10 }}>slipper Q ut bare når ordlinja er på</text>
 
         <text x={20} y={206} style={{ fill: "var(--muted)", fontSize: 12 }}>Skriving: ordlinje og skrivesignal gir pulsen til C, og latchen tar imot Din. Lesing: tristate slipper Q til Dout.</text>
@@ -403,34 +403,34 @@ export function FigurDramBrikke() {
     <div className="t4160-f10-figur-boks">
       <svg viewBox="0 0 640 290" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="DRAM-brikke: adressen A[10–0] sendes først til radvelgeren via RAS, deretter til multiplekseren via CAS. Radvelgeren velger én rad av 2048 i matrisen, og multiplekseren velger én bit av radlatchene.">
         <rect x={20} y={112} width={110} height={56} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-        <text x={75} y={136} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Adresse</text>
+        <text x={75} y={136} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Adresse</text>
         <text x={75} y={154} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>A[10–0]</text>
 
         <path d="M130 124 H160 V80 H200" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
-        <text x={136} y={146} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>RAS</text>
+        <text x={136} y={146} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>RAS</text>
         <text x={136} y={160} style={{ fill: "var(--muted)", fontSize: 10 }}>radadresse</text>
 
         <rect x={200} y={50} width={110} height={60} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-        <text x={255} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Radvelger</text>
+        <text x={255} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Radvelger</text>
         <text x={255} y={94} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>11 bit gir 2048 rader</text>
         <path d="M310 80 H330" style={linje} />
 
         <rect x={330} y={50} width={170} height={60} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-        <text x={415} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Matrise 2048 × 2048</text>
+        <text x={415} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Matrise 2048 × 2048</text>
         <text x={415} y={94} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>én rad leses ut</text>
         <path d="M415 110 V150" style={linje} />
 
         <rect x={330} y={150} width={160} height={40} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-        <text x={410} y={175} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Kolonnelatcher (2048)</text>
+        <text x={410} y={175} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>Kolonnelatcher (2048)</text>
         <path d="M490 170 H510" style={linje} />
 
         <rect x={510} y={150} width={100} height={40} rx={6} fill={aktiv.bg} stroke={aktiv.c} strokeWidth={2} />
-        <text x={560} y={175} textAnchor="middle" style={{ fill: aktiv.tekst, fontSize: 12, fontWeight: 700 }}>Multiplekser</text>
+        <text x={560} y={175} textAnchor="middle" style={{ fill: aktiv.tekst, fontSize: 12, fontWeight: 600 }}>Multiplekser</text>
         <path d="M610 170 H630" style={linje} />
-        <text x={580} y={212} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Dout</text>
+        <text x={580} y={212} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Dout</text>
 
         <path d="M75 168 V240 H530 V190" style={{ ...linje, stroke: aktiv.c, strokeWidth: 3 }} />
-        <text x={230} y={232} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>CAS</text>
+        <text x={230} y={232} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>CAS</text>
         <text x={230} y={250} style={{ fill: "var(--muted)", fontSize: 10 }}>kolonneadresse, til multiplekseren</text>
         <Markor x={180} y={80} n={1} />
         <Markor x={255} y={40} n={2} />

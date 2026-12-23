@@ -60,16 +60,16 @@
 
 /* ---------- Verdier og små figurer ---------- */
 .fl-root .itgk-verdi { white-space: nowrap; }
-.fl-root .itgk-verdi code { font-weight: 650; }
-.fl-root .itgk-verdi small { margin-left: 6px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+.fl-root .itgk-verdi code { font-weight: var(--weight-semibold); }
+.fl-root .itgk-verdi small { margin-left: 6px; color: var(--muted); font-size: 0.8rem; font-weight: var(--weight-regular); }
 .fl-root .itgk-deler { display: flex; flex-wrap: wrap; gap: 12px 14px; }
 .fl-root .itgk-del { display: grid; gap: 5px; justify-items: center; color: var(--muted); font-size: 0.85rem; }
-.fl-root .itgk-del code { width: 100%; padding: 0 8px 5px; border-bottom: 2px solid var(--line); box-sizing: border-box; color: var(--fg); font-size: 1.25rem; font-weight: 650; text-align: center; white-space: pre; }
+.fl-root .itgk-del code { width: 100%; padding: 0 8px 5px; border-bottom: 2px solid var(--line); box-sizing: border-box; color: var(--fg); font-size: 1.25rem; font-weight: var(--weight-semibold); text-align: center; white-space: pre; }
 .fl-root .itgk-del code.is-tekst { color: var(--itgk-tekst); }
 .fl-root .itgk-del code.is-tall { color: var(--itgk-tall); }
 .fl-root .itgk-minnefigur { display: grid; gap: 8px; justify-items: start; align-content: start; }
 .fl-root .itgk-minnerad { display: grid; grid-template-columns: minmax(4.5rem, auto) 34px auto; gap: 12px; align-items: center; }
-.fl-root .itgk-minnerad > code { font-weight: 650; }
+.fl-root .itgk-minnerad > code { font-weight: var(--weight-semibold); }
 .fl-root .itgk-pil { position: relative; display: block; height: 1px; background: var(--muted); }
 .fl-root .itgk-pil::after { content: ""; position: absolute; right: 0; top: -3px; width: 6px; height: 6px; border-top: 1px solid var(--muted); border-right: 1px solid var(--muted); transform: rotate(45deg); }
 .fl-root .itgk-kjede, .fl-root .itgk-kjede-ledd { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 16px; }
@@ -90,7 +90,7 @@
 .fl-root .itgk-utregning-svar .itgk-verdi code { font-size: 1.05rem; }
 .fl-root .itgk-grunn { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
 .fl-root .itgk-eget { margin: 14px 0; }
-.fl-root .itgk-eget label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: 600; }
+.fl-root .itgk-eget label { display: block; margin-bottom: 4px; font-size: 0.9rem; font-weight: var(--weight-semibold); }
 .fl-root .itgk-eget input { width: 100%; max-width: 26rem; min-height: 42px; box-sizing: border-box; padding: 8px 12px; border: 1px solid var(--app-field-border); border-radius: 8px; background: var(--surface); color: var(--fg); font: 1rem var(--itgk-mono); }
 .fl-root .itgk-eget > div { min-height: 9rem; }
 
@@ -101,11 +101,11 @@
 .fl-root .itgk-tabell table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
 .fl-root .itgk-tabell :is(th,td) { padding: 9px 16px 9px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; vertical-align: baseline; line-height: 1.5; }
 .fl-root .itgk-tabell :is(th,td):last-child { padding-right: 0; }
-.fl-root .itgk-tabell th { color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.fl-root .itgk-tabell th { color: var(--muted); font-size: 0.85rem; font-weight: var(--weight-semibold); }
 .fl-root .itgk-tabell td > code { white-space: nowrap; }
 .fl-root .itgk-sporing td > code { white-space: normal; }
-.fl-root .itgk-sporing td.is-uendret code { color: var(--muted); font-weight: 400; }
-.fl-root .itgk-kt { display: inline-block; color: var(--muted); font-size: 0.85rem; font-weight: 650; white-space: nowrap; }
+.fl-root .itgk-sporing td.is-uendret code { color: var(--muted); font-weight: var(--weight-regular); }
+.fl-root .itgk-kt { display: inline-block; color: var(--muted); font-size: 0.85rem; font-weight: var(--weight-semibold); white-space: nowrap; }
 .fl-root .itgk-kt-maa { color: var(--fg); }
 .fl-root .itgk-variabel { display: block; white-space: nowrap; }
 .fl-root .itgk-nei { color: var(--itgk-feil); }
@@ -121,7 +121,7 @@
 .fl-root .itgk-veier .itgk-utskrift { padding-left: 2rem; }
 .fl-root :is(.itgk-tallinje, .itgk-tegnrekke) { overflow-x: auto; }
 .fl-root :is(.itgk-tallinje, .itgk-tegnrekke) table { width: auto; border-collapse: collapse; font-size: 0.9rem; }
-.fl-root :is(.itgk-tallinje, .itgk-tegnrekke) :is(th,td) { padding: 6px 7px; border: 0; background: none; color: var(--muted); font-weight: 400; text-align: center; }
+.fl-root :is(.itgk-tallinje, .itgk-tegnrekke) :is(th,td) { padding: 6px 7px; border: 0; background: none; color: var(--muted); font-weight: var(--weight-regular); text-align: center; }
 .fl-root :is(.itgk-tallinje, .itgk-tegnrekke) tr > :first-child { padding: 6px 18px 6px 0; text-align: left; white-space: nowrap; }
 .fl-root .itgk-tallinje tbody th { color: var(--fg); }
 .fl-root .itgk-tallinje i { display: block; width: 13px; height: 13px; margin: 0 auto; border: 1.5px solid var(--muted); border-radius: 50%; box-sizing: border-box; }
@@ -129,37 +129,37 @@
 .fl-root .itgk-tallinje figcaption { margin-top: 6px; color: var(--muted); font-size: 0.85rem; text-align: left; }
 .fl-root .itgk-tegnrekke td { min-width: 2.4rem; }
 .fl-root .itgk-tegnrekke .is-tegn td { border-bottom: 2px solid var(--line); }
-.fl-root .itgk-tegnrekke .is-tegn code { font-size: 1.25rem; font-weight: 650; }
+.fl-root .itgk-tegnrekke .is-tegn code { font-size: 1.25rem; font-weight: var(--weight-semibold); }
 
 /* ---------- Lister ---------- */
 .fl-root .itgk-utdrag .is-tegn code { font-size: 1rem; }
 .fl-root .itgk-utdrag .is-tegn td { border-bottom: 1px solid var(--line); }
-.fl-root .itgk-utdrag .is-tegn td > code:not([class]) { font-weight: 400; opacity: 0.55; }
+.fl-root .itgk-utdrag .is-tegn td > code:not([class]) { font-weight: var(--weight-regular); opacity: 0.55; }
 .fl-root .itgk-utdrag .is-tegn td.is-med { border-bottom: 2px solid var(--accent); }
 .fl-root .itgk-utdrag tr > :last-child { padding-left: 22px; border-bottom-color: transparent; text-align: left; }
 .fl-root .itgk-navnefigur { display: grid; gap: 20px; }
 .fl-root .itgk-navnefigur > div { display: grid; gap: 8px; justify-items: start; }
 .fl-root .itgk-navnegruppe { display: grid; grid-template-columns: minmax(2rem, auto) 34px auto; gap: 12px; align-items: center; }
-.fl-root .itgk-navnegruppe > :first-child { display: grid; gap: 2px; font-weight: 650; }
+.fl-root .itgk-navnegruppe > :first-child { display: grid; gap: 2px; font-weight: var(--weight-semibold); }
 .fl-root .itgk-navnegruppe.is-delt > :first-child { border-right: 2px solid var(--accent); }
 
 /* ---------- Tekst som deles, og arrays ---------- */
 .fl-root .itgk-splitt td.is-skille { min-width: 0; border-bottom-color: transparent; }
 .fl-root .itgk-splitt td.is-skille code { color: var(--accent); }
-.fl-root .itgk-elementvis td code { font-size: 1.05rem; font-weight: 650; }
-.fl-root .itgk-elementvis td code:not([class]) { font-weight: 400; }
+.fl-root .itgk-elementvis td code { font-size: 1.05rem; font-weight: var(--weight-semibold); }
+.fl-root .itgk-elementvis td code:not([class]) { font-weight: var(--weight-regular); }
 .fl-root .itgk-elementvis td { min-width: 3.2rem; }
 .fl-root .itgk-elementvis tr.is-svar > * { border-top: 1px solid var(--muted); }
 .fl-root .itgk-rutenett { display: flex; flex-wrap: wrap; gap: 22px 34px; }
 .fl-root .itgk-rutenett > div { display: grid; gap: 6px; justify-items: start; align-content: start; max-width: 100%; overflow-x: auto; }
-.fl-root .itgk-rutenett > div > code { font-weight: 650; }
+.fl-root .itgk-rutenett > div > code { font-weight: var(--weight-semibold); }
 .fl-root .itgk-rutenett small { color: var(--muted); font-size: 0.85rem; }
 .fl-root .itgk-rutenett table { width: auto; border-collapse: collapse; }
-.fl-root .itgk-rutenett :is(th,td) { min-width: 2.3rem; padding: 6px 8px; border: 0; background: none; color: var(--muted); font-size: 0.8rem; font-weight: 400; text-align: center; box-sizing: border-box; }
+.fl-root .itgk-rutenett :is(th,td) { min-width: 2.3rem; padding: 6px 8px; border: 0; background: none; color: var(--muted); font-size: 0.8rem; font-weight: var(--weight-regular); text-align: center; box-sizing: border-box; }
 .fl-root .itgk-rutenett tr > :first-child { min-width: 1.4rem; padding-left: 0; }
 .fl-root .itgk-rutenett tbody td { border: 1px solid var(--line); }
 .fl-root .itgk-rutenett td code { font-size: 1rem; }
-.fl-root .itgk-rutenett td code[class] { font-weight: 650; }
+.fl-root .itgk-rutenett td code[class] { font-weight: var(--weight-semibold); }
 .fl-root .itgk-rutenett tbody td.o { border-top: 2px solid var(--accent); }
 .fl-root .itgk-rutenett tbody td.u { border-bottom: 2px solid var(--accent); }
 .fl-root .itgk-rutenett tbody td.v { border-left: 2px solid var(--accent); }
@@ -170,7 +170,7 @@
 .fl-root .itgk-ordbok-hode { display: grid; grid-template-columns: 7rem auto; gap: 46px; margin-bottom: 6px; color: var(--muted); font-size: 0.85rem; }
 .fl-root .itgk-niva { display: grid; gap: 8px; justify-items: start; }
 .fl-root .itgk-niva > div { display: grid; grid-template-columns: minmax(7rem, max-content) 34px auto; gap: 6px; align-items: baseline; }
-.fl-root .itgk-niva > div > code { font-weight: 650; }
+.fl-root .itgk-niva > div > code { font-weight: var(--weight-semibold); }
 .fl-root .itgk-niva .itgk-pil { align-self: start; margin-top: 0.8em; }
 .fl-root .itgk-niva .itgk-niva { padding: 0 0 6px 14px; border-left: 1px solid var(--line); }
 .fl-root .itgk-niva .itgk-niva > div { grid-template-columns: minmax(3rem, max-content) 34px auto; }
@@ -179,7 +179,7 @@
 .fl-root .itgk-niva .is-valgt > .itgk-pil::after { border-color: var(--accent); }
 .fl-root .itgk-mengder { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 22px 28px; }
 .fl-root .itgk-mengder > div { display: grid; gap: 4px; justify-items: start; color: var(--muted); font-size: 0.9rem; }
-.fl-root .itgk-mengder > div > code { color: var(--fg); font-size: 1.05rem; font-weight: 650; }
+.fl-root .itgk-mengder > div > code { color: var(--fg); font-size: 1.05rem; font-weight: var(--weight-semibold); }
 .fl-root .itgk-mengder svg { width: 190px; max-width: 100%; }
 .fl-root .itgk-mengder .is-fylt { fill: color-mix(in srgb, var(--accent) 26%, transparent); }
 .fl-root .itgk-mengder .is-ring { fill: none; stroke: var(--muted); stroke-width: 1.2; }
@@ -197,7 +197,7 @@
 .fl-root .itgk-kalltre svg { display: block; max-width: 100%; }
 .fl-root .itgk-kalltre line { stroke: var(--muted); }
 .fl-root .itgk-kalltre text { fill: var(--fg); font: 0.82rem var(--itgk-mono); text-anchor: middle; dominant-baseline: central; }
-.fl-root .itgk-kalltre .is-svar { fill: var(--itgk-tall); font-weight: 650; }
+.fl-root .itgk-kalltre .is-svar { fill: var(--itgk-tall); font-weight: var(--weight-semibold); }
 .fl-root .itgk-flyt :is(polyline, rect, polygon) { fill: none; stroke: var(--muted); }
 .fl-root .itgk-flyt circle { fill: var(--accent); }
 .fl-root .itgk-kalltre figcaption { margin-top: 8px; color: var(--muted); font-size: 0.85rem; }
@@ -205,12 +205,12 @@
 .fl-root .itgk-foresporsel > div { grid-template-columns: 8rem minmax(13rem, 1fr) 8rem; }
 .fl-root.itgk .itgk-oppgavetekst { padding-left: 16px; border-left: 2px solid var(--border); }
 .fl-root .itgk-krav { padding-bottom: 1px; border-bottom: 2px solid var(--accent); }
-.fl-root .itgk-krav sup { margin-left: 2px; font-size: 0.7em; font-weight: 700; line-height: 0; }
+.fl-root .itgk-krav sup { margin-left: 2px; font-size: 0.7em; font-weight: var(--weight-semibold); line-height: 0; }
 
 /* ---------- Plott ---------- */
 .fl-root .itgk-plott svg { display: block; width: 100%; max-width: 34rem; }
 .fl-root .itgk-plott text { fill: var(--muted); font-size: 0.78rem; }
-.fl-root .itgk-plott .is-tittel { fill: var(--fg); font-size: 0.9rem; font-weight: 650; }
+.fl-root .itgk-plott .is-tittel { fill: var(--fg); font-size: 0.9rem; font-weight: var(--weight-semibold); }
 .fl-root .itgk-plott .is-rute { stroke: var(--line); }
 .fl-root .itgk-plott .is-akse { fill: none; stroke: var(--muted); }
 .fl-root .itgk-plott :is(polyline, g > line:not(.is-rute)) { fill: none; stroke: currentColor; stroke-width: 2; }
@@ -220,12 +220,12 @@
 .fl-root .itgk-plott .is-farge3 { color: var(--red); }
 .fl-root .itgk-plott :is(circle, rect) { fill: currentColor; }
 .fl-root .itgk-plott .is-kake path { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
-.fl-root .itgk-plott .is-andel { fill: var(--fg); font-weight: 650; }
+.fl-root .itgk-plott .is-andel { fill: var(--fg); font-weight: var(--weight-semibold); }
 
 /* ---------- Pensumoppsummering ---------- */
 .fl-root .itgk-pensum { max-width: 46rem; margin: 0 auto; }
 .fl-root .itgk-innhold { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 16px 32px; margin: 24px 0 8px; }
-.fl-root .itgk-innhold h2 { margin: 0 0 4px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.fl-root .itgk-innhold h2 { margin: 0 0 4px; color: var(--muted); font-size: 0.85rem; font-weight: var(--weight-semibold); }
 .fl-root .itgk-innhold ol { margin: 0; padding: 0; list-style: none; }
 .fl-root .itgk-innhold li { margin: 0; }
 .fl-root .itgk-innhold a { display: flex; gap: 8px; padding: 5px 0; color: var(--fg); line-height: 1.4; text-decoration: none; }
@@ -249,7 +249,7 @@
 .fl-root .itgk-pensum .itgk-utskrift { padding: 6px 18px 10px 2rem; }
 .fl-root .itgk-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 6px 16px; align-items: start; }
 .fl-root .itgk-par > div { min-width: 0; }
-.fl-root .itgk-pensum .itgk-par-tittel { margin: 10px 0 0; font-weight: 600; font-size: 0.95rem; }
+.fl-root .itgk-pensum .itgk-par-tittel { margin: 10px 0 0; font-weight: var(--weight-semibold); font-size: 0.95rem; }
 .fl-root.itgk .itgk-pensum .itgk-par-tittel > code { padding: 0; background: none; }
 .fl-root .itgk-lesmer { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 18px 0 0; font-size: 0.92rem; }
 .fl-root .itgk-lesmer span { color: var(--muted); }
@@ -261,11 +261,11 @@
 .fl-root .itgk-kjor-steg > p { min-height: 5em; margin: 0; }
 .fl-root .itgk-kryss { margin: 14px 0; }
 .fl-root .itgk-kryss fieldset { min-width: 0; margin: 0; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); }
-.fl-root .itgk-kryss legend { float: left; width: 12rem; max-width: 100%; padding: 6px 12px 0 0; font-weight: 650; }
+.fl-root .itgk-kryss legend { float: left; width: 12rem; max-width: 100%; padding: 6px 12px 0 0; font-weight: var(--weight-semibold); }
 .fl-root .itgk-kryss-valg { display: flex; flex-wrap: wrap; gap: 2px 20px; }
 .fl-root .itgk-kryss-valg label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; cursor: pointer; }
 .fl-root .itgk-kryss-valg input { accent-color: var(--accent); }
-.fl-root .itgk-kryss-valg label.is-riktig { color: var(--itgk-tekst); font-weight: 700; }
+.fl-root .itgk-kryss-valg label.is-riktig { color: var(--itgk-tekst); font-weight: var(--weight-semibold); }
 .fl-root .itgk-kryss-valg label.is-galt { color: var(--itgk-feil); }
 .fl-root .itgk-kryss-svar { clear: both; }
 .fl-root.itgk .itgk-kryss-svar .itgk-utregning { margin: 6px 0; }

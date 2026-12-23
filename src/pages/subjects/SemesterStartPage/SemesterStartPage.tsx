@@ -75,7 +75,7 @@ function SubjectPicker({ edit, initial, allowed }: { edit: boolean; initial: str
 
   if (!canEnter) return <Navigate to={state?.from ?? "/min-side"} replace />;
 
-  return <main className="site-container subject-picker">
+  return <main className="page-container subject-picker">
     <header>
       {!edit && <p className="page-label">Velkommen til Teorem!</p>}
       <h1>{edit ? "Legg til fag" : "Hvilke fag tar du?"}</h1>

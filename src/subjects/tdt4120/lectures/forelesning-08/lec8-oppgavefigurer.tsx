@@ -45,12 +45,12 @@ export function OppgUrettet() {
 function Brett({ tittel, rader }) {
   return (
     <div style={{ textAlign: "center" }}>
-      <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 4 }}>{tittel}</div>
+      <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4 }}>{tittel}</div>
       <table style={{ borderCollapse: "collapse", margin: "0 auto" }}>
         <tbody>
           {rader.map((r, i) => (
             <tr key={i}>{r.map((x, j) => (
-              <td key={j} style={{ width: 38, height: 38, border: "2px solid var(--fg)", textAlign: "center", fontWeight: 900, fontSize: 17 }}>{x}</td>
+              <td key={j} style={{ width: 38, height: 38, border: "2px solid var(--fg)", textAlign: "center", fontWeight: 600, fontSize: 17 }}>{x}</td>
             ))}</tr>
           ))}
         </tbody>

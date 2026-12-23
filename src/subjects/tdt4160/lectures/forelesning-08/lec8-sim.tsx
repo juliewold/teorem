@@ -358,13 +358,13 @@ function FigurTilstander({ p, aktiv }: { p: "1-bit" | "2-bit"; aktiv: number | n
     return (
       <g key={s}>
         <ellipse cx={cx} cy={cy} rx={84} ry={36} fill={på ? st.bg : "var(--surface)"} stroke={på ? st.c : "var(--line)"} strokeWidth={på ? 2.5 : 1.5} />
-        <text x={cx} y={cy - 4} textAnchor="middle" style={{ fill: på ? st.tekst : "var(--fg)", fontSize: 14, fontWeight: 700 }}>{tittel}</text>
+        <text x={cx} y={cy - 4} textAnchor="middle" style={{ fill: på ? st.tekst : "var(--fg)", fontSize: 14, fontWeight: 600 }}>{tittel}</text>
         <text x={cx} y={cy + 14} textAnchor="middle" style={{ fill: på ? st.tekst : "var(--muted)", fontSize: 11 }}>{under}</text>
       </g>
     );
   };
   const etikett = (x: number, y: number, tekst: string, anker: "middle" | "end" | "start" = "middle") => (
-    <text x={x} y={y} textAnchor={anker} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>{tekst}</text>
+    <text x={x} y={y} textAnchor={anker} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>{tekst}</text>
   );
   return (
     <svg viewBox="0 0 520 310" role="img" className="t4160-f8-svg" style={{ width: "100%", maxWidth: 520, height: "auto" }}>
@@ -469,7 +469,7 @@ export function SimPrediksjon() {
                 <td>{f.steg}</td>
                 <td>{f.tatt ? "tatt" : "ikke tatt"}</td>
                 <td>{f.predikert ? "tatt" : "ikke tatt"}</td>
-                <td>{f.riktig ? <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>Riktig</span> : <span className="t4160-chip" style={{ border: `1px solid ${FEIL_FARGE}`, color: FEIL_FARGE, background: "transparent", fontWeight: 700 }}>Feil</span>}</td>
+                <td>{f.riktig ? <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.kilde)}>Riktig</span> : <span className="t4160-chip" style={{ border: `1px solid ${FEIL_FARGE}`, color: FEIL_FARGE, background: "transparent", fontWeight: 600 }}>Feil</span>}</td>
                 <td>{f.før}</td>
                 <td>{f.etter}</td>
               </tr>

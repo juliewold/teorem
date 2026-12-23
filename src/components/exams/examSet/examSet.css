@@ -40,7 +40,7 @@
 }
 .exam-set a {
   color: var(--app-accent);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 :root[data-theme="dark"] .exam-set a {
   color: var(--app-accent);
@@ -263,7 +263,7 @@
   text-align: center;
 }
 .exam-match th {
-  font-weight: 400;
+  font-weight: var(--weight-regular);
 }
 .exam-match tbody th {
   position: sticky;
@@ -306,7 +306,7 @@
 }
 .exam-table th {
   color: var(--app-muted);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .exam-table table {
   min-width: min(100%, 420px);
@@ -328,13 +328,13 @@
 .exam-grid td.is-marked {
   background: var(--app-soft);
   box-shadow: inset 0 0 0 2px var(--app-accent);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .exam-grid th {
   padding: var(--space-2) var(--space-6);
   color: var(--app-muted);
   font-size: var(--text-12);
-  font-weight: 400;
+  font-weight: var(--weight-regular);
 }
 .exam-grid :is(thead, tfoot) td {
   border: 0;
@@ -364,7 +364,7 @@
 .exam-shared summary,
 .exam-aids summary {
   padding: var(--space-8) 0;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 .attempt-pdf-pane:has(> .exam-shared) {
@@ -469,7 +469,7 @@
 .attempt-review-list button.tone-partial {
   border-color: var(--attempt-warn);
   color: var(--attempt-warn);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .exam-criteria {
   display: grid;
@@ -486,7 +486,7 @@
 }
 .exam-set .exam-criteria-sum {
   margin-top: var(--space-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .exam-solution h4 {
   margin: var(--space-32) 0 var(--space-8);
@@ -525,7 +525,7 @@
   line-height: 1.6;
 }
 .exam-mistakes dt {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .exam-mistakes dd {
   margin: var(--space-2) 0 0;

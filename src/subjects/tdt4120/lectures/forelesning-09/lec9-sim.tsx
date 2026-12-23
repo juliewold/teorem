@@ -93,7 +93,7 @@ export function DSFig({ p, rank, act = null, actCol = VT9.u, path = [], changed 
             {act === x && <circle cx={cx} cy={cy} r={34} fill="none" strokeWidth="3" style={{ stroke: actCol }} />}
             {/* Nodene er nøytrale (uten fyll). Den aktive stien får rollen p sin tint. */}
             <circle cx={cx} cy={cy} r={22} strokeWidth={2.5} style={{ fill: onPath ? tint9(CHIP9.p) : "none", stroke: onPath ? CHIP9.p : "var(--fg)" }} />
-            <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="900" style={{ fill: onPath ? CHIP9.p : "var(--fg)" }}>{x}</text>
+            <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="600" style={{ fill: onPath ? CHIP9.p : "var(--fg)" }}>{x}</text>
             {rank && rank[x] !== undefined && rl[x] && <Pill9 x={rl[x].x} y={rl[x].y} anchor={rl[x].anchor} text={`rank ${rank[x]}`} col={CHIP9.rank} fs={12} />}
           </g>
         );
@@ -364,7 +364,7 @@ export function SimKruskal() {
       renderFigure={st => <KruskalFig st={st} />}
       minYellow={110}
       nodeValues={st => <ForestValues {...st.forest} />}
-      extra={st => <>{!st.line.includes("1") && <KruskalListe st={st} />}{st.forest && <div style={{ marginTop: 8 }}><div style={{ fontSize: 14, fontWeight: 800, marginBottom: 2 }}>Skogen: hvilke noder som er i samme tre</div><DSFig p={st.forest.p} rank={st.forest.rank} changed={st.forest.changed} W={340} H={262} /></div>}</>}
+      extra={st => <>{!st.line.includes("1") && <KruskalListe st={st} />}{st.forest && <div style={{ marginTop: 8 }}><div style={{ fontSize: 14, fontWeight: 600, marginBottom: 2 }}>Skogen: hvilke noder som er i samme tre</div><DSFig p={st.forest.p} rank={st.forest.rank} changed={st.forest.changed} W={340} H={262} /></div>}</>}
     />
   );
 }
@@ -391,7 +391,7 @@ function KruskalListe({ st }) {
   const s = st.st || {};
   return (
     <div style={{ marginTop: 4 }}>
-      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>Kantene sortert etter vekt</div>
+      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Kantene sortert etter vekt</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {EX_SORTED.map(([u, v, w]) => {
           const k = s[u + v] || "plain";
@@ -399,7 +399,7 @@ function KruskalListe({ st }) {
           const col = k === "tree" ? EDGE9.tree : k === "rej" ? EDGE9.rej : k === "cur" ? EDGE9.cur : EDGE9.plain;
           const txt = k === "cur" ? "#78350f" : k === "plain" ? "var(--muted)" : col;
           return (
-            <span key={u + v} style={{ border: "2px solid " + col, borderRadius: 999, padding: "3px 10px", fontWeight: 900, fontSize: 14, color: txt, background: k === "cur" ? "#fef3c7" : "var(--surface)", textDecoration: k === "rej" ? "line-through" : "none", whiteSpace: "nowrap" }}>{u}{v} = {w}</span>
+            <span key={u + v} style={{ border: "2px solid " + col, borderRadius: 999, padding: "3px 10px", fontWeight: 600, fontSize: 14, color: txt, background: k === "cur" ? "#fef3c7" : "var(--surface)", textDecoration: k === "rej" ? "line-through" : "none", whiteSpace: "nowrap" }}>{u}{v} = {w}</span>
           );
         })}
       </div>

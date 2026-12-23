@@ -332,7 +332,7 @@ export const RQ_STEPS = qsSteps("rq");
 function cellStyle(role) {
   const base = {
     position: "absolute", width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 8,
-    display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 900, fontSize: 20,
+    display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 20,
     background: "var(--surface)", border: "2px solid var(--line)", color: "var(--fg)"
   };
   if (role === "i") return { ...base, border: `3px solid ${ROLE.i}`, background: SOFT.i, color: ROLE.i };
@@ -359,13 +359,13 @@ export function qsRich(s) {
     if (/^i[a-z]$/.test(kind)) {
       const L = kind[1];
       const c = ROLE[L] || ROLE.n;
-      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 26, height: 22, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: `2px solid ${c}`, background: SOFT[L] || "transparent", color: c, fontWeight: 800, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 26, height: 22, padding: "0 8px", margin: "0 2px", borderRadius: 999, border: `2px solid ${c}`, background: SOFT[L] || "transparent", color: c, fontWeight: 600, fontSize: 14, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
     }
     if (BOXTOK[kind]) {
       const c = BOXTOK[kind];
-      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: `2px solid ${c}`, background: BOXBG[kind], color: c, fontWeight: 900, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
+      return <span key={k} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", minWidth: 28, height: 28, padding: "0 6px", margin: "0 2px", borderRadius: 6, border: `2px solid ${c}`, background: BOXBG[kind], color: c, fontWeight: 600, fontSize: 15, verticalAlign: "middle", boxSizing: "border-box" }}>{val}</span>;
     }
-    if (VAR_TXT[kind]) return <span key={k} style={{ color: VAR_TXT[kind], fontWeight: 800 }}>{val}</span>;
+    if (VAR_TXT[kind]) return <span key={k} style={{ color: VAR_TXT[kind], fontWeight: 600 }}>{val}</span>;
     return <span key={k}>{val}</span>;
   });
 }
@@ -408,7 +408,7 @@ export function QsTree({ st }) {
       <g key={"arc" + k}>
         <path data-chk="arcpath" d={`M ${sx} ${cb} V ${ly} H ${ex} V ${cb + 4}`} fill="none" style={{ stroke: col }} strokeWidth="2.5" markerEnd={`url(#qs-m-${a.key})`} />
         <rect data-chk="arclabel" x={mx - 11} y={ly - 8} width="22" height="16" rx="3" style={{ fill: "var(--surface)", stroke: col }} strokeWidth="2" />
-        <text x={mx} y={ly + 4} textAnchor="middle" fontSize="11" fontWeight="900" style={{ fill: col }}>{a.label}</text>
+        <text x={mx} y={ly + 4} textAnchor="middle" fontSize="11" fontWeight="600" style={{ fill: col }}>{a.label}</text>
       </g>
     );
   });
@@ -438,12 +438,12 @@ export function QsTree({ st }) {
             return (
               <React.Fragment key={node.id + k}>
                 <div data-chk="frame" style={{ position: "absolute", left: L, top: top - 14, width: R - L, height: CELL + 52, boxSizing: "border-box", borderRadius: 12, background: meta.bg, border: `2px ${meta.dash ? "dashed" : "solid"} ${meta.border}` }} />
-                <div data-chk="tag" style={{ position: "absolute", top: top + CELL + 18, lineHeight: "16px", ...(k === "unex" ? { left: R - 66, width: 58, textAlign: "right" } : { left: L + 8 }), fontSize: 10.5, fontWeight: 900, color: meta.border, whiteSpace: "nowrap" }}>{meta.label}</div>
+                <div data-chk="tag" style={{ position: "absolute", top: top + CELL + 18, lineHeight: "16px", ...(k === "unex" ? { left: R - 66, width: 58, textAlign: "right" } : { left: L + 8 }), fontSize: 10.5, fontWeight: 600, color: meta.border, whiteSpace: "nowrap" }}>{meta.label}</div>
               </React.Fragment>
             );
           });
           const badges = node.cells.map((_, t) => (
-            <div data-chk="badge" key={"b" + t} style={{ position: "absolute", left: cellX(node, t) - 14, top: top + CELL + 2, width: 28, height: 15, boxSizing: "border-box", borderRadius: 999, border: "1px solid var(--muted)", background: "var(--surface)", color: "var(--muted)", fontSize: 11, fontWeight: 800, lineHeight: "13px", textAlign: "center" }}>{node.start + t}</div>
+            <div data-chk="badge" key={"b" + t} style={{ position: "absolute", left: cellX(node, t) - 14, top: top + CELL + 2, width: 28, height: 15, boxSizing: "border-box", borderRadius: 999, border: "1px solid var(--muted)", background: "var(--surface)", color: "var(--muted)", fontSize: 11, fontWeight: 600, lineHeight: "13px", textAlign: "center" }}>{node.start + t}</div>
           ));
           const cells = node.cells.map((c, t) => (
             <div data-chk="cell" key={"c" + t} style={{ ...cellStyle(c.role), left: cellX(node, t) - CELL / 2, top }}>{c.v}</div>
@@ -462,7 +462,7 @@ export function QsTree({ st }) {
               const dx = margin ? 0 : (n - (group.length - 1) / 2) * 28;
               const col = ROLE[m.key] || ROLE.n;
               return (
-                <div data-chk="marker" key={node.id + "p" + idxKey + n} style={{ position: "absolute", left: x0 + dx - 13, top: yTop, width: 26, height: 20, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${col}`, background: SOFT[m.key] || "var(--surface)", color: col, fontWeight: 900, fontSize: 13, lineHeight: "16px", textAlign: "center" }}>{m.key}</div>
+                <div data-chk="marker" key={node.id + "p" + idxKey + n} style={{ position: "absolute", left: x0 + dx - 13, top: yTop, width: 26, height: 20, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${col}`, background: SOFT[m.key] || "var(--surface)", color: col, fontWeight: 600, fontSize: 13, lineHeight: "16px", textAlign: "center" }}>{m.key}</div>
               );
             }).concat(margin ? [] : group.map((m, n) => {
               const dx = (n - (group.length - 1) / 2) * 28;
@@ -476,7 +476,7 @@ export function QsTree({ st }) {
               {badges}
               {cells}
               {markerEls}
-              {node.kind === "res" && <div data-chk="label" style={{ position: "absolute", left: 0, top: top + CELL / 2 - 8, fontSize: 12, fontWeight: 800, color: "var(--green)" }}>resultat</div>}
+              {node.kind === "res" && <div data-chk="label" style={{ position: "absolute", left: 0, top: top + CELL / 2 - 8, fontSize: 12, fontWeight: 600, color: "var(--green)" }}>resultat</div>}
             </div>
           );
         })}
@@ -493,8 +493,8 @@ function QsVars({ vars }) {
         const isIdx = name === "p" || name === "q" || name === "r" || name === "i" || name === "j";
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-            <span style={{ fontWeight: 900, fontSize: 16, color: col }}>{name}{tag ? <span style={{ fontSize: 10, fontWeight: 700, marginLeft: 2 }}>({tag})</span> : null}</span>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 30 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: `2px solid ${col}`, color: col, background: SOFT[name] || "transparent", fontWeight: 800, fontSize: 15 }}>{val === null || val === undefined ? "–" : String(val)}</span>
+            <span style={{ fontWeight: 600, fontSize: 16, color: col }}>{name}{tag ? <span style={{ fontSize: 10, fontWeight: 600, marginLeft: 2 }}>({tag})</span> : null}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 30 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: `2px solid ${col}`, color: col, background: SOFT[name] || "transparent", fontWeight: 600, fontSize: 15 }}>{val === null || val === undefined ? "–" : String(val)}</span>
           </span>
         );
       })}
@@ -555,7 +555,7 @@ function QsSim({ steps, code, title, showCode = true, showExplanation = true }) 
           {showExplanation && (
             <ReservertHoyde steg={steps} st={st} vis={s => (
               <div data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box", ...GUL_BOKS, color: "#1c1917", ...QS_YELLOW }} aria-live="polite">
-                {s.eq && <div style={{ fontSize: 16, fontWeight: 800, lineHeight: 1.45 }}>{qsRich(s.eq)}</div>}
+                {s.eq && <div style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.45 }}>{qsRich(s.eq)}</div>}
                 {s.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(s.txt)}</div>}
               </div>
             )} />

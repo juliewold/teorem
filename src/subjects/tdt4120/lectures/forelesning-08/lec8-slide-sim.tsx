@@ -89,10 +89,10 @@ export function Graph({ nodes, edges, W = 380, H = 280, directed = false, groups
             {n.ringV && <circle cx={n.x} cy={n.y} r={Rr + 11} fill="none" strokeWidth="2.5" strokeDasharray="4 3" style={{ stroke: CHIP8.v }} />}
             {n.ringU && <circle cx={n.x} cy={n.y} r={Rr + 6} fill="none" strokeWidth="3" strokeDasharray="5 3" style={{ stroke: CHIP8.u }} />}
             <circle cx={n.x} cy={n.y} r={Rr} strokeWidth={2} style={{ fill: st.fill, stroke: st.stroke }} />
-            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight="800" style={{ fill: st.text }}>{n.label}</text>
-            {n.tag && <text x={n.x} y={n.y - Rr - 9} textAnchor="middle" fontSize="12" fontWeight="800" style={{ fill: CHIP8.s }}>{n.tag}</text>}
+            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight="600" style={{ fill: st.text }}>{n.label}</text>
+            {n.tag && <text x={n.x} y={n.y - Rr - 9} textAnchor="middle" fontSize="12" fontWeight="600" style={{ fill: CHIP8.s }}>{n.tag}</text>}
             {n.sub && (
-              <text x={sp.x} y={sp.y} textAnchor={sp.anchor} fontSize="13" fontWeight="800" strokeWidth="4" paintOrder="stroke" style={{ stroke: "var(--surface)" }}>
+              <text x={sp.x} y={sp.y} textAnchor={sp.anchor} fontSize="13" fontWeight="600" strokeWidth="4" paintOrder="stroke" style={{ stroke: "var(--surface)" }}>
                 {n.sub.map((p, k) => <tspan key={k} style={{ fill: CHIP8[p[1]] }}>{p[0]}</tspan>)}
               </text>
             )}
@@ -579,15 +579,15 @@ function PQWindow({ items }) {
         <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#ff5f57" }} />
         <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#febc2e" }} />
         <span style={{ width: 12, height: 12, borderRadius: "50%", background: "#28c840" }} />
-        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: "#c9cfdd", marginRight: 44 }}>Prioritetskø Q</span>
+        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 600, color: "#c9cfdd", marginRight: 44 }}>Prioritetskø Q</span>
       </div>
       <div style={{ padding: "6px 0", minHeight: 150 }}>
         {items.length ? items.map((it, k) => {
           const ch = chip8("p");
           return (
-            <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "5px 12px", background: k === 0 ? "rgba(255, 255, 255, 0.10)" : "transparent", borderLeft: "4px solid " + (k === 0 ? "#e5e7eb" : "transparent"), fontWeight: k === 0 ? 800 : 500 }}>
-              <span style={{ fontSize: 18, fontWeight: 900, minWidth: 28 }}>{it.x}</span>
-              <span data-chip="p" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: 40, height: 26, padding: "0 8px", borderRadius: 999, border: "2px solid " + ch.border, background: ch.background, color: ch.color, fontWeight: 800, fontSize: 14, fontVariantNumeric: "tabular-nums" }}>p = {it.p}</span>
+            <div key={k} style={{ display: "flex", alignItems: "center", gap: 12, padding: "5px 12px", background: k === 0 ? "rgba(255, 255, 255, 0.10)" : "transparent", borderLeft: "4px solid " + (k === 0 ? "#e5e7eb" : "transparent"), fontWeight: k === 0 ? 600 : 400 }}>
+              <span style={{ fontSize: 18, fontWeight: 600, minWidth: 28 }}>{it.x}</span>
+              <span data-chip="p" style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: 40, height: 26, padding: "0 8px", borderRadius: 999, border: "2px solid " + ch.border, background: ch.background, color: ch.color, fontWeight: 600, fontSize: 14, fontVariantNumeric: "tabular-nums" }}>p = {it.p}</span>
               {k === 0 && <span style={{ marginLeft: "auto", color: "#e5e7eb", fontSize: 13 }}>tas ut neste</span>}
             </div>
           );
@@ -769,16 +769,16 @@ function OrdenRad({ view }) {
   const ch = chip8("u");
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 10px", display: "grid", gap: 6 }}>
-      <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 700 }}>Rekkefølge etter synkende ferdigtid (fra første DFS)</div>
+      <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 600 }}>Rekkefølge etter synkende ferdigtid (fra første DFS)</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
         {view.order.map((x, i) => {
           const aktiv = live && view.at === i;
           // Aktiv rot er grå mens treet pågår, men den er ikke krysset ut før vi går videre.
           const besokt = live && !aktiv && view.color[x] !== "w";
           return (
-            <span key={x} data-aktiv={aktiv ? "ja" : undefined} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", minWidth: 48, padding: "4px 6px", borderRadius: 8, border: "2px solid " + (aktiv ? ch.border : "var(--line)"), background: aktiv ? ch.background : "var(--surface)", opacity: besokt ? 0.4 : 1, textDecoration: besokt ? "line-through" : "none", fontWeight: 900 }}>
+            <span key={x} data-aktiv={aktiv ? "ja" : undefined} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", minWidth: 48, padding: "4px 6px", borderRadius: 8, border: "2px solid " + (aktiv ? ch.border : "var(--line)"), background: aktiv ? ch.background : "var(--surface)", opacity: besokt ? 0.4 : 1, textDecoration: besokt ? "line-through" : "none", fontWeight: 600 }}>
               <span style={{ fontSize: 16 }}>{x}</span>
-              <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700, textDecoration: "none" }}>f={view.firstFinish ? view.firstFinish[x] : view.f[x]}</span>
+              <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, textDecoration: "none" }}>f={view.firstFinish ? view.firstFinish[x] : view.f[x]}</span>
             </span>
           );
         })}
@@ -856,22 +856,22 @@ const KO_PRI = { A: 3, B: 1, C: 2 };
 function KoBoks({ x, role, hl }) {
   const ch = chip8(role);
   return (
-    <span data-chip={role} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: 40, height: 40, borderRadius: 8, border: "2px solid " + ch.border, background: hl ? ch.background : "var(--surface)", fontWeight: 900, fontSize: 18, color: ch.color }}>{x}</span>
+    <span data-chip={role} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: 40, height: 40, borderRadius: 8, border: "2px solid " + ch.border, background: hl ? ch.background : "var(--surface)", fontWeight: 600, fontSize: 18, color: ch.color }}>{x}</span>
   );
 }
 function KoRad({ tittel, inn, ut, forklaring, role }) {
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 10px", display: "grid", gridTemplateColumns: "minmax(120px, 1fr) auto auto", gap: "6px 12px", alignItems: "center" }}>
       <div>
-        <div style={{ fontWeight: 900, fontSize: 15, color: txt8(role) }}>{tittel}</div>
+        <div style={{ fontWeight: 600, fontSize: 15, color: txt8(role) }}>{tittel}</div>
         <div style={{ fontSize: 13, color: "var(--muted)" }}>{lt8(forklaring, true)}</div>
       </div>
       <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
-        <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700, marginRight: 2 }}>inn</span>
+        <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, marginRight: 2 }}>inn</span>
         {inn.map(x => <KoBoks key={"i" + x} x={x} role={role} />)}
       </div>
       <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
-        <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700, marginRight: 2 }}>ut</span>
+        <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, marginRight: 2 }}>ut</span>
         {ut.map((x, k) => <KoBoks key={"u" + k} x={x} role={role} hl={k === 0} />)}
       </div>
     </div>
@@ -897,7 +897,7 @@ export function DataTable({ ids, rows }) {
           {rows.map((r, k) => (
             <tr key={k}>
               <th style={{ color: r.colour }}>{r.label}</th>
-              {ids.map(v => <td key={v} style={{ textAlign: "center", color: r.colour, fontWeight: 800 }}>{r.get(v)}</td>)}
+              {ids.map(v => <td key={v} style={{ textAlign: "center", color: r.colour, fontWeight: 600 }}>{r.get(v)}</td>)}
             </tr>
           ))}
         </tbody>

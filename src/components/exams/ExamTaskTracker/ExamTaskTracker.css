@@ -32,7 +32,7 @@
 
   color: var(--app-text);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   text-align: left;
   cursor: pointer;
 }
@@ -126,7 +126,7 @@
   border-color: var(--app-accent);
   background: var(--app-accent-soft);
   box-shadow: inset 3px 0 0 var(--app-accent);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
 }
 
 .exam-task-progress {

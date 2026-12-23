@@ -22,7 +22,7 @@
 }
 .exam-start-facts dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
 }
 .exam-start-facts select {

@@ -36,15 +36,15 @@ export function CodePanel({ lines, active, next, maxH = 380, dense = false, wrap
   }, [actKey]);
   return (
     <div ref={boxRef} style={{ position: "relative", border: "1px solid var(--line)", borderRadius: 10, background: "var(--surface)", fontSize: 15, overflow: "auto", maxHeight: maxH, overflowX: "auto" }}>
-      <div style={{ position: "sticky", top: 0, zIndex: 1, padding: "4px 10px", background: "var(--line)", fontWeight: 800 }}>Pseudokode</div>
+      <div style={{ position: "sticky", top: 0, zIndex: 1, padding: "4px 10px", background: "var(--line)", fontWeight: 600 }}>Pseudokode</div>
       {lines.map((l, k) => {
-        if (l.hdr) return <div key={k} style={{ padding: dense ? "2px 10px" : "4px 10px", fontWeight: 800, color: "var(--muted)", borderTop: "1px solid var(--line)" }}>{l.t}</div>;
+        if (l.hdr) return <div key={k} style={{ padding: dense ? "2px 10px" : "4px 10px", fontWeight: 600, color: "var(--muted)", borderTop: "1px solid var(--line)" }}>{l.t}</div>;
         const on = active.some(a => String(a) === String(l.n));
         const nx = (next || []).find(x => String(x.n) === String(l.n));
         const nxBg = nx ? (nx.c === "ja" ? "#dcfce7" : "#fee2e2") : "transparent";
         const nxTag = nx ? (nx.tag || (nx.c === "ja" ? "sant → denne" : "usant → denne")) : "";
         return (
-          <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: wrap ? "pre-wrap" : "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 800 : 400, color: on || nx ? "#1c1917" : "var(--fg)", lineHeight: dense ? 1.3 : 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
+          <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: wrap ? "pre-wrap" : "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 600 : 400, color: on || nx ? "#1c1917" : "var(--fg)", lineHeight: dense ? 1.3 : 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
             <span style={{ display: "inline-block", width: 26, color: "var(--muted)" }}>{l.ln || ""}</span>{colorPseudo(l.t, pal)}
             {nx && <span style={{ display: "block", fontSize: 13, paddingLeft: 26, color: nx.c === "ja" ? "#14532d" : "#7f1d1d" }}>→ {nxTag}</span>}
           </div>
@@ -82,8 +82,8 @@ export function AuxRow({ name, color, vals, ptr, ptrLabel }: { name: React.React
       <b style={{ color, minWidth: 22 }}>{name}</b>
       {vals.map((v, k) => (
         <div key={k} style={{ textAlign: "center" }}>
-          <div style={{ width: 32, height: 32, lineHeight: "26px", boxSizing: "border-box", borderRadius: 8, border: `3px solid ${color}`, background: "var(--surface)", fontWeight: 800, color: "var(--fg)", opacity: v === "∞" ? 0.6 : 1, fontSize: 14 }}>{v}</div>
-          <div style={{ fontSize: 11, fontWeight: 800, color, minHeight: 14 }}>{ptr === k ? ptrLabel : ""}</div>
+          <div style={{ width: 32, height: 32, lineHeight: "26px", boxSizing: "border-box", borderRadius: 8, border: `3px solid ${color}`, background: "var(--surface)", fontWeight: 600, color: "var(--fg)", opacity: v === "∞" ? 0.6 : 1, fontSize: 14 }}>{v}</div>
+          <div style={{ fontSize: 11, fontWeight: 600, color, minHeight: 14 }}>{ptr === k ? ptrLabel : ""}</div>
         </div>
       ))}
     </div>
@@ -105,9 +105,9 @@ export function StartArray({ values, idxBase = 1, caption, colors, names }: {
       <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "flex-end" }}>
         {values.map((v, k) => (
           <div key={k} style={{ textAlign: "center" }}>
-            <div style={{ fontSize: 11, fontWeight: 700, color: "var(--muted)" }}>{idxBase + k}</div>
-            <div style={{ minWidth: 40, padding: "5px 6px", borderRadius: 8, border: `2px solid ${(colors && colors[k]) || CL.idle}`, fontWeight: 800, textAlign: "center", background: "var(--surface)" }}>{v}</div>
-            {names && <div style={{ fontSize: 11, fontWeight: 700, color: "var(--muted)" }}>{names[k]}</div>}
+            <div style={{ fontSize: 11, fontWeight: 600, color: "var(--muted)" }}>{idxBase + k}</div>
+            <div style={{ minWidth: 40, padding: "5px 6px", borderRadius: 8, border: `2px solid ${(colors && colors[k]) || CL.idle}`, fontWeight: 600, textAlign: "center", background: "var(--surface)" }}>{v}</div>
+            {names && <div style={{ fontSize: 11, fontWeight: 600, color: "var(--muted)" }}>{names[k]}</div>}
           </div>
         ))}
       </div>
@@ -182,21 +182,21 @@ export function AlgoPlayer<S extends AlgoStep>({ title, steps, render, codeLines
               return (
                 <div role="status" style={{ boxSizing: "border-box", height: fit ? 52 : 100, padding: "4px 16px", borderRadius: 14, border: "3px solid " + (ja ? "var(--green)" : "var(--red)"), background: ja ? "var(--green-soft)" : "var(--red-soft)", display: "flex", flexDirection: "column", justifyContent: "center", gap: 4 }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                    <span style={{ fontSize: 22, fontWeight: 800, color: "var(--fg)" }}>{rt(q)}</span>
-                    <span style={{ padding: "6px 20px", borderRadius: 999, background: ja ? "var(--green)" : "var(--red)", color: "#fff", fontSize: 26, fontWeight: 900 }}>{ja ? "Ja, sant" : "Nei, usant"}</span>
+                    <span style={{ fontSize: 22, fontWeight: 600, color: "var(--fg)" }}>{rt(q)}</span>
+                    <span style={{ padding: "6px 20px", borderRadius: 999, background: ja ? "var(--green)" : "var(--red)", color: "#fff", fontSize: 26, fontWeight: 600 }}>{ja ? "Ja, sant" : "Nei, usant"}</span>
                   </div>
                   {st.then && <div style={{ fontSize: 18, color: "var(--fg)" }}><b>Derfor:</b> {rt(st.then)}</div>}
                 </div>
               );
             })() : (
-              <div className="banner" aria-live="polite" style={fit ? { padding: "8px 14px", display: "flex", flexDirection: "column", gap: 2 } : { padding: "6px 12px", fontSize: 20, fontWeight: 700 }}>{fit ? (<><div style={{ fontSize: 19, fontWeight: 800 }}>{st.banner ? rt(st.banner) : ""}{st.cond && /(Ja|Nei)\s*$/.test(st.cond) && <span style={{ marginLeft: 10, fontSize: 24, fontWeight: 900, color: /Ja\s*$/.test(st.cond) ? "var(--green)" : "var(--red)" }}>{/Ja\s*$/.test(st.cond) ? "✓" : "✗"}</span>}</div>{st.what && <div style={{ fontSize: 16, marginTop: 2, lineHeight: 1.4 }}>{rt(st.what)}</div>}</>) : (st.banner ? rt(st.banner) : st.what ? rt(st.what.split(/(?<=[.!?]) /)[0]) : <span className="muted">&nbsp;</span>)}</div>
+              <div className="banner" aria-live="polite" style={fit ? { padding: "8px 14px", display: "flex", flexDirection: "column", gap: 2 } : { padding: "6px 12px", fontSize: 20, fontWeight: 600 }}>{fit ? (<><div style={{ fontSize: 19, fontWeight: 600 }}>{st.banner ? rt(st.banner) : ""}{st.cond && /(Ja|Nei)\s*$/.test(st.cond) && <span style={{ marginLeft: 10, fontSize: 24, fontWeight: 600, color: /Ja\s*$/.test(st.cond) ? "var(--green)" : "var(--red)" }}>{/Ja\s*$/.test(st.cond) ? "✓" : "✗"}</span>}</div>{st.what && <div style={{ fontSize: 16, marginTop: 2, lineHeight: 1.4 }}>{rt(st.what)}</div>}</>) : (st.banner ? rt(st.banner) : st.what ? rt(st.what.split(/(?<=[.!?]) /)[0]) : <span className="muted">&nbsp;</span>)}</div>
             )}
           </div>
   );
   const varsFor = (st: S) => (
     <React.Fragment>
           <Vars items={st.vars || []} plain={varsPlain} />
-          {!bare && varNotes && (fit ? <details open={varsOpen} style={{ marginTop: 4 }}><summary style={{ cursor: "pointer", fontWeight: 700, fontSize: 13 }}>Variabler</summary><div className="small muted" style={{ marginTop: 4, ...(varNotesCols ? { display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 } : {}) }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div></details> : <div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div>)}
+          {!bare && varNotes && (fit ? <details open={varsOpen} style={{ marginTop: 4 }}><summary style={{ cursor: "pointer", fontWeight: 600, fontSize: 13 }}>Variabler</summary><div className="small muted" style={{ marginTop: 4, ...(varNotesCols ? { display: "grid", gridTemplateColumns: "1fr 1fr", columnGap: 10 } : {}) }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div></details> : <div className="small muted" style={{ marginTop: 4 }}>{varNotes.map((v, k) => <div key={k}><b>{rt(v[0])}</b>: {rt(v[1])}</div>)}</div>)}
           {st.counters && (
             <div className="counters" style={{ marginTop: 4, fontSize: 13 }}>
               {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b style={{ color: c[2] || "var(--fg)" }}>{c[1]}</b></span>)}
@@ -227,8 +227,8 @@ export function AlgoPlayer<S extends AlgoStep>({ title, steps, render, codeLines
         </div>
       </div>
       {legend && <div style={{ margin: "4px 0" }}><VizLegend items={legend} /></div>}
-      {!bare && intro && (fit ? <details style={{ margin: "2px 0 4px", fontSize: 14 }}><summary style={{ cursor: "pointer", fontWeight: 700 }}>Hva vi gjør</summary><div style={{ marginTop: 4 }}>{rt(intro)}</div></details> : <div className="rule" style={{ margin: "6px 0", fontSize: 14 }}><b>Hva vi gjør:</b> {rt(intro)}</div>)}
-      {!bare && !fit && start && <div style={{ margin: "6px 0", padding: "6px 8px", border: "1px dashed var(--line)", borderRadius: 10 }}><div className="small" style={{ fontWeight: 800, marginBottom: 4 }}>Eksempel: utgangspunktet før vi starter</div>{start}</div>}
+      {!bare && intro && (fit ? <details style={{ margin: "2px 0 4px", fontSize: 14 }}><summary style={{ cursor: "pointer", fontWeight: 600 }}>Hva vi gjør</summary><div style={{ marginTop: 4 }}>{rt(intro)}</div></details> : <div className="rule" style={{ margin: "6px 0", fontSize: 14 }}><b>Hva vi gjør:</b> {rt(intro)}</div>)}
+      {!bare && !fit && start && <div style={{ margin: "6px 0", padding: "6px 8px", border: "1px dashed var(--line)", borderRadius: 10 }}><div className="small" style={{ fontWeight: 600, marginBottom: 4 }}>Eksempel: utgangspunktet før vi starter</div>{start}</div>}
       <div className={fit ? "algofit-body" : undefined} style={fit ? { display: "flex", flexWrap: "nowrap", gap: 12, alignItems: "stretch", marginTop: 6, flex: "1 1 auto", minHeight: 0 } : { display: "flex", flexWrap: "wrap", gap: 12, alignItems: "flex-start", marginTop: 6 }}>
         <div style={{ flex: fit ? "3 1 0" : "3 1 340px", minWidth: 0, position: "relative", ...(fit ? { display: "flex", flexDirection: "column", minHeight: 0 } : {}) }}>
           {!bannerBelow && <ReservertHoyde steg={steps} st={st} vis={s => bannerFor(s)} />}          <div style={fit && !varsInFig ? { flex: "1 1 auto", minHeight: 0, display: "flex", flexDirection: "column" } : fit ? { flexShrink: 0 } : { minHeight: minH }}>{render(st)}</div>

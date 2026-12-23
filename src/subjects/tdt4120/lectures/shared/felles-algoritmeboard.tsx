@@ -69,7 +69,7 @@ export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW, group
         {(brackets || []).map((b, k) => (
           <g key={"b" + k}>
             <path d={`M${X(b.a)},${b.y + 7} L${X(b.a)},${b.y} L${X(b.b)},${b.y} L${X(b.b)},${b.y + 7}`} fill="none" stroke={b.c} strokeWidth="3" />
-            <text x={(X(b.a) + X(b.b)) / 2} y={b.y - 6} textAnchor="middle" fontSize="13" fontWeight="800" fill={b.c}>{b.t}</text>
+            <text x={(X(b.a) + X(b.b)) / 2} y={b.y - 6} textAnchor="middle" fontSize="13" fontWeight="600" fill={b.c}>{b.t}</text>
           </g>
         ))}
         {(arrows || []).map((a, k) => {
@@ -92,9 +92,9 @@ export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW, group
       })}
       {(items || []).map(it => (
         <div key={it.id} style={{ position: "absolute", left: X(it.x), top: it.y, transform: "translateX(-50%)", opacity: it.op == null ? 1 : it.op, transition: "left .7s ease, top .7s ease, opacity .6s ease", zIndex: it.z || 1, textAlign: "center" }}>
-          {it.idx !== undefined && <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700, height: 16, lineHeight: "16px" }}>{it.idx}</div>}
-          <div style={{ minWidth: it.sz || 50, width: it.wide ? "auto" : (it.sz || 50), padding: it.wide ? "0 6px" : 0, height: it.sz || 50, boxSizing: "border-box", borderRadius: 12, border: `3px ${it.dashed ? "dashed" : "solid"} ${it.c || CL.idle}`, background: it.bg || "var(--surface)", color: it.vc || "var(--fg)", fontWeight: 800, fontSize: it.fs || 19, lineHeight: ((it.sz || 50) - 6) + "px", boxShadow: it.glow ? `0 0 0 5px color-mix(in srgb, ${it.glow} 27%, transparent)` : "none", transition: "border-color .4s, box-shadow .4s, background .4s" }}>{it.v}</div>
-          {it.tag && <div style={{ fontSize: 13, fontWeight: 800, color: it.tc || it.c || "var(--fg)", marginTop: 4, whiteSpace: "nowrap" }}>{it.tag}</div>}
+          {it.idx !== undefined && <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, height: 16, lineHeight: "16px" }}>{it.idx}</div>}
+          <div style={{ minWidth: it.sz || 50, width: it.wide ? "auto" : (it.sz || 50), padding: it.wide ? "0 6px" : 0, height: it.sz || 50, boxSizing: "border-box", borderRadius: 12, border: `3px ${it.dashed ? "dashed" : "solid"} ${it.c || CL.idle}`, background: it.bg || "var(--surface)", color: it.vc || "var(--fg)", fontWeight: 600, fontSize: it.fs || 19, lineHeight: ((it.sz || 50) - 6) + "px", boxShadow: it.glow ? `0 0 0 5px color-mix(in srgb, ${it.glow} 27%, transparent)` : "none", transition: "border-color .4s, box-shadow .4s, background .4s" }}>{it.v}</div>
+          {it.tag && <div style={{ fontSize: 13, fontWeight: 600, color: it.tc || it.c || "var(--fg)", marginTop: 4, whiteSpace: "nowrap" }}>{it.tag}</div>}
         </div>
       ))}
     </div>

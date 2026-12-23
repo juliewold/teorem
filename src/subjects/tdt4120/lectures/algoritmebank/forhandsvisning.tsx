@@ -46,7 +46,7 @@ function Nd({ x, y, v, c, r = 11, lab, dim, fs = 10 }) {
   return (
     <g opacity={dim ? 0.3 : 1}>
       <circle cx={x} cy={y} r={r} strokeWidth={c ? 2 : 1.2} style={{ fill: c || "var(--surface)", fillOpacity: c ? 0.25 : 1, stroke: c || "var(--fg)" }} />
-      <text x={x} y={y + fs / 3} textAnchor="middle" fontSize={fs} fontWeight={700} style={{ fill: "var(--fg)" }}>{v}</text>
+      <text x={x} y={y + fs / 3} textAnchor="middle" fontSize={fs} fontWeight={600} style={{ fill: "var(--fg)" }}>{v}</text>
       {lab && <text x={x} y={y - r - 3} textAnchor="middle" fontSize={9} style={{ fill: c || "var(--muted)" }}>{lab}</text>}
     </g>
   );

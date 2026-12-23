@@ -26,7 +26,7 @@ export function LbFig({ st }) {
       <div style={{ position: "absolute", left: 0, top: 0, width: 700, height: 360 }}>
         <table style={{ borderCollapse: "collapse", width: 640, marginLeft: 30, marginTop: 20, fontSize: 20, fontVariantNumeric: "tabular-nums" }}>
           <thead>
-            <tr style={{ fontWeight: 800 }}>
+            <tr style={{ fontWeight: 600 }}>
               <th style={{ padding: 8, textAlign: "left" }}>n</th>
               <th style={{ padding: 8, textAlign: "left" }}>n!</th>
               <th style={{ padding: 8, textAlign: "left", color: V4.k }}>lg n!</th>
@@ -37,7 +37,7 @@ export function LbFig({ st }) {
           <tbody>
             {LB_TABLE.map(row => (
               <tr key={row.n} style={{ borderTop: "1px solid var(--line)" }}>
-                <td style={{ padding: 8, fontWeight: 800 }}>{row.n}</td>
+                <td style={{ padding: 8, fontWeight: 600 }}>{row.n}</td>
                 <td style={{ padding: 8 }}>{row.f}</td>
                 <td style={{ padding: 8, color: V4.k }}>{row.lgf.toFixed(2)}</td>
                 <td style={{ padding: 8, color: V4.n }}>{row.nlgn.toFixed(2)}</td>
@@ -46,7 +46,7 @@ export function LbFig({ st }) {
             ))}
           </tbody>
         </table>
-        <div style={{ position: "absolute", left: 30, top: 270, width: 640, fontSize: 16, color: "var(--muted)", fontWeight: 700 }}>
+        <div style={{ position: "absolute", left: 30, top: 270, width: 640, fontSize: 16, color: "var(--muted)", fontWeight: 600 }}>
           Høyden må være minst lg n!, og lg n! vokser som n lg n.
         </div>
       </div>
@@ -65,7 +65,7 @@ export function LbFig({ st }) {
       edges.push(
         <g key={id + k} opacity={dim ? 0.28 : 1}>
           <line x1={x1} y1={y1 + LB_NH / 2} x2={x2} y2={y2 - (LB_NODES[to].kind === "leaf" ? LB_LH / 2 : LB_NH / 2)} stroke={taken ? "#ea580c" : "var(--muted)"} strokeWidth={taken ? 4 : 2} />
-          <text x={(x1 + x2) / 2 + (k === "yes" ? -16 : 16)} y={(y1 + y2) / 2 + 6} fontSize="14" fontWeight="800" fill={taken ? "var(--fg)" : "var(--muted)"} textAnchor="middle">{lab}</text>
+          <text x={(x1 + x2) / 2 + (k === "yes" ? -16 : 16)} y={(y1 + y2) / 2 + 6} fontSize="14" fontWeight="600" fill={taken ? "var(--fg)" : "var(--muted)"} textAnchor="middle">{lab}</text>
         </g>
       );
     });
@@ -80,8 +80,8 @@ export function LbFig({ st }) {
       const sorted = nd.order.map(k => A[k - 1]);
       return (
         <div key={id} style={{ position: "absolute", left: x - LB_LW / 2, top: y - LB_LH / 2, width: LB_LW, height: LB_LH, boxSizing: "border-box", opacity: dim, borderRadius: 10, border: "3px solid " + (isNow ? "#16a34a" : "#86efac"), background: isNow ? "rgba(22,163,74,0.22)" : "rgba(22,163,74,0.08)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 2 }}>
-          <span style={{ fontSize: 15, fontWeight: 900, color: "var(--fg)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{isNow ? sorted.join(", ") : nd.order.join(" ")}</span>
-          {isNow && <span style={{ fontSize: 12, fontWeight: 800, color: "var(--fg)" }}>svar</span>}
+          <span style={{ fontSize: 15, fontWeight: 600, color: "var(--fg)", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap" }}>{isNow ? sorted.join(", ") : nd.order.join(" ")}</span>
+          {isNow && <span style={{ fontSize: 12, fontWeight: 600, color: "var(--fg)" }}>svar</span>}
         </div>
       );
     }
@@ -91,12 +91,12 @@ export function LbFig({ st }) {
     return (
       <div key={id} style={{ position: "absolute", left: x - LB_NW / 2, top: y - LB_NH / 2, width: LB_NW, height: LB_NH, boxSizing: "border-box", opacity: dim, borderRadius: 12, border: "2px solid " + hl.bd, background: on ? "rgba(250, 204, 21, 0.14)" : "var(--surface)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 3, transition: "opacity .2s" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <span style={{ width: 36, height: 30, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid " + V4.A, borderRadius: 7, background: "rgba(15, 148, 136, 0.14)", color: V4.A, fontWeight: 900, fontSize: 17 }}>{va}</span>
-          <span style={{ fontWeight: 900, fontSize: 15, color: "var(--fg)" }}>≤</span>
-          <span style={{ width: 36, height: 30, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid " + V4.A, borderRadius: 7, background: "rgba(15, 148, 136, 0.14)", color: V4.A, fontWeight: 900, fontSize: 17 }}>{vb}</span>
-          <span style={{ fontWeight: 900, fontSize: 15, color: "var(--fg)" }}>?</span>
+          <span style={{ width: 36, height: 30, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid " + V4.A, borderRadius: 7, background: "rgba(15, 148, 136, 0.14)", color: V4.A, fontWeight: 600, fontSize: 17 }}>{va}</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: "var(--fg)" }}>≤</span>
+          <span style={{ width: 36, height: 30, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", border: "3px solid " + V4.A, borderRadius: 7, background: "rgba(15, 148, 136, 0.14)", color: V4.A, fontWeight: 600, fontSize: 17 }}>{vb}</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: "var(--fg)" }}>?</span>
         </div>
-        <span style={{ fontSize: 12, fontWeight: 800, color: hl.col }}>{"A" + nd.a + " og A" + nd.b}</span>
+        <span style={{ fontSize: 12, fontWeight: 600, color: hl.col }}>{"A" + nd.a + " og A" + nd.b}</span>
       </div>
     );
   });
@@ -183,7 +183,7 @@ export function RsFig({ st }) {
             </marker>
           </defs>
           <path d={`M ${cx(swap[0])} 186 Q ${(cx(swap[0]) + cx(swap[1])) / 2} 246 ${cx(swap[1])} 186`} fill="none" stroke="#db2777" strokeWidth="3" markerEnd="url(#rs-arr)" />
-          <text x={(cx(swap[0]) + cx(swap[1])) / 2} y={246} textAnchor="middle" fontSize="13" fontWeight="800" fill="#be185d">bytt</text>
+          <text x={(cx(swap[0]) + cx(swap[1])) / 2} y={246} textAnchor="middle" fontSize="13" fontWeight="600" fill="#be185d">bytt</text>
         </svg>
       )}
       {f.pivot !== undefined && f.pivot !== null && f.j === undefined && (
@@ -275,7 +275,7 @@ function RxNumber({ v, x, y, digit, ties, tiedOn, dim, final }) {
           const dPos = 3 - t; // 3 = hundrere, 1 = enere
           const act = digit === dPos;
           return (
-            <span key={t} style={{ width: 34, height: 40, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: act ? "3px solid " + chip("i").border : "1px solid transparent", background: act ? chip("i").background : "transparent", color: act ? chip("i").color : "#57534e", fontWeight: 900, fontSize: 24, fontVariantNumeric: "tabular-nums" }}>{s[t]}</span>
+            <span key={t} style={{ width: 34, height: 40, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 6, border: act ? "3px solid " + chip("i").border : "1px solid transparent", background: act ? chip("i").background : "transparent", color: act ? chip("i").color : "#57534e", fontWeight: 600, fontSize: 24, fontVariantNumeric: "tabular-nums" }}>{s[t]}</span>
           );
         })}
       </div>
@@ -395,7 +395,7 @@ export function SelectFig() {
   const lo = [1, 2, 3, 4, 5, 6, 7];
   const hi = [9, 10, 11, 12, 13, 14, 15];
   const box = (v, key, extra = {}) => (
-    <span key={key} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, boxSizing: "border-box", borderRadius: 8, border: "3px solid " + (extra.role ? chip(extra.role).border : extra.bd || "var(--fg)"), background: extra.role ? chip(extra.role).background : extra.bg || "var(--surface)", color: extra.role ? chip(extra.role).color : extra.col || "var(--fg)", fontWeight: 900, fontSize: 18, fontVariantNumeric: "tabular-nums" }}>{v}</span>
+    <span key={key} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, boxSizing: "border-box", borderRadius: 8, border: "3px solid " + (extra.role ? chip(extra.role).border : extra.bd || "var(--fg)"), background: extra.role ? chip(extra.role).background : extra.bg || "var(--surface)", color: extra.role ? chip(extra.role).color : extra.col || "var(--fg)", fontWeight: 600, fontSize: 18, fontVariantNumeric: "tabular-nums" }}>{v}</span>
   );
   const gBox = (g, gi) => (
     <div key={"g" + gi} style={{ border: "2px dashed #16a34a", borderRadius: 12, padding: 6, display: "flex", gap: 6 }}>
@@ -404,9 +404,9 @@ export function SelectFig() {
   );
   const sec = (title, body, arrow) => (
     <div style={{ marginTop: 10 }}>
-      <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", marginBottom: 4 }}>{title}</div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: "var(--muted)", marginBottom: 4 }}>{title}</div>
       {body}
-      {arrow && <div aria-hidden="true" style={{ textAlign: "center", fontSize: 20, fontWeight: 900, color: "var(--muted)", lineHeight: 1, marginTop: 4 }}>↓</div>}
+      {arrow && <div aria-hidden="true" style={{ textAlign: "center", fontSize: 20, fontWeight: 600, color: "var(--muted)", lineHeight: 1, marginTop: 4 }}>↓</div>}
     </div>
   );
   return (
@@ -417,14 +417,14 @@ export function SelectFig() {
       </div>, true)}
       {sec("3. Medianen av medianene er pivot (rosa)", <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
         {box(pivot, "piv", { role: "x" })}
-        <span style={{ fontSize: 14, fontWeight: 700, color: "var(--muted)" }}>median av {meds.join(", ")}</span>
+        <span style={{ fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>median av {meds.join(", ")}</span>
       </div>, true)}
       {sec("4. Del rundt pivot: ≤ x til venstre, > x til høyre", <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
         <span style={{ border: "2px solid #2563eb", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{lo.map((v, k) => box(v, "l" + k, { role: "i" }))}</span>
         {box(pivot, "pp", { role: "g" })}
         <span style={{ border: "2px solid #7c3aed", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{hi.map((v, k) => box(v, "h" + k, { role: "key" }))}</span>
       </div>)}
-      <div style={{ marginTop: 10, fontSize: 14, color: "var(--muted)", fontWeight: 700 }}>
+      <div style={{ marginTop: 10, fontSize: 14, color: "var(--muted)", fontWeight: 600 }}>
         Pivot har rang 8 av 15, og vi leter etter det 8. minste. Pivot er altså svaret. Ellers fortsetter vi bare i den siden som inneholder det vi leter etter.
       </div>
     </div>

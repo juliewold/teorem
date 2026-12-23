@@ -38,7 +38,7 @@ export function ConceptReviewPage() {
       open={expanded.has(concept.id)} onExpand={open => setExpanded(current => { const next = new Set(current); if (open) next.add(concept.id); else next.delete(concept.id); return next; })}
       session={session!} onLoaded={item => { if (generation.current === revision) setKnown(current => ({ ...current, [concept.id]: item })); }} onChange={changed} />);
   }
-  return <main className="concept-review learning-page site-container">
+  return <main className="concept-review learning-page page-container">
     <Link to="/admin/concepts">← Begrepsadministrasjon</Link><h1>Gjennomgå begreper</h1>
     <p>Manuell gjennomgang. Endringer lagres bare når du velger å lagre eller bekrefter sletting. Forslag er ordrette kildeutdrag, ikke oversettelser. Engelske fagtermer i kilden beholdes.</p>
     <p>Tekstavvik er kandidater for manuell vurdering, ikke bevis på feil eller AI-opphav. Kilder uten entydig kobling brukes ikke til forslag.</p>

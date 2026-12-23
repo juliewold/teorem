@@ -70,7 +70,7 @@ function renderTokens(tokens, cx, cy, key) {
   const out = [];
   tokens.forEach((tk, i) => {
     const w = tokW(tk);
-    out.push(<text key={key + "t" + i} x={x} y={cy + 5.5} fontSize="15" fontWeight="800" style={{ fill: tk.c && ROLLE12[tk.c] ? pageCol(tk.c) : "var(--fg)" }}>{tk.t}</text>);
+    out.push(<text key={key + "t" + i} x={x} y={cy + 5.5} fontSize="15" fontWeight="600" style={{ fill: tk.c && ROLLE12[tk.c] ? pageCol(tk.c) : "var(--fg)" }}>{tk.t}</text>);
     x += w;
   });
   return out;
@@ -146,7 +146,7 @@ export function NetGroup12({ id, ox = 0, oy = 0, pos, items = [], nodes = {}, ti
     const fillDef = brikke ? brikke.bg : "var(--surface)";
     const lineDef = brikke ? brikke.c : "var(--fg)";
     nodeEls.push(<circle key={"c" + name} cx={x} cy={y} r={R} style={{ fill: st.fill || fillDef, stroke: st.stroke || lineDef, strokeWidth: role ? 2.6 : 1.6 }} />);
-    nodeEls.push(<text key={"t" + name} x={x} y={y + 5.5} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: st.textColor || lineDef }}>{name}</text>);
+    nodeEls.push(<text key={"t" + name} x={x} y={y + 5.5} textAnchor="middle" fontSize="16" fontWeight="600" style={{ fill: st.textColor || lineDef }}>{name}</text>);
     if (st.label) {
       const lab = st.label;
       const half = tokensWidth(lab.tokens) / 2 + 3;
@@ -186,7 +186,7 @@ export function NetGroup12({ id, ox = 0, oy = 0, pos, items = [], nodes = {}, ti
         {marker("f", KIND_COL.match)}
       </defs>
       {title && (
-        <text x={tx} y={ty} fontSize="14" fontWeight="800" style={{ fill: "var(--fg)" }}>
+        <text x={tx} y={ty} fontSize="14" fontWeight="600" style={{ fill: "var(--fg)" }}>
           {titleTokens ? titleTokens.map((tk, k) => <tspan key={k} style={{ fill: tk.c ? "var(--c12-" + tk.c + ")" : "var(--fg)" }}>{tk.t}</tspan>) : title}
         </text>
       )}
@@ -226,13 +226,13 @@ const CODE_KEYWORDS = new Set(["if", "else", "for", "to", "return", "while", "ea
 const CODE_KEY = { s: "s", t: "t", c: "c", f: "f", p: "o", cf: "cf", D: "D", d: "d", Q: "Q", back: "back" };
 // Kodevinduet er alltid mørkt, så rollen bruker den mørke varianten. Ren farget tekst, uten boks.
 // Kodefarger i kodevinduet (alltid mørkt): de mørke variantene av rollene, og lys tekst.
-const codeChip = (k) => ({ color: ROLLE12[k].dark, fontWeight: 800 });
+const codeChip = (k) => ({ color: ROLLE12[k].dark, fontWeight: 600 });
 export function colorCode12(text) {
   // c_f(p) er flaskehalsen (fuchsia, som i variabelpanelet). c_f(u, v) er restkapasiteten (grønn). G_f er ikke flyt.
   const farge = (symbol, helt) => (helt === "c_f" ? codeChip("cf") : CODE_KEY[helt] || CODE_KEY[symbol] ? codeChip(CODE_KEY[helt] || CODE_KEY[symbol]) : undefined);
   const ord = (tekst, key) => (
     <React.Fragment key={key}>{(tekst.match(/[A-Za-z]+|\s+|[^A-Za-z\s]/g) || []).map((p, k) => {
-      if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "#e2e8f0" }}>{p}</span>;
+      if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 600, color: "#e2e8f0" }}>{p}</span>;
       return <span key={k} style={CODE_KEY[p] ? codeChip(CODE_KEY[p]) : undefined}>{p}</span>;
     })}</React.Fragment>
   );
@@ -249,14 +249,14 @@ export function Mac12({ lines, active: activeIn = [], title = "Pseudokode", code
         <span style={dot("#ff5f57")} aria-hidden="true" />
         <span style={dot("#febc2e")} aria-hidden="true" />
         <span style={dot("#28c840")} aria-hidden="true" />
-        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
+        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 600, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
       </div>
       <div style={{ padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: codeFont }}>
         {lines.map((l, k) => {
-          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 800, color: "#c9cfdd" }}>{l.t}</div>;
+          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 600, color: "#c9cfdd" }}>{l.t}</div>;
           const on = active.includes(String(l.n));
           return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: on ? "rgba(250, 204, 21, 0.22)" : "transparent", borderLeft: "4px solid " + (on ? "#facc15" : "transparent"), fontWeight: on ? 800 : 400, lineHeight: 1.6 }}>
+            <div key={k} data-active={on ? "1" : undefined} style={{ background: on ? "rgba(250, 204, 21, 0.22)" : "transparent", borderLeft: "4px solid " + (on ? "#facc15" : "transparent"), fontWeight: on ? 600 : 400, lineHeight: 1.6 }}>
               <div style={{ display: "flex", alignItems: "flex-start" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "#8b93a7", userSelect: "none" }}>{l.n}</span>
                 <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorCode12(l.t)}</span>
@@ -318,7 +318,7 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
       </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
+      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
       <div className="sim12-main" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
           <FitFig w={figW} h={figH} maxScale={maxScale}>{figure(st, cur)}</FitFig>
@@ -338,7 +338,7 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
 
 // Tall i tekst: [[f:…]] er flyt, [[c:…]] er kapasitet, osv. (klassene c-<navn> finnes i forelesninger.css).
 export function fmtFlow(f, c) {
-  return <><span style={{ color: VCOL12.f, fontWeight: 800 }}>{f}</span><span style={{ color: "var(--fg)", fontWeight: 800 }}>/</span><span style={{ color: VCOL12.c, fontWeight: 800 }}>{c}</span></>;
+  return <><span style={{ color: VCOL12.f, fontWeight: 600 }}>{f}</span><span style={{ color: "var(--fg)", fontWeight: 600 }}>/</span><span style={{ color: VCOL12.c, fontWeight: 600 }}>{c}</span></>;
 }
 
 // Utregning av kjøretid (tema 7). Samme oppsett som tidligere (kodeboks, tabell, utregning og resultat), med
@@ -350,7 +350,7 @@ export function colorDerivation12(text) {
   const parts = String(text).match(/c_f\(p\)|c_f|[\p{L}\p{N}_]+|\s+|[^\p{L}\p{N}_\s]/gu) || [];
   return parts.map((p, k) => {
     if (DERIV_KW.has(p)) return <span key={k} className="pk">{medNotasjon(p)}</span>;
-    if (DERIV_SYM[p]) return <span key={k} style={{ color: "var(--c12-" + DERIV_SYM[p] + ")", fontWeight: 800 }}>{medNotasjon(p)}</span>;
+    if (DERIV_SYM[p]) return <span key={k} style={{ color: "var(--c12-" + DERIV_SYM[p] + ")", fontWeight: 600 }}>{medNotasjon(p)}</span>;
     return <span key={k}>{medNotasjon(p)}</span>;
   });
 }
@@ -363,7 +363,7 @@ export function Derivation12({ title, code, cols, rows, sums, result, lineColors
       <b style={{ fontSize: 16 }}>Slik finner du kjøretiden: {title}</b>
       <div className="pseudo" style={{ margin: "8px 0" }}>
         {code.map((l, k) => (
-          <span key={k} className="ln"><span className={"num " + lc(l[0])} style={{ fontWeight: 800, marginRight: 10, color: gc(l[0]) }}>{l[0]}</span>{colorDerivation12(l[1])}</span>
+          <span key={k} className="ln"><span className={"num " + lc(l[0])} style={{ fontWeight: 600, marginRight: 10, color: gc(l[0]) }}>{l[0]}</span>{colorDerivation12(l[1])}</span>
         ))}
       </div>
       <div style={{ overflowX: "auto" }}>
@@ -373,7 +373,7 @@ export function Derivation12({ title, code, cols, rows, sums, result, lineColors
           {rows.map((r, k) => (
             <tr key={k}>
               <td><b className={lc(r.line)} style={{ color: gc(r.line) }}>{r.line}</b></td><td style={{ whiteSpace: "pre" }}>{colorDerivation12(r.code)}</td>
-              {r.counts.map((c, j) => <td key={j}><span className={lc(r.line)} style={{ fontWeight: 800, color: gc(r.line) }}>{rt(c)}</span></td>)}
+              {r.counts.map((c, j) => <td key={j}><span className={lc(r.line)} style={{ fontWeight: 600, color: gc(r.line) }}>{rt(c)}</span></td>)}
               <td>{rt(r.why)}</td>
             </tr>
           ))}

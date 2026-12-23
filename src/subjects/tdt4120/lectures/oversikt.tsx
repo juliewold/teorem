@@ -200,7 +200,7 @@ export function OverviewPage({ lecKey, base, error }) {
               const terms = map[i] || [];
               return (
                 <tr key={t.id} onClick={() => { window.location.hash = base + "/" + t.id; }} style={{ cursor: "pointer" }}>
-                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 800, textDecoration: "none" }}>{t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}</a></td>
+                  <td style={{ minWidth: 170 }}><a href={base + "/" + t.id} style={{ fontWeight: 600, textDecoration: "none" }}>{t.numbered === false ? t.title : temaNummer(t) + ". " + t.title}</a></td>
                   <td>
                     {terms.length === 0 && <span className="muted small">{t.beskrivelse || "Ingen nye begreper"}</span>}
                     {terms.map((term, k) => (

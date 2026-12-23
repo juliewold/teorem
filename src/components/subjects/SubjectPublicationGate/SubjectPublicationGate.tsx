@@ -49,7 +49,7 @@ export function SubjectPublicationGate({ children }: { children: ReactNode }) {
   const message = subjectOpen
     ? features === null ? "Kunne ikke sjekke publiseringsstatus" : "Funksjonen er under utvikling"
     : check?.status === "closed" ? "Faget er under utvikling" : "Kunne ikke sjekke fagstatus";
-  return <main className="site-container public-subject-catalog">
+  return <main className="page-container public-subject-catalog">
     {!subjectOpen && check?.status === "closed" && <meta name="robots" content="noindex" />}
     <h1>{message}</h1>
     <p>{subjectOpen ? <Link to={`/fag/${subjectId}${search}`}>← Tilbake til faget</Link>

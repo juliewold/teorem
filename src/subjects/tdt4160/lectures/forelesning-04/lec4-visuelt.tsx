@@ -29,13 +29,13 @@ export function FigurKontrollord() {
     <svg viewBox={`0 0 ${bredde} ${hoyde}`} role="img" aria-label="Kontrollordet for R-type, lw, sw og beq. Lys betyr 1, mørk betyr 0, og stiplet betyr X, som er don’t care." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Kontrollord per instruksjonstype</title>
       {SIGNALER.map((s, i) => (
-        <text key={s} x={x0 + i * cella + cella / 2} y={24} textAnchor="middle" fontSize={11} fontWeight={650} style={{ fill: INK }}>{s}</text>
+        <text key={s} x={x0 + i * cella + cella / 2} y={24} textAnchor="middle" fontSize={11} fontWeight={600} style={{ fill: INK }}>{s}</text>
       ))}
       {GRUPPER.map((g, r) => {
         const y = 40 + r * rad;
         return (
           <g key={g.gruppe}>
-            <text x={12} y={y + 20} fontSize={13} fontWeight={700} style={{ fill: INK }}>{g.navn}</text>
+            <text x={12} y={y + 20} fontSize={13} fontWeight={600} style={{ fill: INK }}>{g.navn}</text>
             <text x={12} y={y + 37} fontSize={11} style={{ fill: MUTED }}>{g.opcode}</text>
             {SIGNALER.map((s, i) => {
               const v = KONTROLLORD[g.gruppe][s] as Signal | string;
@@ -53,7 +53,7 @@ export function FigurKontrollord() {
               return (
                 <g key={s}>
                   <rect x={cx - 17} y={y + 6} width={34} height={28} rx={6} fill={stil.bg} stroke={stil.c} strokeWidth={aktiv ? 1.6 : 1} />
-                  <text x={cx} y={y + 25} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: stil.tekst }}>{String(v)}</text>
+                  <text x={cx} y={y + 25} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: stil.tekst }}>{String(v)}</text>
                 </g>
               );
             })}
@@ -91,7 +91,7 @@ export function FigurAluKontroll() {
     <svg viewBox={`0 0 620 ${hoyde}`} role="img" aria-label="ALU control: for lw og sw er ALUOp 00, og operasjonen er add. For beq er ALUOp 01, og operasjonen er subtraksjon. For R-type gir funct7 og funct3 operasjonen." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>ALU control</title>
       {["Instruksjon", "ALUOp", "funct7", "funct3", "Operasjon i ALUen"].map((t, i) => (
-        <text key={t} x={felt[i].x + felt[i].b / 2} y={22} textAnchor="middle" fontSize={11} fontWeight={650} style={{ fill: MUTED }}>{t}</text>
+        <text key={t} x={felt[i].x + felt[i].b / 2} y={22} textAnchor="middle" fontSize={11} fontWeight={600} style={{ fill: MUTED }}>{t}</text>
       ))}
       {ALU_RADER.map((r, n) => {
         const y = 36 + n * rad;
@@ -110,7 +110,7 @@ export function FigurAluKontroll() {
               return (
                 <g key={i}>
                   <rect x={felt[i].x} y={y} width={felt[i].b} height={32} rx={6} fill={stil.bg} stroke={stil.c} strokeWidth={1.2} />
-                  <text x={felt[i].x + felt[i].b / 2} y={y + 21} textAnchor="middle" fontSize={13} fontWeight={650} style={{ fill: stil.tekst }}>{c.t}</text>
+                  <text x={felt[i].x + felt[i].b / 2} y={y + 21} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: stil.tekst }}>{c.t}</text>
                 </g>
               );
             })}
@@ -129,13 +129,13 @@ function Mux({ x, y, navn, velg, inn0, inn1, ut }: { x: number; y: number; navn:
   const stil = rolleStil("pc");
   return (
     <g>
-      <text x={x + w / 2} y={y - 6} textAnchor="middle" fontSize={12} fontWeight={700} style={{ fill: INK }}>{navn}</text>
+      <text x={x + w / 2} y={y - 6} textAnchor="middle" fontSize={12} fontWeight={600} style={{ fill: INK }}>{navn}</text>
       <MuxSymbol x={x} y={y} w={w} h={h} aktiv rolle="pc" topp="0" bunn="1" />
       <text x={x - 6} y={y + 18} textAnchor="end" fontSize={11} style={{ fill: INK }}>{`0: ${inn0}`}</text>
       <text x={x - 6} y={y + h - 14} textAnchor="end" fontSize={11} style={{ fill: INK }}>{`1: ${inn1}`}</text>
       <path d={`M${x + w / 2} ${y + h} V ${y + h + 26}`} fill="none" stroke={stil.side} strokeWidth={1.6} />
       <rect x={x + w / 2 - 46} y={y + h + 26} width={92} height={22} rx={5} fill={stil.bg} stroke={stil.c} strokeWidth={1.2} />
-      <text x={x + w / 2} y={y + h + 41} textAnchor="middle" fontSize={11} fontWeight={650} style={{ fill: stil.tekst }}>{velg}</text>
+      <text x={x + w / 2} y={y + h + 41} textAnchor="middle" fontSize={11} fontWeight={600} style={{ fill: stil.tekst }}>{velg}</text>
       <path d={`M${x + w} ${y + h / 2} H ${x + w + 26}`} fill="none" stroke={INK} strokeWidth={1.6} />
       <text x={x + w + 30} y={y + h / 2 + 4} fontSize={11} style={{ fill: INK }}>{ut}</text>
     </g>
@@ -173,7 +173,7 @@ export function FigurAktiveDeler() {
     <svg viewBox={`0 0 640 ${hoyde}`} role="img" aria-label="Aktive deler av datastien for R-type, lw, sw og beq. Fylt sirkel betyr at delen brukes." className="t4160-figur" style={{ width: "100%", maxWidth: 900, height: "auto", display: "block" }}>
       <title>Aktive deler</title>
       {kol.map(k => (
-        <text key={k.k} x={k.x} y={26} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: INK }}>{k.k}</text>
+        <text key={k.k} x={k.x} y={26} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: INK }}>{k.k}</text>
       ))}
       {AKTIV.map((r, n) => {
         const y = 44 + n * rad;
@@ -214,7 +214,7 @@ export function FigurUtvidelse() {
         return (
           <g key={s.nr}>
             <rect x={x} y={10} width={bredde} height={84} rx={9} fill={stil.bg} stroke={stil.c} strokeWidth={1.4} />
-            <text x={x + 12} y={32} fontSize={14} fontWeight={700} style={{ fill: stil.tekst }}>{s.nr}</text>
+            <text x={x + 12} y={32} fontSize={14} fontWeight={600} style={{ fill: stil.tekst }}>{s.nr}</text>
             <text x={x + 12} y={52} fontSize={12} style={{ fill: stil.tekst }}>{s.linje1}</text>
             <text x={x + 12} y={68} fontSize={12} style={{ fill: stil.tekst }}>{s.linje2}</text>
             {i < UTVIDELSE.length - 1 ? <path d={`M${x + bredde + 3} 52 H ${x + bredde + mellom - 3}`} stroke={MUTED} strokeWidth={1.6} fill="none" /> : null}

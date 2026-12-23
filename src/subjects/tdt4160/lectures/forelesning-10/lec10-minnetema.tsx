@@ -69,7 +69,7 @@ function Plan() {
             return (
               <g key={m.navn}>
                 <rect x={m.x - 55} y={m.y - 20} width={110} height={40} rx={9} fill={s.bg} stroke={s.c} strokeWidth={2.5} />
-                <text x={m.x} y={m.y - 2} textAnchor="middle" style={{ fill: s.tekst, fontSize: 14, fontWeight: 800 }}>{m.navn}</text>
+                <text x={m.x} y={m.y - 2} textAnchor="middle" style={{ fill: s.tekst, fontSize: 14, fontWeight: 600 }}>{m.navn}</text>
                 <text x={m.x} y={m.y + 13} textAnchor="middle" style={{ fill: s.tekst, fontSize: 11 }}>{m.kort}</text>
               </g>
             );
@@ -112,7 +112,7 @@ function Latch() {
         <svg viewBox="0 0 240 150" width={240} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label={`SRAM-bit: verdi ${vis}, strøm ${strom ? "på" : "av"}`}>
           <rect x={60} y={20} width={120} height={100} rx={12} fill={s.bg} stroke={s.c} strokeWidth={3} />
           <text x={120} y={44} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13 }}>latch</text>
-          <text x={120} y={100} textAnchor="middle" style={{ fill: strom ? s.tekst : "var(--muted)", fontSize: 48, fontWeight: 800 }}>{vis}</text>
+          <text x={120} y={100} textAnchor="middle" style={{ fill: strom ? s.tekst : "var(--muted)", fontSize: 48, fontWeight: 600 }}>{vis}</text>
           <circle cx={120} cy={138} r={6} fill={strom ? "#16a34a" : "#dc2626"} />
           <text x={132} y={142} style={{ fill: "var(--muted)", fontSize: 12 }}>{strom ? "strøm på" : "strøm av"}</text>
         </svg>
