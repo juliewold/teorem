@@ -120,7 +120,7 @@
 .fl-root .nav-bottom { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .fl-root .nav-top { margin: 10px 0 14px; }
 .fl-root .navbtn { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-decoration: none; color: var(--fg); background: var(--surface); min-height: 42px; display: inline-flex; align-items: center; }
-.fl-root .navbtn.next { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 600; }
+.fl-root .navbtn.next { background: var(--app-action); color: var(--app-on-action); border-color: var(--app-action); font-weight: 600; }
 .fl-root .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .fl-root .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
 .fl-root .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; align-items: start; }
@@ -690,14 +690,14 @@ table.c11-tab { width: 100%; }
   text-align: left;
 }
 .fl-root .alg-step-next { justify-content: flex-end; text-align: right; }
-.fl-root .alg-step[href]:hover { border-color: var(--purple); }
+.fl-root .alg-step[href]:hover { border-color: var(--app-accent); }
 .fl-root .alg-step-next[href] {
-  background: var(--purple-soft);
-  color: var(--purple);
-  border-color: var(--purple-soft);
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  border-color: var(--app-accent-soft);
   font-weight: 600;
 }
-.fl-root .alg-step-next[href]:hover { border-color: var(--purple); }
+.fl-root .alg-step-next[href]:hover { border-color: var(--app-accent); }
 .fl-root .alg-step-name {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -722,7 +722,7 @@ table.c11-tab { width: 100%; }
   text-overflow: ellipsis;
   cursor: pointer;
 }
-.fl-root .alg-picker-control select:hover { border-color: var(--purple); }
+.fl-root .alg-picker-control select:hover { border-color: var(--app-accent); }
 .fl-root .alg-picker-control svg {
   position: absolute;
   inset-inline-end: 10px;
@@ -750,7 +750,7 @@ table.c11-tab { width: 100%; }
   border-radius: 2px;
   background: var(--line);
 }
-.fl-root .alg-position-markers .is-current { background: var(--purple); }
+.fl-root .alg-position-markers .is-current { background: var(--app-accent); }
 .fl-root .alg-nav-bottom .alg-step {
   flex-direction: column;
   align-items: flex-start;
