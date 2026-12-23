@@ -1,0 +1,56 @@
+import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { Rekursjon } from "../shared/kall";
+import { KodeMedUtskrift } from "../shared/kode";
+import { PROGRAM } from "./eksempler";
+
+// Tema 11.6: skriv en rekursiv funksjon, med lister og tekst.
+export function TemaSkrivSelv() {
+  return (
+    <div className="itgk-tema">
+      <p>Du skal skrive <code>summer(tall)</code>, som legger sammen tallene i en liste, med rekursjon. Svar på tre spørsmål:</p>
+      <ol>
+        <li><b>Når er svaret opplagt?</b> Summen av en tom liste er 0.</li>
+        <li><b>Hvordan blir problemet mindre?</b> Ta bort det første tallet.</li>
+        <li><b>Hva gjør jeg med svaret på det mindre problemet?</b> Legger til tallet jeg tok bort.</li>
+      </ol>
+      <p>Svarene er de tre delene av funksjonen, i samme rekkefølge:</p>
+      <KodeMedUtskrift kode={PROGRAM.sumListe} />
+      <p>Det tredje spørsmålet er det viktigste. Når du svarer på det, <b>later du som om funksjonen allerede virker</b>. Får du summen av <code>[7, 2]</code> servert, trenger du bare å legge til 4. Du skal ikke følge alle kallene i hodet mens du skriver.</p>
+      <Rekursjon kode={PROGRAM.sumListe} />
+
+      <h3>Den første, og resten</h3>
+      <p>Lister og tekst deles nesten alltid slik:</p>
+      <KodeMedUtskrift kode={PROGRAM.resten} />
+      <p>Den nest siste linjen er viktig: Resten av en liste med ett element er en tom liste, og ingen feil. Derfor passer den tomme listen så godt som grunntilfelle.</p>
+
+      <h3>Snu en tekst</h3>
+      <p>Tom tekst er opplagt. Ellers: snu resten, og sett det første tegnet <i>bakerst</i>.</p>
+      <KodeMedUtskrift kode={PROGRAM.snu} />
+      <Rekursjon kode={PROGRAM.snu} />
+      <p>Bytter du om til <code>tekst[0] + snu(tekst[1:])</code>, får du den samme teksten tilbake. Rekkefølgen i siste linje er hele algoritmen.</p>
+
+      <h3>Når du skal telle</h3>
+      <p>Da er det to muligheter for det første tegnet. Resten av jobben er lik:</p>
+      <KodeMedUtskrift kode={PROGRAM.antall} />
+      <Rekursjon kode={PROGRAM.antall} />
+
+      <h3>Når den tomme listen ikke har noe svar</h3>
+      <p>Hva er det største tallet i en tom liste? Det finnes ikke. Da er en liste med ett tall det minste tilfellet:</p>
+      <KodeMedUtskrift kode={PROGRAM.storst} />
+      <p>Svaret fra det rekursive kallet brukes to ganger, så det får et navn. Skriver du <code>storst(tall[1:])</code> to steder, gjøres hele jobben to ganger på hvert nivå.</p>
+      <Tabell
+        kolonner={["Problem", "Grunntilfelle", "Svar der"]}
+        rader={[["sum", "tom liste", "0"], ["produkt", "tom liste", "1"], ["antall", "tom liste eller tekst", "0"], ["bygg en liste", "tom liste", "[]"], ["bygg en tekst", "tom tekst", '""'], ["største", "ett element", "elementet"]]}
+      />
+      <VanligFeil>Grunntilfellet må gi samme <i>type</i> som resten av funksjonen. Skal den gi en liste, må det stå <code>return []</code>, ikke <code>return 0</code>.</VanligFeil>
+      <Husk>Opplagt tilfelle. Mindre problem. Bruk svaret.</Husk>
+
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.prov6} />
+        <p>Når det første tallet er positivt, settes det foran de positive fra resten. Ellers er svaret bare det resten gir. Legg merke til <code>[tall[0]]</code>: Bare en liste kan skjøtes med en liste.</p>
+      </>}>
+        <p>Skriv <code>bare_positive(tall)</code> med rekursjon. Den skal gi en ny liste med tallene som er større enn 0. Svar på de tre spørsmålene først.</p>
+      </ProvSelv>
+    </div>
+  );
+}

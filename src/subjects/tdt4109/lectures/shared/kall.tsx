@@ -60,10 +60,11 @@ const utenLike = (barn: Kall[]): Kall[] => [...new Map(barn.map(k => [k.navn, { 
 
 /**
  * Tre over kallene i programmet. Under hvert kall står svaret, og strekene går til kallene det gjorde selv.
- * Med `bareNavn` vises hver funksjon én gang under den som bruker den, uten argumenter og svar.
+ * `bare` tar med kallene til én funksjon. Med `bareNavn` vises hver funksjon én gang under den som bruker den, uten argumenter og svar.
  */
-export function Kalltre({ kode, bareNavn, tittel }: { kode: string; bareNavn?: boolean; tittel: string }) {
-  const rotter = bareNavn ? utenLike(kallene(kode)) : kallene(kode).slice(-1);
+export function Kalltre({ kode, bare, bareNavn, tittel }: { kode: string; bare?: string; bareNavn?: boolean; tittel: string }) {
+  const plukk = (k: Kall): Kall => ({ ...k, barn: k.barn.filter(b => !bare || b.navn === bare).map(plukk) });
+  const rotter = bareNavn ? utenLike(kallene(kode)) : kallene(kode).slice(-1).map(plukk);
   const noder: { kall: Kall; x: number; y: number; far?: { x: number; y: number } }[] = [];
   let neste = 0;
   const legg = (k: Kall, y: number): { x: number; y: number } => {

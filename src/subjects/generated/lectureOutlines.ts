@@ -142,6 +142,23 @@ export const LECTURE_OUTLINES: Record<string, Record<string, LectureOutlineTheme
       {"id":14,"label":"14","title":"Oppgaver på eksamensnivå"},
       {"id":15,"label":"","title":"Oppsummering"},
     ],
+    "f11": [
+      {"id":1,"label":"1","title":"Hva er en algoritme?"},
+      {"id":2,"label":"2","title":"Søk: se på alle eller halver"},
+      {"id":3,"label":"3","title":"Sorter ved å bytte plass"},
+      {"id":4,"label":"4","title":"En funksjon som kaller seg selv"},
+      {"id":5,"label":"5","title":"Rekursjon som gir et svar"},
+      {"id":6,"label":"6","title":"Skriv en rekursiv funksjon"},
+      {"id":7,"label":"7","title":"Når rekursjonen går galt"},
+      {"id":8,"label":"8","title":"Kall som deler seg"},
+      {"id":9,"label":"9","title":"Rekursjon eller løkke?"},
+      {"id":10,"label":"10","title":"En funksjon er en verdi"},
+      {"id":11,"label":"11","title":"Funksjon som parameter"},
+      {"id":12,"label":"12","title":"Undersøk en funksjon punkt for punkt"},
+      {"id":13,"label":"13","title":"lambda og key"},
+      {"id":14,"label":"14","title":"Oppgaver på eksamensnivå"},
+      {"id":15,"label":"","title":"Oppsummering"},
+    ],
   },
   tdt4120: {
     "1": [

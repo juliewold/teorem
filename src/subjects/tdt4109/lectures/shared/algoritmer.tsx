@@ -35,8 +35,8 @@ export function Halvering({ kode, liste, maal, lav, hoy, midt }: { kode: string;
   );
 }
 
-/** Listen hver gang linjen er kjørt. Verdiene som ble flyttet, er understreket. */
-export function Listerader({ kode, navn, linje, forste }: { kode: string; navn: string; linje: number; /** Navnet på raden før linjen er kjørt. */ forste: string }) {
+/** Listen hver gang linjen er kjørt. Verdiene som ble flyttet, er understreket. `rad` er det radene kalles. */
+export function Listerader({ kode, navn, linje, rad: radnavn }: { kode: string; navn: string; linje: number; rad: string }) {
   const { steg } = kjorProgram(kode);
   const start = steg.find(s => verdi(s, navn)) as ProgramSteg;
   const rader = [start, ...steg.filter(s => s.linje === linje && s.slag !== "kall")].map(s => (verdi(s, navn)?.v as Verdi[]).map(repr));
@@ -46,7 +46,7 @@ export function Listerader({ kode, navn, linje, forste }: { kode: string; navn: 
         <tbody>
           {rader.map((rad, r) => (
             <tr key={r} className="is-tegn">
-              <th scope="row">{r === 0 ? forste : `Bytte ${r}`}</th>
+              <th scope="row">{r === 0 ? "Start" : `${radnavn} ${r}`}</th>
               {rad.map((v, i) => {
                 const ny = r > 0 && v !== rader[r - 1][i];
                 return <td key={i} className={ny ? "is-med" : undefined}><code className={ny || r === 0 ? "is-tall" : undefined}>{v}</code></td>;
