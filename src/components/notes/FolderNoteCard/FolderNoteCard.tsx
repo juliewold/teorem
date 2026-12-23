@@ -31,7 +31,7 @@ export const FolderNoteCard = ({
 
   return (
     <article className="ui-card folder-note-item">
-      <Link to={noteUrl} className="folder-note-link">
+      <Link to={noteUrl} className="ui-card-link folder-note-link">
         <span className="folder-note-icon" aria-hidden="true">
           <FileText size={20} />
         </span>

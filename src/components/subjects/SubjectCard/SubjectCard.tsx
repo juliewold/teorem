@@ -69,7 +69,7 @@ export const SubjectCard = ({
   if (footer) {
     return (
       <div className={`ui-card subject-card subject-card-${color}`}>
-        <Link className="admin-subject-link" to={to ?? `/fag/${id}`}>{content}</Link>
+        <Link className="ui-card-link subject-card-link" to={to ?? `/fag/${id}`}>{content}</Link>
         {footer}
       </div>
     );

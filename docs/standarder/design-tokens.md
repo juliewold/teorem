@@ -191,12 +191,13 @@ innholdet er ulikt. Siden bestemmer bare oppsettet inni.
 
 | Klasse | Bruk |
 | --- | --- |
-| `ui-card` | Én ting i en liste eller et rutenett. Er kortet en lenke eller knapp, blir rammen tydeligere under pekeren. |
+| `ui-card` | Én ting i en liste eller et rutenett. Er kortet en lenke eller knapp, blir rammen og flaten litt tydeligere under pekeren. |
+| `ui-card-link` | Hovedlenken i et kort som også har andre kontroller. Kortet reagerer på pekeren som over. |
 | `ui-panel` | En avgrenset del av siden |
 | `ui-rows` | En liste inne i et panel, med linjer mellom radene |
 
 - Et panel inneholder ikke nye kort. Bruk `ui-rows`, en linje eller luft. Valg brukeren kan klikke på, beholder rammen.
-- Kort løfter seg ikke og får ikke skygge under pekeren.
+- Kort løfter seg ikke, får ikke skygge og får ikke understreket tittel under pekeren.
 - Fagfarge settes på venstre kant eller ikonet i komponentens eget stilark.
 - Undervisningsinnhold, eksamensoppgaver og læringskort har egne rammer og bruker ikke disse klassene.
 
