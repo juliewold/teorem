@@ -13,13 +13,40 @@ const PYTHON = process.env.TDT4109_PYTHON ?? "python3";
 const usesNumpy = source => /\bnp\.|numpy/.test([source].flat().join(" "));
 
 const RUNNER = `
-import contextlib, io, json, os, sys, tempfile, warnings
+import contextlib, io, json, os, sys, tempfile, urllib.parse, warnings
 warnings.simplefilter("ignore")
 jobs = json.load(sys.stdin)
 try:
     import numpy as np
 except ImportError:
     np = None
+
+class requests_stub:
+    """Stands in for requests. It answers from the lecture's own data and never uses the network."""
+    pages = {}
+    class exceptions:
+        class RequestException(IOError): pass
+        class HTTPError(RequestException): pass
+        class ConnectionError(RequestException): pass
+        class Timeout(RequestException): pass
+    class Response:
+        def __init__(self, url, answer):
+            code, _, self.text = answer.partition(" ")
+            self.url, self.status_code = url, int(code)
+            self.ok = self.status_code < 400
+        def __repr__(self): return f"<Response [{self.status_code}]>"
+        def __bool__(self): return self.ok
+        def json(self): return json.loads(self.text)
+        def raise_for_status(self):
+            if not self.ok: raise requests_stub.exceptions.HTTPError(self.status_code)
+    def get(url, params=None, timeout=None):
+        if params: url += ("&" if "?" in url else "?") + urllib.parse.urlencode({k: v for k, v in params.items() if v is not None})
+        answer = requests_stub.pages.get(url)
+        if answer is None and not any(p.startswith("/".join(url.split("/")[:3])) for p in requests_stub.pages): answer = "ConnectionError"
+        if answer in ("ConnectionError", "Timeout"): raise getattr(requests_stub.exceptions, answer)("no answer")
+        return requests_stub.Response(url, answer or '404 {"feil": "Finnes ikke"}')
+sys.modules["requests"] = requests_stub
+sys.modules["requests.exceptions"] = requests_stub.exceptions
 os.chdir(tempfile.mkdtemp())
 def shown(v):
     # A set has no fixed order, so both sides write it sorted.
@@ -38,7 +65,9 @@ def value(job):
 def program(job):
     source, answers, files = job
     if np is None and "numpy" in source: return None
+    requests_stub.pages = {n: c for n, c in files.items() if n.startswith("http")}
     for name, content in files.items():
+        if name in requests_stub.pages: continue
         with open(name, "w", encoding="utf-8") as f: f.write(content)
     out = io.StringIO()
     error = None
@@ -173,6 +202,20 @@ const STATEMENTS = [
   "def f():\n    for i in range(5):\n        if i == 2:\n            return i\nprint(f())", "def f():\n    for i in range(5):\n        return i\nprint(f())", "def f():\n    pass\na, b = f()", "a = [\n    [1, 2],\n    [3, 4],\n]\nfor rad in a:\n    for x in rad:\n        print(x, end='')\n    print()", "a = [1, 2\nprint(a)", "for i in range(3)\n    print(i)", "for i in range(2):\nprint(i)", "for i, x in enumerate('ab'):\n    print(i, x)", "a = [3, 1]\nb = a.sort()\nprint(a, b)\nb.append(1)", "a, b = 5, [1]\na *= 2\nb[0] += 4\nprint(a, b)", "x = 1,\nprint(x)", "a = []\na[0] = 1", "a = 'x'\na += 1",
 ];
 
+/** Exceptions, reading files line by line, functions as values and recursion. */
+const FILE = "with open('t.txt', 'w') as f:\n    f.write('a;1\\nb;x\\n\\nc;3')\n";
+const LATER = [
+  "try:\n    x = int('a')\n    print('nei')\nexcept ValueError:\n    print('fanget')\nprint('videre')", "try:\n    x = 5\nexcept ValueError:\n    print('fanget')\nelse:\n    print('ellers', x)\nfinally:\n    print('til slutt')", "try:\n    1 / 0\nexcept ValueError:\n    print('a')\nfinally:\n    print('b')\nprint('c')", "try:\n    [1][5]\nexcept (ValueError, IndexError) as e:\n    print(e)\nprint(e)", "try:\n    {}['a']\nexcept Exception as e:\n    print(e)", "try:\n    int('x')\nexcept Exception:\n    print('1')\nexcept ValueError:\n    print('2')", "try:\n    x + 1\nexcept:\n    print('alt')", "try:\n    print(1 / 0)\nexcept ZeroDivisionError as e:\n    print(e)",
+  "def f(x):\n    try:\n        return 10 / x\n    except ZeroDivisionError:\n        return None\n    finally:\n        print('ferdig')\nprint(f(2), f(0))", "def f():\n    try:\n        return 1\n    finally:\n        return 2\nprint(f())", "for x in ['1', 'a', '3']:\n    try:\n        print(int(x))\n    except ValueError:\n        continue\n    print('ok')", "while True:\n    try:\n        x = int('5')\n        break\n    except ValueError:\n        pass\nprint(x)", "try:\n    try:\n        int('a')\n    except TypeError:\n        print('indre')\nexcept ValueError:\n    print('ytre')", "try:\n    int('a')\nexcept ValueError:\n    [][0]", "try:\n    json.loads('[')\nexcept NameError as e:\n    print(e)",
+  "import json\ntry:\n    json.loads('[')\nexcept ValueError:\n    print('v')", "import json\ntry:\n    json.loads('[')\nexcept json.JSONDecodeError:\n    print('j')", "try:\n    print('a')\nprint('b')", "except ValueError:\n    pass", "try:\n    pass\nexcept ValueError\n    pass",
+  "def f(x):\n    if x < 0:\n        raise ValueError('negativ')\n    return x\nprint(f(1))\ntry:\n    f(-1)\nexcept ValueError as e:\n    print('feil:', e)\nf(-2)", "raise RuntimeError", "raise RuntimeError('stopp')", "raise 'tekst'", "raise Exception('x')", "def f(n):\n    return f(n + 1)\ntry:\n    f(0)\nexcept RecursionError:\n    print('for dypt')\nf(0)",
+  FILE + "with open('t.txt') as f:\n    for linje in f:\n        print(repr(linje) if False else linje.strip())", FILE + "with open('t.txt') as f:\n    print(f.readlines())\n    print(f.readlines(), [f.read()])", FILE + "with open('t.txt') as f:\n    a = f.readline()\n    b = f.readline()\n    print([a, b])\n    for linje in f:\n        print([linje])\n    print([f.readline()])", FILE + "with open('t.txt') as f:\n    print([x.strip().split(';') for x in f])", FILE + "with open('t.txt', 'a') as f:\n    f.write('ny')\n    f.writelines(['1', '2\\n'])\nwith open('t.txt') as f:\n    print(f.read())", FILE + "with open('t.txt', 'w') as f:\n    pass\nwith open('t.txt') as f:\n    print([f.read()], list(f))", FILE + "f = open('t.txt', encoding='utf-8')\nprint(len(f.read()))\nf.close()\nf.read()", FILE + "with open('t.txt') as f:\n    f.write('x')", FILE + "with open('t.txt', 'w') as f:\n    f.read()", "open('mangler.txt')", "try:\n    open('mangler.txt')\nexcept FileNotFoundError:\n    print('borte')", "with open('n.txt', 'a') as f:\n    print(f.write('abc'))\n    f.write(5)", "open('n.txt', 'w').writelines([1])",
+  "def dobbel(x):\n    return 2 * x\nf = dobbel\nprint(f(4), dobbel(f(1)))\ndef bruk(g, x):\n    return g(g(x))\nprint(bruk(dobbel, 3), bruk(lambda x: x + 1, 3), bruk(str, 5), bruk(len, 'ab'))", "f = lambda a, b: a * b\nprint(f(3, 4))\nf(1)", "k = 3\nf = lambda x: x * k\nk = 10\nprint(f(2))", "x = 5\nx(2)", "def f():\n    return 1\nf = 2\nprint(f)\nf()", "def f(g):\n    return g + 1\nf(len)", "print(sorted(['bbb', 'a', 'cc'], key=len), sorted([3, -5, 1], key=abs, reverse=True), max(['a', 'bbb'], key=len), min([(1, 5), (2, 3)], key=lambda p: p[1]))", "a = [('x', 2), ('y', 1), ('z', 2)]\na.sort(key=lambda p: p[1], reverse=True)\nprint(a)", "def siste(t):\n    return t[-1]\nd = {'a': 3, 'b': 1}\nprint(sorted(['ab', 'ca'], key=siste), sorted(d, key=lambda k: d[k]), max(d, key=d.get) if False else max(d, key=lambda k: d[k]))", "def a(x):\n    return x + 1\ndef b(x):\n    return x * 2\nfor f in [a, b]:\n    print(f(5))", "import math\nf = math.sqrt\nprint(f(16), [g(4) for g in [math.sqrt, float]])", "def f(x):\n    return x\nprint(f == f, type(f), type(len))",
+  "def fak(n):\n    if n <= 1:\n        return 1\n    return n * fak(n - 1)\nprint(fak(5), fak(0), fak(20))", "def s(l):\n    if len(l) == 0:\n        return 0\n    return l[0] + s(l[1:])\nprint(s([4, 5, 6]), s([]))", "def s(l):\n    t = 0\n    for x in l:\n        if isinstance(x, list):\n            t += s(x)\n        else:\n            t += x\n    return t\nprint(s([1, [2, [3, 4]], 5]))", "def f(x: int, y: str = 'a') -> str:\n    return y * x\nprint(f(3))", "isinstance(5, 5)",
+  "import requests\ntry:\n    requests.get('https://ukjent.example/')\nexcept ConnectionError:\n    print('innebygd')\nexcept requests.exceptions.RequestException:\n    print('requests')", "import requests\nrequests.get('https://ukjent.example/')", "requests.get('https://ukjent.example/')",
+];
+const LATER_VALUES = ["isinstance([1], list)", "isinstance((1,), list)", "isinstance(True, int)", "isinstance(5, (str, int))", "isinstance('a', float)", "sorted([3, 1], key=None)", "max([1, 2], key=5)", "type(ValueError('a'))"];
+
 // The last digit of a power of decimals depends on the platform's maths library, so it may differ by one rounding step.
 const same = (source, [type, value], [realType, realValue]) => type === realType
   && (value === realValue || (type === "float" && source.includes("**") && Math.abs(value - realValue) <= Math.abs(realValue) * 2 ** -52));
@@ -185,7 +228,7 @@ test("expressions give the same value, type and error as Python", t => {
     ...SHOWN,
     "2 ** 3 ** 2", "2 ** -1", "-2 ** 2", "2 * -3 ** 2", "12 / 2 * 3", "20 - 8 // 3 % 2", "1 + 2 == 3.0", "not_defined + 1",
     "3 x", "10 000", "5 / / 2", "2 > = 1", "(1 + 2", "1 + 2)", "'a", "1 +", "3 = 3",
-    ...TASKS, ...LANGUAGE, ...LISTS, ...BRACES, ...ARRAYS,
+    ...TASKS, ...LANGUAGE, ...LISTS, ...BRACES, ...ARRAYS, ...LATER_VALUES,
   ];
   const real = python(expressions, []);
   if (!real) return t.skip("python3 is not installed");
@@ -200,7 +243,7 @@ test("every program in the lectures prints the same and stops with the same erro
     ...Object.entries(PROGRAM).map(([name, source]) => ({ name: `${key} ${name}`, source, answers: SVAR[name] ?? [], files: FILER[name] })),
     ...EKSTRA.map(source => ({ name: `${key} extra`, source, answers: [] })),
   ]);
-  programs.push(...STATEMENTS.map(source => ({ name: source, source, answers: [] })));
+  programs.push(...[...STATEMENTS, ...LATER].map(source => ({ name: source, source, answers: [] })));
   const real = python([], programs.map(p => [p.source, p.answers, p.files ?? {}]));
   if (!real) return t.skip("python3 is not installed");
   for (const [i, { name, source, answers, files }] of programs.entries()) {

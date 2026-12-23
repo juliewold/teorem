@@ -6,16 +6,16 @@ import { FeilTekst, VerdiTekst } from "./verdier";
 // Alt regnes ut av tolken.
 
 /** Den samme koden med ulike startlinjer. Linjene Python hopper over, er svakere. */
-export function Veier({ kode, starter }: { kode: string; starter: readonly string[] }) {
+export function Veier({ kode, starter, filer }: { kode: string; starter: readonly string[]; filer?: Record<string, string> }) {
   return (
     <div className="itgk-veier">
       {starter.map(start => {
-        const { steg, utskrift, feil } = kjorProgram(`${start}\n${kode}`);
+        const { steg, utskrift, feil } = kjorProgram(`${start}\n${kode}`, [], filer);
         const kjort = new Set(steg.map(s => s.linje));
         const program = `${start}\n${kode}`.split("\n");
-        // else har ingen betingelse å regne ut. Den er med når linjen under den ble kjørt.
+        // else, try og finally har ingenting å regne ut. De er med når linjen under ble kjørt.
         const hoppet = program.map((_, i) => i + 1)
-          .filter(nr => !kjort.has(nr) && !(program[nr - 1].trim().startsWith("else") && kjort.has(nr + 1)));
+          .filter(nr => !kjort.has(nr) && !(/^\s*(else|try|finally)\b/.test(program[nr - 1]) && kjort.has(nr + 1)));
         return <Kode key={start} kode={`${start}\n${kode}`} hoppet={hoppet} utskrift={<Utskrift linjer={utskrift} feil={feil} />} />;
       })}
     </div>
@@ -74,10 +74,10 @@ export function Betingelser({ kode, starter }: { kode: string; starter: readonly
   );
 }
 
-/** Prøver en funksjon med flere kall, og sammenligner svaret med det som er ventet. */
-export function Testtabell({ kode, tester }: { kode: string; tester: readonly (readonly [kall: string, ventet: string])[] }) {
+/** Prøver en funksjon med flere kall, og sammenligner svaret med det som er ventet. Skal kallet gi en feil, er det ventede navnet på feilen. */
+export function Testtabell({ kode, tester, filer }: { kode: string; filer?: Record<string, string>; tester: readonly (readonly [kall: string, ventet: string])[] }) {
   const svar = tester.map(([kall]) => {
-    const { steg, feil } = kjorProgram(`${kode}\n${kall}`);
+    const { steg, feil } = kjorProgram(`${kode}\n${kall}`, [], filer);
     return feil ?? steg[steg.length - 1].svar as Verdi;
   });
   return (
@@ -87,11 +87,12 @@ export function Testtabell({ kode, tester }: { kode: string; tester: readonly (r
         <tbody>
           {tester.map(([kall, ventet], i) => {
             const s = svar[i];
-            const ok = "type" in s && repr(s) === repr(regnUt(ventet).svar as Verdi);
+            const feil = /Error$/.test(ventet);
+            const ok = "type" in s ? !feil && repr(s) === repr(regnUt(ventet).svar as Verdi) : s.navn === ventet;
             return (
               <tr key={kall}>
                 <td><code>{kall}</code></td>
-                <td><VerdiTekst verdi={regnUt(ventet).svar as Verdi} utenType /></td>
+                <td>{feil ? <code className="is-feil">{ventet}</code> : <VerdiTekst verdi={regnUt(ventet).svar as Verdi} utenType />}</td>
                 <td>{"type" in s ? <VerdiTekst verdi={s} utenType /> : <FeilTekst feil={s} />}</td>
                 <td>{ok ? "Ja" : <strong className="itgk-nei">Nei</strong>}</td>
               </tr>

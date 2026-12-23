@@ -3,11 +3,12 @@
 // skrives ikke for hånd. tests/tdt4109-python.test.mjs sammenligner svarene med ekte Python.
 //
 // Støtter tall, tekst, sannhetsverdier, lister, tupler, ordbøker, mengder, operatorer, tilordning, print, input, f-strenger,
-// if, løkker, egne funksjoner og et utvalg ferdige funksjoner og metoder. Tekstmetodene, ordbøker med JSON og NumPy ligger i
-// hver sin fil ved siden av. Alt annet gir en tydelig feil i stedet for et svar som kan være galt.
+// if, løkker, egne funksjoner, unntak, filer og et utvalg ferdige funksjoner og metoder. Tekstmetodene, ordbøker med JSON,
+// NumPy og requests ligger i hver sin fil ved siden av. Alt annet gir en tydelig feil i stedet for et svar som kan være galt.
 
 import { ARRAYATTRIBUTTER, arrayattributt, arrayelementer, arraylengde, arraymetode, ARRAYMETODER, arraytekst, endreArray, hentFraArray, npKall, regnArrays, settIArray, tilArray, utenNp, type Array_ } from "./python-array.ts";
 import { delmengde, fraJson, fraNokler, hashbar, krevHashbar, lagMengde, lagOrdbok, MENGDEMETODER, mengdemetode, ORDBOKMETODER, ordbokmetode, regnMengder, settNokkel, slaOppNokkel, slettNokkel, tilJson } from "./python-ordbok.ts";
+import { erAdresse, hent, svardel, SVARDELER, svarmetode, SVARMETODER, type Nettsvar } from "./python-nett.ts";
 import { tekstmetode, TEKSTMETODER } from "./python-tekst.ts";
 
 export type TypeNavn = "int" | "float" | "str" | "bool" | "NoneType" | "list" | "tuple" | "range" | "dict" | "set" | "ndarray";
@@ -29,6 +30,10 @@ export type Verdi =
   /** Et utdrag inne i en indeks, som 1:3 i a[1:3, 0]. */
   | { type: "slice"; v: (Verdi | undefined)[] }
   | Fil
+  | Nettsvar
+  | Funksjonsverdi
+  /** Et unntak som er fanget med as. `v` er meldingen. */
+  | { type: "unntak"; v: string; navn: FeilNavn }
   | { type: "tuple"; v: Verdi[] }
   | { type: "range"; v: [fra: number, til: number, steg: number] }
   | { type: "enumerate"; v: Verdi[] };
@@ -36,10 +41,24 @@ export type Verdi =
 export type Liste = { type: "list"; v: Verdi[] };
 export type Ordbok = { type: "dict"; v: [Verdi, Verdi][] };
 export type Mengde = { type: "set"; v: Verdi[] };
-type Fil = { type: "TextIOWrapper"; v: { navn: string; modus: string; lest: boolean; lukket: boolean } };
+/** `rest` gir det som ikke er lest ennå, og flytter seg til slutten av filen. */
+type Fil = { type: "TextIOWrapper"; v: { navn: string; modus: string; plass: number; lukket: boolean; rest: () => string } };
+/** En funksjon brukt som verdi. `v` er navnet, eller hele uttrykket for lambda. */
+export type Funksjonsverdi = { type: "function" | "builtin_function_or_method"; v: string; kjor: (args: Verdi[], nokler: string[]) => Verdi };
 
 // «Vises ikke» er ingen Python-feil. Den brukes når Python gir et svar tolken bevisst ikke dekker.
-export type FeilNavn = "SyntaxError" | "IndentationError" | "NameError" | "UnboundLocalError" | "AttributeError" | "IndexError" | "TypeError" | "ValueError" | "ZeroDivisionError" | "KeyError" | "RuntimeError" | "JSONDecodeError" | "FileNotFoundError" | "Vises ikke";
+export type FeilNavn = "SyntaxError" | "IndentationError" | "NameError" | "UnboundLocalError" | "AttributeError" | "IndexError" | "TypeError" | "ValueError" | "ZeroDivisionError" | "KeyError" | "RuntimeError" | "JSONDecodeError" | "FileNotFoundError" | "UnsupportedOperation" | "RecursionError" | "ConnectionError" | "Timeout" | "HTTPError" | "Vises ikke";
+/** Unntakene et program kan lage selv med raise. */
+const UNNTAK = new Set<string>(["Exception", "ValueError", "TypeError", "RuntimeError", "KeyError", "IndexError", "ZeroDivisionError", "NameError", "AttributeError", "FileNotFoundError"]);
+/** Mer generelle unntak som også fanger feilen. Exception fanger alle. */
+const FANGES_AV: Partial<Record<FeilNavn, string[]>> = {
+  JSONDecodeError: ["json.JSONDecodeError", "ValueError"], FileNotFoundError: ["OSError"], UnsupportedOperation: ["OSError", "ValueError"],
+  UnboundLocalError: ["NameError"], RecursionError: ["RuntimeError"], KeyError: ["LookupError"], IndexError: ["LookupError"], ZeroDivisionError: ["ArithmeticError"],
+  ConnectionError: ["requests.exceptions.ConnectionError", "requests.exceptions.RequestException"], Timeout: ["requests.exceptions.Timeout", "requests.exceptions.RequestException"],
+  HTTPError: ["requests.exceptions.HTTPError", "requests.exceptions.RequestException"],
+};
+const FRA_MODUL = new Set<FeilNavn>(["JSONDecodeError", "ConnectionError", "Timeout", "HTTPError"]);
+const fanger = (type: string, navn: FeilNavn) => type === "Exception" || (type === navn && !FRA_MODUL.has(navn)) || Boolean(FANGES_AV[navn]?.includes(type));
 export type Feil = { navn: FeilNavn; melding: string; forklaring: string };
 export type Minne = ReadonlyMap<string, Verdi>;
 
@@ -72,6 +91,8 @@ export function repr(verdi: Verdi): string {
   if (verdi.type === "ndarray") return arraytekst(verdi.v, true);
   if ("np" in verdi && verdi.np) return `np.${verdi.type === "bool" ? `${tekst(verdi)}_` : `${verdi.type}64(${tekst(verdi)})`}`;
   if (verdi.type === "dtype") return `dtype('${verdi.v}')`;
+  if (verdi.type === "function" || verdi.type === "builtin_function_or_method") return verdi.v;
+  if (verdi.type === "unntak") return `${verdi.navn}(${verdi.v ? repr({ type: "str", v: verdi.v }) : ""})`;
   if (verdi.type !== "str") return tekst(verdi);
   const fnutt = verdi.v.includes("'") && !verdi.v.includes('"') ? '"' : "'";
   const innhold = verdi.v.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/\t/g, "\\t");
@@ -104,6 +125,10 @@ export function tekst(verdi: Verdi): string {
     case "tuple": return verdi.v.length === 1 ? `(${repr(verdi.v[0])},)` : `(${verdi.v.map(repr).join(", ")})`;
     case "range": return `range(${verdi.v[2] === 1 ? verdi.v.slice(0, 2).join(", ") : verdi.v.join(", ")})`;
     case "enumerate": return "<enumerate object>";
+    case "Response": return `<Response [${verdi.v.status}]>`;
+    case "unntak": return verdi.v;
+    // Python skriver også en minneadresse, som er ny hver gang programmet kjører.
+    case "function": case "builtin_function_or_method": throw new PythonFeil("Vises ikke", verdi.v, "Dette er selve funksjonen. Mangler det parenteser for å kalle den?");
   }
 }
 
@@ -137,7 +162,7 @@ function bilde(verdi: Verdi): Verdi {
 }
 
 export const liste = (v: Verdi[]): Liste => ({ type: "list", v });
-const ERSAMLING = new Set<Verdi["type"]>(["str", "list", "tuple", "range", "enumerate", "dict", "set", "dict_keys", "dict_values", "dict_items", "ndarray"]);
+const ERSAMLING = new Set<Verdi["type"]>(["str", "list", "tuple", "range", "enumerate", "dict", "set", "dict_keys", "dict_values", "dict_items", "ndarray", "TextIOWrapper"]);
 const erSekvens = (v: Verdi): v is Extract<Verdi, { type: "list" | "tuple" }> => v.type === "list" || v.type === "tuple";
 
 /** Verdiene en løkke, list() eller sum() går gjennom. */
@@ -152,9 +177,13 @@ export function elementer(verdi: Verdi): Verdi[] {
       const [fra, til, steg] = verdi.v;
       return Array.from({ length: Math.max(0, Math.ceil((til - fra) / steg)) }, (_, i) => int(BigInt(fra + i * steg)));
     }
+    case "TextIOWrapper": return linjerI(verdi.v.rest());
     default: throw new PythonFeil("TypeError", `'${verdi.type}' object is not iterable`, `Python kan ikke gå gjennom ${TYPE_TEKST[verdi.type]}, for det er ikke en samling av verdier.`);
   }
 }
+
+/** Linjene i en tekst fra en fil. Linjeskiftet er med på slutten av hver linje. */
+const linjerI = (innhold: string): Verdi[] => (innhold.match(/[^\n]*\n|[^\n]+$/g) ?? []).map(v => ({ type: "str", v }));
 
 export const erTall = (v: Verdi): v is Extract<Verdi, { type: "int" | "float" | "bool" }> =>
   v.type === "int" || v.type === "float" || v.type === "bool";
@@ -168,12 +197,13 @@ export const TYPE_TEKST: Record<Verdi["type"], string> = {
   int: "et heltall", float: "et flyttall", str: "tekst", bool: "en sannhetsverdi", type: "en type", NoneType: "None",
   list: "en liste", tuple: "et tuppel", range: "en range", enumerate: "en enumerate", dict: "en ordbok", set: "en mengde", ndarray: "en array", dtype: "en datatype",
   dict_keys: "nøklene i en ordbok", dict_values: "verdiene i en ordbok", dict_items: "parene i en ordbok", slice: "et utdrag", TextIOWrapper: "en fil",
+  Response: "et svar fra en tjener", function: "en funksjon", builtin_function_or_method: "en funksjon", unntak: "et unntak",
 };
 export const INGEN: Verdi = { type: "NoneType", v: null };
 
 /** Det Python regner som sant i en betingelse. Bare 0, tom tekst, tomme samlinger, None og False er usant. */
 export const erSann = (v: Verdi): boolean =>
-  v.type === "NoneType" ? false : ["type", "enumerate", "dtype", "slice", "TextIOWrapper"].includes(v.type) ? true : v.type === "str" ? v.v !== ""
+  v.type === "NoneType" ? false : ["type", "enumerate", "dtype", "slice", "TextIOWrapper", "function", "builtin_function_or_method", "unntak"].includes(v.type) ? true : v.type === "Response" ? v.v.status < 400 : v.type === "str" ? v.v !== ""
     : v.type === "ndarray" ? arraySann(v) : erTall(v) ? somFloat(v) !== 0 : elementer(v).length > 0;
 
 function arraySann(a: Array_): boolean {
@@ -231,6 +261,7 @@ export type Node =
   | { slag: "attributt"; obj: Node; navn: string }
   | { slag: "samling"; type: "list" | "tuple"; ledd: Node[]; /** Et tuppel uten parentes, som i return a, b. */ bar?: boolean }
   | { slag: "bygg"; uttrykk: Node; navn: string[]; iter: Node; hvis?: Node; kilde: string }
+  | { slag: "lambda"; param: string[]; uttrykk: Node; kilde: string }
   | { slag: "metode"; obj: Node; navn: string; args: Node[]; nokler: string[] }
   /** De siste argumentene kan ha navn, som i sorted(x, reverse=True). `nokler` er navnene på dem. */
   | { slag: "kall"; navn: string; args: Node[]; nokler: string[] };
@@ -238,7 +269,7 @@ export type Node =
 /** Delene av en node, i den rekkefølgen Python regner dem ut. */
 function barn(node: Node): Node[] {
   switch (node.slag) {
-    case "verdi": case "navn": return [];
+    case "verdi": case "navn": case "lambda": return [];
     case "par": return [node.indre];
     case "minus": case "ikke": return [node.arg];
     case "logisk": case "bin": return [node.v, node.h];
@@ -261,13 +292,13 @@ const NIVA: Record<BinOp, number> = {
   in: 1, "not in": 1, is: 1, "is not": 1, "==": 1, "!=": 1, "<": 1, "<=": 1, ">": 1, ">=": 1,
   "|": 2, "^": 3, "&": 4, "+": 5, "-": 5, "*": 6, "/": 6, "//": 6, "%": 6, "**": 8,
 };
-const FUNKSJONER = new Set(["int", "float", "str", "bool", "type", "round", "abs", "len", "min", "max", "ord", "chr", "range", "list", "tuple", "sum", "sorted", "enumerate", "dict", "set"]);
+const FUNKSJONER = new Set(["int", "float", "str", "bool", "type", "round", "abs", "len", "min", "max", "ord", "chr", "range", "list", "tuple", "sum", "sorted", "enumerate", "dict", "set", "isinstance"]);
 const TYPER = new Set(["int", "float", "str", "bool", "list", "tuple", "range", "dict", "set"]);
 /** Moduler som skrives med punktum: math.sqrt, np.array. */
-const MODULER = new Set(["math", "np", "json", "copy"]);
+const MODULER = new Set(["math", "np", "json", "copy", "requests"]);
 const LISTEMETODER = new Set(["append", "extend", "insert", "pop", "remove", "sort", "reverse", "index", "count", "copy", "clear"]);
-const RESERVERT = new Set(["and", "or", "not", "if", "elif", "else", "def", "return", "in", "is", "import", "from", "pass", "for", "while", "class", "break", "continue", "global", "del", "with", "as"]);
-const METODER = new Set([...TEKSTMETODER, ...LISTEMETODER, ...ORDBOKMETODER, ...MENGDEMETODER, ...ARRAYMETODER, "read", "write", "close"]);
+const RESERVERT = new Set(["and", "or", "not", "if", "elif", "else", "def", "return", "in", "is", "import", "from", "pass", "for", "while", "class", "break", "continue", "global", "del", "with", "as", "try", "except", "finally", "raise", "lambda"]);
+const METODER = new Set([...TEKSTMETODER, ...LISTEMETODER, ...ORDBOKMETODER, ...MENGDEMETODER, ...ARRAYMETODER, "read", "readline", "readlines", "write", "writelines", "close", ...SVARMETODER]);
 const syntaksfeil = (forklaring: string, melding = "invalid syntax") => new PythonFeil("SyntaxError", melding, forklaring);
 
 class Parser {
@@ -385,7 +416,19 @@ class Parser {
     return { slag: "samling", type: "list", ledd };
   }
 
+  /** lambda x, y: x + y */
+  private lambda(): Node {
+    const start = this.i;
+    this.ta("lambda");
+    const param: string[] = [];
+    while (this.se() !== ":") { param.push(this.ta().tekst); if (this.se() === ",") this.ta(); }
+    this.ta(":");
+    const uttrykk = this.uttrykk();
+    return { slag: "lambda", param, uttrykk, kilde: skrivTokens(this.t.slice(start, this.i)).replace(" :", ":") };
+  }
+
   uttrykk(): Node {
+    if (this.se() === "lambda") return this.lambda();
     const ja = this.eller();
     if (this.se() !== "if") return ja;
     this.ta();
@@ -499,6 +542,8 @@ class Parser {
           node = this.se() === "(" ? { slag: "kall", navn: fullt, ...this.kallargumenter() } : { slag: "navn", navn: fullt };
         } else if (this.se() !== "(") node = { slag: "attributt", obj: node, navn };
         else node = { slag: "metode", obj: node, navn, ...this.kallargumenter() };
+      } else if (this.se() === "(") {
+        throw new PythonFeil("Vises ikke", "(", "Kall funksjonen gjennom et navn. Denne formen er ikke tatt med her.");
       } else return node;
     }
   }
@@ -783,24 +828,33 @@ const antallFeil = (navn: string, antall: number) => new PythonFeil("TypeError",
 /** Plassen et tall peker på. Negative tall teller bakfra. */
 export const plass = (i: number, lengde: number) => (i < 0 ? i + lengde : i);
 
-function sorter(verdier: Verdi[], omvendt: boolean): Verdi[] {
-  return [...verdier].sort((a, b) => {
+/** Verdien hvert element sammenlignes med. Uten key er det elementet selv. */
+const nokkelverdi = (key: Verdi | undefined, v: Verdi): Verdi => (!key || key.type === "NoneType" ? v : kallVerdi(key, [v], []));
+
+function sorter(verdier: Verdi[], valg: Map<string, Verdi>): Verdi[] {
+  const omvendt = Boolean(valg.get("reverse") && erSann(valg.get("reverse") as Verdi));
+  return verdier.map(v => [nokkelverdi(valg.get("key"), v), v]).sort(([a], [b]) => {
     const [x, y] = omvendt ? [b, a] : [a, b];
     return sammenlign("<", x, y).v ? -1 : sammenlign("<", y, x).v ? 1 : 0;
-  });
+  }).map(([, v]) => v);
+}
+
+function kallVerdi(f: Verdi, args: Verdi[], nokler: string[]): Verdi {
+  if (f.type === "function" || f.type === "builtin_function_or_method") return f.kjor(args, nokler);
+  if (f.type === "type") return kall(f.v, args, nokler);
+  throw new PythonFeil("TypeError", `'${f.type}' object is not callable`, `Parentesen kaller en funksjon, men verdien er ${TYPE_TEKST[f.type]}.`);
 }
 
 /** Tillater bare de navngitte argumentene funksjonen har. */
 function navngitt(navn: string, args: Verdi[], nokler: string[], lov: string[]): { args: Verdi[]; valg: Map<string, Verdi> } {
   const ukjent = nokler.find(n => !lov.includes(n));
-  if (ukjent === "key") throw new PythonFeil("Vises ikke", "key", "key trenger en funksjon som argument, og det kommer i forelesning 11.");
   if (ukjent) throw new PythonFeil("TypeError", `${navn}() got an unexpected keyword argument '${ukjent}'`, `${navn}() har ingen parameter som heter ${ukjent}.`);
   const forste = args.length - nokler.length;
   return { args: args.slice(0, forste), valg: new Map(nokler.map((n, i) => [n, args[forste + i]])) };
 }
 
 function listemetode(obj: Extract<Verdi, { type: "list" | "tuple" }>, navn: string, alle: Verdi[], nokler: string[]): Verdi {
-  const { args, valg } = navngitt(navn, alle, nokler, navn === "sort" ? ["reverse"] : []);
+  const { args, valg } = navngitt(navn, alle, nokler, navn === "sort" ? ["reverse", "key"] : []);
   const [a, b] = args;
   const krev = (...antall: number[]) => {
     if (antall.includes(args.length)) return;
@@ -821,7 +875,7 @@ function listemetode(obj: Extract<Verdi, { type: "list" | "tuple" }>, navn: stri
     case "extend": krev(1); obj.v.push(...elementer(a)); return INGEN;
     case "insert": krev(2); obj.v.splice(heltall(a), 0, b); return INGEN;
     case "remove": krev(1); obj.v.splice(finn(), 1); return INGEN;
-    case "sort": krev(0); obj.v.splice(0, obj.v.length, ...sorter(obj.v, Boolean(valg.get("reverse") && erSann(valg.get("reverse") as Verdi)))); return INGEN;
+    case "sort": krev(0); obj.v.splice(0, obj.v.length, ...sorter(obj.v, valg)); return INGEN;
     case "reverse": krev(0); obj.v.reverse(); return INGEN;
     case "clear": krev(0); obj.v.length = 0; return INGEN;
     case "copy": krev(0); return liste([...obj.v]);
@@ -969,7 +1023,7 @@ function sekvensfunksjon(navn: string, args: Verdi[], valg: Map<string, Verdi>):
     case "dict": return a.type === "dict" ? ordbokmetode(a, "copy", []) : lagOrdbok(elementer(a).map(par => pakkUt(par, 2) as [Verdi, Verdi]));
     case "list": return liste([...elementer(a)]);
     case "tuple": return { type: "tuple", v: [...elementer(a)] };
-    case "sorted": return liste(sorter(elementer(a), Boolean(valg.get("reverse") && erSann(valg.get("reverse") as Verdi))));
+    case "sorted": return liste(sorter(elementer(a), valg));
     case "enumerate": return { type: "enumerate", v: elementer(a).map((v, i) => ({ type: "tuple", v: [int(BigInt(i)), v] })) };
     default: return summer(elementer(a), args[1] ?? int(0n));
   }
@@ -977,13 +1031,20 @@ function sekvensfunksjon(navn: string, args: Verdi[], valg: Map<string, Verdi>):
 
 function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
   if (!FUNKSJONER.has(navn)) throw new PythonFeil("NameError", `name '${navn}' is not defined`, `Python kjenner ikke navnet ${navn}.`);
-  const { args, valg } = navngitt(navn, alle, nokler, navn === "sorted" ? ["reverse"] : []);
+  const { args, valg } = navngitt(navn, alle, nokler, navn === "sorted" ? ["reverse", "key"] : navn === "min" || navn === "max" ? ["key"] : []);
   if (["range", "list", "tuple", "sum", "sorted", "enumerate", "dict", "set"].includes(navn)) return sekvensfunksjon(navn, args, valg);
   if (navn === "min" || navn === "max") {
     if (args.length === 0) throw antallFeil(navn, 0);
     const verdier = args.length === 1 ? elementer(args[0]) : args;
     if (verdier.length === 0) throw new PythonFeil("ValueError", `${navn}() iterable argument is empty`, `Det er ingen verdier, så ${navn}() har ikke noe å velge.`);
-    return verdier.reduce((best, ny) => ((sammenlign(navn === "min" ? "<" : ">", ny, best).v) ? ny : best));
+    const key = valg.get("key");
+    return verdier.map(v => [nokkelverdi(key, v), v]).reduce((best, ny) => (sammenlign(navn === "min" ? "<" : ">", ny[0], best[0]).v ? ny : best))[1];
+  }
+  if (navn === "isinstance") {
+    const typer = args[1]?.type === "tuple" ? args[1].v : [args[1]];
+    if (args.length !== 2 || typer.some(t => t.type !== "type")) throw new PythonFeil("TypeError", "isinstance() arg 2 must be a type, a tuple of types, or a union", "Etter kommaet må det stå en type, for eksempel list.");
+    // True og False er en egen slags heltall i Python.
+    return bool(typer.some(t => t.v === args[0].type || (t.v === "int" && args[0].type === "bool")));
   }
   const maks = navn === "round" ? 2 : 1;
   if (args.length < 1 || args.length > maks) {
@@ -991,7 +1052,7 @@ function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
   }
   const [a] = args;
   switch (navn) {
-    case "type": return { type: "type", v: "np" in a && a.np ? `${a.type}64` : a.type };
+    case "type": return { type: "type", v: a.type === "unntak" ? a.navn : "np" in a && a.np ? `${a.type}64` : a.type };
     case "str": return { type: "str", v: tekst(a) };
     case "bool": return bool(erSann(a));
     case "len":
@@ -1124,8 +1185,11 @@ function bytt(node: Node, mal: Node | Oppslag, ny?: Node): Node {
   if (node === mal) return ny as Node;
   const b = (n: Node) => bytt(n, mal, ny);
   switch (node.slag) {
-    case "verdi": return node;
-    case "navn": return typeof mal === "function" ? somNode(mal(node.navn) as Verdi) : node;
+    case "verdi": case "lambda": return node;
+    case "navn": {
+      const verdi = typeof mal === "function" ? mal(node.navn) : undefined;
+      return verdi ? somNode(verdi) : node;
+    }
     case "par": return forenkle({ ...node, indre: b(node.indre) });
     case "minus": return forenkle({ ...node, arg: b(node.arg) });
     case "ikke": return { ...node, arg: b(node.arg) };
@@ -1177,7 +1241,7 @@ function samle(node: Node): Node {
       return deler.every(d => !d || d.slag === "verdi") ? somNode({ type: "slice", v: deler.map(d => d && ferdig(d)) }) : { ...node, deler };
     }
     case "attributt": return { ...node, obj: s(node.obj) };
-    case "verdi": case "navn": return node;
+    case "verdi": case "navn": case "lambda": return node;
     case "par": return { ...node, indre: s(node.indre) };
     case "minus": case "ikke": return { ...node, arg: s(node.arg) };
     case "logisk": case "bin": return { ...node, v: s(node.v), h: s(node.h) };
@@ -1202,6 +1266,7 @@ function skriv(node: Node, mal: Node | null, aktiv = false): Bit[] {
       const bit: Bit = { tekst: node.kilde ?? (node.verdi.type === "type" ? node.verdi.v : vis(node.verdi)), aktiv: pa, type: node.verdi.type };
       return node.par ? [ord("("), bit, ord(")")] : [bit];
     }
+    case "lambda": return [ord(node.kilde)];
     case "navn": return [{ ...ord(node.navn), navn: true }];
     case "ikke": return [ord("not "), ...skriv(node.arg, mal, pa)];
     case "logisk": return [...skriv(node.v, mal, pa), ord(` ${node.op} `), ...skriv(node.h, mal, pa)];
@@ -1302,6 +1367,8 @@ function kallGrunn({ navn, args }: Extract<Node, { slag: "kall" }>): string {
   if (navn === "min") return "min() gir den minste verdien.";
   if (navn === "max") return "max() gir den største verdien.";
   if (navn === "math.sqrt") return "Kvadratroten er alltid float.";
+  if (navn === "isinstance") return "isinstance() spør om verdien har denne typen.";
+  if (navn === "requests.get") return "Sender en forespørsel til adressen og venter på svaret.";
   if (navn === "input") return "input() gir teksten brukeren skriver.";
   return `${navn}() gir en ny verdi.`;
 }
@@ -1333,6 +1400,7 @@ function begrunn(rot: Node, mal: Node): string {
   if (mal.slag === "ikke") return far?.node.slag === "logisk" ? `not går før ${far.node.op}.` : "not snur sannhetsverdien.";
   if (mal.slag === "kjede") return "Alle sammenligningene i kjeden må være sanne.";
   if (mal.slag === "valg") return "Betingelsen velger hvilken av de to verdiene det blir.";
+  if (mal.slag === "lambda") return "lambda lager en funksjon.";
   if (mal.slag === "fstreng") return "Verdiene settes inn i teksten.";
   if (mal.slag === "indeks") return ferdig(mal.obj)?.type === "str" ? "Hent tegnet på denne plassen." : ferdig(mal.obj)?.type === "dict" ? "Slå opp nøkkelen og hent verdien." : "Hent verdien på denne plassen.";
   if (mal.slag === "snitt") return "Hent utdraget. Plassen etter kolonet er ikke med.";
@@ -1344,6 +1412,7 @@ function begrunn(rot: Node, mal: Node): string {
     if (type === "dict" && mal.navn === "get") return "get() gir verdien, eller reserveverdien når nøkkelen mangler.";
     return `.${mal.navn}() gir en ny verdi.`;
   }
+  if (mal.slag === "attributt" && SVARDELER.has(mal.navn)) return `.${mal.navn} er en del av svaret fra tjeneren.`;
   if (mal.slag === "attributt") return mal.navn === "shape" ? "shape gir antall rader og kolonner." : `.${mal.navn} er en opplysning om arrayen.`;
   if (mal.slag === "kall") return far?.node.slag === "kall" ? "Innerste funksjon først." : kallGrunn(mal);
   if (!far) return mal.slag === "bin" ? sisteOperasjon(mal) : "Siste operasjon.";
@@ -1372,6 +1441,8 @@ export type Miljo = {
   /** Innholdet i en fil programmet har tilgang til. */
   lesFil?: (navn: Verdi) => string;
   filmetode?: (fil: Fil, navn: string, args: Verdi[]) => Verdi;
+  /** En egen funksjon brukt som verdi, uten parenteser. */
+  funksjon?: (navn: string) => Verdi | undefined;
 };
 
 /** Leser «x = 5; navn = "Ada"» til variabler. Brukes av figurer som regner ut et uttrykk med variabler. */
@@ -1384,6 +1455,11 @@ export function minneFra(kilde?: string): Minne {
   return minne;
 }
 
+/** De ferdige funksjonene kan også brukes som verdier, for eksempel key=len. */
+const ferdigFunksjon = (navn: string): Verdi | undefined =>
+  FUNKSJONER.has(navn) ? { type: "builtin_function_or_method", v: navn, kjor: (args, nokler) => kall(navn, args, nokler) }
+    : /^math\.(sqrt|sin|cos|floor|ceil)$/.test(navn) ? { type: "builtin_function_or_method", v: navn, kjor: args => mathKall(navn, args) } : undefined;
+
 const harModul = (navn: string, miljo: Miljo) => miljo.moduler?.has(navn.split(".")[0]) ?? !navn.startsWith("math.");
 
 /** Regner ut et uttrykk og gir hvert steg. Syntaksfeil kastes, andre feil ligger i det siste steget. */
@@ -1392,7 +1468,9 @@ export function regnUt(kilde: string | Node, minne: Minne = new Map(), miljo: Mi
   node = samle(utenPar(node));
   const steg: Steg[] = [];
   const slaOpp: Oppslag = navn => minne.get(navn) ?? (navn in MATH_VERDIER && harModul(navn, miljo) ? float(MATH_VERDIER[navn])
-    : TYPER.has(navn) ? { type: "type", v: navn as TypeNavn } : undefined);
+    : TYPER.has(navn) || UNNTAK.has(navn) ? { type: "type", v: navn } : miljo.funksjon?.(navn) ?? (navn.includes(".") && !harModul(navn, miljo) ? undefined : ferdigFunksjon(navn)));
+  // Navnet på en funksjon står som det er i utregningen. Det er allerede verdien.
+  node = samle(utenPar(bytt(node, n => { const v = slaOpp(n); return v && (v.type === "function" || v.type === "builtin_function_or_method") && v.v === n ? v : undefined; })));
   const navn = [...new Set(navnI(node))];
   // Verdiene til variablene settes inn i ett steg, så utregningen blir kort å følge.
   if (navn.length > 0 && navn.every(n => slaOpp(n))) {
@@ -1458,6 +1536,9 @@ function utfor(node: Node, minne: Minne, miljo: Miljo): Verdi {
   if (node.slag === "bin") return regn(node.op, verdi(node.v), verdi(node.h));
   if (node.slag === "kall") {
     const args = node.args.map(verdi);
+    const lagret = minne.get(node.navn);
+    if (lagret) return kallVerdi(lagret, args, node.nokler);
+    if (UNNTAK.has(node.navn)) return { type: "unntak", v: node.navn === "KeyError" && args[0] ? repr(args[0]) : args.map(tekst).join(", "), navn: node.navn as FeilNavn };
     const egen = miljo.kall?.(node.navn, args, node.nokler);
     if (egen) return egen;
     if (!node.navn.includes(".")) return kall(node.navn, args, node.nokler);
@@ -1477,8 +1558,17 @@ function utfor(node: Node, minne: Minne, miljo: Miljo): Verdi {
     node.ledd.forEach((l, i) => { if (node.type === "set" || i % 2 === 0) krevHashbar(verdi(l), node.type === "set" ? "element" : "nøkkel"); });
     return krolleverdi(node);
   }
+  if (node.slag === "lambda") {
+    const { param, uttrykk, kilde } = node;
+    return { type: "function", v: kilde, kjor: args => {
+      if (args.length !== param.length) throw new PythonFeil("TypeError", `<lambda>() takes ${param.length} positional arguments but ${args.length} were given`, `Funksjonen har ${param.length} parametre, men får ${args.length} argumenter.`);
+      return delsvar(uttrykk, new Map([...minne, ...param.map((p, i) => [p, args[i]] as const)]), miljo);
+    } };
+  }
   if (node.slag === "attributt") {
     const obj = verdi(node.obj);
+    if (obj.type === "Response" && SVARDELER.has(node.navn)) return svardel(obj, node.navn);
+    if (obj.type === "Response" && !SVARMETODER.has(node.navn)) throw new PythonFeil("AttributeError", `'Response' object has no attribute '${node.navn}'`, `Svaret har ingenting som heter ${node.navn}.`);
     if (obj.type === "ndarray" && ARRAYATTRIBUTTER.has(node.navn)) return arrayattributt(obj, node.navn);
     if (ARRAYATTRIBUTTER.has(node.navn) && !("np" in obj && obj.np)) throw new PythonFeil("AttributeError", `'${obj.type}' object has no attribute '${node.navn}'`, `${stor(TYPE_TEKST[obj.type])} har ikke ${node.navn}. Det har bare arrays.`);
     if (METODER.has(node.navn)) throw new PythonFeil("Vises ikke", node.navn, `Mangler det parenteser etter ${node.navn}?`);
@@ -1491,6 +1581,7 @@ function utfor(node: Node, minne: Minne, miljo: Miljo): Verdi {
     }));
   }
   if (node.slag === "metode" && verdi(node.obj).type === "TextIOWrapper" && miljo.filmetode) return miljo.filmetode(verdi(node.obj) as Fil, node.navn, node.args.map(verdi));
+  if (node.slag === "metode" && verdi(node.obj).type === "Response" && SVARMETODER.has(node.navn)) return svarmetode(verdi(node.obj) as Nettsvar, node.navn);
   if (node.slag === "metode") return metode(verdi(node.obj), node.navn, node.args.map(verdi), node.nokler);
   if (node.slag === "fstreng") {
     let nr = 0;
@@ -1522,12 +1613,14 @@ type Setning =
   | { slag: "retur"; linje: number; uttrykk?: Node }
   | { slag: "import"; linje: number; modul: string; navn?: string[]; som?: string }
   | { slag: "med"; linje: number; uttrykk: Node; navn: string; kropp: Setning[] }
+  | { slag: "prov"; linje: number; kropp: Setning[]; unntak: { linje: number; typer?: string[]; navn?: string; kropp: Setning[] }[]; ellers?: Setning[]; tilSlutt?: Setning[] }
+  | { slag: "raise"; linje: number; uttrykk: Node }
   | { slag: "pass"; linje: number };
 
 export type MinneRad = { navn: string; verdi: Verdi; endret: boolean };
 export type ProgramSteg = {
   linje: number;
-  slag: "tilordning" | "print" | "uttrykk" | "betingelse" | "def" | "kall" | "retur" | "import" | "for" | "hopp" | "del";
+  slag: "tilordning" | "print" | "uttrykk" | "betingelse" | "def" | "kall" | "retur" | "import" | "for" | "hopp" | "del" | "unntak" | "raise";
   /** Funksjonen som defineres, kalles eller returnerer, ordet foran en betingelse, eller variabelen i en for-løkke. */
   navn?: string;
   /** Det en tilordning ga verdi til, for eksempel x eller x[0]. */
@@ -1631,12 +1724,15 @@ class Programleser {
         }
         return { slag: "hvis", linje: l.nr, grener };
       }
+      if (ord === "except" || ord === "finally") throw syntaksfeil(`${ord} må stå rett etter en try-blokk, på samme innrykk som try.`);
+      if (ord === "try") return this.prov(l);
       if (ord === "def") {
-        const m = /^def\s+([\p{L}_][\p{L}\p{N}_]*)\s*\(([^)]*)\)\s*(.*)$/u.exec(l.kilde);
+        // Typene i def f(x: int) -> str er bare til hjelp for den som leser. Python bruker dem ikke.
+        const m = /^def\s+([\p{L}_][\p{L}\p{N}_]*)\s*\(([^)]*)\)\s*(?:->[^:]+)?(.*)$/u.exec(l.kilde);
         if (!m) throw syntaksfeil("Etter def må det stå et navn og en parentes.");
         const param = m[2].split(",").map(p => p.trim()).filter(Boolean).map(p => {
           const [navn, standard] = p.split("=").map(x => x.trim());
-          return { navn, standard: standard === undefined ? undefined : lesUttrykk(standard) };
+          return { navn: navn.split(":")[0].trim(), standard: standard === undefined ? undefined : lesUttrykk(standard) };
         });
         if (param.some((p, i) => !p.standard && param[i - 1]?.standard)) throw syntaksfeil("Parametre med standardverdi må stå sist.", "parameter without a default follows parameter with a default");
         return { slag: "def", linje: l.nr, navn: m[1], param, kropp: this.kropp(l, m[3], "function definition") };
@@ -1665,6 +1761,29 @@ class Programleser {
     } catch (e) {
       throw e instanceof PythonFeil ? new Lesefeil(e.feil, l.nr) : e;
     }
+  }
+
+  private prov(l: Linje): Setning {
+    const del = (n: Linje, ord: string) => this.kropp(n, n.kilde.slice(ord.length).trim(), `'${ord}' statement`);
+    const kropp = del(l, "try");
+    const neste = (ord: string) => {
+      const n = this.linjer[this.i];
+      return n?.innrykk === l.innrykk && new RegExp(`^${ord}\\b`).test(n.kilde) ? n : undefined;
+    };
+    const unntak: Extract<Setning, { slag: "prov" }>["unntak"] = [];
+    for (let n = neste("except"); n; n = neste("except")) {
+      const m = /^except\s*(?:\(([^)]*)\)|([\w.]+))?\s*(?:as\s+([\p{L}_][\p{L}\p{N}_]*))?\s*(:.*)?$/u.exec(n.kilde);
+      if (!m) throw syntaksfeil("Skriv except og navnet på feilen, med kolon til slutt.", "expected ':'");
+      const typer = (m[1] ?? m[2])?.split(",").map(t => t.trim()).filter(Boolean).map(t => t.replace(/^requests\.(?=[A-Z])/, "requests.exceptions."));
+      unntak.push({ linje: n.nr, typer, navn: m[3], kropp: this.kropp(n, m[4] ?? "", "'except' statement") });
+    }
+    const e = neste("else");
+    if (e && !unntak.length) throw syntaksfeil("else må stå etter en except-blokk.");
+    const ellers = e && del(e, "else");
+    const f = neste("finally");
+    const tilSlutt = f && del(f, "finally");
+    if (!unntak.length && !tilSlutt) throw syntaksfeil("En try-blokk må ha except eller finally etter seg.", "expected 'except' or 'finally' block");
+    return { slag: "prov", linje: l.nr, kropp, unntak, ellers, tilSlutt };
   }
 
   private gren(l: Linje, ord: string) {
@@ -1703,6 +1822,10 @@ function lesSetning(kilde: string, linje: number): Setning {
   const forst = t[0].tekst;
   if (forst === "pass") return { slag: "pass", linje };
   if (forst === "return") return { slag: "retur", linje, uttrykk: t.length > 1 ? lesUttrykk(kilde.slice(6), true) : undefined };
+  if (forst === "raise") {
+    if (t.length === 1) throw new PythonFeil("Vises ikke", "raise", "raise uten noe etter er ikke tatt med her.");
+    return { slag: "raise", linje, uttrykk: lesUttrykk(kilde.slice(5)) };
+  }
   if (forst === "break" || forst === "continue") return { slag: "hopp", linje, ord: forst };
   if (forst === "global") return { slag: "global", linje, navn: t.slice(1).filter(x => x.slag === "navn").map(x => x.tekst) };
   if (forst === "del") return { slag: "del", linje, mal: somMal(lesUttrykk(kilde.slice(3))) };
@@ -1766,6 +1889,7 @@ const tildelte = (kropp: Setning[]): string[] => kropp.flatMap(s => {
     case "while": return tildelte(s.kropp);
     case "med": return [s.navn, ...tildelte(s.kropp)];
     case "hvis": return s.grener.flatMap(g => tildelte(g.kropp));
+    case "prov": return [...s.kropp, ...s.unntak.flatMap(u => u.kropp), ...s.ellers ?? [], ...s.tilSlutt ?? []].flatMap(x => tildelte([x])).concat(s.unntak.flatMap(u => u.navn ?? []));
     default: return [];
   }
 });
@@ -1775,6 +1899,8 @@ const nyRamme = (del: Partial<Ramme> = {}): Ramme => ({ dybde: 0, minne: new Map
 
 /** Så mange steg kan et program ha. En løkke som aldri stopper, ville ellers låst siden. */
 const MAKS_STEG = 5000;
+/** Python stopper etter omtrent tusen kall inni hverandre. Her stopper det før, så siden ikke går tregt. */
+const MAKS_DYBDE = 150;
 
 class Kjorer {
   readonly steg: ProgramSteg[] = [];
@@ -1784,6 +1910,8 @@ class Kjorer {
   private readonly moduler = new Set<string>();
   private readonly alias = new Map<string, string>();
   private readonly svar: string[];
+  /** Der programmet er nå. Brukes når en funksjon kalles som verdi, for eksempel fra sorted(x, key=f). */
+  private na: { ramme: Ramme; linje: number } = { ramme: this.globale, linje: 1 };
   readonly filer: Map<string, string>;
   constructor(svar: string[], filer: Record<string, string>) {
     this.svar = [...svar];
@@ -1816,9 +1944,12 @@ class Kjorer {
   }
 
   private miljo(ramme: Ramme, linje: number): { minne: Minne; miljo: Miljo } {
+    this.na = { ramme, linje };
     return {
       minne: ramme === this.globale ? ramme.minne : new Map([...[...this.globale.minne].filter(([n]) => !ramme.lokale.has(n)), ...ramme.minne]),
-      miljo: { moduler: this.moduler, kall: (navn, args, nokler) => this.kall(navn, args, nokler, ramme, linje), lesFil: navn => this.filer.get(tekst(navn)) ?? ingenFiler(navn), filmetode: (fil, navn, args) => this.filmetode(fil, navn, args) },
+      miljo: { moduler: this.moduler, kall: (navn, args, nokler) => this.kall(navn, args, nokler, ramme, linje), lesFil: navn => this.filer.get(tekst(navn)) ?? ingenFiler(navn), filmetode: (fil, navn, args) => this.filmetode(fil, navn, args),
+        funksjon: navn => (this.funksjoner.has(navn) ? { type: "function", v: navn, kjor: (args, nokler) => this.kall(navn, args, nokler, this.na.ramme, this.na.linje) as Verdi }
+          : this.alias.has(navn) ? ferdigFunksjon(this.alias.get(navn) as string) : undefined) },
     };
   }
 
@@ -1928,24 +2059,33 @@ class Kjorer {
     }
     const modul = this.alias.get(navn);
     if (modul) return modulkall(modul, args, nokler, ingenFiler);
-    if (navn === "open") return this.apne(args);
+    if (navn === "open") return this.apne(args.slice(0, args.length - nokler.length));
+    if (navn === "requests.get") {
+      if (!this.moduler.has("requests")) throw new PythonFeil("NameError", "name 'requests' is not defined", "Biblioteket requests må importeres først.");
+      const forste = args.length - nokler.length;
+      return hent(args.slice(0, forste), new Map(nokler.map((n, i) => [n, args[forste + i]])), new Map([...this.filer].filter(([n]) => erAdresse(n))));
+    }
     if (navn === "json.dump" || navn === "json.load") return this.jsonFil(navn, args, nokler);
     const f = this.funksjoner.get(navn);
     if (!f) return undefined;
     const minne = this.parametre(f, args, nokler);
-    if (ramme.dybde > 100) throw new PythonFeil("Vises ikke", navn, "Funksjonen kaller seg selv for mange ganger.");
+    if (ramme.dybde > MAKS_DYBDE) throw new PythonFeil("RecursionError", "maximum recursion depth exceeded", "Funksjonen kaller seg selv uten å stoppe.");
     this.logg(ramme, { linje, slag: "kall", navn, args });
     const hentet = new Set(globaleI(f.kropp));
     const lokale = new Set([...f.param.map(p => p.navn), ...tildelte(f.kropp)].filter(n => !hentet.has(n)));
     const ny = nyRamme({ navn, dybde: ramme.dybde + 1, minne, lokale, hentet });
-    const slutt = this.blokk(f.kropp, ny, undefined);
-    if (slutt && typeof slutt === "object") return slutt.retur;
-    this.logg(ny, { linje: siste(f.kropp), slag: "retur", navn, svar: INGEN });
-    return INGEN;
+    try {
+      const slutt = this.blokk(f.kropp, ny, undefined);
+      if (slutt && typeof slutt === "object") return slutt.retur;
+      this.logg(ny, { linje: siste(f.kropp), slag: "retur", navn, svar: INGEN });
+      return INGEN;
+    } finally {
+      this.na = { ramme, linje };
+    }
   }
 
   private importer({ modul, navn, som, linje }: Extract<Setning, { slag: "import" }>) {
-    const kjent = modul === "numpy" ? som === "np" : modul === "math" || modul === "json" || modul === "copy";
+    const kjent = modul === "numpy" ? som === "np" : modul === "math" || modul === "json" || modul === "copy" || modul === "requests";
     if (!kjent) throw new Stopp({ navn: "Vises ikke", melding: modul, forklaring: `Modulen ${modul} er ikke tatt med her.`, linje });
     if (navn) navn.forEach(n => this.alias.set(n, `${modul}.${n}`)); else this.moduler.add(som ?? modul);
   }
@@ -1957,7 +2097,15 @@ class Kjorer {
     if (!["r", "w", "a"].includes(modus)) throw new PythonFeil("Vises ikke", modus, "Bare r, w og a er tatt med her.");
     if (modus === "r" && !this.filer.has(navn)) ingenFiler(args[0]);
     if (modus !== "r") this.filer.set(navn, modus === "a" ? this.filer.get(navn) ?? "" : "");
-    return { type: "TextIOWrapper", v: { navn, modus, lest: false, lukket: false } };
+    const v = { navn, modus, plass: 0, lukket: false, rest: (): string => {
+      if (v.lukket) throw new PythonFeil("ValueError", "I/O operation on closed file.", "Filen er lukket. Les den inne i with-blokken.");
+      if (modus !== "r") throw new PythonFeil("UnsupportedOperation", "not readable", "Filen er åpnet for skriving, så den kan ikke leses.");
+      const innhold = this.filer.get(navn) ?? "";
+      const rest = innhold.slice(v.plass);
+      v.plass = innhold.length;
+      return rest;
+    } };
+    return { type: "TextIOWrapper", v };
   }
 
   private jsonFil(navn: string, args: Verdi[], nokler: string[]): Verdi {
@@ -1966,13 +2114,21 @@ class Kjorer {
     const fil = args[skriver ? 1 : 0];
     if (fil?.type === "str") throw new PythonFeil("AttributeError", `'str' object has no attribute '${skriver ? "write" : "read"}'`, `${navn}() trenger en åpen fil, ikke filnavnet.`);
     if (fil?.type !== "TextIOWrapper") throw new PythonFeil("TypeError", `${navn.slice(5)}() missing 1 required positional argument`, `${navn}() trenger en åpen fil.`);
-    if (!skriver) return fraJson(this.les(fil));
+    if (!skriver) return fraJson(fil.v.rest());
     const { v } = modulkall("json.dumps", [args[0], ...args.slice(2)], nokler, ingenFiler);
     return this.skriv(fil, v as string);
   }
 
   private filmetode(fil: Fil, navn: string, args: Verdi[]): Verdi {
-    if (navn === "read") return { type: "str", v: this.les(fil) };
+    if (navn === "read") return { type: "str", v: fil.v.rest() };
+    if (navn === "readlines") return liste(linjerI(fil.v.rest()));
+    if (navn === "readline") {
+      const start = fil.v.plass;
+      const linje = tekst(linjerI(fil.v.rest())[0] ?? { type: "str", v: "" });
+      fil.v.plass = start + linje.length;
+      return { type: "str", v: linje };
+    }
+    if (navn === "writelines") { for (const v of elementer(args[0])) this.filmetode(fil, "write", [v]); return INGEN; }
     if (navn === "close") { fil.v.lukket = true; return INGEN; }
     if (navn !== "write") throw new PythonFeil("Vises ikke", navn, `Metoden ${navn} er ikke tatt med her.`);
     if (args[0]?.type !== "str") throw new PythonFeil("TypeError", `write() argument must be str, not ${args[0]?.type}`, "Bare tekst kan skrives til en fil.");
@@ -1980,17 +2136,9 @@ class Kjorer {
     return int(BigInt(args[0].v.length));
   }
 
-  private les(fil: Fil): string {
-    if (fil.v.lukket) throw new PythonFeil("ValueError", "I/O operation on closed file.", "Filen er lukket. Les den inne i with-blokken.");
-    if (fil.v.modus !== "r") throw new PythonFeil("Vises ikke", "read", "Filen er åpnet for skriving.");
-    const innhold = fil.v.lest ? "" : this.filer.get(fil.v.navn) ?? "";
-    fil.v.lest = true;
-    return innhold;
-  }
-
   private skriv(fil: Fil, innhold: string): Verdi {
     if (fil.v.lukket) throw new PythonFeil("ValueError", "I/O operation on closed file.", "Filen er lukket. Skriv til den inne i with-blokken.");
-    if (fil.v.modus === "r") throw new PythonFeil("Vises ikke", "write", "Filen er åpnet for lesing.");
+    if (fil.v.modus === "r") throw new PythonFeil("UnsupportedOperation", "not writable", "Filen er åpnet for lesing. Bruk \"w\" eller \"a\" for å skrive.");
     this.filer.set(fil.v.navn, (this.filer.get(fil.v.navn) ?? "") + innhold);
     return INGEN;
   }
@@ -2023,12 +2171,32 @@ class Kjorer {
           const fil = u.svar as Fil;
           ramme.minne.set(s.navn, fil);
           this.logg(ramme, { linje: s.linje, slag: "tilordning", utregninger: [u], tildelt: [{ mal: s.navn, verdi: fil }] });
-          const slutt = this.blokk(s.kropp, ramme, videre);
-          fil.v.lukket = true;
+          let slutt: Slutt | undefined;
+          try {
+            slutt = this.blokk(s.kropp, ramme, videre);
+          } finally {
+            fil.v.lukket = true;
+          }
+          if (slutt) return slutt;
+          break;
+        }
+        case "raise": {
+          const u = this.regn(s.uttrykk, ramme, s.linje, "raise");
+          const v = u.svar as Verdi;
+          this.prov(ramme, s.linje, "raise", [], () => {
+            if (v.type === "unntak") throw new PythonFeil(v.navn, v.v, v.v || "Funksjonen sier fra om en feil.");
+            if (v.type === "type" && UNNTAK.has(v.v)) throw new PythonFeil(v.v as FeilNavn, "", "Funksjonen sier fra om en feil.");
+            throw new PythonFeil("TypeError", "exceptions must derive from BaseException", "Etter raise må det stå et unntak, for eksempel ValueError(\"…\").");
+          });
+          break;
+        }
+        case "prov": {
+          const slutt = this.provSetning(s, ramme, videre);
           if (slutt) return slutt;
           break;
         }
         case "def":
+          ramme.minne.delete(s.navn);
           this.funksjoner.set(s.navn, { ...s, verdier: new Map(s.param.flatMap(p => (p.standard ? [[p.navn, this.regn(p.standard, ramme, s.linje, "def").svar as Verdi] as const] : []))) });
           this.logg(ramme, { linje: s.linje, slag: "def", navn: s.navn });
           break;
@@ -2084,6 +2252,34 @@ class Kjorer {
       }
     }
     return undefined;
+  }
+
+  private provSetning(s: Extract<Setning, { slag: "prov" }>, ramme: Ramme, etter: number | undefined): Slutt | undefined {
+    let slutt: Slutt | undefined;
+    try {
+      let feil: Feil | undefined;
+      try {
+        slutt = this.blokk(s.kropp, ramme, etter);
+      } catch (e) {
+        if (!(e instanceof Stopp) || e.feil.navn === "Vises ikke") throw e;
+        const fanget = s.unntak.find(u => {
+          const passer = !u.typer || u.typer.some(t => fanger(t, e.feil.navn));
+          this.logg(ramme, { linje: u.linje, slag: "unntak", navn: u.typer?.join(" eller "), svar: bool(passer) });
+          return passer;
+        });
+        if (!fanget) throw e;
+        feil = e.feil;
+        if (fanget.navn) ramme.minne.set(fanget.navn, { type: "unntak", v: feil.melding, navn: feil.navn });
+        slutt = this.blokk(fanget.kropp, ramme, etter);
+        if (fanget.navn) ramme.minne.delete(fanget.navn);
+      }
+      if (!feil && !slutt && s.ellers) slutt = this.blokk(s.ellers, ramme, etter);
+    } finally {
+      // finally kjøres uansett, også når blokken over slutter med return eller en feil.
+      const siste = s.tilSlutt && this.blokk(s.tilSlutt, ramme, etter);
+      if (siste) slutt = siste;
+    }
+    return slutt;
   }
 
   private forLokke(s: Extract<Setning, { slag: "for" }>, ramme: Ramme, etter: number | undefined): Slutt | undefined {
@@ -2157,7 +2353,7 @@ export function kjorProgram(kilde: string, svar: string[] = [], filer: Record<st
     kjorer.start(program);
   } catch (e) {
     if (!(e instanceof Stopp)) throw e;
-    return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa, feil: e.feil };
+    return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa, feil: e.feil, filer: Object.fromEntries(kjorer.filer) };
   }
   return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa, filer: Object.fromEntries(kjorer.filer) };
 }

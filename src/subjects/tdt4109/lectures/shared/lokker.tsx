@@ -31,8 +31,8 @@ function finnRunder(steg: ProgramSteg[], linje: number): { runder: Runde[]; for_
  * Tabell med én rad per runde i løkken som starter på `linje`. `variabler` er de som skal vises, i rekkefølge.
  * For while vises også betingelsen, og raden der den blir usann.
  */
-export function Runder({ kode, svar, linje, variabler, utenKode, utskrift }: { kode: string; svar?: string[]; linje: number; variabler: string[]; utenKode?: boolean; utskrift?: boolean }) {
-  const { steg } = kjorProgram(kode, svar);
+export function Runder({ kode, svar, filer, linje, variabler, utenKode, utskrift }: { kode: string; svar?: string[]; filer?: Record<string, string>; linje: number; variabler: string[]; utenKode?: boolean; utskrift?: boolean }) {
+  const { steg } = kjorProgram(kode, svar, filer);
   const { runder, for_, slutt } = finnRunder(steg, linje);
   const erWhile = runder[0]?.start.slag === "betingelse" || slutt?.slag === "betingelse";
   const verdi = (s: ProgramSteg | undefined, navn: string) => s?.minne.find(r => r.navn === navn)?.verdi;
@@ -47,7 +47,7 @@ export function Runder({ kode, svar, linje, variabler, utenKode, utskrift }: { k
   });
   return (
     <div className="itgk-sporing">
-      {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} />}
+      {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} filer={filer} />}
       <div className="itgk-tabell">
         <table>
           <thead><tr>
