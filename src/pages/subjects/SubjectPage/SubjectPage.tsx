@@ -96,7 +96,11 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
     : hasStaticLectures(subjectId) || hasLectureModule(subjectId)
       ? [{ id: "summary", title: "Pensumoppsummering", path: "forelesninger/pensum", published: true }]
       : [];
-  const resources = [...resourceFeatures.filter(feature => feature.published), ...summaryItems]
+  // Where students cannot see the course notes, the administrator goes straight to their own notes. Elsewhere the
+  // notes card is enough, since the side panel there switches between the two.
+  const privateItems = isAdmin && publications !== undefined && publications?.get("notes") !== true
+    ? [{ id: "notes", title: "Mine notater", path: "mine-notater", published: true }] : [];
+  const resources = [...resourceFeatures.filter(feature => feature.published), ...summaryItems, ...privateItems]
     .sort((a, b) => resourceRank(a.id) - resourceRank(b.id));
   // Features that are not published yet are only shown to admins, who can open them before students see them.
   const later = isAdmin ? resourceFeatures.filter(feature => !feature.published).sort((a, b) => resourceRank(a.id) - resourceRank(b.id)) : [];

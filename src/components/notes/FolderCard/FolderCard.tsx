@@ -67,8 +67,8 @@ export const FolderCard = ({
   privateStore,
 }: FolderCardProps) => {
   const { canEditCourseContent } = useContext(AuthContext);
-  // The private notes page is only for the owner, who can always change them.
-  const canEdit = privateStore !== undefined || canEditCourseContent;
+  // The private notes page is only for the owner, who can change every folder except the subjects of the app.
+  const canEdit = privateStore ? !folder.subjectId : canEditCourseContent;
   const store = privateStore ?? courseStore(subjectId);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
