@@ -14,15 +14,13 @@ export default function HomeSimulation() {
       <p>Innsettingssortering · TDT4120</p>
     </header>
     <div className="home-simulation">
-      <div>
-        <div className="fl-root"><InsFigur st={step} rows={IN_ROWS} /></div>
-        <div className="home-simulation-steps">
-          <Button variant="quiet" size="small" disabled={index === 0} onClick={() => setIndex(index - 1)}>Forrige</Button>
-          <span aria-live="polite">Steg {index + 1} av {IN_STEPS.length}</span>
-          <Button variant="quiet" size="small" onClick={() => setIndex(isLast ? 0 : index + 1)}>{isLast ? "Start på nytt" : "Neste"}</Button>
-        </div>
-      </div>
+      <div className="fl-root"><InsFigur st={step} rows={IN_ROWS} /></div>
       <div className="fl-root"><InsertionCode active={step.line ? [step.line] : []} /></div>
+      <div className="home-simulation-steps">
+        <Button variant="quiet" size="small" disabled={index === 0} onClick={() => setIndex(index - 1)}>Forrige</Button>
+        <span aria-live="polite">Steg {index + 1} av {IN_STEPS.length}</span>
+        <Button variant="quiet" size="small" onClick={() => setIndex(isLast ? 0 : index + 1)}>{isLast ? "Start på nytt" : "Neste"}</Button>
+      </div>
     </div>
   </section>;
 }

@@ -7,8 +7,8 @@ import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { homeDescription } from "../../../seo/pages";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
 import { subjects } from "../../../subjects/registry";
-import noteOne from "../../../assets/notat.png";
-import noteTwo from "../../../assets/notat-2.png";
+import noteOne from "../../../assets/notat.webp";
+import noteTwo from "../../../assets/notat-2.webp";
 
 const SUBJECT_COUNT = 4;
 // Shown first when they are published. Other published subjects fill the remaining places.
@@ -60,7 +60,7 @@ export function HomePage() {
           <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
         </div>
         <figure className="home-notes">
-          <img src={noteOne} width={2380} height={3368} alt="Originalt håndskrevet fagnotat med utregninger og figurer" />
+          <img src={noteOne} width={1200} height={1699} alt="Originalt håndskrevet fagnotat med utregninger og figurer" />
           <img src={noteTwo} width={794} height={1123} alt="En annen side med håndskrevne fagnotater" />
         </figure>
       </section>
@@ -68,13 +68,11 @@ export function HomePage() {
       <FeaturedSubjects />
 
       <section className="home-section home-method">
-        <div>
-          <h2>Forståelse fremfor pugging</h2>
-          <p>Teorem deler vanskelige temaer i små steg, slik at du skjønner hvorfor noe stemmer.</p>
-        </div>
+        <h2>Forståelse fremfor pugging</h2>
+        <p>Teorem deler vanskelige temaer i små steg, slik at du skjønner hvorfor noe stemmer.</p>
         <ul>
           {FEATURES.map(([Icon, title, text]) => <li key={title}>
-            <Icon size={22} aria-hidden="true" />
+            <span className="home-method-icon"><Icon size={22} aria-hidden="true" /></span>
             <h3>{title}</h3>
             <p>{text}</p>
           </li>)}
@@ -84,11 +82,6 @@ export function HomePage() {
       <Suspense fallback={<div className="home-section home-simulation-loading" aria-hidden="true" />}>
         <HomeSimulation />
       </Suspense>
-
-      <section className="home-section home-final">
-        <h2>Klar for å forstå pensum?</h2>
-        <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
-      </section>
     </main>
   );
 }
