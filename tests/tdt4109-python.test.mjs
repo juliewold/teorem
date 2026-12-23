@@ -89,6 +89,36 @@ const LANGUAGE = [
   "max(3, 7, 5)", "min(3, 2.0)", "max('a', 'b')", "len('hei du')", "len(5)", "round(1234, -2)", "f'{2 + 3}'", "f'{{x}}'", "f'{3 > 2}'", "f'{10 / 4}'",
 ];
 
+// Lists, tuples, ranges, slices and comprehensions.
+const COLLECTIONS = ["[]", "[3, 1, 2]", "['b', 'a']", "(1, 2, 3)", "(5,)", "'kode'", "range(4)", "7", "None"];
+const SEQUENCES = ["[10, 20, 30, 40, 50]", "'python'", "(1, 2, 3)"];
+const SLICES = ["1:3", ":2", "2:", ":", "::2", "1::2", "::-1", "4:1:-1", "-2:", ":-1", "-3:-1", "5:2", "2:100", "9:", "-100:2", "::-2", ":1:-1", "1:4:2", "::0", "'a':"];
+const LISTS = [
+  ...COLLECTIONS.flatMap(a => ["len", "sum", "min", "max", "sorted", "list", "tuple", "bool", "str", "type"].map(f => `${f}(${a})`)),
+  ...COLLECTIONS.filter(a => a !== "range(4)").flatMap(a => ["+", "*", "==", "!=", "<", "in"].flatMap(op => COLLECTIONS.filter(b => b !== "range(4)").map(b => `${a} ${op} ${b}`))),
+  ...SEQUENCES.flatMap(s => [...SLICES, "0", "-1", "9", "-9", "1.0", "'a'"].map(i => `${s}[${i}]`)),
+  ...["5", "2, 6", "0, 10, 3", "10, 0, -3", "5, 0", "0, 5, -1", "0", "-3, 3", "1, 10, 0", "2.0", "'3'"].flatMap(a => [`list(range(${a}))`, `range(${a})`, `len(range(${a}))`]),
+  ...["append(4)", "append([4, 5])", "extend([4, 5])", "extend('ab')", "extend(4)", "insert(1, 9)", "insert(99, 9)", "insert(-1, 9)", "pop()", "pop(0)", "pop(-2)", "pop(8)", "remove(2)", "remove(8)", "index(2)", "index(8)",
+    "count(3)", "sort()", "sort(reverse=True)", "reverse()", "copy()", "clear()", "upper()", "append()", "append(1, 2)"].map(m => `[3, 1, 2, 3].${m}`),
+  "'kode'.append('r')", "(1, 2).append(3)", "(1, 2, 1).count(1)", "(1, 2).index(2)", "None.append(1)", "[].pop()", "sorted([3, 1, 2], reverse=True)", "sorted([1, 'a'])", "sorted('kake')",
+  "[[1, 2], [3, 4]][1][0]", "[[1, 2], [3, 4]][-1]", "len([[1, 2], [3, 4]])", "[1, 2, [3, 4]][2][1]", "['ab', 'cd'][1][0]", "[(1, 'a'), (2, 'b')][1][1]", "(1)", "(1,)", "()", "1, 2",
+  "[x * 2 for x in range(5)]", "[x for x in [3, -1, 4, -5] if x > 0]", "[len(o) for o in ['a', 'bcd']]", "[a + b for a, b in [(1, 2), (3, 4)]]", "sum([x ** 2 for x in range(4)])", "[1 for x in 5]", "[y for x in range(2)]", "[x if x > 1 else 0 for x in range(4)]",
+  "list(enumerate(['a', 'b']))", "list('Hei')", "list(5)", "sum(['a', 'b'])", "sum([0.1] * 10)", "sum([1, 2.5])", "sum([0.1, 0.2, 0.3])", "max([])", "min([4])", "[1, 2", "[1 2]", "[1, 2)", "[1, 2][0", "[]  + [1]", "[0] * 3", "3 * ['a']", "[1.0] == [1]",
+  "2 in [1, 2]", "'2' in [1, 2]", "[1] in [[1], 2]", "'a' not in ['a']", "[1, 2] == (1, 2)", "None is None", "5 is not None", "type(5) == int", "type('a') == int", "type([]) == list", "not []", "f'{[1, 2]}'", "f'{(1, 2)[0]}'", "[1, 2][True]", "len([1, 2]) - 1", "[4, 5, 6][len([1, 2])]", "[1, 2, 3][0:2][1]", "'abc'[1:][0]", "[1] < [1, 2]", "[2] < [1, 5]",
+];
+
+/** Small programs with loops, mutation and scope. Each prints its own result. */
+const STATEMENTS = [
+  "a = [1, 2]\nb = a\nb.append(3)\nprint(a, b)", "a = [1, 2]\nb = a\nb = b + [3]\nprint(a, b)", "a = [1, 2]\nb = a\nb += [3]\nprint(a, b)", "a = [1]\na += 'xy'\nprint(a)", "a = [1]\na += 5", "a = (1, 2)\nb = a\nb += (3,)\nprint(a, b)",
+  "a = [1, 2, 3, 4]\na[1:3] = [9]\nprint(a)\na[::2] = [7, 8]\nprint(a)\na[5:] = [1, 2]\na[1:1] = [0, 0]\nprint(a)\na[::2] = [1]", "a = [1, 2, 3, 4]\ndel a[1]\ndel a[-2:]\nprint(a)\ndel a[4]", "a = 5\ndel a\nprint(a)", "del a",
+  "a = (1, 2)\na[0] = 5", "s = 'hei'\ns[0] = 'H'", "a = [1]\na[1] = 5", "x, y = 1, 2\nx, y = y, x\nprint(x, y)", "x, y = 1", "x, y = 1, 2, 3", "x, y = [1]", "a = [1, 2, 3]\na[0], a[2] = a[2], a[0]\nprint(a)", "a = [[0] * 2] * 2\na[0][0] = 1\nprint(a)", "a = [1, [2]]\nb = a.copy()\nb[1].append(3)\nb[0] = 9\nprint(a, b)",
+  "a = [1, 1, 2, 1]\nfor x in a:\n    if x == 1:\n        a.remove(x)\nprint(a)", "a = [1, 2, 3]\nfor i in range(len(a)):\n    if a[i] == 2:\n        a.pop(i)", "for i in range(3):\n    i = i * 10\n    print(i, end=' ')\nprint(i)", "for i in 5:\n    print(i)", "for a, b in [(1, 2), (3, 4)]:\n    print(a * b)", "for a, b in [1]:\n    print(a)",
+  "for i in range(5):\n    if i == 1:\n        continue\n    if i == 3:\n        break\n    print(i)\nprint('slutt', i)", "i = 0\nwhile True:\n    i += 1\n    for j in range(3):\n        if j == 1:\n            break\n        print(i, j)\n    if i == 2:\n        break", "for i in range(0):\n    print(i)\nprint(i)", "while x < 3:\n    x += 1", "x += 1",
+  "n = 0\ndef f():\n    global n\n    n += 1\n    return n\nf()\nprint(f(), n)", "n = 0\ndef f():\n    n += 1\nf()", "n = 0\ndef f():\n    print(n)\n    n = 1\nf()", "def f():\n    global k\n    k = 5\nf()\nprint(k)", "n = [1]\ndef f():\n    n.append(2)\nf()\nprint(n)", "n = [1]\ndef f():\n    n = [2]\nf()\nprint(n)", "def f(x):\n    x.append(1)\n    x = [5]\n    x.append(6)\n    return x\na = [0]\nprint(f(a), a)",
+  "def f(a, b=2, c=3):\n    return a, b, c\nprint(f(1), f(1, 5), f(1, c=7), f(c=1, a=2))", "def f(a, b=2):\n    return a\nf()", "def f(a, b=2):\n    return a\nf(1, 2, 3)", "def f(a, b=2):\n    return a\nf(1, a=2)", "def f(a, b=2):\n    return a\nf(1, d=2)", "def f(a=1, b):\n    return a", "def f(a, l=[]):\n    l.append(a)\n    return l\nf(1)\nprint(f(2))",
+  "def f():\n    for i in range(5):\n        if i == 2:\n            return i\nprint(f())", "def f():\n    for i in range(5):\n        return i\nprint(f())", "def f():\n    pass\na, b = f()", "a = [\n    [1, 2],\n    [3, 4],\n]\nfor rad in a:\n    for x in rad:\n        print(x, end='')\n    print()", "a = [1, 2\nprint(a)", "for i in range(3)\n    print(i)", "for i in range(2):\nprint(i)", "for i, x in enumerate('ab'):\n    print(i, x)", "a = [3, 1]\nb = a.sort()\nprint(a, b)\nb.append(1)", "a, b = 5, [1]\na *= 2\nb[0] += 4\nprint(a, b)", "x = 1,\nprint(x)", "a = []\na[0] = 1", "a = 'x'\na += 1",
+];
+
 // The last digit of a power of decimals depends on the platform's maths library, so it may differ by one rounding step.
 const same = (source, [type, value], [realType, realValue]) => type === realType
   && (value === realValue || (type === "float" && source.includes("**") && Math.abs(value - realValue) <= Math.abs(realValue) * 2 ** -52));
@@ -101,7 +131,7 @@ test("expressions give the same value, type and error as Python", t => {
     ...SHOWN,
     "2 ** 3 ** 2", "2 ** -1", "-2 ** 2", "2 * -3 ** 2", "12 / 2 * 3", "20 - 8 // 3 % 2", "1 + 2 == 3.0", "not_defined + 1",
     "3 x", "10 000", "5 / / 2", "2 > = 1", "(1 + 2", "1 + 2)", "'a", "1 +", "3 = 3",
-    ...TASKS, ...LANGUAGE,
+    ...TASKS, ...LANGUAGE, ...LISTS,
   ];
   const real = python(expressions, []);
   if (!real) return t.skip("python3 is not installed");
@@ -116,6 +146,7 @@ test("every program in the lectures prints the same and stops with the same erro
     ...Object.entries(PROGRAM).map(([name, source]) => ({ name: `${key} ${name}`, source, answers: SVAR[name] ?? [] })),
     ...EKSTRA.map(source => ({ name: `${key} extra`, source, answers: [] })),
   ]);
+  programs.push(...STATEMENTS.map(source => ({ name: source, source, answers: [] })));
   const real = python([], programs.map(p => [p.source, p.answers]));
   if (!real) return t.skip("python3 is not installed");
   for (const [i, { name, source, answers }] of programs.entries()) {

@@ -126,6 +126,18 @@
 .fl-root .itgk-tegnrekke .is-tegn td { border-bottom: 2px solid var(--line); }
 .fl-root .itgk-tegnrekke .is-tegn code { font-size: 1.25rem; font-weight: 650; }
 
+/* ---------- Lister ---------- */
+.fl-root .itgk-utdrag .is-tegn code { font-size: 1rem; }
+.fl-root .itgk-utdrag .is-tegn td { border-bottom: 1px solid var(--line); }
+.fl-root .itgk-utdrag .is-tegn td > code:not([class]) { font-weight: 400; opacity: 0.55; }
+.fl-root .itgk-utdrag .is-tegn td.is-med { border-bottom: 2px solid var(--accent); }
+.fl-root .itgk-utdrag tr > :last-child { padding-left: 22px; border-bottom-color: transparent; text-align: left; }
+.fl-root .itgk-navnefigur { display: grid; gap: 20px; }
+.fl-root .itgk-navnefigur > div { display: grid; gap: 8px; justify-items: start; }
+.fl-root .itgk-navnegruppe { display: grid; grid-template-columns: minmax(4.5rem, auto) 34px auto; gap: 12px; align-items: center; }
+.fl-root .itgk-navnegruppe > :first-child { display: grid; gap: 2px; font-weight: 650; }
+.fl-root .itgk-navnegruppe.is-delt > :first-child { border-right: 2px solid var(--accent); }
+
 /* ---------- Kjør linje for linje, og kryssoppgaver ---------- */
 .fl-root .itgk-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0; }
 .fl-root .itgk-knapper > span { color: var(--muted); font-size: 0.92rem; }

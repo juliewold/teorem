@@ -25,10 +25,11 @@ function forklar(steg: ProgramSteg): ReactNode {
     case "kall": return <>Kaller <code>{steg.navn}({(steg.args ?? []).map(repr).join(", ")})</code></>;
     case "retur": return steg.utregninger.length ? <>{utregning}Returnerer <code>{repr(steg.svar as Verdi)}</code></> : <>Funksjonen er slutt uten <code>return</code>. Svaret blir <code>None</code></>;
     case "betingelse": return <>{utregning}{steg.svar?.v ? "Sann" : "Usann"}: {steg.videre ? `går til linje ${steg.videre}` : "ingenting mer å kjøre"}</>;
-    default: {
-      const rad = steg.minne.find(r => r.endret) as Rad;
-      return <>{utregning}<code>{rad.navn}</code> får verdien <code>{repr(rad.verdi)}</code></>;
-    }
+    case "for": return steg.runde ? <>{utregning}Runde {steg.runde}: <code>{steg.navn} = {repr(steg.svar as Verdi)}</code></>
+      : <>{utregning}Ingen flere verdier: {steg.videre ? `går til linje ${steg.videre}` : "løkken er ferdig"}</>;
+    case "hopp": return steg.navn === "break" ? "Avslutter løkken" : "Hopper til neste runde";
+    case "del": return <>Fjerner <code>{steg.navn}</code></>;
+    default: return <>{utregning}{steg.tildelt?.map(({ mal, verdi }, i) => <span key={mal}>{i > 0 && ", "}<code>{mal}</code> får verdien <code>{repr(verdi)}</code></span>)}</>;
   }
 }
 
