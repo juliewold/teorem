@@ -34,16 +34,18 @@ const user = {
   const result = await buildAccountExport(user, async (table, column, userId) => {
     calls.push([table, column, userId]);
     return [{ table, synthetic: true }];
-  });
+  }, async userId => [{ path: `${userId}/a.png`, data: 'data:image/png;base64,AA==' }]);
   assert.deepEqual(calls.map(([table]) => table), [
     'profiles', 'favorites', 'progress', 'book_progress', 'book_task_progress', 'exam_task_progress', 'semester_subjects',
     'practice_sessions', 'practice_active_sessions', 'flashcard_progress',
     'exam_bank_progress', 'exam_attempts', 'exam_attempt_tasks', 'exam_attempt_answers',
+    'private_note_folders', 'private_notes',
   ]);
   assert.ok(calls.every(([, , userId]) => userId === user.id), 'every query must use the caller id');
   assert.ok(!calls.some(([table]) => table === 'calendar_events'), 'shared calendar_events must not be exported');
   assert.deepEqual(calls.find(([table]) => table === 'profiles').slice(0, 2), ['profiles', 'id']);
   assert.equal(result.tables.favorites[0].table, 'favorites');
+  assert.equal(result.files[0].path, `${user.id}/a.png`);
   assert.equal(exportTables.length, calls.length);
   console.log('PASS: exports exactly the account-keyed personal tables');
 }
@@ -60,6 +62,15 @@ const user = {
   });
   assert.ok(!Number.isNaN(Date.parse(result.exportedAt)));
   console.log('PASS: account block maps metadata and nulls blank values');
+}
+
+// 2b. Accounts without private notes never ask for files, and a failing file aborts the export.
+{
+  const noFiles = async () => { throw new Error('files must not be requested'); };
+  const result = await buildAccountExport(user, async () => [], noFiles);
+  assert.equal(result.files.length, 0);
+  await assert.rejects(buildAccountExport(user, async () => [{}], async () => { throw new Error('Kunne ikke hente'); }), /Kunne ikke hente/);
+  console.log('PASS: private images are exported only with private notes, and never partially');
 }
 
 // 3. A failing table aborts the export; no partial result is returned.
