@@ -6,10 +6,10 @@ Hele Teorem kopieres til én kryptert fil på Mac-en. Filen inneholder alt som t
 
 | Del | Supabase sin daglige kopi | Vår egen kopi |
 | --- | --- | --- |
-| Databasen: kontoer, passord-hasher, fremdrift, notater, begreper | Ja, hver natt, 7 dager tilbake | Ja |
+| Databasen: kontoer, passord-hasher, fremdrift, notater, private notater, begreper | Ja, hver natt, 7 dager tilbake | Ja |
 | Tilgangsregler, funksjoner og triggere | Ja | Ja, også de som ligger på `auth` og `storage` |
 | Migrasjonshistorikken: hvilke migrasjoner som er kjørt | Ja | Ja, i `history-schema.sql` og `history-data.sql` |
-| Filene i `pdfs` og `note-images` | **Nei.** Bare filnavnene ligger i databasen | Ja |
+| Filene i `pdfs`, `note-images` og `private-notes` | **Nei.** Bare filnavnene ligger i databasen | Ja |
 | Innholdslageret `~/Teorem-innhold` | Nei | Ja, med full Git-historikk |
 | Koden | Nei, men den ligger på GitHub | Ja, med full Git-historikk |
 | Innstillinger for innlogging og API | Nei | Ja, uten hemmeligheter |

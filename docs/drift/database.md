@@ -302,6 +302,20 @@ here; check them before applying.
 Manual check after applying: as an admin, open a top-level folder, create a subfolder
 from the card menu, move it, and delete it. The confirmation shows what will move.
 
+## Private notater
+
+`private_note_folders` og `private_notes` er administratorens egne notater på `/mine-notater`. De er skilt fra
+fagnotatene i `notes`, og berøres ikke av skrivesperren på kursinnhold. Migrasjon: `20261223120000_private_notes.sql`.
+
+- **Tilgang:** Bare eieren, og bare så lenge eieren er administrator. En annen administrator ser ingenting.
+- **Struktur:** En mappe uten `parent_id` er et fag. Et notat uten `folder_id` er ikke sortert ennå. Det er ingen
+  fremmednøkkel mellom tabellene, fordi kontoslettingen avviser ukjente koblinger. Triggere kontrollerer koblingene.
+- **Lagring:** `revision` øker når teksten endres. Appen lagrer bare over revisjonen teksten bygger på, så to faner
+  kan ikke overskrive hverandre.
+- **Bilder:** Den private bøtten `private-notes`, med stien `<bruker-id>/<uuid>.<type>`. Siden bruker signerte lenker
+  som varer i fem minutter. Den som får en slik lenke, kan åpne bildet til den går ut.
+- **Test:** `supabase/tests/access/private_notes_access.py` prøver alt som eier, annen administrator, student og anonym.
+
 ## Exam task solutions
 
 `database/history/migrations/20261117_exam_task_notes.sql` adds `exam_task_notes`, which links one
