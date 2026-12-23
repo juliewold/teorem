@@ -1,22 +1,34 @@
 import { useId, useState, type ReactNode } from "react";
-import { fasit } from "./python";
+import { fasit, lesUttrykk, PythonFeil } from "./python";
 import { Utregning } from "./utregning";
+import { FeilTekst } from "./verdier";
 
 // Oppgave i samme form som på eksamen: hvert uttrykk skal ha ett kryss. Fasiten regnes ut av tolken, så den kan ikke
 // komme i utakt med uttrykkene. `svar` sier om det spørres etter verdien eller typen.
 
-export function Kryssoppgave({ intro, svar, uttrykk, valg }: { intro?: ReactNode; svar: "verdi" | "type"; uttrykk: { vis: string; regn?: string }[]; valg: string[] }) {
+/** Utregningen når uttrykket er lov Python, ellers forklaringen på syntaksfeilen. */
+function Forklaring({ uttrykk, med }: { uttrykk: string; med?: string }) {
+  try {
+    lesUttrykk(uttrykk);
+  } catch (e) {
+    if (e instanceof PythonFeil) return <p><FeilTekst feil={e.feil} /> {e.feil.forklaring}</p>;
+    throw e;
+  }
+  return <Utregning uttrykk={uttrykk} med={med} />;
+}
+
+export function Kryssoppgave({ intro, svar, uttrykk, med, valg }: { intro?: ReactNode; svar: "verdi" | "type"; uttrykk: { vis: string; regn?: string }[]; med?: string; valg: string[] }) {
   const [kryss, setKryss] = useState<Record<number, string>>({});
   const [sjekket, setSjekket] = useState(false);
   const id = useId();
-  const riktige = uttrykk.filter((u, i) => kryss[i] === fasit(u.regn ?? u.vis, svar)).length;
+  const riktige = uttrykk.filter((u, i) => kryss[i] === fasit(u.regn ?? u.vis, svar, med)).length;
   const alle = uttrykk.every((_, i) => kryss[i]);
 
   return (
     <section className="itgk-kryss">
       {intro}
       {uttrykk.map((u, i) => {
-        const riktig = fasit(u.regn ?? u.vis, svar);
+        const riktig = fasit(u.regn ?? u.vis, svar, med);
         const ok = kryss[i] === riktig;
         return (
           <fieldset key={u.vis}>
@@ -31,7 +43,7 @@ export function Kryssoppgave({ intro, svar, uttrykk, valg }: { intro?: ReactNode
             </div>
             {sjekket && (
               <div className="itgk-kryss-svar">
-                <Utregning uttrykk={u.regn ?? u.vis} />
+                <Forklaring uttrykk={u.regn ?? u.vis} med={med} />
               </div>
             )}
           </fieldset>

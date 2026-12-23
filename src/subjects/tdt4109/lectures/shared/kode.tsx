@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism-light";
 import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
-import { kjorProgram } from "./python";
+import { INN, kjorProgram, UT } from "./python";
 
 // Kodevinduet i ITGK: mørk bakgrunn, linjenummer og utskriften i samme vindu. Biblioteket og fargetemaet (One Dark) er det
 // samme som på programmeringssidene. Her lastes bare Python, og fargene ligger som variabler i tdt4109.css.
@@ -19,10 +19,10 @@ function tegn(node: KodeNode, key: number): ReactNode {
   return <span key={key} className={klasser.join(" ") || undefined}>{node.children?.map(tegn)}</span>;
 }
 
-function Linjer({ rows, aktiv, ferdig, feilLinje }: { rows: KodeNode[]; aktiv?: number; ferdig?: number; feilLinje?: number }) {
+function Linjer({ rows, aktiv, ferdig, feilLinje, hoppet }: { rows: KodeNode[]; aktiv?: number; ferdig?: number; feilLinje?: number; hoppet?: number[] }) {
   return rows.map((rad, i) => {
     const nr = i + 1;
-    const klasse = ["itgk-linje", nr === aktiv && "is-aktiv", nr === feilLinje && "is-feil", ferdig !== undefined && nr > ferdig && nr !== aktiv && "is-venter"];
+    const klasse = ["itgk-linje", nr === aktiv && "is-aktiv", nr === feilLinje && "is-feil", ((ferdig !== undefined && nr > ferdig && nr !== aktiv) || hoppet?.includes(nr)) && "is-venter"];
     return (
       <span key={nr} className={klasse.filter(Boolean).join(" ")} aria-current={nr === aktiv ? "step" : undefined}>
         <span className="itgk-linjenr" aria-hidden="true">{nr}</span>
@@ -32,19 +32,21 @@ function Linjer({ rows, aktiv, ferdig, feilLinje }: { rows: KodeNode[]; aktiv?: 
   });
 }
 
-export function Kode({ kode, aktiv, ferdig, feilLinje, utskrift }: {
+export function Kode({ kode, aktiv, ferdig, feilLinje, hoppet, utskrift }: {
   kode: string;
   /** Linjen som kjøres nå, talt fra 1. */
   aktiv?: number;
   /** Linjer til og med denne er kjørt. */
   ferdig?: number;
   feilLinje?: number;
+  /** Linjer Python hopper over. De vises svakere. */
+  hoppet?: number[];
   utskrift?: ReactNode;
 }) {
   return (
     <div className="itgk-kode">
       <SyntaxHighlighter language="python" useInlineStyles={false} wrapLines
-        renderer={({ rows }) => <Linjer rows={rows as KodeNode[]} aktiv={aktiv} ferdig={ferdig} feilLinje={feilLinje} />}>
+        renderer={({ rows }) => <Linjer rows={rows as KodeNode[]} aktiv={aktiv} ferdig={ferdig} feilLinje={feilLinje} hoppet={hoppet} />}>
         {kode}
       </SyntaxHighlighter>
       {utskrift}
@@ -52,12 +54,20 @@ export function Kode({ kode, aktiv, ferdig, feilLinje, utskrift }: {
   );
 }
 
+/** Det brukeren skrev til input(), får en egen farge i utskriften. */
+function medInndata(linje: string): ReactNode {
+  const [foran, rest] = linje.split(INN);
+  if (rest === undefined) return linje || " ";
+  const [skrevet, bak] = rest.split(UT);
+  return <>{foran}<span className="itgk-inndata">{skrevet}</span>{bak}</>;
+}
+
 export function Utskrift({ linjer, feil, reserver = 0 }: { linjer: string[]; feil?: { navn: string; melding: string; linje?: number }; reserver?: number }) {
   return (
     <div className="itgk-utskrift">
       <span className="itgk-utskrift-tittel">Utskrift</span>
       <div className="itgk-utskrift-linjer" style={reserver ? { minHeight: `${reserver * 1.6}em` } : undefined}>
-        {linjer.map((linje, i) => <span key={i}>{linje || " "}</span>)}
+        {linjer.map((linje, i) => <span key={i}>{medInndata(linje)}</span>)}
         {feil && <span className="itgk-utskrift-feil">{feil.linje ? `Linje ${feil.linje}: ` : ""}{feil.navn}: {feil.melding}</span>}
       </div>
     </div>
@@ -65,7 +75,7 @@ export function Utskrift({ linjer, feil, reserver = 0 }: { linjer: string[]; fei
 }
 
 /** Kode med utskriften rett under. Et program som ikke skriver ut noe, vises uten utskriftsfelt. */
-export function KodeMedUtskrift({ kode }: { kode: string }) {
-  const { utskrift, feil } = kjorProgram(kode);
+export function KodeMedUtskrift({ kode, svar }: { kode: string; svar?: string[] }) {
+  const { utskrift, feil } = kjorProgram(kode, svar);
   return <Kode kode={kode} feilLinje={feil?.linje} utskrift={(utskrift.length > 0 || feil) && <Utskrift linjer={utskrift} feil={feil} />} />;
 }
