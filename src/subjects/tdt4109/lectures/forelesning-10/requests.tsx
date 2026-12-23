@@ -9,7 +9,8 @@ const TOPPEN = "https://hytter.example/api/hytter/2";
 
 const EKTE = `import requests
 
-svar = requests.get("https://jsonplaceholder.typicode.com/todos/1", timeout=5)
+adresse = "https://jsonplaceholder.typicode.com/todos/1"
+svar = requests.get(adresse, timeout=5)
 print(svar.status_code)
 print(svar.text)
 data = svar.json()

@@ -112,6 +112,7 @@
 .fl-root .itgk-sporing .is-inni > td:nth-child(3) { padding-left: 14px; }
 /* Innholdet i en fil, vist som ren tekst. */
 .fl-root .itgk-fil { margin: 14px 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--border); background: none; color: inherit; font: 0.95rem/1.6 var(--itgk-mono); overflow-x: auto; }
+.fl-root .itgk-fil.is-brutt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fl-root .itgk-merk { color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- Betingelser og tekst ---------- */

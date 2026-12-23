@@ -22,7 +22,7 @@ export function TemaApiTilFil() {
         ]}
       />
       <Kjor navn="hele" />
-      <p>Les hovedprogrammet nederst først, fra linje 25. Det sier hva som skjer, uten detaljer. Så kan du lese funksjonene én for én.</p>
+      <p>Les hovedprogrammet nederst først, fra linje 29. Det sier hva som skjer, uten detaljer. Så kan du lese funksjonene én for én.</p>
 
       <h3>Hvorfor tre funksjoner?</h3>
       <p>Bare <code>hent_hytter</code> vet noe om nettet. Derfor kan du prøve <code>plukk_ut</code> med en liste du skriver selv, uten å være på nett. Endrer turistforeningen adressen, retter du ett sted.</p>
@@ -36,7 +36,7 @@ export function TemaApiTilFil() {
 
       <ProvSelv svar={<>
         <Kode kode={SNITT} />
-        <Testtabell kode={SNITT} tester={[['snitt_senger([{"navn": "Bjørkebu", "senger": 12}, {"navn": "Toppen", "senger": 24}])', "18.0"], ["snitt_senger([])", "None"], ["snitt_senger(None)", "None"]]} />
+        <Testtabell kode={SNITT} tester={[['snitt_senger([{"senger": 12}, {"senger": 24}])', "18.0"], ["snitt_senger([])", "None"], ["snitt_senger(None)", "None"]]} />
         <p>Den første linjen tar begge spesialtilfellene. Rekkefølgen betyr noe: <code>len(None)</code> er en feil, men <code>or</code> stopper før den når <code>hytter is None</code> er sant.</p>
       </>}>
         <p>Skriv <code>snitt_senger(hytter)</code>, som gir gjennomsnittlig antall senger. Den skal gi <code>None</code> når listen er tom, og når <code>hytter</code> er <code>None</code> fordi hentingen gikk galt.</p>

@@ -1,7 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
-import { FILER, PROGRAM } from "./eksempler";
+import { PROGRAM } from "./eksempler";
 import { Kjor } from "./kjor";
 
 // Tema 10.12: statuskoder, unntak fra requests og en trygg funksjon.
@@ -58,7 +57,6 @@ export function TemaNettfeil() {
       <ProvSelv svar={<>
         <Kjor navn="prov12" />
         <p>Den andre adressen finnes ikke. Koden 404 skrives ut, og så feiler oppslaget i svaret: A. Den tredje svarer ikke i tide: B, og ingen statuskode.</p>
-        <Sporing kode={PROGRAM.prov12} filer={FILER.prov12} utenKode />
       </>}>
         <p><code>/hytter/2</code> finnes, <code>/hytter/99</code> gir 404, og <code>/treg</code> svarer aldri. Hvilke linjer skrives ut?</p>
         <Kode kode={PROGRAM.prov12} />

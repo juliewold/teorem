@@ -177,14 +177,14 @@ with open("tall.txt") as fil:
   // 10.5
   krasj: `svar = "tolv"
 alder = int(svar)
-print("Om ti år er du", alder + 10)
+print("Om ti år:", alder + 10)
 print("Ferdig")`,
   forsteTry: `svar = "tolv"
 try:
     alder = int(svar)
-    print("Om ti år er du", alder + 10)
+    print("Om ti år:", alder + 10)
 except ValueError:
-    print("Skriv alderen med siffer.")
+    print("Bruk siffer.")
 print("Ferdig")`,
   sporTry: `def del_likt(kroner, personer):
     try:
@@ -513,7 +513,8 @@ for hytte in svar.json():
     print(hytte["navn"])`,
   norskeTegn: `import requests
 
-svar = requests.get("https://hytter.example/api/hytter", params={"fylke": "Møre og Romsdal"})
+valg = {"fylke": "Møre og Romsdal"}
+svar = requests.get("https://hytter.example/api/hytter", params=valg)
 print(svar.url)
 print(svar.json())`,
   dumps: `import json
@@ -537,7 +538,8 @@ for time in varsel:
 print(kaldest["dag"], kaldest["temp"])`,
   prov11: `import requests
 
-svar = requests.get("https://hytter.example/api/hytter", params={"fylke": "Troms", "maks": 2})
+valg = {"fylke": "Troms", "maks": 2}
+svar = requests.get("https://hytter.example/api/hytter", params=valg)
 navn = []
 for hytte in svar.json():
     if hytte["senger"] >= 20:
@@ -599,13 +601,15 @@ print(hent_json(f"{API}/treg"))
 print(hent_json("https://borte.example/api"))`,
   tomListe: `import requests
 
-svar = requests.get("https://hytter.example/api/hytter", params={"fylke": "Oslo"})
+valg = {"fylke": "Oslo"}
+svar = requests.get("https://hytter.example/api/hytter", params=valg)
 print(svar.status_code, svar.json())`,
   prov12: `import requests
 
-for adresse in ["/hytter/2", "/hytter/99", "/treg"]:
+API = "https://hytter.example/api"
+for sti in ["/hytter/2", "/hytter/99", "/treg"]:
     try:
-        svar = requests.get("https://hytter.example/api" + adresse, timeout=5)
+        svar = requests.get(API + sti, timeout=5)
         print(svar.status_code)
         print(svar.json()["navn"])
     except KeyError:
@@ -616,9 +620,12 @@ for adresse in ["/hytter/2", "/hytter/99", "/treg"]:
   // 10.13
   hele: `import requests
 
+API = "https://hytter.example/api/hytter"
+
 def hent_hytter(fylke):
+    valg = {"fylke": fylke}
     try:
-        svar = requests.get("https://hytter.example/api/hytter", params={"fylke": fylke}, timeout=5)
+        svar = requests.get(API, params=valg, timeout=5)
     except requests.exceptions.RequestException:
         return None
     if svar.status_code != 200:
@@ -629,7 +636,8 @@ def plukk_ut(hytter, minst):
     utvalg = []
     for hytte in hytter:
         if hytte["senger"] >= minst:
-            utvalg.append({"navn": hytte["navn"], "senger": hytte["senger"]})
+            ny = {"navn": hytte["navn"], "senger": hytte["senger"]}
+            utvalg.append(ny)
     return utvalg
 
 def skriv_csv(filnavn, hytter):
@@ -646,7 +654,10 @@ else:
 
 with open("troms.csv", encoding="utf-8") as fil:
     print(fil.read())`,
-  manglerNokkel: `hytter = [{"navn": "Bjørkebu", "tlf": "555 01 234"}, {"navn": "Snøstua"}]
+  manglerNokkel: `hytter = [
+    {"navn": "Bjørkebu", "tlf": "555 01 234"},
+    {"navn": "Snøstua"},
+]
 for hytte in hytter:
     print(hytte["navn"], hytte.get("tlf", "ukjent"))`,
   prov13: `def snitt_senger(hytter):
@@ -657,7 +668,7 @@ for hytte in hytter:
         total += hytte["senger"]
     return total / len(hytter)
 
-print(snitt_senger([{"navn": "Bjørkebu", "senger": 12}, {"navn": "Toppen", "senger": 24}]))
+print(snitt_senger([{"senger": 12}, {"senger": 24}]))
 print(snitt_senger([]))
 print(snitt_senger(None))`,
 
@@ -772,9 +783,9 @@ print(sengeplasser(99))`,
 export const VEIER = {
   veierTry: `try:
     alder = int(svar)
-    print("Om ti år er du", alder + 10)
+    print("Om ti år:", alder + 10)
 except ValueError:
-    print("Skriv alderen med siffer.")
+    print("Bruk siffer.")
 print("Ferdig")`,
 };
 

@@ -15,5 +15,5 @@ export function Fil({ navn }: { navn: Navn }) {
 
 /** Teksten tjeneren svarer med, uten statuskoden foran. */
 export function Svartekst({ adresse }: { adresse: string }) {
-  return <pre className="itgk-fil">{TJENER[adresse].slice(4)}</pre>;
+  return <pre className="itgk-fil is-brutt">{TJENER[adresse].slice(4)}</pre>;
 }
