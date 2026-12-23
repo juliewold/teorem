@@ -208,6 +208,23 @@ export const LAERINGSMAL: Record<string, Laeringsmal[]> = {
     { kode: "11.13", tekst: "Lese lambda, og sortere etter noe annet enn elementet selv.", temaer: [13], kilder: ["B-4", "Tidligere eksamener"], kunnskap: "slaa" },
     { kode: "11.14", tekst: "Lese, rette og skrive kode med rekursjon og funksjoner som parameter.", temaer: [14], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
   ],
+  f12: [
+    { kode: "12.1", tekst: "Finne inndata, returverdi, regel og spesielle tilfeller i en oppgavetekst.", temaer: [1], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.2", tekst: "Løse et lite eksempel for hånd og oversette stegene til kode.", temaer: [2], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.3", tekst: "Bygge en funksjon i små steg, fra skjelett til ferdig løsning.", temaer: [3], kilder: ["Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.4", tekst: "Kjenne igjen de seks vanligste mønstrene og sette dem sammen.", temaer: [4], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.5", tekst: "Dele et problem i funksjoner og beskrive hva som går inn og ut.", temaer: [5], kilder: ["Øving 5", "Øving 6"], kunnskap: "maa" },
+    { kode: "12.6", tekst: "Velge datastruktur ut fra det dataene skal brukes til.", temaer: [6], kilder: ["Øving 7", "Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.7", tekst: "Finne grensetilfellene i en oppgave og håndtere dem.", temaer: [7], kilder: ["Øving 7", "Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.8", tekst: "Kontrollere og rette kode ved å lese den.", temaer: [8], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.9", tekst: "Finne frem i et datasett med flere nivåer.", temaer: [9], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.10", tekst: "Skrive funksjoner som slår opp, regner og teller, og bruke dem i nye funksjoner.", temaer: [10], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.11", tekst: "Endre et datasett slik at det fortsatt stemmer, og si fra med raise når det ikke går.", temaer: [11], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.12", tekst: "Samle verdier per nøkkel og finne den beste, også når flere er like.", temaer: [12], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.13", tekst: "Lese et datasett fra fil og sette funksjonene sammen til et program.", temaer: [13], kilder: ["Øving 7", "Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.14", tekst: "Bruke tiden på eksamen godt og få poeng også når du står fast.", temaer: [14], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "12.15", tekst: "Løse et helt oppgavesett om ett datasett.", temaer: [15], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
+  ],
 };
 
 export function laeringsmalForTema(lecKey: string, temaId: number): Laeringsmal[] {

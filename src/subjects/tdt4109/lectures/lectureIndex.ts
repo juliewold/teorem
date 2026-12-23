@@ -16,7 +16,7 @@ const TITLER = [
   "Algoritmer, rekursjon og funksjon som parameter",
   "Fra problem til program",
 ];
-const FERDIGE = new Set(["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11"]);
+const FERDIGE = new Set(["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12"]);
 
 export const COURSE_LECTURES: LectureInfo[] = TITLER.map((title, i) => {
   const key = `f${i + 1}`;

@@ -1,0 +1,50 @@
+import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { Kalltre } from "../shared/kall";
+import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { FILER, LES, PROGRAM } from "./eksempler";
+
+// Tema 12.13: fra fil til ferdig program.
+export function TemaProgram() {
+  return (
+    <div className="itgk-tema">
+      <p>Hittil har dataene stått i koden. I virkeligheten ligger de i en fil, og på eksamen er en av funksjonene ofte å lese den. Etterpå har du alle delene til et helt program.</p>
+
+      <h3>Les utlånene</h3>
+      <p><i>Skriv <code>les_utlaan(filnavn)</code>. Hver linje har navn, ting, fra og til, skilt med semikolon. Er tingen ikke levert, står det ingenting etter det siste semikolonet. Returner en liste på samme form som <code>utlaan</code>.</i></p>
+      <pre className="itgk-fil">{FILER.lesFil["utlaan.txt"]}</pre>
+      <p>Begynn med én linje, og se hva som må endres:</p>
+      <Tabell
+        kolonner={["Del av linjen", "Slik den er", "Slik den skal være"]}
+        rader={[
+          ["navn og ting", <code>"Omar"</code>, "uendret"],
+          ["fra", <code>"4"</code>, <><code>4</code>, altså <code>int</code></>],
+          ["til, når den er levert", <code>"5"</code>, <code>5</code>],
+          ["til, når den mangler", <code>""</code>, <code>None</code>],
+        ]}
+      />
+      <Kode kode={LES} />
+      <KodeMedUtskrift kode={PROGRAM.lesFil} filer={FILER.lesFil} kjent={[LES]} />
+      <p>«På samme form» betyr at typene også må stemme. Med <code>"3"</code> som tekst ville <code>kostnad</code> stoppet med TypeError, langt fra der feilen ble gjort.</p>
+
+      <h3>Sett alt sammen</h3>
+      <p>Programmet har tre deler: <b>les inn, regn ut, skriv ut</b>. Funksjonene i midten er dem du allerede har:</p>
+      <KodeMedUtskrift kode={PROGRAM.helt} filer={FILER.helt} />
+      <Kalltre kode={PROGRAM.helt} filer={FILER.helt} bareNavn tittel="Hovedprogrammet nederst kaller tre funksjoner. Bare den midterste regner." />
+
+      <h3>Samme program, data fra nettet</h3>
+      <p>La oss si at foreningen får et API i stedet for en fil. <code>svar.json()</code> gir lister og ordbøker på samme form, så bare det første leddet byttes ut:</p>
+      <KodeMedUtskrift kode={PROGRAM.fraNett} filer={FILER.fraNett} />
+      <p>Dette er gevinsten av å dele opp. <code>kostnad</code> og <code>sum_per_person</code> vet ikke om dataene kom fra en fil, fra nettet eller sto i koden.</p>
+      <VanligFeil>Å lese filen på nytt inne i hver funksjon. Les én gang, og send dataene videre som argument.</VanligFeil>
+      <Husk>Les inn. Regn ut. Skriv ut. Hold dem hver for seg.</Husk>
+
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.prov13} filer={FILER.prov13} />
+        <p>Her skal du slå opp på tingen, så resultatet er en ordbok og ikke en liste.</p>
+      </>}>
+        <p>Skriv <code>les_utstyr(filnavn)</code>, som gir en ordbok på samme form som <code>utstyr</code>. Filen ser slik ut:</p>
+        <pre className="itgk-fil">{FILER.prov13["utstyr.txt"]}</pre>
+      </ProvSelv>
+    </div>
+  );
+}
