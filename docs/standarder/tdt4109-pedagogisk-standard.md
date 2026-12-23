@@ -1,0 +1,59 @@
+# Pedagogisk standard for TDT4109
+
+Forelesningsmodulen lærer bort programmering i Python til studenter som aldri har programmert.
+Målet er at leseren kan følge og skrive kode for hånd, slik eksamen krever.
+Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
+
+## Slik bygges et tema
+
+Leseren skal kunne lære alt ved å lese. Ingen forklaring skal være skjult bak en knapp, bortsett fra svar på oppgaver.
+
+1. **Start med det minste eksempelet som virker**, gjerne én linje. Vis kode og utskrift før regelen formuleres.
+2. **Én ny idé per avsnitt.** Overskrift, én eller to setninger, kode med utskrift, og en kort forklaring av det leseren så.
+3. **Bruk bare det som er forklart.** Kombiner ideer først når hver av dem har stått alene.
+4. **Forklar hvorfor**, ikke bare hvilken syntaks som virker. En forenkling skal fortsatt være sann.
+5. **Vis vanlige feil** der de oppstår, med feilmeldingen Python gir.
+6. **Prøv selv** til slutt i temaet. Leseren svarer før svaret åpnes.
+
+Siste nummererte tema i hver forelesning samler stoffet i oppgaver på eksamensnivå.
+Oppsummeringen introduserer ikke noe nytt.
+
+## Statisk først
+
+| Leseren skal se | Bruk |
+| --- | --- |
+| Hva koden skriver ut | `KodeMedUtskrift` |
+| Hvordan variabler endrer seg | `Sporing`: kode, og en tabell med én rad per linje |
+| Hvordan et uttrykk regnes ut | `Utregning`: én operasjon per linje, med grunnen ved siden av |
+| Hva delene av en kodelinje betyr | `Deler` |
+| Hva et navn viser til | `Minnefigur` |
+| Hvordan en verdi skifter type | `Kjede` |
+| Flere korte uttrykk og svar | `Tabell` |
+
+Sporingstabellen er den samme som studenten tegner på eksamen. Derfor brukes den fra første gang en variabel dukker opp.
+
+Interaktive elementer brukes bare når leseren gjør noe selv: kontrollerer sin egen sporing (`Kodesporing`), sitt eget
+uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står etter forklaringen, aldri i stedet for den.
+
+## Uttrykk
+
+- **Kodevinduet er den eneste flaten med bakgrunn.** Det er mørkt i begge temaer og har linjenummer, syntaksfarger og utskrift.
+  Biblioteket og fargene er de samme som på programmeringssidene.
+- **Ingen kort, rammer eller fargede bokser.** Overskrifter, luft og tynne linjer skiller delene.
+- **Én lesebredde (46rem)** for tekst, kode, figurer, tabeller og bunnlinje.
+- **`Husk` og `VanligFeil`** er korte avsnitt med en smal strek. Bruk høyst ett av hver i et tema.
+- **Fargene betyr det samme i og utenfor kodevinduet:** tekst er grønn, tall og sannhetsverdier er oransje, feil er røde.
+  Typen står alltid med ord, fordi int og float har samme farge.
+
+## Koden kjøres, den skrives ikke av
+
+- Utskrift, verdier, typer og feil kommer fra tolken i `shared/python.ts`. Skriv aldri et svar for hånd når tolken kan regne det ut.
+- Programmene ligger i `eksempler.ts` i hver forelesning.
+- `tests/tdt4109-python.test.mjs` kjører programmene og uttrykkene i ekte Python og sammenligner.
+
+## Pensum og kilder
+
+- Emnet har ingen nummerert målliste. Målene i `laeringsmal.ts` er formulert ut fra emnematerialet, og hvert mål har kilde og tema.
+- Tidligere eksamener brukes til å finne oppgavetyper og fallgruver. Verdier, kode og formuleringer lages på nytt.
+- Kildemateriale kopieres ikke inn i repoet.
+- Stoff faglærer har tatt ut av pensum, merkes «Ikke pensum» og står i et sammenleggbart felt.
