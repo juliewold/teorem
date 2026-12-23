@@ -4,7 +4,7 @@ import { Runder } from "../shared/lokker";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
 
-// Tema 12.8: kontroller en løsning uten å kjøre den.
+// Tema 12.7: kontroller en løsning uten å kjøre den.
 export function TemaKontroll() {
   return (
     <div className="itgk-tema">

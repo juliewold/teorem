@@ -8,30 +8,30 @@ export function TemaDelOpp() {
   return (
     <div className="itgk-tema">
       <p>Oppgaver på eksamen er ofte beskrevet med noen setninger. Ta denne:</p>
-      <p><i>I et parkeringshus er den første timen gratis. Deretter koster hver påbegynte time 30 kroner, men aldri mer enn 200 kroner til sammen. Skriv ut en linje med skilt og pris for hver bil.</i></p>
+      <p><i>En budtjeneste tar 60 kroner for pakker på opptil 5 kilo. Hvert påbegynte kilo over det koster 12 kroner ekstra, men ingen pakke koster mer enn 150 kroner. Skriv ut en linje med navn og pris for hver pakke.</i></p>
       <p>Det går an å skrive alt etter hverandre:</p>
       <KodeMedUtskrift kode={PROGRAM.altIEtt} />
-      <p>Svaret er riktig, men de samme sju linjene med regning står to ganger. Endres prisen, må du huske å rette begge steder. Med ti biler blir det ti steder.</p>
+      <p>Svaret er riktig, men de samme sju linjene med regning står to ganger. Endres prisen, må du huske å rette begge steder. Med ti pakker blir det ti steder.</p>
 
       <h3>1. Finn delene</h3>
       <p>Se etter det som kan være sitt eget lille spørsmål. Skriv ned hva hver del får inn, og hva den gir tilbake:</p>
       <Tabell
         kolonner={["Funksjon", "Inn", "Ut"]}
         rader={[
-          [<code>startede_timer</code>, "minutter", "antall påbegynte timer"],
-          [<code>pris</code>, "minutter", "pris i kroner"],
-          [<code>kvittering</code>, "skilt og minutter", "ingenting, den skriver ut"],
+          [<code>startede_kilo</code>, "gram", "antall påbegynte kilo"],
+          [<code>pris</code>, "gram", "pris i kroner"],
+          [<code>kvittering</code>, "navn og gram", "ingenting, den skriver ut"],
         ]}
       />
       <p>Bare én av funksjonene skriver ut. De andre returnerer, slik at svarene kan brukes videre og testes.</p>
 
       <h3>2. Skriv den minste først</h3>
-      <Kode kode={PROGRAM.timer} />
+      <Kode kode={PROGRAM.kilo} />
       <p>Teksten i tre anførselstegn på linje 2 er en <b>dokstreng</b>. Den forklarer hva funksjonen gir tilbake, og den påvirker ikke kjøringen.</p>
 
       <h3>3. Bygg videre</h3>
       <Kode kode={PROGRAM.pris} />
-      <p>«Aldri mer enn 200» blir <code>min(…, 200)</code>. <code>min</code> velger den minste, og derfor kan svaret aldri bli større enn 200. Det er lett å bruke <code>max</code> i farten, så prøv med et stort tall.</p>
+      <p>«Ikke mer enn 150» blir <code>min(…, 150)</code>. <code>min</code> velger den minste, og derfor kan svaret aldri bli større enn 150. Det er lett å bruke <code>max</code> i farten, så prøv med et stort tall.</p>
       <Testtabell kode={PROGRAM.prisRiktig} tester={TESTER.pris} />
 
       <h3>4. Sett sammen</h3>
@@ -40,8 +40,8 @@ export function TemaDelOpp() {
       <Husk>Én funksjon, én oppgave. Klarer du ikke å beskrive den uten å si «og», er det kanskje to funksjoner.</Husk>
 
       <h3>Hva skal være en parameter?</h3>
-      <p>Alt som kan variere fra kall til kall, skal inn som parameter. Lag ikke <code>minutter = 45</code> inne i funksjonen, og spør ikke med <code>input</code> der, med mindre oppgaven ber om det. Da ville funksjonen bare virket for én situasjon.</p>
-      <VanligFeil>Når oppgaven sier «funksjonen tar inn minutter», kommer verdien fra kallet. Skriver du <code>minutter = 45</code> på første linje i funksjonen, overskriver du argumentet, og alle får samme svar.</VanligFeil>
+      <p>Alt som kan variere fra kall til kall, skal inn som parameter. Lag ikke <code>gram = 3200</code> inne i funksjonen, og spør ikke med <code>input</code> der, med mindre oppgaven ber om det. Da ville funksjonen bare virket for én situasjon.</p>
+      <VanligFeil>Når oppgaven sier «funksjonen tar inn vekten», kommer verdien fra kallet. Skriver du <code>gram = 3200</code> på første linje i funksjonen, overskriver du argumentet, og alle får samme svar.</VanligFeil>
 
       <ProvSelv svar={<>
         <Tabell

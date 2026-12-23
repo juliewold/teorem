@@ -53,6 +53,13 @@ export function OppsummeringF12() {
         ]}
       />
 
+      <h3>Git, objekter og KI</h3>
+      <ul>
+        <li><code>git add</code> velger hva som skal lagres, <code>git commit</code> lagrer på din egen maskin, og <code>git push</code> deler med andre.</li>
+        <li>En klasse er oppskriften, og et objekt er én ting laget etter den. <code>tekst.upper()</code> kaller en metode på et objekt.</li>
+        <li>Bruk bare kode fra KI som du kan forklare linje for linje og har testet selv.</li>
+      </ul>
+
       <h3>Er du klar for eksamen?</h3>
       <p>Du er klar når du kan gjøre dette uten hjelp:</p>
       <ul>
@@ -62,7 +69,7 @@ export function OppsummeringF12() {
         <li>Skrive en funksjon som endrer dataene, og som gir ValueError når det ikke går.</li>
         <li>Lese en fil inn i riktig form, med riktige typer.</li>
         <li>Finne feil i din egen kode med papir og blyant.</li>
-        <li>Løse oppgavesettet i tema 12.15 på 80 minutter.</li>
+        <li>Løse oppgavesettet i tema 12.14 på 80 minutter.</li>
       </ul>
     </div>
   );

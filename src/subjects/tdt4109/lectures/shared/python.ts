@@ -4,12 +4,13 @@
 //
 // Støtter tall, tekst, sannhetsverdier, lister, tupler, ordbøker, mengder, operatorer, tilordning, print, input, f-strenger,
 // if, løkker, egne funksjoner, unntak, filer og et utvalg ferdige funksjoner og metoder. Tekstmetodene, ordbøker med JSON,
-// NumPy og requests ligger i hver sin fil ved siden av. Alt annet gir en tydelig feil i stedet for et svar som kan være galt.
+// NumPy, requests og random ligger i hver sin fil ved siden av. Alt annet gir en tydelig feil i stedet for et svar som kan være galt.
 
 import { ARRAYATTRIBUTTER, arrayattributt, arrayelementer, arraylengde, arraymetode, ARRAYMETODER, arraytekst, endreArray, hentFraArray, npKall, regnArrays, settIArray, tilArray, utenNp, type Array_ } from "./python-array.ts";
 import { delmengde, fraJson, fraNokler, hashbar, krevHashbar, lagMengde, lagOrdbok, MENGDEMETODER, mengdemetode, ORDBOKMETODER, ordbokmetode, regnMengder, settNokkel, slaOppNokkel, slettNokkel, tilJson } from "./python-ordbok.ts";
 import { erAdresse, hent, svardel, SVARDELER, svarmetode, SVARMETODER, type Nettsvar } from "./python-nett.ts";
 import { tekstmetode, TEKSTMETODER } from "./python-tekst.ts";
+import { Tilfeldig } from "./python-tilfeldig.ts";
 
 export type TypeNavn = "int" | "float" | "str" | "bool" | "NoneType" | "list" | "tuple" | "range" | "dict" | "set" | "ndarray";
 export type Verdi =
@@ -36,7 +37,7 @@ export type Verdi =
   | { type: "unntak"; v: string; navn: FeilNavn }
   | { type: "tuple"; v: Verdi[] }
   | { type: "range"; v: [fra: number, til: number, steg: number] }
-  | { type: "enumerate"; v: Verdi[] };
+  | { type: "enumerate" | "map"; v: Verdi[] };
 /** Lister, ordbøker, mengder og arrays kan endres. Alle navn som viser til den samme, deler det samme objektet. */
 export type Liste = { type: "list"; v: Verdi[] };
 export type Ordbok = { type: "dict"; v: [Verdi, Verdi][] };
@@ -124,7 +125,7 @@ export function tekst(verdi: Verdi): string {
     case "list": return `[${verdi.v.map(repr).join(", ")}]`;
     case "tuple": return verdi.v.length === 1 ? `(${repr(verdi.v[0])},)` : `(${verdi.v.map(repr).join(", ")})`;
     case "range": return `range(${verdi.v[2] === 1 ? verdi.v.slice(0, 2).join(", ") : verdi.v.join(", ")})`;
-    case "enumerate": return "<enumerate object>";
+    case "enumerate": case "map": return `<${verdi.type} object>`;
     case "Response": return `<Response [${verdi.v.status}]>`;
     case "unntak": return verdi.v;
     // Python skriver også en minneadresse, som er ny hver gang programmet kjører.
@@ -162,14 +163,14 @@ function bilde(verdi: Verdi): Verdi {
 }
 
 export const liste = (v: Verdi[]): Liste => ({ type: "list", v });
-const ERSAMLING = new Set<Verdi["type"]>(["str", "list", "tuple", "range", "enumerate", "dict", "set", "dict_keys", "dict_values", "dict_items", "ndarray", "TextIOWrapper"]);
+const ERSAMLING = new Set<Verdi["type"]>(["str", "list", "tuple", "range", "enumerate", "map", "dict", "set", "dict_keys", "dict_values", "dict_items", "ndarray", "TextIOWrapper"]);
 const erSekvens = (v: Verdi): v is Extract<Verdi, { type: "list" | "tuple" }> => v.type === "list" || v.type === "tuple";
 
 /** Verdiene en løkke, list() eller sum() går gjennom. */
 export function elementer(verdi: Verdi): Verdi[] {
   switch (verdi.type) {
     case "str": return [...verdi.v].map(v => ({ type: "str", v }));
-    case "list": case "tuple": case "enumerate": case "dict_keys": case "dict_values": case "dict_items": return verdi.v;
+    case "list": case "tuple": case "enumerate": case "map": case "dict_keys": case "dict_values": case "dict_items": return verdi.v;
     case "dict": return verdi.v.map(([n]) => n);
     case "set": return ordnet(verdi);
     case "ndarray": return arrayelementer(verdi);
@@ -195,7 +196,7 @@ export const bool = (v: boolean): Verdi => ({ type: "bool", v });
 
 export const TYPE_TEKST: Record<Verdi["type"], string> = {
   int: "et heltall", float: "et flyttall", str: "tekst", bool: "en sannhetsverdi", type: "en type", NoneType: "None",
-  list: "en liste", tuple: "et tuppel", range: "en range", enumerate: "en enumerate", dict: "en ordbok", set: "en mengde", ndarray: "en array", dtype: "en datatype",
+  list: "en liste", tuple: "et tuppel", range: "en range", enumerate: "en enumerate", map: "en map", dict: "en ordbok", set: "en mengde", ndarray: "en array", dtype: "en datatype",
   dict_keys: "nøklene i en ordbok", dict_values: "verdiene i en ordbok", dict_items: "parene i en ordbok", slice: "et utdrag", TextIOWrapper: "en fil",
   Response: "et svar fra en tjener", function: "en funksjon", builtin_function_or_method: "en funksjon", unntak: "et unntak",
 };
@@ -203,7 +204,7 @@ export const INGEN: Verdi = { type: "NoneType", v: null };
 
 /** Det Python regner som sant i en betingelse. Bare 0, tom tekst, tomme samlinger, None og False er usant. */
 export const erSann = (v: Verdi): boolean =>
-  v.type === "NoneType" ? false : ["type", "enumerate", "dtype", "slice", "TextIOWrapper", "function", "builtin_function_or_method", "unntak"].includes(v.type) ? true : v.type === "Response" ? v.v.status < 400 : v.type === "str" ? v.v !== ""
+  v.type === "NoneType" ? false : ["type", "enumerate", "map", "dtype", "slice", "TextIOWrapper", "function", "builtin_function_or_method", "unntak"].includes(v.type) ? true : v.type === "Response" ? v.v.status < 400 : v.type === "str" ? v.v !== ""
     : v.type === "ndarray" ? arraySann(v) : erTall(v) ? somFloat(v) !== 0 : elementer(v).length > 0;
 
 function arraySann(a: Array_): boolean {
@@ -292,10 +293,10 @@ const NIVA: Record<BinOp, number> = {
   in: 1, "not in": 1, is: 1, "is not": 1, "==": 1, "!=": 1, "<": 1, "<=": 1, ">": 1, ">=": 1,
   "|": 2, "^": 3, "&": 4, "+": 5, "-": 5, "*": 6, "/": 6, "//": 6, "%": 6, "**": 8,
 };
-const FUNKSJONER = new Set(["int", "float", "str", "bool", "type", "round", "abs", "len", "min", "max", "ord", "chr", "range", "list", "tuple", "sum", "sorted", "enumerate", "dict", "set", "isinstance"]);
+const FUNKSJONER = new Set(["int", "float", "str", "bool", "type", "round", "abs", "len", "min", "max", "ord", "chr", "range", "list", "tuple", "sum", "sorted", "enumerate", "map", "dict", "set", "isinstance"]);
 const TYPER = new Set(["int", "float", "str", "bool", "list", "tuple", "range", "dict", "set"]);
 /** Moduler som skrives med punktum: math.sqrt, np.array. */
-const MODULER = new Set(["math", "np", "json", "copy", "requests"]);
+const MODULER = new Set(["math", "np", "json", "copy", "requests", "random"]);
 const LISTEMETODER = new Set(["append", "extend", "insert", "pop", "remove", "sort", "reverse", "index", "count", "copy", "clear"]);
 const RESERVERT = new Set(["and", "or", "not", "if", "elif", "else", "def", "return", "in", "is", "import", "from", "pass", "for", "while", "class", "break", "continue", "global", "del", "with", "as", "try", "except", "finally", "raise", "lambda"]);
 const METODER = new Set([...TEKSTMETODER, ...LISTEMETODER, ...ORDBOKMETODER, ...MENGDEMETODER, ...ARRAYMETODER, "read", "readline", "readlines", "write", "writelines", "close", ...SVARMETODER]);
@@ -1015,6 +1016,7 @@ function sekvensfunksjon(navn: string, args: Verdi[], valg: Map<string, Verdi>):
     if (n[2] === 0) throw new PythonFeil("ValueError", "range() arg 3 must not be zero", "Steget kan ikke være 0.");
     return { type: "range", v: n.length === 1 ? [0, n[0], 1] : [n[0], n[1], n[2] ?? 1] };
   }
+  if (navn === "map" && args.length === 2) return { type: "map", v: elementer(args[1]).map(v => kallVerdi(a, [v], [])) };
   if ((navn === "list" || navn === "tuple") && args.length === 0) return { type: navn, v: [] };
   if ((navn === "dict" || navn === "set") && args.length === 0) return navn === "dict" ? lagOrdbok([]) : lagMengde([]);
   if (args.length !== 1 && !(navn === "sum" && args.length === 2)) throw antallFeil(navn, args.length);
@@ -1032,7 +1034,7 @@ function sekvensfunksjon(navn: string, args: Verdi[], valg: Map<string, Verdi>):
 function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
   if (!FUNKSJONER.has(navn)) throw new PythonFeil("NameError", `name '${navn}' is not defined`, `Python kjenner ikke navnet ${navn}.`);
   const { args, valg } = navngitt(navn, alle, nokler, navn === "sorted" ? ["reverse", "key"] : navn === "min" || navn === "max" ? ["key"] : []);
-  if (["range", "list", "tuple", "sum", "sorted", "enumerate", "dict", "set"].includes(navn)) return sekvensfunksjon(navn, args, valg);
+  if (["range", "list", "tuple", "sum", "sorted", "enumerate", "map", "dict", "set"].includes(navn)) return sekvensfunksjon(navn, args, valg);
   if (navn === "min" || navn === "max") {
     if (args.length === 0) throw antallFeil(navn, 0);
     const verdier = args.length === 1 ? elementer(args[0]) : args;
@@ -1057,7 +1059,7 @@ function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
     case "bool": return bool(erSann(a));
     case "len":
       if (a.type === "ndarray") return int(BigInt(arraylengde(a)));
-      if (a.type !== "str" && a.type !== "enumerate" && ERSAMLING.has(a.type)) return int(BigInt(elementer(a).length));
+      if (a.type !== "str" && a.type !== "enumerate" && a.type !== "map" && ERSAMLING.has(a.type)) return int(BigInt(elementer(a).length));
       if (a.type !== "str") throw new PythonFeil("TypeError", `object of type '${a.type}' has no len()`, `len() teller tegn i en tekst, og ${TYPE_TEKST[a.type]} har ingen lengde.`);
       return int(BigInt(a.v.length));
     case "ord":
@@ -1364,6 +1366,7 @@ function kallGrunn({ navn, args }: Extract<Node, { slag: "kall" }>): string {
   if (navn === "json.loads") return "Leser JSON-tekst og lager Python-verdier.";
   if (navn === "sum") return "sum() legger sammen verdiene.";
   if (navn === "sorted") return "sorted() gir en ny, sortert liste.";
+  if (navn === "map") return "map() bruker funksjonen på hver verdi.";
   if (navn === "min") return "min() gir den minste verdien.";
   if (navn === "max") return "max() gir den største verdien.";
   if (navn === "math.sqrt") return "Kvadratroten er alltid float.";
@@ -1912,6 +1915,7 @@ class Kjorer {
   private readonly svar: string[];
   /** Der programmet er nå. Brukes når en funksjon kalles som verdi, for eksempel fra sorted(x, key=f). */
   private na: { ramme: Ramme; linje: number } = { ramme: this.globale, linje: 1 };
+  private readonly tilfeldig = new Tilfeldig();
   readonly filer: Map<string, string>;
   constructor(svar: string[], filer: Record<string, string>) {
     this.svar = [...svar];
@@ -2058,6 +2062,8 @@ class Kjorer {
       return { type: "str", v: svar };
     }
     const modul = this.alias.get(navn);
+    if (modul?.startsWith("random.")) return this.tilfeldig.kall(modul.slice(7), args);
+    if (navn.startsWith("random.") && this.moduler.has("random")) return this.tilfeldig.kall(navn.slice(7), args);
     if (modul) return modulkall(modul, args, nokler, ingenFiler);
     if (navn === "open") return this.apne(args.slice(0, args.length - nokler.length));
     if (navn === "requests.get") {
@@ -2085,7 +2091,7 @@ class Kjorer {
   }
 
   private importer({ modul, navn, som, linje }: Extract<Setning, { slag: "import" }>) {
-    const kjent = modul === "numpy" ? som === "np" : modul === "math" || modul === "json" || modul === "copy" || modul === "requests";
+    const kjent = modul === "numpy" ? som === "np" : modul === "math" || modul === "json" || modul === "copy" || modul === "requests" || modul === "random";
     if (!kjent) throw new Stopp({ navn: "Vises ikke", melding: modul, forklaring: `Modulen ${modul} er ikke tatt med her.`, linje });
     if (navn) navn.forEach(n => this.alias.set(n, `${modul}.${n}`)); else this.moduler.add(som ?? modul);
   }

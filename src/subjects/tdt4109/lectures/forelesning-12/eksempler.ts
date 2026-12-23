@@ -42,7 +42,7 @@ def rapport(linjer):
         else:
             print(navn, km[navn], "km")`;
 
-/** Datasettet i tema 12.9 til 12.14. */
+/** Datasettet i tema 12.8 til 12.13. */
 export const DATA = `utstyr = {
     "telt": {"antall": 2, "pris": 80},
     "kajakk": {"antall": 1, "pris": 200},
@@ -345,64 +345,8 @@ for navn in km:
 
 ${LINJER}
 rapport(linjer)`,
-  delvis: `${RAPPORT.split("\n\n").slice(0, 2).join("\n\n")}
-
-print(les("Ida;Varden;12"))
-print(km_per_person(["Ida;Varden;12", "Ida;Tinden;5"]))
-print(km_per_person([]))`,
 
   // 12.6
-  somListe: `medlemmer = [["Ida", 2019], ["Omar", 2022], ["Liv", 2020]]
-
-def finn_aar(medlemmer, navn):
-    for m in medlemmer:
-        if m[0] == navn:
-            return m[1]
-    return None
-
-print(finn_aar(medlemmer, "Liv"))`,
-  somOrdbok: `medlemmer = {"Ida": 2019, "Omar": 2022, "Liv": 2020}
-print(medlemmer.get("Liv"))`,
-  mangeFelt: `medlemmer = {
-    "Ida": {"aar": 2019, "turer": [12, 5]},
-    "Omar": {"aar": 2022, "turer": [7]},
-}
-print(medlemmer["Ida"]["turer"][0])
-for navn in medlemmer:
-    print(navn, sum(medlemmer[navn]["turer"]))`,
-  gjorOm: `${TURER}
-per_navn = {}
-for navn, km in turer:
-    if navn not in per_navn:
-        per_navn[navn] = []
-    per_navn[navn].append(km)
-print(per_navn)`,
-  ulike: `${TURER}
-navn = set()
-for tur in turer:
-    navn.add(tur[0])
-print(len(navn), sorted(navn))`,
-  array: `import numpy as np
-
-km = np.array([12, 7, 5, 9])
-print(km.mean(), km[km > 8])`,
-  prov6: `svar = {
-    "Ida": {"mat": "taco", "allergi": ["nøtter"]},
-    "Omar": {"mat": "suppe", "allergi": []},
-    "Liv": {"mat": "taco", "allergi": ["melk", "egg"]},
-}
-antall = {}
-for navn in svar:
-    mat = svar[navn]["mat"]
-    antall[mat] = antall.get(mat, 0) + 1
-allergier = set()
-for navn in svar:
-    for a in svar[navn]["allergi"]:
-        allergier.add(a)
-print(antall)
-print(sorted(allergier))`,
-
-  // 12.7
   snittNaiv: `def snitt_over(tall, grense):
     total = 0
     antall = 0
@@ -457,7 +401,7 @@ print(sorted(allergier))`,
     lengder.append(naa)
     return max(lengder)`,
 
-  // 12.8
+  // 12.7
   kontroll: `def vinner(poeng):
     best = None
     for navn in poeng:
@@ -505,7 +449,7 @@ print(fjern_korte(["på", "av", "tur"], 3))`,
 
 print(fjern_korte(["på", "av", "tur"], 3))`,
 
-  // 12.9
+  // 12.8
   data: `${DATA}
 print(utstyr["telt"])
 print(utstyr["telt"]["pris"])
@@ -516,7 +460,7 @@ print(utstyr[utlaan[1]["ting"]]["pris"])`,
 for laan in utlaan:
     print(laan["navn"], utstyr[laan["ting"]]["antall"])`,
 
-  // 12.10
+  // 12.9
   kostnad: `${KOSTNAD}
 
 ${DATA}
@@ -556,7 +500,7 @@ def ledig_utstyr(utstyr, utlaan):
 ${DATA}
 print(ledig_utstyr(utstyr, utlaan))`,
 
-  // 12.11
+  // 12.10
   laanUt: `${UTE}
 
 ${LEDIG}
@@ -598,7 +542,7 @@ sett_opp_pris(utstyr, 10)
 print(utstyr["telt"])
 print(utstyr["primus"]["pris"])`,
 
-  // 12.12
+  // 12.11
   summer: `${KOSTNAD}
 
 ${SUM}
@@ -646,7 +590,7 @@ ${DATA}
 print(mest_utlaant(utlaan))
 print(mest_utlaant([]))`,
 
-  // 12.13
+  // 12.12
   lesFil: `${LES}
 
 utlaan = les_utlaan("utlaan.txt")
@@ -671,16 +615,6 @@ utlaan = les_utlaan("utlaan.txt")
 skriv_rapport("rapport.txt", sum_per_person(utstyr, utlaan))
 with open("rapport.txt") as f:
     print(f.read())`,
-  fraNett: `import requests
-
-${KOSTNAD}
-
-${SUM}
-
-API = "https://utlaan.example/api"
-utstyr = requests.get(API + "/utstyr", timeout=5).json()
-utlaan = requests.get(API + "/utlaan", timeout=5).json()
-print(sum_per_person(utstyr, utlaan))`,
   prov13: `def les_utstyr(filnavn):
     utstyr = {}
     with open(filnavn) as f:
@@ -691,7 +625,7 @@ print(sum_per_person(utstyr, utlaan))`,
 
 print(les_utstyr("utstyr.txt"))`,
 
-  // 12.14
+  // 12.13
   antaAtVirker: `def beste_kunde(utstyr, utlaan):
     summer = sum_per_person(utstyr, utlaan)
     best = None
@@ -724,7 +658,35 @@ utlaan = [
 ]
 print(frie_dager(utlaan, "kajakk", 7))`,
 
-  // 12.15
+  // 12.16
+  brukObjekter: `navn = "ida"
+print(type(navn))
+print(navn.upper())
+tall = [3, 1, 2]
+tall.sort()
+print(type(tall), tall)`,
+
+  // 12.17
+  kiForslag: `def nest_storst(tall):
+    return sorted(tall)[-2]`,
+  kiEgen: `def nest_storst(tall):
+    ulike = sorted(set(tall))
+    if len(ulike) < 2:
+        return None
+    return ulike[-2]`,
+  kiOppgave: `def fjern_tomme(linjer):
+    for linje in linjer:
+        if linje == "":
+            linjer.remove(linje)
+    return linjer`,
+  kiRettet: `def fjern_tomme(linjer):
+    ut = []
+    for linje in linjer:
+        if linje != "":
+            ut.append(linje)
+    return ut`,
+
+  // 12.14
   settKall: `${Object.values(FASIT).join("\n\n")}
 
 ${SALER}
@@ -736,24 +698,18 @@ print(plasser_til(saler, "Eva"))`,
 };
 
 const UTLAAN_FIL = "Ida;telt;3;5\nOmar;kajakk;4;\nIda;kajakk;1;1\n";
-const JSON_UTSTYR = `{"telt": {"antall": 2, "pris": 80}, "kajakk": {"antall": 1, "pris": 200}}`;
-const JSON_UTLAAN = `[{"navn": "Ida", "ting": "telt", "fra": 3, "til": 5}, {"navn": "Omar", "ting": "kajakk", "fra": 4, "til": null}]`;
 
-export const TJENER: Record<string, string> = {
-  "https://utlaan.example/api/utstyr": `200 ${JSON_UTSTYR}`,
-  "https://utlaan.example/api/utlaan": `200 ${JSON_UTLAAN}`,
-};
-
-/** Filene hvert program kan lese, og svarene fra tjeneren. */
+/** Filene hvert program kan lese. */
 export const FILER: Record<string, Record<string, string>> = {
   lesFil: { "utlaan.txt": UTLAAN_FIL },
   helt: { "utlaan.txt": UTLAAN_FIL },
   prov13: { "utstyr.txt": "telt;2;80\nkajakk;1;200\n" },
-  fraNett: TJENER,
   sett: { "sal.txt": "-,Ida,-\nOmar,-,-\n" },
 };
 
 export const TESTER = {
+  nest: [["nest_storst([4, 9, 7])", "7"], ["nest_storst([9, 9, 7])", "7"], ["nest_storst([4])", "None"]],
+  tomme: [["fjern_tomme(['a', '', 'b'])", "['a', 'b']"], ["fjern_tomme(['a', '', '', 'b'])", "['a', 'b']"], ["fjern_tomme([])", "[]"]],
   dager: [["dager_over({'man': 12, 'ons': 19}, 14)", "['ons']"], ["dager_over({'man': 14}, 14)", "[]"], ["dager_over({'tir': None}, 14)", "[]"], ["dager_over({}, 14)", "[]"]],
   snitt: [["snitt_over([4, 8, 10], 5)", "9.0"], ["snitt_over([4, 5], 5)", "None"], ["snitt_over([], 5)", "None"]],
   storst: [["storst([3, 9, 2])", "9"], ["storst([-4, -2])", "-2"], ["storst([5])", "5"], ["storst([])", "None"]],
@@ -769,6 +725,15 @@ export const TESTER = {
   les_sal: [["len(les_sal('sal.txt'))", "2"], ["les_sal('sal.txt')[0]", "[None, 'Ida', None]"], ["les_sal('mangler.txt')", "[]"]],
 } as const;
 
+/** En egen klasse. Tolken har ikke klasser, så koden vises uten utskrift. Svaret på siden er kontrollert i Python. */
+export const KLASSE = `class Tur:
+    def __init__(self, navn, km):
+        self.navn = navn
+        self.km = km
+
+    def er_lang(self):
+        return self.km > 10`;
+
 /** Funksjonene hver løsning i oppgavesettet bygger på. */
 export const BYGGER_PAA: Partial<Record<keyof typeof FASIT, (keyof typeof FASIT)[]>> = {
   bestill: ["finn_plass"], avbestill: ["plasser_til"], fullest: ["ledige"],
@@ -779,6 +744,8 @@ export const settKode = (navn: keyof typeof FASIT) => [SALER, ...(BYGGER_PAA[nav
 
 /** Forslagene med testene, slik Testtabell kjører dem. */
 export const EKSTRA: string[] = [
+  ...[PROGRAM.kiForslag, PROGRAM.kiEgen].flatMap(kode => TESTER.nest.map(([kall]) => `${kode}\nprint(${kall})`)),
+  ...[PROGRAM.kiOppgave, PROGRAM.kiRettet].flatMap(kode => TESTER.tomme.map(([kall]) => `${kode}\nprint(${kall})`)),
   ...TESTER.dager.map(([kall]) => `${DAGER}\nprint(${kall})`),
   ...[PROGRAM.snittNaiv, PROGRAM.snittOver].flatMap(kode => TESTER.snitt.map(([kall]) => `${kode}\nprint(${kall})`)),
   ...[PROGRAM.storstNull, PROGRAM.storstRiktig].flatMap(kode => TESTER.storst.map(([kall]) => `${kode}\nprint(${kall})`)),

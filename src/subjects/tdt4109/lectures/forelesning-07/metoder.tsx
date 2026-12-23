@@ -1,8 +1,10 @@
-import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
+import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Metoder } from "../shared/samlinger";
 import { Utregning } from "../shared/utregning";
+import { Svar } from "../shared/verdier";
 import { METODER, PROGRAM } from "./eksempler";
 
 // Tema 7.3: en metode på en tekst gir en ny tekst.
@@ -42,6 +44,16 @@ export function TemaMetoder() {
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov3} />
       </ProvSelv>
+      <LectureFold title="Flere metoder på funksjonsarket" tag="Kan slå opp" ownTag>
+        <Tabell
+          kolonner={["Uttrykk", "Svar", "Hva den gjør"]}
+          rader={[
+            [<code>"hei".center(9, "*")</code>, <Svar uttrykk={'"hei".center(9, "*")'} />, "Fyller på begge sider til teksten er 9 tegn"],
+            [<code>{'"a\\nb".splitlines()'}</code>, <Svar uttrykk={'"a\\nb".splitlines()'} />, "Deler på linjeskift"],
+          ]}
+        />
+        <p><code>{'"{} er {} år".format(navn, alder)'}</code> er den gamle måten å skrive en f-streng på. Verdiene settes inn der krøllparentesene står, i samme rekkefølge.</p>
+      </LectureFold>
     </div>
   );
 }

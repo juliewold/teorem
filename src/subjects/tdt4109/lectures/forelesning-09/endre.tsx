@@ -37,6 +37,7 @@ export function TemaEndre() {
           ["fjerne og få verdien", <code>d.pop("a")</code>, "KeyError"],
           ["fjerne hvis den finnes", <code>d.pop("a", None)</code>, "None"],
           ["bare fjerne", <code>del d["a"]</code>, "KeyError"],
+          ["fjerne og få det paret som ble lagt til sist", <code>d.popitem()</code>, "KeyError hvis ordboken er tom"],
           ["tømme alt", <code>d.clear()</code>, "–"],
         ]}
       />

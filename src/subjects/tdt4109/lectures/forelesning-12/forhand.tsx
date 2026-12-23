@@ -1,6 +1,5 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
 
 // Tema 12.2: løs et lite eksempel for hånd og oversett stegene.
@@ -32,9 +31,7 @@ export function TemaForHand() {
           ["Ga fra meg svaret til slutt", <code>return svar</code>],
         ]}
       />
-      <KodeMedUtskrift kode={PROGRAM.ferdig} />
-      <p>Nå kan du sammenligne med papiret. Verdiene i løkken er de samme som i tabellen din:</p>
-      <Runder kode={PROGRAM.runder} linje={4} variabler={["dag", "kwh", "svar"]} utenKode />
+      <p>Under hverandre blir linjene til høyre en hel funksjon. I neste tema bygger vi den, ett steg om gangen.</p>
 
       <h3>Rekkefølgen i betingelsen</h3>
       <p>Sjekken for None må stå først. <code>and</code> ser ikke på høyre side når venstre side er usann:</p>

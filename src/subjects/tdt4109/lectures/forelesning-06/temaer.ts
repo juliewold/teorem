@@ -10,6 +10,7 @@ import { TemaMetoder } from "./metoder";
 import { OppsummeringF6 } from "./oppsummering";
 import { TemaSammeListe } from "./sammeliste";
 import { TemaSlicing } from "./slicing";
+import { TemaTilfeldig } from "./tilfeldig";
 import { TemaTupler } from "./tupler";
 
 // Temaene i forelesning 6. ID-en er adressen (…/f6/1) og brukes i fremdriften, så den endres ikke.
@@ -24,6 +25,7 @@ export const TEMAER_F6: Tema[] = [
   { id: 8, label: "6.8", title: "Fjern verdier uten å hoppe over noen", C: TemaFjern },
   { id: 9, label: "6.9", title: "Tupler", C: TemaTupler },
   { id: 10, label: "6.10", title: "Lister i lister", C: TemaListerILister },
-  { id: 11, label: "6.11", title: "Oppgaver på eksamensnivå", C: TemaEksamen },
+  { id: 13, label: "6.11", title: "Trekk tilfeldig fra en liste", C: TemaTilfeldig },
+  { id: 11, label: "6.12", title: "Oppgaver på eksamensnivå", C: TemaEksamen },
   { id: 12, label: "", title: "Oppsummering", C: OppsummeringF6 },
 ];

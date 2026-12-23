@@ -15,7 +15,8 @@ Leseren skal kunne lære alt ved å lese. Ingen forklaring skal være skjult bak
 5. **Vis vanlige feil** der de oppstår, med feilmeldingen Python gir.
 6. **Prøv selv** til slutt i temaet. Leseren svarer før svaret åpnes.
 
-Siste nummererte tema i hver forelesning samler stoffet i oppgaver på eksamensnivå.
+Siste nummererte tema i hver forelesning samler stoffet i oppgaver på eksamensnivå. I forelesning 12 kommer pensum
+utenom programmeringsoppgavene (Git, klasser og KI) etter oppgavesettet.
 Oppsummeringen introduserer ikke noe nytt.
 
 ## Statisk først
@@ -54,6 +55,8 @@ Oppsummeringen introduserer ikke noe nytt.
 | Hvordan binærsøk krymper området | `Halvering` |
 | Hvordan en liste blir sortert | `Listerader`: listen etter hvert bytte |
 | Hva delene av en oppgavetekst blir til i koden | `Oppgavetekst` |
+| Stegene i en algoritme | Pseudokode i `itgk-fil`, og `Flytskjema` |
+| Hvor en endring er i Git, og hva en gren er | `Gitvei` og `Grener` |
 | En kjøring av kode som allerede står på siden | `KodeMedUtskrift` med `kjent`, så koden ikke gjentas |
 | Flere korte uttrykk og svar | `Tabell` |
 
@@ -79,6 +82,7 @@ uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står 
 - Navn på innebygde funksjoner, som `ord` og `sum`, brukes aldri som variabelnavn.
 - `tests/tdt4109-python.test.mjs` kjører programmene og uttrykkene i ekte Python og sammenligner.
   Eksempler med NumPy sammenlignes bare når Python har NumPy. Velg en slik med `TDT4109_PYTHON=/sti/til/python3`.
+- Tilfeldige tall trekkes likt som i Python. Programmer med `random` starter med `random.seed`, så leseren får samme svar.
 - Filer som programmene leser, ligger i `FILER` i `eksempler.ts`.
 
 ## Pensum og kilder

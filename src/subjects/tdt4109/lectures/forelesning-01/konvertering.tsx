@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { KodeMedUtskrift } from "../shared/kode";
 import { Husk, KunnskapsTag, ProvSelv, Tabell } from "../shared/innhold";
 import { Sporing } from "../shared/kodesporing";
@@ -67,6 +68,15 @@ export function TemaKonvertering() {
       <ProvSelv svar={<Utregning uttrykk={'str(int(5.7)) + "0"'} />}>
         <p>Finn verdien og typen til <code>str(int(5.7)) + "0"</code>.</p>
       </ProvSelv>
+      <LectureFold title="Hvorfor blir 0.1 + 0.2 ikke nøyaktig 0.3?" tag="Pensum, men ikke eksamen" ownTag>
+        <Utregning uttrykk="0.1 + 0.2" />
+        <p>Datamaskinen lagrer tall med sifrene 0 og 1. I titallsystemet kan ikke en tredel skrives med et bestemt antall sifre, for 0,333… tar aldri slutt. I totallsystemet gjelder det samme for en tidel. Python lagrer derfor det nærmeste tallet som får plass, og den lille forskjellen kalles <b>avrundingsfeil</b>.</p>
+        <p>Den er så liten at du sjelden merker den. Men spør ikke om to desimaltall er helt like. Spør heller om forskjellen er mindre enn for eksempel 0.0001.</p>
+        <p>Plassen er begrenset i begge ender. Et desimaltall som blir for stort, gir <code>inf</code>, som står for uendelig. Det kalles <b>overflyt</b>. Et tall som kommer for nær null, blir til 0.0. Det kalles <b>underflyt</b>. Heltall i Python har ikke denne grensen.</p>
+        <Tabell kolonner={["Uttrykk", "Svar", "Kalles"]} rader={[
+          rad("1e308 * 10", "Overflyt"), rad("1e-320 / 1e10", "Underflyt"), rad("10 ** 20", "Heltall blir så store de må være"),
+        ]} />
+      </LectureFold>
     </div>
   );
 }

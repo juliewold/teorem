@@ -59,12 +59,12 @@ export function TemaEksamen() {
       </ProvSelv>
 
       <h3>Oppgave 6: Nøstet ordbok</h3>
-      <p>Parkeringshusene i en by ligger i en ordbok på denne formen:</p>
-      <Kode kode={'hus = {\n    "Nord": {"plasser": 50, "opptatt": 48, "åpent": True},\n    "Sør": {"plasser": 30, "opptatt": 10, "åpent": True},\n}'} />
-      <p>Skriv <code>ledige(hus, minst)</code>, som gir en liste med navnene på de åpne husene som har minst så mange ledige plasser.</p>
+      <p>En turforening har hyttene sine i en ordbok på denne formen:</p>
+      <Kode kode={'hytter = {\n    "Fossbu": {"senger": 28, "opptatt": 26, "åpen": True},\n    "Tindhaug": {"senger": 12, "opptatt": 4, "åpen": True},\n}'} />
+      <p>Skriv <code>ledige(hytter, minst)</code>, som gir en liste med navnene på de åpne hyttene som har minst så mange ledige senger.</p>
       <ProvSelv svar={<>
-        <Kode kode={PROGRAM.parkering} />
-        <Testtabell kode={PROGRAM.parkering} tester={TESTER.ledige} />
+        <Kode kode={PROGRAM.hytter} />
+        <Testtabell kode={PROGRAM.hytter} tester={TESTER.ledige} />
         <p><code>info</code> er den indre ordboken, så i løkken trengs bare ett oppslag for hvert tall.</p>
       </>}>
         <p>Hva er nøkkelen, og hva er verdien, i den ytre ordboken?</p>

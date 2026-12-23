@@ -260,6 +260,9 @@ tall = []
 for bit in linje.split(","):
     tall.append(int(bit))
 print(tall, sum(tall))`,
+  mapTall: `skjerm = "60x120"
+bredde, hoyde = map(int, skjerm.split("x"))
+print(bredde * hoyde)`,
   linjer: `data = "Ada;21\\nBo;34"
 for linje in data.split("\\n"):
     navn, alder = linje.split(";")

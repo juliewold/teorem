@@ -30,6 +30,7 @@ export function OversiktF5() {
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
           <p><KunnskapsTag type="maa" /> Lokale og globale variabler, flere returverdier, standardverdier, <code>return</code> på riktig sted og å bruke én funksjon i en annen.</p>
           <p><KunnskapsTag type="slaa" /> Hvilke parametre de ferdige funksjonene har, for eksempel <code>reverse</code> i <code>sorted</code>.</p>
+          <p><KunnskapsTag type="grunn" /> Hva en debugger gjør. Den er pensum som arbeidsverktøy, men spørres ikke om på eksamen.</p>
           <p>Å sende en funksjon inn som argument, og funksjoner som kaller seg selv, kommer i forelesning 11. Hva som skjer når argumentet er en liste, kommer i forelesning 6.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">

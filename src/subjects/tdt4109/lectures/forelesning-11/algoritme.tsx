@@ -1,5 +1,6 @@
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { Flytskjema } from "../shared/flyt";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
 
@@ -16,6 +17,30 @@ export function TemaAlgoritme() {
       <p>Dette er en <b>algoritme</b>: en oppskrift med tydelige steg som alltid blir ferdig med et svar. Den er skrevet på norsk. Når stegene er klare, er koden nesten en oversettelse:</p>
       <KodeMedUtskrift kode={PROGRAM.veksle} />
       <p>Steg 1 og 3 ble til <code>for</code>, og «så lenge» ble til <code>while</code>. Skriv gjerne stegene med ord først, også på eksamen. Da løser du problemet og skriver Python i to omganger, ikke samtidig.</p>
+
+      <h3>To måter å skrive en algoritme på</h3>
+      <p>Her er en annen algoritme, som finner det største tallet i en liste. <b>Pseudokode</b> er stegene skrevet nesten som kode, men med vanlige ord. Det finnes ingen faste regler, og Python kan ikke kjøre den. Innrykkene betyr det samme som før:</p>
+      <pre className="itgk-fil">{`sett størst til det første tallet
+for hvert tall t i listen:
+    hvis t er større enn størst:
+        sett størst til t
+returner størst`}</pre>
+      <p>Et <b>flytskjema</b> viser de samme stegene som en tegning. Følg pilene fra start:</p>
+      <Flytskjema
+        bredde={420} hoyde={424} tittel="Rektangler er steg, og romber er spørsmål med ja eller nei. Start og slutt er avrundet."
+        bokser={[
+          { x: 110, y: 22, tekst: "Start", form: "ende" }, { x: 110, y: 88, tekst: "størst = første tall", form: "steg" },
+          { x: 110, y: 170, tekst: "Flere tall igjen?", form: "valg" }, { x: 330, y: 170, tekst: "Returner størst", form: "ende" },
+          { x: 110, y: 252, tekst: "t = neste tall", form: "steg" }, { x: 110, y: 334, tekst: "t > størst?", form: "valg" },
+          { x: 330, y: 334, tekst: "størst = t", form: "steg" },
+        ]}
+        piler={[
+          [[110, 41], [110, 69]], [[110, 107], [110, 136]], [[202, 170], [246, 170]], [[110, 204], [110, 233]], [[110, 271], [110, 300]],
+          [[202, 334], [246, 334]], [[330, 353], [330, 404], [6, 404], [6, 170], [18, 170]], [[110, 368], [110, 404]],
+        ]}
+        ord={[{ x: 224, y: 158, tekst: "nei" }, { x: 128, y: 218, tekst: "ja" }, { x: 224, y: 322, tekst: "ja" }, { x: 132, y: 382, tekst: "nei" }]}
+      />
+      <p>Pilen som går tilbake til et spørsmål lenger opp, er en løkke. Et spørsmål uten vei tilbake er en <code>if</code>. Flytskjemaer blir fort store, så de passer best når det er veivalgene du vil vise.</p>
 
       <h3>Riktig for alle inndata?</h3>
       <p>En algoritme er først riktig når den virker for <i>alt</i> den kan få inn. I et land med myntene 4, 3 og 1 skal du veksle 6 kroner:</p>

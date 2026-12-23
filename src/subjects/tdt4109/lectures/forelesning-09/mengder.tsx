@@ -26,6 +26,11 @@ export function TemaMengder() {
       <KodeMedUtskrift kode={PROGRAM.fjern} />
       <p>Alle fire endrer mengden og gir <code>None</code>, som <code>append</code> på en liste.</p>
 
+      <h3>Samle til du har nok</h3>
+      <p>I forelesning 6 trakk du ulike tall med en liste og <code>not in</code>. Med en mengde trenger du ikke sjekken. Trekkes et tall om igjen, vokser ikke mengden, og løkken tar en runde til:</p>
+      <KodeMedUtskrift kode={PROGRAM.trekk} />
+      <p>Både 3 og 5 ble trukket to ganger, så det tok fem runder å få tre ulike. Derfor kan du ikke bruke <code>for i in range(3)</code>. Be aldri om flere tall enn det finnes, for da stopper løkken ikke.</p>
+
       <h3>Den tomme mengden</h3>
       <p><code>{"{}"}</code> er allerede tatt av ordbøker. En tom mengde skrives <code>set()</code>:</p>
       <KodeMedUtskrift kode={PROGRAM.tom} />

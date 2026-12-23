@@ -29,7 +29,8 @@ export function OversiktF1() {
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
           <p><KunnskapsTag type="maa" /> Stoffet testes direkte på eksamen, og du må kunne bruke det uten hjelp.</p>
           <p><KunnskapsTag type="slaa" /> Du må vite at det finnes. Detaljene står i funksjonsarket eller Python-dokumentasjonen.</p>
-          <p><KunnskapsTag type="utenfor" /> Faglærer har tatt ut avrundingsfeil i flyttall, minneadresser, og <code>//</code> og <code>%</code> med negative tall.</p>
+          <p><KunnskapsTag type="grunn" /> Avrundingsfeil, overflyt og underflyt er pensum, men faglærer har sagt at det ikke kommer på eksamen. En kort forklaring står nederst i tema 1.7.</p>
+          <p><KunnskapsTag type="utenfor" /> Faglærer har tatt ut minneadresser, og <code>//</code> og <code>%</code> med negative tall.</p>
           <p>Å hente ut enkelttegn fra tekst kommer i forelesning 7. <code>input()</code> og f-strenger kommer i forelesning 2, og alle sammenligningsoperatorene i forelesning 3.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
