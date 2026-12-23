@@ -3,7 +3,7 @@ import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Ordbokfigur } from "../shared/ordboker";
 import { DATA, PROGRAM } from "./eksempler";
 
-// Tema 12.9: forstå et felles datasett.
+// Tema 12.8: forstå et felles datasett.
 export function TemaDatasett() {
   return (
     <div className="itgk-tema">

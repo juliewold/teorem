@@ -3,7 +3,7 @@ import { Kalltre } from "../shared/kall";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { FILER, LES, PROGRAM } from "./eksempler";
 
-// Tema 12.13: fra fil til ferdig program.
+// Tema 12.12: fra fil til ferdig program.
 export function TemaProgram() {
   return (
     <div className="itgk-tema">
@@ -31,10 +31,12 @@ export function TemaProgram() {
       <KodeMedUtskrift kode={PROGRAM.helt} filer={FILER.helt} />
       <Kalltre kode={PROGRAM.helt} filer={FILER.helt} bareNavn tittel="Hovedprogrammet nederst kaller tre funksjoner. Bare den midterste regner." />
 
-      <h3>Samme program, data fra nettet</h3>
-      <p>La oss si at foreningen får et API i stedet for en fil. <code>svar.json()</code> gir lister og ordbøker på samme form, så bare det første leddet byttes ut:</p>
-      <KodeMedUtskrift kode={PROGRAM.fraNett} filer={FILER.fraNett} />
-      <p>Dette er gevinsten av å dele opp. <code>kostnad</code> og <code>sum_per_person</code> vet ikke om dataene kom fra en fil, fra nettet eller sto i koden.</p>
+      <p>Dette er gevinsten av å dele opp. <code>kostnad</code> og <code>sum_per_person</code> vet ikke om dataene kom fra en fil, fra nettet eller sto i koden. Får foreningen et API en dag, er det bare innlesingen som må byttes ut.</p>
+
+      <h3>Når programmet blir langt</h3>
+      <p>Et prosjekt på noen hundre linjer er lettere å finne frem i når det er delt i flere filer. En fil med dine egne funksjoner importeres akkurat som <code>math</code>. Ligger <code>kostnad</code> i filen <code>priser.py</code>, skriver du dette i hovedprogrammet:</p>
+      <Kode kode={"from priser import kostnad\n\nprint(kostnad(utstyr, utlaan[0]))"} />
+      <p>Filene må ligge i samme mappe. Import kjører hele filen, så la <code>priser.py</code> bare inneholde funksjoner, og ingen utskrift.</p>
       <VanligFeil>Å lese filen på nytt inne i hver funksjon. Les én gang, og send dataene videre som argument.</VanligFeil>
       <Husk>Les inn. Regn ut. Skriv ut. Hold dem hver for seg.</Husk>
 

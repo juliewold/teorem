@@ -3,7 +3,7 @@ import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { DATA, KOSTNAD, LEDIG, PROGRAM, UTE } from "./eksempler";
 
-// Tema 12.10: funksjoner som slår opp, regner og teller.
+// Tema 12.9: funksjoner som slår opp, regner og teller.
 export function TemaRegn() {
   return (
     <div className="itgk-tema">

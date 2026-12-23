@@ -2,7 +2,7 @@ import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { DATA, KOSTNAD, LAAN_UT, LEDIG, LEVER, PROGRAM, UTE } from "./eksempler";
 
-// Tema 12.11: funksjoner som endrer dataene.
+// Tema 12.10: funksjoner som endrer dataene.
 export function TemaEndre() {
   return (
     <div className="itgk-tema">

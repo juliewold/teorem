@@ -31,17 +31,7 @@ export function TemaDel() {
       <p>Skriv ned et eksempel på hva hver funksjon får inn og gir ut. Passer utdata fra den ene som inndata til den neste, vil delene virke sammen.</p>
       <KodeMedUtskrift kode={PROGRAM.rapport} />
 
-      <h3>Kontroller delene hver for seg</h3>
-      <p>Nå kan du prøve de minste funksjonene uten resten:</p>
-      <KodeMedUtskrift kode={PROGRAM.delvis} />
-
-      <h3>Når skal noe bli en egen funksjon?</h3>
-      <ul>
-        <li>Når den samme koden trengs to steder.</li>
-        <li>Når du kan gi den et godt navn, som <code>er_ledig</code>.</li>
-        <li>Når koden er tre nivåer inn, og du mister oversikten.</li>
-      </ul>
-      <p>På eksamen er oppdelingen ofte gjort for deg, med én oppgave per funksjon. Da er jobben å se hvilke av de tidligere funksjonene du kan bruke.</p>
+      <p>Prøv de minste funksjonene alene først, slik du gjorde i forelesning 5. Da vet du hvor feilen er når noe går galt. På eksamen er oppdelingen ofte gjort for deg, med én oppgave per funksjon. Jobben er å se hvilke av de tidligere funksjonene du kan bruke.</p>
       <VanligFeil>En hjelpefunksjon som bruker variabler fra utsiden i stedet for parametre. Alt den trenger, skal inn i parentesen.</VanligFeil>
       <Husk>Skriv den øverste først, og lat som om resten finnes.</Husk>
 

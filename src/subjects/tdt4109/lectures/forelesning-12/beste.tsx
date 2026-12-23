@@ -3,7 +3,7 @@ import { Kalltre } from "../shared/kall";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { BESTE, DATA, KOSTNAD, PROGRAM, SUM } from "./eksempler";
 
-// Tema 12.12: samle per person og finn den beste.
+// Tema 12.11: samle per person og finn den beste.
 export function TemaBeste() {
   return (
     <div className="itgk-tema">

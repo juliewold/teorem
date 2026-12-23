@@ -3,7 +3,7 @@ import { Kode } from "../shared/kode";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
 
-// Tema 12.7: grensetilfeller.
+// Tema 12.6: grensetilfeller.
 export function TemaGrenser() {
   return (
     <div className="itgk-tema">

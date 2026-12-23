@@ -1,5 +1,6 @@
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { KodeMedUtskrift } from "../shared/kode";
+import { Runder } from "../shared/lokker";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
 
@@ -24,6 +25,8 @@ export function TemaSteg() {
 
       <h3>4. Det spesielle</h3>
       <KodeMedUtskrift kode={PROGRAM.ferdig} />
+      <p>Sammenlign med tabellen du laget for hånd. Radene er de samme:</p>
+      <Runder kode={PROGRAM.runder} linje={4} variabler={["dag", "kwh", "svar"]} utenKode />
       <p>Til slutt prøver vi tilfellene som ikke var med i eksemplet:</p>
       <Testtabell kode={PROGRAM.ferdig.split("\n\n")[0]} tester={TESTER.dager} />
       <p>Den tomme ordboken krever ingen egen linje. Løkken får null runder, og <code>[]</code> er riktig svar.</p>

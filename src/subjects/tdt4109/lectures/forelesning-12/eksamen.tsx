@@ -17,7 +17,7 @@ function Losning({ navn, filer, children }: { navn: keyof typeof FASIT; filer?: 
   );
 }
 
-// Tema 12.15: et helt oppgavesett på eksamensnivå.
+// Tema 12.14: et helt oppgavesett på eksamensnivå.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
@@ -86,12 +86,12 @@ export function TemaEksamen() {
       <Tabell
         kolonner={["Gikk dette galt?", "Gå tilbake til"]}
         rader={[
-          ["Fant ikke veien inn i dataene", "tema 12.9, og forelesning 9"],
+          ["Fant ikke veien inn i dataene", "tema 12.8, og forelesning 9"],
           ["Løkkene ble feil", "tema 12.4, og forelesning 4 og 8"],
           ["Visste ikke hvordan du skulle begynne", "tema 12.1 til 12.3"],
-          ["Riktig idé, men feil i grensetilfeller", "tema 12.7 og 12.8"],
-          ["Endringen ble ikke synlig utenfor funksjonen", "tema 12.11, og forelesning 6"],
-          ["Lesing av filen", "tema 12.13, og forelesning 10"],
+          ["Riktig idé, men feil i grensetilfeller", "tema 12.6 og 12.7"],
+          ["Endringen ble ikke synlig utenfor funksjonen", "tema 12.10, og forelesning 6"],
+          ["Lesing av filen", "tema 12.12, og forelesning 10"],
         ]}
       />
       <Husk>Løs settet en gang til om noen dager, uten å se. Det er da du merker hva du faktisk kan.</Husk>
