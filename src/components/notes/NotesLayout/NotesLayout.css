@@ -4,6 +4,10 @@
 .notes-outline-toggle,.notes-outline-mobile-toggle { display: flex; align-items: center; gap: var(--space-10); padding: var(--space-8); border: 0; border-radius: var(--radius-8); background: transparent; color: var(--app-muted); font: inherit; font-size: var(--text-13); cursor: pointer; }
 .notes-outline-toggle:hover,.notes-outline-mobile-toggle:hover { background: var(--app-soft); color: var(--app-accent); }
 .notes-workspace-collapsed .notes-outline-desktop { padding-inline: var(--space-6); }
+.notes-outline-switch { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin: var(--space-8) 0 0; padding: var(--space-4); border-radius: var(--radius-10); background: var(--app-soft); }
+.notes-outline-switch a { padding: var(--space-8) var(--space-4); border-radius: var(--radius-8); color: var(--app-muted); font-size: var(--text-13); text-align: center; text-decoration: none; }
+.notes-outline-switch a:hover { color: var(--app-accent); }
+.notes-outline-switch a[aria-current] { background: var(--app-surface); color: var(--app-accent); font-weight: 600; }
 .notes-outline-header { padding: var(--space-16) var(--space-10) var(--space-12); }
 .notes-outline-header span { color: var(--app-accent); font-size: var(--text-12); font-weight: 700; }
 .notes-outline-header h2 { margin: var(--space-6) 0 0; font-size: var(--text-15); line-height: 1.4; overflow-wrap: anywhere; }

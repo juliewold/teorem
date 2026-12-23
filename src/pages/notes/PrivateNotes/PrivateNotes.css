@@ -35,4 +35,13 @@
   background: var(--app-surface);
   font-size: var(--text-14);
 }
-.private-note-page .private-note-topbar { justify-content: flex-end; }
+.private-note-page .private-note-topbar { justify-content: space-between; }
+.private-note-topbar nav {
+  display: flex;
+  gap: var(--space-6);
+}
+/* The name of a subject is never cut off. */
+.private-notes-subjects .folder-card-name {
+  overflow: visible;
+  white-space: normal;
+}

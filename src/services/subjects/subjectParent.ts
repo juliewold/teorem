@@ -17,6 +17,7 @@ export function subjectParent(subjectId: string, rest: string, search: string): 
 
   switch (section) {
     case "notater": if (item) return parent("/notater", "Notater"); break;
+    case "mine-notater": if (item) return parent("/mine-notater", "Mine notater"); break;
     case "pdfs": if (item) return parent("/pdfs", "Forelesningsnotater"); break;
     case "flashcards": if (item) return parent("/flashcards", "Flashcards"); break;
     case "tema":

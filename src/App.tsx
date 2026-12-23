@@ -106,6 +106,9 @@ const ProgrammingTopicPage = lazy(() =>
 );
 
 // Private notater finnes bare for administratoren, så studentene laster dem aldri.
+const PrivateNotesLayout = lazy(() =>
+  import("./pages/notes/PrivateNotes/PrivateNotesLayout").then(module => ({ default: module.PrivateNotesLayout }))
+);
 const PrivateNotesPage = lazy(() =>
   import("./pages/notes/PrivateNotes/PrivateNotesPage").then(module => ({ default: module.PrivateNotesPage }))
 );
@@ -133,9 +136,13 @@ function App() {
       <SubjectNavigation />
       <div className="app-page">
       <Routes>
-        <Route path="/mine-notater" element={<AdminRoute><PageSuspense><PrivateNotesPage /></PageSuspense></AdminRoute>} />
-        <Route path="/mine-notater/mappe/:folderId" element={<AdminRoute><PageSuspense><PrivateNotesPage /></PageSuspense></AdminRoute>} />
-        <Route path="/mine-notater/:noteId" element={<AdminRoute><PageSuspense><PrivateNotePage /></PageSuspense></AdminRoute>} />
+        <Route element={<AdminRoute><PageSuspense><PrivateNotesLayout /></PageSuspense></AdminRoute>}>
+          {["/mine-notater", "/fag/:subjectId/mine-notater"].map(path => <Route key={path} path={path}>
+            <Route index element={<PrivateNotesPage />} />
+            <Route path="mappe/:folderId" element={<PrivateNotesPage />} />
+            <Route path=":noteId" element={<PrivateNotePage />} />
+          </Route>)}
+        </Route>
         <Route path="/admin/fag/:subjectId" element={<AdminRoute><AdminSubjectFeaturesPage /></AdminRoute>} />
         <Route path="/admin/fag" element={<AdminRoute><AdminSubjectsPage /></AdminRoute>} />
         <Route
