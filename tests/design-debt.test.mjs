@@ -6,14 +6,14 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 812,
-  nonStandardBreakpoints: 102,
-  importantRules: 45,
+  hexColours: 801,
+  nonStandardBreakpoints: 97,
+  importantRules: 44,
   textSizesOutsideScale: 78,
-  spacesOutsideScale: 170,
+  spacesOutsideScale: 169,
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
-  ownCardFrames: 5,
+  ownCardFrames: 4,
   uncheckedFiles: 121,
   pageStylesUsedElsewhere: 0,
   componentsImportingPages: 0,

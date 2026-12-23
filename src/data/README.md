@@ -7,7 +7,7 @@ Denne mappen inneholder data som flere fag eller generelle komponenter bruker. F
 | `programming/` | Programmeringsreferanse for Java, JavaScript, Python og TypeScript | `pages/programming` |
 | `concepts/` | Typer for begreper i notater og begrepsoppslag | `components/concepts`, `components/notes` |
 | `note-simulations/` | Registeret over interaktive komponenter som notater kan bygge inn | `components/notes/NoteEditor` |
-| `exampleGraphs.ts` | Eksempelgrafene i forelesning 8 og 10. Figurer og animasjoner tegner fra samme data | `components/animations`, `subjects/tdt4120/lessons` |
+| `exampleGraphs.ts` | Eksempelgrafene i forelesning 8 og 10. Figurene tegner fra samme data | `subjects/tdt4120/lessons` |
 
 ## Hvor andre ting hører hjemme
 
