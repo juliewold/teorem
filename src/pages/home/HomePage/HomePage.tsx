@@ -1,177 +1,103 @@
-import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import "./HomePage.css";
-import { homeDescription } from "../../../seo/pages";
-import "../../../components/animations/animations.css";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Eye, Layers, PencilLine } from "lucide-react";
-import { tdt4120Curriculum } from "../../../subjects/tdt4120/curriculum";
-import { kongruensQuestions } from "../../../subjects/tma4412/practice/kongruens";
-import { BfsView, DijkstraView } from "../../../components/animations/GraphViews";
-import { traceDijkstra } from "../../../components/animations/dijkstra";
-import { InsertionSortView } from "../../../components/animations/InsertionSortView";
-import { StablePreviewSize } from "../../../components/animations/StablePreviewSize";
-import { traceInsertionSort } from "../../../components/animations/insertionSort";
+import { ArrowRight } from "lucide-react";
+import { bfsFrames } from "../../../components/animations/bfs";
+import { BfsView } from "../../../components/animations/BfsView";
+import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
+import { Button } from "../../../components/ui/Button/Button";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
+import { homeDescription } from "../../../seo/pages";
+import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
+import { subjects } from "../../../subjects/registry";
 import noteOne from "../../../assets/notat.png";
 import noteTwo from "../../../assets/notat-2.png";
 
-const [concept, exercise] = kongruensQuestions;
-const sortingSteps = traceInsertionSort().length;
-const routeSteps = traceDijkstra().length;
-const retryFeedback = "Prøv igjen. Hvor mye blir til overs etter divisjonen?";
-const previewBlock = { type: "pseudocode" as const, title: "", lines: [] };
+const SUBJECT_COUNT = 4;
+// Shown first when they are published. Other published subjects fill the remaining places.
+const FEATURED = ["tdt4120", "tma4412", "tdt4160", "tma4240"];
+const candidates = [...subjects].sort((first, second) =>
+  Number(FEATURED.includes(second.id)) - Number(FEATURED.includes(first.id))
+  || FEATURED.indexOf(first.id) - FEATURED.indexOf(second.id));
 
-function StableLabel({ label, sizingLabel }: { label: string; sizingLabel: string }) {
-  return <span className="stable-preview-label">
-    <span>{label}</span>
-    <span className="stable-preview-measure" aria-hidden="true">{sizingLabel}</span>
-  </span>;
-}
+const FEATURES = [
+  ["Undervisning", "Figurer og eksempler du kan følge steg for steg."],
+  ["Flashcards", "Repeter begreper, formler og metoder."],
+  ["Notater", "Det viktigste i pensum, samlet og oversiktlig."],
+  ["Eksamensforberedelser", "Tidligere eksamener og oppgaver med løsningsforslag."],
+];
 
-function StepControls({ step, total, setStep }: { step: number; total: number; setStep: (step: number) => void }) {
-  return <div className="landing-steps">
-    <button type="button" disabled={step === 0} onClick={() => setStep(step - 1)}>Forrige</button>
-    <span aria-live="polite">
-      <StableLabel label={`Steg ${step + 1} av ${total}`} sizingLabel={`Steg ${total} av ${total}`} />
-    </span>
-    <button type="button" onClick={() => setStep(step + 1 === total ? 0 : step + 1)}>
-      <StableLabel label={step + 1 === total ? "Start på nytt" : "Neste steg"} sizingLabel="Start på nytt" />
-    </button>
-  </div>;
-}
-
-function SortingPreview() {
-  const [step, setStep] = useState(0);
-  return <div className="landing-visual landing-animation">
-    <p className="landing-sample-label">TDT4120 · Innsettingssortering</p>
-    <InsertionSortView block={previewBlock} step={step} stableLayout />
-    <StepControls step={step} total={sortingSteps} setStep={setStep} />
-  </div>;
-}
-
-function RoutePreview() {
-  const [step, setStep] = useState(0);
-  return <div className="landing-visual landing-animation landing-route">
-    <p className="landing-sample-label">TDT4120 · Dijkstras algoritme</p>
-    <DijkstraView block={previewBlock} step={step} stableLayout />
-    <StepControls step={step} total={routeSteps} setStep={setStep} />
-  </div>;
-}
-
-function ExercisePreview() {
-  const [answer, setAnswer] = useState("");
-  return <div className="landing-visual landing-exercise">
-    <p className="landing-sample-label">TMA4412 · Kongruensregning</p>
-    <p className="landing-question">{exercise.question}</p>
-    <div className="landing-options" role="group" aria-label="Svaralternativer">
-      {exercise.type === "multiple-choice" && exercise.options.map(option => <button type="button" key={option} aria-pressed={answer === option} onClick={() => setAnswer(option)}>{option}</button>)}
+function HeroExample() {
+  // Starts where the first neighbour is found, so the picture shows what the search does.
+  const [step, setStep] = useState(3);
+  const isLast = step === bfsFrames.length - 1;
+  return <section className="ui-panel home-example" aria-labelledby="home-example-title">
+    <header>
+      <h2 id="home-example-title">Bredde-først-søk</h2>
+      <span>TDT4120</span>
+    </header>
+    <BfsView step={step} />
+    <div className="home-example-steps">
+      <Button variant="quiet" size="small" disabled={step === 0} onClick={() => setStep(step - 1)}>Forrige</Button>
+      <span>Steg {step + 1} av {bfsFrames.length}</span>
+      <Button variant="quiet" size="small" onClick={() => setStep(isLast ? 0 : step + 1)}>{isLast ? "Start på nytt" : "Neste"}</Button>
     </div>
-    <StablePreviewSize alternatives={[exercise.explanation, retryFeedback].map(message => <p className="landing-feedback">{message}</p>)}>
-      <p className="landing-feedback" aria-live="polite">{answer && (answer === exercise.correctAnswer ? exercise.explanation : retryFeedback)}</p>
-    </StablePreviewSize>
-  </div>;
+  </section>;
 }
 
-function FlashcardPreview() {
-  const [flipped, setFlipped] = useState(false);
-  return <div className="landing-visual landing-flashcard">
-    <p className="landing-sample-label">TMA4412 · Øvingsspørsmål som flashcard</p>
-    <StablePreviewSize alternatives={[concept.question, concept.correctAnswer].map(text => <p className="landing-question">{text}</p>)}>
-      <p className="landing-question" aria-live="polite">{flipped ? concept.correctAnswer : concept.question}</p>
-    </StablePreviewSize>
-    <button type="button" onClick={() => setFlipped(value => !value)}>
-      <StableLabel label={flipped ? "Vis spørsmål" : "Vis svar"} sizingLabel="Vis spørsmål" />
-    </button>
-  </div>;
+function FeaturedSubjects() {
+  const [published, setPublished] = useState<typeof candidates>();
+
+  useEffect(() => {
+    const request = new AbortController();
+    void getSubjectPublications(candidates.map(subject => subject.id), request.signal).then(result => {
+      if (!request.signal.aborted) setPublished(candidates.filter(subject => result?.get(subject.id) === true));
+    }).catch(() => { if (!request.signal.aborted) setPublished([]); });
+    return () => request.abort();
+  }, []);
+
+  return <section className="home-section" aria-labelledby="home-subjects-title">
+    <header className="home-section-header">
+      <h2 id="home-subjects-title">Utforsk fagene</h2>
+      <Link className="home-link" to="/fag">Se alle fag <ArrowRight size={18} aria-hidden="true" /></Link>
+    </header>
+    {published?.length !== 0 && <div className="home-subjects" aria-busy={!published}>
+      {published?.slice(0, SUBJECT_COUNT).map(subject => <SubjectCard key={subject.id} id={subject.id} code={subject.code}
+        name={subject.name} color={subject.color} icon={subject.icon} />)}
+    </div>}
+  </section>;
 }
 
 export function HomePage() {
   return (
-    <main className="site-container product-home">
-      <section className="product-hero">
-        <div className="product-hero-copy">
-          <p className="landing-eyebrow">Læringsplattform for NTNU-studenter</p>
+    <main className="site-container home">
+      <section className="home-hero">
+        <div>
           <h1>Komplisert pensum.<br /><em>Enkelt forklart.</em></h1>
           <p>{homeDescription}</p>
-          <div className="product-actions">
-            <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
-          </div>
+          <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
         </div>
-        <div className="product-collage">
-          <figure className="collage-graph">
-            <figcaption>Bredde-først-søk <span>TDT4120</span></figcaption>
-            <BfsView block={previewBlock} step={8} />
-          </figure>
-          <figure className="collage-note">
-            <img src={noteTwo} width={794} height={1123} alt="Håndskrevet fagnotat fra Teorem" />
-          </figure>
-          <div className="collage-question">
-            <p className="landing-sample-label">Diskret matematikk</p>
-            <p>{concept.question}</p>
-          </div>
+        <HeroExample />
+      </section>
+
+      <FeaturedSubjects />
+
+      <section className="home-section home-method">
+        <div>
+          <h2>Forståelse fremfor pugging</h2>
+          <p>Teorem deler vanskelige temaer i små steg, slik at du skjønner hvorfor noe stemmer.</p>
+          <dl>
+            {FEATURES.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
+          </dl>
         </div>
+        <figure className="home-notes">
+          <img src={noteOne} width={2380} height={3368} loading="lazy" alt="Originalt håndskrevet fagnotat med utregninger og figurer" />
+          <img src={noteTwo} width={794} height={1123} loading="lazy" alt="En annen side med håndskrevne fagnotater" />
+        </figure>
       </section>
 
-      <section className="product-section" id="slik-fungerer-det">
-        <h2>Alt du trenger for å forstå faget</h2>
-        <div className="product-feature-grid">
-          <article className="product-feature">
-            <h3>Visuelle pensumforklaringer</h3>
-            <p>Pensum forklart på en forståelig måte med figurer, illustrasjoner og konkrete eksempler.</p>
-            <div className="landing-visual landing-animation landing-graph">
-              <p className="landing-sample-label">TDT4120 · Bredde-først-søk</p>
-              <BfsView block={previewBlock} step={12} />
-            </div>
-          </article>
-          <article className="product-feature">
-            <h3>Interaktiv læring</h3><p>Følg algoritmer, utregninger og konsepter steg for steg, i ditt eget tempo.</p>
-            <SortingPreview />
-          </article>
-          <article className="product-feature">
-            <h3>Eksamensrettede oppgaver</h3><p>Øv på relevante oppgavetyper med løsningsforslag og forklaringer på fremgangsmåten.</p>
-            <ExercisePreview />
-          </article>
-          <article className="product-feature">
-            <h3>Flashcards og repetisjon</h3><p>Repeter sentrale begreper, formler og metoder, og test hva du faktisk har lært.</p>
-            <FlashcardPreview />
-          </article>
-          <article className="product-feature">
-            <h3>Fagnotater og oppsummeringer</h3><p>Oversiktlige notater, formler og sammendrag som gjør det enklere å repetere pensum.</p>
-            <figure className="landing-visual landing-notes">
-              <img src={noteOne} width={2380} height={3368} loading="lazy" alt="Originalt håndskrevet fagnotat med utregninger og figurer" />
-              <img src={noteTwo} width={794} height={1123} loading="lazy" alt="En annen side med håndskrevne fagnotater" />
-            </figure>
-          </article>
-          <article className="product-feature">
-            <h3>Strukturert læring</h3><p>Følg pensum i en naturlig rekkefølge og hold oversikt over hva du har gjennomført.</p>
-            <div className="landing-visual landing-syllabus">
-              <p className="landing-sample-label">TDT4120 · Eksempel på fremdrift</p>
-              <progress value={1} max={3} aria-label="Én av tre forelesninger gjennomført" />
-              <ol>{tdt4120Curriculum.units.slice(0, 3).map((unit, index) => <li key={unit.id}>
-                <span>{unit.title}</span><small>{index === 0 ? "Fullført" : "Gjenstår"}</small>
-              </li>)}</ol>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section className="product-section product-method">
-        <h2>Forståelse fremfor pugging.</h2>
-        <p>Pensum skal ikke være vanskeligere enn nødvendig. Teorem bryter ned kompliserte temaer i mindre, forståelige deler, slik at du kan bygge kunnskap steg for steg.</p>
-        <ol>
-          <li><Eye size={22} aria-hidden="true" /><div><strong>Se det</strong><span>Figurer og visuelle forklaringer.</span></div></li>
-          <li><Layers size={22} aria-hidden="true" /><div><strong>Forstå det</strong><span>Konkrete eksempler steg for steg.</span></div></li>
-          <li><PencilLine size={22} aria-hidden="true" /><div><strong>Bruk det</strong><span>Eksamensoppgaver og repetisjon.</span></div></li>
-        </ol>
-      </section>
-
-      <section className="product-section product-try">
-        <div><h2>Prøv Teorem</h2><p>Hvordan finner du den korteste veien gjennom et nettverk? Følg hvordan Dijkstras algoritme oppdaterer avstandene, ett steg om gangen.</p></div>
-        <RoutePreview />
-      </section>
-
-      <section className="product-final">
-        <div><h2>Klar for å forstå pensum?</h2><p>Finn faget ditt og kom i gang.</p></div>
+      <section className="home-section home-final">
+        <h2>Klar for å forstå pensum?</h2>
         <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
       </section>
     </main>

@@ -1,3 +1,6 @@
+.my-subjects-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-12); margin-bottom: var(--space-24); }
+.my-subjects-header h1 { margin: 0; }
+.my-subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-16); }
 .personal-home h2 { margin: 0; }
 .personal-home-empty p, .recent-learning p { color: var(--app-muted); }
 .personal-home .my-subjects-header { margin-bottom: var(--space-16); }

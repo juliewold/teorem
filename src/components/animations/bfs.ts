@@ -66,3 +66,6 @@ export function traceBfs(adj: Record<string, string[]> = traversalGraph, s = "1"
   });
   return frames;
 }
+
+/** The steps on the example graph. */
+export const bfsFrames = traceBfs();

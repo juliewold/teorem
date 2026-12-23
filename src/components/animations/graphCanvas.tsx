@@ -1,13 +1,11 @@
-import { useId, type ReactNode } from "react";
-import type { LessonBlock } from "../lesson/types";
+import { useId } from "react";
 import type { Point } from "../../data/exampleGraphs";
-import { AnimationCaption } from "./StablePreviewSize";
 
 // Shared drawing for the graph animations. Nodes and edges take their state from the frame that
 // is shown, so the picture always matches the caption being read.
 
 export type GraphEdge = { from: string; to: string; tone: "plain" | "tree" | "active" | "rejected"; weight?: number };
-export type GraphNode = { id: string; tone: "white" | "gray" | "black" | "current"; text?: string; /** Shown inside the node instead of the id, for example a value in a heap. */ label?: string };
+export type GraphNode = { id: string; tone: "white" | "gray" | "black"; /** The node being processed gets a ring. */ current?: boolean; text?: string; /** Puts the text under the node, where an edge would cross it above. */ textBelow?: boolean; /** Shown inside the node instead of the id, for example a value in a heap. */ label?: string };
 
 /** Nodes with long names (for example «skjorte») get a larger circle, so the name fits inside. */
 const nodeRadius = (id: string) => Math.max(16, Math.ceil(id.length * 4.8) + 8);
@@ -32,7 +30,7 @@ export function GraphCanvas({ at, edges, nodes, label, directed = true, width = 
   return <svg className="lp-graph" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={label}>
     <title>{label}</title>
     <defs>
-      <marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <marker id={marker} viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse">
         <path d="M0,0 L10,5 L0,10 z" className="lp-graph-arrow" />
       </marker>
     </defs>
@@ -40,21 +38,9 @@ export function GraphCanvas({ at, edges, nodes, label, directed = true, width = 
     {edges.map((edge, index) => <Edge key={`${index}-${edge.from}-${edge.to}`} from={at[edge.from]} to={at[edge.to]} fromR={nodeRadius(edge.from)} toR={nodeRadius(edge.to)}
       tone={edge.tone} weight={edge.weight} directed={directed} marker={marker} />)}
     {nodes.map(node => <g key={node.id}>
-      <circle cx={at[node.id].x} cy={at[node.id].y} r={nodeRadius(node.id)} className={`lp-graph-node is-${node.tone}`} />
-      <text x={at[node.id].x} y={at[node.id].y + 4.5} textAnchor="middle" className="lp-graph-text is-strong">{node.label ?? node.id}</text>
-      {node.text && <text x={at[node.id].x} y={at[node.id].y - nodeRadius(node.id) - 7} textAnchor="middle" className="lp-graph-text is-label">{node.text}</text>}
+      <circle cx={at[node.id].x} cy={at[node.id].y} r={nodeRadius(node.id)} className={`lp-graph-node is-${node.tone}${node.current ? " is-current" : ""}`} />
+      <text x={at[node.id].x} y={at[node.id].y + 4.5} textAnchor="middle" className={`lp-graph-id is-${node.tone}`}>{node.label ?? node.id}</text>
+      {node.text && <text x={at[node.id].x} y={at[node.id].y + (node.textBelow ? nodeRadius(node.id) + 16 : -nodeRadius(node.id) - 7)} textAnchor="middle" className="lp-graph-text is-label">{node.text}</text>}
     </g>)}
   </svg>;
-}
-
-/** The shared layout of the algorithm views: stage on the left, pseudocode and caption below. */
-export function AlgorithmLayout({ block, line, caption, captionAlternatives, children }: { block: LessonBlock; line: number | null; caption: string; captionAlternatives?: string[]; children: ReactNode }) {
-  const lines = block.type === "pseudocode" ? block.lines : [];
-  return <div className="lp-anim">
-    <div className="lp-anim-stage lp-graph-stage">{children}</div>
-    <ol className="lp-anim-code" aria-label="Pseudokode">
-      {lines.map((text, index) => <li key={index} className={line === index ? "is-active" : undefined}><code>{text}</code></li>)}
-    </ol>
-    <AnimationCaption caption={caption} alternatives={captionAlternatives} />
-  </div>;
 }

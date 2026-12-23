@@ -1,49 +1,29 @@
-/* Styles for the animation views used by the home page and the lesson animations. */
-.lp-anim { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr); gap: 18px 24px; align-items: start; }
-.lp-anim-stage { --cell: clamp(36px, 7vw, 62px); --gap: clamp(6px, 1vw, 10px); padding: 18px; border: 1px solid var(--app-border); border-radius: 16px; background: var(--app-surface); overflow-x: auto; }
-.lp-anim-vars { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: calc(var(--cell) + 22px); }
-.lp-anim-vars span { padding: 4px 10px; border-radius: 999px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .86rem; background: var(--app-soft); }
-.lp-anim-vars .is-key { background: var(--app-accent); color: #fff; }
-[data-theme="dark"] .lp-anim-vars .is-key { color: #1b1426; }
-.lp-array { position: relative; width: calc(var(--n) * (var(--cell) + var(--gap))); height: calc(var(--cell) + 22px); margin: 0 auto; }
-.lp-slot, .lp-cell { position: absolute; top: 0; left: 0; width: var(--cell); height: var(--cell); border-radius: 12px; transform: translateX(calc(var(--slot) * (var(--cell) + var(--gap)))); }
-.lp-slot { border: 1.5px dashed transparent; }
-.lp-slot span { position: absolute; top: calc(100% + 4px); left: 0; right: 0; text-align: center; font-size: .78rem; color: var(--app-muted); }
-.lp-slot.is-hole { border-color: var(--app-border); }
-.lp-cell { display: flex; align-items: center; justify-content: center; font-size: clamp(1rem, 2.4vw, 1.4rem); font-weight: var(--weight-semibold); border: 1.5px solid var(--app-border); background: var(--app-surface); color: var(--app-text);
-  transform: translate(calc(var(--slot) * (var(--cell) + var(--gap))), calc(var(--lift) * (-1 * var(--cell) - 14px)));
-  transition: transform .55s cubic-bezier(.3, .9, .3, 1), background .3s, border-color .3s, box-shadow .3s; }
-.lp-cell.is-sorted { border-color: #16a34a; background: color-mix(in srgb, #16a34a 16%, var(--app-surface)); }
-.lp-cell.is-compare { border-color: #d97706; background: color-mix(in srgb, #f59e0b 22%, var(--app-surface)); }
-.lp-cell.is-key { border-color: var(--app-accent); background: var(--app-soft); color: var(--app-accent); box-shadow: 0 10px 22px color-mix(in srgb, var(--app-accent) 30%, transparent); }
-.lp-anim-code { margin: 0; padding: 10px 0; list-style: none; counter-reset: line; border: 1px solid var(--app-border); border-radius: 16px; background: var(--app-surface); font-size: .9rem; }
-.lp-anim-code li { counter-increment: line; display: flex; padding: 3px 14px; border-left: 3px solid transparent; transition: background .3s, border-color .3s; }
-.lp-anim-code li::before { content: counter(line); width: 1.8em; flex: none; color: var(--app-muted); }
-.lp-anim-code code { white-space: pre; background: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.lp-anim-code li.is-active { border-left-color: var(--app-accent); background: var(--app-soft); font-weight: var(--weight-semibold); }
-.lp-anim-caption { grid-column: 1 / -1; min-height: 3.2em; margin: 0; padding: 12px 16px; border-radius: 12px; font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.55; background: var(--app-soft); }
-.lp-graph { display: block; width: 100%; min-width: 0; height: auto; max-height: min(50vh, 400px); }
+/* The graph animation on the home page. The node colours are fixed in both themes, because the captions name them. */
+.lp-anim { display: grid; gap: 12px; min-width: 0; }
 .lp-anim > * { min-width: 0; }
-.lp-graph-arrow { fill: var(--app-muted); }
+.lp-anim-queue, .lp-anim-caption { margin: 0; line-height: 1.55; }
+.lp-anim-queue { font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+.lp-anim-caption { color: var(--app-muted); }
+.lp-graph { display: block; width: 100%; min-width: 0; height: auto; }
+.lp-graph-arrow { fill: var(--app-muted); fill: context-stroke; }
 .lp-graph-edge { fill: none; stroke: var(--app-muted); stroke-width: 1.6; transition: stroke .3s, stroke-width .3s; }
 .lp-graph-edge.is-tree { stroke: var(--app-accent); stroke-width: 2.8; }
 .lp-graph-edge.is-active { stroke: #d97706; stroke-width: 3.2; }
 .lp-graph-edge.is-rejected { stroke-dasharray: 5 4; opacity: .55; }
-.lp-graph-node { stroke-width: 1.8; fill: var(--app-surface); stroke: var(--app-border); transition: fill .3s, stroke .3s; }
-.lp-graph-node.is-gray { fill: color-mix(in srgb, #f59e0b 22%, var(--app-surface)); stroke: #d97706; }
-.lp-graph-node.is-black { fill: color-mix(in srgb, #16a34a 16%, var(--app-surface)); stroke: #16a34a; }
-.lp-graph-node.is-current { fill: var(--app-soft); stroke: var(--app-accent); stroke-width: 3; }
+.lp-graph-node { stroke: var(--app-control-border); stroke-width: 1.8; transition: fill .3s, stroke .3s; }
+.lp-graph-node.is-white { fill: #fff; }
+.lp-graph-node.is-gray { fill: #c3bdcd; }
+.lp-graph-node.is-black { fill: #211d2a; }
+.lp-graph-node.is-current { stroke: var(--app-accent-bright); stroke-width: 4; }
+.lp-graph-id { font-family: var(--font-sans); font-size: 13px; font-weight: var(--weight-semibold); fill: #211d2a; }
+.lp-graph-id.is-black { fill: #fff; }
 .lp-graph-text { font-family: var(--font-sans); font-size: 13px; fill: var(--app-text); paint-order: stroke; stroke: var(--app-surface); stroke-width: 4px; stroke-linejoin: round; }
 .lp-graph-text.is-strong { font-weight: var(--weight-semibold); }
 .lp-graph-text.is-small { font-size: 11.5px; }
-.lp-graph-text.is-label { font-size: 11.5px; fill: var(--app-muted); }
-.lp-anim-vars .is-rejected { opacity: .5; text-decoration: line-through; }
-.lp-anim-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; text-align: center; }
-.lp-anim-table th, .lp-anim-table td { padding: 4px 6px; border-bottom: 1px solid var(--app-border); }
-.lp-anim-vars .is-rejected { opacity: .5; text-decoration: line-through; }
-.lp-anim-table td.is-changed { color: var(--app-accent); font-weight: var(--weight-semibold); background: var(--app-soft); }
-.lp-graph-stage { display: grid; align-content: start; gap: 12px; }
-@media (max-width: 860px){.lp-anim { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce){.lp-cell{ transition: none; }
+.lp-graph-text.is-label { font-size: 12px; fill: var(--app-muted); }
+/* All alternatives share one cell, so the height stays the same from step to step. */
+.stable-preview-size { display: grid; }
+.stable-preview-size > div { grid-area: 1 / 1; min-width: 0; }
+.stable-preview-measure { visibility: hidden; }
+@media (prefers-reduced-motion: reduce){.lp-graph-edge, .lp-graph-node { transition: none; }
 }
