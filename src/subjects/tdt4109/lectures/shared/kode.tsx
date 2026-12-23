@@ -75,7 +75,16 @@ export function Utskrift({ linjer, feil, reserver = 0 }: { linjer: string[]; fei
 }
 
 /** Kode med utskriften rett under. Et program som ikke skriver ut noe, vises uten utskriftsfelt. */
-export function KodeMedUtskrift({ kode, svar, filer }: { kode: string; svar?: string[]; filer?: Record<string, string> }) {
+export function KodeMedUtskrift({ kode, svar, filer, kjent }: {
+  kode: string;
+  svar?: string[];
+  filer?: Record<string, string>;
+  /** Biter av koden som allerede står på siden. De kjøres, men vises ikke en gang til. */
+  kjent?: string[];
+}) {
   const { utskrift, feil } = kjorProgram(kode, svar, filer);
-  return <Kode kode={kode} feilLinje={feil?.linje} utskrift={(utskrift.length > 0 || feil) && <Utskrift linjer={utskrift} feil={feil} />} />;
+  const vist = (kjent ?? []).reduce((k, bit) => k.replace(bit, ""), kode).trim().replace(/\n{3,}/g, "\n\n");
+  // Feil i en kjent bit har ikke noe linjenummer her. Da markeres den siste linjen, som er kallet som ga feilen.
+  const vistFeil = feil && kjent ? { ...feil, linje: undefined } : feil;
+  return <Kode kode={vist} feilLinje={feil && kjent ? vist.split("\n").length : feil?.linje} utskrift={(utskrift.length > 0 || feil) && <Utskrift linjer={utskrift} feil={vistFeil} />} />;
 }

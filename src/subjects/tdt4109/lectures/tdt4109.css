@@ -112,6 +112,7 @@
 .fl-root .itgk-sporing .is-inni > td:nth-child(3) { padding-left: 14px; }
 /* Innholdet i en fil, vist som ren tekst. */
 .fl-root .itgk-fil { margin: 14px 0; padding: 2px 0 2px 16px; border-left: 2px solid var(--border); background: none; color: inherit; font: 0.95rem/1.6 var(--itgk-mono); overflow-x: auto; }
+.fl-root .itgk-fil.is-brutt { white-space: pre-wrap; overflow-wrap: anywhere; }
 .fl-root .itgk-merk { color: var(--muted); font-size: 0.9rem; }
 
 /* ---------- Betingelser og tekst ---------- */
@@ -190,6 +191,20 @@
 .fl-root .itgk-pil.is-tilbake::after { right: auto; left: 0; transform: rotate(-135deg); }
 .fl-root .itgk-pil.is-tilbake { padding: 0 6px 4px 18px; }
 
+/* ---------- Kall, rekursjon, nett og oppgavetekst ---------- */
+.fl-root .itgk-rekursjon td > code { white-space: nowrap; }
+.fl-root .itgk-kalltre { overflow-x: auto; }
+.fl-root .itgk-kalltre svg { display: block; max-width: 100%; }
+.fl-root .itgk-kalltre line { stroke: var(--muted); }
+.fl-root .itgk-kalltre text { fill: var(--fg); font: 0.82rem var(--itgk-mono); text-anchor: middle; dominant-baseline: central; }
+.fl-root .itgk-kalltre .is-svar { fill: var(--itgk-tall); font-weight: 650; }
+.fl-root .itgk-kalltre figcaption { margin-top: 8px; color: var(--muted); font-size: 0.85rem; }
+.fl-root .itgk-foresporsel .itgk-pil code { overflow-wrap: anywhere; }
+.fl-root .itgk-foresporsel > div { grid-template-columns: 8rem minmax(13rem, 1fr) 8rem; }
+.fl-root.itgk .itgk-oppgavetekst { padding-left: 16px; border-left: 2px solid var(--border); }
+.fl-root .itgk-krav { padding-bottom: 1px; border-bottom: 2px solid var(--accent); }
+.fl-root .itgk-krav sup { margin-left: 2px; font-size: 0.7em; font-weight: 700; line-height: 0; }
+
 /* ---------- Plott ---------- */
 .fl-root .itgk-plott svg { display: block; width: 100%; max-width: 34rem; }
 .fl-root .itgk-plott text { fill: var(--muted); font-size: 0.78rem; }
@@ -246,7 +261,8 @@
   .fl-root .itgk-niva > div, .fl-root .itgk-niva .itgk-niva > div { grid-template-columns: minmax(3rem, max-content) 22px auto; }
   .fl-root .itgk-niva .itgk-niva { padding-left: 8px; }
   .fl-root .itgk-niva .itgk-verdi { white-space: normal; }
-  .fl-root .itgk-jsonvei > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .fl-root :is(.itgk-jsonvei, .itgk-foresporsel) > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .fl-root .itgk-kalltre svg { max-width: none; }
   .fl-root .itgk-rutenett :is(th,td) { min-width: 2rem; padding: 5px 6px; }
   .fl-root .itgk-kryss legend { float: none; width: auto; padding: 0 0 4px; }
 }

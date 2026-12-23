@@ -32,6 +32,7 @@ function forklar(steg: ProgramSteg): ReactNode {
     case "betingelse": return <>{utregning}{steg.svar?.v ? "Sann" : "Usann"}: {steg.videre ? `går til linje ${steg.videre}` : "ingenting mer å kjøre"}</>;
     case "for": return steg.runde ? <>{utregning}Runde {steg.runde}: <code>{steg.navn} = {repr(steg.svar as Verdi)}</code></>
       : <>{utregning}Ingen flere verdier: {steg.videre ? `går til linje ${steg.videre}` : "løkken er ferdig"}</>;
+    case "unntak": return steg.svar?.v ? <>{steg.navn ? <><code>{steg.navn}</code> passer</> : "Fanger alle feil"}. Fortsetter i denne blokken</> : <><code>{steg.navn}</code> passer ikke</>;
     case "hopp": return steg.navn === "break" ? "Avslutter løkken" : "Hopper til neste runde";
     case "del": return <>Fjerner <code>{steg.navn}</code></>;
     default: return <>{utregning}{steg.tildelt?.map(({ mal, verdi }, i) => <span key={mal}>{i > 0 && ", "}<code>{mal}</code> får verdien <code>{repr(verdi)}</code></span>)}</>;
@@ -46,13 +47,13 @@ function MinneCelle({ rad }: { rad?: Rad }) {
  * Koden med utskrift, og en sporingstabell under. Verdier som er nye på linjen, er uthevet.
  * Når programmet kaller egne funksjoner, viser tabellen hvor Python er, og bare variablene som finnes der.
  */
-export function Sporing({ kode, svar, utenKode }: { kode: string; svar?: string[]; utenKode?: boolean }) {
-  const { steg } = kjorProgram(kode, svar);
+export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: string[]; filer?: Record<string, string>; utenKode?: boolean }) {
+  const { steg } = kjorProgram(kode, svar, filer);
   const navn = [...new Set(steg.flatMap(s => s.minne.map(rad => rad.navn)))];
   const kall = steg.some(s => s.ramme);
   return (
     <div className="itgk-sporing">
-      {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} />}
+      {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} filer={filer} />}
       <div className="itgk-tabell">
         <table>
           <thead><tr>
@@ -78,9 +79,9 @@ export function Sporing({ kode, svar, utenKode }: { kode: string; svar?: string[
 }
 
 /** Forrige, Neste og Nullstill styrer koden, minnet og utskriften samlet. */
-export function Kodesporing({ kode, svar }: { kode: string; svar?: string[] }) {
+export function Kodesporing({ kode, svar, filer }: { kode: string; svar?: string[]; filer?: Record<string, string> }) {
   const [nr, setNr] = useState(0);
-  const { steg, utskrift } = kjorProgram(kode, svar);
+  const { steg, utskrift } = kjorProgram(kode, svar, filer);
   const na: ProgramSteg | undefined = steg[nr - 1];
   const variabler = Math.max(1, ...steg.map(s => s.minne.length));
   return (
