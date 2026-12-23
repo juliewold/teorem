@@ -23,6 +23,12 @@ test("the TDT4160 pages linked from the subject page keep their keys", async () 
   assert.match(page, /path: "forelesninger\/pensum"/);
 });
 
+test("every lecture module has the summary page the subject page links to", async () => {
+  const forside = await Promise.all(["tdt4109", "tdt4120", "tdt4160"].map(id => read(`subjects/${id}/lectures/forside-oppstart.tsx`)));
+  for (const source of forside) assert.match(source, /=== (?:"pensum"|PENSUM_KEY)\) (?:page = |return ).*<PensumOppsummering \/>/);
+  assert.match(await read("subjects/tdt4109/lectures/pensum/pensumoppsummering.tsx"), /export const PENSUM_KEY = "pensum";/);
+});
+
 test("the old lecture overview address leads to the subject page", async () => {
   const source = await read("pages/subjects/ForelesningerPage/ForelesningerPage.tsx");
   assert.match(source, /if \(!segment\) return <Navigate to=\{`\/fag\/\$\{subjectId\}\$\{search\}`\} replace \/>;/);

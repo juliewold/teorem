@@ -6,6 +6,7 @@ import { LectureOverviewHeader } from "../../../components/lecture/LectureOvervi
 import { CONTENT } from "./innhold";
 import { laeringsmalForTema } from "./laeringsmal";
 import { COURSE_LECTURES, READY_LECTURES, type LectureInfo } from "./lectureIndex";
+import { PENSUM_KEY, PensumOppsummering } from "./pensum/pensumoppsummering";
 import { FL_BASE, SUBJECT_HREF, SUBJECT_ID } from "./routes";
 import "./tdt4109.css";
 
@@ -63,6 +64,7 @@ function LectureView({ lecture, theme }: { lecture: LectureInfo; theme: number }
 // Path below the lecture base path, for example "f1/1". The page wrapper gets it from the router.
 export function ForelesningerApp({ path }: { path: string }) {
   const [key, tema] = path.split("/").filter(Boolean);
+  if (key === PENSUM_KEY) return <div className="wrap"><main><PensumOppsummering /></main></div>;
   const lecture = READY_LECTURES.find(item => item.key === key);
   return (
     <div className="wrap"><main>
