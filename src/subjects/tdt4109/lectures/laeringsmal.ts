@@ -1,6 +1,6 @@
 // Læringsmålene for TDT4109. Emnet har ingen nummerert målliste, så Teorem har formulert målene ut fra pensumnotatbøkene,
 // øvingsforelesningen og øvingene for 2026. `kilder` viser hvor målet kommer fra, og `temaer` hvor det undervises.
-// Kodene (H-1, I-4 …) er navnene på notatbøkene i uke 35. ØF er øvingsforelesning.
+// Kodene (H-1, I-4 …) er navnene på pensumnotatbøkene. ØF er øvingsforelesning.
 export type Laeringsmal = {
   kode: string;
   tekst: string;
@@ -27,6 +27,41 @@ export const LAERINGSMAL: Record<string, Laeringsmal[]> = {
     { kode: "1.7", tekst: "Gjøre om mellom typene med int, float, str og bool, også nøstet.", temaer: [7], kilder: ["H-1 og H-2", "ØF1", "Øving 1"], kunnskap: "maa" },
     { kode: "1.7", tekst: "Skille mellom int, som kutter, og round, som avrunder.", temaer: [7], kilder: ["Øving 1", "ØF1"], kunnskap: "slaa", merknad: "Reglene for round står i Python-dokumentasjonen." },
     { kode: "1.8", tekst: "Følge et kort program for hånd med en sporingstabell.", temaer: [8], kilder: ["I-8", "Tidligere eksamener"], kunnskap: "maa" },
+  ],
+  f2: [
+    { kode: "2.1", tekst: "Skrive ut flere verdier på en linje, og forklare forskjellen på komma og pluss.", temaer: [1], kilder: ["I-9 og I-10", "Øving 1"], kunnskap: "maa" },
+    { kode: "2.1", tekst: "Styre mellomrom og linjeskift med sep, end og \\n.", temaer: [1], kilder: ["I-9 og I-10", "Øving 1"], kunnskap: "slaa", merknad: "Du må forstå koden når du ser den." },
+    { kode: "2.2", tekst: "Lese inn verdier med input, ta vare på dem og gjøre dem om til riktig type.", temaer: [2], kilder: ["I-9 og I-10", "ØF1", "Øving 1"], kunnskap: "maa" },
+    { kode: "2.2", tekst: "Dele et program i innlesing, utregning og utskrift.", temaer: [2], kilder: ["Øving 1", "ØF1"], kunnskap: "maa" },
+    { kode: "2.3", tekst: "Sette variabler og uttrykk inn i tekst med f-strenger.", temaer: [3], kilder: ["I-11", "ØF2", "Øving 1"], kunnskap: "maa" },
+    { kode: "2.4", tekst: "Vise tall med et bestemt antall desimaler, og forklare hvorfor verdien ikke endres.", temaer: [4], kilder: ["I-11", "ØF2", "Øving 1"], kunnskap: "maa" },
+    { kode: "2.4", tekst: "Forstå formatkoder for bredde, justering, prosent og tusenskille.", temaer: [4], kilder: ["I-11", "ØF2"], kunnskap: "slaa", merknad: "Kodene kan slås opp på eksamen." },
+    { kode: "2.5", tekst: "Kalle ferdige funksjoner med riktige argumenter, og bruke returverdien videre.", temaer: [5], kilder: ["H-4", "ØF1"], kunnskap: "maa" },
+    { kode: "2.5", tekst: "Importere en modul og bruke funksjoner og verdier fra den.", temaer: [5], kilder: ["H-4", "ØF2"], kunnskap: "maa" },
+    { kode: "2.6", tekst: "Lage egne funksjoner med parametre og return.", temaer: [6], kilder: ["H-4", "H-5"], kunnskap: "maa" },
+    { kode: "2.6", tekst: "Skille mellom å definere og å kalle en funksjon, og mellom parameter og argument.", temaer: [6], kilder: ["H-4", "H-6"], kunnskap: "maa" },
+    { kode: "2.7", tekst: "Forklare forskjellen på return og print, og hva None betyr.", temaer: [7], kilder: ["H-5"], kunnskap: "maa" },
+    { kode: "2.8", tekst: "Følge rekkefølgen når funksjoner kaller hverandre.", temaer: [8], kilder: ["H-6", "Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "2.8", tekst: "Forklare at variabler i en funksjon er lokale.", temaer: [8], kilder: ["H-6"], kunnskap: "maa", merknad: "Forelesning 5 går grundigere inn på dette." },
+    { kode: "2.9", tekst: "Lese, rette og skrive korte programmer med egne funksjoner.", temaer: [9], kilder: ["Tidligere eksamener", "ØF1", "Øving 1"], kunnskap: "maa" },
+  ],
+  f3: [
+    { kode: "3.1", tekst: "Bruke de seks sammenligningsoperatorene, og skille mellom = og ==.", temaer: [1], kilder: ["G-1", "Øving 2"], kunnskap: "maa" },
+    { kode: "3.1", tekst: "Avgjøre når en sammenligning gir True, False eller feil.", temaer: [1], kilder: ["G-1", "G-4", "Tidligere eksamener"], kunnskap: "maa" },
+    { kode: "3.2", tekst: "Styre hvilke linjer som kjøres med if, else og innrykk.", temaer: [2], kilder: ["G-5", "ØF2", "Øving 2"], kunnskap: "maa" },
+    { kode: "3.3", tekst: "Lage en if-elif-else-kjede med riktig rekkefølge.", temaer: [3], kilder: ["G-6", "Øving 2"], kunnskap: "maa" },
+    { kode: "3.3", tekst: "Velge mellom elif og en ny if.", temaer: [3, 8], kilder: ["G-6", "G-9"], kunnskap: "maa" },
+    { kode: "3.4", tekst: "Regne ut uttrykk med and, or og not i riktig rekkefølge.", temaer: [4], kilder: ["G-7 og G-8", "Øving 2"], kunnskap: "maa" },
+    { kode: "3.4", tekst: "Forklare når Python lar være å regne ut høyre side.", temaer: [4], kilder: ["C-8"], kunnskap: "maa" },
+    { kode: "3.4", tekst: "Skrive om en betingelse uten å endre meningen.", temaer: [4], kilder: ["G-9"], kunnskap: "grunn" },
+    { kode: "3.5", tekst: "Følge og skrive nøstede betingelser.", temaer: [5], kilder: ["G-5", "Øving 2"], kunnskap: "maa" },
+    { kode: "3.5", tekst: "Bruke betingelser i funksjoner, slik at alle tilfeller får en returverdi.", temaer: [5], kilder: ["G-6", "ØF2"], kunnskap: "maa" },
+    { kode: "3.6", tekst: "Hente ut ett tegn med positiv eller negativ indeks, og se når det gir feil.", temaer: [6], kilder: ["G-2 og G-3", "Tidligere eksamener"], kunnskap: "maa", merknad: "Mer om tekst kommer i forelesning 7." },
+    { kode: "3.7", tekst: "Sammenligne tekster, også når store og små bokstaver er blandet.", temaer: [7], kilder: ["G-2 og G-3", "Øving 2"], kunnskap: "maa" },
+    { kode: "3.7", tekst: "Forklare rekkefølgen til tegn, og bruke ord og chr.", temaer: [7], kilder: ["G-2 og G-3"], kunnskap: "slaa", merknad: "Rekkefølgen må du kunne, men ikke numrene." },
+    { kode: "3.8", tekst: "Oversette krav med ord til betingelser, og prøve grenseverdiene.", temaer: [8], kilder: ["Øving 2", "ØF2"], kunnskap: "maa" },
+    { kode: "3.8", tekst: "Trekke tilfeldige verdier med random.", temaer: [8], kilder: ["G-10"], kunnskap: "slaa" },
+    { kode: "3.9", tekst: "Vurdere om en ferdig if-kjede gir riktig svar i alle tilfeller.", temaer: [9], kilder: ["Tidligere eksamener", "G-6"], kunnskap: "maa" },
   ],
 };
 
