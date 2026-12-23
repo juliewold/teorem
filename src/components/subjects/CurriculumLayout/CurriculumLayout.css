@@ -20,7 +20,7 @@
 .curriculum-unit-title { flex: 1; min-width: 0; }
 .curriculum-unit-check { flex: none; margin-top: var(--space-2); color: #16a34a; }
 .curriculum-content { min-width: 0; }
-.curriculum-toggle { margin: 0 0 var(--space-8); font: inherit; font-size: var(--text-14); border: 1px solid var(--app-border); border-radius: var(--radius-8); padding: var(--space-8) var(--space-12); background: var(--app-surface); color: var(--app-accent); cursor: pointer; }
+.curriculum-toggle { margin-bottom: var(--space-8); }
 .curriculum-navigation:not(.is-open) { display: none; }
 @media (min-width: 901px){.curriculum-layout.is-collapsed { grid-template-columns: minmax(0, 1fr); }
 .curriculum-layout.is-collapsed .curriculum-sidebar { position: static; height: auto; padding: var(--space-12) var(--site-gutter); border-right: 0; border-bottom: 1px solid var(--app-border); }

@@ -1,3 +1,4 @@
+import { Button } from "../../../components/ui/Button/Button";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { subjects } from "../../../subjects/registry";
@@ -85,7 +86,7 @@ export function AdminSubjectsPage() {
     </p>
     {!loadFailed && !publications && <LoadingPlaceholder label="Laster fagstatus…" />}
     {loadFailed && <p role="alert">Kunne ikke hente fagstatus.{" "}
-      <button className="admin-subject-retry" type="button" onClick={() => { setLoadFailed(false); setAttempt(value => value + 1); }}>Prøv igjen</button>
+      <Button variant="quiet" size="small" onClick={() => { setLoadFailed(false); setAttempt(value => value + 1); }}>Prøv igjen</Button>
     </p>}
     {publications && <div className="admin-grid admin-subject-grid">
       {subjects.map(subject => {

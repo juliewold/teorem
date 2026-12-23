@@ -113,10 +113,11 @@ komponenter legges inn i `theme.css`.
 |---|---|
 | `--radius-4`, `-6`, `-8` | Merker, små felt og detaljer |
 | `--radius-10` | Knapper og andre kontroller |
-| `--radius-12`, `-16` | Kort og paneler |
-| `--radius-20`, `-24` | Store kort og dialoger |
+| `--radius-12` | Valg, rader og menyer |
+| `--radius-16` | Kort og paneler |
+| `--radius-20`, `-24` | Dialoger og innloggingskortet |
 | `--radius-pill` | Piller. Sirkler bruker `50%`. |
-| `--app-shadow-card`, `-raised`, `-floating` | Kort i ro, kort under pekeren, og det som ligger over siden (menyer) |
+| `--app-shadow-card`, `-raised`, `-floating` | Bare det som ligger over siden: verktøylinjer, menyer og flytende paneler. Kort har ramme, ikke skygge. |
 | `--layer-sticky`, `-panel`, `-topbar`, `-menu`, `-popover` | `z-index`, fra siden og opp. Dialoger trenger ingen. Tallene 1–5 er for rekkefølge inne i én komponent. |
 
 Undervisningsinnhold (forelesninger, leksjoner, notatinnhold og figurer) har egne mål og følger ikke skalaen.
@@ -163,7 +164,7 @@ Felles komponenter ligger i `src/components/ui/`. Bruk dem i stedet for å lage 
 
 | Komponent | Bruk |
 | --- | --- |
-| `Button` | `primary` (hovedhandling), `secondary`, `quiet` (avbryt), `danger` (bekrefter sletting), `dangerSoft` (åpner bekreftelsen). `size="small"` i lister og verktøylinjer. |
+| `Button` | `primary` (hovedhandling), `quiet` (alt annet), `danger` (bekrefter sletting), `dangerSoft` (åpner bekreftelsen). 44 px, eller 36 px med `size="small"` i lister og verktøylinjer. |
 | `buttonClass()` | Samme utseende på lenker: `<Link className={buttonClass("primary")}>` |
 | `IconButton` | Knapp med bare et ikon. `label` er påkrevd og leses opp. |
 | `Dialog`, `DialogActions` | Alle dialoger. Vis den bare mens den er åpen. `busy` hindrer lukking under lagring. Uten `onClose` må brukeren velge. |
@@ -174,11 +175,30 @@ Felles komponenter ligger i `src/components/ui/`. Bruk dem i stedet for å lage 
 - `Dialog` bruker nettleserens `<dialog>`: fokus holdes inne, Escape og klikk utenfor lukker, og fokus går tilbake til knappen.
   Merk feltet som skal ha fokus først, med `data-autofocus`. Åpnes dialogen fra en meny som forsvinner, flyttes fokus til
   menyknappen først.
+- Fylt lilla er for den viktigste handlingen i en visning. En knapp som gjentas i en liste, er `quiet`.
+- Ikon i en knapp får størrelse fra knappen. Det står foran teksten, og bare pil videre står etter.
+- Et lite sett knapper der én er valgt, bruker `quiet` med `is-selected` og `aria-pressed`.
 - Hovedhandlingen står sist i `DialogActions`. På mobil ligger den øverst.
 - Egne klasser på en felles komponent brukes til plassering, ikke til ny farge, høyde eller avrunding.
 - En ny felles komponent krever minst tre reelle bruk.
 
 `tests/ui-components.test.mjs` sjekker HTML-en og at dialoger bruker den felles komponenten.
+
+## Kort og paneler
+
+`src/styles/card.css` eier rammen: flate, tynn ramme, hjørner og luft. Det er klasser og ikke en React-komponent, fordi
+innholdet er ulikt. Siden bestemmer bare oppsettet inni.
+
+| Klasse | Bruk |
+| --- | --- |
+| `ui-card` | Én ting i en liste eller et rutenett. Er kortet en lenke eller knapp, blir rammen tydeligere under pekeren. |
+| `ui-panel` | En avgrenset del av siden |
+| `ui-rows` | En liste inne i et panel, med linjer mellom radene |
+
+- Et panel inneholder ikke nye kort. Bruk `ui-rows`, en linje eller luft. Valg brukeren kan klikke på, beholder rammen.
+- Kort løfter seg ikke og får ikke skygge under pekeren.
+- Fagfarge settes på venstre kant eller ikonet i komponentens eget stilark.
+- Undervisningsinnhold, eksamensoppgaver og læringskort har egne rammer og bruker ikke disse klassene.
 
 ## Hvor stiler og logikk hører hjemme
 

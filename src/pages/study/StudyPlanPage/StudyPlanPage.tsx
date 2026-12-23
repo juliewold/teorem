@@ -63,7 +63,7 @@ export const StudyPlanPage = () => {
         description="Kryss av det du har lest, sett eller gjort. Planen er sortert etter tema, slik at du kan øve i ditt eget tempo." />
 
       {progressFailed ? <ProgressLoadError onRetry={reloadProgress} /> : (
-        <section className="study-plan-summary">
+        <section className="ui-panel study-plan-summary">
           <div>
             <p className="study-plan-summary-label">Total fremdrift</p>
 
@@ -128,7 +128,7 @@ export const StudyPlanPage = () => {
             );
 
             return (
-              <section key={topic.id} className="study-plan-card">
+              <section key={topic.id} className="ui-panel study-plan-card">
                 <div className="study-plan-card-header">
                   <div>
                     <h2>{topic.title}</h2>

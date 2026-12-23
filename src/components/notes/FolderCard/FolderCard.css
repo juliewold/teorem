@@ -8,23 +8,9 @@
   gap: var(--space-12);
   min-height: 78px;
   padding: var(--space-16) 64px var(--space-16) 20px;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface);
   color: var(--app-text);
   font-weight: var(--weight-medium);
   text-decoration: none;
-  box-shadow: var(--app-shadow-card);
-  transition:
-    transform 0.2s ease,
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.folder-card:hover {
-  border-color: var(--app-control-border);
-  box-shadow: var(--app-shadow-raised);
-  transform: translateY(-2px);
 }
 
 .folder-card-icon {

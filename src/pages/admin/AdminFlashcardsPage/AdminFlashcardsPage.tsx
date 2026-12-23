@@ -74,8 +74,8 @@ export const AdminFlashcardsPage = () => {
           />
         </div>
         <div className="admin-flashcards-toolbar-actions">
-          <button type="button" className="admin-flashcards-text-btn" onClick={openAll}>Åpne alle</button>
-          <button type="button" className="admin-flashcards-text-btn" onClick={closeAll}>Lukk alle</button>
+          <Button variant="quiet" onClick={openAll}>Åpne alle</Button>
+          <Button variant="quiet" onClick={closeAll}>Lukk alle</Button>
           <Button onClick={() => openModalForCreate("")}>
             <Plus size={16} /> Opprett flashcard
           </Button>

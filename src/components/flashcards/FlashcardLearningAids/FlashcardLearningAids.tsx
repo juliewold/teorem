@@ -26,13 +26,13 @@ export function LearningAidControls({ aids, answered, children }: {
     <div className="flashcard-learning-aids">
       <div className="flashcard-learning-aid-controls">
         {Pseudocode && (
-          <Button variant="secondary" className="flashcard-secondary-button" aria-expanded={showCode}
+          <Button variant="quiet" className="flashcard-secondary-button" aria-expanded={showCode}
             aria-controls={showSimulation ? simulationId : codeId} onClick={() => setShowCode(!showCode)}>
             <Code size={16} aria-hidden="true" /> {showCode ? "Skjul pseudokode" : "Vis pseudokode"}
           </Button>
         )}
         {Simulation && (
-          <Button variant="secondary" className="flashcard-secondary-button" aria-expanded={showSimulation}
+          <Button variant="quiet" className="flashcard-secondary-button" aria-expanded={showSimulation}
             aria-controls={simulationId} onClick={() => setShowSimulation(!showSimulation)}>
             <Play size={16} aria-hidden="true" /> {showSimulation ? "Skjul simulering" : "Vis simulering"}
           </Button>

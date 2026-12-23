@@ -136,34 +136,6 @@
   gap: var(--space-8);
   flex-wrap: wrap;
 }
-.exam-row-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 34px;
-  padding: 0 var(--space-14);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--app-text);
-  font: inherit;
-  font-size: var(--text-14);
-  font-weight: var(--weight-medium);
-  text-decoration: none;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.exam-row-button:hover {
-  border-color: var(--app-accent);
-}
-.exam-row-button.is-primary {
-  border-color: var(--app-action);
-  background: var(--app-action);
-  color: var(--app-on-action);
-}
-.exam-row-button.is-primary:hover {
-  border-color: var(--app-action-hover);
-  background: var(--app-action-hover);
-}
 .exam-row-link {
   color: var(--app-muted);
   font-size: var(--text-14);

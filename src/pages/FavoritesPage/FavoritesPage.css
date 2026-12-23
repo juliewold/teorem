@@ -20,17 +20,8 @@
 
 .favorite-card {
   display: block;
-  background: var(--app-surface);
-  padding: var(--space-24);
-  border-radius: var(--radius-20);
   text-decoration: none;
   color: inherit;
-  box-shadow: var(--app-shadow-card);
-  transition: 0.2s;
-}
-
-.favorite-card:hover {
-  transform: translateY(-3px);
 }
 
 .favorite-card h3 {

@@ -36,7 +36,7 @@ export const FavoritesPage = () => {
           <Link
             key={`${item.type}-${item.id}`}
             to={item.url}
-            className="favorite-card"
+            className="ui-card favorite-card"
           >
             <h3>{item.title}</h3>
 

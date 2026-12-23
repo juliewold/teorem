@@ -108,7 +108,7 @@ export const FlashcardSummary = ({ total, answers, ratings, repeat, onExit }: Fl
             {repeat.label} ({plural(repeat.count, "oppgave", "oppgaver")})
           </Button>
         )}
-        <Button variant="secondary" className="flashcard-secondary-button" onClick={onExit}>
+        <Button variant="quiet" className="flashcard-secondary-button" onClick={onExit}>
           Til oversikten
         </Button>
       </div>

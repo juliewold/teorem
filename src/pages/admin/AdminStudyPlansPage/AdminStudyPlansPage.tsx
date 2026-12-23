@@ -86,7 +86,7 @@ export const AdminStudyPlansPage = () => {
         studieplanen.
       </p>
 
-      <section className="admin-study-plan-card">
+      <section className="ui-panel admin-study-plan-card">
         <h2>
           {editingTopic ? "Rediger studietema" : "Opprett nytt studietema"}
         </h2>
@@ -348,7 +348,7 @@ export const AdminStudyPlansPage = () => {
         </form>
       </section>
 
-      <section className="admin-study-plan-card study-topic-list-section">
+      <section className="ui-panel admin-study-plan-card study-topic-list-section">
         <h2>{subjectId ? "Temaer i valgt fag" : "Opprettede studietemaer"}</h2>
 
         {isLoadingTopics ? (
@@ -358,7 +358,7 @@ export const AdminStudyPlansPage = () => {
         ) : subjectTopics.length === 0 ? (
           <p>Ingen temaer er opprettet i dette faget ennå.</p>
         ) : (
-          <div className="study-topic-list">
+          <div className="ui-rows study-topic-list">
             {subjectTopics.map((topic) => {
               const readingItems = topic.items.filter(
                 (item) => item.type === "reading",

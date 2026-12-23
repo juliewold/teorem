@@ -124,7 +124,7 @@ export const AdminExamsPage = () => {
           </p>
         </div>
 
-        <section className="admin-exam-card">
+        <section className="ui-panel admin-exam-card">
           <h2>{editingExam ? "Rediger eksamen" : "Opprett ny eksamen"}</h2>
 
           <form className="admin-exam-form" onSubmit={handlePreviousExamSubmit}>
@@ -314,7 +314,7 @@ export const AdminExamsPage = () => {
           </form>
         </section>
 
-        <section className="admin-exam-card uploaded-exams-section">
+        <section className="ui-panel admin-exam-card uploaded-exams-section">
           <h2>Opprettede eksamener</h2>
 
           {isLoadingPreviousExams ? (
@@ -324,7 +324,7 @@ export const AdminExamsPage = () => {
               Ingen tidligere eksamener er opprettet gjennom adminpanelet ennå.
             </p>
           ) : (
-            <div className="uploaded-exam-list">
+            <div className="ui-rows uploaded-exam-list">
               {uploadedExams.map((exam) => {
                 return (
                   <article key={exam.id} className="uploaded-exam-item">
@@ -392,7 +392,7 @@ export const AdminExamsPage = () => {
           <p>Legg inn dato, klokkeslett og sted for kommende eksamener.</p>
         </div>
 
-        <section className="admin-exam-card">
+        <section className="ui-panel admin-exam-card">
           <h2>
             {editingUpcomingExam
               ? "Rediger eksamensdato"
@@ -492,7 +492,7 @@ export const AdminExamsPage = () => {
           </form>
         </section>
 
-        <section className="admin-exam-card uploaded-exams-section">
+        <section className="ui-panel admin-exam-card uploaded-exams-section">
           <h2>Registrerte eksamensdatoer</h2>
 
           {isLoadingUpcomingExams ? (
@@ -500,7 +500,7 @@ export const AdminExamsPage = () => {
           ) : upcomingExams.length === 0 ? (
             <p>Ingen eksamensdatoer er registrert ennå.</p>
           ) : (
-            <div className="uploaded-exam-list">
+            <div className="ui-rows uploaded-exam-list">
               {upcomingExams.map((exam) => (
                 <article key={exam.id} className="uploaded-exam-item">
                   <div className="uploaded-exam-content">

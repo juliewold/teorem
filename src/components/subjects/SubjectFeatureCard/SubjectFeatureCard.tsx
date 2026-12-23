@@ -71,7 +71,7 @@ export const SubjectFeatureCard = ({
     </div>
   </>;
 
-  const appearance = isEmpty ? "subject-feature-card subject-feature-card-empty" : "subject-feature-card";
+  const appearance = isEmpty ? "ui-card subject-feature-card subject-feature-card-empty" : "ui-card subject-feature-card";
   const locked = isEmpty && !canOpenUnpublished;
   const indicator = locked
     ? <Lock className="subject-feature-lock" size={14} aria-hidden="true" />

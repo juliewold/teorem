@@ -5,14 +5,6 @@
 .result-section {
   width: min(100%, 900px);
   margin: var(--space-32) auto 0;
-  padding: var(--space-32);
-
-  background: var(--app-surface);
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-20);
-
-  box-shadow: var(--app-shadow-card);
 }
 
 .result-heading {
@@ -51,14 +43,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-8);
-
-  padding: 1.25rem;
-
-  background: var(--app-surface);
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-
   text-align: center;
 }
 
@@ -99,20 +83,6 @@
 .result-topic-heading > span {
   color: var(--app-muted);
   font-size: var(--text-14);
-}
-
-.result-topic-list {
-  display: grid;
-  gap: var(--space-14);
-}
-
-.result-topic-card {
-  padding: var(--space-16);
-
-  background: var(--app-surface);
-
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
 }
 
 .result-topic-card-header {
@@ -195,6 +165,10 @@
   justify-content: flex-end;
   flex-wrap: wrap;
   gap: var(--space-10);
+}
+
+.result-review-actions > .ui-button {
+  white-space: nowrap;
 }
 
 .result-review-actions > span {
@@ -376,11 +350,6 @@
 /* -------------------------------------------------- */
 
 @media (max-width: 700px) {
-  .result-section {
-    padding: 1.25rem;
-
-    border-radius: var(--radius-16);
-  }
 
   .result-summary-grid {
     grid-template-columns: 1fr;

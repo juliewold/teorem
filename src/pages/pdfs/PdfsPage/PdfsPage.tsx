@@ -130,7 +130,7 @@ export const PdfsPage = () => {
 
     return (
       <article className="pdf-card-wrapper" key={pdf.id}>
-        <Link to={pdfUrl} className="pdf-card">
+        <Link to={pdfUrl} className="ui-card pdf-card">
           <span className="pdf-icon">📄</span>
 
           <div className="pdf-card-content">

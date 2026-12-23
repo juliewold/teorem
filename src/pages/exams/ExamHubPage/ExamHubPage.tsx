@@ -25,6 +25,8 @@ import { ExamBankProgressProvider } from "../../../components/exams/examBank/exa
 import { useExamBankProgress } from "../../../components/exams/examBank/examBankContext";
 import { formatPoints } from "../../../components/exams/examSet/examSetModel";
 import { buildHubRows, groupRowsByYear, type HubRow } from "./examHubRows";
+import { Button } from "../../../components/ui/Button/Button";
+import { buttonClass } from "../../../components/ui/Button/buttonClass";
 
 type Tab = "sett" | "forsok";
 
@@ -81,7 +83,7 @@ function SetRow({ row, cards, subjectId, pending, onSimulate }: {
         )}
       </div>
       <div className="exam-row-actions">
-        {practice && <Link className="exam-row-button" to={practice.to}>{practice.label}</Link>}
+        {practice && <Link className={buttonClass("quiet", "small")} to={practice.to}>{practice.label}</Link>}
         {row.pdfAlternative && (
           <Link className="exam-row-link" to={`${base}/eksamen/database/${row.pdfAlternative.id}`}>PDF</Link>
         )}
@@ -92,10 +94,10 @@ function SetRow({ row, cards, subjectId, pending, onSimulate }: {
           <Link className="exam-row-link" to={`${base}/eksamen/database/${row.pdfExamId}/ipad`}>iPad</Link>
         )}
         {pending && row.examRef && (
-          <Link className="exam-row-button is-primary" to={`${base}/eksamen/forsok/${pending.id}`}>Fortsett</Link>
+          <Link className={buttonClass("primary", "small")} to={`${base}/eksamen/forsok/${pending.id}`}>Fortsett</Link>
         )}
         {!pending && row.examRef && (
-          <button type="button" className="exam-row-button is-primary" onClick={() => onSimulate(row)}>Simuler</button>
+          <Button variant="quiet" size="small" onClick={() => onSimulate(row)}>Simuler</Button>
         )}
       </div>
     </li>
@@ -125,7 +127,7 @@ function AttemptRow({ attempt, subjectId }: { attempt: AttemptSummary; subjectId
             {dateTime} · {result}{attempt.assessedCount > 0 ? ` · Egenvurdert ${attempt.assessedCount}${attempt.codeCount ? ` av ${attempt.codeCount}` : ""}` : ""}
           </span>
         </span>
-        <span className="exam-row-button is-primary">{attempt.status === "in_progress" ? "Fortsett" : "Se resultat"}</span>
+        <span className={buttonClass(attempt.status === "in_progress" ? "primary" : "quiet", "small")}>{attempt.status === "in_progress" ? "Fortsett" : "Se resultat"}</span>
       </Link>
     </li>
   );

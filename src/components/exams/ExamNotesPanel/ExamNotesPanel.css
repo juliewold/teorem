@@ -40,10 +40,6 @@
 }
 .exam-notes-picker {
   margin-top: var(--space-16);
-  padding: var(--space-16);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface);
 }
 .exam-notes-picker-header {
   display: flex;

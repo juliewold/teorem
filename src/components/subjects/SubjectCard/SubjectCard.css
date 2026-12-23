@@ -1,31 +1,11 @@
 .subject-card {
   position: relative;
-
   display: flex;
   flex-direction: column;
-
   min-height: 180px;
-
-  padding: var(--space-24);
-
-  background: var(--app-surface);
-
-  border: 1px solid var(--app-border);
   border-left: 4px solid var(--app-border);
-  border-radius: var(--radius-20);
-
   text-decoration: none;
   color: inherit;
-
-  box-shadow: var(--app-shadow-card);
-
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-.subject-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--app-shadow-card);
 }
 .subject-card-icon {
   display: inline-flex;
@@ -199,15 +179,11 @@
   background: color-mix(in srgb, var(--app-surface) 93%, #000000);
   border-left-color: var(--app-border);
   border-style: dashed;
-  box-shadow: none;
 }
 [data-theme="dark"] .subject-card.subject-card-unavailable {
   background: color-mix(in srgb, var(--app-surface) 72%, #000000);
 }
-.subject-card.subject-card-unavailable:hover {
-  transform: none;
-  box-shadow: none;
-}
+
 .subject-card.subject-card-unavailable .subject-card-icon {
   background: color-mix(in srgb, var(--app-muted) 12%, transparent);
   color: var(--app-muted);

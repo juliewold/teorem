@@ -32,7 +32,7 @@ export const BookProgressCard = ({
 
   if (isLoading) {
     return (
-      <section className="book-progress-card">
+      <section className="ui-panel book-progress-card">
         <LoadingPlaceholder label="Laster bokfremdrift..." />
       </section>
     );
@@ -40,7 +40,7 @@ export const BookProgressCard = ({
 
   if (loadFailed) {
     return (
-      <section className="book-progress-card">
+      <section className="ui-panel book-progress-card">
         <h2>{book.title}</h2>
         <ProgressLoadError onRetry={reload}>Kunne ikke hente bokfremdriften.</ProgressLoadError>
       </section>
@@ -52,7 +52,7 @@ export const BookProgressCard = ({
       to={`/fag/${subjectId}/bok/${book.slug}`}
       className="book-progress-link"
     >
-      <section className="book-progress-card">
+      <section className="ui-panel book-progress-card">
         <div className="book-progress-header">
           <div>
             <p className="study-plan-summary-label">Bokfremdrift</p>

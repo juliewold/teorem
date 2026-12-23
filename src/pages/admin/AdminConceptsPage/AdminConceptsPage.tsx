@@ -47,7 +47,7 @@ export const AdminConceptsPage = () => {
         Koble konsepter til temaer og undertemaer i pensum.
       </p>
 
-      <section className="admin-concepts-card">
+      <section className="ui-panel admin-concepts-card">
         <h2>Koble konsept til pensum</h2>
 
         <form className="admin-concepts-form" onSubmit={handleSubmit}>

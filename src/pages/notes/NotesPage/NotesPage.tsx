@@ -519,7 +519,7 @@ export const NotesPage = () => {
 
       <SubjectPageHeader subjectId={subject.id} title="Notater" actions={canEditCourseContent ? (
         <div className="notes-header-actions">
-            <Button variant="secondary" className="generate-structure-button"
+            <Button variant="quiet" className="generate-structure-button"
               onClick={handleGenerateStructure}
               disabled={isGeneratingStructure}
             >

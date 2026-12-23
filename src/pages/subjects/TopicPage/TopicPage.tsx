@@ -56,10 +56,10 @@ function TopicDetails({ subjectId, topicId }: { subjectId?: string; topicId?: st
         {editing && canEditCourseContent ? <form className="topic-introduction-editor" onSubmit={event => { event.preventDefault(); void save(); }}>
           <label htmlFor="topic-introduction">Kort introduksjon</label>
           <textarea id="topic-introduction" value={draft} maxLength={3000} rows={5} disabled={saving} onChange={event => setDraft(event.target.value)} />
-          <div><Button disabled={saving} type="submit">{saving ? "Lagrer…" : "Lagre"}</Button>{" "}<button type="button" disabled={saving} onClick={() => { setDraft(data.introduction); setEditing(false); }}>Avbryt</button></div>
+          <div><Button disabled={saving} type="submit">{saving ? "Lagrer…" : "Lagre"}</Button>{" "}<Button variant="quiet" disabled={saving} onClick={() => { setDraft(data.introduction); setEditing(false); }}>Avbryt</Button></div>
         </form> : <>
           {data.introduction && <p className="topic-introduction"><MathText>{data.introduction}</MathText></p>}
-          {canEditCourseContent && !data.introductionError && <button className="topic-introduction-control" type="button" onClick={() => { setDraft(data.introduction); setSaveMessage(""); setEditing(true); }}>{data.introduction ? "Rediger introduksjon" : "Legg til introduksjon"}</button>}
+          {canEditCourseContent && !data.introductionError && <Button variant="quiet" size="small" onClick={() => { setDraft(data.introduction); setSaveMessage(""); setEditing(true); }}>{data.introduction ? "Rediger introduksjon" : "Legg til introduksjon"}</Button>}
         </>}
         {saveMessage && <p role="status">{saveMessage}</p>}
       </header>

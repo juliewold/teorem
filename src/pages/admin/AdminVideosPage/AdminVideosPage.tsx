@@ -206,7 +206,7 @@ export const AdminVideosPage = () => {
       </p>
 
       <div className="admin-videos-layout">
-        <section className="admin-video-card">
+        <section className="ui-panel admin-video-card">
           <h2>{editingVideo ? "Rediger video" : "Opprett ny video"}</h2>
 
           <form className="admin-video-form" onSubmit={handleSubmit}>
@@ -360,7 +360,7 @@ export const AdminVideosPage = () => {
           </form>
         </section>
 
-        <section className="admin-video-card video-preview">
+        <section className="ui-panel admin-video-card video-preview">
           <p className="preview-label">Forhåndsvisning</p>
 
           <div className="video-preview-structure">
@@ -400,7 +400,7 @@ export const AdminVideosPage = () => {
         </section>
       </div>
 
-      <section className="admin-video-card uploaded-videos-section">
+      <section className="ui-panel admin-video-card uploaded-videos-section">
         <h2>Opprettede videoer</h2>
 
         {isLoadingVideos ? (

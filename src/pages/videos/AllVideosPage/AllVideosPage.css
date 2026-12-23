@@ -6,17 +6,8 @@
 }
 
 .video-subject-card {
-  background: var(--app-surface);
-  padding: var(--space-32);
-  border-radius: var(--radius-24);
   text-decoration: none;
   color: inherit;
-  box-shadow: var(--app-shadow-card);
-  transition: transform 0.2s ease;
-}
-
-.video-subject-card:hover {
-  transform: translateY(-4px);
 }
 
 .video-subject-card h3 {

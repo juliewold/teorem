@@ -30,7 +30,7 @@ export const FolderNoteCard = ({
   const noteUrl = to ?? `/fag/${subjectId}/notater/${note.slug}`;
 
   return (
-    <article className="folder-note-item">
+    <article className="ui-card folder-note-item">
       <Link to={noteUrl} className="folder-note-link">
         <span className="folder-note-icon" aria-hidden="true">
           <FileText size={20} />

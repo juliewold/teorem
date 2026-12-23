@@ -282,7 +282,7 @@ export const ExamNotesPanel = ({
       )}
 
       {isPickerOpen && canEditCourseContent && (
-        <div className="exam-notes-picker">
+        <div className="ui-card exam-notes-picker">
           <div className="exam-notes-picker-header">
             <h3>Velg notat for oppgave {taskLabel}</h3>
             <Button variant="quiet" size="small" onClick={() => setIsPickerOpen(false)}>

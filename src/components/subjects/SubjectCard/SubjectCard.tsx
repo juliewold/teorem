@@ -46,7 +46,7 @@ export const SubjectCard = ({
   );
 
   if (selection) {
-    return <button type="button" className={`subject-card subject-card-${color} subject-selection-card`}
+    return <button type="button" className={`ui-card subject-card subject-card-${color} subject-selection-card`}
       aria-pressed={selection.selected} onClick={selection.onToggle} disabled={selection.disabled}>
       {content}
       {selection.selected && <Check className="subject-selection-check" size={20} aria-hidden="true" />}
@@ -56,7 +56,7 @@ export const SubjectCard = ({
   // Empty subjects are shown muted and are not links, so they cannot be opened.
   if (isEmpty) {
     return (
-      <div className={`subject-card subject-card-${color} subject-card-unavailable`}>
+      <div className={`ui-card subject-card subject-card-${color} subject-card-unavailable`}>
         <Lock className="subject-card-lock" size={16} aria-hidden="true" />
 
         {content}
@@ -68,7 +68,7 @@ export const SubjectCard = ({
 
   if (footer) {
     return (
-      <div className={`subject-card subject-card-${color}`}>
+      <div className={`ui-card subject-card subject-card-${color}`}>
         <Link className="admin-subject-link" to={to ?? `/fag/${id}`}>{content}</Link>
         {footer}
       </div>
@@ -78,7 +78,7 @@ export const SubjectCard = ({
   return (
     <Link
       to={to ?? `/fag/${id}`}
-      className={`subject-card subject-card-${color}`}
+      className={`ui-card subject-card subject-card-${color}`}
     >
       {content}
     </Link>

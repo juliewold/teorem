@@ -106,7 +106,7 @@ export const ExamOverviewPage = () => {
                 {upcomingExams.map((exam) => (
                   <article
                     key={exam.id}
-                    className={`exam-page-card subject-card-${exam.subject?.color ?? "default"}`}
+                    className={`ui-panel exam-page-card subject-card-${exam.subject?.color ?? "default"}`}
                   >
                     <p className="exam-page-code">
                       {exam.subject?.code ??
@@ -144,7 +144,7 @@ export const ExamOverviewPage = () => {
                 {pastExams.map((exam) => (
                   <article
                     key={exam.id}
-                    className={`exam-page-card subject-card-${exam.subject?.color ?? "default"}`}
+                    className={`ui-panel exam-page-card subject-card-${exam.subject?.color ?? "default"}`}
                   >
                     <p className="exam-page-code">
                       {exam.subject?.code ??

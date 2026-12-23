@@ -1,3 +1,4 @@
+import { Button } from "../../../components/ui/Button/Button";
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
@@ -51,12 +52,12 @@ function FeatureGrid({ subjectId }: { subjectId: string }) {
   return <>
     {publications === undefined && <LoadingPlaceholder label="Laster publiseringsstatus…" />}
     {publications === null && <p role="alert">Kunne ikke hente publiseringsstatus.{" "}
-      <button className="admin-subject-retry" type="button" onClick={() => setAttempt(value => value + 1)}>Prøv igjen</button>
+      <Button variant="quiet" size="small" onClick={() => setAttempt(value => value + 1)}>Prøv igjen</Button>
     </p>}
     <div className="admin-grid admin-subject-grid">
       {getSubjectFeatures(subjectId).map(({ id, title, icon: Icon, path }) => {
         const published = pending.get(id) ?? saved.get(id) ?? publications?.get(id) ?? false;
-        return <article key={id} className="subject-feature-card admin-feature-card">
+        return <article key={id} className="ui-card subject-feature-card admin-feature-card">
           <div className="subject-feature-icon"><Icon size={24} aria-hidden="true" /></div>
           <div className="subject-feature-copy">
             <h3>{title}</h3>

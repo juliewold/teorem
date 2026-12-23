@@ -39,7 +39,7 @@ export const ExamTaskTracker = ({
   };
 
   return (
-    <section className="exam-task-tracker" aria-label="Deloppgaver">
+    <section className="ui-card exam-task-tracker" aria-label="Deloppgaver">
       <h2>Oppgaver</h2>
 
       {groups.map((group, groupIndex) => {

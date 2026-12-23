@@ -6,11 +6,6 @@
   width: 100%;
   max-width: var(--page-width-text);
   margin: 0 auto;
-  padding: 40px;
-
-  background: var(--app-surface);
-  border-radius: var(--radius-24);
-  box-shadow: var(--app-shadow-raised);
 }
 .profile-card h1 {
   margin: 0 0 var(--space-32);
@@ -22,10 +17,7 @@
   gap: var(--space-16);
 
   margin-bottom: 36px;
-  padding: 20px;
 
-  background: var(--app-surface-raised);
-  border-radius: var(--radius-16);
 }
 
 .profile-avatar {
@@ -58,7 +50,7 @@
   display: inline-block;
   padding: var(--space-6) var(--space-10);
 
-  background: var(--app-surface);
+  background: var(--app-soft);
   border-radius: var(--radius-pill);
 
   color: var(--app-accent);
@@ -110,9 +102,6 @@
 }
 
 @media (max-width: 600px) {
-  .profile-card {
-    padding: 28px 20px;
-  }
 
   .profile-summary {
     align-items: flex-start;

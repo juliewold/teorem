@@ -1,10 +1,4 @@
-.admin-exam-card {
-  padding: 1.75rem;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-24);
-  background: var(--app-surface);
-  box-shadow: var(--app-shadow-card);
-}
+
 
 .admin-exam-card h2 {
   margin: 0 0 1.25rem;
@@ -78,8 +72,6 @@
 }
 
 .uploaded-exam-list {
-  display: grid;
-  gap: var(--space-16);
   margin-top: var(--space-24);
 }
 
@@ -88,10 +80,6 @@
   justify-content: space-between;
   align-items: center;
   gap: 1.25rem;
-  padding: 1.25rem;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface-raised);
 }
 
 .uploaded-exam-content h3 {
@@ -131,9 +119,6 @@
 }
 
 @media (max-width: 750px) {
-  .admin-exam-card {
-    padding: 1.25rem;
-  }
 
   .admin-exam-row {
     grid-template-columns: 1fr;

@@ -26,7 +26,7 @@ export function SymbolsPage() {
       : !groups ? <CurriculumStatus>Henter formler…</CurriculumStatus>
       : symbols.length === 0 ? <p className="curriculum-note">Fant ingen kjente symboler i formlene ennå.</p>
       : visible.length === 0 ? <p className="curriculum-note">Ingen symboler passer søket.</p>
-      : <ul className="curriculum-symbol-grid">{visible.map(({ definition, formulas: uses }) => <li key={definition.id} className="curriculum-symbol-card">
+      : <ul className="curriculum-symbol-grid">{visible.map(({ definition, formulas: uses }) => <li key={definition.id} className="ui-card curriculum-symbol-card">
         <div className="curriculum-symbol-head">
           <span className="curriculum-symbol-glyph"><Latex latex={definition.latex} display={false} /></span>
           <div><strong>{definition.name}</strong><code>{definition.command}</code></div>

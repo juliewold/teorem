@@ -5,22 +5,8 @@
   gap: var(--space-10);
   min-width: 0;
   padding: var(--space-12) var(--space-14);
-  background: var(--app-surface);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
   color: inherit;
   text-decoration: none;
-  transition: border-color .2s ease, box-shadow .2s ease;
-}
-
-a.subject-feature-card:hover {
-  border-color: var(--app-accent);
-  box-shadow: var(--app-shadow-card);
-}
-
-.subject-feature-card:focus-visible {
-  outline: 2px solid var(--app-accent);
-  outline-offset: 2px;
 }
 
 .subject-feature-icon {
@@ -63,7 +49,6 @@ a.subject-feature-card:hover {
 .subject-feature-card.subject-feature-card-empty {
   border-style: dashed;
   background: color-mix(in srgb, var(--app-surface) 93%, #000000);
-  box-shadow: none;
 }
 
 [data-theme="dark"] .subject-feature-card.subject-feature-card-empty {

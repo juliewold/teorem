@@ -1,4 +1,3 @@
-import "./Button.css";
 import type { ComponentPropsWithRef } from "react";
 import { buttonClass, type ButtonSize, type ButtonVariant } from "./buttonClass";
 

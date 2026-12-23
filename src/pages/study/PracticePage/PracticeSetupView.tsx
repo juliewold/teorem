@@ -98,7 +98,7 @@ export function PracticeSetupView({
         description="Sett sammen en øvingsøkt. Velg tema, oppgavetype og nivå, så lager vi en variert økt tilpasset valgene dine." />
 
       {activeSession && (
-        <section className="active-session-card">
+        <section className="ui-card active-session-card">
           <div className="active-session-information">
             <div className="active-session-icon">
               <History size={22} />
@@ -144,7 +144,7 @@ export function PracticeSetupView({
 
       <div className="practice-setup-layout">
         <div className="practice-settings">
-          <section className="practice-section">
+          <section className="ui-panel practice-section">
             <div className="practice-section-title">
               <div className="practice-step-number">1</div>
 
@@ -213,7 +213,7 @@ export function PracticeSetupView({
             ))}
           </section>
 
-          <section className="practice-section">
+          <section className="ui-panel practice-section">
             <div className="practice-section-title">
               <div className="practice-step-number">2</div>
 
@@ -314,7 +314,7 @@ export function PracticeSetupView({
             </div>
           </section>
 
-          <section className="practice-section">
+          <section className="ui-panel practice-section">
             <div className="practice-section-title">
               <div className="practice-step-number">3</div>
 
@@ -396,7 +396,7 @@ export function PracticeSetupView({
             </div>
           </section>
 
-          <section className="practice-section">
+          <section className="ui-panel practice-section">
             <div className="practice-section-title">
               <div className="practice-step-number">4</div>
 
@@ -482,7 +482,7 @@ export function PracticeSetupView({
             </div>
           </section>
 
-          <section className="practice-section">
+          <section className="ui-panel practice-section">
             <div className="practice-section-title">
               <div className="practice-step-number">5</div>
 
@@ -536,7 +536,7 @@ export function PracticeSetupView({
           </section>
         </div>
 
-        <aside className="practice-summary-card">
+        <aside className="ui-panel practice-summary-card">
           <div className="practice-summary-heading">
             <div className="practice-summary-icon">
               <Target size={22} />
@@ -736,7 +736,7 @@ export function PracticeSetupView({
                 Nullstill hele faget
               </Button>
 
-              <Button variant="quiet" size="small" className="secondary-button reset-data-button reset-all-data-button"
+              <Button variant="dangerSoft" size="small" className="secondary-button reset-data-button"
                 onClick={handleResetEverything}
               >
                 <Trash2 size={16} />
@@ -757,7 +757,7 @@ export function PracticeSetupView({
           </Button>
         </aside>
       </div>
-      <section className="topic-progress-section">
+      <section className="ui-panel topic-progress-section">
         <div className="topic-progress-heading">
           <div>
             <p className="page-label">Fremgang</p>

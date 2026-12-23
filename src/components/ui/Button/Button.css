@@ -1,3 +1,4 @@
+/* Every button shares one height per size, one corner, one icon size and the same states. Only the variant sets colours. */
 .ui-button {
   display: inline-flex;
   align-items: center;
@@ -7,61 +8,69 @@
   min-height: 44px;
   padding: var(--space-8) var(--space-16);
   border: 1px solid transparent;
-  border-radius: var(--radius-12);
+  border-radius: var(--radius-10);
   font: inherit;
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .ui-button.is-small {
   min-height: 36px;
   padding: var(--space-6) var(--space-12);
-  border-radius: var(--radius-10);
+  gap: var(--space-6);
   font-size: var(--text-14);
+}
+.ui-button > svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+}
+.ui-button.is-small > svg {
+  width: 16px;
+  height: 16px;
 }
 .ui-button.is-primary {
   background: var(--app-action);
   color: var(--app-on-action);
+  font-weight: var(--weight-semibold);
 }
 .ui-button.is-primary:hover:not(:disabled) {
   background: var(--app-action-hover);
 }
-.ui-button.is-primary:disabled {
-  background: var(--app-surface-hover);
-  color: var(--app-muted);
-  opacity: 1;
-}
-.ui-button.is-secondary {
-  background: var(--app-soft);
-  color: var(--app-accent);
-}
-.ui-button.is-secondary:hover {
-  border-color: var(--app-control-border);
-}
-.ui-button.is-quiet {
-  border-color: var(--app-control-border);
+.ui-button.is-quiet,
+.ui-button.is-danger-soft {
+  border-color: color-mix(in srgb, var(--app-control-border) 50%, var(--app-border));
   background: var(--app-surface);
   color: var(--app-text);
 }
-.ui-button.is-quiet:hover {
+.ui-button.is-quiet:hover:not(:disabled),
+.ui-button.is-danger-soft:hover:not(:disabled) {
+  border-color: var(--app-control-border);
   background: var(--app-surface-hover);
+}
+/* The chosen one in a small set of buttons, for example the month, week or day view. */
+.ui-button.is-quiet.is-selected {
+  border-color: var(--app-accent);
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
 }
 .ui-button.is-danger {
   background: var(--app-danger-action);
   color: var(--app-on-danger-action);
+  font-weight: var(--weight-semibold);
 }
-.ui-button.is-danger:hover {
+.ui-button.is-danger:hover:not(:disabled) {
   background: var(--app-danger-action-hover);
 }
 .ui-button.is-danger-soft {
-  background: var(--app-danger-surface);
   color: var(--app-danger-text);
 }
-.ui-button.is-danger-soft:hover {
+.ui-button.is-danger-soft:hover:not(:disabled) {
   border-color: currentColor;
+  background: var(--app-danger-surface);
 }
 .ui-button:focus-visible,
 .ui-icon-button:focus-visible {
@@ -72,6 +81,11 @@
 .ui-icon-button:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+}
+.ui-button.is-primary:disabled {
+  background: var(--app-surface-hover);
+  color: var(--app-muted);
+  opacity: 1;
 }
 .ui-icon-button {
   display: grid;
@@ -87,6 +101,9 @@
   cursor: pointer;
 }
 .ui-icon-button:hover:not(:disabled) {
-  background: var(--app-soft);
-  color: var(--app-accent);
+  background: var(--app-surface-hover);
+  color: var(--app-text);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-button { transition: none; }
 }

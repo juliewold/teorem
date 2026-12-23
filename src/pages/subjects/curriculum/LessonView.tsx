@@ -5,6 +5,7 @@ import type { Lesson, LessonBlock } from "../../../components/lesson/types";
 import { RevealContext } from "../../../components/lesson/reveal";
 import { Latex } from "../../../components/common/MathText/Latex";
 import { RichText } from "../../../components/common/RichText/RichText";
+import { Button } from "../../../components/ui/Button/Button";
 
 const boxes = {
   definition: { label: "Definisjon", icon: BookOpen },
@@ -49,8 +50,8 @@ export function LessonSections({ lesson }: { lesson: Lesson }) {
   return <div ref={root} className="lesson-parts">
     <div className="lesson-toolbar">
       <h2>Gjennomgang</h2>
-      <button type="button" onClick={() => setAll(true)}>Åpne alle</button>
-      <button type="button" onClick={() => setAll(false)}>Lukk alle</button>
+      <Button variant="quiet" size="small" onClick={() => setAll(true)}>Åpne alle</Button>
+      <Button variant="quiet" size="small" onClick={() => setAll(false)}>Lukk alle</Button>
     </div>
     {lesson.sections.map(section => <details key={section.id} className="curriculum-section lesson-part" id={`tema-${section.id}`}>
       <summary><h3>{section.title}</h3></summary>

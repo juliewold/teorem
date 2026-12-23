@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import "./LectureTopicFooter.css";
+import { buttonClass } from "../../ui/Button/buttonClass";
 
 type Link = { href: string; label: string };
 
@@ -19,10 +20,10 @@ export function LectureTopicFooter({ progress, previous, next }: Props) {
       {progress}
       <nav className="nav-bottom lec-pager" aria-label="Bla mellom temaer">
         {previous
-          ? <a href={previous.href} className="lec-pager-link"><ChevronLeft size={18} aria-hidden="true" />{previous.label}</a>
+          ? <a href={previous.href} className={buttonClass("quiet")}><ChevronLeft aria-hidden="true" />{previous.label}</a>
           : <span />}
         {next
-          ? <a href={next.href} className="lec-pager-link is-primary">{next.label}<ChevronRight size={18} aria-hidden="true" /></a>
+          ? <a href={next.href} className={buttonClass("primary")}>{next.label}<ChevronRight aria-hidden="true" /></a>
           : <span />}
       </nav>
     </footer>

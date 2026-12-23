@@ -260,7 +260,7 @@ export const VideosPage = () => {
                   subtopicGroup.videos.map((video) => (
                     <div
                       key={video.id}
-                      className="video-card"
+                      className="ui-card video-card"
                     >
                       <p className="video-subtopic-label">{subtopicGroup.subtopic}</p>
 
@@ -276,7 +276,7 @@ export const VideosPage = () => {
                       ) : (
                         <div className="video-consent">
                           <p>Videoen vises her når du har godtatt YouTube-videoer.</p>
-                          <Button size="small"
+                          <Button variant="quiet" size="small"
                             onClick={() => decideYoutube("granted")}
                           >
                             Godta og vis videoene

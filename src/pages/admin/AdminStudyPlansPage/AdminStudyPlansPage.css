@@ -1,10 +1,5 @@
 .admin-study-plan-card {
   margin-top: var(--space-24);
-  padding: 1.75rem;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-24);
-  background: var(--app-surface);
-  box-shadow: var(--app-shadow-card);
 }
 
 .admin-study-plan-card h2 {
@@ -152,20 +147,11 @@
   margin-top: var(--space-32);
 }
 
-.study-topic-list {
-  display: grid;
-  gap: var(--space-16);
-}
-
 .study-topic-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 1.25rem;
-  padding: 1.2rem;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface-raised);
 }
 
 .study-topic-content {
@@ -218,9 +204,6 @@
 }
 
 @media (max-width: 700px) {
-  .admin-study-plan-card {
-    padding: 1.25rem;
-  }
 
   .admin-study-plan-row {
     grid-template-columns: 1fr;

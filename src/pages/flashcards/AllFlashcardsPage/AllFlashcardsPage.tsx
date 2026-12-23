@@ -82,7 +82,7 @@ export const AllFlashcardsPage = () => {
           {flashcardSubjects.map((subject) => (
             <div
               key={subject.id}
-              className="flashcard-deck-card"
+              className="ui-card flashcard-deck-card"
             >
               <p className="subject-code">
                 {subject.code}
@@ -94,7 +94,7 @@ export const AllFlashcardsPage = () => {
 
               <Link
                 to={`/fag/${subject.id}/flashcards`}
-                className={buttonClass("primary", undefined, "deck-button")}
+                className={buttonClass("quiet", "medium", "deck-button")}
               >
                 Start
               </Link>

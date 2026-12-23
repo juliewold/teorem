@@ -105,7 +105,7 @@ export const AllVideosPage = () => {
             <Link
               key={subject.id}
               to={`/fag/${subject.id}/videoer`}
-              className="video-subject-card"
+              className="ui-card video-subject-card"
             >
               <p className="subject-code">{subject.code}</p>
 

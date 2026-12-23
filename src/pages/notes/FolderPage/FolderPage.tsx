@@ -312,7 +312,7 @@ export const FolderPage = () => {
 
         {canEditCourseContent && (
           <div className="folder-page-actions">
-            <Button className="new-folder-button"
+            <Button variant="quiet" className="new-folder-button"
               onClick={() => setIsCreateSubfolderModalOpen(true)}
               disabled={isCreatingNote}
             >

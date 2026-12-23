@@ -39,7 +39,7 @@ export function ProgrammingTopicPage() {
   if (lesson) {
     return (
       <main className="programming-doc-layout page-container">
-        <aside className="programming-sidebar">
+        <aside className="ui-panel programming-sidebar">
           <Link to={`/programmering/${topic.id}`} className="back-link">
             ← Tilbake til {topic.title}
           </Link>
@@ -91,7 +91,7 @@ export function ProgrammingTopicPage() {
             <Link
               key={lesson.id}
               to={`/programmering/${topic.id}/${lesson.id}`}
-              className="topic-lesson-card"
+              className="ui-card topic-lesson-card"
             >
               {lesson.title}
             </Link>

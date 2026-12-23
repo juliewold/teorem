@@ -41,7 +41,7 @@ export const MySubjectsPage = () => {
     <header className="site-page-heading">
       <h1>Min side</h1>
     </header>
-    {canResume && <section className="recent-learning" aria-label="Fortsett der du slapp">
+    {canResume && <section className="ui-card recent-learning" aria-label="Fortsett der du slapp">
       <div><h2>Fortsett der du slapp</h2><p>{recentSubject.code} · {recentSubject.name}</p><strong>{recent.title}</strong></div>
       <Link className={buttonClass()} to={recent.to}>Fortsett læringen</Link>
     </section>}
@@ -52,7 +52,7 @@ export const MySubjectsPage = () => {
       </header>
       {semesterSubjectsError && <p role="alert">{semesterSubjectsError}</p>}
       {statusError && semesterSubjects.length > 0 && <p role="alert">Kunne ikke hente publiseringsstatus for fagene dine.</p>}
-      {empty && <div className="personal-home-empty">
+      {empty && <div className="ui-card personal-home-empty">
         <h3>Du har ingen fag ennå</h3>
         <p>Legg til fagene du ønsker å jobbe med, så får du dem samlet her.</p>
         {addLink}

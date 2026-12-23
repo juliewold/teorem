@@ -33,35 +33,6 @@
 .attempt-note {
   font-size: var(--text-14);
 }
-.attempt-submit,
-.attempt-step,
-.attempt-mark,
-.attempt-assess-option {
-  font: inherit;
-  font-size: var(--text-15);
-  cursor: pointer;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--attempt-border);
-  background: var(--attempt-surface);
-  color: var(--attempt-text);
-  min-height: 36px;
-  padding: 0 var(--space-14);
-}
-.attempt-submit {
-  background: var(--app-action);
-  border-color: var(--app-action);
-  color: var(--app-on-action);
-  font-weight: var(--weight-semibold);
-}
-.attempt-submit:hover:not(:disabled) {
-  background: var(--app-action-hover);
-  border-color: var(--app-action-hover);
-}
-.attempt-submit:disabled,
-.attempt-step:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
 /* Topplinje: eksamensnavn, progresjon, lagring, nedtelling og innlevering. Holdes synlig under scrolling. */
 .attempt-bar {
   position: sticky;
@@ -280,10 +251,10 @@
   padding: var(--space-8) 0;
   background: var(--attempt-background);
 }
-.attempt-pager .attempt-step:first-child {
+.attempt-pager > :first-child {
   justify-self: start;
 }
-.attempt-pager .attempt-step:last-child {
+.attempt-pager > :last-child {
   justify-self: end;
 }
 .attempt-pager-position {
@@ -321,12 +292,7 @@
   margin: 0;
   font-size: var(--text-18);
 }
-.attempt-mark {
-  min-height: 32px;
-  font-size: var(--text-14);
-  padding: 0 var(--space-12);
-}
-.attempt-mark.is-marked {
+.ui-button.attempt-mark.is-marked {
   border-color: var(--attempt-warn);
   color: var(--attempt-warn);
   font-weight: var(--weight-semibold);
@@ -567,11 +533,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-6);
-}
-.attempt-assess-option.is-selected {
-  border-color: var(--attempt-accent);
-  background: var(--attempt-accent-soft);
-  font-weight: var(--weight-semibold);
 }
 .attempt-answer-readonly {
   white-space: pre-wrap;

@@ -1,10 +1,8 @@
 .resource-progress {
   background: var(--app-surface);
-  border-radius: var(--radius-24);
+  border-radius: var(--radius-16);
 
   padding: var(--space-24);
-
-  box-shadow: var(--app-shadow-card);
 }
 
 .resource-progress--default {
@@ -242,7 +240,6 @@
 [data-theme="dark"] .resource-progress {
   border-color: var(--app-border);
   color: var(--app-text);
-  box-shadow: none;
 }
 
 [data-theme="dark"] .resource-progress--floating {

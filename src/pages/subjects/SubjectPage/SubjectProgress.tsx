@@ -34,7 +34,7 @@ export function SubjectProgress({ subjectId }: { subjectId: string }) {
 
   return <>
     <div className="subject-study-overview">
-      <section className="subject-progress-card">
+      <section className="ui-panel subject-progress-card">
         <div className="subject-progress-header">
           <div>
             <p className="subject-progress-label">Din progresjon</p>
@@ -117,7 +117,7 @@ export function SubjectProgress({ subjectId }: { subjectId: string }) {
       {!isLoading &&
         !errorMessage &&
         subjectProgress.topicProgress.length > 0 && (
-          <section className="subject-topic-progress">
+          <section className="ui-panel subject-topic-progress">
             <div className="subject-topic-progress-header">
               <div>
                 <p className="subject-progress-label">Temaoversikt</p>
@@ -195,7 +195,7 @@ export function SubjectProgress({ subjectId }: { subjectId: string }) {
           </section>
         )}
 
-      <section className="subject-topic-progress subject-exam-progress">
+      <section className="ui-panel subject-topic-progress subject-exam-progress">
         <h2>Eksamensprogresjon</h2>
         {examError ? <p role="status">Kunne ikke hente eksamensprogresjonen.</p>
           : !exams ? <LoadingPlaceholder label="Laster eksamener…" />

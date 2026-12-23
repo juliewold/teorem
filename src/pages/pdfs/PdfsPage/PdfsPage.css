@@ -9,20 +9,9 @@
   display: flex;
   align-items: center;
   gap: var(--space-16);
-
-  background: var(--app-surface);
-  border-radius: var(--radius-20);
   padding: var(--space-16) 20px;
-
   text-decoration: none;
   color: inherit;
-
-  box-shadow: var(--app-shadow-card);
-  transition: transform 0.2s ease;
-}
-
-.pdf-card:hover {
-  transform: translateY(-4px);
 }
 
 .pdf-icon {

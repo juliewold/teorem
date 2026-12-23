@@ -1,10 +1,4 @@
-.admin-note-card {
-  padding: 1.75rem;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-24);
-  background: var(--app-surface);
-  box-shadow: var(--app-shadow-card);
-}
+
 
 .admin-note-card h2 {
   margin: 0 0 var(--space-24);
@@ -59,9 +53,6 @@
 }
 
 @media (max-width: 650px) {
-  .admin-note-card {
-    padding: 1.25rem;
-  }
 }
 
 .uploaded-notes-section {
@@ -69,8 +60,6 @@
 }
 
 .uploaded-note-list {
-  display: grid;
-  gap: var(--space-16);
   margin-top: var(--space-24);
 }
 
@@ -79,10 +68,6 @@
   justify-content: space-between;
   align-items: center;
   gap: var(--space-16);
-  padding: var(--space-16) 1.25rem;
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-16);
-  background: var(--app-surface-raised);
 }
 
 .uploaded-note-item h3 {

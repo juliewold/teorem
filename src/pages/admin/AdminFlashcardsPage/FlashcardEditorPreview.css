@@ -24,22 +24,6 @@
   color: var(--app-muted);
   font-size: var(--text-13);
 }
-.fc-preview-restart {
-  flex-shrink: 0;
-  padding: var(--space-6) var(--space-10);
-  border: 1px solid var(--app-border);
-  border-radius: var(--radius-8);
-  background: var(--app-surface);
-  color: var(--app-text);
-  font: inherit;
-  font-size: var(--text-13);
-  font-weight: var(--weight-medium);
-  cursor: pointer;
-}
-.fc-preview-restart:hover {
-  border-color: var(--app-accent-bright);
-  color: var(--app-accent);
-}
 .fc-preview-crumbs {
   margin: 0;
   color: var(--app-accent);

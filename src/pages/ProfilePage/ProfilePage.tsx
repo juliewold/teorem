@@ -77,7 +77,7 @@ export const ProfilePage = () => {
 
   return (
     <main className="profile-page page-container">
-      <section className="profile-card">
+      <section className="ui-panel profile-card">
         <p className="page-label">Min konto</p>
         <h1>Min profil</h1>
 

@@ -20,6 +20,7 @@ import {
 } from "./examAttemptModel";
 import type { ExamSet } from "../examSet/examSetModel";
 import { AttemptQuestion, type QuestionCard } from "./AttemptQuestion";
+import { Button } from "../../ui/Button/Button";
 
 // Oppgavetypene i lagrede sett lastes først når et slikt sett åpnes.
 const SetQuestion = lazy(() => import("../examSet/SetQuestion").then(module => ({ default: module.SetQuestion })));
@@ -287,10 +288,10 @@ export function ExamSimulationView({ attempt, examSet, title, pdfPath, resolveCa
           <span className="attempt-countdown-label">Tid igjen</span>
           <strong>{formatCountdown(remaining)}</strong>
         </div>
-        {aids.length > 0 && <button type="button" className="attempt-step" onClick={() => setShowAids(true)}>Hjelpemidler</button>}
-        <button type="button" className="attempt-submit" onClick={handleSubmit} disabled={busy || expired}>
+        {aids.length > 0 && <Button variant="quiet" size="small" onClick={() => setShowAids(true)}>Hjelpemidler</Button>}
+        <Button size="small" onClick={handleSubmit} disabled={busy || expired}>
           {busy ? "Leverer…" : "Lever inn"}
-        </button>
+        </Button>
       </header>
 
       {showAids && <Suspense fallback={null}><AidsDialog sections={aids} onClose={() => setShowAids(false)} /></Suspense>}
@@ -368,18 +369,16 @@ export function ExamSimulationView({ attempt, examSet, title, pdfPath, resolveCa
           <main className="attempt-main">
             <div className="attempt-workarea">
               <div className="attempt-pager">
-                <button type="button" className="attempt-step" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
+                <Button variant="quiet" size="small" onClick={() => setIndex((value) => Math.max(0, value - 1))} disabled={index === 0}>
                   ← Forrige
-                </button>
+                </Button>
                 <span className="attempt-pager-position" aria-live="polite">Oppgave {index + 1} av {groups.length}</span>
-                <button
-                  type="button"
-                  className="attempt-step"
+                <Button variant="quiet" size="small"
                   onClick={() => setIndex((value) => Math.min(groups.length - 1, value + 1))}
                   disabled={isLast}
                 >
                   Neste →
-                </button>
+                </Button>
               </div>
               {setTask ? (
                 <Suspense fallback={<p className="attempt-muted" role="status">Laster oppgaven…</p>}>
