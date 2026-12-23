@@ -28,7 +28,7 @@ Et fag kan ha begge formatene. Velg format per pensumområde.
 
 1. **Kilder i rekkefølge.** Pensumkilden er fasit for læringsmål. Forelesningsmaterialet brukes for temainndeling og
    notasjon. En supplerende lærebok brukes der pensumkilden ikke er nok, med kapittel oppgitt. Avvik fra kilden
-   merkes. Format A lister kildene i feltet `sources`. Format B lister dem i pensumkontrollen.
+   merkes. Format A lister kildene i feltet `sources`. Format B oppgir dem i kortene og på temasidene.
 2. **Hvert læringsmål har en plass.** Målene dekkes av minst én side eller ett avsnitt, og dekningen kan etterprøves.
 3. **Det konkrete først.** En figur, simulering eller et eksempel kommer før teorien, slik fagenes pedagogiske
    standarder beskriver.

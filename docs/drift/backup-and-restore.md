@@ -118,7 +118,7 @@ Disse må finnes i en passordbehandler eller lages på nytt:
 - krypteringsnøkkelen `teorem-backup`
 - innlogging til Supabase, GitHub, Google Cloud, e-posttjenesten og domeneleverandøren
 - databasepassordet, og passordet til rollen `teorem_publisher`
-- SMTP-passordet og klienthemmeligheten for Google, se [e-postoppsett](auth-smtp-setup.md) og [Google-innlogging](auth-google-oauth-setup.md)
+- SMTP-passordet og klienthemmeligheten for Google, se [innlogging](auth-setup.md)
 - hemmelighetene til `delete-account`: `ACCOUNT_DELETION_ENABLED` og `ACCOUNT_DELETION_ORIGINS`
 - på GitHub: `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` og variabelen `VITE_ACCOUNT_DELETION_ENABLED`
 - DNS-oppsettet og GitHub Pages-innstillingen for domenet
@@ -136,26 +136,8 @@ Gjør dette to ganger i året, og etter store endringer i databasen. Testen bruk
 
 3. Slett miljøet med `supabase stop --no-backup`. Det inneholder ekte brukerdata.
 
-### Resultat 22. desember 2026
-
-**Bekreftet med ekte data, lokalt**
-
-- 8 690 rader, 766 filer (468 MB) og alle tilgangsregler var like etter gjenoppretting. Database og filer tok under ett minutt.
-- Fingeravtrykket av rettigheter og regler var likt i produksjon og i den gjenopprettede basen.
-- Appen ble bygget fra koden i kopien og brukt mot den gjenopprettede basen: innlogging med en eksisterende adminkonto og en ny testkonto, fag, flashcards, notater, bilder og adminsider. Uinnloggede fikk ikke lese brukerdata eller filer.
-- Innholdslageret fra kopien var identisk med mappen.
-- Skadet fil, feil nøkkel, endret innhold og et testmiljø som ikke var tomt, ble avvist.
-
-**Simulert**
-
-- Overgang til ny prosjektadresse er testet på den lokale basen, ikke i et ekte nytt prosjekt.
-- Innlogging med eksisterende konto ble gjort med en engangslenke. Passord-hashene er like, men ingen ekte passord er prøvd.
-
-**Ikke testet**
-
-- Supabase sin egen gjenoppretting. Den kan bare kjøres mot produksjon eller et betalt, nytt prosjekt.
-- Et nytt prosjekt hos Supabase, med Google-innlogging, e-post, Edge Function og domene.
-- Gjenoppretting på en annen Mac.
+Sist bekreftet 22. desember 2026 med ekte data: alle rader, filer og tilgangsregler var like, og appen virket mot den gjenopprettede
+basen. **Ikke prøvd:** Supabase sin egen gjenoppretting, et nytt prosjekt hos Supabase, og gjenoppretting på en annen Mac.
 
 ## Hvor mye kan gå tapt
 
@@ -165,8 +147,5 @@ Gjør dette to ganger i året, og etter store endringer i databasen. Testen bruk
 | Med ukentlig kopi | inntil 24 timer (Supabase), inntil 7 dager hvis prosjektet er borte | inntil 7 dager | inntil 7 dager |
 | Med PITR i tillegg | inntil 2 minutter | uendret | uendret |
 
-### PITR
-
-Med Point-in-Time Recovery kan databasen settes tilbake til et bestemt tidspunkt. Det koster omtrent 100 USD i måneden for 7 dager, 200 for 14 og 400 for 28. Tjenesten krever også minst Small som maskinstørrelse, omtrent 15 USD mot 10 for Micro. Samlet regning med Pro går da fra omtrent 25 til 130 USD i måneden. PITR er ikke omfattet av forbrukstaket. Kilder: [sikkerhetskopier](https://supabase.com/docs/guides/platform/backups) og [pris på PITR](https://supabase.com/docs/guides/platform/manage-your-usage/point-in-time-recovery), lest 22. desember 2026.
-
-**Anbefaling: ikke nå.** PITR beskytter ikke filene, og få brukere lagrer noe hver dag. Vurder det på nytt når Teorem tar betalt, eller når mange bruker siden daglig i en eksamensperiode.
+Point-in-Time Recovery (PITR) er ikke i bruk. Det koster over 100 USD ekstra i måneden og beskytter ikke filene. Vurder det på nytt
+når Teorem tar betalt.

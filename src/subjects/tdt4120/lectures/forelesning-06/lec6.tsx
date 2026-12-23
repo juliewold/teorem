@@ -2,7 +2,7 @@
 // Forelesning 6: Dynamisk programmering (ordinært eksamenspensum). Temainndelingen følger lysarkene
 // (forelesn06_kort.pdf, side 4): 1 Mer om dekomponering, 2 Stavkapping, 3 Dyn. prog.: hva er det?, 4 LCS, 5 Ryggsekk.
 // Temaene 6 og 7 er øving 6 og eksamensrepetisjon. Standarden: docs/standarder/tdt4120-pedagogisk-standard.md.
-// Pensumkontroll: docs/kontroll/tdt4120/tdt4120-pensumkontroll-forelesning-6.md. Læringsmål F1–F9 og Z1–Z10 (pensumheftet s. 8).
+// Læringsmål F1–F9 og Z1–Z10 (pensumheftet s. 8).
 import { rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { PseudoBlock } from "../forelesning-02a/lec2a";

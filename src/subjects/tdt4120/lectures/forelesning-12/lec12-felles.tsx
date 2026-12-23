@@ -59,7 +59,7 @@ function segDist(px, py, ax, ay, bx, by) {
 }
 
 // Etiketter i grafen er ren farget tekst (rollefargen, med mørk variant på mørk side), uten bokser og uten hvit kontur.
-// Brikker (sirkler) brukes bare for noder. Visuell standard, avsnitt 41.
+// Brikker (sirkler) brukes bare for noder. Visuell standard, avsnitt 39.
 const CH_W = 9.6; // anslag: bredde per tegn ved 15 px fet skrift, brukt til plassering
 function tokW(tk) { return tk.t.length * CH_W; }
 export function tokensWidth(tokens) { return (tokens || []).reduce((a, tk) => a + tokW(tk), 0); }

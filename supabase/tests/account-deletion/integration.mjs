@@ -104,7 +104,7 @@ if(process.argv[3]==='setup'){
  const schema=await readFile('supabase/tests/account-deletion/schema.sql','utf8');
  sql("SET app.account_deletion.integration='synthetic-only';"+schema);
  // Same order as the production deployment; each later migration extends the earlier targets.
- for(const migration of ['20261101_account_deletion','20261118_account_deletion_log','20261118_practice_history','20261121_flashcard_practice_progress','20261203_exam_bank_progress']) sql(await readFile(`database/history/migrations/${migration}.sql`,'utf8'));
+ for(const migration of ['20261101_account_deletion','20261118_account_deletion_log','20261118_practice_history','20261121_flashcard_practice_progress','20261203_exam_bank_progress']) sql(await readFile(`supabase/tests/account-deletion/migrations/${migration}.sql`,'utf8'));
  const names=['survivor','reader-success','admin-success','storage-owner','unknown-dependency','silent-child','silent-parent','raised-error','early-parent','ui-success','ui-owner'];
  const users={};for(const label of names)users[label]=await createUser(label,label==='admin-success'?'admin':'user');
  sql(`INSERT INTO notes(content,created_by) VALUES ('synthetic shared note',${uuid(users['reader-success'].id)});`);

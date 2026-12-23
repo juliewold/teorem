@@ -1,5 +1,5 @@
 // @ts-nocheck
-// Forelesning 12: én fargestandard og én visuell standard for rollene (visuell standard, avsnitt 17, 23, 38, 40 og 41).
+// Forelesning 12: én fargestandard og én visuell standard for rollene (visuell standard, avsnitt 17, 38 og 39).
 // Hver rolle har ÉN farge (c), og den brukes overalt: figur, kanter, pilhoder, variabelpanel, pseudokode, gul boks og KaTeX.
 // Verdier, tall og variabler er ren farget tekst, uten bokser. Noder er sirkler (rollenoder har tint, nøytrale noder
 // følger temaet). Mørk side bruker de lysere variantene (dark) der bakgrunnen er mørk. Gul boks er alltid lys.

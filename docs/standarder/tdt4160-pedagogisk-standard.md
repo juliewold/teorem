@@ -80,8 +80,6 @@ Fargen følger rollen i instruksjonen, ikke registernummeret. Samme register kan
 derfor ha ulik farge i ulike steg, fordi rollen er ulik (for eksempel lest i ett steg,
 skrevet i et annet).
 
-| Rolle | Farge | Brukes for |
-| --- | --- | --- |
 Tabellen viser kantfargen (`c` i `F3_FARGER`), som brukes for piler og kanter. Pastellbakgrunnen
 og teksten for rollen hentes med `brikkeStil`.
 

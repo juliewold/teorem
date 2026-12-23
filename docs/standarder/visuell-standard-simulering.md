@@ -1,14 +1,13 @@
 # Visuell standard for algoritmesimuleringer
 
-Dette er den visuelle standarden for alle simuleringer i TDT4120-forelesningene. Pedagogiske regler står i
-`docs/standarder/tdt4120-pedagogisk-standard.md`.
+Den visuelle standarden for alle simuleringer i TDT4120. Pedagogiske regler står i
+[den pedagogiske standarden](tdt4120-pedagogisk-standard.md).
 
-**Referansen** er Insertion-Sort i forelesning 1 (tema 4), `forelesning-01/lec1-insertion-sim.tsx`. Den åpnes på den faktiske
-nettsiden før arbeidet starter. Standarden gjelder alle senere simuleringer. Hver algoritme får likevel en visualisering som
-passer den. Bruk referansen, ikke kopier den rett av.
+**Referansen** er Insertion-Sort i forelesning 1, tema 4 (`forelesning-01/lec1-insertion-sim.tsx`). Åpne den på nettsiden før arbeidet
+starter. Hver algoritme får likevel en visualisering som passer den. `Sim6` i `forelesning-06/lec6-felles.tsx` er mønsteret for rammen,
+og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 
-Standarden er samlet fra forelesning 1–6. Erfaringer er merket med forelesningen de kommer fra, slik at det er lett å se hvor
-reglene kommer fra. Ny erfaring legges inn i riktig avsnitt.
+«F3» betyr at regelen kommer fra forelesning 3. Numrene på avsnittene er faste, fordi koden viser til dem. Derfor mangler noen.
 
 ## 1. Prinsipper
 
@@ -76,7 +75,7 @@ Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.ts
 | `A` | turkis | F4 | `A` | grønnturkis | F5 (tabell) |
 | `C`, `K` | oliven | F4, F6 (ryggsekktabellen) | `y` | brun | F5 (tegnet) |
 
-Avvik som er kjent og ikke rettet: se nederst. Forelesning 4 har `n` rosa og `A` turkis, og forelesning 6 har `x` grønnturkis.
+Forelesning 4 har `n` rosa og `A` turkis, og forelesning 6 har `x` grønnturkis.
 
 **Forelesning 7** (`forelesning-07/lec7-farger.tsx`, `CHIP7`): samme oppbygning som forelesning 5 (avsnitt 32).
 Hver rolle har én brikke (`chip7`), og figur, pseudokode, variabelpanel og gul boks leser fra samme palett. Roller: `i` blå,
@@ -195,98 +194,8 @@ Kontrollen gjøres for hvert steg i hver simulering, i lys og mørk modus, på M
    vanskeligste stegene (F5). Automatiske kontroller er ikke nok alene.
 5. **Faglig kontroll.** Pseudokodelinjen, variabelverdiene, figurens tilstand og den gule forklaringen stemmer i hvert steg (F5).
 6. **Konsoll, build, lint og tester** etter siste endring (F5).
-7. **Gjenstående kontroller** skrives i pensumkontrollen for forelesningen, ærlig og konkret.
+7. **Gjenstående kontroller** føres opp i pull requesten, ærlig og konkret.
 8. **Gul forklaringsboks.** Hver tekst er rollefarget der den skal være, og kontrollen i avsnitt 33 er gjort for hvert steg.
-
-## 11. Kjente visuelle avvik
-
-Disse avvikene må vurderes før de aktuelle forelesningene endres.
-
-- **`n`:** rosa i forelesning 4, skiferblå i forelesning 5 og 6. Forelesning 5 og 6 er konsekvente med hverandre.
-- **`x`:** rosa (pivot) i forelesning 3–5, grønnturkis i forelesning 6. Forelesning 6 bruker `x` for tegnet X[i] i LCS.
-- **`A`:** turkis i forelesning 4, grønnturkis i forelesning 5 og 6.
-- **Samme farge, to variabler i samme forelesning:** `c` (LCS-tabellen) og `key` (cache) er lilla i forelesning 6. Det er ikke et problem i samme steg, men bør følges opp hvis begge brukes der.
-- **Mac-komponent:** forelesning 1 og 3 bruker `MacKode`, forelesning 5 og 6 bruker `Mac5`.
-- **Forelesning 4:** kallstripen står inne i simuleringen. Forelesning 5 og 6 har den på temasiden.
-- **Markup:** tre ulike syntakser for tall i tekst (se punkt 5). Ny forelesning bruker én konsekvent.
-- **Forelesning 7:** fraksjonell ryggsekk har ingen Mac-kodevindu, fordi lysarkene ikke har pseudokode for den (2026-11-29).
-  Alle andre simuleringer i forelesning 7 bruker `Mac5` gjennom `Sim7` (`lec7-felles.tsx`).
-
-## 12. Erfaringer fra forelesning 7
-
-- **Felles ramme `Sim7`** (`forelesning-07/lec7-felles.tsx`) følger forelesning 6: figur til venstre (skalert med `FitFig`),
-  Mac-kodevindu, variabelpanel og gul boks til høyre. Under 820 px legges delene under hverandre. Grunnoppsettet er ikke endret.
-  Det som er nytt, er at `F7Player` bare er en innpakning rundt `Sim7`, slik at simuleringsdataene kan brukes uendret.
-- **Statiske figurer har bakgrunn fra temaet.** Bakgrunner og tekst skal bruke `var(--surface)` og `var(--fg)`. Hardkodede lyse
-  farger ga ulesbar tekst i mørk modus (forkastede stolper i aktivitetsutvelgelse og tidslinjene i `lec7-figurer.tsx`).
-- **Forkastede elementer** vises med stiplet kant og samme bakgrunn og tekstfarge som resten. Det er ikke en egen grå farge.
-- **Variabelpanelet:** verdibokser som er lange lister, bryter over linjer og vokser i høyden. Faste høyder ga tekst utenfor
-  rammen (prioritetskøen Q i Huffman).
-- **Huffman:** løvnoder viser bokstaven. Indre noder viser summen av frekvensene, ikke de sammenslåtte bokstavene, slik at
-  «ABCDEF:90» blir «sum 90». Køen viser brikker på formen «BOKSTAV = frekvens».
-- **Fraksjonell ryggsekk:** sekken er et felles segment-bar på W kg. Tatt vekt er fargelagt, ledig kapasitet er stripet,
-  og en delvis gjenstand er stripet i sin egen farge. Gjenstandskortene viser v, w og v/w, og en rad viser sorteringen.
-- **Temanavn i navigasjonen** holdes korte (under ca. 20 tegn). Lange navn ga høye rader i oversikten.
-- **Konsollen:** `createRoot`-advarsler kom fra den midlertidige forhåndsvisningen, ikke fra forelesningen. En ny fane er
-  nødvendig for å lese konsollen rent.
-
-## 13. Erfaringer fra forelesning 8
-
-- **Felles ramme `Sim8`** (`forelesning-08/lec8-felles.tsx`) følger `Sim7`. Figur til venstre. Høyre kolonne: knapper, Mac-kodevindu,
-  variabelpanel, og under den gul forklaringsboks. Tittelen står over rammen.
-- **Ingen legender over simuleringene.** Fargebetydningen forklares i stegene der den tas i bruk (for eksempel «Hvit betyr at noden ikke er oppdaget»).
-- **Variabler i tekst** får variabelfarge automatisk (`lt8` i `lec8-farger.tsx`): `u`, `v`, `Q`, `S`, `s`, `time`, `d[X]`, `f[X]` og `π[X]`.
-  Ord som inneholder bokstaven, for eksempel «vært», får ikke farge. Dette er grunnen til at overskrift og forklaring har riktig fargematching.
-- **Tabeller og køer** er firkanter og piller (`TabellBoks`, `Rekke8`). Køen har front og bakende merket, og stakken har bunn og topp merket.
-- **Piler, etiketter og verdier** skal ikke overlappe. Etiketter for d og f legges til venstre, høyre, over eller under noden, slik at de ikke
-  ligger på en pil. Halo rundt etiketter følger flatens bakgrunn (`var(--surface)`), slik at de er lesbare i mørk modus.
-- **Pseudokode:** bare de linjene som kjøres. Ved topologisk sortering og SCC vises `Topological-Sort` eller SCC-linjene pluss DFS-Visit,
-  siden DFS-Visit er den aktive koden under rekursjonen. Den ytre DFS(G)-løkken vises ikke, fordi den ikke er aktiv i disse simuleringene.
-- **Synkronisering:** etter at en node er ferdig, vises den ferdige noden i variabelpanelet og den gule boksen, og forelder settes først etter det.
-- **Prioritetskø (H9)** har ingen offisiell pseudokode. Høyre kolonne viser prioritetskøen som en liste i kodevinduets stil.
-- **Statiske figurer:** de fire kanttypene vises som små figurer med kantens farge. Intuisjonsfiguren for SCC viser en ring og én node utenfor.
-- **Oppgavefigurer** i kort vises med `figure`-feltet i kortet (`felles-eksamen.tsx`), med samme noder og kanter som originalen.
-- **Algoritmebanken:** lange pseudolinjer brytes (`pre-wrap`), og oppføringer kan bruke forelesningens variabelfarger (`pal`).
-
-## 14. Erfaringer fra forelesning 9
-
-- **Felles ramme `Sim9`** (`forelesning-09/lec9-felles.tsx`) følger `Sim8`. Figur til venstre, og høyre kolonne med knapper,
-  Mac-kodevindu, variabelpanel og gul boks. Under 820 px legges delene under hverandre.
-- **Fargefil** `lec9-farger.tsx` (`VCOL9`, `WIN9`). Variablene har samme farge som i forelesning 8 der de er samme. `key` er fiolett,
-  `π` brun, `Q` oliven, `A` grønnturkis, `w` gull, `rank` rosa og `x.p` himmelblå.
-- **Komponentfarger** i grafen (`COMP9`) er ikke variabelfarger. De forklares i stegene der de brukes.
-- **Kanttilstand**: valgt grønn, vurderes gull, forkastet rød og stiplet, mulig neste cyan og stiplet.
-- **Rangetiketter** står til høyre for roten, og under de andre nodene. En linje fra en node til forelderen går ikke gjennom en etikett.
-- **Høyde 280 px** for figurene. Med 260 px ble etiketter under noder kuttet på 375 px.
-- **Etiketter i grafer** (`G9`, `lec9-felles.tsx`): kantvekter og node-tekst plasseres der de ikke ligger oppå en annen kant eller
-  node. Plasseringen velges ved å prøve flere posisjoner, og ta den med størst avstand til alt annet.
-- **Pekerforest** (`DSFig`): nodene ligger på en sirkel, slik at en peker mellom to noder aldri går gjennom en tredje. Rangetallet
-  velges blant fire posisjoner, med størst avstand til pekere og noder.
-- **Aktiv kant** (`cur`) skal vises i grafen i samme steg som teksten sier «gul kant». Det var en feil i Prim før sluttkontrollen.
-- **Bannere** skal ikke bruke et nodenavn som mengdenavn (se pedagogisk standard, forelesning 9).
-
-## 15. Erfaringer fra forelesning 10 (2026-11-29): etiketter og kontroll
-
-- **Etiketter plasseres etter poeng, ikke fast.** `G10` i `forelesning-10/lec10-graf.tsx` prøver flere posisjoner for hver vektetikett (langs kanten, på begge sider, to avstander) og for d- og π-etiketter (over, høyre, venstre, under, og fire diagonaler). Den beste er den med størst avstand til kanter, noder, ringer og andre etiketter. Fast forskyvning ga etiketter oppå piler.
-- **Antiparallelle kanter forskyves likt.** To kanter u → v og v → u forskyves med samme avstand (8 px) i sin egen normal. Forskyvning med ulikt fortegn ga to linjer oppå hverandre.
-- **Ringer er reservert plass.** Ringen rundt u og v er større enn noden (r + 7 og r + 12). Etiketter holdes utenfor den største ringen, ellers dekkes d og π av markørene.
-- **Kjør overlappkontrollen per steg.** Et skript i nettleseren går gjennom alle steg. Det måler tekst mot tekst (bounding box), tekst mot kant (sampling av linjen i 19 punkter), og tekst mot node (rektangel mot sirkel). Kontrollen fant flere feil som ikke var synlige i stikkprøver: d-etiketter oppå piler, vektetikett 2 inntil node y, og to antiparallelle linjer oppå hverandre. Skriptet ligger ikke i repoet. Mønsteret er beskrevet her, så det kan gjenskapes.
-- **Figurer med ulik størrelse.** Grafer som er bredere enn 340 px, sendes med sin egen `W` og `H` (graf A og C: 370 × 290). `Sim10` har figurhøyde 310 px, slik at bunnetiketter ikke kuttes.
-
-
-## 16. Visuell kvalitetssikring etter forelesning 10
-
-Overlappkontrollen supplerer visuell kontroll. Den finner ikke kontrastfeil, tekst som går utenfor bokser, eller uklare farger.
-
-- **Statiske figurer kontrolleres også** for kontrast, tekst utenfor bokser og lesbarhet, i både lys og mørk modus. Bokser og tekst skal bruke `var(--surface)`, `var(--fg)` og `var(--muted)`. Pastellfarger som bakgrunn gir usynlig tekst i mørk modus.
-- **Figurer skal bruke bredden.** Statiske figurer fyller opptil 600 px, og grafer skal ikke være mindre enn tekstene i dem. Brukes `maxWidth` på grafen, blir den for liten.
-- **Variabelfarger følger variabelen, ikke nodenavnet.** `u.d` og `v.d` er d (oransje), `v.π` er π (gull), og `w(u,v)` er w (grønn). Samme regel gjelder i pseudokode, variabelpanel, sammenligningsbokser, gul boks og KaTeX-tekst (`colourMath` i `lec10-farger.tsx`).
-- **Gul boks har egne mørke varianter.** Tokenene er lyse i mørk modus og gir svak kontrast på gul bakgrunn. Den gule boksen bruker derfor `YBOX10` med mørkere verdier.
-- **Gammel og ny verdi vises med pil.** Når en kant gir en forbedring, viser variabelpanelet `7 → 6`, grafen viser ny verdi, og den gule boksen forklarer det. Ingen av dem skal vise en annen verdi uten forklaring.
-- **Prioritetskø er sortert etter d, minst først.** Øverste element er markert, og det er tydelig at det ikke er en FIFO-kø.
-- **Rå LaTeX er ikke tillatt i fagtekst.** Tekst i tabeller og lister skal gå gjennom `rt`/`rtc`. Lange celler skal kunne brytes over linjer.
-- **Forklaringer er korte.** Figurtekst, forklaringsboks og huskeregel skal ikke gjenta hverandre.
-- **Kontroll i nettleseren** gjøres i lys og mørk modus, på Mac-bredde (1440 × 900) og liggende iPad (1180 × 820), side for side, med konsollen ren etter omstart.
 
 ## 17. Variabelfarger skal være visuelt forskjellige (gjelder alle forelesninger, fra forelesning 10)
 
@@ -360,16 +269,6 @@ løses med farge, ikke med bakgrunn. Ingen mellomtone i KaTeX kan nå 4,5:1 mot 
 
 Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet. En tekstboks-kontroll alene er ikke nok.
 
-## 19. Erfaringer fra forelesning 12 (2026-11-30): grafer, etiketter og kontroll
-
-- **Flytnett og restnett side om side.** Samme nodeplassering i begge paneler, og en tittel øverst i hvert panel. Med Mac-bredde står figuren til venstre, og kode, variabelpanel og gul boks står til høyre. Når simuleringen er smalere enn 1000 px, legges kode og forklaring under figuren, og under 640 px stables alt (`sim12-main` og `sim12-side`, med container queries). Under 375 px skaleres figuren mye, så etikettene blir små (en kjent begrensning).
-- **Tittelbåndet er reservert.** Øverst i hvert panel er det 26 px uten noder og etiketter (`TOP` i `lec12-felles.tsx`). En etikett over en node kolliderte ellers med tittelen.
-- **Etiketter velges, ikke fast.** `NetGroup12` prøver kandidatposisjoner langs kurven, til begge sider og i to avstander. Den velger posisjonen med størst avstand til alle kurver, alle noder, alle andre etiketter, tittelbåndet og panelkanten. For nodeetiketter gjelder det samme, og i tillegg ringen rundt den aktive noden (ring på R + 5).
-- **Antiparallelle buer.** To kanter i motsatt retning bøyes ±14 px. Etiketten følger kurven, og ikke en rett linje mellom nodene. Den rette linjen mellom to bøyde buer ga feil etiketter.
-- **Variabelfarger for maks-flyt** (`lec12-farger.tsx`): s turkis, t rosa, c skifer, f brun, cf grønn, D fuchsia (flaskehals `c_f(p)`, kapasitet `c(S, T)` i snittet og mengden S), d lime (avstand i BFS), Q fiolett (kø), og bakoverkant rød og stiplet. Blå brukes ikke i forelesningen. Turkis er bare kilden s. Oransje er bare forøkende sti (`o`).
-- **Forklaringen står i gul boks**, og den bruker de mørke variantene av variabelfargene (`YBOX12`). Matematikk har transparent bakgrunn (`.c12-math`).
-- **Overlappskontrollen** i nettleseren måler tekst mot tekst, tekst inne i node, kant over tekst og kant gjennom node, per steg. Den fant feil som ikke var synlige i stikkprøver: d-etiketter på en vertikal kant, og en etikett på en annen etikett.
-
 ## 20. Kanter og markering av aktive kanter (gjelder alle simuleringer og figurer fra forelesning 12)
 
 **Regelen:** En kant er én linje. Når den blir aktiv, endres bare farge. Linjetykkelse, pilhode, posisjon og kurve endres ikke.
@@ -395,53 +294,6 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 - **Kodevinduet, variabelpanelet og den gule boksen til høyre** (`grid-template-columns: minmax(0,1fr) minmax(340px,420px)`, `sim12-main`). Det gir hele simuleringen på en Mac-skjerm uten scrolling.
 - **Under 1000 px simuleringsbredde** legges kodevinduet og forklaringen ved siden av hverandre under figuren. Under 640 px stables alt. Bruddpunktene er container queries på `sim12-box`, ikke viewport-bredder.
 - **Grafene skal ikke bli små.** Panelene skaleres med `FitFig`, med maks 1,2 ganger. Under 375 px blir figuren mindre enn en halv skjerm, og det er en kjent begrensning.
-
-## 23. Fargesystem for forelesning 12 (endelig)
-
-Én betydning per farge. Samme farge brukes i graf, pilhode, pseudokode, variabelpanel og gul boks.
-
-| Nøkkel | Betydning | Lys / mørk | Brukes i |
-|---|---|---|---|
-| `s` | kilden | teal `#0f766e` / `#5eead4` | nodeetikett og rand på s |
-| `t` | sluket | rosa `#db2777` / `#f9a8d4` | nodeetikett og rand på t |
-| `c` | kapasitet | skifer `#475569` / `#cbd5e1` | `c` i `f/c`, kapasitet i flytnett og matching |
-| `f` | flyt | fiolett `#6d28d9` / `#c4b5fd` | `f` i `f/c`, `|f|`, kodelinjer med `.f` |
-| `cf` | restkapasitet framover | grønn `#15803d` / `#86efac` | tall på framoverkanter i restnettet |
-| `back` | bakoverkant (↩) | rød, stiplet `#dc2626` / `#f87171` | bakoverkanter i restnettet |
-| `o` | forøkende sti `p` | oransje `#c2410c` / `#fb923c` | aktive kanter i begge paneler, pilhode, `p` i kode, `sti` i variabelpanel |
-| `D` | flaskehals `c_f(p)`, kapasitet `c(S, T)` i snittet, mengden `S` | fuchsia `#a21caf` / `#e879f9` | flaskehalstall, `c_f(p)` i kode og variabelpanel, `c(S, T)` og `S` i min-snitt-simuleringen og i tekst |
-| tekstfarge | snittkanter (kanter fra S til T) | `var(--fg)` | snittkantene i min-snitt-simuleringen |
-| `d` | avstand i BFS | lime `#4d7c0f` / `#bef264` | `d=` på nodene |
-| `Q` | kø i BFS | brun `#92400e` / `#d6a06a` | køen `Q` i variabelpanelet og tekst |
-| grå | inaktiv kant (ingen variabel) | `#64748b` / `#94a3b8` | kanter som ikke er aktive (`--c12-edge`) |
-
-**Regler.** Oransje er ikke brukt til flyt. Violett er flyt, og den er ikke brukt til andre betydninger. Blå brukes ikke. Teal er bare for s. Rød er bare for bakoverkanter. Ved aktivering endres kantens farge, ikke tykkelsen.
-
-**Erfaring:** Variablene (CSS-variabler `--c12-*`) ble bare skrevet første gang modulen ble lastet. Etter en hot reload stod en gammel palett igjen, og de nye nøklene (`o`) fikk ugyldig farge. Pilene ble svarte, og kantene ble usynlige i mørk modus. Variablene skrives nå på nytt ved hver innlasting, og alle farger har en reservefarge (`var(--c12-x, #hex)`). Testet: når `--c12-o` fjernes fra stilarket, faller aktiv kant tilbake til reservefargen `#ea580c` og forblir oransje. Ved ny innlasting er verdien `#fb923c` i mørk modus og `#c2410c` i lys modus.
-
-**Kontroll i nettleseren:** for hvert steg i hver simulering måles kontrasten mellom kantfargen og flatens bakgrunn (krav: minst 3:1), og det kontrolleres at pilhodet har samme farge som kanten. I forelesning 12 er minste kontrast 4,8:1 i lys modus og 5,9:1 i mørk modus.
-
-## 24. Erfaringer fra forelesning 13 (2026-11-30): statiske figurer for NP
-
-**Mengder og klasser**
-- Klassene har egne farger i alle figurer og tekster: P grønn, NP blå, co-NP fiolett, NP-hard oransje, NPC rosa. Blå og turkis brukes ikke i samme figur.
-- En skjæring tegnes med `clipPath` på den ene formen. Da er området nøyaktig det som skal vises, og ikke en tilfeldig overlapp (NPC = NP ∩ NP-hard).
-- Der noe skal ligge utenfor en mengde, tegnes det utenfor den stiplede grensen, aldri som et hull inni.
-- For P = NP er de trivielle språkene i et eget område utenfor NP-hard, og ikke i NPC.
-
-**Fargematching og kontrast**
-- Tekst i felt med farget fyll er `var(--fg)`, og fargen står i kanten og i punktene. Rosa og grønn tekst på tintet fyll ga for lav kontrast.
-- Bokser bruker `var(--surface)` med farget kant. Pastellbakgrunn med farget tekst ga under 4,5:1.
-- Det er kontrollert i lys og mørk modus.
-
-**Layout**
-- Statiske figurer skaleres til bredden av temaet (`maxWidth: 600`), ikke med en høydegrense. Høydegrensen ga figurer på ca. 400 px.
-- Pilhodene har `markerUnits="userSpaceOnUse"` og fast størrelse, som i forelesning 12.
-
-**Kontroll**
-- Etiketter er plassert med eksplisitte koordinater. En etikett som ligger på en stiplet linje, flyttes inn i formen eller ut av den.
-- SVG-tekst kontrolleres i nettleseren mot viewBox (`getBBox()`), mot annen tekst, og mot bakgrunnsrektangelet. Former skal ligge innenfor rektangelet.
-- Lange tekster kortes ned, slik at de ikke går utenfor boksen.
 
 ## 25. Delt løsning for gul forklaringsboks og aktiv kodelinje
 
@@ -520,20 +372,6 @@ Gjelder alle simuleringer, også i Algoritmebanken, og alle nye forelesninger. H
 - **Figur.** Figurer skaleres ned til kolonnen, men ikke opp over sin naturlige størrelse. Tekst i figuren skal være lesbar etter skalering.
 - **Stabil høyde.** `ReservertHoyde` brukes for figur, kode, variabelpanel og gul boks, slik at høyden er den samme i alle steg (avsnitt 26).
 - **Kontroll.** Høyden måles for alle steg i nettleseren, på Mac 1440 × 900 og iPad 1180 × 820. Sjekk også at det ikke er vannrett scrolling.
-
-
-## 30. Standard fra forelesning 6
-
-Gjelder alle nye og endrede simuleringer. Insertion-Sort i forelesning 1, tema 4, er referansen. Den åpnes i nettleseren før arbeidet starter, og den endres ikke.
-
-- **Layout.** Figur og tabell til venstre. Knapper, pseudokode, variabelpanel og gul forklaringsboks til høyre (`Sim6` i `forelesning-06/lec6-felles.tsx`). Under 820 px skjermbredde legges delene under hverandre. Hele simuleringen skal få plass på Mac 1440 × 900 og liggende iPad 1180 × 820 uten scrolling, og høyden skal være stabil (avsnitt 26).
-- **Verdibokser og indekspiller.** Verdier er firkanter, indekser er piller. Samme form i figur, tabell, variabelpanel, gul boks og tekst. Markup: `{{navn:verdi}}` for verdi, `{{pnavn:verdi}}` for indeks, og `[[navn:tekst]]` for fargede variabelnavn.
-- **Fargekoder.** Samme variabel har samme farge i figur, pseudokode, variabelpanel, tabell, gul boks og matematikk. Gjenbruk etablerte farger fra `lec6-farger.tsx` (`VCOL6`). Inaktive elementer og historikk dempes. Grønt brukes for ferdige eller bekreftede resultater.
-- **Gul forklaringsboks.** Én eq-linje med beregningen med konkrete verdier, og én txt-linje med hva som skjer, hvorfor, og resultatet. Forklaringen samsvarer med aktiv kodelinje, figur og variabelverdier i samme steg.
-- **Figur først.** Hvert steg viser faktisk utvikling i figuren (elementer kommer til, endres eller dempes). Tabellen fylles rad for rad, og den som regnes ut nå, er markert.
-- **Kun relevant pseudokode.** Bare linjene som kjøres vises. Ingen linjer kuttes.
-- **Sammenleggbare eksempler.** Lengre gjennomregnede eksempler ligger i `Eks` med tittel som sier hva som regnes ut (`Eks` i `shared/felles-losning.tsx`).
-- **Kontroll.** Hvert steg kontrolleres i nettleseren i lys og mørk modus, med fargematching mellom figur, pseudokode, panel og gul boks. Overlapp og kutting kontrolleres automatisk og visuelt.
 
 ## 31. Identiske brikker og tydelig avslutning (gjelder alle forelesninger)
 
@@ -629,51 +467,7 @@ function ufargede(yb) {
 // Bruk: for hver seksjon med data-sim: klikk «Start», og for hvert steg «Neste» og kall ufargede(yb).
 ```
 
-Kontrollen er gjort for forelesning 7 (2026-12-02). Den skal gjøres på nytt for hver ny forelesning, før godkjenning.
-
-## 34. Erfaringer fra forelesning 8
-
-- **Én rollepalett.** Forelesning 8 bruker `CHIP8` i `forelesning-08/lec8-farger.tsx`, med brikkene `chip8(rolle)`, `box8`, `VarsPanel8`, `YellowBox8`, `TabellBoks` og `Rekke8`. Figur, pseudokode, variabelpanel, tabeller, køer og gul boks leser samme farger. Tidligere var det egne variabelfarger (`--v-*`) for lec8.
-- **Kanter.** Kanttypene (`tree`, `back`, `fwd`, `cross`) og aktiv kant (`cur`) har egne roller og samme strek i alle figurer (avsnitt 20). Bakoverkant er rød og stiplet. Grønn er trekant, og oransje er aktiv kant.
-- **Ord med bokstav.** Variabler, verdier og nodenavn i gul boks er firkanter eller farget tekst. Nodenavn er nøytrale firkanter (`{{t:A}}`). `i` og `å` er vanlige ord og er akseptert.
-- **Prosa.** `rt8` i `lec8-farger.tsx` farger `[[rolle:…]]` med rollens farge, også i tekst utenfor simuleringene. Tidligere ble `[[u8:…]]`-markup ikke farget (klasse uten CSS).
-- **Ferdig-steg.** Alle simuleringer slutter med `final: true`, og gul boks viser «Ferdig!» først. Det endelige resultatet står i tekst og i figur.
-- **Figurer.** Sterke komponenter markeres med en halo rundt hver node, ikke med rektangler, fordi komponentene ikke er rektangulære og rektanglene overlappet. Nodetekst står lenger fra ringen.
-
-**Kontroll.** Automatisk kontroll for alle steg i BFS, DFS, H9, topologisk sortering og SCC: ingen ufargede bokstaver eller tall i gul boks, ingen rest av markup, og samme rolle har samme tekstfarge i hele steget. Visuell kontroll i nettleseren i lys og mørk modus for sluttsteg, tidlige og midtre steg.
-
-**Rettet etter visuell gjennomgang (samme dag).** Automatisk kontroll fanger ikke farger i SVG, i pseudokode, i nodetilstand eller i feil rolle. Derfor ble disse rettet etter å ha sett stegene i nettleseren:
-- Ytre løkke i DFS: variabelen `u` settes før hvert steg, slik at variabelpanelet viser samme node som teksten. Nodene i «svarte, hopp over» er nøytrale brikker, ikke `u`.
-- SCC: nodene beholder fasens tilstand i fase 2 og 3, i stedet for å bli hvite. Komponentene vises med fylte halo, ikke stiplet ring, så de ikke ser ut som `u`-ringen. Komponentfargene er `k1`–`k4` og er ikke lik variabelfargene.
-- Aktiv kant er guloransje (`cur`), skilt fra rød bakoverkant og falske sammenligninger. Kryss-kant er gulbrun (`cross`).
-
-**Siste rettelse (samme dag).**
-- **Prioritet i H9.** `p` er samme brikke (`chip8('p')`) i grafen (etikett under noden), i prioritetskøen og i gul boks.
-- **Nodetilstand og variabelroller.** Hvit, grå og svart er fyll og kant på selve noden. Variabelrollene vises som ring (`u`, `v`), som tekst under noden (`d`, `f`, `p`, `#`), og som kanter. Ingen variabelrolle brukes som nodefyll.
-- **Pilhoder i eksamenskort.** Hver graf har egne id-er for pilhodene. Like id-er gjorde at pilene forsvant i kort der flere grafer lå på samme side. Øving 8, spørsmål 17 og 5 er kontrollert etter endringen, og alle `marker-end` peker nå på en finnes definisjon.
-
-**Gjenstående avvik.**
-- Ikke alle steg i BFS, DFS, H9, topologisk sortering og SCC er visuelt kontrollert. Det er gjort stikkprøver, og automatisk kontroll er kjørt på alle steg i BFS, DFS og H9.
-- `d` (oransje) og aktiv kant (`cur`, guloransje) ligger nær hverandre i fargen. De forekommer i samme figur i BFS, men er ikke sammenblandet.
-- `p` og kryss-kant (`cross`) er begge gulbrune. De forekommer ikke i samme simulering.
-- Eksamenskort som ikke er nevnt over, er ikke visuelt kontrollert etter endringen i `Graph`.
-- Repository-wide ESLint har feil i andre filer (ikke forelesning 8).
-
-## 35. Erfaringer fra forelesning 9
-
-- **Trær med roten øverst.** Disjunkte mengder og Kruskal-skogen tegnes med roten øverst og barna under forelderen. Hver node har fast x-posisjon, og y-posisjonen følger dybden, så en node bare flytter seg vertikalt. Stikomprimering vises som at A flytter opp fra nivå 2 til nivå 1. Pilen peker mot forelderen. Rangetiketten legges der den ikke krysser en peker, en node eller en annen etikett.
-- **Nøytrale noder** er uten fyll, med kant og tekst i `var(--fg)`, og tilpasser seg lys og mørk modus.
-- **Rollenoder og etiketter** (ekstra etiketter og vekter også) er brikker: lys tint av rollefargen (`tint9`), rollens kant og rollefargen som tekst (`Pill9`). Det er samme oppbygning som verdibokser i forelesning 5.
-- **Nodenavn** A–E er nøytrale brikker i gul boks og får ikke variabelfarge. Kantsettet A skrives eksplisitt som `[[A:A]]`.
-- **Tall i gul boks** får rollefarge fra konteksten: rang etter «rang», key etter «key», og vekt i summer og mot key. Andre tall er nøytral tekst.
-- **Fargene forklares i steget**, ikke i en legende.
-- **Sluttsteg.** Alle simuleringer har `final: true` og «Ferdig!» først i gul boks. Sluttresultatet er grønt (`[[ok:…]]`). Sanne sammenligninger er grønne, og falske er røde (`[[bad:…]]`).
-
-**Gjenstående avvik.**
-- Lilla komponentfarge (`COMP9`) og fiolett `key` ligger nær hverandre. Komponentene er ikke variabler, men farge alene skiller dem ikke.
-- Liggende iPad (1180 × 820) og telefon er ikke kontrollert visuelt. Nettleserpanelet er 800 px bredt, så visuell kontroll er gjort på lav oppløsning.
-- Eksamenskort og øvingsfigurer i tema 7 bruker samme `G9`-figur, men er ikke visuelt kontrollert etter endringen.
-- Prim har ingen falsk sammenligning i denne grafen. Rødt for falsk sammenligning er kontrollert i kode, ikke i en simulering.
+Kontrollen gjøres for hver ny forelesning før godkjenning.
 
 ## 36. Krav for alle forelesninger (fra forelesning 9)
 
@@ -686,35 +480,6 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
 5. **Nodenavn farges ikke automatisk** som variabler med samme navn. Variabelen skrives eksplisitt, for eksempel `[[A:A]]`.
 6. **Rollefarger** er de samme i figur, pseudokode, variabelpanel, tabell og gul boks. Tall og etiketter med rolle (rang, key, vekt) får rollens farge.
 7. **Kontroll i nettleseren** i lys og mørk modus: overskrift, «Ferdig!», markup-rester, ufargede tall og bokstaver i gul boks, kontrast mot faktisk bakgrunn, tekst utenfor figuren, tekst mot tekst og kant mot node eller tekst. Den automatiske kontrollen er et supplement til det visuelle.
-
-## 37. Erfaringer fra forelesning 10
-
-- **Gul boks med markup, ikke bare automatisk farging.** `lt10` i `forelesning-10/lec10-farger.tsx` leser `[[nøkkel:tekst]]`
-  (farget tekst), `{{t:navn}}` (nodenavn som nøytral brikke) og `{{nøkkel:tekst}}` (variabelbrikke). Enkeltbokstaver u, v, d, w, π, Q
-  og S i ren tekst farges automatisk. `s` farges ikke automatisk, fordi `s` også er et nodenavn. Hjelperne `dK10`, `wK10`, `vd10`, `vpi10`,
-  `nd10`, `ok10` og `bad10` bygger markup for d-verdier, vekter, `n.d`, `n.π`, nodenavn, sann og falsk.
-- **Nodenavn er aldri variabler.** I forelesning 10 er `d` et nodenavn i DAG-grafen, og `s` er nodenavn i alle grafene. Nodene skrives som
-  `{{t:…}}` i gul boks og i sluttekstene, og variabelen `d` skrives som `[[d:d]]` eller `n.d`.
-- **Grønn er bare for sann og bekreftet.** Vekter (w) er oliven, ikke grønne, slik at «Ja» og «sann» ikke forveksles med kantvekter. Oliven er valgt bort fra fiolett v og oransje d.
-  Falsk og tap er rød (`[[bad:…]]`).
-- **Sluttsteg.** Alle simuleringer har `final` på siste steg, og gul boks viser «Ferdig!» først. Sluttstegene gir de endelige avstandene
-  (`dist10`): graf A (t = 2, x = 4, y = 7, z = −2), DAG (b = 2, c = 6, d = 5, e = 3) og graf C (t = 8, x = 9, y = 5, z = 7).
-- **RELAX.** Sammenligningen er skrevet som `v.d = dv > du + w = sum? Ja/Nei`, med tallene i sine farger. Sammenligningsboksen viser
-  `dv > sum`: sann og oppdater i grønt, falsk og ingen endring i rødt.
-
-**Kontroll (2026-12-02).** Automatisk tekstkontroll (`ufargede`, avsnitt 33) er kjørt på alle steg i RELAX, Bellman-Ford (graf A og
-graf B), DAG og Dijkstra (graf C og graf FAIL). Den fant ingen ufargede variabler, bare standardord som «i» og «og», tall i henvisninger
-(«forelesning 8»), og `Nøkkelen i Q` og «er allerede i». Ingen markup-rester. Visuell kontroll i nettleseren er gjort i lys og mørk modus
-for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og Bellman-Ford (steg 17 og sluttsteg).
-
-**Gjenstående avvik.**
-- Ikke alle steg er sett visuelt. Automatisk kontroll er kjørt på alle, og visuell kontroll er gjort på stikkprøver.
-- Liggende iPad og telefon er ikke kontrollert visuelt.
-- `w` (oliven) og «ja»-grønn (`#166534`) ligger nær hverandre i fargen. Vekter og «ja» står i ulike posisjoner i teksten, men det er et avvik.
-- Prioritetskøen Q (rosa) og komponentene i Prim-figurene er ikke kontrollert etter endringen.
-- PRINT-PATH er ikke i lysarkene for forelesning 10, og er merket som avvik i pensumkontrollen.
-- Etikettene i DAG-figuren er flyttet, slik at `d=6` og `π=d` ikke står oppå hverandre. `π=d` står fortsatt nær vekten `−1` i sluttsteget.
-- Den statiske topologifiguren (tema 4) har fem noder (a, s, b, c, d), mens DAG-simuleringen har seks (e også). Figuren er en generell illustrasjon, og er ikke endret.
 
 ## 38. Én kilde for rollefarger, og kanter som bare endrer farge (gjelder alle forelesninger, fra forelesning 11)
 
@@ -759,31 +524,17 @@ for RELAX (steg 4), Dijkstra (steg 7), DAG (steg 10, sluttsteg og etiketter) og 
 - **Utregninger.** Utregningen vises i korte mellomsteg, fordi pensum krever at kjøretidsutregningen forstås (pensumheftet, læringsmål Z6). Tabellen har antall ganger, kostnad per gang og total kostnad, og gruppefargene går gjennom alle stegene.
 - **Kontroll.** Gå gjennom hele siden, ikke bare én del. Sjekk at samme symbol har samme farge i kode, tabell, utregning, resultat og eksamenskort, i lys og mørk modus.
 
-**Kjent avvik.** Tett flytnett i matching (tema 6, runde 2–3): etiketter ligger nær kanter og noder.
+## 42. Regler samlet fra enkeltforelesninger
 
-## 40. Forelesning 13: simuleringer etter Insertion-Sort-oppsettet
-
-- **Ett oppsett for alle simuleringer.** `Sim13` i `forelesning-13/lec13-sim.tsx` gir samme layout som Insertion-Sort: figur til venstre,
-  og til høyre knapper, pseudokode, variabelpanel, ja/nei-markering og gul forklaringsboks. Stegtelleren står i tittelen.
-- **Gul boks med to linjer.** `eq` er beregningen eller sammenligningen med verdier. `txt` er hva som skjer og hvorfor.
-- **Ja og nei.** Sann sammenligning er grønn («Ja, sant»), og falsk er rød («Nei, falsk»). Det gjelder både figur og gul boks.
-- **Ferdig.** Siste steg har `final: true`, og gul boks viser «✓ Ferdig!» først, i grønt.
-- **Én rollepalett.** `ROLLE13` i `forelesning-13/lec13-farger.tsx` gir én farge per variabel. Brikkene (`Box13`) og teksten
-  (`[[rolle:tekst]]`, `{{rolle:verdi}}`) leser fra samme palett. Figur, kode, variabelpanel og gul boks bruker dem likt.
-- **Tallinjen for binærsøk.** lo er cyan, hi er gul-brun, k er fuchsia og p er oransje. Den samme fargen står i kode, variabelpanel,
-  figur og gul boks. Rød brukes bare for nei, og grønn bare for ja og ferdig.
-- **Grafer.** Sjekkede kanter er grønne, kanten som sjekkes nå er blå, og en feil kant er rød og stiplet. Den buer utenom nodene,
-  så den ikke ser ut som en kant som går gjennom en node.
-- **Kontroll.** Alle steg er kontrollert i nettleseren, i lys og mørk modus. Overlapp og kutt er sjekket automatisk.
-
-## 41. Forelesning 14: reduksjoner i Sim13-oppsettet
-
-- **Reduksjoner er simuleringer.** Hver reduksjon bruker samme oppsett som `Sim13` i forelesning 13: figur til venstre, og knapper, ja/nei og gul boks til høyre. Det gjelder også bevisoppskriften og widgetene i VERTEX-COVER → HAM-CYCLE.
-- **Variabler i den gule boksen har figurens farge.** Hver variabel i formel og tekst får rollen den har i figuren, via en fargeregel per simulering (`R14_*` i `lec14.tsx`). Den gule boksen bruker de lyse variantene, og figuren de mørke i mørk modus. Symboler som ikke er variabler, er ufarget (for eksempel φ og NP).
-- **Tilstand har forrang over rolle i figuren.** Valgte noder og rader er grønne. Når den siste formelen viser de valgte variablene, bruker den samme grønne farge (`eqRules`).
-- **Ett eksempel gjennom hele reduksjonen.** Figuren viser én instans som omformes steg for steg. Eksemplene er kretsen, stjernen med k = 1 og tabellen for SUBSET-SUM.
-- **Ja-svar til slutt.** Siste steg har et spørsmål med grønn «Ja, sant» og «✓ Ferdig!», og det endelige resultatet står i den gule boksen.
-- **Ingen legende over figuren.** Fargebetydningen står i steget der den brukes.
-- **Ikke gjenta i figur og gul boks.** Likheter står i den gule boksen, ikke i figuren.
-- **Reduksjonsfunksjonen `f`** har en egen farge (amber), den samme som pilene.
-- **Avvik.** VERTEX-COVER → HAM-CYCLE er en forenkling av CLRS-konstruksjonen. Det står i pensumkontrollen for forelesning 14.
+- **Etiketter i grafer** plasseres ved å prøve flere posisjoner og velge den med størst avstand til kanter, noder, ringer og andre etiketter.
+- **Motsatte kanter** mellom samme noder forskyves eller bøyes like mye hver sin vei. Etiketten følger kurven, ikke en rett linje.
+- **Ringen rundt en aktiv node** er reservert plass. Det samme gjelder tittelbåndet øverst i et panel.
+- **Farger i mørk modus:** bakgrunner og tekst i figurer bruker `var(--surface)`, `var(--fg)` og `var(--muted)`. Tekst i felt med farget fyll er `var(--fg)`.
+- **Ingen legende over simuleringen.** Fargen forklares i steget der den tas i bruk.
+- **Pilhoder har egne ID-er per figur.** Like ID-er gjør at pilene forsvinner når flere grafer står på samme side.
+- **CSS-variabler for farger har en reservefarge**, `var(--navn, #hex)`, og skrives på nytt når modulen lastes.
+- **Prioritetskøer** er sortert med det neste elementet øverst og markert, så de ikke ligner en vanlig kø.
+- **Gammel og ny verdi** vises med pil, for eksempel `7 → 6`.
+- **Mengder og klasser:** et snitt tegnes med `clipPath`, og noe som ligger utenfor en mengde, tegnes utenfor grensen.
+- **Reduksjoner** er simuleringer med ett eksempel som omformes steg for steg.
+- **Rå LaTeX** skal aldri være synlig i fagteksten.

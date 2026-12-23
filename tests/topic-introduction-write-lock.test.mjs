@@ -10,17 +10,7 @@ import { test } from "node:test";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = (path) => readFileSync(join(root, path), "utf8");
 
-test("migration 20261222 revokes writes on topic_introductions from anon and authenticated", () => {
-  const migration = read("database/history/migrations/20261222_restrict_topic_introduction_writes.sql");
-  assert.match(migration, /REVOKE INSERT, UPDATE, DELETE, TRUNCATE ON public\.topic_introductions FROM anon, authenticated;/);
-});
-
-test("the rollback for 20261222 restores the authenticated write grants", () => {
-  const rollback = read("database/history/rollbacks/20261222_restrict_topic_introduction_writes_rollback.sql");
-  assert.match(rollback, /GRANT INSERT, UPDATE, DELETE ON public\.topic_introductions TO authenticated;/);
-});
-
-test("the database test for 20261222 exists", () => {
+test("the database test for the write lock exists", () => {
   assert.ok(existsSync(join(root, "supabase/tests/rules/topic-introduction-writes.sql")));
 });
 

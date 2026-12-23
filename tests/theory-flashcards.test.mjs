@@ -22,7 +22,7 @@ test("theory cards have unique IDs, four different choices and valid math", () =
 });
 
 test("the seed migration holds every theory card and only inserts", async () => {
-  const sql = await readFile("database/history/migrations/20261208_tdt4120_theory_flashcards.sql", "utf8");
+  const sql = await readFile("tests/fixtures/flashcards/20261208_tdt4120_theory_flashcards.sql", "utf8");
   for (const { id } of theoryCards) assert.ok(sql.includes(id), id);
   assert.ok(sql.includes("ON CONFLICT DO NOTHING"));
   assert.doesNotMatch(sql, /^\s*(UPDATE|DELETE|DROP|ALTER|TRUNCATE)\b/m);
