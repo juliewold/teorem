@@ -1,4 +1,4 @@
-import { getNoteImagePath, noteImageReference } from "../../../services/media/privateStorage";
+import { getNoteImage, noteImageReference, type NoteImageBucket } from "../../../services/media/privateStorage";
 import type { Editor } from '@tiptap/core';
 import { closeHistory } from '@tiptap/pm/history';
 import { discardUploads } from '../../../services/media/fileStorage';
@@ -46,14 +46,16 @@ function normalizeImportHtml(html: string): Document {
   return doc;
 }
 
-export async function prepareNoteImport(html: string, files: File[], upload: (file: File) => Promise<string>): Promise<string> {
+export async function prepareNoteImport(html: string, files: File[], upload: (file: File) => Promise<string>, bucket: NoteImageBucket = "note-images"): Promise<string> {
   const doc = normalizeImportHtml(html);
   const images = Array.from(doc.querySelectorAll('img'));
   const pending: Array<{ image: HTMLImageElement; file: File }> = [];
   for (const image of images) {
     const src = image.getAttribute('src') ?? '';
-    const storedPath = getNoteImagePath(src);
-    if (storedPath) { image.setAttribute('src', noteImageReference(storedPath)); continue; }
+    const stored = getNoteImage(src);
+    // A private image must never end up in the course content.
+    if (stored?.bucket === 'private-notes' && bucket !== 'private-notes') throw Error('Bildet ligger i Mine notater og kan ikke brukes i fagnotater. Last det opp på nytt her.');
+    if (stored) { image.setAttribute('src', noteImageReference(stored.path, stored.bucket)); continue; }
     if (!src.startsWith('data:image/')) {
       // A clipboard file can identify one image unambiguously, but never guess multiple positions.
       if (images.length === 1 && files.length === 1) pending.push({ image, file: files[0] });
@@ -90,7 +92,7 @@ export async function readImportFile(file: File): Promise<string> {
 }
 
 /** Keep the original selection stable while uploads run; one insertion/undo step. */
-export async function importIntoEditor(editor: Editor, load: () => Promise<string>, files: File[] = [], upload = storeNoteImage): Promise<void> {
+export async function importIntoEditor(editor: Editor, load: () => Promise<string>, files: File[] = [], upload: (file: File) => ReturnType<typeof storeNoteImage> = storeNoteImage, bucket: NoteImageBucket = "note-images"): Promise<void> {
   if (!editor.isEditable) throw Error('Vent til pågående import er ferdig.');
   const selection = { from: editor.state.selection.from, to: editor.state.selection.to };
   const original = editor.state.doc;
@@ -99,13 +101,13 @@ export async function importIntoEditor(editor: Editor, load: () => Promise<strin
   try {
     const html = await prepareNoteImport(await load(), files, async file => {
       const result = await upload(file); uploaded.push(result.path); return result.url;
-    });
+    }, bucket);
     if (editor.isDestroyed || !editor.state.doc.eq(original)) throw Error('Notatet ble endret under import. Prøv igjen.');
     editor.view.dispatch(closeHistory(editor.state.tr));
     if (!editor.commands.insertContentAt(selection, html)) throw Error('Innholdet kunne ikke settes inn.');
     editor.view.dispatch(closeHistory(editor.state.tr));
   } catch (error) {
-    await discardUploads('note-images', uploaded);
+    await discardUploads(bucket, uploaded);
     throw error;
   } finally { if (!editor.isDestroyed) editor.setEditable(true); }
 }

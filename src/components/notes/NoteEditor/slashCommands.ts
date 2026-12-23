@@ -1,5 +1,5 @@
 import type { Editor } from "@tiptap/react";
-import { simulationsForSubject } from "../../../data/note-simulations/registry";
+import { NOTE_SIMULATIONS, simulationsForSubject } from "../../../data/note-simulations/registry";
 import {
   BadgeCheck,
   BookMarked,
@@ -317,9 +317,9 @@ export const slashCommands: SlashCommandItem[] = [
   },
 ];
 
-// Simuleringene i slash-menyen er bare de som hører til faget i notatet.
-const simulationCommands = (subjectId: string): SlashCommandItem[] =>
-  simulationsForSubject(subjectId).map((simulation): SlashCommandItem => ({
+// Simuleringene i slash-menyen er bare de som hører til faget i notatet. Private notater (null) kan bruke alle.
+const simulationCommands = (subjectId: string | null): SlashCommandItem[] =>
+  (subjectId === null ? NOTE_SIMULATIONS : simulationsForSubject(subjectId)).map((simulation): SlashCommandItem => ({
     title: simulation.label,
     description: simulation.description,
     searchTerms: ["simulering", "animasjon", "interaktiv", simulation.id],
@@ -329,12 +329,12 @@ const simulationCommands = (subjectId: string): SlashCommandItem[] =>
     },
   }));
 
-const commandsForSubject = (subjectId: string): SlashCommandItem[] => [
+const commandsForSubject = (subjectId: string | null): SlashCommandItem[] => [
   ...slashCommands,
   ...simulationCommands(subjectId),
 ];
 
-export const filterSlashCommands = (query: string, subjectId: string): SlashCommandItem[] => {
+export const filterSlashCommands = (query: string, subjectId: string | null): SlashCommandItem[] => {
   const normalizedQuery = query.trim().toLowerCase();
 
   if (!normalizedQuery) {

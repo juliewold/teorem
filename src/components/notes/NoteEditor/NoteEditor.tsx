@@ -27,6 +27,8 @@ import { filterSlashCommands, type SlashCommandItem } from "./slashCommands";
 import { FormulaConceptLink } from "../../concepts/FormulaConceptLink/FormulaConceptLink";
 import { getConceptByIdFromDatabase } from "../../../services/concepts/conceptService";
 import type { Concept } from "../../../data/concepts/types";
+import { storeNoteImage } from "../../../services/notes/noteImagesService";
+import type { NoteImageBucket } from "../../../services/media/privateStorage";
 import type { NoteContentJson } from "../../../services/notes/notesService";
 
 import { NoteDocument } from "../NoteDocument/NoteDocument";
@@ -36,8 +38,10 @@ const lowlight = createLowlight(common);
 
 type NoteEditorProps = {
   value: string;
-  // Faget notatet hører til. Bare simuleringer for faget vises i slash-menyen.
-  subjectId: string;
+  // Faget notatet hører til. Bare simuleringer for faget vises i slash-menyen. null er et privat notat, som kan bruke alle.
+  subjectId: string | null;
+  // Hvor nye bilder lagres.
+  imageBucket?: NoteImageBucket;
   header?: ReactNode;
   onChange: (value: string, contentJson: NoteContentJson) => void;
 };
@@ -56,7 +60,7 @@ type FormulaControlsPosition = {
 };
 import { NoteEditorToolbar } from "./NoteEditorToolbar";
 import type { ConceptSelection } from "./noteEditorTypes";
-export const NoteEditor = ({ value, onChange, header, subjectId }: NoteEditorProps) => {
+export const NoteEditor = ({ value, onChange, header, subjectId, imageBucket = "note-images" }: NoteEditorProps) => {
   const outlineId = useId();
   const importInputRef = useRef<HTMLInputElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -520,10 +524,10 @@ export const NoteEditor = ({ value, onChange, header, subjectId }: NoteEditorPro
   const runImport = useCallback(async (load: () => Promise<string>, files: File[] = []) => {
     if (!editor) return;
     setIsUploadingImage(true);
-    try { await importIntoEditor(editor, load, files); }
+    try { await importIntoEditor(editor, load, files, file => storeNoteImage(file, imageBucket), imageBucket); }
     catch (error) { window.alert(error instanceof Error ? error.message : "Importen mislyktes."); }
     finally { setIsUploadingImage(false); }
-  }, [editor, setIsUploadingImage]);
+  }, [editor, imageBucket, setIsUploadingImage]);
   const uploadImage = (file: File) => runImport(async () => "", [file]);
 
   const handleImageUpload = async (event: ChangeEvent<HTMLInputElement>) => {
