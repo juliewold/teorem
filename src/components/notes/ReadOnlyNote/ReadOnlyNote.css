@@ -395,7 +395,7 @@
   height: 32px;
   padding: 0 1.8rem 0 0.65rem;
 
-  border: 1px solid var(--app-field-border);
+  border: 1px solid var(--app-muted);
   border-radius: 8px;
 
   background: rgba(255, 255, 255, 0.72);

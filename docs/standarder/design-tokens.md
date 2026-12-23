@@ -40,6 +40,33 @@ Profilfargen er den myke lillaen fra logoen, `#b38bf3`. Den er lik i begge temae
 aldri til tekst på lys bakgrunn (2,7:1). Der brukes `--app-accent`, som er en mørkere nyanse av samme farge. Siden har
 et svakt lilla skjær, kort og innholdsflater er hvite, og i mørkt tema har alle flater et diskret lilla skjær. Et nytt token krever minst tre reelle bruk og en verdi i begge temaer.
 
+### Fargepaletten
+
+Godkjent palett. Verdiene står i `tokens.css`, og tabellen oppdateres sammen med dem.
+
+| Bruk | Token | Lys | Mørk |
+| --- | --- | --- | --- |
+| Side | `--app-background` | `#fbf7ff` | `#211d2a` |
+| Kort og innholdsflate | `--app-surface` | `#ffffff` | `#2b2636` |
+| Hevet flate | `--app-surface-raised` | `#fcfafe` | `#342e41` |
+| Peker over | `--app-surface-hover` | `#eee9f5` | `#40384f` |
+| Dempet flate | `--app-soft` | `#f4f0f9` | `#372f45` |
+| Inndatafelt | `--app-input` | `#ffffff` | `#252030` |
+| Tekst | `--app-text` | `#1f1d24` | `#eeedf1` |
+| Dempet tekst | `--app-muted` | `#625f6a` | `#bdb7c8` |
+| Skillelinje | `--app-border` | `#e6e1ec` | `#40394c` |
+| Kontroll | `--app-control-border` | `#b6b0c0` | `#7d758c` |
+| Skjemafelt | `--app-field-border` | `#8b8496` | `#928aa1` |
+| Lenke og aktiv tekst | `--app-accent` | `#7049b8` | `#c6a8fa` |
+| Fremdrift og ikon | `--app-accent-bright` | `#9870df` | `#b38bf3` |
+| Valgt flate | `--app-accent-soft` | `#f2ecfd` | `#46386a` |
+| Fylt knapp | `--app-action` | `#b38bf3` | `#b38bf3` |
+| Fylt knapp, peker over | `--app-action-hover` | `#a57be8` | `#a57be8` |
+| Tekst på fylt knapp | `--app-on-action` | `#1f1d24` | `#1f1d24` |
+
+Kontrastkrav: tekst minst 4,5:1, stor tekst, skjemafelt og fokus minst 3:1. Fagfargene ligger i `SubjectCard.css`, med en mørkere tekstfarge
+i lyst tema og en lysere i mørkt.
+
 Tema står i `data-theme` på `<html>`. Et kort skript i `index.html` setter det før første visning, slik at en mørk side
 ikke starter lys. Deretter eier `ThemeProvider` verdien. 
 
