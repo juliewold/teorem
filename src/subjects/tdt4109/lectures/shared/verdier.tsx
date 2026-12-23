@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { minneFra, PythonFeil, regnUt, repr, type Feil, type TypeNavn, type Verdi } from "./python";
+import { minneFra, PythonFeil, regnUt, vis, type Feil, type TypeNavn, type Verdi } from "./python";
 
 // Verdier i tekst, tabeller og utregninger. Fargene er de samme som i kodevinduet: tekst er grønn, tall og True/False er
 // oransje. Typen står alltid med ord ved siden av, for int og float har samme farge.
@@ -7,7 +7,7 @@ import { minneFra, PythonFeil, regnUt, repr, type Feil, type TypeNavn, type Verd
 export function VerdiTekst({ verdi, utenType }: { verdi: Verdi; utenType?: boolean }) {
   return (
     <span className="itgk-verdi">
-      <code className={verdi.type === "str" ? "is-tekst" : ["int", "float", "bool"].includes(verdi.type) ? "is-tall" : undefined}>{repr(verdi)}</code>
+      <code className={verdi.type === "str" ? "is-tekst" : ["int", "float", "bool"].includes(verdi.type) ? "is-tall" : undefined}>{vis(verdi)}</code>
       {!utenType && verdi.type !== "type" && verdi.type !== "NoneType" && <small>{verdi.type}</small>}
     </span>
   );

@@ -1,0 +1,47 @@
+import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+
+// Tema 9.11: velg riktig samling.
+export function TemaVelg() {
+  return (
+    <div className="itgk-tema">
+      <p>Du kjenner nå fem måter å samle verdier på. Spør hva du skal <i>gjøre</i> med dataene, så gir valget ofte seg selv.</p>
+      <Tabell
+        kolonner={["", "Liste", "Tuppel", "Mengde", "Ordbok", "Array"]}
+        rader={[
+          ["Skrives", <code>[1, 2]</code>, <code>(1, 2)</code>, <code>{"{1, 2}"}</code>, <code>{'{"a": 1}'}</code>, <code>np.array([1, 2])</code>],
+          ["Tom", <code>[]</code>, <code>()</code>, <code>set()</code>, <code>{"{}"}</code>, "–"],
+          ["Slå opp med", "plass", "plass", "bare in", "nøkkel", "plass"],
+          ["Kan endres", "ja", "nei", "ja", "ja", "ja, men ikke lengden"],
+          ["Like verdier", "ja", "ja", "nei", "ja, men ikke nøkler", "ja"],
+          ["Kan være nøkkel", "nei", "ja", "nei", "nei", "nei"],
+        ]}
+      />
+
+      <h3>Fire spørsmål</h3>
+      <ol>
+        <li>Skal du slå opp på et navn, en kode eller noe annet enn et plassnummer? Bruk en <b>ordbok</b>.</li>
+        <li>Vil du vite hva som er ulikt, felles eller mangler? Bruk en <b>mengde</b>.</li>
+        <li>Skal du regne på mange tall? Bruk en <b>array</b>.</li>
+        <li>Hører et fast antall verdier sammen, som et koordinat? Bruk en <b>tuppel</b>. Ellers er en <b>liste</b> som regel riktig.</li>
+      </ol>
+
+      <h3>Hvorfor ikke alltid en liste?</h3>
+      <p>I en liste må Python se på ett element om gangen til den finner det rette. I en ordbok eller mengde går den nesten rett til svaret, også når det er en million elementer. Du trenger ikke vite hvordan det virker, men du bør kunne si at fordelen med en ordbok er <b>raskt oppslag på en nøkkel som betyr noe</b>.</p>
+      <VanligFeil>To lister som må holdes i samme rekkefølge, for eksempel navn og telefonnumre. Sorterer du den ene, stemmer ikke parene lenger. Bruk en ordbok.</VanligFeil>
+      <Husk>Oppslag: ordbok. Unike: mengde. Regning: array. Rekkefølge: liste.</Husk>
+
+      <ProvSelv svar={<>
+        <p>1: Ordbok, med registreringsnummeret som nøkkel. 2: Mengde, for bare ulike e-postadresser skal telles. 3: Liste, for rekkefølgen betyr noe. 4: Array, for du skal regne på alle tallene. 5: Ordbok med en tuppel som nøkkel, for eksempel <code>brett[(2, 3)] = "tårn"</code>.</p>
+      </>}>
+        <p>Hvilken samling passer best?</p>
+        <ol>
+          <li>Finn eieren av en bil ut fra registreringsnummeret.</li>
+          <li>Tell hvor mange ulike e-postadresser som har besøkt en side.</li>
+          <li>En kø der den første som kommer, får hjelp først.</li>
+          <li>Tusen temperaturer som skal gjøres om fra celsius til fahrenheit.</li>
+          <li>Hvilken brikke som står på hver rute i et stort brett der de fleste rutene er tomme.</li>
+        </ol>
+      </ProvSelv>
+    </div>
+  );
+}
