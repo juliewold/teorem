@@ -18,7 +18,7 @@
 
 .exam-page-heading .exam-meta {
   margin: 0;
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
 }
 
 .exam-page-progress {
@@ -40,14 +40,14 @@
 .exam-page-progress-bar {
   height: 8px;
   border-radius: var(--radius-pill);
-  background: #ece6fb;
+  background: var(--app-soft);
   overflow: hidden;
 }
 
 .exam-page-progress-fill {
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #8b5cf6, #a855f7);
+  background: var(--app-accent-bright);
   transition: width 0.3s ease;
 }
 
@@ -63,11 +63,11 @@
   align-items: center;
   min-height: 40px;
   padding: var(--space-8) var(--space-16);
-  border: 1px solid var(--theme-border, #ddd3f5);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
 
-  color: var(--theme-text, #201a39);
+  color: var(--app-text);
   font-weight: 700;
   text-decoration: none;
 
@@ -75,19 +75,19 @@
 }
 
 .exam-tab:hover {
-  border-color: #c4b0f5;
-  color: var(--app-accent-strong);
+  border-color: var(--app-control-border);
+  color: var(--app-accent);
 }
 
 .exam-tab.is-active {
-  border-color: #a78bfa;
-  background: var(--theme-soft, #f1eaff);
-  color: var(--app-accent-strong);
-  box-shadow: inset 0 -2px 0 #8b5cf6;
+  border-color: var(--app-control-border);
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  box-shadow: inset 0 -2px 0 var(--app-accent-bright);
 }
 
 .exam-tab:focus-visible {
-  outline: 2px solid var(--app-accent-bright);
+  outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
 
@@ -154,16 +154,16 @@
 .exam-pane-message {
   margin: 0 0 var(--space-12);
   padding: var(--space-16);
-  border: 1px dashed var(--theme-border, #d8c7ff);
+  border: 1px dashed var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
 }
 
 .exam-pane-error {
   border-style: solid;
-  background: #fef2f2;
-  color: #991b1b;
+  background: var(--app-danger-surface);
+  color: var(--app-danger-text);
 }
 
 .exam-ipad-upload {

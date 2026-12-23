@@ -124,7 +124,7 @@
 .exam-row-bar > span {
   display: block;
   height: 100%;
-  background: var(--app-accent);
+  background: var(--app-accent-bright);
 }
 .exam-row-bar .flashcard-progress-bar,
 .exam-row-bar > div {
@@ -156,9 +156,13 @@
   border-color: var(--app-accent);
 }
 .exam-row-button.is-primary {
-  border-color: var(--app-accent);
-  background: var(--app-accent);
-  color: #fff;
+  border-color: var(--app-action);
+  background: var(--app-action);
+  color: var(--app-on-action);
+}
+.exam-row-button.is-primary:hover {
+  border-color: var(--app-action-hover);
+  background: var(--app-action-hover);
 }
 .exam-row-link {
   color: var(--app-muted);
@@ -186,8 +190,4 @@
 .exam-row-bar {
     width: 100px;
   }
-}
-/* Lys tekst på lilla knapper blir for svak i mørk modus, der aksenten er lys. */
-:root[data-theme="dark"] .exam-row-button.is-primary {
-  color: #16111f;
 }

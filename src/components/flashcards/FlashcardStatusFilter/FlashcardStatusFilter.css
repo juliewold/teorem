@@ -12,12 +12,12 @@
   border-radius: var(--radius-pill);
   border: 1px solid var(--app-border);
   background: var(--app-surface);
-  color: var(--app-text-neutral);
+  color: var(--app-text);
   cursor: pointer;
 }
 .flashcard-status-chip-active {
-  border-color: rgba(124, 110, 230, 0.6);
-  background: rgba(124, 110, 230, 0.14);
+  border-color: var(--app-control-border);
+  background: var(--app-accent-soft);
   font-weight: 600;
 }
 .flashcard-status-count {

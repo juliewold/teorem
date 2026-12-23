@@ -37,10 +37,10 @@
   margin-top: 1.25rem;
   padding: 1.25rem var(--space-24);
 
-  border: 1px solid var(--theme-border, #e4d5f7);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
 
-  background: var(--theme-surface, linear-gradient(135deg, #f8f2ff, var(--app-surface)));
+  background: var(--app-surface);
 }
 
 .active-session-information {
@@ -57,14 +57,14 @@
 
   border-radius: var(--radius-12);
 
-  background: linear-gradient(135deg, #8b5cf6, #a855f7);
-  color: white;
+  background: var(--app-action);
+  color: var(--app-on-action);
 }
 
 .active-session-information .page-label {
   margin: 0;
 
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 
   font-size: var(--text-12);
   font-weight: 800;
@@ -81,7 +81,7 @@
 }
 
 .active-session-information span {
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
   font-size: var(--text-12);
 }
 
@@ -119,7 +119,7 @@
 .practice-stats-label {
   margin: 0 0 var(--space-4);
 
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 
   font-size: var(--text-12);
   font-weight: 800;
@@ -130,7 +130,7 @@
 .practice-stats h3 {
   margin: 0;
 
-  color: var(--app-text-strong);
+  color: var(--app-text);
 
   font-size: var(--text-18);
 }
@@ -149,10 +149,10 @@
 
   padding: var(--space-16);
 
-  border: 1px solid var(--theme-border, #eadff5);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
 
-  background: var(--theme-surface, linear-gradient(135deg, var(--app-surface-raised), var(--app-surface)));
+  background: var(--app-surface);
 
   transition:
     transform 0.18s,
@@ -163,13 +163,13 @@
 .practice-stat-card:hover {
   transform: translateY(-2px);
 
-  border-color: var(--theme-control-border, #d6c1ed);
+  border-color: var(--app-control-border);
 
   box-shadow: var(--app-shadow-raised);
 }
 
 .practice-stat-card strong {
-  color: var(--app-text-strong);
+  color: var(--app-text);
 
   font-size: 1.65rem;
   line-height: 1;
@@ -178,7 +178,7 @@
 .practice-stat-card span {
   margin-top: var(--space-8);
 
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 
   font-size: var(--text-12);
   font-weight: 600;
@@ -238,7 +238,7 @@
 .practice-reset-topic select {
   padding: var(--space-12);
 
-  border: 1px solid var(--theme-border, #ddd2ea);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-8);
 }
 

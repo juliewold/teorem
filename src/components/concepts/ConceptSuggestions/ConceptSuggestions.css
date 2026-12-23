@@ -1,14 +1,14 @@
 .concept-suggestions {
   margin-top: 40px;
   padding-top: var(--space-32);
-  border-top: 1px solid var(--app-border-neutral);
+  border-top: 1px solid var(--app-border);
 }
 
 .concept-suggestions h2 {
   margin: 0 0 var(--space-16);
   font-size: var(--text-20);
   font-weight: 700;
-  color: var(--theme-text, #111827);
+  color: var(--app-text);
 }
 
 .concept-suggestions-list {
@@ -26,7 +26,7 @@
   padding: var(--space-16) var(--space-16);
 
   background: var(--app-surface);
-  border: 1px solid var(--app-border-neutral);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
 }
 
@@ -39,14 +39,14 @@
   margin: 0 0 var(--space-6);
   font-size: var(--text-16);
   font-weight: 600;
-  color: var(--theme-text, #111827);
+  color: var(--app-text);
 }
 
 .concept-suggestion-content p {
   margin: var(--space-8) 0 0;
   max-width: 700px;
 
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-14);
   line-height: 1.5;
 }
@@ -56,10 +56,10 @@
 
   padding: var(--space-4) var(--space-8);
 
-  background: var(--theme-soft, #f3f4f6);
+  background: var(--app-soft);
   border-radius: var(--radius-6);
 
-  color: var(--theme-muted, #4b5563);
+  color: var(--app-muted);
   font-size: var(--text-12);
   font-weight: 600;
 }
@@ -80,10 +80,10 @@
   padding: var(--space-10) var(--space-10);
 
   background: var(--app-surface);
-  border: 1px solid var(--theme-border, #d1d5db);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-8);
 
-  color: var(--theme-text, #111827);
+  color: var(--app-text);
   font: inherit;
 }
 

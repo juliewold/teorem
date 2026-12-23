@@ -39,7 +39,7 @@
 .subject-overview-title .subject-description {
   max-width: 66ch;
   margin: var(--space-6) 0 0;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-15);
   line-height: 1.5;
 }
@@ -58,11 +58,11 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-15);
 }
 .subject-overview-progress-row strong {
-  color: var(--theme-text, #211a32);
+  color: var(--app-text);
   font-size: var(--text-16);
   font-variant-numeric: tabular-nums;
 }
@@ -76,10 +76,10 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--app-accent);
+  background: var(--app-accent-bright);
 }
 .subject-overview-progress-link {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-13);
   text-decoration: none;
 }
@@ -134,12 +134,12 @@
   padding: var(--space-4) var(--space-2);
   border: 0;
   background: none;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font: inherit;
   font-size: var(--text-15);
   cursor: pointer;
 }
-.subject-overview-later-toggle:hover { color: var(--theme-text, #211a32); }
+.subject-overview-later-toggle:hover { color: var(--app-text); }
 .subject-overview-later-toggle:focus-visible {
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;

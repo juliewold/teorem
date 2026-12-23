@@ -43,7 +43,7 @@
   font-weight: 600;
 }
 :root[data-theme="dark"] .exam-set a {
-  color: var(--app-accent-light);
+  color: var(--app-accent);
 }
 .exam-set .exam-points {
   margin-top: 0;

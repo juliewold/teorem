@@ -18,7 +18,7 @@
 }
 
 .note-menu-button:hover {
-  background: var(--theme-surface-raised, #f2f2f2);
+  background: var(--app-surface-raised);
 }
 
 .note-menu-dropdown {
@@ -56,7 +56,7 @@
 }
 
 .note-menu-dropdown button:hover {
-  background: var(--theme-surface-raised, #f7f7f7);
+  background: var(--app-surface-raised);
 }
 
 .note-menu-dropdown .note-menu-delete-option {
@@ -64,7 +64,7 @@
 }
 
 .note-menu-dropdown .note-menu-delete-option:hover {
-  background: var(--theme-surface-raised, #fff1f1);
+  background: var(--app-surface-raised);
 }
 
 .note-modal-message {
@@ -88,14 +88,14 @@
 
   padding: var(--space-12) var(--space-14);
 
-  border: 1px solid var(--theme-border, #e8e8e8);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
 
   cursor: pointer;
 }
 
 .note-move-option:hover {
-  background: var(--theme-surface-raised, #f8f8f8);
+  background: var(--app-surface-raised);
 }
 
 .note-move-option input {

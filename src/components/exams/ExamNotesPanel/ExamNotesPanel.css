@@ -28,15 +28,15 @@
   gap: var(--space-12);
 
   padding: var(--space-24);
-  border: 1px dashed var(--theme-border, #d8c7ff);
+  border: 1px dashed var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
 }
 .exam-notes-missing h3 {
   margin: 0;
   font-size: var(--text-18);
-  color: var(--theme-text, #201a39);
+  color: var(--app-text);
 }
 .exam-notes-picker {
   margin-top: var(--space-16);
@@ -62,16 +62,16 @@
   gap: var(--space-8);
 
   padding: var(--space-8) var(--space-12);
-  border: 1px solid var(--theme-border, #ddd3f5);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
 }
 .exam-notes-search input {
   flex: 1;
   min-width: 0;
   border: none;
   background: transparent;
-  color: var(--theme-text, #201a39);
+  color: var(--app-text);
   font: inherit;
   outline: none;
 }
@@ -90,14 +90,14 @@
   border: 1px solid transparent;
   border-radius: var(--radius-12);
   background: transparent;
-  color: var(--theme-text, #201a39);
+  color: var(--app-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
 }
 .exam-notes-picker-item:hover:not(:disabled) {
   background: var(--app-soft);
-  border-color: #d8c7ff;
+  border-color: var(--app-control-border);
 }
 .exam-notes-picker-item:disabled {
   opacity: 0.55;
@@ -107,12 +107,12 @@
   font-weight: 700;
 }
 .exam-notes-picker-meta {
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
   font-size: var(--text-13);
 }
 .exam-notes-picker-empty {
   padding: var(--space-10) var(--space-12);
-  color: var(--theme-muted, #6b6486);
+  color: var(--app-muted);
 }
 
 /* Dark theme: values that differ from the token used in the light theme. */

@@ -7,7 +7,7 @@
   padding: var(--space-24);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border: 1px solid var(--app-border-strong);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-20);
   background: var(--app-surface);
   color: var(--app-text);

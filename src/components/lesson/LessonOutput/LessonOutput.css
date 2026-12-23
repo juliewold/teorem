@@ -1,6 +1,6 @@
 .lesson-output {
   margin: 20px 0;
-  border: 1px solid var(--app-border-neutral);
+  border: 1px solid var(--app-border);
   border-radius: 16px;
   overflow: hidden;
   background: var(--theme-surface-raised, #f8fafc);
@@ -9,9 +9,9 @@
 .lesson-output-header {
   padding: 10px 16px;
   font-weight: 700;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   background: var(--theme-soft, #f3f4f6);
-  border-bottom: 1px solid var(--app-border-neutral);
+  border-bottom: 1px solid var(--app-border);
 }
 
 .lesson-output pre {

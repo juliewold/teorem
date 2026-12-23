@@ -7,6 +7,6 @@
 }
 
 .concept-link:hover {
-  color: var(--theme-accent, #5b21b6);
-  border-bottom-color: var(--theme-accent, #5b21b6);
+  color: var(--app-accent);
+  border-bottom-color: var(--app-accent);
 }

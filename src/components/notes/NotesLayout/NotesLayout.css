@@ -12,7 +12,7 @@
 .notes-outline-header span { color: var(--app-accent); font-size: var(--text-12); font-weight: 700; }
 .notes-outline-header h2 { margin: var(--space-6) 0 0; font-size: var(--text-15); line-height: 1.4; overflow-wrap: anywhere; }
 .notes-outline-all { display: block; padding: var(--space-10); margin-bottom: var(--space-16); color: var(--app-muted); font-size: var(--text-13); text-decoration: none; border-radius: var(--radius-8); }
-.notes-outline-all[aria-current] { background: var(--app-soft); color: var(--app-accent); font-weight: 600; }
+.notes-outline-all[aria-current] { background: var(--app-accent-soft); color: var(--app-accent); font-weight: 600; }
 .notes-outline-folder { margin-bottom: var(--space-8); }
 .notes-outline-folder-heading { display: flex; align-items: center; border-radius: var(--radius-8); background: color-mix(in srgb,var(--folder-tone) 12%,var(--app-surface)); border-left: 3px solid color-mix(in srgb,var(--folder-tone) 55%,var(--app-surface)); }
 .notes-outline-folder-heading > button { display: grid; place-items: center; flex: 0 0 28px; padding: var(--space-12) 0; border: 0; background: transparent; color: var(--app-muted); cursor: pointer; }
@@ -27,7 +27,7 @@
 .notes-outline-note svg { flex-shrink: 0; margin-top: var(--space-2); }
 .notes-outline-note span { overflow-wrap: anywhere; }
 .notes-outline-note:hover { background: var(--app-soft); color: var(--app-text); }
-.notes-outline-note.is-current { background: var(--app-soft); border-left-color: var(--app-accent); color: var(--app-accent); font-weight: 600; }
+.notes-outline-note.is-current { background: var(--app-accent-soft); border-left-color: var(--app-accent); color: var(--app-accent); font-weight: 600; }
 .notes-outline-unfiled h3 { padding: var(--space-12) var(--space-10) var(--space-4); margin: 0; font-size: var(--text-12); color: var(--app-muted); }
 .notes-outline-status { padding: var(--space-8) var(--space-10); font-size: var(--text-12); color: var(--app-muted); line-height: 1.5; }
 .notes-workspace-content { min-width: 0; container-type: inline-size; }

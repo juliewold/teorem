@@ -15,7 +15,7 @@
 }
 
 .exam-progress-label {
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 700;
   text-transform: uppercase;
@@ -46,11 +46,7 @@
 
 .exam-progress-fill {
   height: 100%;
-  background: linear-gradient(
-    90deg,
-    #8b5cf6,
-    #a855f7
-  );
+  background: var(--app-accent-bright);
   border-radius: inherit;
   transition: width 0.3s ease;
 }
@@ -73,7 +69,7 @@
 }
 
 .exam-progress-title {
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 700;
 }
@@ -82,11 +78,11 @@
   grid-row: 1 / 3;
   grid-column: 2;
   font-size: var(--text-24);
-  color: var(--theme-text, #201a39);
+  color: var(--app-text);
 }
 
 .exam-progress-card small {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-13);
 }
 

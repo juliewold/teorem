@@ -12,7 +12,7 @@
 /* Gammel note-content-styling */
 
 .note-label {
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
   font-weight: 700;
 }
 
@@ -44,7 +44,7 @@
   margin: 2.75rem auto 1.75rem;
 
   border: none;
-  border-top: 1px solid rgba(155, 110, 232, 0.1);
+  border-top: 1px solid var(--app-border);
 }
 
 @media (max-width: 700px) {
@@ -89,10 +89,10 @@
   margin: -3.25rem 0 var(--space-24) auto;
   padding: var(--space-4);
 
-  border: 1px solid rgba(139, 92, 246, 0.08);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
 
-  background: var(--theme-surface-raised, rgba(250, 248, 253, 0.88));
+  background: var(--app-surface-raised);
 
   box-shadow: var(--app-shadow-card);
 

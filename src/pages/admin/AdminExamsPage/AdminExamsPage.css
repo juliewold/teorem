@@ -5,7 +5,7 @@
 
 .page-label {
   margin: 0 0 var(--space-8);
-  color: var(--app-accent-light);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -15,12 +15,12 @@
 .page-description {
   margin-top: var(--space-8);
   margin-bottom: var(--space-32);
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
 }
 
 .admin-exam-card {
   padding: 1.75rem;
-  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-24);
   background: var(--app-surface);
   box-shadow: var(--app-shadow-card);
@@ -45,7 +45,7 @@
 .admin-exam-form select {
   width: 100%;
   padding: var(--space-14) var(--space-16);
-  border: 1px solid rgba(167, 116, 255, 0.25);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
   color: inherit;
@@ -54,14 +54,14 @@
 
 .admin-exam-form input:focus,
 .admin-exam-form select:focus {
-  outline: 2px solid rgba(155, 110, 232, 0.22);
-  border-color: var(--app-accent-light);
+  outline: 2px solid var(--app-accent);
+  border-color: var(--app-accent-bright);
 }
 
 .admin-exam-form input:disabled,
 .admin-exam-form select:disabled {
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #777);
+  color: var(--app-muted);
   cursor: not-allowed;
 }
 
@@ -78,7 +78,7 @@
 
 .admin-exam-help {
   margin: 0;
-  color: var(--theme-muted, #777);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 
@@ -109,7 +109,7 @@
   align-items: center;
   gap: 1.25rem;
   padding: 1.25rem;
-  border: 1px solid rgba(167, 116, 255, 0.15);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
@@ -121,13 +121,13 @@
 
 .uploaded-exam-content > p {
   margin: 0;
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
 }
 
 .uploaded-exam-content > span {
   display: inline-block;
   margin-top: var(--space-6);
-  color: var(--app-accent-light);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 600;
 }
@@ -139,7 +139,7 @@
 }
 
 .uploaded-exam-files span {
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 

@@ -3,12 +3,12 @@
   padding: var(--space-16) 20px;
 
   background: var(--app-surface);
-  border: 1px solid var(--theme-border, #ede9fe);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
 
   box-shadow: var(--app-shadow-raised);
 
-  color: var(--theme-text, #1f2937);
+  color: var(--app-text);
 }
 
 .concept-popover-header {
@@ -31,27 +31,27 @@
   border: 0;
   border-radius: var(--radius-8);
 
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-20);
   cursor: pointer;
 }
 
 .concept-popover-close:hover {
-  background: var(--theme-soft, #f5f3ff);
+  background: var(--app-soft);
   color: var(--app-accent);
 }
 
 .concept-popover h3 {
   margin: var(--space-8) 0 var(--space-6);
 
-  color: var(--theme-text, #111827);
+  color: var(--app-text);
   font-size: var(--text-16);
 }
 
 .concept-popover p {
   margin: 0;
 
-  color: var(--theme-muted, #4b5563);
+  color: var(--app-muted);
   line-height: 1.6;
 }
 
@@ -74,13 +74,13 @@
 }
 
 .concept-popover-explanation-toggle:hover {
-  color: var(--theme-accent, #5b21b6);
+  color: var(--app-accent);
 }
 
 .concept-popover .concept-popover-explanation-text {
   margin-top: var(--space-8);
 
-  color: var(--theme-muted, #4b5563);
+  color: var(--app-muted);
   font-size: var(--text-14);
   line-height: 1.6;
 }
@@ -96,7 +96,7 @@
 }
 
 .concept-popover-page-link:hover {
-  color: var(--theme-accent, #5b21b6);
+  color: var(--app-accent);
 }
 
 /* Innhold hentet fra koblede definisjoner og teoremer */
@@ -110,7 +110,7 @@
 
 .concept-popover-note-item {
   padding-top: var(--space-12);
-  border-top: 1px solid var(--theme-border, #ede9fe);
+  border-top: 1px solid var(--app-border);
 }
 
 .concept-popover-note-item:first-child {
@@ -129,7 +129,7 @@
 }
 
 .concept-popover-note-html {
-  color: var(--theme-text, #374151);
+  color: var(--app-text);
   font-size: var(--text-14);
   line-height: 1.55;
 }
@@ -141,7 +141,7 @@
 .concept-popover-note-source {
   display: block;
   margin-top: var(--space-8);
-  color: var(--theme-muted, #9ca3af);
+  color: var(--app-muted);
   font-size: var(--text-12);
   text-decoration: none;
 }
@@ -152,6 +152,6 @@
 
 .concept-popover-content-status {
   margin: var(--space-12) 0 0;
-  color: var(--theme-muted, #9ca3af);
+  color: var(--app-muted);
   font-size: var(--text-13);
 }

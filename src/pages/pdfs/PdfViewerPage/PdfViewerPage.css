@@ -24,7 +24,7 @@
 .pdf-lecture-file {
   margin: var(--space-4) 0 1.25rem;
 
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 

@@ -11,7 +11,7 @@
 .admin-video-card {
   min-width: 0;
   padding: var(--space-24);
-  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.16));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-20);
   background: var(--app-surface);
   box-shadow: var(--app-shadow-card);
@@ -19,7 +19,7 @@
 
 .admin-video-card h2 {
   margin: 0 0 1.25rem;
-  color: var(--theme-text, #211a32);
+  color: var(--app-text);
   font-size: var(--text-20);
 }
 
@@ -30,7 +30,7 @@
 
 .admin-video-form label {
   margin-top: var(--space-8);
-  color: var(--theme-text, #3f3455);
+  color: var(--app-text);
   font-size: var(--text-14);
   font-weight: 700;
 }
@@ -40,33 +40,33 @@
   width: 100%;
   min-width: 0;
   padding: var(--space-14) var(--space-16);
-  border: 1px solid rgba(167, 116, 255, 0.25);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
-  color: var(--theme-text, #211a32);
+  color: var(--app-text);
   font: inherit;
 }
 
 .admin-video-form input::placeholder {
-  color: var(--theme-muted, #aaa2b5);
+  color: var(--app-muted);
 }
 
 .admin-video-form input:focus,
 .admin-video-form select:focus {
-  outline: 3px solid rgba(155, 110, 232, 0.14);
-  border-color: var(--app-accent-light);
+  outline: 3px solid var(--app-accent);
+  border-color: var(--app-accent-bright);
 }
 
 .admin-video-form input:disabled,
 .admin-video-form select:disabled {
   cursor: not-allowed;
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #8c8595);
+  color: var(--app-muted);
 }
 
 .admin-video-field-help {
   margin: var(--space-2) 0 var(--space-6);
-  color: var(--theme-muted, #777080);
+  color: var(--app-muted);
   font-size: var(--text-13);
   line-height: 1.5;
 }
@@ -87,7 +87,7 @@
 
 .preview-label {
   margin: 0 0 var(--space-16);
-  color: var(--app-accent-light);
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -109,7 +109,7 @@
 }
 
 .video-preview-structure span {
-  color: #8c69d0;
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 800;
   letter-spacing: 0.05em;
@@ -117,7 +117,7 @@
 }
 
 .video-preview-structure strong {
-  color: var(--theme-text, #34284a);
+  color: var(--app-text);
   overflow-wrap: anywhere;
 }
 
@@ -140,7 +140,7 @@
   box-sizing: border-box;
   padding: var(--space-24);
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #777080);
+  color: var(--app-muted);
   text-align: center;
   line-height: 1.5;
 }
@@ -169,7 +169,7 @@
   margin: 0;
   padding-bottom: var(--space-12);
   border-bottom: 2px solid var(--app-border);
-  color: var(--theme-text, #35294a);
+  color: var(--app-text);
   font-size: var(--text-18);
 }
 
@@ -180,7 +180,7 @@
 
 .uploaded-video-topic-group {
   overflow: hidden;
-  border: 1px solid rgba(167, 116, 255, 0.15);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
@@ -196,7 +196,7 @@
 
 .uploaded-video-topic-heading h4 {
   margin: 0;
-  color: #49346f;
+  color: var(--app-text);
   font-size: var(--text-16);
 }
 
@@ -205,7 +205,7 @@
   padding: var(--space-6) var(--space-10);
   border-radius: var(--radius-pill);
   background: var(--app-surface);
-  color: #7950c6;
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 800;
 }
@@ -218,7 +218,7 @@
 
 .uploaded-video-subtopic-group {
   overflow: hidden;
-  border: 1px solid rgba(167, 116, 255, 0.12);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
 }
@@ -234,7 +234,7 @@
 
 .uploaded-video-subtopic-heading h5 {
   margin: 0;
-  color: var(--theme-muted, #57426e);
+  color: var(--app-muted);
   font-size: var(--text-15);
 }
 
@@ -248,7 +248,7 @@
   align-items: center;
   gap: var(--space-16);
   padding: var(--space-16);
-  border-top: 1px solid var(--theme-border, #eeeaf3);
+  border-top: 1px solid var(--app-border);
 }
 
 .uploaded-video-item:first-child {
@@ -268,7 +268,7 @@
 
 .uploaded-video-information p {
   margin: var(--space-6) 0 0;
-  color: var(--theme-muted, #7b7482);
+  color: var(--app-muted);
   font-size: var(--text-13);
   overflow-wrap: anywhere;
 }
@@ -278,7 +278,7 @@
   padding: var(--space-4) var(--space-8);
   border-radius: var(--radius-pill);
   background: var(--app-soft);
-  color: #7450b5;
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 800;
 }

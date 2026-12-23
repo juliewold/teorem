@@ -24,8 +24,8 @@
 .site-search-field input::placeholder { color: var(--app-muted); opacity: 1; }
 .site-search-field input:hover { border-color: var(--app-accent); }
 .site-search-field input:focus {
-  border-color: #a879ee;
-  box-shadow: 0 0 0 3px rgb(168 121 238 / 15%);
+  border-color: var(--app-accent-bright);
+  box-shadow: 0 0 0 3px var(--app-accent-soft);
 }
 @media (max-width: 600px){.site-search-field :is(input[type="search"],.global-search input){ font-size: var(--text-16); padding-left: var(--space-32); }
 .site-search-field > svg { left: 10px; width: 16px; }

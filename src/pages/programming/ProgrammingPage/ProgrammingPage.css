@@ -25,7 +25,7 @@
 .programming-hero p {
   max-width: 650px;
   line-height: 1.7;
-  color: #5f6472;
+  color: var(--app-muted);
 }
 
 .programming-grid {
@@ -46,7 +46,7 @@
 }
 
 .programming-card p {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   line-height: 1.6;
   margin-bottom: 20px;
 }
@@ -58,8 +58,8 @@
 }
 
 .programming-tag {
-  background: var(--theme-soft, #f3e8ff);
-  color: var(--app-accent-strong);
+  background: var(--app-soft);
+  color: var(--app-accent);
   padding: var(--space-8) var(--space-12);
   border-radius: var(--radius-pill);
   font-size: var(--text-14);
@@ -69,6 +69,6 @@
 }
 
 .programming-tag:hover {
-  background: #e9d5ff;
+  background: var(--app-soft);
   transform: translateY(-2px);
 }

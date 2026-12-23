@@ -6,15 +6,15 @@
   --attempt-surface: var(--app-surface);
   --attempt-border: var(--app-border);
   --attempt-muted: var(--app-muted);
-  --attempt-accent: #8b5cf6;
-  --attempt-accent-soft: var(--app-soft);
+  --attempt-accent: var(--app-accent);
+  --attempt-accent-soft: var(--app-accent-soft);
   --attempt-background: var(--app-background);
   --attempt-text: var(--app-text);
   --attempt-right: #1f7a4d;
   --attempt-wrong: #b42318;
   --attempt-warn: #b45309;
   --attempt-answered-bg: #e2f3e9;
-  --attempt-on-accent: #ffffff;
+  --attempt-on-accent: var(--app-surface);
   --attempt-work-width: 800px;
 
   width: 100%;
@@ -22,12 +22,10 @@
 }
 :root[data-theme="dark"] .attempt-sim,
 :root[data-theme="dark"] .attempt-results {
-  --attempt-accent: #a78bfa;
   --attempt-warn: #f5b355;
   --attempt-right: #6ee7a8;
   --attempt-wrong: #ff8a80;
   --attempt-answered-bg: #173a2a;
-  --attempt-on-accent: #16111f;
 }
 .attempt-muted {
   color: var(--attempt-muted);
@@ -50,13 +48,14 @@
   padding: 0 var(--space-14);
 }
 .attempt-submit {
-  background: var(--attempt-accent);
-  border-color: var(--attempt-accent);
-  color: #ffffff;
+  background: var(--app-action);
+  border-color: var(--app-action);
+  color: var(--app-on-action);
   font-weight: 700;
 }
-:root[data-theme="dark"] .attempt-submit {
-  color: #16111f;
+.attempt-submit:hover:not(:disabled) {
+  background: var(--app-action-hover);
+  border-color: var(--app-action-hover);
 }
 .attempt-submit:disabled,
 .attempt-step:disabled {

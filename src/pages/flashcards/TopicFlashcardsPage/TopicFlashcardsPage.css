@@ -7,7 +7,7 @@
 .flashcard-tema-group h3 {
   margin: 0 0 var(--space-12);
   font-size: var(--text-16);
-  color: var(--theme-muted, #746d79);
+  color: var(--app-muted);
 }
 /* Same cards as in practice, stacked. */
 .flashcard-tema-item {

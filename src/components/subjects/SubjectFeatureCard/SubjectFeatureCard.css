@@ -14,7 +14,7 @@
 }
 
 a.subject-feature-card:hover {
-  border-color: var(--theme-accent, #d8cafa);
+  border-color: var(--app-accent);
   box-shadow: var(--app-shadow-card);
 }
 
@@ -29,8 +29,8 @@ a.subject-feature-card:hover {
   width: 36px;
   height: 36px;
   border-radius: var(--radius-10);
-  background: var(--theme-soft, #f5f3ff);
-  color: var(--app-accent-bright);
+  background: var(--app-soft);
+  color: var(--app-accent);
 }
 
 .subject-feature-icon svg { width: 19px; height: 19px; }
@@ -50,14 +50,14 @@ a.subject-feature-card:hover {
 
 .subject-feature-copy p {
   margin: 0;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-14);
   line-height: 1.4;
 }
 
 .subject-feature-link {
   align-self: center;
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 }
 
 .subject-feature-card.subject-feature-card-empty {
@@ -67,18 +67,18 @@ a.subject-feature-card:hover {
 }
 
 [data-theme="dark"] .subject-feature-card.subject-feature-card-empty {
-  background: color-mix(in srgb, var(--theme-surface, #231e2e) 72%, #000000);
+  background: color-mix(in srgb, var(--app-surface) 72%, #000000);
 }
 
 .subject-feature-card.subject-feature-card-empty > .subject-feature-icon {
-  background: color-mix(in srgb, var(--app-muted-neutral) 12%, transparent);
-  color: var(--app-muted-neutral);
+  background: color-mix(in srgb, var(--app-muted) 12%, transparent);
+  color: var(--app-muted);
 }
 
 .subject-feature-card.subject-feature-card-empty .subject-feature-copy h3,
 .subject-feature-lock {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
 }
 
 .subject-feature-lock { margin: var(--space-2); }
-.subject-feature-count { color: var(--app-muted-neutral); font-size: var(--text-14); font-weight: 600; }
+.subject-feature-count { color: var(--app-muted); font-size: var(--text-14); font-weight: 600; }

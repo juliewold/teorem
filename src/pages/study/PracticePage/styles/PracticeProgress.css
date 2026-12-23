@@ -8,7 +8,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--theme-border, #eadff5);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-20);
 
   box-shadow: var(--app-shadow-card);
@@ -26,7 +26,7 @@
 .topic-progress-heading .page-label {
   margin: 0 0 var(--space-4);
 
-  color: var(--app-accent-bright);
+  color: var(--app-accent);
 
   font-size: var(--text-12);
   font-weight: 800;
@@ -37,7 +37,7 @@
 .topic-progress-heading h2 {
   margin: 0;
 
-  color: var(--app-text-strong);
+  color: var(--app-text);
 
   font-size: var(--text-20);
 }
@@ -45,13 +45,13 @@
 .topic-progress-heading p {
   margin: var(--space-6) 0 0;
 
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 
   font-size: var(--text-14);
 }
 
 .topic-progress-heading > span {
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 
   font-size: var(--text-14);
   white-space: nowrap;
@@ -79,7 +79,7 @@
 .topic-progress-group-header h3 {
   margin: 0;
 
-  color: var(--app-text-soft);
+  color: var(--app-text);
 
   font-size: var(--text-18);
   font-weight: 700;
@@ -112,7 +112,7 @@
 
   background: var(--app-surface);
 
-  border: 1px solid var(--app-border-strong);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
 }
 
@@ -145,7 +145,7 @@
 }
 
 .topic-progress-card-header span {
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 
   font-size: var(--text-14);
 }
@@ -166,7 +166,7 @@
 
   border-radius: inherit;
 
-  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+  background: var(--app-accent-bright);
 
   transition: width 0.25s ease;
 }
@@ -187,13 +187,13 @@
 }
 
 .topic-mastery-list span {
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 
   font-size: var(--text-14);
 }
 
 .topic-mastery-list strong {
-  color: var(--app-text-soft);
+  color: var(--app-text);
 
   font-size: var(--text-15);
 }
@@ -221,14 +221,14 @@
 .topic-group-header h3 {
   margin: 0;
 
-  color: var(--app-text-soft);
+  color: var(--app-text);
 
   font-size: var(--text-18);
   font-weight: 700;
 }
 
 .topic-group-header span {
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 
   font-size: var(--text-14);
 

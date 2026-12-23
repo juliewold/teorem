@@ -27,7 +27,7 @@
   background: transparent;
   border: none;
   border-radius: 50%;
-  color: var(--theme-muted, #8a8290);
+  color: var(--app-muted);
   font-size: 1.7rem;
   cursor: pointer;
   transition:
@@ -38,12 +38,12 @@
 
 .favorite-button:hover {
   background: var(--app-soft);
-  color: #8c63cf;
+  color: var(--app-accent);
   transform: scale(1.08);
 }
 
 .favorite-button.is-favorite {
-  color: #9a67d2;
+  color: var(--app-accent);
 }
 
 @media (max-width: 650px) {
@@ -80,19 +80,19 @@
 
 .structured-notes { margin-top: 28px; }
 .notes-search > label { display: block; margin-bottom: var(--space-8); font-weight: 600; }
-.notes-search > input { width: 100%; box-sizing: border-box; padding: var(--space-12) var(--space-14); border: 1px solid var(--theme-border, #d9cfe2); border-radius: var(--radius-12); font: inherit; background: var(--app-surface); color: var(--app-text-neutral); }
-.notes-search > input:focus-visible, .notes-topic button:focus-visible, .notes-view-switch button:focus-visible { outline: 2px solid var(--app-accent-bright); outline-offset: 3px; }
-.notes-topic { margin-top: var(--space-16); border: 1px solid var(--app-border-strong); border-radius: var(--radius-16); overflow: hidden; }
+.notes-search > input { width: 100%; box-sizing: border-box; padding: var(--space-12) var(--space-14); border: 1px solid var(--app-border); border-radius: var(--radius-12); font: inherit; background: var(--app-surface); color: var(--app-text); }
+.notes-search > input:focus-visible, .notes-topic button:focus-visible, .notes-view-switch button:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 3px; }
+.notes-topic { margin-top: var(--space-16); border: 1px solid var(--app-border); border-radius: var(--radius-16); overflow: hidden; }
 .notes-topic h2 { margin: 0; font-size: var(--text-18); }
-.notes-topic h2 button { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-10); width: 100%; padding: var(--space-16); border: 0; background: var(--app-surface-raised); color: var(--theme-text, #403747); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.notes-topic h2 button { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-10); width: 100%; padding: var(--space-16); border: 0; background: var(--app-surface-raised); color: var(--app-text); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
 .notes-topic-count { margin-left: auto; font-size: var(--text-14); font-weight: 400; }
 .notes-subtopic { padding: 0 var(--space-16) var(--space-16); }
-.notes-subtopic > h3 { color: var(--theme-muted, #655b6c); font-size: var(--text-16); margin: 20px 0 var(--space-12); }
+.notes-subtopic > h3 { color: var(--app-muted); font-size: var(--text-16); margin: 20px 0 var(--space-12); }
 .notes-subtopic .notes-list { margin-top: 0; }
 
 .notes-view-switch { display: flex; gap: var(--space-8); margin-top: var(--space-24); }
-.notes-view-switch button { padding: var(--space-10) var(--space-16); border: 1px solid var(--theme-border, #d9cfe2); border-radius: var(--radius-12); background: var(--app-surface); color: var(--theme-text, #403747); font: inherit; cursor: pointer; }
-.notes-view-switch button[aria-pressed="true"] { background: var(--app-soft); border-color: var(--app-accent-bright); color: var(--app-accent-strong); font-weight: 600; }
+.notes-view-switch button { padding: var(--space-10) var(--space-16); border: 1px solid var(--app-border); border-radius: var(--radius-12); background: var(--app-surface); color: var(--app-text); font: inherit; cursor: pointer; }
+.notes-view-switch button[aria-pressed="true"] { background: var(--app-accent-soft); border-color: var(--app-accent-bright); color: var(--app-accent); font-weight: 600; }
 .notes-search { margin-top: 20px; }
 
 /* Dark theme: values that differ from the token used in the light theme. */
@@ -129,7 +129,7 @@
 }
 
 [data-theme="dark"] .notes-view-switch button[aria-pressed="true"] {
-  background: var(--app-soft);
+  background: var(--app-accent-soft);
   border-color: var(--app-border);
   color: var(--app-accent);
 }

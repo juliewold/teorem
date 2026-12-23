@@ -17,7 +17,7 @@
 
 .auth-label {
   margin: 0 0 var(--space-8);
-  color: var(--theme-accent, #8b6bb3);
+  color: var(--app-accent);
   font-weight: 600;
 }
 
@@ -40,7 +40,7 @@
 .auth-form input {
   width: 100%;
   padding: var(--space-14) var(--space-16);
-  border: 1px solid var(--theme-border, #ddd6ea);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   font: inherit;
   box-sizing: border-box;
@@ -58,11 +58,11 @@
 .auth-switch {
   margin-top: var(--space-24);
   text-align: center;
-  color: var(--app-muted-strong);
+  color: var(--app-muted);
 }
 
 .auth-switch a {
-  color: var(--theme-accent, #8b6bb3);
+  color: var(--app-accent);
   font-weight: 600;
   text-decoration: none;
 }
@@ -73,7 +73,7 @@
 
 .forgot-password-link {
   align-self: flex-end;
-  color: var(--theme-accent, #8b6bb3);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 600;
   text-decoration: none;
@@ -95,11 +95,11 @@
   opacity: 0.8;
 }
 .auth-hint-ok {
-  color: #1f7a3a;
+  color: var(--app-success-text);
   opacity: 1;
 }
 .auth-hint-bad {
-  color: #b42318;
+  color: var(--app-danger-text);
   opacity: 1;
 }
 

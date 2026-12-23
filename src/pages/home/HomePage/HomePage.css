@@ -10,7 +10,7 @@
 .product-home p { line-height: 1.55; }
 .product-hero { display: grid; grid-template-columns: 1fr 1.03fr; gap: clamp(20px, 4vw, 60px); align-items: center; }
 .product-hero h1 { font-size: clamp(2.23rem, 4.55vw, 4rem); }
-.product-hero h1 em { color: var(--footer-purple); font-style: normal; }
+.product-hero h1 em { color: var(--app-accent-bright); font-style: normal; }
 .product-hero-copy > p:not(.landing-eyebrow) { max-width: 46ch; margin: var(--space-16) 0 var(--space-24); color: var(--app-muted); font-size: clamp(1rem, 1.5vw, 1.12rem); }
 .landing-eyebrow, .landing-sample-label { color: var(--app-accent); font-size: var(--text-13); font-weight: 700; margin: 0 0 var(--space-10); }
 .product-actions { display: flex; flex-wrap: wrap; gap: var(--space-10); }

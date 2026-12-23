@@ -5,7 +5,7 @@
 
 .page-label {
   margin: 0 0 var(--space-8);
-  color: var(--app-accent-light);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -14,13 +14,13 @@
 
 .page-description {
   margin: var(--space-8) 0 var(--space-32);
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
 }
 
 .admin-study-plan-card {
   margin-top: var(--space-24);
   padding: 1.75rem;
-  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-24);
   background: var(--app-surface);
   box-shadow: var(--app-shadow-card);
@@ -45,7 +45,7 @@
 .admin-study-plan-form textarea {
   width: 100%;
   padding: var(--space-14) var(--space-16);
-  border: 1px solid rgba(167, 116, 255, 0.25);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
   color: inherit;
@@ -60,8 +60,8 @@
 .admin-study-plan-form input:focus,
 .admin-study-plan-form select:focus,
 .admin-study-plan-form textarea:focus {
-  outline: 2px solid rgba(155, 110, 232, 0.22);
-  border-color: var(--app-accent-light);
+  outline: 2px solid var(--app-accent);
+  border-color: var(--app-accent-bright);
 }
 
 .admin-study-plan-form input:disabled,
@@ -92,7 +92,7 @@
 .admin-study-plan-resources {
   margin-top: var(--space-16);
   padding-top: var(--space-24);
-  border-top: 1px solid rgba(167, 116, 255, 0.18);
+  border-top: 1px solid var(--app-border);
 }
 
 .admin-study-plan-resource-heading h3 {
@@ -101,7 +101,7 @@
 
 .admin-study-plan-resource-heading p {
   margin: 0 0 var(--space-16);
-  color: var(--app-muted-grey);
+  color: var(--app-muted);
 }
 
 .admin-resource-columns {
@@ -123,7 +123,7 @@
 
 .admin-resource-group > p {
   margin: 0;
-  color: var(--theme-muted, #777);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 
@@ -157,7 +157,7 @@
 
 .admin-study-plan-help {
   margin: 0;
-  color: var(--theme-muted, #777);
+  color: var(--app-muted);
   font-size: var(--text-14);
 }
 
@@ -182,7 +182,7 @@
   align-items: center;
   gap: 1.25rem;
   padding: 1.2rem;
-  border: 1px solid rgba(167, 116, 255, 0.15);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
@@ -196,14 +196,14 @@
 }
 
 .study-topic-heading span {
-  color: var(--app-accent-light);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 600;
 }
 
 .study-topic-order {
   margin: 0;
-  color: var(--theme-muted, #777);
+  color: var(--app-muted);
   font-size: var(--text-13);
 }
 
@@ -217,8 +217,8 @@
 .study-topic-summary span {
   padding: var(--space-6) var(--space-10);
   border-radius: var(--radius-pill);
-  background: var(--theme-surface-raised, #eee8fb);
-  color: #6543a6;
+  background: var(--app-surface-raised);
+  color: var(--app-accent);
   font-size: var(--text-13);
   font-weight: 600;
 }

@@ -27,7 +27,7 @@
 }
 .flashcard-practice-screen .flashcard-summary-count {
   margin: 0;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-15);
 }
 .flashcard-practice-screen .flashcard-summary-block {
@@ -51,10 +51,10 @@
   font-size: 2.25rem;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  color: var(--app-text-strong);
+  color: var(--app-text);
 }
 .flashcard-practice-screen .flashcard-summary-figure span {
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-13);
   font-weight: 600;
 }
@@ -62,10 +62,10 @@
   color: var(--app-success-text);
 }
 .flashcard-practice-screen .flashcard-summary-figure--danger strong {
-  color: var(--theme-danger-text, #a1362f);
+  color: var(--app-danger-text);
 }
 .flashcard-practice-screen .flashcard-summary-figure--warning strong {
-  color: var(--theme-warning-text, #8a5a00);
+  color: var(--app-warning-text);
 }
 /* Segmented progress: one segment per figure, in the same order. */
 .flashcard-practice-screen .flashcard-summary-bar {
@@ -92,12 +92,12 @@
   background: var(--card-edge-yellow, #e6cd7e);
 }
 .flashcard-practice-screen .flashcard-summary-segment--muted {
-  background: var(--theme-muted, #9ca3af);
+  background: var(--app-muted);
   opacity: 0.45;
 }
 .flashcard-practice-screen .flashcard-summary-note {
   margin: 0;
-  color: var(--app-muted-neutral);
+  color: var(--app-muted);
   font-size: var(--text-15);
 }
 .flashcard-practice-screen .flashcard-summary-actions {

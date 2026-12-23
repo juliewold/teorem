@@ -4,7 +4,7 @@
   max-width: 520px;
   margin-bottom: var(--space-24);
   padding: 1.25rem;
-  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface);
   box-shadow: var(--app-shadow-card);
@@ -19,7 +19,7 @@
 .subject-structure-form select {
   width: 100%;
   padding: var(--space-14) var(--space-16);
-  border: 1px solid rgba(167, 116, 255, 0.25);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface);
   color: inherit;
@@ -29,8 +29,8 @@
 .subject-structure-subject-card select:focus,
 .subject-structure-form input:focus,
 .subject-structure-form select:focus {
-  outline: 2px solid rgba(155, 110, 232, 0.2);
-  border-color: var(--app-accent-light);
+  outline: 2px solid var(--app-accent);
+  border-color: var(--app-accent-bright);
 }
 
 .subject-structure-layout {
@@ -45,7 +45,7 @@
 .subject-structure-card {
   min-width: 0;
   padding: var(--space-24);
-  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.15));
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-20);
   background: var(--app-surface);
   box-shadow: var(--app-shadow-card);
@@ -66,7 +66,7 @@
 
 .subject-structure-card-label {
   margin: 0 0 var(--space-4);
-  color: var(--app-accent-light);
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -82,14 +82,14 @@
   gap: var(--space-12);
   margin-bottom: 1.25rem;
   padding: var(--space-16);
-  border: 1px solid rgba(167, 116, 255, 0.18);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
 }
 
 .subject-structure-form h3 {
   margin: 0 0 var(--space-4);
-  color: #49346f;
+  color: var(--app-text);
   font-size: var(--text-16);
 }
 
@@ -117,14 +117,14 @@
   align-items: center;
   gap: var(--space-12);
   padding: var(--space-14);
-  border: 1px solid rgba(167, 116, 255, 0.14);
+  border: 1px solid var(--app-border);
   border-radius: var(--radius-12);
   background: var(--app-surface-raised);
 }
 
 .subject-topic-item-selected {
-  border-color: var(--app-accent-light);
-  background: var(--app-soft);
+  border-color: var(--app-accent-bright);
+  background: var(--app-accent-soft);
 }
 
 .subject-topic-select-button {
@@ -153,7 +153,7 @@
 }
 
 .subject-topic-select-button small {
-  color: var(--theme-muted, #777);
+  color: var(--app-muted);
 }
 
 .subject-structure-order-number {
@@ -163,8 +163,8 @@
   flex: 0 0 2rem;
   place-items: center;
   border-radius: var(--radius-8);
-  background: var(--theme-surface-raised, #eee7ff);
-  color: #7549ca;
+  background: var(--app-surface-raised);
+  color: var(--app-accent);
   font-size: var(--text-14);
   font-weight: 800;
 }
@@ -192,11 +192,11 @@
   margin-bottom: var(--space-16);
   padding: var(--space-14) var(--space-16);
   border-radius: var(--radius-12);
-  background: var(--app-soft);
+  background: var(--app-accent-soft);
 }
 
 .selected-subject-topic span {
-  color: #8b65d5;
+  color: var(--app-accent);
   font-size: var(--text-12);
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -208,12 +208,12 @@
   padding: 1.25rem;
   border-radius: var(--radius-16);
   background: var(--app-surface-raised);
-  color: var(--theme-muted, #6d6678);
+  color: var(--app-muted);
   line-height: 1.5;
 }
 
 .subject-structure-empty-card {
-  border: 1px solid var(--theme-border, rgba(167, 116, 255, 0.12));
+  border: 1px solid var(--app-border);
 }
 
 .subject-structure-empty-text {
