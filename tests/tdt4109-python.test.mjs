@@ -60,6 +60,10 @@ const OPERATORS = ["+", "-", "*", "/", "//", "%", "**", "==", "!=", "<", "<=", "
 const TEXTS = ["'12'", "' 7 '", "'-8'", "'6.85'", "'6,85'", "'1e3'", "'tolv'", "''", "6.85", "-2.9", "1e16", "0.00001", "123456789.5", "2e3", "0", "True"];
 const FUNCTIONS = ["int", "float", "str", "bool"];
 
+// The last digit of a power of decimals depends on the platform's maths library, so it may differ by one rounding step.
+const same = (source, [type, value], [realType, realValue]) => type === realType
+  && (value === realValue || (type === "float" && source.includes("**") && Math.abs(value - realValue) <= Math.abs(realValue) * 2 ** -52));
+
 test("expressions give the same value, type and error as Python", t => {
   const expressions = [
     ...VALUES.flatMap(a => OPERATORS.flatMap(op => VALUES.map(b => `(${a}) ${op} (${b})`))),
@@ -74,7 +78,7 @@ test("expressions give the same value, type and error as Python", t => {
   if (!real) return t.skip("python3 is not installed");
   const wrong = expressions.map((source, i) => [source, own(source), real.values[i]])
     // Complex numbers are outside the course, and the interpreter says so instead of showing an answer.
-    .filter(([, a, b]) => (b[0] === "complex" ? a[1] !== "Vises ikke" : a[0] !== b[0] || a[1] !== b[1]));
+    .filter(([source, a, b]) => (b[0] === "complex" ? a[1] !== "Vises ikke" : !same(source, a, b)));
   assert.deepEqual(wrong, []);
 });
 
