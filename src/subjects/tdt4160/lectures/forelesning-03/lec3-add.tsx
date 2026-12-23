@@ -37,8 +37,8 @@ function Kort({ x, y, rolle, navn, verdi, vis }: { x: number; y: number; rolle: 
     <g>
       <rect x={x} y={y} width={150} height={64} rx={14}
         style={vis ? { fill: s.bg, stroke: s.c, strokeWidth: 1.5 } : { fill: "var(--surface)", stroke: "var(--line)", strokeWidth: 1.5, strokeDasharray: "5 4" }} />
-      <text x={x + 14} y={y + 22} style={{ fill: vis ? s.tekst : "var(--muted)", fontSize: 13, fontWeight: 700 }}>{navn}</text>
-      <text x={x + 14} y={y + 50} style={{ fill: vis ? s.tekst : "var(--muted)", fontSize: 22, fontWeight: 800, fontVariantNumeric: "tabular-nums" }}>{verdi}</text>
+      <text x={x + 14} y={y + 22} style={{ fill: vis ? s.tekst : "var(--muted)", fontSize: 13, fontWeight: 600 }}>{navn}</text>
+      <text x={x + 14} y={y + 50} style={{ fill: vis ? s.tekst : "var(--muted)", fontSize: 22, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{verdi}</text>
     </g>
   );
 }
@@ -82,10 +82,10 @@ export function AddLab() {
 
           {/* Kodevinduet */}
           <rect x={20} y={24} width={250} height={120} rx={14} style={{ fill: "var(--surface)", stroke: "var(--line)", strokeWidth: 1.5 }} />
-          <text x={36} y={48} style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}>assembly</text>
+          <text x={36} y={48} style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 600 }}>assembly</text>
           <text x={36} y={102} fontFamily="ui-monospace, Menlo, monospace" style={{ fontSize: 20 }}>
             {DELER.map((d, n) => (
-              <tspan key={n} style={d.rolle ? { fill: rolleStil(d.rolle).side, fontWeight: 800 } : { fill: "var(--fg)" }}>{d.tekst}</tspan>
+              <tspan key={n} style={d.rolle ? { fill: rolleStil(d.rolle).side, fontWeight: 600 } : { fill: "var(--fg)" }}>{d.tekst}</tspan>
             ))}
           </text>
 
@@ -103,9 +103,9 @@ export function AddLab() {
 
           {/* Operasjonen */}
           <circle cx={CX} cy={CY} r={R} style={{ fill: rolleStil("opcode").bg, stroke: rolleStil("opcode").c, strokeWidth: sumSynlig ? 3 : 2 }} />
-          <text x={CX} y={CY + 10} textAnchor="middle" style={{ fill: rolleStil("opcode").tekst, fontSize: 30, fontWeight: 800 }}>+</text>
+          <text x={CX} y={CY + 10} textAnchor="middle" style={{ fill: rolleStil("opcode").tekst, fontSize: 30, fontWeight: 600 }}>+</text>
           {sumSynlig && (
-            <text x={CX} y={CY - R - 14} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 700, fontVariantNumeric: "tabular-nums" }}>
+            <text x={CX} y={CY - R - 14} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>
               {`${t1} + ${t2} = ${sum}`}
             </text>
           )}

@@ -89,16 +89,16 @@ function BeqFigur({ pc, imm, tatt }: { pc: number; imm: number; tatt: boolean })
   return (
     <svg viewBox="0 0 360 132" role="img" aria-label={`PC er ${pc}. Hoppet ikke tatt gir neste PC = ${pc + 4}. Hoppet tatt gir neste PC = ${pc + imm}. Her ${tatt ? "tas" : "tas ikke"} hoppet.`} className="t4160-datasti-intro-beqfigur">
       <rect x={4} y={46} width={96} height={40} rx={6} fill={pcStil.bg} stroke={pcStil.c} strokeWidth={2} />
-      <text x={52} y={71} textAnchor="middle" style={{ fill: pcStil.tekst, fontSize: 14, fontWeight: 700 }}>PC = {pc}</text>
+      <text x={52} y={71} textAnchor="middle" style={{ fill: pcStil.tekst, fontSize: 14, fontWeight: 600 }}>PC = {pc}</text>
 
       <path d="M100 58 H 170 V 26 H 196" fill="none" stroke="var(--muted)" style={aktiv(!tatt)} markerEnd="url(#pil-beq)" />
       <rect x={200} y={6} width={150} height={40} rx={6} fill="var(--surface)" stroke="var(--muted)" strokeWidth={aktiv(!tatt).strokeWidth} opacity={aktiv(!tatt).opacity} />
-      <text x={275} y={24} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>PC + 4 = {pc + 4}</text>
+      <text x={275} y={24} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>PC + 4 = {pc + 4}</text>
       <text x={275} y={40} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>hoppet tas ikke</text>
 
       <path d="M100 72 H 170 V 102 H 196" fill="none" stroke={immStil.c} style={aktiv(tatt)} markerEnd="url(#pil-beq)" />
       <rect x={200} y={82} width={150} height={40} rx={6} fill={immStil.bg} stroke={immStil.c} strokeWidth={aktiv(tatt).strokeWidth} opacity={aktiv(tatt).opacity} />
-      <text x={275} y={100} textAnchor="middle" style={{ fill: immStil.tekst, fontSize: 13, fontWeight: 700 }}>PC + imm = {pc + imm}</text>
+      <text x={275} y={100} textAnchor="middle" style={{ fill: immStil.tekst, fontSize: 13, fontWeight: 600 }}>PC + imm = {pc + imm}</text>
       <text x={275} y={116} textAnchor="middle" style={{ fill: immStil.tekst, fontSize: 12 }}>hoppet tas, imm = {imm}</text>
 
       <defs>

@@ -145,7 +145,7 @@ export function Sekk({ x, y, kap = KCAP, deler = [], enhet = ENHET_H, farge = (i
       {fri > 0 && (
         <g>
           <rect x={x + 10} y={y + TOPP_MARG + 2} width={SEKK_B - 20} height={fri - 4} rx={7} style={{ fill: "none", stroke: "#94a3b8", strokeWidth: 2, strokeDasharray: "5 4" }} />
-          <text x={cx} y={y + TOPP_MARG + fri / 2 + 5} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: MUTED }}>{`ledig ${kap - brukt}${enhetTekst}`}</text>
+          <text x={cx} y={y + TOPP_MARG + fri / 2 + 5} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: MUTED }}>{`ledig ${kap - brukt}${enhetTekst}`}</text>
         </g>
       )}
       {stablet.map(d => {
@@ -155,15 +155,15 @@ export function Sekk({ x, y, kap = KCAP, deler = [], enhet = ENHET_H, farge = (i
           <g key={"d" + d.i}>
             <rect x={x + 10} y={d.top + 2} width={SEKK_B - 20} height={d.h - 4} rx={7} style={{ fill: d.del ? `url(#${id}-h${d.i})` : tint(col, 22), stroke: col, strokeWidth: 2.4 }} />
             {d.del && <rect x={cx - 50} y={d.top + d.h / 2 - 24} width={100} height={50} rx={7} style={{ fill: SURF, stroke: col, strokeWidth: 1.2 }} />}
-            <text x={cx} y={d.top + d.h / 2 - 2} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: tekstFarge ? tekstFarge(d.i) : col }}>{l1}</text>
-            <text x={cx} y={d.top + d.h / 2 + 14} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: FG }}>{l2}</text>
+            <text x={cx} y={d.top + d.h / 2 - 2} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: tekstFarge ? tekstFarge(d.i) : col }}>{l1}</text>
+            <text x={cx} y={d.top + d.h / 2 + 14} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: FG }}>{l2}</text>
           </g>
         );
       })}
       <line x1={x} y1={B - LOMME} x2={x1} y2={B - LOMME} style={{ stroke: VCOL6.W, strokeWidth: 2 }} />
       <rect x={x + 8} y={B - LOMME + 7} width={SEKK_B - 16} height={LOMME - 14} rx={8} style={{ fill: tint(VCOL6.W, 6), stroke: VCOL6.W, strokeWidth: 2 }} />
-      <text x={cx} y={B + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`brukt ${brukt} av ${kap}${enhetTekst}`}</text>
-      <text x={cx} y={B + 38} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: FG }}>{`igjen ${kap - brukt}${enhetTekst}`}</text>
+      <text x={cx} y={B + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: FG }}>{`brukt ${brukt} av ${kap}${enhetTekst}`}</text>
+      <text x={cx} y={B + 38} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: FG }}>{`igjen ${kap - brukt}${enhetTekst}`}</text>
     </g>
   );
 }
@@ -187,15 +187,15 @@ function KnapTabell({ st, ryggsekk = false }) {
   return (
     <svg viewBox={`0 0 ${BREDDE} ${H}`} width={BREDDE} height={H} style={SVG_STIL} role="img" aria-label={st.tittel}>
       <ArrowDefs />
-      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>{st.tittel}</text>
-      <text x={0} y={radY(0) - 14} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>kapasitet j</text>
+      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 600, fill: FG }}>{st.tittel}</text>
+      <text x={0} y={radY(0) - 14} style={{ fontSize: 14, fontWeight: 600, fill: MUTED }}>kapasitet j</text>
       {Array.from({ length: KCAP + 1 }, (_, j) => (
-        <text key={"j" + j} x={kolX(j) + SK / 2} y={radY(0) - 14} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: cur && cur.j === j ? VCOL6.j : FG }}>{j}</text>
+        <text key={"j" + j} x={kolX(j) + SK / 2} y={radY(0) - 14} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: cur && cur.j === j ? VCOL6.j : FG }}>{j}</text>
       ))}
       {Array.from({ length: n + 1 }, (_, i) => (
         <g key={"r" + i}>
-          <text x={0} y={radY(i) + 22} style={{ fontSize: 15, fontWeight: 800, fill: i === 0 ? MUTED : GJENSTAND6[i - 1] }}>{i === 0 ? "Ingen gjenstand" : `Gjenstand ${i}`}</text>
-          <text x={0} y={radY(i) + 40} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{i === 0 ? "verdi 0" : `vekt ${KW[i - 1]}, verdi ${KV[i - 1]}`}</text>
+          <text x={0} y={radY(i) + 22} style={{ fontSize: 15, fontWeight: 600, fill: i === 0 ? MUTED : GJENSTAND6[i - 1] }}>{i === 0 ? "Ingen gjenstand" : `Gjenstand ${i}`}</text>
+          <text x={0} y={radY(i) + 40} style={{ fontSize: 13, fontWeight: 600, fill: MUTED }}>{i === 0 ? "verdi 0" : `vekt ${KW[i - 1]}, verdi ${KV[i - 1]}`}</text>
         </g>
       ))}
       {st.tab.map((rad, i) => rad.map((c, j) => {
@@ -207,7 +207,7 @@ function KnapTabell({ st, ryggsekk = false }) {
         return (
           <g key={"c" + i + "-" + j}>
             <rect x={x} y={y} width={SK} height={SK} rx={8} style={{ fill, stroke, strokeWidth: akt || src ? 3.4 : 2.2, strokeDasharray: todo ? "5 4" : undefined }} />
-            <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 21, fontWeight: 800, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? farge : FG }}>{todo ? "" : String(c.val)}</text>
+            <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 21, fontWeight: 600, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? farge : FG }}>{todo ? "" : String(c.val)}</text>
           </g>
         );
       }))}
@@ -216,14 +216,14 @@ function KnapTabell({ st, ryggsekk = false }) {
         <g>
           <line x1={kolX(KCAP) + SK + 20} y1={radY(cur.i) + SK / 2} x2={kolX(KCAP) + SK + 5} y2={radY(cur.i) + SK / 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
           <rect x={kolX(KCAP) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={56} height={22} rx={11} style={{ fill: VCOL6.j }} />
-          <text x={kolX(KCAP) + SK + 48} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: "#ffffff" }}>{`i = ${cur.i}`}</text>
+          <text x={kolX(KCAP) + SK + 48} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "#ffffff" }}>{`i = ${cur.i}`}</text>
         </g>
       )}
       {ryggsekk && (
         <g>
-          <text x={SEKK_X} y={SEKK_Y - 36} style={{ fontSize: 14, fontWeight: 800, fill: FG }}>Ryggsekken</text>
+          <text x={SEKK_X} y={SEKK_Y - 36} style={{ fontSize: 14, fontWeight: 600, fill: FG }}>Ryggsekken</text>
           <Sekk x={SEKK_X} y={SEKK_Y} deler={(st.valgt || []).map(i => ({ i, w: KW[i - 1], v: KV[i - 1] }))} />
-          <text x={SEKK_X + SEKK_B / 2} y={SEKK_Y + sekkH(KCAP) + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: VCOL6.K }}>{`verdi ${st.verdi}`}</text>
+          <text x={SEKK_X + SEKK_B / 2} y={SEKK_Y + sekkH(KCAP) + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: VCOL6.K }}>{`verdi ${st.verdi}`}</text>
         </g>
       )}
     </svg>
@@ -329,21 +329,21 @@ export function TaEllerLaFig() {
   const tungX = SEKK_B + 470 + 14;
   return (
     <svg viewBox={`0 0 ${BREDDE} ${H}`} width={BREDDE} height={H} style={SVG_STIL} role="img" aria-label="Gjenstand 2 med vekt 3 og verdi 4 i kapasitet 5. Utelat gir 3, tatt med gir 4 + 3 = 7, og den største velges. Gjenstand 3 med vekt 4 er for tung i kapasitet 3.">
-      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>Gjenstand 2 (vekt 3, verdi 4) i kapasitet 5</text>
-      <text x={10} y={58} style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>Utelat gjenstand 2</text>
+      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Gjenstand 2 (vekt 3, verdi 4) i kapasitet 5</text>
+      <text x={10} y={58} style={{ fontSize: 15, fontWeight: 600, fill: MUTED }}>Utelat gjenstand 2</text>
       <Sekk x={10} y={yS} deler={[{ i: 1, w: 2, v: 3 }]} />
-      <text x={10} y={404} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"Verdi 3 = K[1, 5]"}</text>
-      <text x={240} y={58} style={{ fontSize: 15, fontWeight: 800, fill: GJENSTAND6[1] }}>Ta med gjenstand 2</text>
+      <text x={10} y={404} style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{"Verdi 3 = K[1, 5]"}</text>
+      <text x={240} y={58} style={{ fontSize: 15, fontWeight: 600, fill: GJENSTAND6[1] }}>Ta med gjenstand 2</text>
       <Sekk x={240} y={yS} deler={[{ i: 2, w: 3, v: 4 }, { i: 1, w: 2, v: 3 }]} />
-      <text x={240} y={404} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"4 + K[1, 2] = 4 + 3 = 7"}</text>
-      <text x={470} y={58} style={{ fontSize: 15, fontWeight: 800, fill: NEI }}>For tung: gjenstand 3</text>
+      <text x={240} y={404} style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{"4 + K[1, 2] = 4 + 3 = 7"}</text>
+      <text x={470} y={58} style={{ fontSize: 15, fontWeight: 600, fill: NEI }}>For tung: gjenstand 3</text>
       <Sekk x={470} y={yS} kap={3} deler={[]} />
       <rect x={tungX} y={yS + sekkH(3) - 4 * ENHET_H} width={80} height={4 * ENHET_H} rx={10} style={{ fill: tint(grønn, 20), stroke: grønn, strokeWidth: 2.6, strokeDasharray: "6 4" }} />
-      <text x={tungX + 40} y={yS + sekkH(3) - 4 * ENHET_H + 40} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: grønn }}>Gj. 3</text>
-      <text x={tungX + 40} y={yS + sekkH(3) - 4 * ENHET_H + 58} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: FG }}>{"w 4 · v 5"}</text>
-      <text x={tungX + 40} y={yS + sekkH(3) + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: NEI }}>{"4 > 3"}</text>
-      <text x={470} y={404} style={{ fontSize: 15, fontWeight: 800, fill: FG }}>{"K[3, 3] = K[2, 3] = 4"}</text>
-      <text x={350} y={440} textAnchor="middle" style={{ fontSize: 18, fontWeight: 800, fill: VCOL6.j }}>{"max(3, 7) = 7, så K[2, 5] = 7"}</text>
+      <text x={tungX + 40} y={yS + sekkH(3) - 4 * ENHET_H + 40} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: grønn }}>Gj. 3</text>
+      <text x={tungX + 40} y={yS + sekkH(3) - 4 * ENHET_H + 58} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: FG }}>{"w 4 · v 5"}</text>
+      <text x={tungX + 40} y={yS + sekkH(3) + 20} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: NEI }}>{"4 > 3"}</text>
+      <text x={470} y={404} style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{"K[3, 3] = K[2, 3] = 4"}</text>
+      <text x={350} y={440} textAnchor="middle" style={{ fontSize: 18, fontWeight: 600, fill: VCOL6.j }}>{"max(3, 7) = 7, så K[2, 5] = 7"}</text>
     </svg>
   );
 }
@@ -353,13 +353,13 @@ export function RyggsekkGradigFig() {
   const H = 372, yS = 100;
   return (
     <svg viewBox={`0 0 700 ${H}`} width={700} height={H} style={SVG_STIL} role="img" aria-label="Med kapasitet 4 gir grådig etter verdi per vekt verdi 3, mens gjenstand 3 alene gir 5.">
-      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>Samme gjenstander, men kapasitet W = 4</text>
-      <text x={20} y={58} style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>Grådig etter verdi per vekt: verdi 3</text>
+      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Samme gjenstander, men kapasitet W = 4</text>
+      <text x={20} y={58} style={{ fontSize: 15, fontWeight: 600, fill: MUTED }}>Grådig etter verdi per vekt: verdi 3</text>
       <Sekk x={20} y={yS} kap={4} deler={[{ i: 1, w: 2, v: 3 }]} />
-      <text x={20} y={370} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{"Gj. 1 tas først. Gj. 2 og 3 får ikke plass."}</text>
-      <text x={380} y={58} style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.r }}>Best: verdi 5</text>
+      <text x={20} y={370} style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{"Gj. 1 tas først. Gj. 2 og 3 får ikke plass."}</text>
+      <text x={380} y={58} style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.r }}>Best: verdi 5</text>
       <Sekk x={380} y={yS} kap={4} deler={[{ i: 3, w: 4, v: 5 }]} />
-      <text x={380} y={370} style={{ fontSize: 15, fontWeight: 700, fill: FG }}>{"Gj. 3 alene gir 5."}</text>
+      <text x={380} y={370} style={{ fontSize: 15, fontWeight: 600, fill: FG }}>{"Gj. 3 alene gir 5."}</text>
     </svg>
   );
 }
@@ -370,21 +370,21 @@ export function RyggsekkBitsFig() {
   const H = 300;
   return (
     <svg viewBox={`0 0 700 ${H}`} width={700} height={H} style={SVG_STIL} role="img" aria-label="Med m bit er W = 2^m − 1, og tabellen har 3 · (W + 1) celler. Antall celler dobles for hver ekstra bit.">
-      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 800, fill: FG }}>Største W med m bit, og antall celler i tabellen</text>
+      <text x={0} y={24} style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Største W med m bit, og antall celler i tabellen</text>
       {rader.map((m, k) => {
         const y0 = 48 + k * 64;
         const bw = m > 10 ? 16 : 26;
         const W = 2 ** m - 1;
         return (
           <g key={m}>
-            <text x={0} y={y0 + 17} style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.W }}>{`m = ${m} bit`}</text>
+            <text x={0} y={y0 + 17} style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.W }}>{`m = ${m} bit`}</text>
             {Array.from({ length: m }, (_, b) => (
               <g key={b}>
                 <rect x={110 + b * (bw + 2)} y={y0} width={bw} height={24} rx={5} style={{ fill: SURF, stroke: VCOL6.W, strokeWidth: 1.8 }} />
-                <text x={110 + b * (bw + 2) + bw / 2} y={y0 + 17} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: VCOL6.W }}>1</text>
+                <text x={110 + b * (bw + 2) + bw / 2} y={y0 + 17} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: VCOL6.W }}>1</text>
               </g>
             ))}
-            <text x={110} y={y0 + 46} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{`W = ${tall(W)}, tabellen har 3 · (W + 1) = ${tall(3 * (W + 1))} celler`}</text>
+            <text x={110} y={y0 + 46} style={{ fontSize: 13, fontWeight: 600, fill: MUTED }}>{`W = ${tall(W)}, tabellen har 3 · (W + 1) = ${tall(3 * (W + 1))} celler`}</text>
           </g>
         );
       })}

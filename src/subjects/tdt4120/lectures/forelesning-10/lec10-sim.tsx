@@ -106,9 +106,9 @@ function relaxWhy(f) {
 function Chips({ label, items, color, hot = [], empty = "tom" }) {
   return (
     <div style={{ margin: "6px 0", display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-      <span style={{ fontSize: 14, fontWeight: 800, color, minWidth: 92 }}>{label}</span>
+      <span style={{ fontSize: 14, fontWeight: 600, color, minWidth: 92 }}>{label}</span>
       {items.length ? items.map((x, i) => (
-        <span key={i} style={{ border: "2px solid " + color, borderRadius: 999, padding: "2px 10px", fontWeight: 900, fontSize: 15, color, background: hot.includes(i) ? "var(--line)" : "var(--surface)", boxShadow: hot.includes(i) ? "0 0 0 3px " + color : "none", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{x}</span>
+        <span key={i} style={{ border: "2px solid " + color, borderRadius: 999, padding: "2px 10px", fontWeight: 600, fontSize: 15, color, background: hot.includes(i) ? "var(--line)" : "var(--surface)", boxShadow: hot.includes(i) ? "0 0 0 3px " + color : "none", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{x}</span>
       )) : <span className="small muted">{empty}</span>}
     </div>
   );
@@ -218,11 +218,11 @@ function TopoRow({ topo, u, done = [] }) {
   if (!topo) return null;
   return (
     <div style={{ margin: "6px 0", display: "flex", flexWrap: "wrap", gap: 6, alignItems: "center" }}>
-      <span style={{ fontSize: 14, fontWeight: 800, minWidth: 110 }}>Behandlingsrekkefølge</span>
+      <span style={{ fontSize: 14, fontWeight: 600, minWidth: 110 }}>Behandlingsrekkefølge</span>
       {topo.map((n, i) => {
         const isU = n === u, isDone = done.includes(n);
         return (
-          <span key={n} title={"Nummer " + (i + 1) + " i topologisk rekkefølge"} style={{ border: "2px solid " + (isU ? VCOL10.u : "var(--line)"), borderRadius: 999, padding: "2px 10px", fontWeight: 900, fontSize: 15, background: isDone ? "var(--line)" : "var(--surface)", color: isU ? VCOL10.u : "var(--fg)", opacity: isDone && !isU ? 0.6 : 1 }}>{(i + 1) + ". " + n}</span>
+          <span key={n} title={"Nummer " + (i + 1) + " i topologisk rekkefølge"} style={{ border: "2px solid " + (isU ? VCOL10.u : "var(--line)"), borderRadius: 999, padding: "2px 10px", fontWeight: 600, fontSize: 15, background: isDone ? "var(--line)" : "var(--surface)", color: isU ? VCOL10.u : "var(--fg)", opacity: isDone && !isU ? 0.6 : 1 }}>{(i + 1) + ". " + n}</span>
         );
       })}
     </div>

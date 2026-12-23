@@ -26,7 +26,7 @@ function Etiketter({ b, liste, st, u }: { b: Boks; liste: Etikett[]; st: Stil; u
           x={b.x + e.fx * b.w}
           y={b.y + e.fy * b.h}
           textAnchor={e.a ?? "middle"}
-          style={{ fill: st.tekst, opacity: st.tekstOp, fontSize: e.s * u, fontWeight: e.fet ? 700 : 400 }}
+          style={{ fill: st.tekst, opacity: st.tekstOp, fontSize: e.s * u, fontWeight: e.fet ? 600 : 400 }}
         >
           {e.t}
         </text>

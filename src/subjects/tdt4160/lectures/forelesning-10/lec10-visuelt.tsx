@@ -20,7 +20,7 @@ export type FargeNavn = keyof typeof FARGE;
 export function Brikke({ f, children }: { f: FargeNavn; children: ReactNode }) {
   const s = FARGE[f];
   return (
-    <span style={{ background: s.bg, color: s.tekst, border: `1px solid ${s.c}`, borderRadius: 6, padding: "0 6px", fontWeight: 700, whiteSpace: "nowrap" }}>
+    <span style={{ background: s.bg, color: s.tekst, border: `1px solid ${s.c}`, borderRadius: 6, padding: "0 6px", fontWeight: 600, whiteSpace: "nowrap" }}>
       {children}
     </span>
   );
@@ -71,7 +71,7 @@ export function FigurAdresse({ f, adr, visBits = true }: { f: Format; adr?: numb
           return (
             <g key={d.navn}>
               <rect x={venstre + 2} y={6} width={hoyreKant - venstre - 4} height={46} rx={8} strokeWidth={2} style={{ fill: s.bg, stroke: s.c }} />
-              <text x={(venstre + hoyreKant) / 2} y={26} textAnchor="middle" style={{ fill: s.tekst, fontSize: 14, fontWeight: 700 }}>{d.navn}</text>
+              <text x={(venstre + hoyreKant) / 2} y={26} textAnchor="middle" style={{ fill: s.tekst, fontSize: 14, fontWeight: 600 }}>{d.navn}</text>
               <text x={(venstre + hoyreKant) / 2} y={44} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12 }}>{d.bits} bit</text>
             </g>
           );
@@ -86,14 +86,14 @@ export function FigurAdresse({ f, adr, visBits = true }: { f: Format; adr?: numb
               <rect x={venstreX(p) + 2} y={62} width={celle - 4} height={36} rx={6} strokeWidth={1.5}
                 style={{ fill: s && bit !== null ? s.bg : "var(--surface)", stroke: s ? s.c : "var(--line)" }} />
               {bit !== null && (
-                <text x={venstreX(p) + celle / 2} y={86} textAnchor="middle" style={{ fill: s?.tekst, fontSize: 16, fontWeight: 700, fontFamily: "ui-monospace, monospace" }}>{bit}</text>
+                <text x={venstreX(p) + celle / 2} y={86} textAnchor="middle" style={{ fill: s?.tekst, fontSize: 16, fontWeight: 600, fontFamily: "ui-monospace, monospace" }}>{bit}</text>
               )}
               {visBits && <text x={venstreX(p) + celle / 2} y={116} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{p}</text>}
             </g>
           );
         })}
         {verdi && (
-          <text x={W / 2} y={142} textAnchor="middle" style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, fontWeight: 700 }}>
+          <text x={W / 2} y={142} textAnchor="middle" style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, fontWeight: 600 }}>
             {deler.map((d, k) => (
               <tspan key={d.navn}>
                 <tspan style={{ fill: FARGE[d.farge].c }}>{delTekst(d)}</tspan>
@@ -143,7 +143,7 @@ export function FigurAmatBidrag({ trinn, total }: { trinn: ReturnType<typeof ama
             </g>
           );
         })}
-        <text x={x0} y={20} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Gjennomsnittlig aksesstid: {total.toFixed(2).replace(".", ",")} klokkesykler</text>
+        <text x={x0} y={20} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Gjennomsnittlig aksesstid: {total.toFixed(2).replace(".", ",")} klokkesykler</text>
         <text x={x0} y={100} style={{ fill: "var(--muted)", fontSize: 12 }}>
           {trinn.map(t => `${t.navn}: ${kortDesimal(t.andel)} × ${t.latens}`).join("  ·  ")}
         </text>
@@ -233,8 +233,8 @@ export function Hurtigbufferbilde({ f, r, n, visMinne = true }: { f: Format; r: 
             </marker>
           ))}
         </defs>
-        {visMinne && <text x={MX} y={18} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hovedminne</text>}
-        <text x={CX} y={18} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hurtigbuffer</text>
+        {visMinne && <text x={MX} y={18} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Hovedminne</text>}
+        <text x={CX} y={18} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Hurtigbuffer</text>
         {kolonner.map((k, i) => (
           <text key={k.navn} x={kolX[i] + k.w / 2} y={TOPP - 12} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{k.navn}</text>
         ))}
@@ -249,9 +249,9 @@ export function Hurtigbufferbilde({ f, r, n, visMinne = true }: { f: Format; r: 
             <g key={`m-${k}`}>
               <rect x={MX} y={y} width={MW} height={rad - 6} rx={6} strokeWidth={aktiv ? 3 : 1.5}
                 style={{ fill: s.bg, stroke: aktiv && aktivFarge ? aktivFarge.c : s.c }} />
-              <text x={MX + 10} y={y + 15} style={{ fill: s.tekst, fontSize: 12, fontWeight: 700 }}>Blokk {k}</text>
+              <text x={MX + 10} y={y + 15} style={{ fill: s.tekst, fontSize: 12, fontWeight: 600 }}>Blokk {k}</text>
               <text x={MX + 10} y={y + 28} style={{ fill: s.tekst, fontSize: 11 }}>adresse {k * f.blokk}–{k * f.blokk + f.blokk - 1}</text>
-              {c > 0 && <text x={MX + MW - 8} y={y + 15} textAnchor="end" style={{ fill: s.tekst, fontSize: 11, fontWeight: 700 }}>skrevet {c}×</text>}
+              {c > 0 && <text x={MX + MW - 8} y={y + 15} textAnchor="end" style={{ fill: s.tekst, fontSize: 11, fontWeight: 600 }}>skrevet {c}×</text>}
             </g>
           );
         })}
@@ -287,7 +287,7 @@ export function Hurtigbufferbilde({ f, r, n, visMinne = true }: { f: Format; r: 
                 return (
                   <g key={c.k}>
                     <text x={cx} y={harFoer ? y + 15 : y + 21} textAnchor="middle"
-                      style={{ fill: stil ? stil.tekst : "var(--fg)", fontSize: 13, fontWeight: aktiv || c.k === "sett" ? 700 : 600, fontFamily: c.k === "tag" || c.k === "blokk" ? "ui-monospace, monospace" : undefined }}>
+                      style={{ fill: stil ? stil.tekst : "var(--fg)", fontSize: 13, fontWeight: aktiv || c.k === "sett" ? 600 : 500, fontFamily: c.k === "tag" || c.k === "blokk" ? "ui-monospace, monospace" : undefined }}>
                       {c.tekst}
                     </text>
                     {harFoer && (
@@ -321,7 +321,7 @@ export function FigurBegreper() {
   return (
     <div className="t4160-f10-figur-boks">
       <svg viewBox={`0 0 ${w} 360`} width={w} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="Byte, ord og blokk i minnet, og linje og sett i hurtigbufferen">
-        <text x={20} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Minnet: byte, ord og blokk</text>
+        <text x={20} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Minnet: byte, ord og blokk</text>
         {bytes.map(k => {
           const s = rolleStil(ROLLE_FOR.kilde);
           return (
@@ -337,7 +337,7 @@ export function FigurBegreper() {
         <text x={20} y={132} style={{ fill: "var(--fg)", fontSize: 12 }}>1 blokk = 16 byte = 4 ord</text>
         <text x={20} y={152} style={{ fill: "var(--muted)", fontSize: 12 }}>1 byte = 8 bit. Blokka er enheten som flyttes mellom nivåene.</text>
 
-        <text x={20} y={184} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Hurtigbufferen: linje og sett</text>
+        <text x={20} y={184} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Hurtigbufferen: linje og sett</text>
         {[
           { x: 20, w: 50, t: "V", r: ROLLE_FOR.valg, sub: "gyldig" },
           { x: 74, w: 50, t: "D", r: ROLLE_FOR.minne, sub: "dirty" },
@@ -348,14 +348,14 @@ export function FigurBegreper() {
           return (
             <g key={b.t}>
               <rect x={b.x} y={196} width={b.w} height={44} rx={6} fill={s.bg} stroke={s.c} strokeWidth={2} />
-              <text x={b.x + b.w / 2} y={216} textAnchor="middle" style={{ fill: s.tekst, fontSize: 13, fontWeight: 700 }}>{b.t}</text>
+              <text x={b.x + b.w / 2} y={216} textAnchor="middle" style={{ fill: s.tekst, fontSize: 13, fontWeight: 600 }}>{b.t}</text>
               <text x={b.x + b.w / 2} y={232} textAnchor="middle" style={{ fill: s.tekst, fontSize: 11 }}>{b.sub}</text>
             </g>
           );
         })}
         <text x={20} y={260} style={{ fill: "var(--muted)", fontSize: 12 }}>En linje er én plass i cachen. Den holder én blokk, pluss gyldig-bit, dirty-bit og tag.</text>
 
-        <text x={20} y={290} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Et sett: linjene som indeksen velger</text>
+        <text x={20} y={290} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Et sett: linjene som indeksen velger</text>
         {[0, 1].map(v => (
           <g key={v}>
             <rect x={20 + v * 310} y={304} width={300} height={34} rx={6} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
@@ -383,9 +383,9 @@ export function FigurAssosiativ() {
         </defs>
         {/* Adressen: tag og indeks */}
         <rect x={60} y={10} width={420} height={34} rx={6} fill={rolleStil(DEL_ROLLE.tag).bg} stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
-        <text x={270} y={32} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 14, fontWeight: 700 }}>Tag (22 bit)</text>
+        <text x={270} y={32} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 14, fontWeight: 600 }}>Tag (22 bit)</text>
         <rect x={480} y={10} width={120} height={34} rx={6} fill={rolleStil(DEL_ROLLE.indeks).bg} stroke={rolleStil(DEL_ROLLE.indeks).c} strokeWidth={2} />
-        <text x={540} y={32} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 14, fontWeight: 700 }}>Indeks (8 bit)</text>
+        <text x={540} y={32} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 14, fontWeight: 600 }}>Indeks (8 bit)</text>
 
         {/* Indeksen går til samme sett i alle fire veiene */}
         <path d="M540 44 V66 H140" stroke="var(--muted)" strokeWidth={2} fill="none" />
@@ -400,14 +400,14 @@ export function FigurAssosiativ() {
           return (
             <g key={v}>
               <rect x={c - 45} y={92} width={90} height={90} rx={8} fill="var(--surface)" stroke="var(--line)" strokeWidth={1.5} />
-              <text x={c} y={108} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Vei {v}</text>
+              <text x={c} y={108} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Vei {v}</text>
               <rect x={c - 42} y={118} width={84} height={22} rx={4} fill={rolleStil(DEL_ROLLE.indeks).bg} stroke={rolleStil(DEL_ROLLE.indeks).c} strokeWidth={1.5} />
-              <text x={c} y={133} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 12, fontWeight: 700 }}>V · Tag · Data</text>
+              <text x={c} y={133} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.indeks).tekst, fontSize: 12, fontWeight: 600 }}>V · Tag · Data</text>
               <text x={c} y={164} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>valgt sett</text>
               {/* Sammenligning av tag */}
               <path d={`M${c} 182 V185`} stroke="var(--muted)" strokeWidth={1.5} fill="none" />
               <circle cx={c} cy={194} r={9} fill="var(--surface)" stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
-              <text x={c} y={198} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 12, fontWeight: 700 }}>=</text>
+              <text x={c} y={198} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 12, fontWeight: 600 }}>=</text>
               {/* Treff fra denne veien går til Hit, og data går til multiplekseren */}
               <path d={`M${c} 203 V236`} stroke="var(--muted)" strokeWidth={1.5} fill="none" />
               <path d={`M${c + 25} 182 V250`} stroke={rolleStil(DEL_ROLLE.offset).c} strokeWidth={1.6} fill="none" />
@@ -416,11 +416,11 @@ export function FigurAssosiativ() {
         })}
         <path d="M485 236 H60 V250" stroke="var(--muted)" strokeWidth={1.5} fill="none" />
         <rect x={30} y={250} width={60} height={26} rx={6} fill="var(--surface)" stroke="var(--fg)" strokeWidth={1.6} />
-        <text x={60} y={268} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Hit</text>
+        <text x={60} y={268} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Hit</text>
         <rect x={150} y={250} width={450} height={26} rx={13} fill="var(--surface)" stroke="var(--fg)" strokeWidth={1.6} />
-        <text x={375} y={268} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>4-til-1 multiplekser</text>
+        <text x={375} y={268} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>4-til-1 multiplekser</text>
         <path d="M375 276 V290" stroke="var(--fg)" strokeWidth={1.6} fill="none" />
-        <text x={385} y={292} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Data</text>
+        <text x={385} y={292} style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>Data</text>
         <text x={30} y={292} style={{ fill: "var(--muted)", fontSize: 11 }}>Treff hvis én vei har gyldig = 1 og lik tag</text>
       </svg>
     </div>
@@ -444,20 +444,20 @@ export function FigurSkriving({ politikk }: { politikk: "tilbake" | "gjennom" })
           </marker>
         </defs>
         <rect x={10} y={40} width={170} height={96} rx={10} fill={prosessor.bg} stroke={prosessor.c} strokeWidth={2} />
-        <text x={95} y={68} textAnchor="middle" style={{ fill: prosessor.tekst, fontSize: 14, fontWeight: 700 }}>Prosessor</text>
+        <text x={95} y={68} textAnchor="middle" style={{ fill: prosessor.tekst, fontSize: 14, fontWeight: 600 }}>Prosessor</text>
         <text x={95} y={92} textAnchor="middle" style={{ fill: prosessor.tekst, fontSize: 13 }}>skriver 7</text>
         <text x={95} y={112} textAnchor="middle" style={{ fill: prosessor.tekst, fontSize: 12 }}>til adresse 0</text>
 
         <rect x={250} y={40} width={240} height={96} rx={10} fill={cache.bg} stroke={cache.c} strokeWidth={2} />
-        <text x={370} y={64} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 13, fontWeight: 700 }}>Hurtigbuffer, blokk 0</text>
-        <text x={370} y={92} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 18, fontWeight: 700 }}>5 → 7</text>
+        <text x={370} y={64} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 13, fontWeight: 600 }}>Hurtigbuffer, blokk 0</text>
+        <text x={370} y={92} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 18, fontWeight: 600 }}>5 → 7</text>
         <text x={370} y={118} textAnchor="middle" style={{ fill: cache.tekst, fontSize: 12 }}>
           {gjennom ? "V 1 · D 0 (samme som minnet)" : "V 1 · D 0 → 1 (endret)"}
         </text>
 
         <rect x={520} y={40} width={190} height={96} rx={10} fill={minne.bg} stroke={minne.c} strokeWidth={2} />
-        <text x={615} y={64} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 13, fontWeight: 700 }}>Minne, adresse 0</text>
-        <text x={615} y={92} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 18, fontWeight: 700 }}>{gjennom ? "5 → 7" : "5 (ikke oppdatert)"}</text>
+        <text x={615} y={64} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 13, fontWeight: 600 }}>Minne, adresse 0</text>
+        <text x={615} y={92} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 18, fontWeight: 600 }}>{gjennom ? "5 → 7" : "5 (ikke oppdatert)"}</text>
         <text x={615} y={118} textAnchor="middle" style={{ fill: minne.tekst, fontSize: 12 }}>
           {gjennom ? "oppdateres med en gang" : "oppdateres ved utkasting"}
         </text>
@@ -497,7 +497,7 @@ export function FigurIntegrasjon() {
         return (
           <g key={s.navn}>
             <rect x={x} y={40} width={bredde} height={56} rx={10} fill={st.bg} stroke={st.c} strokeWidth={2} />
-            <text x={x + bredde / 2} y={62} textAnchor="middle" style={{ fill: st.tekst, fontSize: 15, fontWeight: 700 }}>{s.navn}</text>
+            <text x={x + bredde / 2} y={62} textAnchor="middle" style={{ fill: st.tekst, fontSize: 15, fontWeight: 600 }}>{s.navn}</text>
             <text x={x + bredde / 2} y={82} textAnchor="middle" style={{ fill: st.tekst, fontSize: 12 }}>{s.sub}</text>
           </g>
         );

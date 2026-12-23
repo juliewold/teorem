@@ -4,7 +4,7 @@ import { brikkeStil, rolleStil } from "./lec3-farger";
 export function KodeLinje({ linje }: { linje: string }) {
   return (
     <code className="t4160-kodelinje">
-      {kodeDeler(linje).map((d, n) => d.rolle ? <span key={n} style={{ color: rolleFarge(d.rolle), fontWeight: 700 }}>{d.tekst}</span> : <span key={n}>{d.tekst}</span>)}
+      {kodeDeler(linje).map((d, n) => d.rolle ? <span key={n} style={{ color: rolleFarge(d.rolle), fontWeight: 600 }}>{d.tekst}</span> : <span key={n}>{d.tekst}</span>)}
     </code>
   );
 }

@@ -10,7 +10,7 @@ source boxes keep the note styles. */
   margin: 0;
   font-size: var(--text-title);
   line-height: 1.2;
-  letter-spacing: -.025em;
+  letter-spacing: var(--tracking-heading);
   color: inherit;
 }
 .learning-page .learning-label {

@@ -70,7 +70,7 @@ function Blokk({ id, navn, inn, ut }: { id: Id; navn: string; inn: Port[]; ut: P
         return (
           <g key={`i${i}`}>
             <path d={`M14 ${y} H${b.x}`} fill="none" stroke={rolleFarge(p.rolle)} strokeWidth={2.4} markerEnd={`url(#pil-${uid}-${p.rolle})`} />
-            <text x={18} y={y - 7} style={{ fill: rolleStil(p.rolle).tekst, fontSize: 14, fontWeight: 700 }}>
+            <text x={18} y={y - 7} style={{ fill: rolleStil(p.rolle).tekst, fontSize: 14, fontWeight: 600 }}>
               <tspan style={{ fill: rolleFarge(p.rolle) }}>{p.tekst}</tspan>
             </text>
           </g>
@@ -81,7 +81,7 @@ function Blokk({ id, navn, inn, ut }: { id: Id; navn: string; inn: Port[]; ut: P
         return (
           <g key={`o${j}`}>
             <path d={`M${bokUt} ${y} H332`} fill="none" stroke={rolleFarge(p.rolle)} strokeWidth={2.4} markerEnd={`url(#pil-${uid}-${p.rolle})`} />
-            <text x={bokUt + 6} y={y - 7} style={{ fill: rolleFarge(p.rolle), fontSize: p.tekst.length > 8 ? 12 : 14, fontWeight: 700 }}>{p.tekst}</text>
+            <text x={bokUt + 6} y={y - 7} style={{ fill: rolleFarge(p.rolle), fontSize: p.tekst.length > 8 ? 12 : 14, fontWeight: 600 }}>{p.tekst}</text>
           </g>
         );
       })}

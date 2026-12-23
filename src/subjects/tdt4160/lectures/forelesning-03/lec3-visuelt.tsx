@@ -91,14 +91,14 @@ export function FigurFormater() {
         const y = 28 + r * rad;
         return (
           <g key={f.format}>
-            <text x={96} y={y + 21} textAnchor="end" fontSize={15} fontWeight={700} style={{ fill: INK }}>{f.format}</text>
+            <text x={96} y={y + 21} textAnchor="end" fontSize={15} fontWeight={600} style={{ fill: INK }}>{f.format}</text>
             {f.felt.map((d, i) => {
               const stil = rolleStil(d.rolle);
               const w = (d.hoy - d.lav + 1) * bit;
               return (
                 <g key={i}>
                   <rect x={x(d.hoy)} y={y} width={w - 2} height={32} rx={5} fill={stil.bg} stroke={stil.c} strokeWidth={1.2} />
-                  <text x={x(d.hoy) + (w - 2) / 2} y={y + 20} textAnchor="middle" fontSize={w > 60 ? 12 : 10} fontWeight={650} style={{ fill: stil.tekst }}>{d.navn}</text>
+                  <text x={x(d.hoy) + (w - 2) / 2} y={y + 20} textAnchor="middle" fontSize={w > 60 ? 12 : 10} fontWeight={600} style={{ fill: stil.tekst }}>{d.navn}</text>
                 </g>
               );
             })}
@@ -119,7 +119,7 @@ export function FigurBeqHopp() {
       <g>
         <rect x={x} y={70} width={170} height={46} rx={7} fill={PANEL} stroke={stil.c} strokeWidth={rolle === "opcode" ? 2 : 1.2} />
         <text x={x + 10} y={87} fontSize={11} style={{ fill: MUTED }}>{`PC = ${adr}`}</text>
-        <text x={x + 10} y={106} fontSize={13} fontWeight={650} style={{ fill: INK }}>{tekst}</text>
+        <text x={x + 10} y={106} fontSize={13} fontWeight={600} style={{ fill: INK }}>{tekst}</text>
       </g>
     );
   };
@@ -141,7 +141,7 @@ export function FigurBeqHopp() {
       <path d="M 200 93 H 235" fill="none" stroke={MUTED} strokeWidth={1.6} markerEnd="url(#pil-beq-vanlig)" />
       <text x={217} y={84} textAnchor="middle" fontSize={11} style={{ fill: MUTED }}>ulike</text>
       <path d="M 115 116 V 178 H 525 V 120" fill="none" stroke={pc.side} strokeWidth={2.2} markerEnd="url(#pil-beq-pc)" />
-      <text x={320} y={200} textAnchor="middle" fontSize={12} fontWeight={650} style={{ fill: pc.side }}>like: PC = 8 + 8 = 16</text>
+      <text x={320} y={200} textAnchor="middle" fontSize={12} fontWeight={600} style={{ fill: pc.side }}>like: PC = 8 + 8 = 16</text>
       <text x={217} y={56} textAnchor="middle" fontSize={12} style={{ fill: MUTED }}>ulike: PC = 8 + 4 = 12</text>
       <text x={30} y={34} fontSize={12} style={{ fill: INK }}>Hvilken instruksjon kjøres neste?</text>
     </svg>
@@ -177,7 +177,7 @@ export function FigurKallSekvens() {
         return (
           <g key={s.nr}>
             <rect x={p.x} y={p.y} width={180} height={62} rx={8} fill={stil.bg} stroke={stil.c} strokeWidth={1.4} />
-            <text x={p.x + 12} y={p.y + 22} fontSize={14} fontWeight={700} style={{ fill: stil.tekst }}>{s.nr}</text>
+            <text x={p.x + 12} y={p.y + 22} fontSize={14} fontWeight={600} style={{ fill: stil.tekst }}>{s.nr}</text>
             <text x={p.x + 12} y={p.y + 42} fontSize={12} style={{ fill: stil.tekst }}>{s.tekst}</text>
           </g>
         );
@@ -207,11 +207,11 @@ export function FigurRegisterRoller() {
         const stil = g.rolle ? rolleStil(g.rolle) : { bg: PANEL, tekst: MUTED, c: LINE, side: MUTED };
         return (
           <g key={g.tittel}>
-            <text x={4} y={g.y - 10} fontSize={12} fontWeight={650} style={{ fill: INK }}>{g.tittel}</text>
+            <text x={4} y={g.y - 10} fontSize={12} fontWeight={600} style={{ fill: INK }}>{g.tittel}</text>
             {g.navn.map((n, i) => (
               <g key={n}>
                 <rect x={4 + i * (g.bredde + 6)} y={g.y} width={g.bredde} height={34} rx={6} fill={stil.bg} stroke={stil.c} strokeWidth={1.2} />
-                <text x={4 + i * (g.bredde + 6) + g.bredde / 2} y={g.y + 22} textAnchor="middle" fontSize={13} fontWeight={650} style={{ fill: stil.tekst }}>{n}</text>
+                <text x={4 + i * (g.bredde + 6) + g.bredde / 2} y={g.y + 22} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: stil.tekst }}>{n}</text>
               </g>
             ))}
           </g>

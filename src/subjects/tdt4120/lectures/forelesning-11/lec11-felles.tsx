@@ -118,10 +118,10 @@ export function SimIntro11({ problem, input, resultat }) {
 // som d_ij og π_ij). Den gule linjen er den aktive linjen.
 const CODE_KEYWORDS = new Set(["if", "else", "elseif", "for", "to", "return", "print", "initialize", "then", "or", "and"]);
 export function colorCode11(text, map) {
-  const farge = (navn) => (map[navn] ? { color: map[navn], fontWeight: 800 } : undefined);
+  const farge = (navn) => (map[navn] ? { color: map[navn], fontWeight: 600 } : undefined);
   return medNotasjon(String(text), (tekst, key) => (
     <React.Fragment key={key}>{(tekst.match(/[A-Za-zπ]+|\s+|[^A-Za-zπ\s]/g) || []).map((p, k) => {
-      if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 800, color: "#e2e8f0" }}>{p}</span>;
+      if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 600, color: "#e2e8f0" }}>{p}</span>;
       return <span key={k} style={farge(p)}>{p}</span>;
     })}</React.Fragment>
   ), farge);
@@ -136,14 +136,14 @@ export function Mac11({ lines, active: activeIn = [], title = "Pseudokode", code
         <span style={dot("#ff5f57")} aria-hidden="true" />
         <span style={dot("#febc2e")} aria-hidden="true" />
         <span style={dot("#28c840")} aria-hidden="true" />
-        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 700, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
+        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 600, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
       </div>
       <div style={{ padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: codeFont }}>
         {lines.map((l, k) => {
-          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 800, color: "#c9cfdd" }}>{l.t}</div>;
+          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 600, color: "#c9cfdd" }}>{l.t}</div>;
           const on = active.includes(String(l.n));
           return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: on ? "rgba(250, 204, 21, 0.22)" : "transparent", borderLeft: "4px solid " + (on ? "#facc15" : "transparent"), fontWeight: on ? 800 : 400, lineHeight: 1.6 }}>
+            <div key={k} data-active={on ? "1" : undefined} style={{ background: on ? "rgba(250, 204, 21, 0.22)" : "transparent", borderLeft: "4px solid " + (on ? "#facc15" : "transparent"), fontWeight: on ? 600 : 400, lineHeight: 1.6 }}>
               <div style={{ display: "flex", alignItems: "flex-start" }}>
                 <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "#8b93a7", userSelect: "none" }}>{l.n}</span>
                 <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorCode11(l.t, CODE_MAP)}</span>
@@ -176,7 +176,7 @@ export function Sim11({ steps, code, title, macTitle, figure, figW = 560, figH =
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
       </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 800, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
+      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
       <div className="sim11-grid" style={{ marginTop: 6 }}>
         <div style={{ minWidth: 0 }}>
           <FitFig w={figW} h={figH} maxScale={maxScale}>{figure(st, cur)}</FitFig>
@@ -249,7 +249,7 @@ export function GraphSvg11({ id, W, H, nodes, edges = [], arcs = [], roles = {},
         els.push(<path key={"e" + key} d={c.d} fill="none" style={{ stroke: col, strokeWidth: EDGE_W }} markerEnd={`url(#${id}-plain)`} />);
         if (!noLabels) {
           const o = labelOpts[key] || {};
-          els.push(<text key={"w" + key} x={c.mx + (o.dx || 0)} y={c.my + (o.dy || 0) + 5} textAnchor="middle" fontSize="15" fontWeight="800" style={{ fill: w < 0 ? VCOL11.neg : VCOL11.w, ...halo }}>{w}</text>);
+          els.push(<text key={"w" + key} x={c.mx + (o.dx || 0)} y={c.my + (o.dy || 0) + 5} textAnchor="middle" fontSize="15" fontWeight="600" style={{ fill: w < 0 ? VCOL11.neg : VCOL11.w, ...halo }}>{w}</text>);
         }
       } else {
         const e = ends(a, b);
@@ -259,7 +259,7 @@ export function GraphSvg11({ id, W, H, nodes, edges = [], arcs = [], roles = {},
           const t = o.t ?? 0.5, side = o.side ?? 1;
           const px = e.x1 + (e.x2 - e.x1) * t, py = e.y1 + (e.y2 - e.y1) * t;
           const off = 15 * side;
-          els.push(<text key={"w" + key} x={px - e.uy * off} y={py + e.ux * off + 5} textAnchor="middle" fontSize="15" fontWeight="800" style={{ fill: w < 0 ? VCOL11.neg : VCOL11.w, ...halo }}>{w}</text>);
+          els.push(<text key={"w" + key} x={px - e.uy * off} y={py + e.ux * off + 5} textAnchor="middle" fontSize="15" fontWeight="600" style={{ fill: w < 0 ? VCOL11.neg : VCOL11.w, ...halo }}>{w}</text>);
         }
       }
     }
@@ -269,13 +269,13 @@ export function GraphSvg11({ id, W, H, nodes, edges = [], arcs = [], roles = {},
     const c = curve(a, b, arc.bend || 0);
     els.push(<path key={"a" + n} d={c.d} fill="none" style={{ stroke: arc.color, strokeWidth: EDGE_W }} markerEnd={`url(#${id}-${arc.marker || "plain"})`} />);
     if (arc.label) {
-      els.push(<text key={"al" + n} x={c.mx + (arc.lx || 0)} y={c.my + (arc.ly || 0)} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: arc.color, ...halo }}>{arc.label}</text>);
+      els.push(<text key={"al" + n} x={c.mx + (arc.lx || 0)} y={c.my + (arc.ly || 0)} textAnchor="middle" fontSize="14" fontWeight="600" style={{ fill: arc.color, ...halo }}>{arc.label}</text>);
     }
   }
   for (const k of Object.keys(nodes)) {
     const [x, y] = nodes[k];
     els.push(<circle key={"c" + k} cx={x} cy={y} r={R} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />);
-    els.push(<text key={"t" + k} x={x} y={y + 5} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: "var(--fg)" }}>{k}</text>);
+    els.push(<text key={"t" + k} x={x} y={y + 5} textAnchor="middle" fontSize="16" fontWeight="600" style={{ fill: "var(--fg)" }}>{k}</text>);
     const role = roles[k] || [];
     const [tdx, tdy] = tagPos[k] || [0, -35];
     // Rollene vises som ringer rundt noden: i blå, j oransje og k fuchsia (innerst til ytterst). Ingen tekst, så ingenting kan overlappe.
@@ -325,7 +325,7 @@ export function MatrixSvg11({ M, n, x0 = 0, y0 = 0, title, cell = 36, cur = null
     els.push(
       <g key={"c" + j}>
         {pill(cx(j) + cell / 2 - 14, y0, 28, lab, roles, "cp" + j)}
-        <text x={cx(j) + cell / 2} y={y0 + lab / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: hdrCol(roles) }}>{j}</text>
+        <text x={cx(j) + cell / 2} y={y0 + lab / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="600" style={{ fill: hdrCol(roles) }}>{j}</text>
       </g>
     );
   }
@@ -334,7 +334,7 @@ export function MatrixSvg11({ M, n, x0 = 0, y0 = 0, title, cell = 36, cur = null
     els.push(
       <g key={"r" + i}>
         {pill(x0, cy(i) + cell / 2 - lab / 2, lab + 6, lab, roles, "rp" + i)}
-        <text x={x0 + (lab + 6) / 2} y={cy(i) + cell / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="800" style={{ fill: hdrCol(roles) }}>{i}</text>
+        <text x={x0 + (lab + 6) / 2} y={cy(i) + cell / 2 + 5} textAnchor="middle" fontSize="14" fontWeight="600" style={{ fill: hdrCol(roles) }}>{i}</text>
       </g>
     );
   }
@@ -354,14 +354,14 @@ export function MatrixSvg11({ M, n, x0 = 0, y0 = 0, title, cell = 36, cur = null
       els.push(
         <g key={"c" + i + "-" + j}>
           <rect x={cx(j)} y={cy(i)} width={cell} height={cell} rx={6} style={{ fill, stroke }} strokeWidth={sw} strokeDasharray={isUsed && !isCur ? "5 3" : undefined} />
-          <text x={cx(j) + cell / 2} y={cy(i) + cell / 2 + 6} textAnchor="middle" fontSize={17} fontWeight={active ? 900 : 700} style={{ fill: colr, fontVariantNumeric: "tabular-nums" }}>{v === null ? "NIL" : fmt(v)}</text>
+          <text x={cx(j) + cell / 2} y={cy(i) + cell / 2 + 6} textAnchor="middle" fontSize={17} fontWeight={active ? 600 : 500} style={{ fill: colr, fontVariantNumeric: "tabular-nums" }}>{v === null ? "NIL" : fmt(v)}</text>
         </g>
       );
     }
   }
   return (
     <g>
-      {title && <text x={x0} y={y0 - 8} fontSize="16" fontWeight="800" style={{ fill: titleColor }}>{title}</text>}
+      {title && <text x={x0} y={y0 - 8} fontSize="16" fontWeight="600" style={{ fill: titleColor }}>{title}</text>}
       {els}
     </g>
   );

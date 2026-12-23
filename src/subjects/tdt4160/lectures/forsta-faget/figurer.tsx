@@ -34,7 +34,7 @@ function Tx({ x, y, size = 13, bold = false, fill = INK, anchor = "start", mono 
   x: number; y: number; size?: number; bold?: boolean; fill?: string; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode;
 }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} style={{ fill, fontSize: size, fontWeight: bold ? 700 : 500, fontFamily: mono ? MONO : undefined }}>
+    <text x={x} y={y} textAnchor={anchor} style={{ fill, fontSize: size, fontWeight: bold ? 600 : 500, fontFamily: mono ? MONO : undefined }}>
       {children}
     </text>
   );
@@ -324,13 +324,13 @@ export function FigurKodeTilMaskin() {
       <Tx x={16} y={122} bold size={13}>Assembly</Tx>
       <rect x={150} y={90} width={470} height={52} rx={10} style={{ fill: PANEL, stroke: LINE }} strokeWidth={2} />
       <text x={180} y={122} style={{ fontSize: 18, fontFamily: MONO, fill: INK }}>
-        <tspan style={{ fill: instruksjon.side, fontWeight: 700 }}>add</tspan>
+        <tspan style={{ fill: instruksjon.side, fontWeight: 600 }}>add</tspan>
         <tspan style={{ fill: INK }}> </tspan>
-        <tspan style={{ fill: mal.side, fontWeight: 700 }}>t3</tspan>
+        <tspan style={{ fill: mal.side, fontWeight: 600 }}>t3</tspan>
         <tspan style={{ fill: INK }}>, </tspan>
-        <tspan style={{ fill: kilde.side, fontWeight: 700 }}>t1</tspan>
+        <tspan style={{ fill: kilde.side, fontWeight: 600 }}>t1</tspan>
         <tspan style={{ fill: INK }}>, </tspan>
-        <tspan style={{ fill: kilde2.side, fontWeight: 700 }}>t2</tspan>
+        <tspan style={{ fill: kilde2.side, fontWeight: 600 }}>t2</tspan>
       </text>
       <Pil x1={385} y1={142} x2={385} y2={168} />
       <Tx x={400} y={159} size={12} fill={MUTED}>assembler</Tx>

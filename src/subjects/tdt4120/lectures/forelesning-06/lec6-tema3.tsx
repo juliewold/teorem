@@ -17,8 +17,8 @@ const F = [1, 1, 2, 3, 5];              // f(0…4)
 function Panel({ tittel, undertittel, children }) {
   return (
     <div style={{ flex: "1 1 300px", minWidth: 0, border: "1px solid var(--line)", borderRadius: 12, padding: "10px 12px", background: SURF }}>
-      <div style={{ fontWeight: 900, fontSize: 17 }}>{tittel}</div>
-      <div style={{ fontSize: 15, color: MUTED, fontWeight: 700, marginBottom: 6 }}>{undertittel}</div>
+      <div style={{ fontWeight: 600, fontSize: 17 }}>{tittel}</div>
+      <div style={{ fontSize: 15, color: MUTED, fontWeight: 600, marginBottom: 6 }}>{undertittel}</div>
       {children}
     </div>
   );
@@ -42,15 +42,15 @@ export function TrappDAG() {
         return (
           <g key={k}>
             <circle cx={x} cy={y} r={R} style={{ fill: SURF, stroke: TRIN[k], strokeWidth: 3 }} />
-            <text x={x} y={y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: TRIN[k] }}>{`f(${k})`}</text>
+            <text x={x} y={y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: TRIN[k] }}>{`f(${k})`}</text>
             {/* Verdien står der ingen piler går: under f(4), f(1) og f(0), til venstre for f(3) og til høyre for f(2). */}
-            {k === 3 && <text x={x - R - 8} y={y + 6} textAnchor="end" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.f }}>{`= ${F[k]}`}</text>}
-            {k === 2 && <text x={x + R + 8} y={y + 6} textAnchor="start" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.f }}>{`= ${F[k]}`}</text>}
-            {(k === 4 || k === 1 || k === 0) && <text x={x} y={y + R + 17} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.f }}>{`= ${F[k]}`}</text>}
+            {k === 3 && <text x={x - R - 8} y={y + 6} textAnchor="end" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.f }}>{`= ${F[k]}`}</text>}
+            {k === 2 && <text x={x + R + 8} y={y + 6} textAnchor="start" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.f }}>{`= ${F[k]}`}</text>}
+            {(k === 4 || k === 1 || k === 0) && <text x={x} y={y + R + 17} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.f }}>{`= ${F[k]}`}</text>}
           </g>
         );
       })}
-      <text x={DAG_POS[1][0] - R - 8} y={DAG_POS[1][1] + 6} textAnchor="end" style={{ fontSize: 14, fontWeight: 800, fill: MUTED }}>delt</text>
+      <text x={DAG_POS[1][0] - R - 8} y={DAG_POS[1][1] + 6} textAnchor="end" style={{ fontSize: 14, fontWeight: 600, fill: MUTED }}>delt</text>
     </svg>
   );
 }
@@ -89,10 +89,10 @@ function BottomUpRad() {
       {F.map((v, k) => (
         <g key={"c" + k}>
           <circle cx={xOf(k) + s / 2} cy={16} r={11} style={{ fill: FG, stroke: SURF, strokeWidth: 1.4 }} />
-          <text x={xOf(k) + s / 2} y={21} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: SURF }}>{k + 1}</text>
-          <text x={xOf(k) + s / 2} y={46} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: TRIN[k] }}>{`f(${k})`}</text>
+          <text x={xOf(k) + s / 2} y={21} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: SURF }}>{k + 1}</text>
+          <text x={xOf(k) + s / 2} y={46} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: TRIN[k] }}>{`f(${k})`}</text>
           <rect x={xOf(k)} y={top} width={s} height={s} rx={8} style={{ fill: SURF, stroke: TRIN[k], strokeWidth: 2.6 }} />
-          <text x={xOf(k) + s / 2} y={top + s / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 900, fill: TRIN[k] }}>{v}</text>
+          <text x={xOf(k) + s / 2} y={top + s / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: TRIN[k] }}>{v}</text>
         </g>
       ))}
     </svg>

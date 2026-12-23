@@ -73,7 +73,7 @@ export function Pill9({ x, y, anchor = "middle", text, col, fs = 13 }) {
   return (
     <g>
       <rect x={left} y={y - h / 2} width={w} height={h} rx={h / 2} fill={tint9(col)} stroke={col} strokeWidth="1.5" />
-      <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight="800" style={{ fill: col }}>{text}</text>
+      <text x={left + w / 2} y={y} textAnchor="middle" dominantBaseline="central" fontSize={fs} fontWeight="600" style={{ fill: col }}>{text}</text>
     </g>
   );
 }
@@ -109,8 +109,8 @@ function plain(s, prefix, full, off) {
     if (/\d/.test(m[0])) {
       const at = off + m.index;
       const role = numRole(full.slice(0, at), full.slice(at + m[0].length, at + m[0].length + 14));
-      out.push(<span key={prefix + "n" + k++} style={{ color: VCOL9[role] || CHIP9.t, fontWeight: 800 }}>{m[0]}</span>);
-    } else out.push(<span key={prefix + "n" + k++} data-chip="t" style={{ display: "inline-block", minWidth: 20, textAlign: "center", padding: "0 4px", margin: "0 2px", borderRadius: 6, border: "1px solid #78716c", background: "#ffffff", color: CHIP9.t, fontWeight: 800 }}>{m[0]}</span>);
+      out.push(<span key={prefix + "n" + k++} style={{ color: VCOL9[role] || CHIP9.t, fontWeight: 600 }}>{m[0]}</span>);
+    } else out.push(<span key={prefix + "n" + k++} data-chip="t" style={{ display: "inline-block", minWidth: 20, textAlign: "center", padding: "0 4px", margin: "0 2px", borderRadius: 6, border: "1px solid #78716c", background: "#ffffff", color: CHIP9.t, fontWeight: 600 }}>{m[0]}</span>);
     last = m.index + m[0].length;
   }
   if (last < s.length) out.push(s.slice(last));
@@ -123,7 +123,7 @@ function auto(s, prefix, full, off) {
   while ((m = AUTO9.exec(s))) {
     if (m.index > last) out.push(...plain(s.slice(last, m.index), prefix + "p" + k, full, off + last));
     const key = keyOf(m[0]);
-    out.push(<span key={prefix + "a" + k++} style={{ color: VCOL9[key] || CHIP9.t, fontWeight: 800 }}>{m[0]}</span>);
+    out.push(<span key={prefix + "a" + k++} style={{ color: VCOL9[key] || CHIP9.t, fontWeight: 600 }}>{m[0]}</span>);
     last = m.index + m[0].length;
   }
   if (last < s.length) out.push(...plain(s.slice(last), prefix + "e", full, off + last));
@@ -138,7 +138,7 @@ export function lt9(s) {
   while ((m = MARK9.exec(s))) {
     if (m.index > last) out.push(...auto(s.slice(last, m.index), "p" + idx, s, last));
     const key = keyOf(m[1]);
-    out.push(<span key={"c" + idx++} style={{ color: VCOL9[key] || CHIP9.t, fontWeight: 800 }}>{m[2]}</span>);
+    out.push(<span key={"c" + idx++} style={{ color: VCOL9[key] || CHIP9.t, fontWeight: 600 }}>{m[2]}</span>);
     last = m.index + m[0].length;
   }
   if (last < s.length) out.push(...auto(s.slice(last), "t" + idx, s, last));
@@ -159,8 +159,8 @@ export function VarsPanel9({ vars }) {
         const col = VCOL9[keyOf(name)] || CHIP9.t;
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6, ...chip9(col), borderRadius: 10, padding: "2px 8px", minHeight: 30, boxSizing: "border-box" }}>
-            <span style={{ fontWeight: 900, fontSize: 15 }}>{name}</span>
-            <span style={{ fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums", color: col }}>{val === null || val === undefined ? "–" : String(val)}</span>
+            <span style={{ fontWeight: 600, fontSize: 15 }}>{name}</span>
+            <span style={{ fontWeight: 600, fontSize: 15, fontVariantNumeric: "tabular-nums", color: col }}>{val === null || val === undefined ? "–" : String(val)}</span>
           </span>
         );
       })}
@@ -173,7 +173,7 @@ export function VarsPanel9({ vars }) {
 export function YellowBox9({ eq, txt, minH = 96, extra = null, final = false }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: CHIP9.t }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{final && <span style={{ color: CHIP9.ok, fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{lt9(eq)}</div>}
+      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: CHIP9.ok, fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt9(eq)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt9(txt)}</div>}
       {extra}
     </div>
@@ -188,7 +188,7 @@ export function TabellBox9({ ids, rows }) {
       <th scope="row"><span style={{ ...chip9(CHIP9.t), display: "block", padding: "2px 6px", background: "#ffffff", borderRadius: 999 }}>{v}</span></th>
       {rows.map(r => {
         const hot = r.hot?.(v);
-        return <td key={r.label}><span style={{ ...chip9(VCOL9[r.key] || CHIP9.t), display: "block", padding: "2px 6px", minWidth: 26, borderRadius: 8, fontWeight: 800, fontVariantNumeric: "tabular-nums", background: hot ? "#fef3c7" : "#ffffff", outline: hot ? "2px solid #f59e0b" : "none" }}>{r.get(v)}</span></td>;
+        return <td key={r.label}><span style={{ ...chip9(VCOL9[r.key] || CHIP9.t), display: "block", padding: "2px 6px", minWidth: 26, borderRadius: 8, fontWeight: 600, fontVariantNumeric: "tabular-nums", background: hot ? "#fef3c7" : "#ffffff", outline: hot ? "2px solid #f59e0b" : "none" }}>{r.get(v)}</span></td>;
       })}
     </tr>)}</tbody>
   </table>;
@@ -198,12 +198,12 @@ export function TabellBox9({ ids, rows }) {
 export function Rekke9({ tittel, items, color, tom, hot = [] }) {
   return (
     <div style={{ margin: "6px 0" }}>
-      <div style={{ fontSize: 14, fontWeight: 800, marginBottom: 4 }}>
+      <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>
         <span style={{ background: "#ffffff", border: "2px solid " + color, color, borderRadius: 999, padding: "1px 10px" }}>{tittel}</span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap", minHeight: 38 }}>
         {items && items.length ? items.map((x, i) => (
-          <span key={i} style={{ ...chip9(color), borderRadius: 999, padding: "3px 10px", fontWeight: 900, fontSize: 15, background: hot.includes(i) ? "#fef3c7" : "#ffffff", whiteSpace: "nowrap" }}>{x}</span>
+          <span key={i} style={{ ...chip9(color), borderRadius: 999, padding: "3px 10px", fontWeight: 600, fontSize: 15, background: hot.includes(i) ? "#fef3c7" : "#ffffff", whiteSpace: "nowrap" }}>{x}</span>
         )) : <span style={{ color: "var(--muted)", fontSize: 14 }}>{tom || "tom"}</span>}
       </div>
     </div>

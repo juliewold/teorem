@@ -113,13 +113,13 @@ const FW_STEPS = FW.steps.map(s => {
     txt = <span>Veien via {kK(k)} er ikke kortere, så {dS(i, j, ri, rj)} og {pS(i, j, ri, rj)} beholdes.</span>;
   }
   const vars = [
-    [<span style={{ color: VCOL11.i, fontWeight: 900 }}>i</span>, String(i), "i"],
-    [<span style={{ color: VCOL11.j, fontWeight: 900 }}>j</span>, String(j), "j"],
-    [<span style={{ color: VCOL11.k, fontWeight: 900 }}>k</span>, String(k), "k"],
+    [<span style={{ color: VCOL11.i, fontWeight: 600 }}>i</span>, String(i), "i"],
+    [<span style={{ color: VCOL11.j, fontWeight: 600 }}>j</span>, String(j), "j"],
+    [<span style={{ color: VCOL11.k, fontWeight: 600 }}>k</span>, String(k), "k"],
     [<SubR c="d" base="d" parts={[[ri, i], [rj, j]]} />, upd ? `${fmt(old)} → ${fmt(newVal)}` : fmt(old), "d"],
     [<SubR c="d" base="d" parts={[[ri, i], ["k", k]]} />, fmt(dik), "d"],
     [<SubR c="d" base="d" parts={[["k", k], [rj, j]]} />, fmt(dkj), "d"],
-    [<span style={{ fontWeight: 900 }}><SubR c="d" base="d" parts={[[ri, i], ["k", k]]} /> + <SubR c="d" base="d" parts={[["k", k], [rj, j]]} /></span>, fmt(via), "d"],
+    [<span style={{ fontWeight: 600 }}><SubR c="d" base="d" parts={[[ri, i], ["k", k]]} /> + <SubR c="d" base="d" parts={[["k", k], [rj, j]]} /></span>, fmt(via), "d"],
     [<SubR c="pi" base="π" parts={[[ri, i], [rj, j]]} />, upd ? `${fmt(oldPi)} → ${fmt(newPi)}` : fmt(oldPi), "pi"]
   ];
   return { lines, vars, banner: eq, what: txt, roundStart: i === 1 && j === 1, s, i, j, k, upd, viaInf };
@@ -219,8 +219,8 @@ const PR_STEPS = (() => {
       txt = <span>Vi må finne forgjengeren til {jJ(s.j)}.</span>;
     }
     const vars = [
-      [<span style={{ color: VCOL11.i, fontWeight: 900 }}>i</span>, String(s.i), "i"],
-      [<span style={{ color: VCOL11.j, fontWeight: 900 }}>j</span>, String(s.j), "j"],
+      [<span style={{ color: VCOL11.i, fontWeight: 600 }}>i</span>, String(s.i), "i"],
+      [<span style={{ color: VCOL11.j, fontWeight: 600 }}>j</span>, String(s.j), "j"],
       [<SubR c="pi" base="π" parts={[["i", s.i], ["j", s.j]]} />, s.p !== undefined ? fmt(s.p) : fmt(FW.Pi[s.i][s.j]), "pi"],
       ["Utskrift", s.out.length ? s.out.join(" ") : "tom", ""]
     ];
@@ -251,20 +251,20 @@ function PrintFigure(st) {
   const pills = st.out.map((v, idx) => (
     <g key={idx} transform={`translate(${300 + idx * 48},${462})`}>
       <rect x={0} y={0} width={38} height={38} rx={19} style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.6 }} />
-      <text x={19} y={26} textAnchor="middle" fontSize="18" fontWeight="900" style={{ fill: "var(--fg)" }}>{v}</text>
+      <text x={19} y={26} textAnchor="middle" fontSize="18" fontWeight="600" style={{ fill: "var(--fg)" }}>{v}</text>
     </g>
   ));
   return (
     <svg viewBox="0 0 560 506" width={560} height={506} role="img" aria-label="Grafen, forgjengermatrisen Π og utskriften">
       <GraphSvg11 id="prg" W={560} H={270} nodes={FW_LAYOUT} edges={FW_EDGES} arcs={pathArcs} roles={{ [s.i]: [ROLE.i], [s.j]: [ROLE.j] }} tagPos={FW_TAGS} curved={FW_CURVED} noLabels />
       <MatrixSvg11 M={FW.Pi} n={5} x0={0} y0={296} title="Π" titleColor={VCOL11.pi} cell={34} cur={{ i: s.i, j: s.j }} used={used} rowRole={rowRole} colRole={colRole} usedColor={VCOL11.pi} updColor={"color-mix(in srgb, var(--c11-pi) 22%, var(--surface))"} />
-      <text x={300} y={312} fontSize="15" fontWeight="800" style={{ fill: "var(--fg)" }}>Kallstakken</text>
+      <text x={300} y={312} fontSize="15" fontWeight="600" style={{ fill: "var(--fg)" }}>Kallstakken</text>
       {st.stack.map(([a, b], idx) => (
-        <text key={idx} x={300} y={336 + idx * 22} fontSize="15" fontWeight={idx === st.stack.length - 1 ? 900 : 600} style={{ fill: idx === st.stack.length - 1 ? "var(--fg)" : "var(--muted)" }}>
+        <text key={idx} x={300} y={336 + idx * 22} fontSize="15" fontWeight={idx === st.stack.length - 1 ? 600 : 500} style={{ fill: idx === st.stack.length - 1 ? "var(--fg)" : "var(--muted)" }}>
           {"Print(Π, " + a + ", " + b + ")"}
         </text>
       ))}
-      <text x={300} y={448} fontSize="15" fontWeight="800" style={{ fill: "var(--fg)" }}>Utskrift</text>
+      <text x={300} y={448} fontSize="15" fontWeight="600" style={{ fill: "var(--fg)" }}>Utskrift</text>
       {pills}
     </svg>
   );
@@ -316,9 +316,9 @@ const TC_STEPS = TC.steps.map(s => {
     else txt = <span>Ingen vei via {kK(k)} ennå, så {tS(i, j, ri, rj)} beholdes som {vt(0)}.</span>;
   }
   const vars = [
-    [<span style={{ color: VCOL11.i, fontWeight: 900 }}>i</span>, String(i), "i"],
-    [<span style={{ color: VCOL11.j, fontWeight: 900 }}>j</span>, String(j), "j"],
-    [<span style={{ color: VCOL11.k, fontWeight: 900 }}>k</span>, String(k), "k"],
+    [<span style={{ color: VCOL11.i, fontWeight: 600 }}>i</span>, String(i), "i"],
+    [<span style={{ color: VCOL11.j, fontWeight: 600 }}>j</span>, String(j), "j"],
+    [<span style={{ color: VCOL11.k, fontWeight: 600 }}>k</span>, String(k), "k"],
     [<SubR c="t" base="t" parts={[[ri, i], [rj, j]]} />, upd ? `${old} → ${newVal}` : String(old), "t"],
     [<SubR c="t" base="t" parts={[[ri, i], ["k", k]]} />, String(tik), "t"],
     [<SubR c="t" base="t" parts={[["k", k], [rj, j]]} />, String(tkj), "t"]

@@ -27,13 +27,13 @@ function Begrep({ navn, children }) {
 function Kall({ kall, input, endrer, retur }) {
   const celle = (etikett, innhold) => (
     <div style={{ padding: "6px 10px", minWidth: 0 }}>
-      <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.4 }}>{etikett}</div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: "var(--muted)", textTransform: "uppercase", letterSpacing: 0.4 }}>{etikett}</div>
       <div>{rt(innhold)}</div>
     </div>
   );
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 10, margin: "10px 0", background: "var(--surface)", overflow: "hidden" }}>
-      <div style={{ padding: "6px 10px", borderBottom: "1px solid var(--line)", fontWeight: 800 }}>{rt(kall)}</div>
+      <div style={{ padding: "6px 10px", borderBottom: "1px solid var(--line)", fontWeight: 600 }}>{rt(kall)}</div>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))" }}>
         {celle("Input", input)}
         {celle("Endrer", endrer)}

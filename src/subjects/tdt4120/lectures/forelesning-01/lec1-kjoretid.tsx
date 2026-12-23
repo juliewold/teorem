@@ -9,7 +9,7 @@ import { SimPlayLabel } from "../../../../components/lecture/LectureContent/Lect
 
 const box = (extra = {}) => ({
   border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)",
-  fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", ...extra
+  fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", ...extra
 });
 
 // ---------- 1. Hva er n? ----------
@@ -25,7 +25,7 @@ export function NFigur() {
         ))}
       </div>
       <div className="slider">
-        <label htmlFor="n-slider">Antall tall: <span style={{ color: "var(--pink)", fontWeight: 800 }}>n = {n}</span></label>
+        <label htmlFor="n-slider">Antall tall: <span style={{ color: "var(--pink)", fontWeight: 600 }}>n = {n}</span></label>
         <input id="n-slider" type="range" min="1" max="10" value={n} onChange={e => setN(Number(e.target.value))} />
       </div>
       <p className="small muted" style={{ margin: "6px 0 0" }}>{rt("Størrelsen $n$ er antall ting algoritmen må jobbe med. Mer input betyr større $n$.")}</p>
@@ -81,18 +81,18 @@ export function TellSteg() {
           <div style={{ display: "flex", gap: 6, marginBottom: 6 }}>
             {TELL_A.map((v, idx) => (
               <div key={idx} style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{idx + 1}</div>
+                <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{idx + 1}</div>
                 <div style={box({ width: 48, height: 52, fontSize: 22, borderColor: e.cur === idx + 1 ? "var(--teal)" : "var(--fg)", borderWidth: e.cur === idx + 1 ? 4 : 2, color: "var(--fg)" })}>{v}</div>
               </div>
             ))}
-            <span style={{ alignSelf: "center", marginLeft: 8, fontWeight: 800, color: "var(--teal)" }}>A</span>
+            <span style={{ alignSelf: "center", marginLeft: 8, fontWeight: 600, color: "var(--teal)" }}>A</span>
           </div>
-          <div style={{ display: "flex", gap: 16, fontSize: 20, fontWeight: 800, margin: "6px 0 10px" }}>
+          <div style={{ display: "flex", gap: 16, fontSize: 20, fontWeight: 600, margin: "6px 0 10px" }}>
             <span style={{ color: "var(--blue)" }}>i = {e.i === null ? "–" : e.i}</span>
             <span style={{ color: "var(--amber)" }}>sum = {e.sum}</span>
             <span style={{ color: "var(--pink)" }}>n = {n}</span>
           </div>
-          <div style={{ padding: "8px 10px", borderRadius: 10, background: "var(--surface)", border: "1px solid var(--line)", minHeight: 52, fontSize: 17, fontWeight: 700 }} aria-live="polite">
+          <div style={{ padding: "8px 10px", borderRadius: 10, background: "var(--surface)", border: "1px solid var(--line)", minHeight: 52, fontSize: 17, fontWeight: 600 }} aria-live="polite">
             {e.txt}
           </div>
           <ReservertHoyde steg={EV} st={e} vis={s => (
@@ -109,7 +109,7 @@ export function TellSteg() {
             <button style={btn} onClick={() => setK(EV.length - 1)}>⏭ Slutt</button>
           </div>
           <ReservertHoyde steg={EV} st={e} vis={s => (EV.indexOf(s) === EV.length - 1 ? (
-            <p style={{ margin: "10px 0 0", fontWeight: 700 }}>
+            <p style={{ margin: "10px 0 0", fontWeight: 600 }}>
               {rt(`Totalt ${EV.length} operasjoner. Med $n = ${n}$ blir det $2n + 3 = ${2 * n + 3}$.`)}
             </p>
           ) : null)} />
@@ -139,15 +139,15 @@ export function EnLokkeFigur() {
       <div className="viz-head"><b className="viz-title">Én løkke over <span style={{ color: "var(--pink)" }}>n</span> elementer</b></div>
       <div style={{ display: "flex", height: 44, borderRadius: 10, overflow: "hidden", border: "1px solid var(--line)", margin: "10px 0 6px" }} role="img" aria-label={`Totalt ${total} operasjoner, fordelt på linjene`}>
         {seg.map((s, k) => (
-          <div key={k} title={s.label} style={{ width: (s.v / total) * 100 + "%", background: s.c, color: "#fff", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, borderRight: "1px solid var(--bg)" }}>{s.v}</div>
+          <div key={k} title={s.label} style={{ width: (s.v / total) * 100 + "%", background: s.c, color: "#fff", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, borderRight: "1px solid var(--bg)" }}>{s.v}</div>
         ))}
       </div>
       <ul className="plain small" style={{ margin: "0 0 8px" }}>
-        {seg.map((s, k) => <li key={k}><span style={{ color: s.c, fontWeight: 800 }}>■</span> {s.label}: <b>{s.v}</b></li>)}
+        {seg.map((s, k) => <li key={k}><span style={{ color: s.c, fontWeight: 600 }}>■</span> {s.label}: <b>{s.v}</b></li>)}
       </ul>
-      <p style={{ fontWeight: 800, margin: "4px 0" }}>{rt(`Totalt: $1 + (${n} + 1) + ${n} + 1 = 2n + 3 = ${total}$`)}</p>
+      <p style={{ fontWeight: 600, margin: "4px 0" }}>{rt(`Totalt: $1 + (${n} + 1) + ${n} + 1 = 2n + 3 = ${total}$`)}</p>
       <div className="slider">
-        <label htmlFor="lok-n">Velg <span style={{ color: "var(--pink)", fontWeight: 800 }}>n = {n}</span></label>
+        <label htmlFor="lok-n">Velg <span style={{ color: "var(--pink)", fontWeight: 600 }}>n = {n}</span></label>
         <input id="lok-n" type="range" min="1" max="12" value={n} onChange={e => setN(Number(e.target.value))} />
       </div>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="Antall operasjoner øker rett linje når n øker">
@@ -159,9 +159,9 @@ export function EnLokkeFigur() {
         <polyline fill="none" stroke="var(--teal)" strokeWidth="3" points={xs.map(x => sx(x) + "," + sy(2 * x + 3)).join(" ")} />
         {xs.map(x => <circle key={x} cx={sx(x)} cy={sy(2 * x + 3)} r={x === n ? 7 : 3.5} fill={x === n ? "var(--pink)" : "var(--teal)"} />)}
         {xs.map(x => <text key={"x" + x} x={sx(x)} y={H - 10} textAnchor="middle" fontSize="12" fill="var(--muted)">{x}</text>)}
-        <text x={pad.l - 6} y={H - 10} textAnchor="end" fontSize="13" fontWeight="800" fill="var(--pink)">n</text>
+        <text x={pad.l - 6} y={H - 10} textAnchor="end" fontSize="13" fontWeight="600" fill="var(--pink)">n</text>
       </svg>
-      <p style={{ fontWeight: 700, margin: "6px 0 0" }}>Dobler vi <span style={{ color: "var(--pink)" }}>n</span>, omtrent dobler vi antall operasjoner. Det kalles <b>lineær</b> kjøretid.</p>
+      <p style={{ fontWeight: 600, margin: "6px 0 0" }}>Dobler vi <span style={{ color: "var(--pink)" }}>n</span>, omtrent dobler vi antall operasjoner. Det kalles <b>lineær</b> kjøretid.</p>
     </section>
   );
 }
@@ -207,10 +207,10 @@ export function ToLokkerFigur() {
         <div style={{ flex: "0 1 auto" }}>
           <div style={{ display: "grid", gridTemplateColumns: `28px repeat(${n}, minmax(28px, 46px))`, gap: 4, alignItems: "center" }}>
             <div />
-            {cols.map(j => <div key={"c" + j} style={{ textAlign: "center", fontWeight: 800, color: "var(--orange)" }}>j={j}</div>)}
+            {cols.map(j => <div key={"c" + j} style={{ textAlign: "center", fontWeight: 600, color: "var(--orange)" }}>j={j}</div>)}
             {rows.map(i => (
               <React.Fragment key={"r" + i}>
-                <div style={{ fontWeight: 800, color: "var(--blue)" }}>i={i}</div>
+                <div style={{ fontWeight: 600, color: "var(--blue)" }}>i={i}</div>
                 {cols.map(j => cell(i, j))}
               </React.Fragment>
             ))}
@@ -222,7 +222,7 @@ export function ToLokkerFigur() {
   for j = 1 to n
     m = m + 1`}
           </pre>
-          <p style={{ margin: "8px 0", fontWeight: 700 }}>
+          <p style={{ margin: "8px 0", fontWeight: 600 }}>
             {curI === null ? "Start: ingen operasjoner ennå." : <>Nå: <span style={{ color: "var(--blue)" }}>i = {curI}</span>, <span style={{ color: "var(--orange)" }}>j = {curJ}</span>.</>}
           </p>
           <p style={{ margin: "4px 0" }}>{rt(`Den ytre løkken går $n = ${n}$ ganger. For hver av dem går den indre $n = ${n}$ ganger: $${n} \\cdot ${n} = ${total}$.`)}</p>
@@ -232,10 +232,10 @@ export function ToLokkerFigur() {
             <button style={btn} onClick={() => setPlay(!play)} disabled={k >= total}><SimPlayLabel playing={play} /></button>
           </div>
           <div className="slider" style={{ marginTop: 10 }}>
-            <label htmlFor="to-n">n = <span style={{ color: "var(--pink)", fontWeight: 800 }}>{n}</span></label>
+            <label htmlFor="to-n">n = <span style={{ color: "var(--pink)", fontWeight: 600 }}>{n}</span></label>
             <input id="to-n" type="range" min="1" max="7" value={n} onChange={e => { setPlay(false); setN(Number(e.target.value)); }} />
           </div>
-          <p style={{ margin: "8px 0 0", fontWeight: 700 }}>Dobler vi <span style={{ color: "var(--pink)" }}>n</span>, blir antall operasjoner <b>fire ganger</b> så stort. Det er <b>kvadratisk</b>: Θ(n²).</p>
+          <p style={{ margin: "8px 0 0", fontWeight: 600 }}>Dobler vi <span style={{ color: "var(--pink)" }}>n</span>, blir antall operasjoner <b>fire ganger</b> så stort. Det er <b>kvadratisk</b>: Θ(n²).</p>
         </div>
       </div>
     </section>
@@ -257,17 +257,17 @@ export function KonstantFigur() {
   return (
     <section className="viz-wrap" aria-label="Konstanter og mindre ledd">
       <div className="viz-head"><b className="viz-title">Tenkt algoritme: 3n² + 5n + 2 operasjoner</b></div>
-      <div style={{ margin: "10px 0 4px", fontWeight: 800, fontSize: 18 }}>
+      <div style={{ margin: "10px 0 4px", fontWeight: 600, fontSize: 18 }}>
         n = <span style={{ color: "var(--pink)" }}>{n.toLocaleString("no-NO")}</span>
       </div>
       <div style={{ display: "flex", height: 48, borderRadius: 10, overflow: "hidden", border: "1px solid var(--line)" }} role="img" aria-label={`n²-leddet er ${(share * 100).toFixed(1)} prosent av totalen`}>
         {parts.map((p, k) => (
-          <div key={k} style={{ width: Math.max((p.v / total) * 100, 0.6) + "%", background: p.c, color: "#fff", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, overflow: "hidden", whiteSpace: "nowrap" }}>
+          <div key={k} style={{ width: Math.max((p.v / total) * 100, 0.6) + "%", background: p.c, color: "#fff", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, overflow: "hidden", whiteSpace: "nowrap" }}>
             {p.v / total > 0.12 ? p.label : ""}
           </div>
         ))}
       </div>
-      <p style={{ margin: "8px 0", fontWeight: 700 }}>
+      <p style={{ margin: "8px 0", fontWeight: 600 }}>
         {rt(`Totalt $${total.toLocaleString("no-NO")}$ operasjoner. $3n^2$-leddet er ${(share * 100).toFixed(1).replace(".", ",")} % av det.`)}
       </p>
       <div className="slider">

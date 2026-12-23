@@ -40,13 +40,13 @@ function BitRad({ y, x0, cw, felter, bits }: { y: number; x0: number; cw: number
                 <g key={k}>
                   <rect x={cx + 1} y={y} width={cw - 2} height={CH} rx={4} strokeWidth={1.5} style={{ fill: f.stil.bg, stroke: f.stil.c }} />
                   <text x={cx + cw / 2} y={y + CH / 2 + 5} textAnchor="middle"
-                    style={{ fill: f.stil.tekst, fontSize: cw < 24 ? 12 : 16, fontWeight: 700, fontFamily: "ui-monospace, monospace" }}>{c}</text>
+                    style={{ fill: f.stil.tekst, fontSize: cw < 24 ? 12 : 16, fontWeight: 600, fontFamily: "ui-monospace, monospace" }}>{c}</text>
                   <text x={cx + cw / 2} y={y + CH + 13} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>{posisjon}</text>
                 </g>
               );
             })}
             <rect x={start + 3} y={y + CH + 22} width={w - 6} height={40} rx={6} strokeWidth={1} style={{ fill: f.stil.bg, stroke: f.stil.c }} />
-            <text x={start + w / 2} y={y + CH + 38} textAnchor="middle" style={{ fill: f.stil.tekst, fontSize: liten ? 11 : 12, fontWeight: 700 }}>
+            <text x={start + w / 2} y={y + CH + 38} textAnchor="middle" style={{ fill: f.stil.tekst, fontSize: liten ? 11 : 12, fontWeight: 600 }}>
               {`${f.navn} · ${f.bits} bit`}
             </text>
             <text x={start + w / 2} y={y + CH + 54} textAnchor="middle" style={{ fill: f.stil.tekst, fontSize: liten ? 11 : 12, fontFamily: "ui-monospace, monospace" }}>
@@ -82,7 +82,7 @@ export function FigurAdresseDeling({ o, adresse }: { o: Oppsett; adresse: number
   return (
     <figure className="t4160-f11-figur" aria-label={`Virtuell adresse ${hex(adresse, n)}: VPN ${vpn}, offset ${offset}`}>
       <svg viewBox={`0 0 720 ${H}`} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f11-svg">
-        <text x={20} y={34 + CH / 2 + 5} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Virtuell</text>
+        <text x={20} y={34 + CH / 2 + 5} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Virtuell</text>
         <BitRad y={34} x0={110} cw={cw} felter={felter} bits={n} />
       </svg>
       <p className="t4160-f11-hex">Adressen er {hex(adresse, n)} i heksadesimal, og {kr(adresse)} i desimal.</p>
@@ -124,11 +124,11 @@ export function FigurVaPa({ o, adresse, ramme }: { o: Oppsett; adresse: number; 
             <path d="M0,0 L10,5 L0,10 z" style={{ fill: ppnStil.c }} />
           </marker>
         </defs>
-        <text x={20} y={34 + CH / 2 + 5} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Virtuell</text>
+        <text x={20} y={34 + CH / 2 + 5} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Virtuell</text>
         <BitRad y={34} x0={x0} cw={cw} felter={va} bits={n} />
-        <text x={20} y={PA_Y + CH / 2 + 5} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Fysisk</text>
+        <text x={20} y={PA_Y + CH / 2 + 5} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Fysisk</text>
         {ramme === null || fysisk === null ? (
-          <text x={x0 + 10} y={PA_Y + CH / 2 + 5} style={{ fill: UTFALL_FARGE.sidefeil.tekst, fontSize: 13, fontWeight: 700 }}>
+          <text x={x0 + 10} y={PA_Y + CH / 2 + 5} style={{ fill: UTFALL_FARGE.sidefeil.tekst, fontSize: 13, fontWeight: 600 }}>
             Ingen fysisk adresse. Siden er ikke i minnet.
           </text>
         ) : (
@@ -279,13 +279,13 @@ export function FigurOppslag({ utfall, steg }: { utfall: Utfall; steg: number })
             <g key={k}>
               <rect x={n.x} y={n.y} width={n.w} height={n.h} rx={10} strokeWidth={aktiv ? 3 : 1.5}
                 style={{ fill: s ? s.bg : "var(--surface)", stroke: s ? s.c : besokt ? "var(--muted)" : "var(--line)" }} />
-              <text x={n.x + n.w / 2} y={n.y + 22} textAnchor="middle" style={{ fill: s ? s.tekst : "var(--fg)", fontSize: 14, fontWeight: 700 }}>{n.tittel}</text>
+              <text x={n.x + n.w / 2} y={n.y + 22} textAnchor="middle" style={{ fill: s ? s.tekst : "var(--fg)", fontSize: 14, fontWeight: 600 }}>{n.tittel}</text>
               <text x={n.x + n.w / 2} y={n.y + 42} textAnchor="middle" style={{ fill: s ? s.tekst : "var(--muted)", fontSize: 11 }}>{nodeTekst[k]}</text>
             </g>
           );
         })}
         {naa && (
-          <text x={10} y={312} style={{ fill: naa.farge.tekst, fontSize: 13, fontWeight: 700 }}>
+          <text x={10} y={312} style={{ fill: naa.farge.tekst, fontSize: 13, fontWeight: 600 }}>
             Steg {steg}: {naa.tittel}
           </text>
         )}
@@ -469,7 +469,7 @@ export function FigurOversettKompakt() {
   const boks = (x: number, y: number, w: number, s: { bg: string; c: string; tekst: string }, linje1: string, linje2: string) => (
     <g>
       <rect x={x} y={y} width={w} height={40} rx={6} strokeWidth={2} style={{ fill: s.bg, stroke: s.c }} />
-      <text x={x + w / 2} y={y + 17} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12, fontWeight: 700 }}>{linje1}</text>
+      <text x={x + w / 2} y={y + 17} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12, fontWeight: 600 }}>{linje1}</text>
       <text x={x + w / 2} y={y + 33} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12, fontFamily: "ui-monospace, monospace" }}>{linje2}</text>
     </g>
   );
@@ -481,16 +481,16 @@ export function FigurOversettKompakt() {
             <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--muted)" }} />
           </marker>
         </defs>
-        <text x={20} y={55} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Virtuell</text>
+        <text x={20} y={55} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Virtuell</text>
         {boks(130, 30, 130, vpnS, "VPN · 5 bit", "00010 = 2")}
         {boks(260, 30, 250, offS, "Offset · 11 bit", "00101110001")}
-        <text x={20} y={141} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Sidetabell</text>
+        <text x={20} y={141} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Sidetabell</text>
         <path d="M195,70 V116" strokeWidth={2} fill="none" style={{ stroke: "var(--muted)" }} markerEnd="url(#f11-kompakt-pil)" />
         <rect x={130} y={116} width={200} height={44} rx={6} strokeWidth={1.5} style={{ fill: "var(--surface)", stroke: "var(--line)" }} />
-        <text x={230} y={134} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 700 }}>Rad 2 → ramme 00</text>
+        <text x={230} y={134} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>Rad 2 → ramme 00</text>
         <text x={230} y={150} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>VPN 2 slås opp i sidetabellen</text>
         <path d="M195,160 V196" strokeWidth={2} fill="none" style={{ stroke: "var(--muted)" }} markerEnd="url(#f11-kompakt-pil)" />
-        <text x={20} y={221} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Fysisk</text>
+        <text x={20} y={221} style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Fysisk</text>
         {boks(130, 196, 130, ppnS, "PPN · 2 bit", "00")}
         {boks(260, 196, 250, offS, "Offset · 11 bit", "00101110001")}
         <path d="M385,70 V194" strokeWidth={2} strokeDasharray="5 4" fill="none" style={{ stroke: offS.c }} markerEnd="url(#f11-kompakt-pil)" />

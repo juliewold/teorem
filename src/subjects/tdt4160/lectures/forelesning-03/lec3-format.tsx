@@ -78,7 +78,7 @@ function BitFigur({ tokens, felt, verdi, navn, forbindelser, fremhev, rolleNavn 
         return (
           <g key={`t${i}`}>
             <rect x={t.cx - t.bredde / 2} y={TOK_Y} width={t.bredde} height={TOK_H} rx={9} style={{ fill: s.bg, stroke: s.c, strokeWidth: 1.5 }} />
-            <text x={t.cx} y={TOK_Y + 23} textAnchor="middle" fontWeight={800} fontFamily="ui-monospace, monospace" style={{ fill: s.tekst, fontSize: 15 }}>{t.tekst}</text>
+            <text x={t.cx} y={TOK_Y + 23} textAnchor="middle" fontWeight={600} fontFamily="ui-monospace, monospace" style={{ fill: s.tekst, fontSize: 15 }}>{t.tekst}</text>
             {rolleNavn && <text x={t.cx} y={TOK_Y + TOK_H + 20} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, opacity: 0.85 }}>{ROLLE_ORD[t.rolle] ?? ""}</text>}
           </g>
         );
@@ -91,8 +91,8 @@ function BitFigur({ tokens, felt, verdi, navn, forbindelser, fremhev, rolleNavn 
         return (
           <g key={b.f.hoy} opacity={dempet ? 0.25 : 1}>
             <rect x={b.venstre} y={BLK_Y} width={b.bredde} height={BLK_H} rx={8} style={{ fill: s.bg, stroke: s.c, strokeWidth: 1.5 }} />
-            {navn && <text x={b.cx} y={BLK_Y + (viserVerdi ? 24 : 36)} textAnchor="middle" fontWeight={800} style={{ fill: s.tekst, fontSize: skrift }}>{b.f.navn}</text>}
-            {viserVerdi && <text x={b.cx} y={BLK_Y + 49} textAnchor="middle" fontFamily="ui-monospace, monospace" style={{ fill: s.tekst, fontSize: 12, fontWeight: 700 }}>{b.f.verdi}</text>}
+            {navn && <text x={b.cx} y={BLK_Y + (viserVerdi ? 24 : 36)} textAnchor="middle" fontWeight={600} style={{ fill: s.tekst, fontSize: skrift }}>{b.f.navn}</text>}
+            {viserVerdi && <text x={b.cx} y={BLK_Y + 49} textAnchor="middle" fontFamily="ui-monospace, monospace" style={{ fill: s.tekst, fontSize: 12, fontWeight: 600 }}>{b.f.verdi}</text>}
             <text x={b.cx} y={BLK_Y + BLK_H + 17} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11, opacity: 0.85 }}>{bitTekst(b.f)}</text>
           </g>
         );

@@ -20,8 +20,8 @@ export const RELAX_CODE = [
 function Compare({ u, v, du, w, sum, dv, updated }) {
   const box = (tittel, innhold, farge) => (
     <div style={{ border: "2px solid " + farge, borderRadius: 10, padding: "6px 10px", background: "var(--surface)", textAlign: "center", flex: "1 1 200px" }}>
-      <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)" }}>{tittel}</div>
-      <div style={{ fontSize: 19, fontWeight: 900, fontVariantNumeric: "tabular-nums" }}>{innhold}</div>
+      <div style={{ fontSize: 13, fontWeight: 600, color: "var(--muted)" }}>{tittel}</div>
+      <div style={{ fontSize: 19, fontWeight: 600, fontVariantNumeric: "tabular-nums" }}>{innhold}</div>
     </div>
   );
   const dCol = VCOL10.d, wCol = VCOL10.w;

@@ -54,9 +54,12 @@ test("text sizes use the scale", () => {
 });
 
 test("font weights use the scale", () => {
-  const weights = stylesheets.filter(name => !name.startsWith("src/styles/")).flatMap(name => [...css(name).matchAll(/font-weight:\s*([^;}!]+)/g)]
+  const weights = stylesheets.filter(name => !name.startsWith("src/styles/")).flatMap(name => [...css(name).replace(/@font-face\s*\{[^}]*\}/g, "").matchAll(/font-weight:\s*([^;}!]+)/g)]
     .filter(match => !/^(var\(--weight-(regular|medium|semibold)\)|inherit)$/.test(match[1].trim())).map(match => `${name}: ${match[1]}`));
   assert.deepEqual(weights, [], "Use --weight-regular, --weight-medium or --weight-semibold.");
+  const inline = files.filter(name => name.endsWith("x")).flatMap(name => [...source.get(name).matchAll(/fontWeight\s*[=:]\s*(?:\{[^{}]*\}|[^,;}>]*)/g)]
+    .filter(match => /\b(6[1-9]0|[789]\d0|bold")/.test(match[0])).map(match => `${name}: ${match[0]}`));
+  assert.deepEqual(inline, [], "Figures use 400, 500 and 600 too.");
 });
 
 test("only src/styles defines the shared page frame", () => {

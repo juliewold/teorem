@@ -48,7 +48,7 @@
   font-size: clamp(2.6rem, 4.5vw, 3.3rem);
   font-weight: var(--weight-semibold);
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-heading);
 }
 
 .editable-note-description {
@@ -87,7 +87,7 @@
   font-size: clamp(2.6rem, 4.5vw, 3.3rem);
   font-weight: var(--weight-semibold);
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--tracking-heading);
 }
 
 .editable-note-title-input::placeholder {

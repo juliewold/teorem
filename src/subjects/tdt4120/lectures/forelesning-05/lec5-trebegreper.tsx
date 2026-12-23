@@ -41,12 +41,12 @@ function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {} }) {
         return (
           <g key={k} opacity={dim && !r ? 0.45 : 1}>
             <circle cx={x} cy={y} r={22} fill={r ? r.bg : "var(--surface)"} stroke={r ? r.bd : LINE} strokeWidth={3} />
-            <text x={x} y={y + 7} textAnchor="middle" fontSize="18" fontWeight="800" fill={r ? r.col : "var(--fg)"}>{k}</text>
+            <text x={x} y={y + 7} textAnchor="middle" fontSize="18" fontWeight="600" fill={r ? r.col : "var(--fg)"}>{k}</text>
           </g>
         );
       })}
       {Object.entries(labels).map(([k, t]) => (
-        <text key={"l" + k} x={NODES[k][0] + 30} y={NODES[k][1] + 6} fontSize="16" fontWeight="900" fill="#c2410c">{t}</text>
+        <text key={"l" + k} x={NODES[k][0] + 30} y={NODES[k][1] + 6} fontSize="16" fontWeight="600" fill="#c2410c">{t}</text>
       ))}
     </svg>
   );
@@ -56,7 +56,7 @@ function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {} }) {
 function Kort({ tittel, farge, children, tekst }) {
   return (
     <figure style={{ margin: 0, border: "1px solid var(--line)", borderRadius: 10, padding: "8px 8px 10px", background: "var(--surface)", display: "flex", flexDirection: "column", gap: 4 }} className="trebegrep-kort">
-      <figcaption style={{ fontWeight: 900, color: farge }}>{tittel}</figcaption>
+      <figcaption style={{ fontWeight: 600, color: farge }}>{tittel}</figcaption>
       {children}
       <p style={{ margin: 0 }}>{tekst}</p>
     </figure>
@@ -101,7 +101,7 @@ function Tre({ noder, kanter, merke = {}, w = 240, h = 180 }) {
       {Object.entries(noder).map(([k, [x, y]]) => (
         <g key={k}>
           <circle cx={x} cy={y} r={18} fill={merke[k] ? merke[k].bg : "var(--surface)"} stroke={merke[k] ? merke[k].bd : LINE} strokeWidth={2.5} />
-          <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--fg)">{k}</text>
+          <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--fg)">{k}</text>
         </g>
       ))}
     </svg>
@@ -137,7 +137,7 @@ export function BinaryCompare() {
 function Post({ navn, farge, felt }) {
   return (
     <div style={{ border: `2px solid ${farge}`, borderRadius: 8, background: "var(--surface)", minWidth: 130, flex: "0 0 auto", overflow: "hidden" }}>
-      <div style={{ padding: "4px 8px", fontWeight: 900, color: farge, borderBottom: `1px solid ${farge}` }}>{navn}</div>
+      <div style={{ padding: "4px 8px", fontWeight: 600, color: farge, borderBottom: `1px solid ${farge}` }}>{navn}</div>
       {felt.map(([lab, val, hi], j) => (
         <div key={j} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "3px 8px", fontSize: 15, borderBottom: j < felt.length - 1 ? "1px solid var(--line)" : "none" }}>
           <span style={{ color: "var(--muted)" }}>{lab}</span>
@@ -154,20 +154,20 @@ export function PointerRepresentation() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start", margin: "10px 0" }}>
       <div style={{ flex: "1 1 240px", maxWidth: 300 }}>
-        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Treet</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 600 }}>Treet</p>
         <svg viewBox="0 0 240 150" width="100%" style={{ display: "block" }} role="img">
           <line x1={120} y1={40} x2={70} y2={100} stroke={LINE} strokeWidth={2} />
           <line x1={120} y1={40} x2={170} y2={100} stroke={LINE} strokeWidth={2} />
           <circle cx={120} cy={28} r={20} fill="rgba(192, 38, 211, 0.16)" stroke={RC[5]} strokeWidth={3} />
-          <text x={120} y={34} textAnchor="middle" fontSize="16" fontWeight="800" fill={RC[5]}>5</text>
+          <text x={120} y={34} textAnchor="middle" fontSize="16" fontWeight="600" fill={RC[5]}>5</text>
           <circle cx={70} cy={112} r={20} fill="rgba(8, 145, 178, 0.16)" stroke={RC[3]} strokeWidth={3} />
-          <text x={70} y={118} textAnchor="middle" fontSize="16" fontWeight="800" fill={RC[3]}>3</text>
+          <text x={70} y={118} textAnchor="middle" fontSize="16" fontWeight="600" fill={RC[3]}>3</text>
           <circle cx={170} cy={112} r={20} fill="rgba(219, 39, 119, 0.16)" stroke={RC[8]} strokeWidth={3} />
-          <text x={170} y={118} textAnchor="middle" fontSize="16" fontWeight="800" fill={RC[8]}>8</text>
+          <text x={170} y={118} textAnchor="middle" fontSize="16" fontWeight="600" fill={RC[8]}>8</text>
         </svg>
       </div>
       <div style={{ flex: "1 1 280px", minWidth: 0 }}>
-        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet. Pekerne har fargen til noden de peker på</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 600 }}>Nodene i minnet. Pekerne har fargen til noden de peker på</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" }}>
           <Post navn="node 5" farge={RC[5]} felt={[["nøkkel", 5], ["forelder", "NIL"], ["venstre", 3, RC[3]], ["høyre", 8, RC[8]]]} />
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -187,19 +187,19 @@ export function FirstChildNextSibling() {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start", margin: "10px 0" }}>
       <div style={{ flex: "1 1 240px", maxWidth: 300 }}>
-        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Treet: A har tre barn</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 600 }}>Treet: A har tre barn</p>
         <svg viewBox="0 0 240 130" width="100%" style={{ display: "block" }} role="img">
           <line x1={120} y1={36} x2={44} y2={96} stroke={LINE} strokeWidth={2} />
           <line x1={120} y1={36} x2={120} y2={96} stroke={LINE} strokeWidth={2} />
           <line x1={120} y1={36} x2={196} y2={96} stroke={LINE} strokeWidth={2} />
-          <circle cx={120} cy={26} r={18} fill="rgba(192, 38, 211, 0.16)" stroke={RCF.A} strokeWidth={3} /><text x={120} y={32} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.A}>A</text>
-          <circle cx={44} cy={106} r={18} fill="rgba(8, 145, 178, 0.16)" stroke={RCF.B} strokeWidth={3} /><text x={44} y={112} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.B}>B</text>
-          <circle cx={120} cy={106} r={18} fill="rgba(219, 39, 119, 0.16)" stroke={RCF.C} strokeWidth={3} /><text x={120} y={112} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.C}>C</text>
-          <circle cx={196} cy={106} r={18} fill="rgba(22, 163, 74, 0.18)" stroke={RCF.D} strokeWidth={3} /><text x={196} y={112} textAnchor="middle" fontSize="15" fontWeight="800" fill={RCF.D}>D</text>
+          <circle cx={120} cy={26} r={18} fill="rgba(192, 38, 211, 0.16)" stroke={RCF.A} strokeWidth={3} /><text x={120} y={32} textAnchor="middle" fontSize="15" fontWeight="600" fill={RCF.A}>A</text>
+          <circle cx={44} cy={106} r={18} fill="rgba(8, 145, 178, 0.16)" stroke={RCF.B} strokeWidth={3} /><text x={44} y={112} textAnchor="middle" fontSize="15" fontWeight="600" fill={RCF.B}>B</text>
+          <circle cx={120} cy={106} r={18} fill="rgba(219, 39, 119, 0.16)" stroke={RCF.C} strokeWidth={3} /><text x={120} y={112} textAnchor="middle" fontSize="15" fontWeight="600" fill={RCF.C}>C</text>
+          <circle cx={196} cy={106} r={18} fill="rgba(22, 163, 74, 0.18)" stroke={RCF.D} strokeWidth={3} /><text x={196} y={112} textAnchor="middle" fontSize="15" fontWeight="600" fill={RCF.D}>D</text>
         </svg>
       </div>
       <div style={{ flex: "1 1 280px", minWidth: 0 }}>
-        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 800 }}>Nodene i minnet: to pekere, uansett antall barn</p>
+        <p style={{ margin: "0 0 4px", color: "var(--muted)", fontWeight: 600 }}>Nodene i minnet: to pekere, uansett antall barn</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           <Post navn="A" farge={RCF.A} felt={[["første barn", "B", RCF.B], ["neste søsken", "NIL"]]} />
           <Post navn="B" farge={RCF.B} felt={[["første barn", "NIL"], ["neste søsken", "C", RCF.C]]} />
@@ -229,7 +229,7 @@ export function BstProperty() {
           return (
             <g key={k}>
               <circle cx={x} cy={y} r={18} fill="var(--surface)" stroke={farge} strokeWidth={3} />
-              <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="800" fill="var(--fg)">{k}</text>
+              <text x={x} y={y + 6} textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--fg)">{k}</text>
             </g>
           );
         })}

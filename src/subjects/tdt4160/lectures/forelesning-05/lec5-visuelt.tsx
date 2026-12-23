@@ -27,7 +27,7 @@ function Svg({ w, h, label, children }: { w: number; h: number; label: string; c
 
 function Tx({ x, y, children, anchor = "start", bold = false, fill = INK, size = 13 }: { x: number; y: number; children: React.ReactNode; anchor?: "start" | "middle" | "end"; bold?: boolean; fill?: string; size?: number }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 700 : 500} style={{ fill }}>
+    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 600 : 500} style={{ fill }}>
       {children}
     </text>
   );
@@ -39,7 +39,7 @@ function Celle({ x, y, v, rolle, w = 26 }: { x: number; y: number; v: Bit; rolle
   return (
     <g>
       <rect x={x} y={y} width={w} height={26} rx={5} fill={s.bg} stroke={s.c} strokeWidth={1.2} />
-      <text x={x + w / 2} y={y + 18} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: s.tekst }}>{v}</text>
+      <text x={x + w / 2} y={y + 18} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: s.tekst }}>{v}</text>
     </g>
   );
 }

@@ -12,7 +12,7 @@ export function MSol({ steps }: { steps: SolutionStep[] }) {
     <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
       {steps.map((st, j) => (
         <div key={j} style={{ display: "flex", flexDirection: "column", gap: 6, paddingLeft: 12, borderLeft: "3px solid var(--line)" }}>
-          <div style={{ fontWeight: 800 }}>{rt("Steg " + (j + 1) + ": " + st.h)}</div>
+          <div style={{ fontWeight: 600 }}>{rt("Steg " + (j + 1) + ": " + st.h)}</div>
           {st.goal && <div className="small">{rt("Vi skal finne: " + st.goal)}</div>}
           {st.rows.map((r, q) => (
             <div key={q} style={{ display: "flex", flexDirection: "column", gap: 2 }}>
@@ -20,7 +20,7 @@ export function MSol({ steps }: { steps: SolutionStep[] }) {
               <TeX block s={r.m} />
             </div>
           ))}
-          {st.res && <div style={{ fontWeight: 800 }}>{rt("Resultat: " + st.res)}</div>}
+          {st.res && <div style={{ fontWeight: 600 }}>{rt("Resultat: " + st.res)}</div>}
         </div>
       ))}
     </div>

@@ -68,7 +68,7 @@ export function Box13({ role = "dim", size = 40, shape = "square", dashed = fals
       background: dashed ? "transparent" : r.bg,
       color: dashed ? "var(--muted)" : r.c,
       fontSize: isIndex ? Math.round(font * 0.9) : font,
-      fontWeight: 800, lineHeight: 1, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap",
+      fontWeight: 600, lineHeight: 1, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap",
       verticalAlign: inline ? "middle" : undefined, margin: inline ? "0 2px" : undefined,
       ...style
     }}>{children}</span>
@@ -82,7 +82,7 @@ export function VarsPanel13({ items }) {
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 16px", alignItems: "center", minHeight: 44, boxSizing: "border-box" }}>
       {(items || []).map((it, k) => (
         <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-          <span style={{ fontWeight: 900, fontSize: 16, color: pageCol(it.role) }}>{it.n}</span>
+          <span style={{ fontWeight: 600, fontSize: 16, color: pageCol(it.role) }}>{it.n}</span>
           <Box13 role={it.role} shape={it.idx ? "index" : "square"} size={it.idx ? 30 : 34} wide={it.wide}>
             {it.v === null || it.v === undefined ? "–" : it.v}
           </Box13>
@@ -99,7 +99,7 @@ export function rich13(text) {
   const parts = text.split(/(\[\[[a-zA-Z0-9]+:[^\]]+\]\]|\{\{[a-zA-Z0-9]+:[^}]+\}\})/);
   return parts.map((p, i) => {
     let m = p.match(/^\[\[([a-zA-Z0-9]+):([^\]]+)\]\]$/);
-    if (m && ROLLE13[m[1]]) return <span key={i} style={{ color: ROLLE13[m[1]].c, fontWeight: 800 }}>{rt(m[2])}</span>;
+    if (m && ROLLE13[m[1]]) return <span key={i} style={{ color: ROLLE13[m[1]].c, fontWeight: 600 }}>{rt(m[2])}</span>;
     m = p.match(/^\{\{([a-zA-Z0-9]+):([^}]+)\}\}$/);
     if (m && ROLLE13[m[1]]) return <Box13 key={i} role={m[1]} size={26} inline>{m[2]}</Box13>;
     return <React.Fragment key={i}>{rt(p)}</React.Fragment>;
@@ -113,8 +113,8 @@ export function JaNei13({ q, ans }) {
   const bg = ja ? ROLLE13.ok.bg : ROLLE13.bad.bg;
   return (
     <div role="status" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", padding: "6px 10px", borderRadius: 10, border: "2px solid " + col, background: bg, marginBottom: 6, boxSizing: "border-box" }}>
-      <span style={{ fontWeight: 800, fontSize: 15, color: "#1c1917" }}>{rich13(q)}</span>
-      <span style={{ padding: "3px 14px", borderRadius: 999, background: col, color: "#fff", fontWeight: 900, fontSize: 15, whiteSpace: "nowrap" }}>{ja ? "Ja, sant" : "Nei, falsk"}</span>
+      <span style={{ fontWeight: 600, fontSize: 15, color: "#1c1917" }}>{rich13(q)}</span>
+      <span style={{ padding: "3px 14px", borderRadius: 999, background: col, color: "#fff", fontWeight: 600, fontSize: 15, whiteSpace: "nowrap" }}>{ja ? "Ja, sant" : "Nei, falsk"}</span>
     </div>
   );
 }
@@ -125,8 +125,8 @@ export function YellowBox13({ eq, txt, final = false, minH = 110 }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box" }}>
       {eq && (
-        <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>
-          {final && <span style={{ color: ROLLE13.ok.c, fontWeight: 900, marginRight: 8 }}>✓ Ferdig!</span>}
+        <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>
+          {final && <span style={{ color: ROLLE13.ok.c, fontWeight: 600, marginRight: 8 }}>✓ Ferdig!</span>}
           {rich13(final ? String(eq).replace(/^Ferdig!\s*/, "") : eq)}
         </div>
       )}

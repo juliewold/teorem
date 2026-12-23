@@ -47,7 +47,7 @@ export function rich3(s) {
       const st = cls ? CSS_OF_BOX[cls.trim()] : null;
       return <span key={i} className={"sqel" + cls} style={st || undefined}>{val}</span>;
     }
-    if (VAR3[role]) return <span key={i} style={{ color: VAR3[role], fontWeight: 800 }}>{rt(val)}</span>;
+    if (VAR3[role]) return <span key={i} style={{ color: VAR3[role], fontWeight: 600 }}>{rt(val)}</span>;
     if (t.startsWith("{{")) return <React.Fragment key={i}>{val}</React.Fragment>;
     return <React.Fragment key={i}>{rt(val)}</React.Fragment>;
   });
@@ -66,7 +66,7 @@ function VarHelp({ items, st, extra, rowH = 52 }) {
         const v = extra && extra[name] !== undefined ? extra[name] : valOf(name);
         return (
           <div key={name} style={{ minWidth: 0, overflow: "hidden" }}>
-            <div style={{ fontSize: 15, fontWeight: 800, color: col, whiteSpace: "nowrap" }}>{kind === "none" ? name : name + " = " + (v === null || v === undefined ? "–" : v)}</div>
+            <div style={{ fontSize: 15, fontWeight: 600, color: col, whiteSpace: "nowrap" }}>{kind === "none" ? name : name + " = " + (v === null || v === undefined ? "–" : v)}</div>
             <div style={{ fontSize: 12, color: "var(--muted)", lineHeight: 1.15 }}>{text}</div>
           </div>
         );
@@ -81,14 +81,14 @@ function VarPanel({ vars, inline }) {
   if (inline) {
     return (
       <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10, display: "flex", flexWrap: "wrap", gap: "4px 14px" }}>
-        {vars.map(([name, val, col], k) => <span key={k} style={{ fontSize: 16, fontWeight: 800, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</span>)}
+        {vars.map(([name, val, col], k) => <span key={k} style={{ fontSize: 16, fontWeight: 600, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</span>)}
       </div>
     );
   }
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
       {vars.map(([name, val, col], k) => (
-        <div key={k} style={{ fontSize: 16, fontWeight: 800, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</div>
+        <div key={k} style={{ fontSize: 16, fontWeight: 600, color: col }}>{name} = {val === null || val === undefined ? "–" : val}</div>
       ))}
     </div>
   );
@@ -100,9 +100,9 @@ const MIN_EXPL = 134;   // den gule boksen har fast minimumshøyde, så den ikke
 function ExplBox({ st, explH }) {
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: explH, boxSizing: "border-box" }} aria-live="polite">
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 800 }}>{rich3(st.eq)}</div>}
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 600 }}>{rich3(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich3(st.txt)}</div>}
-      {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {rich3(st.cond)}</div>}
+      {st.cond && <div className="small" style={{ marginTop: 2, fontWeight: 600 }}>Svar: {rich3(st.cond)}</div>}
     </div>
   );
 }

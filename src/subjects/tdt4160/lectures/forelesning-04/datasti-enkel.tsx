@@ -168,7 +168,7 @@ export function DatastiEnkel({ komp, veier, aria, kompTekst = [], signaler = [],
         if (!p) return null;
         const aktiv = s.vei !== undefined && veier.has(s.vei);
         return (
-          <text key={s.navn} x={p.x} y={p.y} textAnchor="middle" style={{ fill: aktiv ? rolleFarge("opcode") : "var(--muted)", fontSize: fs(15), fontWeight: aktiv ? 700 : 400, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: fs(4) }}>
+          <text key={s.navn} x={p.x} y={p.y} textAnchor="middle" style={{ fill: aktiv ? rolleFarge("opcode") : "var(--muted)", fontSize: fs(15), fontWeight: aktiv ? 600 : 400, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: fs(4) }}>
             {s.navn} {aluSignal(s.v)}
           </text>
         );
@@ -183,7 +183,7 @@ export function DatastiEnkel({ komp, veier, aria, kompTekst = [], signaler = [],
 
       {/* Verdier og merker som hører til ledningene */}
       {verdier.map((v, i) => (
-        <text key={`v-${i}`} x={v.x} y={v.y} textAnchor={v.anchor} style={{ fill: rolleFarge(v.rolle), fontSize: fs(16), fontWeight: 700, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: fs(4) }}>
+        <text key={`v-${i}`} x={v.x} y={v.y} textAnchor={v.anchor} style={{ fill: rolleFarge(v.rolle), fontSize: fs(16), fontWeight: 600, paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: fs(4) }}>
           {v.tekst}
         </text>
       ))}

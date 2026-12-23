@@ -21,7 +21,7 @@ export function N13TypesFig() {
   const box = (x, y, w, t, s, col, soft) => (
     <g key={t}>
       <rect x={x} y={y} width={w} height="58" rx="12" style={{ fill: soft, stroke: col, strokeWidth: 2 }} />
-      <text x={x + w / 2} y={y + 24} textAnchor="middle" style={{ fill: col, fontSize: 15, fontWeight: 800 }}>{t}</text>
+      <text x={x + w / 2} y={y + 24} textAnchor="middle" style={{ fill: col, fontSize: 15, fontWeight: 600 }}>{t}</text>
       <text x={x + w / 2} y={y + 44} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>{s}</text>
     </g>
   );
@@ -60,14 +60,14 @@ export function N13CertFig() {
           {Object.entries(N13_NODES).map(([k, [x, y]]) => (
             <g key={k}>
               <circle cx={x} cy={y} r="14" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-              <text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{k}</text>
+              <text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{k}</text>
             </g>
           ))}
         </svg>
         <div style={{ flex: "1 1 180px", minWidth: 0 }}>
           <div className="small" style={{ marginBottom: 8 }}><b>Å finne selv:</b> vi kan prøve opptil {"(n − 1)!"} rekkefølger. Med 7 noder er det 720 rekkefølger å velge mellom.</div>
           <div className="small" style={{ marginBottom: 8 }}><b>Å sjekke et gitt forslag:</b> sertifikatet er 1 → 2 → 4 → 5 → 7 → 6 → 3 → 1. Vi sjekker 7 kanter, én etter én. Hver kant er enten i grafen eller ikke.</div>
-          <div className="small"><span style={{ color: "var(--blue)", fontWeight: 800 }}>Blå kanter</span> = sertifikatet. Grå kanter er ikke med i sertifikatet.</div>
+          <div className="small"><span style={{ color: "var(--blue)", fontWeight: 600 }}>Blå kanter</span> = sertifikatet. Grå kanter er ikke med i sertifikatet.</div>
         </div>
       </div>
       <figcaption className="small muted">Sertifikatet er et bevis på at svaret er ja. Vi sjekker det, vi lar være å lete.</figcaption>
@@ -87,17 +87,17 @@ export function N13EncodingFig() {
           <table className="tab" style={{ width: "auto", margin: 0 }}>
             <tbody>
               {M.map((r, i) => (
-                <tr key={i}>{r.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 800, color: v ? "var(--green)" : "var(--muted)", minWidth: 30 }}>{v}</td>)}</tr>
+                <tr key={i}>{r.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600, color: v ? "var(--green)" : "var(--muted)", minWidth: 30 }}>{v}</td>)}</tr>
               ))}
             </tbody>
           </table>
         </div>
-        <div style={{ fontSize: 22, fontWeight: 800, color: "var(--muted)" }}>→</div>
+        <div style={{ fontSize: 22, fontWeight: 600, color: "var(--muted)" }}>→</div>
         <div>
           <div className="small muted" style={{ marginBottom: 4 }}>Radene skrevet etter hverandre: 9 bits</div>
           <div style={{ display: "flex", gap: 4 }}>
             {bits.map((b, i) => (
-              <span key={i} style={{ display: "inline-grid", placeItems: "center", width: 26, height: 30, borderRadius: 6, fontWeight: 800, background: b === "1" ? "var(--green)" : "var(--line)", color: b === "1" ? "#fff" : "var(--fg)" }}>{b}</span>
+              <span key={i} style={{ display: "inline-grid", placeItems: "center", width: 26, height: 30, borderRadius: 6, fontWeight: 600, background: b === "1" ? "var(--green)" : "var(--line)", color: b === "1" ? "#fff" : "var(--fg)" }}>{b}</span>
             ))}
           </div>
         </div>
@@ -116,7 +116,7 @@ export function N13BitsFig() {
       <div style={{ background: "var(--surface)", border: "1px solid var(--line)", borderRadius: 14, padding: 10 }}>
         <div className="small"><b>W = 1000</b> skrevet i binær: 10 bits</div>
         <div style={{ display: "flex", gap: 3, margin: "4px 0 10px" }}>
-          {w1000.map((b, i) => <span key={i} style={{ display: "inline-grid", placeItems: "center", width: 22, height: 24, borderRadius: 5, fontWeight: 800, fontSize: 13, background: b === "1" ? "var(--amber)" : "var(--line)", color: b === "1" ? "#fff" : "var(--fg)" }}>{b}</span>)}
+          {w1000.map((b, i) => <span key={i} style={{ display: "inline-grid", placeItems: "center", width: 22, height: 24, borderRadius: 5, fontWeight: 600, fontSize: 13, background: b === "1" ? "var(--amber)" : "var(--line)", color: b === "1" ? "#fff" : "var(--fg)" }}>{b}</span>)}
         </div>
         <div className="small"><b>W = 2<sup>40</sup></b>: 41 bits (en 1-er og 40 nuller)</div>
         <div style={{ display: "flex", gap: 2, margin: "4px 0" }}>
@@ -145,7 +145,7 @@ export function N13Scenarier() {
     const id = lik ? "lik" : "ulik";
     return (
       <g key={id}>
-        <text x="12" y={y0 + 15} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 800 }}>{tittel}</text>
+        <text x="12" y={y0 + 15} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>{tittel}</text>
         <rect x="8" y={y0 + 18} width="344" height="186" rx="12" style={{ fill: "var(--surface)", stroke: "var(--line)", strokeWidth: 1.5 }} />
         {lik ? (
           <g>
@@ -157,19 +157,19 @@ export function N13Scenarier() {
             <path d={npPath} clipPath={"url(#n13-npc-" + id + ")"} style={{ fill: "rgba(219,39,119,0.38)", stroke: "none" }} />
             <path d={npPath} style={{ fill: "none", stroke: "var(--green)", strokeWidth: 2 }} />
             <path d={hardB} style={{ fill: "none", stroke: "var(--amber)", strokeWidth: 2, strokeDasharray: "6 4" }} />
-            <text x="150" y={npY - 40} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 800 }}>P = NP</text>
-            <text x="210" y={npY - 22} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>NPC</text>
+            <text x="150" y={npY - 40} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>P = NP</text>
+            <text x="210" y={npY - 22} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>NPC</text>
             <circle cx="130" cy={npY - 18} r="4" style={{ fill: "var(--fg)" }} />
             <text x="130" y={npY - 4} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>2-SAT</text>
             <circle cx="200" cy={npY + 20} r="4" style={{ fill: "var(--fg)" }} />
             <text x="200" y={npY + 36} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>CLIQUE</text>
             <circle cx="66" cy={y0 + 118} r="4" style={{ fill: "var(--fg)" }} />
-            <text x="66" y={y0 + 106} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>∅</text>
+            <text x="66" y={y0 + 106} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>∅</text>
             <circle cx="78" cy={y0 + 146} r="4" style={{ fill: "var(--fg)" }} />
-            <text x="78" y={y0 + 162} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>Σ*</text>
+            <text x="78" y={y0 + 162} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>Σ*</text>
             <text x="300" y={y0 + 94} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>stopp</text>
             <circle cx="300" cy={y0 + 110} r="4" style={{ fill: "var(--amber)" }} />
-            <text x="346" y={y0 + 32} textAnchor="end" style={{ fill: "var(--amber)", fontSize: 13, fontWeight: 800 }}>NP-hard</text>
+            <text x="346" y={y0 + 32} textAnchor="end" style={{ fill: "var(--amber)", fontSize: 13, fontWeight: 600 }}>NP-hard</text>
           </g>
         ) : (
           <g>
@@ -180,14 +180,14 @@ export function N13Scenarier() {
             <ellipse cx={HARD_A.cx} cy={y0 + HARD_A.dy} rx={HARD_A.rx} ry={HARD_A.ry} clipPath={"url(#n13-npc-" + id + ")"} style={{ fill: "rgba(219,39,119,0.38)", stroke: "none" }} />
             <ellipse cx={HARD_A.cx} cy={y0 + HARD_A.dy} rx={HARD_A.rx} ry={HARD_A.ry} style={{ fill: "none", stroke: "var(--amber)", strokeWidth: 2, strokeDasharray: "6 4" }} />
             <ellipse cx="95" cy={y0 + 122} rx="46" ry="30" style={{ fill: "rgba(21,128,61,0.22)", stroke: "var(--green)", strokeWidth: 2 }} />
-            <text x="120" y={y0 + 80} textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 14, fontWeight: 800 }}>NP</text>
-            <text x="95" y={y0 + 106} textAnchor="middle" style={{ fill: "var(--green)", fontSize: 14, fontWeight: 800 }}>P</text>
+            <text x="120" y={y0 + 80} textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 14, fontWeight: 600 }}>NP</text>
+            <text x="95" y={y0 + 106} textAnchor="middle" style={{ fill: "var(--green)", fontSize: 14, fontWeight: 600 }}>P</text>
             <circle cx="95" cy={y0 + 124} r="4" style={{ fill: "var(--fg)" }} />
             <text x="95" y={y0 + 140} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>2-SAT</text>
-            <text x="200" y={y0 + 88} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>NPC</text>
+            <text x="200" y={y0 + 88} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>NPC</text>
             <circle cx="210" cy={y0 + 118} r="4" style={{ fill: "var(--fg)" }} />
             <text x="210" y={y0 + 136} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>CLIQUE</text>
-            <text x="232" y={y0 + 44} textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 13, fontWeight: 800 }}>NP-hard</text>
+            <text x="232" y={y0 + 44} textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 13, fontWeight: 600 }}>NP-hard</text>
             <circle cx="284" cy={y0 + 104} r="4" style={{ fill: "var(--amber)" }} />
             <text x="284" y={y0 + 88} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>stopp</text>
           </g>
@@ -221,24 +221,24 @@ export function N13ReduksjonFlyt() {
           <marker id="n13fb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--blue)" /></marker>
         </defs>
         <rect x="6" y="6" width="104" height="58" rx="10" style={{ fill: "var(--surface)", stroke: "var(--pink)", strokeWidth: 2 }} />
-        <text x="58" y="30" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 14, fontWeight: 800 }}>A-instans x</text>
+        <text x="58" y="30" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 14, fontWeight: 600 }}>A-instans x</text>
         <text x="58" y="50" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>A er kjent NPC</text>
         <line x1="112" y1="35" x2="160" y2="35" style={{ stroke: "var(--fg)", strokeWidth: 3 }} markerEnd="url(#n13fa)" />
-        <text x="136" y="26" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>f</text>
+        <text x="136" y="26" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>f</text>
         <text x="136" y="54" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 10 }}>poly. tid</text>
         <rect x="164" y="6" width="104" height="58" rx="10" style={{ fill: "var(--surface)", stroke: "var(--amber)", strokeWidth: 2 }} />
-        <text x="216" y="30" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 14, fontWeight: 800 }}>B-instans f(x)</text>
+        <text x="216" y="30" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 14, fontWeight: 600 }}>B-instans f(x)</text>
         <text x="216" y="50" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>vårt problem B</text>
         <line x1="216" y1="68" x2="216" y2="112" style={{ stroke: "var(--blue)", strokeWidth: 3 }} markerEnd="url(#n13fb)" />
         <rect x="170" y="116" width="148" height="36" rx="10" style={{ fill: "var(--surface)", stroke: "var(--blue)", strokeWidth: 2 }} />
-        <text x="244" y="139" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 13, fontWeight: 800 }}>algoritme for B</text>
+        <text x="244" y="139" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 13, fontWeight: 600 }}>algoritme for B</text>
         <line x1="168" y1="134" x2="116" y2="134" style={{ stroke: "var(--fg)", strokeWidth: 3 }} markerEnd="url(#n13fa)" />
         <text x="142" y="126" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>svar</text>
         <rect x="6" y="116" width="104" height="36" rx="10" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 1.5 }} />
-        <text x="58" y="139" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>svar for A</text>
+        <text x="58" y="139" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>svar for A</text>
         <rect x="6" y="170" width="342" height="70" rx="10" style={{ fill: "var(--surface)", stroke: "var(--line)", strokeWidth: 1.5 }} />
-        <text x="18" y="190" style={{ fill: "var(--green)", fontSize: 12, fontWeight: 800 }}>Ja: x ∈ A og f(x) ∈ B. Svaret er ja.</text>
-        <text x="18" y="210" style={{ fill: "var(--red)", fontSize: 12, fontWeight: 800 }}>Nei: x ∉ A og f(x) ∉ B. Svaret er nei.</text>
+        <text x="18" y="190" style={{ fill: "var(--green)", fontSize: 12, fontWeight: 600 }}>Ja: x ∈ A og f(x) ∈ B. Svaret er ja.</text>
+        <text x="18" y="210" style={{ fill: "var(--red)", fontSize: 12, fontWeight: 600 }}>Nei: x ∉ A og f(x) ∉ B. Svaret er nei.</text>
         <text x="18" y="230" style={{ fill: "var(--fg)", fontSize: 11 }}>Derfor løser B-algoritmen også A, via f.</text>
       </svg>
       <figcaption className="small muted">{rt("Reduksjonen $f$ er bare en oversettelse. Den løser ikke problemet. Det er svaret fra $B$-algoritmen som gir svaret for $A$.")}</figcaption>
@@ -255,18 +255,18 @@ export function N13RetningFig() {
           <marker id="n13ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--green)" /></marker>
           <marker id="n13rr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--red)" /></marker>
         </defs>
-        <text x="180" y="20" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>Vi vil vise at B er minst like vanskelig som A</text>
+        <text x="180" y="20" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>Vi vil vise at B er minst like vanskelig som A</text>
         <rect x="14" y="40" width="110" height="60" rx="12" style={{ fill: "var(--surface)", stroke: "var(--pink)", strokeWidth: 2 }} />
-        <text x="69" y="66" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 18, fontWeight: 800 }}>A</text>
+        <text x="69" y="66" textAnchor="middle" style={{ fill: "var(--pink)", fontSize: 18, fontWeight: 600 }}>A</text>
         <text x="69" y="88" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>kjent, vanskelig</text>
         <rect x="236" y="40" width="110" height="60" rx="12" style={{ fill: "var(--surface)", stroke: "var(--amber)", strokeWidth: 2 }} />
-        <text x="291" y="66" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 18, fontWeight: 800 }}>B</text>
+        <text x="291" y="66" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 18, fontWeight: 600 }}>B</text>
         <text x="291" y="88" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>nytt problem</text>
         <line x1="128" y1="70" x2="228" y2="70" style={{ stroke: "var(--green)", strokeWidth: 4 }} markerEnd="url(#n13ra)" />
-        <text x="178" y="60" textAnchor="middle" style={{ fill: "var(--green)", fontSize: 13, fontWeight: 800 }}>A ≤P B</text>
+        <text x="178" y="60" textAnchor="middle" style={{ fill: "var(--green)", fontSize: 13, fontWeight: 600 }}>A ≤P B</text>
         <text x="178" y="92" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>riktig: fra A til B</text>
         <path d="M236,124 C210,168 150,168 124,124" fill="none" style={{ stroke: "var(--red)", strokeWidth: 2, strokeDasharray: "6 4" }} markerEnd="url(#n13rr)" />
-        <text x="180" y="172" textAnchor="middle" style={{ fill: "var(--red)", fontSize: 12, fontWeight: 800 }}>B ≤P A: feil vei</text>
+        <text x="180" y="172" textAnchor="middle" style={{ fill: "var(--red)", fontSize: 12, fontWeight: 600 }}>B ≤P A: feil vei</text>
         <text x="180" y="188" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>Gir ingen ny info om B.</text>
         <rect x="14" y="198" width="332" height="34" rx="10" style={{ fill: "var(--surface)", stroke: "var(--line)", strokeWidth: 1.5 }} />
         <text x="180" y="219" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>Pilen går fra kjent til nytt problem.</text>
@@ -281,7 +281,7 @@ export function N13BevisFig() {
   const step = (y, n, tittel, txt, col, soft) => (
     <g key={n}>
       <rect x="8" y={y} width="344" height="58" rx="12" style={{ fill: soft, stroke: col, strokeWidth: 2 }} />
-      <text x="26" y={y + 24} style={{ fill: col, fontSize: 14, fontWeight: 800 }}>{n}. {tittel}</text>
+      <text x="26" y={y + 24} style={{ fill: col, fontSize: 14, fontWeight: 600 }}>{n}. {tittel}</text>
       <text x="26" y={y + 44} style={{ fill: "var(--fg)", fontSize: 12 }}>{txt}</text>
     </g>
   );
@@ -298,8 +298,8 @@ export function N13BevisFig() {
         <line x1="180" y1="64" x2="180" y2="74" style={{ stroke: "var(--fg)", strokeWidth: 2 }} markerEnd="url(#n13bp)" />
         <line x1="180" y1="134" x2="180" y2="144" style={{ stroke: "var(--fg)", strokeWidth: 2 }} markerEnd="url(#n13bp)" />
         <line x1="180" y1="204" x2="180" y2="214" style={{ stroke: "var(--fg)", strokeWidth: 2 }} markerEnd="url(#n13bp)" />
-        <text x="180" y="300" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 12, fontWeight: 800 }}>Steg 1: B er i NP.</text>
-        <text x="180" y="318" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 12, fontWeight: 800 }}>Steg 2–4: B er NP-hard.</text>
+        <text x="180" y="300" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 12, fontWeight: 600 }}>Steg 1: B er i NP.</text>
+        <text x="180" y="318" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 12, fontWeight: 600 }}>Steg 2–4: B er NP-hard.</text>
       </svg>
       <figcaption className="small muted">{rt("Rekkefølgen er viktig. Steg 2 og 3 viser at [[amber:$B$]] er [[pink:NP-hard]]. Steg 1 viser at [[amber:$B$]] er i NP.")}</figcaption>
     </figure>
@@ -311,7 +311,7 @@ export function N13CircuitFig() {
   const gate = (x, y, w, h, t) => (
     <g key={t + x + y}>
       <rect x={x} y={y} width={w} height={h} rx="8" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-      <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{t}</text>
+      <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{t}</text>
     </g>
   );
   const wire = { stroke: "var(--muted)", strokeWidth: 2, fill: "none" };
@@ -319,9 +319,9 @@ export function N13CircuitFig() {
     <figure style={{ margin: "8px 0" }}>
       <svg viewBox="0 0 360 200" width="100%" style={{ display: "block", maxWidth: 600, margin: "0 auto" }} role="img" aria-label="En boolsk krets med tre porter">
         <circle cx="30" cy="60" r="14" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-        <text x="30" y="65" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>x1</text>
+        <text x="30" y="65" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>x1</text>
         <circle cx="30" cy="150" r="14" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-        <text x="30" y="155" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 800 }}>x2</text>
+        <text x="30" y="155" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>x2</text>
         {gate(100, 40, 60, 40, "NOT")}
         {gate(170, 90, 60, 50, "AND")}
         {gate(250, 60, 60, 60, "OR")}
@@ -331,7 +331,7 @@ export function N13CircuitFig() {
         <path d="M160,60 H205 V75 H250" style={wire} />
         <path d="M230,115 H240 V105 H250" style={wire} />
         <path d="M310,90 H340" style={{ stroke: "var(--green)", strokeWidth: 3, fill: "none" }} />
-        <text x="346" y="95" textAnchor="start" style={{ fill: "var(--green)", fontSize: 14, fontWeight: 800 }}>y</text>
+        <text x="346" y="95" textAnchor="start" style={{ fill: "var(--green)", fontSize: 14, fontWeight: 600 }}>y</text>
         <text x="180" y="190" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>y = (x1 og x2) eller (ikke x1)</text>
       </svg>
       <figcaption className="small muted">{rt("Ja-instans: med $x_1 = 0$ blir NOT lik 1, og så blir $y = 1$, uansett $x_2$. Svaret er ja, fordi det finnes en inngang som gir 1.")}</figcaption>
@@ -344,7 +344,7 @@ export function N13CookFig() {
   const box = (x, y, w, h, t, s, col, soft) => (
     <g key={t}>
       <rect x={x} y={y} width={w} height={h} rx="10" style={{ fill: soft, stroke: col, strokeWidth: 2 }} />
-      <text x={x + w / 2} y={y + 20} textAnchor="middle" style={{ fill: col, fontSize: 14, fontWeight: 800 }}>{t}</text>
+      <text x={x + w / 2} y={y + 20} textAnchor="middle" style={{ fill: col, fontSize: 14, fontWeight: 600 }}>{t}</text>
       <text x={x + w / 2} y={y + 38} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 11 }}>{s}</text>
     </g>
   );
@@ -379,8 +379,8 @@ export function N13ReduksjonTyperFig() {
   const pil = (x1, y1, x2, y2, c, m, dash) => (
     <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: c, strokeWidth: 1.8 }} strokeDasharray={dash} markerEnd={`url(#${m})`} />
   );
-  const navn = (x, t) => <text x={x} y="186" textAnchor="middle" style={{ fill: ink, fontSize: 15, fontWeight: 700 }}>{t}</text>;
-  const etikett = (x, y, t, c) => <text x={x} y={y} textAnchor="middle" style={{ fill: c, fontSize: 16, fontWeight: 700 }}>{t}</text>;
+  const navn = (x, t) => <text x={x} y="186" textAnchor="middle" style={{ fill: ink, fontSize: 15, fontWeight: 600 }}>{t}</text>;
+  const etikett = (x, y, t, c) => <text x={x} y={y} textAnchor="middle" style={{ fill: c, fontSize: 16, fontWeight: 600 }}>{t}</text>;
   return (
     <figure style={{ margin: "8px 0" }}>
       <svg viewBox="0 0 580 220" width="100%" style={{ display: "block", maxWidth: 620, margin: "0 auto" }} role="img" aria-label="Tre reduksjonstyper: Cook (Turing) med flere kall og O(n^k) tid, Levin med løsning oversatt tilbake med g, og Karp med ett kall og svaret 0 eller 1">
@@ -415,8 +415,8 @@ export function N13ReduksjonTyperFig() {
         {pil(250, 69, 250, 145, "var(--blue)", "n13r-x", "5 4")}
         {pil(340, 69, 340, 145, "var(--amber)", "n13r-y")}
         {pil(333, 152, 257, 152, ink, "n13r-ink")}
-        <text x="295" y="56" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 700 }}>f</text>
-        <text x="295" y="146" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 700 }}>g</text>
+        <text x="295" y="56" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 600 }}>f</text>
+        <text x="295" y="146" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 600 }}>g</text>
         {navn(295, "Levin")}
 
         {/* Karp: ett kall, svaret 0 eller 1 er bevart */}
@@ -428,7 +428,7 @@ export function N13ReduksjonTyperFig() {
         {pil(520, 69, 520, 145, "var(--amber)", "n13r-y")}
         {pil(435, 67, 515, 147, "var(--blue)", "n13r-x", "5 4")}
         <text x="528" y="157" textAnchor="start" style={{ fill: "var(--muted)", fontSize: 13 }}>0,1</text>
-        <text x="475" y="56" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 700 }}>f</text>
+        <text x="475" y="56" textAnchor="middle" style={{ fill: ink, fontSize: 13, fontWeight: 600 }}>f</text>
         {navn(475, "Karp")}
       </svg>
       <figcaption className="small muted">{rt("X og Y er to problemer. Mørke piler oversetter instanser og svar mellom dem. Den oransje pilen er løsningen av Y, og den blå stiplede pilen er svaret vi vil ha for X. Cook (Turing): mange kall til Y, O($n^k$) tid. Levin: $f$ oversetter instansen, og $g$ oversetter løsningen av Y tilbake til en løsning av X. Karp: ett kall, og svaret 0 eller 1 er det samme for X og Y.")}</figcaption>
@@ -448,10 +448,10 @@ export function N13K33Fig() {
           <line key={a + b} x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
         )))}
         {venstre.map(([k, x, y]) => (
-          <g key={k}><circle cx={x} cy={y} r="14" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} /><text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{k}</text></g>
+          <g key={k}><circle cx={x} cy={y} r="14" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} /><text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{k}</text></g>
         ))}
         {hoyre.map(([k, x, y]) => (
-          <g key={k}><circle cx={x} cy={y} r="14" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} /><text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{k}</text></g>
+          <g key={k}><circle cx={x} cy={y} r="14" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} /><text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{k}</text></g>
         ))}
       </svg>
       <figcaption className="small muted">K3,3 har tre noder på hver side, og en kant mellom hver node på venstre side og hver node på høyre side. Figuren følger originalen i eksamen 2025 des., med samme nodenummer.</figcaption>
@@ -475,7 +475,7 @@ export function N13OvingGrafFig() {
           return <line key={a + b} x1={x1} y1={y1} x2={x1 + dx * f} y2={y1 + dy * f} style={{ stroke: "var(--fg)", strokeWidth: 2 }} markerEnd="url(#n13og)" />;
         })}
         {Object.entries(nodes).map(([k, [x, y]]) => (
-          <g key={k}><circle cx={x} cy={y} r="15" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} /><text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 800 }}>{k}</text></g>
+          <g key={k}><circle cx={x} cy={y} r="15" style={{ fill: "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} /><text x={x} y={y + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{k}</text></g>
         ))}
       </svg>
       <figcaption className="small muted">Figuren er gjenskapt fra nabomatrisen i løsningsforslaget. Kantene er retningsbestemt.</figcaption>
@@ -495,11 +495,11 @@ export function N13KlasseFig() {
         <ellipse cx="310" cy="140" rx="135" ry="92" style={{ fill: CONP, fillOpacity: 0.14, stroke: CONP, strokeWidth: 2.5 }} />
         <ellipse cx="175" cy="190" rx="58" ry="30" style={{ fill: NPC, fillOpacity: 0.35, stroke: NPC, strokeWidth: 2 }} />
         <circle cx="255" cy="116" r="28" style={{ fill: P, fillOpacity: 0.35, stroke: P, strokeWidth: 2 }} />
-        <text x="110" y="68" textAnchor="middle" style={{ fill: NP, fontSize: 18, fontWeight: 800 }}>NP</text>
-        <text x="405" y="68" textAnchor="middle" style={{ fill: CONP, fontSize: 18, fontWeight: 800 }}>co-NP</text>
-        <text x="255" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 800 }}>P</text>
-        <text x="175" y="196" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 800 }}>NPC</text>
-        <text x="350" y="262" textAnchor="middle" style={{ fill: HARD, fontSize: 18, fontWeight: 800 }}>NP-hard</text>
+        <text x="110" y="68" textAnchor="middle" style={{ fill: NP, fontSize: 18, fontWeight: 600 }}>NP</text>
+        <text x="405" y="68" textAnchor="middle" style={{ fill: CONP, fontSize: 18, fontWeight: 600 }}>co-NP</text>
+        <text x="255" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 18, fontWeight: 600 }}>P</text>
+        <text x="175" y="196" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 600 }}>NPC</text>
+        <text x="350" y="262" textAnchor="middle" style={{ fill: HARD, fontSize: 18, fontWeight: 600 }}>NP-hard</text>
       </svg>
       <figcaption className="small muted">P ligger inni både NP og co-NP. NPC er NP-hard og i NP. NP-hard kan også ligge utenfor NP, for eksempel stopp-problemet. Hvis P = NP, blir P og NP samme klasse, og alle ikke-trivielle språk i P er NP-komplette.</figcaption>
     </figure>

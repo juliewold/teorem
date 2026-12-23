@@ -145,7 +145,7 @@ export function rich(s) {
 function InsVars({ st }) {
   const item = (label, role, val, asIndex) => (
     <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-      <span style={{ fontWeight: 800, fontSize: 16, color: TB_ROLE[role].fg }}>{label}</span>
+      <span style={{ fontWeight: 600, fontSize: 16, color: TB_ROLE[role].fg }}>{label}</span>
       <ValueBox role={role} shape={asIndex ? "index" : "square"} size={40}>{val === null || val === undefined ? "–" : val}</ValueBox>
     </div>
   );
@@ -179,7 +179,7 @@ function InsFigurRaw({ st, rows }) {
   return (
     <div aria-label="Arrayet på én rad" style={{ position: "relative", width, maxWidth: "100%", height: ROW_TOP + HC + 44 }}>
       {/* key: elementet som er løftet ut, til venstre */}
-      <div style={{ position: "absolute", left: 0, top: 10, width: HC, textAlign: "center", fontSize: 18, fontWeight: 900, color: TB_ROLE.key.fg }}>key</div>
+      <div style={{ position: "absolute", left: 0, top: 10, width: HC, textAlign: "center", fontSize: 18, fontWeight: 600, color: TB_ROLE.key.fg }}>key</div>
       {row.key !== null && row.key !== undefined && <ValueBox role="key" size={HC} style={pos(0)}>{row.key}</ValueBox>}
 
       {/* Ferdigsortert del A[1 : s] omsluttes av en grønn ramme */}
@@ -204,12 +204,12 @@ function InsFigurRaw({ st, rows }) {
             </marker>
           </defs>
           <path d={`M ${left(mv.from - 1) + HC / 2} ${ROW_TOP - 10} Q ${(left(mv.from - 1) + left(mv.to - 1)) / 2 + HC / 2} ${ROW_TOP - 60} ${left(mv.to - 1) + HC / 2} ${ROW_TOP - 12}`} fill="none" stroke="var(--fg)" strokeWidth="5" strokeLinecap="round" markerEnd="url(#ins-h-arrow)" />
-          <text x={(left(mv.from - 1) + left(mv.to - 1)) / 2 + HC / 2} y={ROW_TOP - 66} textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--fg)">flytt</text>
+          <text x={(left(mv.from - 1) + left(mv.to - 1)) / 2 + HC / 2} y={ROW_TOP - 66} textAnchor="middle" fontSize="18" fontWeight="600" fill="var(--fg)">flytt</text>
         </svg>
       )}
 
       {/* Indekser under raden: små grå tall, skilt fra verdiene som står i bokser */}
-      {Array.from({ length: n }, (_, k) => <div key={"ix" + k} style={{ position: "absolute", top: ROW_TOP + HC + 10, left: left(k), width: HC, textAlign: "center", fontSize: 20, fontWeight: 800, color: "var(--muted)" }}>{k + 1}</div>)}
+      {Array.from({ length: n }, (_, k) => <div key={"ix" + k} style={{ position: "absolute", top: ROW_TOP + HC + 10, left: left(k), width: HC, textAlign: "center", fontSize: 20, fontWeight: 600, color: "var(--muted)" }}>{k + 1}</div>)}
     </div>
   );
 }
@@ -292,9 +292,9 @@ export function SimInsertion({ order, showCode = true, showExplanation = true }:
           {showExplanation && (
             <ReservertHoyde steg={steps} st={st} vis={s => (
               <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: MIN_EXPL, boxSizing: "border-box" }} aria-live="polite">
-                <div style={{ fontSize: 17, fontWeight: 800 }}>{rich(s.eq)}</div>
+                <div style={{ fontSize: 17, fontWeight: 600 }}>{rich(s.eq)}</div>
                 {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
-                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 800 }}>Svar: {s.cond}</div>}
+                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 600 }}>Svar: {s.cond}</div>}
               </div>
             )} />
           )}

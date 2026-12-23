@@ -205,7 +205,7 @@ const DETALJERT_STIL = { margin: "12px 0", border: "1px solid var(--line)", bord
 function DetaljertReduksjon({ children }) {
   return (
     <details style={DETALJERT_STIL}>
-      <summary style={{ cursor: "pointer", fontWeight: 800 }}>Vis detaljert reduksjon</summary>
+      <summary style={{ cursor: "pointer", fontWeight: 600 }}>Vis detaljert reduksjon</summary>
       <div style={{ marginTop: 8 }}>{children}</div>
     </details>
   );

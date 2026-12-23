@@ -22,12 +22,12 @@ export function CompactVars({ vars }) {
         const shown = val === null || val === undefined ? "–" : String(val);
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: col }}>{name}</span>
+            <span style={{ fontWeight: 600, fontSize: 15, color: col }}>{name}</span>
             <span style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: isIdx ? 30 : 36, height: isIdx ? 26 : 34, padding: "0 8px",
               borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col,
-              background: "var(--surface)", fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
+              background: "var(--surface)", fontWeight: 600, fontSize: 15, fontVariantNumeric: "tabular-nums"
             }}>{shown}</span>
           </span>
         );
@@ -40,9 +40,9 @@ export function CompactVars({ vars }) {
 export function ExplYellow({ st, minH = 110 }) {
   return (
     <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box" }} aria-live="polite">
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.35 }}>{rich3(st.eq)}</div>}
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.35 }}>{rich3(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{rich3(st.txt)}</div>}
-      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {rich3(st.cond)}</div>}
+      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {rich3(st.cond)}</div>}
     </div>
   );
 }

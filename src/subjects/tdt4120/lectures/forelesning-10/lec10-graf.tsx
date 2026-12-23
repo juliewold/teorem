@@ -157,7 +157,7 @@ export function G10({ nodes, edges, W = 340, H = 270, showD = true, showPi = tru
           <g key={i}>
             <line x1={g.x1} y1={g.y1} x2={g.x2} y2={g.y2} style={{ stroke: s.stroke }} strokeWidth={s.width} strokeDasharray={s.dash || undefined} strokeLinecap="round" markerEnd={directed ? "url(#" + mk(s.marker) + ")" : undefined} />
             {e.w !== undefined && wp && (
-              <text x={wp.x} y={wp.y} textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="900"
+              <text x={wp.x} y={wp.y} textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="600"
                 style={{ fill: e.w < 0 ? EDGE10.neg : "var(--fg)", paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{wt(e.w)}</text>
             )}
           </g>
@@ -170,12 +170,12 @@ export function G10({ nodes, edges, W = 340, H = 270, showD = true, showPi = tru
             {n.ringV && <circle cx={n.x} cy={n.y} r={r + 12} fill="none" strokeWidth="2.5" strokeDasharray="4 3" style={{ stroke: VCOL10.v }} />}
             {n.ringU && <circle cx={n.x} cy={n.y} r={r + 7} fill="none" strokeWidth="3" strokeDasharray="5 3" style={{ stroke: VCOL10.u }} />}
             <circle cx={n.x} cy={n.y} r={r} strokeWidth="2.5" style={{ fill: st.fill, fillOpacity: st.op, stroke: st.stroke }} />
-            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="900" style={{ fill: st.text }}>{showD ? (n.d === undefined ? "–" : dd(n.d)) : n.id}</text>
+            <text x={n.x} y={n.y} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="600" style={{ fill: st.text }}>{showD ? (n.d === undefined ? "–" : dd(n.d)) : n.id}</text>
             {showD && labels[n.id] && labels[n.id].name && (
-              <text x={labels[n.id].name.x} y={labels[n.id].name.y} textAnchor={labels[n.id].name.anchor} fontSize="14" fontWeight="800" style={{ fill: "var(--fg)", paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{n.id}</text>
+              <text x={labels[n.id].name.x} y={labels[n.id].name.y} textAnchor={labels[n.id].name.anchor} fontSize="14" fontWeight="600" style={{ fill: "var(--fg)", paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{n.id}</text>
             )}
             {showPi && labels[n.id] && labels[n.id].pi && (
-              <text x={labels[n.id].pi.x} y={labels[n.id].pi.y} textAnchor={labels[n.id].pi.anchor} fontSize="14" fontWeight="800" style={{ fill: VCOL10["π"], paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{"π=" + n.pi}</text>
+              <text x={labels[n.id].pi.x} y={labels[n.id].pi.y} textAnchor={labels[n.id].pi.anchor} fontSize="14" fontWeight="600" style={{ fill: VCOL10["π"], paintOrder: "stroke", stroke: "var(--surface)", strokeWidth: 4 }}>{"π=" + n.pi}</text>
             )}
           </g>
         );

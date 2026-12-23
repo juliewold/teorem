@@ -33,7 +33,7 @@ export function OgrensFigur() {
   return (
     <section className="viz-wrap" aria-label="Når er f(n) under c·g(n)?">
       <div className="viz-head"><b className="viz-title">Når er <span style={{ color: ASYM_COL.f }}>f(n)</span> under <span style={{ color: ASYM_COL.c }}>c</span>·<span style={{ color: ASYM_COL.g }}>g(n)</span>?</b></div>
-      <p style={{ margin: "6px 0 4px", fontWeight: 700 }}>
+      <p style={{ margin: "6px 0 4px", fontWeight: 600 }}>
         {rt("$f(n) = 3n + 10$ (blå), $g(n) = n$ (lilla). Vi prøver med $c \\cdot g(n)$ (stiplet).")}
       </p>
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={`f(n) = 3n + 10 mot c·n for c = ${c}, n₀ = ${n0}`}>
@@ -53,15 +53,15 @@ export function OgrensFigur() {
         ))}
         <polyline fill="none" stroke={ASYM_COL.f} strokeWidth="4" strokeLinejoin="round" points={xs.map(x => sx(x) + "," + sy(f(x))).join(" ")} />
         <line x1={sx(n0)} x2={sx(n0)} y1={pad.t} y2={H - pad.b} stroke={ASYM_COL.n0} strokeWidth="3" />
-        <text x={sx(n0) + 6} y={pad.t + 16} fontSize="14" fontWeight="800" fill={ASYM_COL.n0}>n₀ = {n0}</text>
+        <text x={sx(n0) + 6} y={pad.t + 16} fontSize="14" fontWeight="600" fill={ASYM_COL.n0}>n₀ = {n0}</text>
       </svg>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginTop: 8 }}>
         <div className="slider" style={{ flex: "1 1 220px" }}>
-          <label htmlFor="og-c"><span style={{ color: ASYM_COL.c, fontWeight: 800 }}>c = {c}</span></label>
+          <label htmlFor="og-c"><span style={{ color: ASYM_COL.c, fontWeight: 600 }}>c = {c}</span></label>
           <input id="og-c" type="range" min="1" max="6" value={c} onChange={e => setC(Number(e.target.value))} />
         </div>
         <div className="slider" style={{ flex: "1 1 220px" }}>
-          <label htmlFor="og-n0"><span style={{ color: ASYM_COL.n0, fontWeight: 800 }}>n₀ = {n0}</span></label>
+          <label htmlFor="og-n0"><span style={{ color: ASYM_COL.n0, fontWeight: 600 }}>n₀ = {n0}</span></label>
           <input id="og-n0" type="range" min="1" max="20" value={n0} onChange={e => setN0(Number(e.target.value))} />
         </div>
       </div>
@@ -71,13 +71,13 @@ export function OgrensFigur() {
           const inside = n >= n0;
           return (
             <div key={n} style={{ width: 44, textAlign: "center", fontSize: 13, border: inside ? "2px solid " + ASYM_COL.n0 : "1px solid var(--line)", borderRadius: 8, padding: "4px 0", background: "var(--surface)" }}>
-              <div style={{ fontWeight: 800 }}>n={n}</div>
-              <div style={{ fontWeight: 900, color: ok ? ASYM_COL.holds : ASYM_COL.fails }}>{ok ? "✓" : "✗"}</div>
+              <div style={{ fontWeight: 600 }}>n={n}</div>
+              <div style={{ fontWeight: 600, color: ok ? ASYM_COL.holds : ASYM_COL.fails }}>{ok ? "✓" : "✗"}</div>
             </div>
           );
         })}
       </div>
-      <p style={{ margin: "8px 0 0", fontWeight: 800, color: holdsForever ? ASYM_COL.holds : ASYM_COL.fails }}>
+      <p style={{ margin: "8px 0 0", fontWeight: 600, color: holdsForever ? ASYM_COL.holds : ASYM_COL.fails }}>
         {holdsForever
           ? `✓ For alle n fra n₀ = ${n0} og utover ligger f(n) under c·g(n).`
           : `✗ Ikke for alle n fra n₀ = ${n0}. Ved n = ${firstFail} ligger f(n) over c·g(n).`}
@@ -125,10 +125,10 @@ export function MengdeFigur() {
           <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} style={{ minHeight: 34, background: kind === k ? "var(--accent)" : undefined, color: kind === k ? "#fff" : undefined }}>{SET_LABEL[k].sym}</button>
         ))}
       </div>
-      <p style={{ margin: "4px 0 8px", fontWeight: 700 }}>{SET_LABEL[kind].sym} = alle funksjoner som er <b>{SET_LABEL[kind].text}</b>.</p>
+      <p style={{ margin: "4px 0 8px", fontWeight: 600 }}>{SET_LABEL[kind].sym} = alle funksjoner som er <b>{SET_LABEL[kind].text}</b>.</p>
       <div style={{ display: "grid", gap: 6 }}>
         {SET_FUNCS.map((fn, k) => (
-          <div key={k} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", borderRadius: 10, border: "2px solid " + (mem[k] ? "var(--green)" : "var(--line)"), background: mem[k] ? "var(--green-soft)" : "var(--surface)", color: "var(--fg)", fontWeight: 700, fontSize: 18 }}>
+          <div key={k} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "8px 12px", borderRadius: 10, border: "2px solid " + (mem[k] ? "var(--green)" : "var(--line)"), background: mem[k] ? "var(--green-soft)" : "var(--surface)", color: "var(--fg)", fontWeight: 600, fontSize: 18 }}>
             <span>{rt("$" + fn.s + "$")}</span>
             <span style={{ fontSize: 14, color: mem[k] ? "var(--green)" : "var(--muted)" }}>{mem[k] ? "med i mengden" : "ikke med"}</span>
           </div>
@@ -156,7 +156,7 @@ export function DefinisjonerTabell() {
         <tbody>
           {rows.map((r, k) => (
             <tr key={k}>
-              <td style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{rt("$" + r.sym + "$")}</td>
+              <td style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{rt("$" + r.sym + "$")}</td>
               <td>{rt(r.def)}</td>
               <td>{r.say}</td>
             </tr>
@@ -164,8 +164,8 @@ export function DefinisjonerTabell() {
         </tbody>
       </table>
       <p className="small" style={{ margin: "8px 0 0" }}>
-        Farger som i figurene: <span style={{ color: ASYM_COL.f, fontWeight: 800 }}>f(n)</span>, <span style={{ color: ASYM_COL.g, fontWeight: 800 }}>g(n)</span>,
-        <span style={{ color: ASYM_COL.c, fontWeight: 800 }}> c</span>, <span style={{ color: ASYM_COL.n0, fontWeight: 800 }}>n₀</span>.
+        Farger som i figurene: <span style={{ color: ASYM_COL.f, fontWeight: 600 }}>f(n)</span>, <span style={{ color: ASYM_COL.g, fontWeight: 600 }}>g(n)</span>,
+        <span style={{ color: ASYM_COL.c, fontWeight: 600 }}> c</span>, <span style={{ color: ASYM_COL.n0, fontWeight: 600 }}>n₀</span>.
       </p>
     </div>
   );

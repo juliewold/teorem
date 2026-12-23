@@ -69,7 +69,7 @@ function Egenskaper({ head, rows }) {
 // Stabil sortering vises én gang, i tema 1. Figuren viser at like verdier beholder rekkefølgen.
 export function StabilFig() {
   const box = (t, k, c, bg) => (
-    <div key={k} style={{ minWidth: 74, padding: "5px 8px", borderRadius: 8, border: `2px solid ${c}`, background: bg, textAlign: "center", fontWeight: 700 }}>{t}</div>
+    <div key={k} style={{ minWidth: 74, padding: "5px 8px", borderRadius: 8, border: `2px solid ${c}`, background: bg, textAlign: "center", fontWeight: 600 }}>{t}</div>
   );
   const row = (label, items, note) => (
     <div style={{ margin: "8px 0" }}>

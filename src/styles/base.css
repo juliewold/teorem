@@ -3,9 +3,12 @@
 }
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-sans);
   background: var(--app-background);
   color: var(--app-text);
+}
+button, input, select, textarea {
+  font-family: inherit;
 }
 /* Headings and emphasis share one weight. The default sizes have no specificity, so teaching content and
    components with their own scale are never overridden. */
@@ -16,7 +19,7 @@ h1, h2, h3, h4, h5, h6, strong, b, th {
   margin: 0 0 var(--space-12);
   font-size: var(--text-title);
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-heading);
 }
 :where(.page-container h2) {
   font-size: var(--text-20);

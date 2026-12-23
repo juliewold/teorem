@@ -33,7 +33,7 @@ export function Programlisting({ program, start, merknad = {}, navn = {}, farger
           {program.map(p => (
             <tr key={p.adresse}>
               <td>{p.adresse}</td>
-              <td><code>{segmenter(p.tekst, farger).map((d, n) => <span key={n} style={d.farge ? { color: d.farge, fontWeight: 800 } : undefined}>{d.t}</span>)}</code></td>
+              <td><code>{segmenter(p.tekst, farger).map((d, n) => <span key={n} style={d.farge ? { color: d.farge, fontWeight: 600 } : undefined}>{d.t}</span>)}</code></td>
               <td>{merknad[p.adresse] ?? ""}</td>
             </tr>
           ))}
@@ -86,7 +86,7 @@ export function Eksempel({ tittel, program, start, merknad, navn, grupper, steg 
 
 // Forklaringen skrives med samme farger som figuren: registre og instruksjoner får fargen sin.
 function Tekst({ tekst, farger }: { tekst: string; farger?: FargeKart }) {
-  return <>{segmenter(tekst, farger).map((d: Segment, n: number) => <span key={n} style={d.farge ? { color: d.farge, fontWeight: 800 } : undefined}>{d.t}</span>)}</>;
+  return <>{segmenter(tekst, farger).map((d: Segment, n: number) => <span key={n} style={d.farge ? { color: d.farge, fontWeight: 600 } : undefined}>{d.t}</span>)}</>;
 }
 
 // ---- Stegvis gjennomgang ----

@@ -86,14 +86,14 @@ export function TrekantFig() {
     return (
       <g>
         <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke={c} strokeWidth={w} strokeDasharray={dash ? "6 5" : undefined} markerEnd={`url(#${id}-${mk})`} />
-        {label !== undefined && <text x={mx} y={my} textAnchor="middle" fontSize="18" fontWeight="900" style={{ fill: c }}>{label}</text>}
+        {label !== undefined && <text x={mx} y={my} textAnchor="middle" fontSize="18" fontWeight="600" style={{ fill: c }}>{label}</text>}
       </g>
     );
   };
   const Knute = ({ p, bokstav, c }) => (
     <g>
       <circle cx={p[0]} cy={p[1]} r={r} style={{ fill: "var(--surface)", stroke: c, strokeWidth: 2.5 }} />
-      <text x={p[0]} y={p[1] + 6} textAnchor="middle" fontSize="18" fontWeight="900" style={{ fill: c }}>{bokstav}</text>
+      <text x={p[0]} y={p[1] + 6} textAnchor="middle" fontSize="18" fontWeight="600" style={{ fill: c }}>{bokstav}</text>
     </g>
   );
   const Panel = ({ cx, id, direkte, direkteFarge, direkteTekst, tittel }) => {
@@ -102,7 +102,7 @@ export function TrekantFig() {
     const k = [cx, 60];
     return (
       <g>
-        <text x={cx} y={24} textAnchor="middle" fontSize="16" fontWeight="800" style={{ fill: "var(--fg)" }}>{tittel}</text>
+        <text x={cx} y={24} textAnchor="middle" fontSize="16" fontWeight="600" style={{ fill: "var(--fg)" }}>{tittel}</text>
         <Pil id={id} p={i} q={k} c={VCOL11.k} w={2.5} mk="k" label="2" lx={-16} ly={-6} />
         <Pil id={id} p={k} q={j} c={VCOL11.k} w={2.5} mk="k" label="2" lx={16} ly={-6} />
         <Pil id={id} p={i} q={j} c={direkteFarge} w={direkte} mk={direkteFarge === VCOL11.d ? "d" : "w"} label={direkteTekst} lx={0} ly={30} dash={direkteFarge !== VCOL11.d} />
@@ -124,7 +124,7 @@ export function TrekantFig() {
       <Panel cx={150} id="tri" tittel="Direkte kant: 5" direkte={2.5} direkteFarge={VCOL11.w} direkteTekst="5" />
       <Panel cx={450} id="tri" tittel="Via k: 2 + 2 = 4" direkte={4} direkteFarge={VCOL11.d} direkteTekst="4" />
       <line x1={272} y1={128} x2={328} y2={128} stroke={VCOL11.w} strokeWidth={2.5} markerEnd="url(#tri-w)" />
-      <text x={300} y={112} textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "var(--muted)" }}>Oppdater</text>
+      <text x={300} y={112} textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--muted)" }}>Oppdater</text>
     </svg>
   );
 }

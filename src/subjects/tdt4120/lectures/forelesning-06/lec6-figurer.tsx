@@ -36,10 +36,10 @@ export function Cell({ x, y, s = 52, val, state = "done", color = VCOL6.j, label
   return (
     <g>
       <rect x={x} y={y} width={s} height={s} rx={8} style={{ fill, stroke, strokeWidth: cur || src ? 3.5 : 2.2, strokeDasharray: todo ? "5 4" : undefined }} />
-      <text x={x + s / 2} y={y + s / 2 + 7} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: todo ? "#94a3b8" : cur ? VCOL6.j : src ? color : FG }}>
+      <text x={x + s / 2} y={y + s / 2 + 7} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: todo ? "#94a3b8" : cur ? VCOL6.j : src ? color : FG }}>
         {todo ? "" : String(val)}
       </text>
-      {label && <text x={x + s / 2} y={y - 8} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: cur ? VCOL6.j : src ? color : MUTED }}>{label}</text>}
+      {label && <text x={x + s / 2} y={y - 8} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: cur ? VCOL6.j : src ? color : MUTED }}>{label}</text>}
     </g>
   );
 }
@@ -49,7 +49,7 @@ export function Pill({ x, y, text, color = FG, w = 34, h = 26 }) {
   return (
     <g>
       <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={h / 2} style={{ fill: SURF, stroke: color, strokeWidth: 2.2 }} />
-      <text x={x} y={y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: color }}>{text}</text>
+      <text x={x} y={y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: color }}>{text}</text>
     </g>
   );
 }
@@ -62,7 +62,7 @@ export function DpRow({ cells, arrows = [], rowLabel = "", idxLabels, pitch = 70
   return (
     <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} style={{ display: "block", overflow: "visible", maxWidth: "100%", height: "auto" }} role="img" aria-label={rowLabel}>
       <ArrowDefs />
-      {rowLabel && <text x={left - 20} y={yCell + s / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 800, fill: FG }}>{rowLabel}</text>}
+      {rowLabel && <text x={left - 20} y={yCell + s / 2 + 7} textAnchor="end" style={{ fontSize: 20, fontWeight: 600, fill: FG }}>{rowLabel}</text>}
       {arrows.map((a, k) => {
         const x1 = xOf(a.from) + s / 2, x2 = xOf(a.to) + s / 2;
         const y0 = yCell + s + 4;
@@ -72,7 +72,7 @@ export function DpRow({ cells, arrows = [], rowLabel = "", idxLabels, pitch = 70
         return (
           <g key={"a" + k}>
             <path d={`M${x1},${y0} Q${xm},${y0 + dep * 2} ${x2},${y0}`} style={{ fill: "none", stroke: col, strokeWidth: 2.6, opacity: a.dim ? 0.35 : 1 }} markerEnd={mk(a.mk || "j")} />
-            {a.label && <text x={xm} y={y0 + dep + 4} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: col }}>{a.label}</text>}
+            {a.label && <text x={xm} y={y0 + dep + 4} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: col }}>{a.label}</text>}
           </g>
         );
       })}
@@ -105,7 +105,7 @@ export function DpGrid({ cells, rowLabels, colLabels, arrows = [], s = 50, gap =
         );
       })}
       {cells.map((row, r) => row.map((c, k) => c === null ? null : <Cell key={"g" + r + "-" + k} x={xOf(k)} y={yOf(r)} s={s} val={c.val} state={c.state} color={c.color} />))}
-      {corner && <text x={left - 26} y={top - 26} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: MUTED }}>{corner}</text>}
+      {corner && <text x={left - 26} y={top - 26} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: MUTED }}>{corner}</text>}
     </svg>
   );
 }
@@ -130,28 +130,28 @@ export function CallTree({ nodes, edges, width = 700, height = 420, cache = null
         return (
           <g key={"n" + nd.id} style={{ opacity: dim ? 0.45 : 1 }}>
             <circle cx={nd.x} cy={nd.y} r={R} style={{ fill: fillOf(nd.state), stroke: stroke(nd.state), strokeWidth: nd.state === "active" || nd.state === "hit" ? 3.4 : 2.2, strokeDasharray: dim ? "4 3" : undefined }} />
-            <text x={nd.x} y={nd.y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 800, fill: dim ? MUTED : nd.state === "active" ? VCOL6.j : nd.state === "hit" ? VCOL6.b : FG }}>{nd.n}</text>
+            <text x={nd.x} y={nd.y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: dim ? MUTED : nd.state === "active" ? VCOL6.j : nd.state === "hit" ? VCOL6.b : FG }}>{nd.n}</text>
             {nd.count !== undefined && nd.count > 0 && (
               <g>
                 <circle cx={nd.x + R - 2} cy={nd.y - R + 2} r={10} style={{ fill: VCOL6.K, stroke: SURF, strokeWidth: 1.5 }} />
-                <text x={nd.x + R - 2} y={nd.y - R + 6.5} textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: "#ffffff" }}>{nd.count}</text>
+                <text x={nd.x + R - 2} y={nd.y - R + 6.5} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: "#ffffff" }}>{nd.count}</text>
               </g>
             )}
-            {nd.tag && <text x={nd.x} y={nd.y + R + 15} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: nd.state === "hit" ? VCOL6.b : MUTED }}>{nd.tag}</text>}
+            {nd.tag && <text x={nd.x} y={nd.y + R + 15} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: nd.state === "hit" ? VCOL6.b : MUTED }}>{nd.tag}</text>}
           </g>
         );
       })}
       {cache && (
         <g>
           <rect x={width - 170} y={8} width={164} height={44 + cache.length * 34 + 12} rx={12} style={{ fill: SURF, stroke: VCOL6.key, strokeWidth: 2.6 }} />
-          <text x={width - 88} y={30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.key }}>{cacheTitle || "cache"}</text>
+          <text x={width - 88} y={30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.key }}>{cacheTitle || "cache"}</text>
           {cache.map((e, k) => (
             <g key={"ce" + k}>
               <rect x={width - 156} y={44 + k * 34} width={62} height={26} rx={13} style={{ fill: SURF, stroke: VCOL6.n, strokeWidth: 2 }} />
-              <text x={width - 125} y={62 + k * 34} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.n }}>{e.k}</text>
+              <text x={width - 125} y={62 + k * 34} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.n }}>{e.k}</text>
               <text x={width - 84} y={62 + k * 34} textAnchor="middle" style={{ fontSize: 16, fontWeight: 400, fill: FG }}>→</text>
               <rect x={width - 70} y={44 + k * 34} width={44} height={26} rx={6} style={{ fill: SURF, stroke: VCOL6.r, strokeWidth: 2 }} />
-              <text x={width - 48} y={62 + k * 34} textAnchor="middle" style={{ fontSize: 16, fontWeight: 800, fill: VCOL6.r }}>{e.v}</text>
+              <text x={width - 48} y={62 + k * 34} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: VCOL6.r }}>{e.v}</text>
             </g>
           ))}
         </g>
@@ -179,11 +179,11 @@ export function DelinstansFig() {
         return (
           <g key={k}>
             <circle cx={x} cy={y} r={R} style={{ fill: SURF, stroke: col, strokeWidth: 3 }} />
-            <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: FG }}>{"r" + k}</text>
+            <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: FG }}>{"r" + k}</text>
           </g>
         );
       })}
-      <text x="330" y="312" textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: MUTED }}>Pil: delinstansen bruker svaret i enden av pilen</text>
+      <text x="330" y="312" textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: MUTED }}>Pil: delinstansen bruker svaret i enden av pilen</text>
     </svg>
   );
 }
@@ -208,16 +208,16 @@ export function OptDelFig() {
         return (
           <g key={k}>
             <circle cx={x} cy={y} r={24} style={{ fill: SURF, stroke: FG, strokeWidth: 2.4 }} />
-            <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 800, fill: FG }}>{k}</text>
+            <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: FG }}>{k}</text>
           </g>
         );
       })}
-      <text x="420" y="60" style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.j }}>Lengste vei 1 → 2:</text>
-      <text x="420" y="88" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>1 → 3 → 4 → 2 (3 kanter)</text>
-      <text x="420" y="140" style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.b }}>Lengste vei 2 → 4:</text>
-      <text x="420" y="168" style={{ fontSize: 17, fontWeight: 800, fill: FG }}>2 → 1 → 3 → 4 (3 kanter)</text>
-      <text x="420" y="220" style={{ fontSize: 17, fontWeight: 800, fill: "#b91c1c" }}>Setter vi sammen 1 → 2 → 4</text>
-      <text x="420" y="246" style={{ fontSize: 17, fontWeight: 800, fill: "#b91c1c" }}>går vi innom 3 og 4 to ganger.</text>
+      <text x="420" y="60" style={{ fontSize: 17, fontWeight: 600, fill: VCOL6.j }}>Lengste vei 1 → 2:</text>
+      <text x="420" y="88" style={{ fontSize: 17, fontWeight: 600, fill: FG }}>1 → 3 → 4 → 2 (3 kanter)</text>
+      <text x="420" y="140" style={{ fontSize: 17, fontWeight: 600, fill: VCOL6.b }}>Lengste vei 2 → 4:</text>
+      <text x="420" y="168" style={{ fontSize: 17, fontWeight: 600, fill: FG }}>2 → 1 → 3 → 4 (3 kanter)</text>
+      <text x="420" y="220" style={{ fontSize: 17, fontWeight: 600, fill: "#b91c1c" }}>Setter vi sammen 1 → 2 → 4</text>
+      <text x="420" y="246" style={{ fontSize: 17, fontWeight: 600, fill: "#b91c1c" }}>går vi innom 3 og 4 to ganger.</text>
     </svg>
   );
 }

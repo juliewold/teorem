@@ -41,12 +41,12 @@ function Flaske({ f, b, hl, bytte }) {
     <g>
       <rect x={f.x} y={top} width={62} height={kap} rx={8} style={{ fill: "var(--surface)", stroke: c.border, strokeWidth: hl === f.navn ? 4 : 2.4 }} />
       {h > 0 && <rect x={f.x + 2} y={BUNN - h} width={58} height={h} rx={6} style={{ fill: liq7(f.rolle), stroke: "none" }} />}
-      {h >= 22 && <text x={f.x + 31} y={BUNN - h / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 900, fill: TEKST_MORK }}>{b} l</text>}
-      {h === 0 && <text x={f.x + 31} y={BUNN - 8} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: "var(--muted)" }}>tom</text>}
+      {h >= 22 && <text x={f.x + 31} y={BUNN - h / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: TEKST_MORK }}>{b} l</text>}
+      {h === 0 && <text x={f.x + 31} y={BUNN - 8} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>tom</text>}
       {bytte && <rect x={f.x + 2} y={BUNN - h} width={58} height={LITER} rx={6} style={{ fill: "none", stroke: c.border, strokeWidth: 2.5, strokeDasharray: "5 4" }} />}
-      <text x={f.x + 31} y={BUNN + 22} textAnchor="middle" style={{ fontSize: 16, fontWeight: 900, fill: txt7(f.rolle) }}>{f.navn}</text>
-      <text x={f.x + 31} y={BUNN + 40} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: txt7(f.rolle) }}>{f.pris} kr/l</text>
-      {hl === f.navn && <text x={f.x + 31} y={top - 8} textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: "var(--fg)" }}>vurderes</text>}
+      <text x={f.x + 31} y={BUNN + 22} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: txt7(f.rolle) }}>{f.navn}</text>
+      <text x={f.x + 31} y={BUNN + 40} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: txt7(f.rolle) }}>{f.pris} kr/l</text>
+      {hl === f.navn && <text x={f.x + 31} y={top - 8} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--fg)" }}>vurderes</text>}
     </g>
   );
 }
@@ -77,17 +77,17 @@ export function SimDrink() {
               return (
                 <g key={r}>
                   <rect x={GLASS_X + 3} y={y} width={GLASS_W - 6} height={h} style={{ fill: liq7(f.rolle), stroke: "none" }} />
-                  <text x={GLASS_X + GLASS_W / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fontSize: 15, fontWeight: 900, fill: TEKST_MORK }}>{r}: {l} l · {l * f.pris} kr</text>
+                  <text x={GLASS_X + GLASS_W / 2} y={y + h / 2 + 5} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: TEKST_MORK }}>{r}: {l} l · {l * f.pris} kr</text>
                 </g>
               );
             })}
             {st.ledig > 0 && <g>
               <rect x={GLASS_X + 3} y={BUNN - GLASS_L * LITER + 3} width={GLASS_W - 6} height={st.ledig * LITER - 3} style={{ fill: "none", stroke: txt7("rest"), strokeWidth: 1.6, strokeDasharray: "5 4" }} />
-              <text x={GLASS_X + GLASS_W / 2} y={BUNN - GLASS_L * LITER + st.ledig * LITER / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: txt7("rest") }}>ledig {st.ledig} l</text>
+              <text x={GLASS_X + GLASS_W / 2} y={BUNN - GLASS_L * LITER + st.ledig * LITER / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: txt7("rest") }}>ledig {st.ledig} l</text>
             </g>}
             {st.bytte && <rect x={GLASS_X + 3} y={BUNN - GLASS_L * LITER} width={GLASS_W - 6} height={LITER} style={{ fill: "none", stroke: chip7("g2").border, strokeWidth: 2.5, strokeDasharray: "5 4" }} />}
-            <text x={GLASS_X + GLASS_W / 2} y={BUNN + 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: "var(--muted)" }}>glass 6 l</text>
-            <text x={GLASS_X + GLASS_W / 2} y={BUNN + 40} textAnchor="middle" data-chip="verdi" style={{ fontSize: 16, fontWeight: 900, fill: st.final ? txt7("ok") : txt7("verdi") }}>verdi {st.verdi} kr</text>
+            <text x={GLASS_X + GLASS_W / 2} y={BUNN + 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: "var(--muted)" }}>glass 6 l</text>
+            <text x={GLASS_X + GLASS_W / 2} y={BUNN + 40} textAnchor="middle" data-chip="verdi" style={{ fontSize: 16, fontWeight: 600, fill: st.final ? txt7("ok") : txt7("verdi") }}>verdi {st.verdi} kr</text>
           </svg>
         );
       }} />

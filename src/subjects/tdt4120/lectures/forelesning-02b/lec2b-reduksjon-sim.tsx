@@ -76,7 +76,7 @@ function RedFigur({ st }) {
     return (
       <g>
         <circle cx={x} cy={y} r="16" fill="var(--surface)" stroke={s.stroke} strokeWidth={s.w} />
-        <text x={x} y={y + 5} textAnchor="middle" style={{ fill: s.text, fontWeight: 800, fontSize: 15 }}>{v}</text>
+        <text x={x} y={y + 5} textAnchor="middle" style={{ fill: s.text, fontWeight: 600, fontSize: 15 }}>{v}</text>
       </g>
     );
   };
@@ -84,7 +84,7 @@ function RedFigur({ st }) {
     <div className="redfig">
       <style>{RED_CSS}</style>
       <svg viewBox={"-4 0 " + (W + 8) + " " + H} role="img" aria-label="Graf G. Stiplede linjer er par uten kant.">
-        <text x="2" y="14" style={{ fill: "var(--fg)", fontWeight: 900, fontSize: 15 }}>G</text>
+        <text x="2" y="14" style={{ fill: "var(--fg)", fontWeight: 600, fontSize: 15 }}>G</text>
         {RED_EDGES_G.map(([u, v], k) => {
           const hot = hit([u, v], st.edgeG);
           return <g key={"g" + k}>{line(u, v, hot ? "var(--v-key)" : "var(--fg)", hot ? 5 : 2.5)}</g>;
@@ -94,7 +94,7 @@ function RedFigur({ st }) {
       </svg>
       <span className="redarrow" aria-hidden="true" style={{ visibility: st.arrow ? "visible" : "hidden" }}>→</span>
       <svg viewBox={"-4 0 " + (W + 8) + " " + H} role="img" aria-label="Graf G′, komplementet av G">
-        <text x="2" y="14" style={{ fill: "var(--fg)", fontWeight: 900, fontSize: 15 }}>G′</text>
+        <text x="2" y="14" style={{ fill: "var(--fg)", fontWeight: 600, fontSize: 15 }}>G′</text>
         {!st.showC && <rect x="4" y="22" width={W - 8} height={H - 30} rx="10" fill="none" stroke="var(--muted)" strokeWidth="1.5" strokeDasharray="6 5" />}
         {st.showC && RED_EDGES_C.map(([u, v], k) => {
           const hot = hit([u, v], st.edgeC);
@@ -141,7 +141,7 @@ export function SimReduction() {
           )} />
           <ReservertHoyde steg={RED_STEPS} st={st} vis={x => (
             <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: 104, boxSizing: "border-box" }} aria-live="polite">
-            <div style={{ fontSize: 17, fontWeight: 800 }}>{x.eq}</div>
+            <div style={{ fontSize: 17, fontWeight: 600 }}>{x.eq}</div>
             {!bare && x.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{x.txt}</div>}
             </div>
           )} />

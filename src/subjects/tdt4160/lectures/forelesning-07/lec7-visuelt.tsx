@@ -40,13 +40,13 @@ export function FigurStegRekke() {
         return (
           <g key={steg}>
             <rect x={x} y={RAD_1.y} width={bredde} height={RAD_1.h} rx={10} style={{ fill: s.bg, stroke: s.c, strokeWidth: 2 }} />
-            <text x={x + bredde / 2} y={RAD_1.y + 26} textAnchor="middle" style={{ fill: s.tekst, fontSize: 17, fontWeight: 800 }}>{steg}</text>
+            <text x={x + bredde / 2} y={RAD_1.y + 26} textAnchor="middle" style={{ fill: s.tekst, fontSize: 17, fontWeight: 600 }}>{steg}</text>
             <text x={x + bredde / 2} y={RAD_1.y + 46} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12 }}>{STEG_TEKST[steg][0]}</text>
             <text x={x + bredde / 2} y={RAD_1.y + 62} textAnchor="middle" style={{ fill: s.tekst, fontSize: 12 }}>{STEG_TEKST[steg][1]}</text>
             {n < STEG.length - 1 && (
               <g>
                 <rect x={x + bredde + 12} y={RAD_1.y - 6} width={10} height={RAD_1.h + 12} rx={2} style={{ fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 1.5 }} />
-                <text x={x + bredde + 17} y={RAD_1.y - 12} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 700 }}>
+                <text x={x + bredde + 17} y={RAD_1.y - 12} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12, fontWeight: 600 }}>
                   {REGISTER[n]}
                 </text>
               </g>
@@ -72,17 +72,17 @@ export function FigurTidSammenligning() {
   const xStart = 70;
   return (
     <svg viewBox="0 0 720 200" role="img" aria-label="Tidslinje for tre instruksjoner i enkeltsyklus og i samlebånd" className="t4160-f6-svg">
-      <text x={8} y={24} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Enkeltsyklus</text>
+      <text x={8} y={24} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Enkeltsyklus</text>
       {instr.map((navn, n) => {
         const x = xStart + n * latens * SKALA;
         return (
           <g key={`e${n}`}>
             <rect x={x} y={34} width={latens * SKALA - 4} height={34} rx={6} style={{ fill: rolleStil(ROLLE_FOR.tilstand).bg, stroke: rolleStil(ROLLE_FOR.tilstand).c, strokeWidth: 1.5 }} />
-            <text x={x + (latens * SKALA) / 2 - 2} y={56} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 700 }}>{navn}</text>
+            <text x={x + (latens * SKALA) / 2 - 2} y={56} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{navn}</text>
           </g>
         );
       })}
-      <text x={8} y={108} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Samlebånd</text>
+      <text x={8} y={108} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Samlebånd</text>
       {instr.map((navn, n) =>
         STEG.map((steg, s) => {
           const x = xStart + (n + s) * klokke * SKALA;
@@ -91,7 +91,7 @@ export function FigurTidSammenligning() {
             <g key={`s${n}-${s}`}>
               <rect x={x} y={118 + n * 24} width={klokke * SKALA - 3} height={20} rx={4} style={{ fill: st.bg, stroke: st.c, strokeWidth: 1 }} />
               {s === 0 && <text x={x - 6} y={133 + n * 24} textAnchor="end" style={{ fill: "var(--fg)", fontSize: 12 }}>{navn}</text>}
-              <text x={x + (klokke * SKALA) / 2 - 1} y={132 + n * 24} textAnchor="middle" style={{ fill: st.tekst, fontSize: 11, fontWeight: 700 }}>{steg}</text>
+              <text x={x + (klokke * SKALA) / 2 - 1} y={132 + n * 24} textAnchor="middle" style={{ fill: st.tekst, fontSize: 11, fontWeight: 600 }}>{steg}</text>
             </g>
           );
         }),
@@ -150,17 +150,17 @@ export function FigurFarer() {
   return (
     <svg viewBox="0 0 720 250" role="img" aria-label="Strukturfare, datafare og kontrollfare, hver med en enkel tegning" className="t4160-f6-svg">
       {/* Strukturfare: to instruksjoner vil bruke det samme minnet i samme sykel. */}
-      <text x={10} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Strukturfare</text>
+      <text x={10} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Strukturfare</text>
       <rect x={60} y={80} width={110} height={56} rx={8} style={{ fill: rolleStil(ROLLE_FOR.minne).bg, stroke: rolleStil(ROLLE_FOR.minne).c, strokeWidth: 2 }} />
-      <text x={115} y={113} textAnchor="middle" style={{ fill: rolleStil(ROLLE_FOR.minne).tekst, fontSize: 13, fontWeight: 700 }}>Minne</text>
+      <text x={115} y={113} textAnchor="middle" style={{ fill: rolleStil(ROLLE_FOR.minne).tekst, fontSize: 13, fontWeight: 600 }}>Minne</text>
       <line x1={20} y1={58} x2={110} y2={80} style={{ stroke: rolleStil(STEG_ROLLE.IF).c, strokeWidth: 2.5 }} />
       <line x1={210} y1={58} x2={150} y2={80} style={{ stroke: rolleStil(STEG_ROLLE.MEM).c, strokeWidth: 2.5 }} />
-      <text x={12} y={50} style={{ fill: rolleStil(STEG_ROLLE.IF).c, fontSize: 12, fontWeight: 700 }}>IF vil hente</text>
-      <text x={196} y={50} textAnchor="end" style={{ fill: rolleStil(STEG_ROLLE.MEM).c, fontSize: 12, fontWeight: 700 }}>MEM vil lese</text>
+      <text x={12} y={50} style={{ fill: rolleStil(STEG_ROLLE.IF).c, fontSize: 12, fontWeight: 600 }}>IF vil hente</text>
+      <text x={196} y={50} textAnchor="end" style={{ fill: rolleStil(STEG_ROLLE.MEM).c, fontSize: 12, fontWeight: 600 }}>MEM vil lese</text>
       <text x={115} y={160} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>Ett minne, to behov</text>
 
       {/* Datafare: verdien er ikke skrevet før den leses. */}
-      <text x={250} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Datafare</text>
+      <text x={250} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Datafare</text>
       {[1, 2, 3, 4, 5].map(sykel => (
         <g key={sykel}>
           <text x={260 + (sykel - 1) * 34} y={36} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{sykel}</text>
@@ -168,21 +168,21 @@ export function FigurFarer() {
         </g>
       ))}
       <rect x={248 + 1 * 34} y={42} width={30} height={22} rx={4} style={{ fill: rolleStil(STEG_ROLLE.ID).bg, stroke: rolleStil(STEG_ROLLE.ID).c, strokeWidth: 2 }} />
-      <text x={248 + 1 * 34 + 15} y={57} textAnchor="middle" style={{ fill: rolleStil(STEG_ROLLE.ID).tekst, fontSize: 11, fontWeight: 700 }}>ID</text>
+      <text x={248 + 1 * 34 + 15} y={57} textAnchor="middle" style={{ fill: rolleStil(STEG_ROLLE.ID).tekst, fontSize: 11, fontWeight: 600 }}>ID</text>
       <rect x={248 + 4 * 34} y={42} width={30} height={22} rx={4} style={{ fill: rolleStil(STEG_ROLLE.WB).bg, stroke: rolleStil(STEG_ROLLE.WB).c, strokeWidth: 2 }} />
-      <text x={248 + 4 * 34 + 15} y={57} textAnchor="middle" style={{ fill: rolleStil(STEG_ROLLE.WB).tekst, fontSize: 11, fontWeight: 700 }}>WB</text>
+      <text x={248 + 4 * 34 + 15} y={57} textAnchor="middle" style={{ fill: rolleStil(STEG_ROLLE.WB).tekst, fontSize: 11, fontWeight: 600 }}>WB</text>
       <text x={250} y={96} style={{ fill: "var(--muted)", fontSize: 12 }}>Sykel 2 leser x3.</text>
       <text x={250} y={112} style={{ fill: "var(--muted)", fontSize: 12 }}>x3 skrives først i sykel 5.</text>
       <text x={250} y={128} style={{ fill: "var(--muted)", fontSize: 12 }}>Verdien er ikke klar, så det er</text>
       <text x={250} y={144} style={{ fill: "var(--muted)", fontSize: 12 }}>en datafare. Løses i F8.</text>
 
       {/* Kontrollfare: vi vet ikke hvilken instruksjon som kommer etter hoppet. */}
-      <text x={500} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 700 }}>Kontrollfare</text>
+      <text x={500} y={22} style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Kontrollfare</text>
       <rect x={500} y={40} width={80} height={30} rx={6} style={{ fill: rolleStil(ROLLE_FOR.valg).bg, stroke: rolleStil(ROLLE_FOR.valg).c }} />
-      <text x={540} y={60} textAnchor="middle" style={{ fill: rolleStil(ROLLE_FOR.valg).tekst, fontSize: 12, fontWeight: 700 }}>beq</text>
+      <text x={540} y={60} textAnchor="middle" style={{ fill: rolleStil(ROLLE_FOR.valg).tekst, fontSize: 12, fontWeight: 600 }}>beq</text>
       <path d="M580 55 H610" style={{ stroke: "var(--muted)", strokeWidth: 2 }} />
       <rect x={612} y={40} width={80} height={30} rx={6} style={{ fill: "var(--surface)", stroke: "var(--muted)", strokeDasharray: "4 3" }} />
-      <text x={652} y={60} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 14, fontWeight: 700 }}>?</text>
+      <text x={652} y={60} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 14, fontWeight: 600 }}>?</text>
       <text x={500} y={96} style={{ fill: "var(--muted)", fontSize: 12 }}>Hoppet avgjøres sent.</text>
       <text x={500} y={112} style={{ fill: "var(--muted)", fontSize: 12 }}>Instruksjonene etter beq</text>
       <text x={500} y={128} style={{ fill: "var(--muted)", fontSize: 12 }}>kan være feil.</text>
@@ -260,7 +260,7 @@ export function FigurDatastiEnkel({ program, sykel }: { program: Instr[]; sykel:
             <g key={b.id}>
               <rect x={b.x} y={b.y} width={b.w} height={b.h} rx={6} style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--line)", strokeWidth: on ? 2 : 1 }} />
               {b.tekst.map((linje, n) => (
-                <text key={n} x={b.x + b.w / 2} y={b.y + b.h / 2 + (n - (b.tekst.length - 1) / 2) * 17 + 5} textAnchor="middle" style={{ fill: on ? s.tekst : "var(--muted)", fontSize: 14, fontWeight: 700 }}>{linje}</text>
+                <text key={n} x={b.x + b.w / 2} y={b.y + b.h / 2 + (n - (b.tekst.length - 1) / 2) * 17 + 5} textAnchor="middle" style={{ fill: on ? s.tekst : "var(--muted)", fontSize: 14, fontWeight: 600 }}>{linje}</text>
               ))}
             </g>
           );
@@ -271,15 +271,15 @@ export function FigurDatastiEnkel({ program, sykel }: { program: Instr[]; sykel:
           return (
             <g key={r.navn}>
               <rect x={r.x} y={60} width={12} height={240} rx={2} style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--muted)", strokeWidth: on ? 2 : 1 }} />
-              <text x={r.x + 6} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 700 }}>{r.navn}</text>
+              <text x={r.x + 6} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 600 }}>{r.navn}</text>
               {tittel(r.steg) && (
-                <text x={r.x + 6} y={34} textAnchor="middle" style={{ fill: on ? s.c : "var(--muted)", fontSize: 13, fontWeight: 800 }}>{tittel(r.steg)}</text>
+                <text x={r.x + 6} y={34} textAnchor="middle" style={{ fill: on ? s.c : "var(--muted)", fontSize: 13, fontWeight: 600 }}>{tittel(r.steg)}</text>
               )}
             </g>
           );
         })}
         {STEG.map(steg => (
-          <text key={steg} x={({ IF: 150, ID: 325, EX: 520, MEM: 670, WB: 800 } as Record<Steg, number>)[steg]} y={338} textAnchor="middle" style={{ fill: aktivt(steg) ? farge(steg).c : "var(--muted)", fontSize: 15, fontWeight: 800 }}>
+          <text key={steg} x={({ IF: 150, ID: 325, EX: 520, MEM: 670, WB: 800 } as Record<Steg, number>)[steg]} y={338} textAnchor="middle" style={{ fill: aktivt(steg) ? farge(steg).c : "var(--muted)", fontSize: 15, fontWeight: 600 }}>
             {steg}
           </text>
         ))}

@@ -40,8 +40,8 @@ export function Cells({ a, role, below, size, idx }) {
         return (
           <div key={k} style={{ textAlign: "center", minWidth: w }}>
             {idx !== false && <div style={{ fontSize: 11, color: "var(--muted)" }}>{k + 1}</div>}
-            <div style={{ width: w, height: w, lineHeight: w + "px", borderRadius: 10, border: "3px solid " + c, background: "var(--surface)", fontWeight: 800, fontSize: w > 40 ? 18 : 15, color: "var(--fg)" }}>{v}</div>
-            <div style={{ fontSize: 12, fontWeight: 800, color: c, minHeight: 16 }}>{(below && below[k]) || ""}</div>
+            <div style={{ width: w, height: w, lineHeight: w + "px", borderRadius: 10, border: "3px solid " + c, background: "var(--surface)", fontWeight: 600, fontSize: w > 40 ? 18 : 15, color: "var(--fg)" }}>{v}</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: c, minHeight: 16 }}>{(below && below[k]) || ""}</div>
           </div>
         );
       })}
@@ -202,7 +202,7 @@ export function QtNode({ T, id, labelColor, label, active }) {
   const isPivotNode = n.kind === "pivot";
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", minWidth: 52 }}>
-      <div style={{ minHeight: 20, fontSize: 14, fontWeight: 800, color: labelColor || "var(--fg)", whiteSpace: "nowrap" }}>{rich3(label || "")}</div>
+      <div style={{ minHeight: 20, fontSize: 14, fontWeight: 600, color: labelColor || "var(--fg)", whiteSpace: "nowrap" }}>{rich3(label || "")}</div>
       <div ref={arrRef} style={{ display: "flex", gap: 4, borderRadius: 9, outline: (active != null && String(active) === String(id)) ? "3px solid #f59e0b" : "none", outlineOffset: 4 }}>
         {n.arr.map((v, k) => {
           if (!n.filled[k]) return <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "2px dashed #94a3b8", borderRadius: 7 }} />;
@@ -213,7 +213,7 @@ export function QtNode({ T, id, labelColor, label, active }) {
           if (n.j !== null && k === n.j) { c = CL.piv; bg = "#ffedd5"; }
           if (n.kind === "leaf" && !c) { c = "#16a34a"; bg = "#dcfce7"; }
           return (
-            <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "3px solid " + (c || "var(--fg)"), borderRadius: 7, background: bg || "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>
+            <div key={k} style={{ width: 38, height: 38, boxSizing: "border-box", border: "3px solid " + (c || "var(--fg)"), borderRadius: 7, background: bg || "#fff", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 16, color: "var(--fg)" }}>{v}</div>
           );
         })}
       </div>
@@ -272,7 +272,7 @@ function qtFrameSteps(steps) {
 // Figuren har fast størrelse fra første steg. Den endelige tabellen tegnes usynlig først, og stegene tegnes oppå den.
 // Treet vokser da nedover uten å flytte resten av simuleringen. Arbeidskopien og den sorterte raden reserveres også.
 const QT_CELL = (v, border, bg, key) => (
-  <div key={key} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + border, borderRadius: 8, background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 16, color: "var(--fg)" }}>{v}</div>
+  <div key={key} style={{ width: 40, height: 40, boxSizing: "border-box", border: "2px solid " + border, borderRadius: 8, background: bg, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 16, color: "var(--fg)" }}>{v}</div>
 );
 function QtFigure({ st, fin, reserveWork }) {
   const finArr = fin.nodes[fin.root].arr;
@@ -282,7 +282,7 @@ function QtFigure({ st, fin, reserveWork }) {
     <div className="tree-scroll" style={{ overflowX: "auto", border: "1px solid var(--line)", borderRadius: 12, background: "var(--surface)", padding: "10px 8px" }}>
       {reserveWork && (
         <div style={{ marginBottom: 14, visibility: work ? "visible" : "hidden" }}>
-          <div style={{ fontSize: 13, fontWeight: 800, color: "var(--muted)", marginBottom: 4 }}>Arbeidskopi (RANDOMIZED-PARTITION)</div>
+          <div style={{ fontSize: 13, fontWeight: 600, color: "var(--muted)", marginBottom: 4 }}>Arbeidskopi (RANDOMIZED-PARTITION)</div>
           <div style={{ display: "flex", gap: 4 }}>
             {wRow.map((v, k) => QT_CELL(v, k === wRow.length - 1 ? "#4f46e5" : "var(--fg)", k === wRow.length - 1 ? "#e0e7ff" : "var(--surface)", k))}
           </div>
@@ -297,7 +297,7 @@ function QtFigure({ st, fin, reserveWork }) {
         </div>
       </TreeFit>
       <div style={{ marginTop: 18, borderTop: "1px dashed var(--line)", paddingTop: 12 }}>
-        <div style={{ fontSize: 14, fontWeight: 800, color: st.sorted ? BOX_GREEN : "var(--muted)", marginBottom: 6 }}>Sortert tabell</div>
+        <div style={{ fontSize: 14, fontWeight: 600, color: st.sorted ? BOX_GREEN : "var(--muted)", marginBottom: 6 }}>Sortert tabell</div>
         <div style={{ display: "flex", gap: 4 }}>
           {finArr.map((_, k) => (st.sorted
             ? QT_CELL(st.sorted[k], BOX_GREEN, BOX_GREEN_BG, k)
@@ -372,7 +372,7 @@ function QsRandSimOld() {
 export function QsCase({ title, color, rows, note, formula }) {
   return (
     <div style={{ flex: "1 1 200px", minWidth: 180, border: "1px solid var(--line)", borderRadius: 12, padding: "10px 12px", background: "var(--surface)" }}>
-      <div style={{ fontWeight: 800, color, marginBottom: 6 }}>{title}</div>
+      <div style={{ fontWeight: 600, color, marginBottom: 6 }}>{title}</div>
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
         {rows.map((row, r) => (
           <div key={r} style={{ display: "flex", gap: 6 }}>
@@ -385,7 +385,7 @@ export function QsCase({ title, color, rows, note, formula }) {
         ))}
       </div>
       <div style={{ marginTop: 8, fontSize: 14 }}>{rt(note)}</div>
-      <div style={{ marginTop: 4, fontWeight: 800 }}>{rt(formula)}</div>
+      <div style={{ marginTop: 4, fontWeight: 600 }}>{rt(formula)}</div>
     </div>
   );
 }
@@ -410,15 +410,15 @@ const FV_STEPS = [
 
 export function QsForventetFig() {
   const seg = (v, col, bg, flex) => (
-    <div style={{ flex, minWidth: 0, height: 34, boxSizing: "border-box", border: "2px solid " + col, background: bg, color: col, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 14 }}>{v}</div>
+    <div style={{ flex, minWidth: 0, height: 34, boxSizing: "border-box", border: "2px solid " + col, background: bg, color: col, borderRadius: 7, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 14 }}>{v}</div>
   );
   const row = (parts) => <div style={{ display: "flex", gap: 4, width: "100%" }}>{parts.map((p, i) => <React.Fragment key={i}>{p}</React.Fragment>)}</div>;
   const card = { flex: "1 1 260px", minWidth: 240, border: "1px solid var(--line)", borderRadius: 12, padding: "10px 12px", background: "var(--surface)" };
-  const lab = { fontWeight: 800, fontSize: 15, marginBottom: 6 };
+  const lab = { fontWeight: 600, fontSize: 15, marginBottom: 6 };
   const note = { fontSize: 14, lineHeight: 1.4, marginTop: 8 };
   return (
     <div style={{ margin: "14px 0" }}>
-      <div style={{ fontWeight: 800, fontSize: 17, marginBottom: 6 }}>{rt("Intuisjon: hvorfor blir forventet tid $n\\lg n$?")}</div>
+      <div style={{ fontWeight: 600, fontSize: 17, marginBottom: 6 }}>{rt("Intuisjon: hvorfor blir forventet tid $n\\lg n$?")}</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <div style={card}>
           <div style={lab}>1. Én pivot kan splitte på to måter</div>
@@ -440,7 +440,7 @@ export function QsForventetFig() {
           {[[16], [8, 8], [4, 4, 4, 4], [2, 2, 2, 2, 2, 2, 2, 2]].map((r, k) => (
             <div key={k} style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4 }}>
               <div style={{ display: "flex", gap: 3, flex: 1 }}>{r.map((v, t) => <React.Fragment key={t}>{seg(v, "var(--blue)", "var(--blue-soft)", v)}</React.Fragment>)}</div>
-              <span style={{ fontSize: 13, fontWeight: 800, minWidth: 40 }}>Σ = 16</span>
+              <span style={{ fontSize: 13, fontWeight: 600, minWidth: 40 }}>Σ = 16</span>
             </div>
           ))}
           <div style={note}>{rt("Totalt: $O(\\lg n)$ nivåer i forventning, og $n$ per nivå, altså $\\Theta(n\\lg n)$ forventet tid.")}</div>
@@ -519,12 +519,12 @@ export function Figur({ rows, total, style }) {
         <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 10 }}>
           <div style={{ minWidth: 62, fontSize: 14 }}>{rt(r.label)}</div>
           <div style={{ display: "flex", gap: 3, justifyContent: "center", flex: 1, flexWrap: "nowrap" }}>
-            {r.bokser.map((b, k) => <span key={k} style={{ border: "2px solid var(--accent)", borderRadius: 6, padding: "2px 5px", fontWeight: 800, fontSize: 14 }}>{b}</span>)}
+            {r.bokser.map((b, k) => <span key={k} style={{ border: "2px solid var(--accent)", borderRadius: 6, padding: "2px 5px", fontWeight: 600, fontSize: 14 }}>{b}</span>)}
           </div>
-          <div style={{ minWidth: 64, fontWeight: 700, textAlign: "right", fontSize: 14 }}>{rt(r.kost)}</div>
+          <div style={{ minWidth: 64, fontWeight: 600, textAlign: "right", fontSize: 14 }}>{rt(r.kost)}</div>
         </div>
       ))}
-      {total && <div style={{ fontWeight: 800, marginTop: 4 }}>{rt(total)}</div>}
+      {total && <div style={{ fontWeight: 600, marginTop: 4 }}>{rt(total)}</div>}
     </div>
   );
 }
@@ -536,13 +536,13 @@ export function Treg({ rows, total }) {
       {rows.map((r, i) => (
         <div key={i} style={{ marginBottom: 12 }}>
           <div style={{ display: "flex", justifyContent: "center", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-            {r.bokser.map((b, k) => <span key={k} style={{ border: "2px solid var(--accent)", borderRadius: 8, padding: "4px 10px", fontWeight: 800, minWidth: 34 }}>{b}</span>)}
-            <span style={{ marginLeft: 12, fontWeight: 800 }}>{rt(r.kost)}</span>
+            {r.bokser.map((b, k) => <span key={k} style={{ border: "2px solid var(--accent)", borderRadius: 8, padding: "4px 10px", fontWeight: 600, minWidth: 34 }}>{b}</span>)}
+            <span style={{ marginLeft: 12, fontWeight: 600 }}>{rt(r.kost)}</span>
           </div>
           <div className="small muted">{rt(r.label)}</div>
         </div>
       ))}
-      {total && <div style={{ fontWeight: 800, marginTop: 4 }}>{rt(total)}</div>}
+      {total && <div style={{ fontWeight: 600, marginTop: 4 }}>{rt(total)}</div>}
     </div>
   );
 }
@@ -556,13 +556,13 @@ export function Parvis({ rows, total }) {
           <React.Fragment key={i}>
             <div>{rt(r.formel)}</div>
             <div style={{ display: "flex", gap: 3, justifyContent: "center", flexWrap: "nowrap" }}>
-              {r.bokser.map((b, k) => <span key={k} style={{ border: "2px solid var(--accent)", borderRadius: 6, padding: "2px 5px", fontWeight: 800, fontSize: 14 }}>{b}</span>)}
+              {r.bokser.map((b, k) => <span key={k} style={{ border: "2px solid var(--accent)", borderRadius: 6, padding: "2px 5px", fontWeight: 600, fontSize: 14 }}>{b}</span>)}
             </div>
-            <div style={{ fontWeight: 700, minWidth: 70, textAlign: "right" }}>{rt(r.kost)}</div>
+            <div style={{ fontWeight: 600, minWidth: 70, textAlign: "right" }}>{rt(r.kost)}</div>
           </React.Fragment>
         ))}
       </div>
-      {total && <div style={{ fontWeight: 800, marginTop: 8 }}>{rt(total)}</div>}
+      {total && <div style={{ fontWeight: 600, marginTop: 8 }}>{rt(total)}</div>}
     </div>
   );
 }
@@ -731,10 +731,10 @@ export const LECTURE3 = {
             <MtMath lines={[STD, FG]} />
             <div className="card" style={{ display: "flex", justifyContent: "center", padding: 12 }}>
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6 }}>
-                <div style={{ border: "3px solid " + MK.f, borderRadius: 8, padding: "6px 14px", fontWeight: 800, color: MK.f }}>n</div>
+                <div style={{ border: "3px solid " + MK.f, borderRadius: 8, padding: "6px 14px", fontWeight: 600, color: MK.f }}>n</div>
                 <div style={{ display: "flex", gap: 8 }}>
-                  <div style={{ border: "3px solid " + MK.a, borderRadius: 8, padding: "4px 10px", fontWeight: 800, color: MK.a }}>n/2</div>
-                  <div style={{ border: "3px solid " + MK.a, borderRadius: 8, padding: "4px 10px", fontWeight: 800, color: MK.a }}>n/2</div>
+                  <div style={{ border: "3px solid " + MK.a, borderRadius: 8, padding: "4px 10px", fontWeight: 600, color: MK.a }}>n/2</div>
+                  <div style={{ border: "3px solid " + MK.a, borderRadius: 8, padding: "4px 10px", fontWeight: 600, color: MK.a }}>n/2</div>
                 </div>
                 <div className="small">{rt("Eksempel $T(n) = " + Ta("2") + "\\,T(n/" + Tb("2") + ") + " + Tf("n") + "$: to kall (turkis) med halv størrelse, og $" + Tf("f(n)") + "$ utenfor kallene.")}</div>
               </div>
@@ -953,9 +953,9 @@ export const LECTURE3 = {
               <TeX block s={"T(n) = " + mc("a", "a") + "\\,T(n/" + mc("b", "b") + ") + " + mc("f", "f(n)") + " \\quad\\text{med}\\quad " + mc("c", "c") + " = \\log_{" + mc("b", "b") + "} " + mc("a", "a")} />
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8 }}>
-              <Kort c={MK.t1}><div style={{ color: MK.t1, fontWeight: 800 }}>Tilfelle 1</div>{T(mc("d", "d") + " < " + mc("c", "c") + " \\Rightarrow \\Theta(n^{" + mc("c", "c") + "})")}</Kort>
-              <Kort c={MK.t2}><div style={{ color: MK.t2, fontWeight: 800 }}>Tilfelle 2</div>{T(mc("d", "d") + " = " + mc("c", "c") + " \\Rightarrow \\Theta(n^{" + mc("c", "c") + "}\\lg^{" + mc("k", "k") + "+1} n)," + " \\; " + mc("k", "k") + " \\ge 0")}</Kort>
-              <Kort c={MK.t3}><div style={{ color: MK.t3, fontWeight: 800 }}>Tilfelle 3</div>{T(mc("d", "d") + " > " + mc("c", "c") + " \\Rightarrow \\Theta(" + mc("f", "f(n)") + ")")}</Kort>
+              <Kort c={MK.t1}><div style={{ color: MK.t1, fontWeight: 600 }}>Tilfelle 1</div>{T(mc("d", "d") + " < " + mc("c", "c") + " \\Rightarrow \\Theta(n^{" + mc("c", "c") + "})")}</Kort>
+              <Kort c={MK.t2}><div style={{ color: MK.t2, fontWeight: 600 }}>Tilfelle 2</div>{T(mc("d", "d") + " = " + mc("c", "c") + " \\Rightarrow \\Theta(n^{" + mc("c", "c") + "}\\lg^{" + mc("k", "k") + "+1} n)," + " \\; " + mc("k", "k") + " \\ge 0")}</Kort>
+              <Kort c={MK.t3}><div style={{ color: MK.t3, fontWeight: 600 }}>Tilfelle 3</div>{T(mc("d", "d") + " > " + mc("c", "c") + " \\Rightarrow \\Theta(" + mc("f", "f(n)") + ")")}</Kort>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 16, justifyContent: "center" }}>
               {T("\\sum_{k=1}^{n} k = \\frac{n(n+1)}{2}")}

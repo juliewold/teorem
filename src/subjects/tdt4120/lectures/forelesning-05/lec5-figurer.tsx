@@ -27,7 +27,7 @@ export function Circ({ cx, cy, d, role, bg, bd, col, text, fs, opacity = 1, dash
       position: "absolute", left: cx - d / 2, top: cy - d / 2, width: d, height: d, boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "50%",
       border: `3px ${dashed ? "dashed" : "solid"} ${ch ? ch.border : bd || "#78716c"}`, background: ch ? ch.background : bg || "#ffffff", color: ch ? ch.color : col || "#1c1917",
-      fontWeight: 900, fontSize: fs || Math.round(d * 0.4), fontVariantNumeric: "tabular-nums", opacity,
+      fontWeight: 600, fontSize: fs || Math.round(d * 0.4), fontVariantNumeric: "tabular-nums", opacity,
       transition: "left .45s ease, top .45s ease, background .2s, border-color .2s, opacity .2s"
     }}>{text}</div>
   );
@@ -40,7 +40,7 @@ function Sq({ x, y, w, h, role, bg, bd, col, text, fs, dashed = false, opacity =
       position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 8,
       border: `3px ${dashed ? "dashed" : "solid"} ${ch ? ch.border : bd || "#78716c"}`, background: ch ? ch.background : bg || "#ffffff", color: ch ? ch.color : col || "#1c1917",
-      fontWeight: 900, fontSize: fs, fontVariantNumeric: "tabular-nums", opacity,
+      fontWeight: 600, fontSize: fs, fontVariantNumeric: "tabular-nums", opacity,
       transition: "left .45s ease, top .45s ease, background .2s, border-color .2s, opacity .2s"
     }}>{text}</div>
   );
@@ -51,7 +51,7 @@ function Mark({ x, y, name, w = 30 }) {
   return (
     <div data-chip={name} style={{
       position: "absolute", left: x, top: y, width: w, height: 20, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center",
-      borderRadius: 999, border: `2px solid ${ch.border}`, background: ch.background, color: ch.color, fontWeight: 900, fontSize: 13,
+      borderRadius: 999, border: `2px solid ${ch.border}`, background: ch.background, color: ch.color, fontWeight: 600, fontSize: 13,
       transition: "left .45s ease, top .45s ease"
     }}>{name}</div>
   );
@@ -84,7 +84,7 @@ export function HeapFig({ st }) {
     const txt = v === -Infinity ? "−∞" : String(v);
     const cx = cellX(p, n);
     cells.push(<Sq key={"c" + id} x={cx - CW / 2} y={ROW_Y} w={CW} h={CW} role={role} text={txt} fs={24} dashed={dim} opacity={dim ? 0.6 : 1} />);
-    idx.push(<div key={"ip" + p} data-chip={prole} style={{ position: "absolute", left: cx - 16, top: ROW_Y + CW + 8, width: 32, height: 24, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${chip5(prole).border}`, color: chip5(prole).color, background: chip5(prole).background, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 13, transition: "left .45s ease" }}>{p}</div>);
+    idx.push(<div key={"ip" + p} data-chip={prole} style={{ position: "absolute", left: cx - 16, top: ROW_Y + CW + 8, width: 32, height: 24, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${chip5(prole).border}`, color: chip5(prole).color, background: chip5(prole).background, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 13, transition: "left .45s ease" }}>{p}</div>);
     (Object.keys(f.at || {}).filter(k => f.at[k] === p)).forEach((name, k, arr) => marks.push(<Mark key={"mc" + p + name} x={cx - 15 + (k - (arr.length - 1) / 2) * 34} y={ROW_Y - 26} name={name} />));
     if (inHeap) {
       const P = treeXY(p);
@@ -94,7 +94,7 @@ export function HeapFig({ st }) {
         edges.push(<line key={"e" + p} x1={Q.x} y1={Q.y + NODE} x2={P.x} y2={P.y} stroke={IDLE} strokeWidth={1.6} />);
       }
       // Indeksen i treet (samme tall og farge som i tabellen), og markørene for variablene som peker hit.
-      trees.push(<div key={"it" + p} data-chip={prole} style={{ position: "absolute", left: P.x - NODE / 2 - 38, top: P.y + NODE / 2 - 12, width: 30, height: 24, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${chip5(prole).border}`, color: chip5(prole).color, background: chip5(prole).background, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 13, transition: "left .45s ease, top .45s ease" }}>{p}</div>);
+      trees.push(<div key={"it" + p} data-chip={prole} style={{ position: "absolute", left: P.x - NODE / 2 - 38, top: P.y + NODE / 2 - 12, width: 30, height: 24, boxSizing: "border-box", borderRadius: 999, border: `2px solid ${chip5(prole).border}`, color: chip5(prole).color, background: chip5(prole).background, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 13, transition: "left .45s ease, top .45s ease" }}>{p}</div>);
       (Object.keys(f.at || {}).filter(k => f.at[k] === p)).forEach((name, k) => marks.push(<Mark key={"mt" + p + name} x={P.x + NODE / 2 + 6} y={P.y + 14 + k * 24} name={name} />));
     }
   }

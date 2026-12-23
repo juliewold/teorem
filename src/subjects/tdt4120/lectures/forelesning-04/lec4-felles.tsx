@@ -55,7 +55,7 @@ function markBox(isPill, key, val, idx) {
       display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
       minWidth: isPill ? 26 : 30, height: isPill ? 24 : 28, padding: "0 6px", margin: "0 3px", verticalAlign: "middle",
       borderRadius: isPill ? 999 : 6, border: "2px solid " + ch.border, background: ch.background, color: ch.color,
-      fontWeight: 800, fontSize: isPill ? 14 : 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
+      fontWeight: 600, fontSize: isPill ? 14 : 16, lineHeight: 1, fontVariantNumeric: "tabular-nums"
     }}>{val}</span>
   );
 }
@@ -79,7 +79,7 @@ function colourText(t, autoColour, base) {
   TXT_RE.lastIndex = 0;
   while ((m = TXT_RE.exec(t))) {
     if (m.index > last) out.push(...plainPart(t.slice(last, m.index), autoColour, base + "t" + idx));
-    out.push(<span key={"c" + base + idx++} style={{ color: V4[m[1]] || "var(--fg)", fontWeight: 800 }}>{m[2]}</span>);
+    out.push(<span key={"c" + base + idx++} style={{ color: V4[m[1]] || "var(--fg)", fontWeight: 600 }}>{m[2]}</span>);
     last = m.index + m[0].length;
   }
   if (last < t.length) out.push(...plainPart(t.slice(last), autoColour, base + "t" + idx));
@@ -96,7 +96,7 @@ function plainPart(t, autoColour, base) {
   while ((m = re.exec(t))) {
     if (m.index > last) out.push(t.slice(last, m.index));
     const name = m[1] ? m[1] : m[2];
-    out.push(<span key={"e" + base + "-" + idx++} style={{ color: V4[name], fontWeight: 800 }}>{m[0]}</span>);
+    out.push(<span key={"e" + base + "-" + idx++} style={{ color: V4[name], fontWeight: 600 }}>{m[0]}</span>);
     last = m.index + m[0].length;
   }
   if (last < t.length) out.push(t.slice(last));
@@ -134,10 +134,10 @@ const YELLOW_VARS = {
 export function CallHeader({ call, rows = [], idea, returns }) {
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 12px", marginBottom: 10, background: "var(--surface)" }}>
-      <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 800, fontSize: 15 }}>{richTxt(call)}</div>
+      <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 600, fontSize: 15 }}>{richTxt(call)}</div>
       {rows.map((r, k) => <div key={k} style={{ fontSize: 14, lineHeight: 1.45, marginTop: 3 }}>{richTxt(r)}</div>)}
       {idea && <div style={{ fontSize: 14, lineHeight: 1.45, marginTop: 4 }}><b>Idé:</b> {idea}</div>}
-      {returns && <div style={{ fontSize: 15, marginTop: 5, fontWeight: 800, color: "var(--green)" }}>Returnerer: {returns}</div>}
+      {returns && <div style={{ fontSize: 15, marginTop: 5, fontWeight: 600, color: "var(--green)" }}>Returnerer: {returns}</div>}
     </div>
   );
 }
@@ -151,14 +151,14 @@ export function VarsPanel({ vars, desc }) {
         const idx = INDEX_KEYS[key] || INDEX_KEYS[name];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 900, fontSize: 15, color: V4[CHIP_C[key] ? key : name] || "var(--fg)" }}>{name}</span>
+            <span style={{ fontWeight: 600, fontSize: 15, color: V4[CHIP_C[key] ? key : name] || "var(--fg)" }}>{name}</span>
             <span style={{
               display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box",
               minWidth: idx ? 30 : 38, height: idx ? 26 : 34, padding: "0 8px",
               borderRadius: idx ? 999 : 8, border: "2px solid " + ch.border, color: ch.color,
-              background: ch.background, fontWeight: 800, fontSize: 15, fontVariantNumeric: "tabular-nums"
+              background: ch.background, fontWeight: 600, fontSize: 15, fontVariantNumeric: "tabular-nums"
             }}>{val === null || val === undefined ? "–" : String(val)}</span>
-            {desc && desc[name] && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 700 }}>{desc[name]}</span>}
+            {desc && desc[name] && <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{desc[name]}</span>}
           </span>
         );
       })}
@@ -170,9 +170,9 @@ export function VarsPanel({ vars, desc }) {
 export function YellowBox({ st }) {
   return (
     <div aria-live="polite" style={{ ...YELLOW_VARS, marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 900, marginRight: 8 }}>Ferdig!</span>}{autoEq(st.eq)}</div>}
+      {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{autoEq(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{richTxt(st.txt)}</div>}
-      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 800 }}>Svar: {st.cond}</div>}
+      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {st.cond}</div>}
     </div>
   );
 }
@@ -207,7 +207,7 @@ export function Sq({ x, y, w = 56, h = 56, role, col, bg, bd, text, bold = true,
       position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center",
       borderRadius: 8, border: `3px ${dashed ? "dashed" : "solid"} ${ch ? ch.border : bd || "var(--fg)"}`,
-      background: ch ? ch.background : bg || "var(--surface)", color: ch ? ch.color : col || "var(--fg)", fontWeight: bold ? 900 : 700,
+      background: ch ? ch.background : bg || "var(--surface)", color: ch ? ch.color : col || "var(--fg)", fontWeight: bold ? 600 : 500,
       fontSize: fsz, fontVariantNumeric: "tabular-nums", opacity,
       transition: "left .45s ease, top .45s ease, background .2s, border-color .2s, opacity .2s", ...style
     }}>{text}{label}</div>
@@ -220,14 +220,14 @@ export function Pill({ x, y, w = 34, h = 26, role, col, text, bg, opacity = 1, f
       position: "absolute", left: x, top: y, width: w, height: h, boxSizing: "border-box",
       display: "flex", alignItems: "center", justifyContent: "center", borderRadius: 999,
       border: `2px solid ${ch ? ch.border : col || "var(--fg)"}`, background: ch ? ch.background : bg || "var(--surface)", color: ch ? ch.color : col || "var(--fg)",
-      fontWeight: 800, fontSize: fs, fontVariantNumeric: "tabular-nums", opacity,
+      fontWeight: 600, fontSize: fs, fontVariantNumeric: "tabular-nums", opacity,
       transition: "left .45s ease, top .45s ease"
     }}>{text}</div>
   );
 }
 export function Tag({ x, y, text, col, fs = 13, w, align = "center", opacity = 1 }) {
   return (
-    <div style={{ position: "absolute", left: x, top: y, width: w || 120, transform: align === "center" ? "translateX(-50%)" : undefined, textAlign: "center", color: col || "var(--muted)", fontSize: fs, fontWeight: 800, whiteSpace: "nowrap", opacity }}>{text}</div>
+    <div style={{ position: "absolute", left: x, top: y, width: w || 120, transform: align === "center" ? "translateX(-50%)" : undefined, textAlign: "center", color: col || "var(--muted)", fontSize: fs, fontWeight: 600, whiteSpace: "nowrap", opacity }}>{text}</div>
   );
 }
 

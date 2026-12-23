@@ -190,7 +190,7 @@
 }
 .fl-root .t4160-minnefig { margin: 12px 0; padding: 12px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); }
 .fl-root .t4160-minnefig svg { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; }
-.fl-root .t4160-minnefig text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.fl-root .t4160-minnefig text { font-family: var(--font-sans); }
 /* Smal skjerm: figurene beholder en lesbar bredde og scroller i sin egen boks, ikke på hele siden. */
 .fl-root .t4160-lab-figur { overflow-x: auto; }
 .fl-root .t4160-bitfig { min-width: 600px; }
@@ -221,7 +221,7 @@
 .fl-root .t4160-datasti-figur { overflow-x: auto; }
 .fl-root .t4160-datasti-svg { width: 100%; min-width: 0; height: auto; display: block; }
 .fl-root .t4160-knapp-etikett { color: var(--muted); font-size: 0.85rem; }
-.fl-root .t4160-datasti-svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.fl-root .t4160-datasti-svg text { font-family: var(--font-sans); }
 .fl-root .t4160-datasti-kort { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--surface); display: flex; flex-direction: column; gap: 6px; min-width: 0; overflow-x: auto; }
 .fl-root .t4160-datasti-kort p { margin: 0; }
 .fl-root .t4160-datasti-kode code { font-size: 1rem; font-weight: var(--weight-semibold); }
@@ -238,7 +238,7 @@
 .fl-root .t4160-komp-kort figcaption { font-size: 0.9rem; color: var(--fg); }
 .fl-root .t4160-komp-kort figcaption span { color: var(--muted); }
 .fl-root .t4160-komp-svg { width: 100%; height: auto; display: block; }
-.fl-root .t4160-komp-svg text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.fl-root .t4160-komp-svg text { font-family: var(--font-sans); }
 .fl-root .t4160-datasti-intro { display: grid; gap: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--surface); min-width: 0; }
 .fl-root .t4160-datasti-intro-spalter { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 @media (max-width: 760px){.fl-root .t4160-datasti-intro-spalter { grid-template-columns: minmax(0, 1fr); }
@@ -249,7 +249,7 @@
 .fl-root .t4160-datasti-intro-verdier { display: flex; flex-wrap: wrap; gap: 6px; }
 .fl-root .t4160-datasti-intro-fra { color: var(--muted); font-size: 0.85rem; }
 .fl-root .t4160-datasti-intro-beqfigur { width: 100%; max-width: 360px; height: auto; display: block; }
-.fl-root .t4160-datasti-intro-beqfigur text { font-family: ui-sans-serif, system-ui, sans-serif; }
+.fl-root .t4160-datasti-intro-beqfigur text { font-family: var(--font-sans); }
 .fl-root .t4160-datasti-intro-bits { display: flex; gap: 2px; width: 100%; }
 .fl-root .t4160-datasti-intro-bitfelt { min-width: 0; border-radius: 4px; padding: 3px 1px; text-align: center; font-size: 0.72rem; line-height: 1.2; overflow-wrap: anywhere; }
 .fl-root .t4160-datasti-intro-bitnr { display: block; font-size: 0.65rem; opacity: 0.8; }

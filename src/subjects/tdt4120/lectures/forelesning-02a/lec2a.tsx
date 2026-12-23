@@ -24,7 +24,7 @@ export function MatrixLinear() {
   const col = [0, 1, 2].flatMap(c => MATRIX_ROWS.map(r => r[c])); // kolonne for kolonne
   const rowOfCol = col.map((v, k) => k % 3);
   const box = (v, r, k) => (
-    <span key={k} className="vb" style={{ minWidth: 40, height: 40, color: "#fff", background: ROWCOL[r], borderColor: ROWCOL[r], fontWeight: 800 }}>{v}</span>
+    <span key={k} className="vb" style={{ minWidth: 40, height: 40, color: "#fff", background: ROWCOL[r], borderColor: ROWCOL[r], fontWeight: 600 }}>{v}</span>
   );
   return (
     <div className="viz-wrap">
@@ -33,7 +33,7 @@ export function MatrixLinear() {
         <div style={{ overflowX: "auto" }}><table className="tab" style={{ maxWidth: 260 }} aria-label="Matrisen">
           <tbody>
             {MATRIX_ROWS.map((r, a) => (
-              <tr key={a}>{r.map((v, b) => <td key={b} style={{ textAlign: "center", fontWeight: 800, color: ROWCOL[a] }}>{v}</td>)}</tr>
+              <tr key={a}>{r.map((v, b) => <td key={b} style={{ textAlign: "center", fontWeight: 600, color: ROWCOL[a] }}>{v}</td>)}</tr>
             ))}
           </tbody>
         </table></div>
@@ -88,7 +88,7 @@ export function D1() {
 export function PseudoBlock({ title, lines }) {
   return (
     <div className="pseudo" style={{ marginBottom: 10 }} aria-label={title}>
-      <div style={{ fontWeight: 800, marginBottom: 4 }}>{title}</div>
+      <div style={{ fontWeight: 600, marginBottom: 4 }}>{title}</div>
       {lines.map((t, k) => (
         <span key={k} className="ln"><span className="num">{k + 1}</span>{medNotasjon(t)}</span>
       ))}

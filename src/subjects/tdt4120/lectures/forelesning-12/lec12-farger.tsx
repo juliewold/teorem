@@ -55,13 +55,13 @@ export function pageCol(k) {
 }
 // Verdi: ren farget tekst. Samme stil i variabelpanel, gul boks og figurtekst.
 export function valStyle(k) {
-  return { color: ROLLE12[k] ? ROLLE12[k].c : "var(--fg)", fontWeight: 800, fontVariantNumeric: "tabular-nums" };
+  return { color: ROLLE12[k] ? ROLLE12[k].c : "var(--fg)", fontWeight: 600, fontVariantNumeric: "tabular-nums" };
 }
 // Node: sirkel. s og t har rollens tint og kant. Nøytrale noder er transparente med tekstfarge fra temaet,
 // slik at de tilpasser seg lys og mørk modus. I gul boks er siden alltid lys, og da brukes mørk tekst.
 export const NODE_D = 26;
 export function nodeStyle(k, inBox = false) {
-  const base = { display: "inline-flex", alignItems: "center", justifyContent: "center", width: NODE_D, height: NODE_D, borderRadius: "50%", boxSizing: "border-box", fontWeight: 800, fontSize: 14, verticalAlign: "middle", lineHeight: 1 };
+  const base = { display: "inline-flex", alignItems: "center", justifyContent: "center", width: NODE_D, height: NODE_D, borderRadius: "50%", boxSizing: "border-box", fontWeight: 600, fontSize: 14, verticalAlign: "middle", lineHeight: 1 };
   const r = ROLLE12[k];
   if (r) return { ...base, color: r.c, background: r.bg, border: "2px solid " + r.c };
   if (inBox) return { ...base, color: "#1c1917", background: "transparent", border: "2px solid #1c1917" };
@@ -80,8 +80,8 @@ export function VarsPanel12({ vars }) {
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 16px", alignItems: "center" }}>
       {vars.map(([name, val, key], k) => (
         <span key={k} style={{ display: "inline-flex", alignItems: "baseline", gap: 6 }}>
-          <span style={{ fontWeight: 900, fontSize: 15, color: pageCol(key) }}>{medNotasjon(name)}</span>
-          <span style={{ fontSize: 16, fontWeight: 800, color: pageCol(key), fontVariantNumeric: "tabular-nums" }}>{val}</span>
+          <span style={{ fontWeight: 600, fontSize: 15, color: pageCol(key) }}>{medNotasjon(name)}</span>
+          <span style={{ fontSize: 16, fontWeight: 600, color: pageCol(key), fontVariantNumeric: "tabular-nums" }}>{val}</span>
         </span>
       ))}
     </div>
@@ -93,7 +93,7 @@ export function VarsPanel12({ vars }) {
 export function YellowBox12({ eq, txt, minH = 96, final = false }) {
   return (
     <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 800, lineHeight: 1.4 }}>{final && <span style={{ color: "#1c1917", fontWeight: 900, marginRight: 8 }}>✓ Ferdig!</span>}{eq}</div>}
+      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: "#1c1917", fontWeight: 600, marginRight: 8 }}>✓ Ferdig!</span>}{eq}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{txt}</div>}
     </div>
   );
@@ -157,7 +157,7 @@ export function vt(s) {
       const k = parts[i], txt = parts[i + 1], key = "v" + i;
       if (k === "nd") { out.push(<span key={key} style={nodeStyle(null, true)}>{txt}</span>); continue; }
       if ((k === "s" || k === "t") && txt === k) { out.push(<span key={key} style={nodeStyle(k, true)}>{txt}</span>); continue; }
-      out.push(<span key={key} style={{ color: roleCol(k), fontWeight: 800 }}>{txt}</span>);
+      out.push(<span key={key} style={{ color: roleCol(k), fontWeight: 600 }}>{txt}</span>);
     }
   }
   return out;

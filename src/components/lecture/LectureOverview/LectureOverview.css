@@ -17,7 +17,7 @@
   margin: 0;
   font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2rem);
   line-height: 1.2;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--tracking-heading);
 }
 .fl-root .lec-ov-intro {
   font-size: 1.02rem;

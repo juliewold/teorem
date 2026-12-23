@@ -24,7 +24,7 @@ function Tx({ x, y, children, fill = INK, size = 13, bold = false, anchor = "sta
   x: number; y: number; children: ReactNode; fill?: string; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end";
 }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 700 : 400} style={{ fill }}>
+    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 600 : 400} style={{ fill }}>
       {children}
     </text>
   );
@@ -36,7 +36,7 @@ function Brikke({ x, y, v, rolle = ROLLE_FOR.verdi }: { x: number; y: number; v:
   return (
     <g>
       <rect x={x - 12} y={y - 11} width={24} height={22} rx={6} fill={stil.bg} stroke={stil.c} strokeWidth={1.3} />
-      <text x={x} y={y + 5} textAnchor="middle" fontSize={14} fontWeight={700} style={{ fill: stil.tekst }}>{v}</text>
+      <text x={x} y={y + 5} textAnchor="middle" fontSize={14} fontWeight={600} style={{ fill: stil.tekst }}>{v}</text>
     </g>
   );
 }

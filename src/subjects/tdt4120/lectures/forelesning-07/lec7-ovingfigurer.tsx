@@ -12,7 +12,7 @@ export function OvWellFig() {
   const r = 2;
   return (
     <svg viewBox="0 0 440 132" width="100%" style={{ display: "block", maxWidth: 440, height: "auto" }} role="img" aria-label="Landsbyer og brønner langs veien, med r = 2">
-      <text x="30" y="16" style={{ fontSize: 13, fontWeight: 700, fill: "var(--fg)" }}>Hver brønn dekker r = 2 på hver side</text>
+      <text x="30" y="16" style={{ fontSize: 13, fontWeight: 600, fill: "var(--fg)" }}>Hver brønn dekker r = 2 på hver side</text>
       {brønner.map(w => (
         <rect key={"band" + w} x={X(w - r)} y="58" width={X(w + r) - X(w - r)} height="34" rx="8" style={{ fill: "color-mix(in srgb, var(--t7-ok) 16%, transparent)" }} />
       ))}
@@ -20,13 +20,13 @@ export function OvWellFig() {
       {brønner.map(w => (
         <g key={"well" + w}>
           <polygon points={`${X(w)},46 ${X(w) - 8},60 ${X(w) + 8},60`} style={{ fill: "var(--t7-ok)" }} />
-          <text x={X(w)} y="40" textAnchor="middle" style={{ fontSize: 13, fontWeight: 800, fill: "var(--t7-ok)" }}>brønn {w}</text>
+          <text x={X(w)} y="40" textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--t7-ok)" }}>brønn {w}</text>
         </g>
       ))}
       {landsbyer.map(p => (
         <g key={"v" + p}>
           <circle cx={X(p)} cy="80" r="6" style={{ fill: "var(--t7-C)" }} />
-          <text x={X(p)} y="102" textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: "var(--fg)" }}>{p}</text>
+          <text x={X(p)} y="102" textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--fg)" }}>{p}</text>
         </g>
       ))}
       <text x="30" y="126" style={{ fontSize: 12, fill: "var(--muted)" }}>Blå: landsby. Grønn: brønn. Tall: avstand fra start.</text>
@@ -39,7 +39,7 @@ export function OvWellFig() {
 const COIN_STYLE = farge => ({
   display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, boxSizing: "border-box",
   borderRadius: 999, border: "2px solid " + farge, background: "color-mix(in srgb, " + farge + " 16%, var(--surface))",
-  color: "color-mix(in srgb, " + farge + " 70%, var(--fg))", fontWeight: 800, fontVariantNumeric: "tabular-nums"
+  color: "color-mix(in srgb, " + farge + " 70%, var(--fg))", fontWeight: 600, fontVariantNumeric: "tabular-nums"
 });
 // Mynterne står på en rad, og resultatet står under, så den siste mynten ikke bryter linjen.
 function MynteRad({ etikett, verdier, farge, forklaring }) {
@@ -49,7 +49,7 @@ function MynteRad({ etikett, verdier, farge, forklaring }) {
         <b style={{ minWidth: 96, color: farge }}>{etikett}</b>
         {verdier.map((v, k) => <span key={k} style={COIN_STYLE(farge)}>{v}</span>)}
       </div>
-      <div style={{ marginTop: 4, marginLeft: 102, fontWeight: 700, color: "var(--fg)" }}>{forklaring}</div>
+      <div style={{ marginTop: 4, marginLeft: 102, fontWeight: 600, color: "var(--fg)" }}>{forklaring}</div>
     </div>
   );
 }

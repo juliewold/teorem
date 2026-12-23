@@ -41,3 +41,6 @@
 .subject-navigation + .app-page > .page-container:not(.subject-overview):first-child {
   padding-top: var(--space-14);
 }
+.subject-navigation + .app-page > .subject-overview:first-child {
+  padding-top: 0;
+}

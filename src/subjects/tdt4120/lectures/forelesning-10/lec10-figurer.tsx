@@ -13,7 +13,7 @@ function Box({ children, title }) {
   return (
     <figure className="g10-wrap" style={{ margin: "10px auto", maxWidth: 600, minWidth: 0, width: "100%" }}>
       <style>{".g10-wrap svg{height:auto}"}</style>
-      {title && <figcaption style={{ fontWeight: 800, fontSize: 15, marginBottom: 4 }}>{lt10(title)}</figcaption>}
+      {title && <figcaption style={{ fontWeight: 600, fontSize: 15, marginBottom: 4 }}>{lt10(title)}</figcaption>}
       {children}
     </figure>
   );
@@ -118,8 +118,8 @@ export function BfRundeFig() {
         {names.map((n, i) => (
           <g key={n}>
             <circle cx={xs[i]} cy={60} r={20} strokeWidth="2.5" style={{ fill: "var(--surface)", stroke: "var(--fg)" }} />
-            <text x={xs[i]} y={60} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="900" style={{ fill: "var(--fg)" }}>{n}</text>
-            <text x={xs[i]} y={100} textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "var(--muted)" }}>{i === 0 ? "start" : "runde " + i}</text>
+            <text x={xs[i]} y={60} textAnchor="middle" dominantBaseline="central" fontSize="17" fontWeight="600" style={{ fill: "var(--fg)" }}>{n}</text>
+            <text x={xs[i]} y={100} textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--muted)" }}>{i === 0 ? "start" : "runde " + i}</text>
           </g>
         ))}
       </svg>
@@ -135,15 +135,15 @@ export function PrimDijkstraFig() {
     { label: "key (Prim)", col: VCOL10.key, vals: { C: 3, D: 5, E: "∞" } },
     { label: "d (Dijkstra)", col: VCOL10.d, vals: { C: 5, D: 7, E: "∞" } }
   ];
-  const cell = { border: "2px solid", borderRadius: 8, minHeight: 30, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 15, background: "var(--surface)", fontVariantNumeric: "tabular-nums" };
+  const cell = { border: "2px solid", borderRadius: 8, minHeight: 30, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 15, background: "var(--surface)", fontVariantNumeric: "tabular-nums" };
   return (
     <Box title="Etter at A og B er ferdige (A er startnoden)." maxW={380}>
       <div style={{ display: "grid", gridTemplateColumns: "auto repeat(3, minmax(44px, 1fr))", gap: 6, alignItems: "center", maxWidth: 380 }}>
         <span />
-        {ids.map(v => <span key={"h" + v} style={{ textAlign: "center", fontWeight: 800, fontSize: 14, borderRadius: 999, background: "var(--line)", padding: "2px 6px" }}>{v}</span>)}
+        {ids.map(v => <span key={"h" + v} style={{ textAlign: "center", fontWeight: 600, fontSize: 14, borderRadius: 999, background: "var(--line)", padding: "2px 6px" }}>{v}</span>)}
         {rows.map(r => (
           <React.Fragment key={r.label}>
-            <span style={{ fontWeight: 900, fontSize: 14, color: r.col, paddingRight: 4 }}>{r.label}</span>
+            <span style={{ fontWeight: 600, fontSize: 14, color: r.col, paddingRight: 4 }}>{r.label}</span>
             {ids.map(v => <span key={r.label + v} style={{ ...cell, borderColor: r.col, color: r.col }}>{r.vals[v]}</span>)}
           </React.Fragment>
         ))}
@@ -207,11 +207,11 @@ export function NegKantFig() {
 export function DecisionFig() {
   const card = (tittel, sub, farge) => (
     <div style={{ border: "2px solid " + farge, borderRadius: 12, padding: "10px 12px", background: "var(--surface)", color: "var(--fg)", textAlign: "center", flex: "1 1 180px" }}>
-      <div style={{ fontWeight: 900, fontSize: 16 }}>{tittel}</div>
+      <div style={{ fontWeight: 600, fontSize: 16 }}>{tittel}</div>
       {sub && <div style={{ fontSize: 14, color: "var(--muted)", marginTop: 2 }}>{sub}</div>}
     </div>
   );
-  const lab = t => <div style={{ textAlign: "center", fontWeight: 900, fontSize: 14, color: "var(--muted)", margin: "4px 0" }}>{t}</div>;
+  const lab = t => <div style={{ textAlign: "center", fontWeight: 600, fontSize: 14, color: "var(--muted)", margin: "4px 0" }}>{t}</div>;
   return (
     <div style={{ maxWidth: 760, margin: "10px auto", display: "flex", flexDirection: "column", gap: 6 }}>
       <div style={{ display: "flex", justifyContent: "center" }}>{card("Er grafen en DAG?", "ingen sykler", "var(--fg)")}</div>
@@ -237,7 +237,7 @@ export function TopoFig() {
   const node = (x, y, n, col) => (
     <g key={"n" + n + x + y}>
       <circle cx={x} cy={y} r="18" strokeWidth="2.5" style={{ fill: "var(--surface)", stroke: col || "var(--fg)" }} />
-      <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="900" style={{ fill: "var(--fg)" }}>{n}</text>
+      <text x={x} y={y} textAnchor="middle" dominantBaseline="central" fontSize="16" fontWeight="600" style={{ fill: "var(--fg)" }}>{n}</text>
     </g>
   );
   return (
@@ -257,9 +257,9 @@ export function TopoFig() {
             : <line key={"f" + k} x1={xs[i] + 19} y1={40} x2={xs[j] - 19} y2={40} style={{ stroke: "var(--muted)" }} strokeWidth="2" markerEnd="url(#topo10)" />
         ))}
         {xs.map((x, i) => node(x, 40, names[i]))}
-        <text x="155" y="80" textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "var(--fg)" }}>{rtc("topologisk rekkefølge: a, s, b, c, d")}</text>
+        <text x="155" y="80" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--fg)" }}>{rtc("topologisk rekkefølge: a, s, b, c, d")}</text>
         <line x1={xs[4]} y1={120} x2={xs[1]} y2={120} style={{ stroke: "#dc2626" }} strokeWidth="2.5" strokeDasharray="6 4" markerEnd="url(#topo10r)" />
-        <text x="155" y="140" textAnchor="middle" fontSize="13" fontWeight="800" style={{ fill: "#dc2626" }}>{"bakoverpil: sykel"}</text>
+        <text x="155" y="140" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "#dc2626" }}>{"bakoverpil: sykel"}</text>
       </svg>
     </Box>
   );

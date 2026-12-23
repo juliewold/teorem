@@ -45,7 +45,7 @@ export function LineChart({ xs, series, yMin, yMax, yTicks, xTicks, W, H, xLabel
         {(vlines || []).map((v, k) => (
           <g key={"v" + k}>
             <line x1={sx(v.x)} x2={sx(v.x)} y1={pad.t} y2={h - pad.b} stroke={v.color} strokeWidth="2" strokeDasharray="6 4" />
-            {v.label && <text x={sx(v.x) + 5} y={pad.t + 14} fill={v.color} style={{ fontWeight: 800 }}>{v.label}</text>}
+            {v.label && <text x={sx(v.x) + 5} y={pad.t + 14} fill={v.color} style={{ fontWeight: 600 }}>{v.label}</text>}
           </g>
         ))}
         {series.map((s, k) => (
@@ -92,7 +92,7 @@ export function kortSteg(start) {
 
 // Rad med elementer: svarte kvadratiske bokser, og én grønn ramme rundt den sorterte delen.
 export function ArrRow({ values, sortedTo = 0 }) {
-  const cell = { width: 40, height: 40, boxSizing: "border-box", border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)", fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" };
+  const cell = { width: 40, height: 40, boxSizing: "border-box", border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)", fontWeight: 600, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" };
   return (
     <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", margin: "8px 0" }}>
       <div style={{ display: "flex", gap: 12, border: sortedTo > 0 ? "3px solid var(--green)" : "3px solid transparent", borderRadius: 14, padding: "6px 8px" }}>
@@ -119,7 +119,7 @@ export function KortVisning({ start, label, svar }) {
       <ArrRow values={s.arr} sortedTo={s.sorted} />
       <ReservertHoyde steg={steps} st={s} vis={x => (
         <div style={{ padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, boxSizing: "border-box" }}>
-          <div style={{ fontWeight: 800 }}>{x.tekst}</div>
+          <div style={{ fontWeight: 600 }}>{x.tekst}</div>
           <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {x.flytt}</span> &nbsp; <span className="c-teal">While-tester: {x.sjekk}</span></div>
           {steps.indexOf(x) === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}
         </div>
@@ -135,10 +135,10 @@ export function KortVisning({ start, label, svar }) {
 
 // Figur for verste tilfelle: de n/3 største først, og de må forbi den midterste tredelen (CLRS 3.1, figur 3.1).
 export function N3Figur() {
-  const box = { flex: 1, border: "2px solid var(--line)", padding: "12px 0", textAlign: "center", background: "var(--surface)", fontWeight: 700 };
+  const box = { flex: 1, border: "2px solid var(--line)", padding: "12px 0", textAlign: "center", background: "var(--surface)", fontWeight: 600 };
   return (
     <div className="viz-wrap" style={{ padding: 12 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, marginBottom: 6 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600, marginBottom: 6 }}>
         <span>de n/3 største</span>
         <span>for å komme hit</span>
       </div>
@@ -149,7 +149,7 @@ export function N3Figur() {
       </div>
       <div style={{ display: "flex", marginTop: 6 }}>
         <span style={{ flex: 1 }} />
-        <span style={{ flex: 1, textAlign: "center", fontWeight: 700 }}>må forbi disse</span>
+        <span style={{ flex: 1, textAlign: "center", fontWeight: 600 }}>må forbi disse</span>
         <span style={{ flex: 1 }} />
       </div>
       <p className="small" style={{ marginTop: 8 }}>{rt("Hvert av de $n/3$ største må flyttes minst $n/3$ plasser: $\\frac{n}{3} \\cdot \\frac{n}{3} = \\Omega(n^2)$.")}</p>
@@ -164,8 +164,8 @@ export function InvariantFigure() {
   const [i, setI] = React.useState(4);
   const pre = A.slice(0, i - 1).slice().sort((a, b) => a - b);
   const arr = pre.concat(A.slice(i - 1));
-  const cell = { width: 40, height: 40, boxSizing: "border-box", border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)", fontWeight: 800, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" };
-  const ix = { width: 40, textAlign: "center", fontSize: 12, fontWeight: 700, color: "var(--muted)" };
+  const cell = { width: 40, height: 40, boxSizing: "border-box", border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)", fontWeight: 600, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" };
+  const ix = { width: 40, textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--muted)" };
   return (
     <div className="viz-wrap">
       <div className="viz-head">
@@ -298,7 +298,7 @@ export function T2() {
       <table className="tab">
         <thead><tr><th>Symbol</th><th>Betyr</th></tr></thead>
         <tbody>
-          {NOTASJON.map((r, k) => <tr key={k}><td style={{ color: r[2], fontWeight: 800 }}>{r[0]}</td><td>{r[1]}</td></tr>)}
+          {NOTASJON.map((r, k) => <tr key={k}><td style={{ color: r[2], fontWeight: 600 }}>{r[0]}</td><td>{r[1]}</td></tr>)}
         </tbody>
       </table>
       <ul className="plain small">
@@ -395,7 +395,7 @@ export function T6({ P = true } = {}) {
         <thead><tr><th>n</th>{FN.map((F, k) => <th key={k} style={{ color: T_COLORS[k] }}>{F.name}</th>)}</tr></thead>
         <tbody>
           {table.map(n => (
-            <tr key={n}><td><b>{n}</b></td>{FN.map((F, k) => <td key={k} style={{ color: T_COLORS[k], fontWeight: 700 }}>{fmtNum(F.f(n))}</td>)}</tr>
+            <tr key={n}><td><b>{n}</b></td>{FN.map((F, k) => <td key={k} style={{ color: T_COLORS[k], fontWeight: 600 }}>{fmtNum(F.f(n))}</td>)}</tr>
           ))}
         </tbody>
       </table>

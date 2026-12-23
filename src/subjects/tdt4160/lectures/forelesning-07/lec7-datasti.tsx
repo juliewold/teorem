@@ -112,7 +112,7 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
     <div className="t4160-f7-scroll">
       <svg viewBox="0 0 1000 596" role="img" aria-label={`Den fullstendige datastien ved sykel ${sykel}`} className="t4160-f6-svg t4160-f7-datasti t4160-f7-komplett">
         {HODER.map(h => (
-          <text key={h.steg} x={h.x} y={22} textAnchor="middle" style={{ fill: aktivt(h.steg) ? farge(h.steg).c : "var(--muted)", fontSize: 15, fontWeight: 800 }}>{h.tekst}</text>
+          <text key={h.steg} x={h.x} y={22} textAnchor="middle" style={{ fill: aktivt(h.steg) ? farge(h.steg).c : "var(--muted)", fontSize: 15, fontWeight: 600 }}>{h.tekst}</text>
         ))}
 
         {LEDNINGER.map((l, n) => {
@@ -132,7 +132,7 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
                 style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--line)", strokeWidth: on ? 2 : 1 }} />
               {b.tekst.map((linje, n) => (
                 <text key={n} x={b.x + b.w / 2} y={b.y + b.h / 2 + (n - (b.tekst.length - 1) / 2) * 15 + 4} textAnchor="middle"
-                  style={{ fill: on ? s.tekst : "var(--muted)", fontSize: b.tekst.length > 1 || b.tekst[0].length > 8 ? 12 : 13, fontWeight: 700 }}>{linje}</text>
+                  style={{ fill: on ? s.tekst : "var(--muted)", fontSize: b.tekst.length > 1 || b.tekst[0].length > 8 ? 12 : 13, fontWeight: 600 }}>{linje}</text>
               ))}
             </g>
           );
@@ -141,9 +141,9 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
         {/* IF/ID er en smal stolpe. Instruksjonen står på tvers av stolpen. */}
         <rect x={226} y={110} width={14} height={390} rx={2}
           style={{ fill: aktivt("ID") ? farge("ID").bg : "var(--surface)", stroke: aktivt("ID") ? farge("ID").c : "var(--muted)", strokeWidth: aktivt("ID") ? 2 : 1 }} />
-        <text x={233} y={102} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 700 }}>IF/ID</text>
+        <text x={233} y={102} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 600 }}>IF/ID</text>
         {iRegister("IF/ID") !== undefined && (
-          <text transform="rotate(-90 233 300)" x={233} y={300} textAnchor="middle" style={{ fill: farge("ID").tekst, fontSize: 13, fontWeight: 800 }}>
+          <text transform="rotate(-90 233 300)" x={233} y={300} textAnchor="middle" style={{ fill: farge("ID").tekst, fontSize: 13, fontWeight: 600 }}>
             {`I${iRegister("IF/ID")! + 1} ${mnemonic(program[iRegister("IF/ID")!])}`}
           </text>
         )}
@@ -157,12 +157,12 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
             <g key={r.navn}>
               <rect x={r.x} y={r.y} width={r.w} height={r.h} rx={4}
                 style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--line)", strokeWidth: on ? 2 : 1 }} />
-              <text x={r.x + 8} y={r.y + 18} style={{ fill: on ? s.tekst : "var(--fg)", fontSize: 13, fontWeight: 800 }}>{r.navn}</text>
+              <text x={r.x + 8} y={r.y + 18} style={{ fill: on ? s.tekst : "var(--fg)", fontSize: 13, fontWeight: 600 }}>{r.navn}</text>
               {on && (
-                <text x={r.x + 8} y={r.y + 36} style={{ fill: s.tekst, fontSize: 13, fontWeight: 800 }}>{`I${i! + 1} ${mnemonic(program[i!])}`}</text>
+                <text x={r.x + 8} y={r.y + 36} style={{ fill: s.tekst, fontSize: 13, fontWeight: 600 }}>{`I${i! + 1} ${mnemonic(program[i!])}`}</text>
               )}
               {signaler.map((sig, n) => (
-                <text key={sig.navn} x={r.x + 8} y={r.y + 58 + n * 16} style={{ fill: s.tekst, fontSize: 13, fontWeight: 700 }}>{`${sig.navn} ${sig.verdi}`}</text>
+                <text key={sig.navn} x={r.x + 8} y={r.y + 58 + n * 16} style={{ fill: s.tekst, fontSize: 13, fontWeight: 600 }}>{`${sig.navn} ${sig.verdi}`}</text>
               ))}
             </g>
           );
@@ -170,18 +170,18 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
 
         {/* Registerfila og MemtoReg-multiplekseren viser signalene som er i bruk i sykelen. */}
         {wbVerdi !== undefined && (
-          <text x={268} y={334} style={{ fill: farge("ID").tekst, fontSize: 13, fontWeight: 700 }}>{`RegWrite ${wbVerdi}`}</text>
+          <text x={268} y={334} style={{ fill: farge("ID").tekst, fontSize: 13, fontWeight: 600 }}>{`RegWrite ${wbVerdi}`}</text>
         )}
         {memVerdi !== undefined && (
           <>
-            <text x={752} y={300} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>{`MemRead ${memVerdi.MemRead}`}</text>
-            <text x={752} y={316} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>{`MemWrite ${memVerdi.MemWrite}`}</text>
+            <text x={752} y={300} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 600 }}>{`MemRead ${memVerdi.MemRead}`}</text>
+            <text x={752} y={316} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 600 }}>{`MemWrite ${memVerdi.MemWrite}`}</text>
           </>
         )}
 
-        <text x={44} y={34} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>PCSrc</text>
-        <text x={14} y={520} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 700 }}>Hoppadresse</text>
-        <text x={620} y={590} textAnchor="middle" style={{ fill: farge("WB").c, fontSize: 13, fontWeight: 700 }}>Skriv tilbake til registrene</text>
+        <text x={44} y={34} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 600 }}>PCSrc</text>
+        <text x={14} y={520} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 600 }}>Hoppadresse</text>
+        <text x={620} y={590} textAnchor="middle" style={{ fill: farge("WB").c, fontSize: 13, fontWeight: 600 }}>Skriv tilbake til registrene</text>
         <text x={330} y={106} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>PC+4</text>
       </svg>
     </div>

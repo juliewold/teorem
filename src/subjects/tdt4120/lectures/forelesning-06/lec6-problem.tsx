@@ -36,25 +36,25 @@ export function AvhengighetFig() {
           <path d="M0,0 L10,5 L0,10 z" style={{ fill: NEI }} />
         </marker>
       </defs>
-      <text x="20" y="30" style={{ fontSize: 17, fontWeight: 800, fill: VCOL6.r }}>Kjede: ender i et grunntilfelle</text>
+      <text x="20" y="30" style={{ fontSize: 17, fontWeight: 600, fill: VCOL6.r }}>Kjede: ender i et grunntilfelle</text>
       {[3, 2, 1].map(k => <Kant key={"k" + k} a={kjede[k]} b={kjede[k - 1]} col={VCOL6.r} />)}
       {kjede.map(([x, y], k) => (
         <g key={"n" + k}>
           <circle cx={x} cy={y} r={22} style={{ fill: SURF, stroke: k === 0 ? VCOL6.r : FG, strokeWidth: k === 0 ? 3.4 : 2.4 }} />
-          <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 20, fontWeight: 800, fill: FG }}>{k}</text>
+          <text x={x} y={y + 8} textAnchor="middle" style={{ fontSize: 20, fontWeight: 600, fill: FG }}>{k}</text>
         </g>
       ))}
-      <text x="50" y="160" style={{ fontSize: 15, fontWeight: 800, fill: VCOL6.r }}>grunntilfelle</text>
-      <text x="350" y="30" style={{ fontSize: 17, fontWeight: 800, fill: NEI }}>Sykel: ingen sted å starte</text>
+      <text x="50" y="160" style={{ fontSize: 15, fontWeight: 600, fill: VCOL6.r }}>grunntilfelle</text>
+      <text x="350" y="30" style={{ fontSize: 17, fontWeight: 600, fill: NEI }}>Sykel: ingen sted å starte</text>
       {[[1, 2], [2, 3], [3, 1]].map(([a, b], k) => <Kant key={"s" + k} a={tri[a]} b={tri[b]} col={NEI} marker="red" />)}
       {Object.keys(tri).map(k => (
         <g key={"t" + k}>
           <circle cx={tri[k][0]} cy={tri[k][1]} r={22} style={{ fill: SURF, stroke: FG, strokeWidth: 2.4 }} />
-          <text x={tri[k][0]} y={tri[k][1] + 8} textAnchor="middle" style={{ fontSize: 20, fontWeight: 800, fill: FG }}>{k}</text>
+          <text x={tri[k][0]} y={tri[k][1] + 8} textAnchor="middle" style={{ fontSize: 20, fontWeight: 600, fill: FG }}>{k}</text>
         </g>
       ))}
-      <text x="20" y="250" style={{ fontSize: 16, fontWeight: 700, fill: FG }}>Hver pil peker fra en delinstans til den den bruker.</text>
-      <text x="20" y="276" style={{ fontSize: 16, fontWeight: 700, fill: FG }}>Vi kan ikke regne ut noe i en sykel, og rekursjonen stopper aldri.</text>
+      <text x="20" y="250" style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Hver pil peker fra en delinstans til den den bruker.</text>
+      <text x="20" y="276" style={{ fontSize: 16, fontWeight: 600, fill: FG }}>Vi kan ikke regne ut noe i en sykel, og rekursjonen stopper aldri.</text>
     </svg>
   );
 }
@@ -65,23 +65,23 @@ export function RyggsekkProblemFig() {
   const blokker = KW.map((w, k) => ({ k, w, v: KV[k], x: 20 + k * 130 }));
   return (
     <svg viewBox="0 0 700 392" width={700} height={392} style={SVG_STIL} role="img" aria-label="Tre gjenstander med vekt 2, 3 og 4 og verdi 3, 4 og 5. Ryggsekken har kapasitet 5, og gjenstand 1 og 2 ligger inni med vekt 5 og verdi 7.">
-      <text x={0} y={24} style={{ fontSize: 17, fontWeight: 800, fill: FG }}>Tre gjenstander, og en ryggsekk med kapasitet W = 5</text>
-      <text x={0} y={46} style={{ fontSize: 14, fontWeight: 700, fill: MUTED }}>Høyden viser vekten. Navn, vekt og verdi står over hver gjenstand.</text>
+      <text x={0} y={24} style={{ fontSize: 17, fontWeight: 600, fill: FG }}>Tre gjenstander, og en ryggsekk med kapasitet W = 5</text>
+      <text x={0} y={46} style={{ fontSize: 14, fontWeight: 600, fill: MUTED }}>Høyden viser vekten. Navn, vekt og verdi står over hver gjenstand.</text>
       <line x1={10} y1={B} x2={420} y2={B} style={{ stroke: "var(--line)", strokeWidth: 1.5 }} />
       {blokker.map(b => {
         const h = b.w * ENHET_H, top = B - h, col = GJENSTAND6[b.k];
         return (
           <g key={b.k}>
             <rect x={b.x} y={top} width={110} height={h} rx={8} style={{ fill: tint(col, 18), stroke: col, strokeWidth: 2.8 }} />
-            <text x={b.x + 55} y={top - 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 800, fill: col }}>{`Gjenstand ${b.k + 1}`}</text>
-            <text x={b.x + 55} y={top - 10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: FG }}>{`vekt ${b.w}, verdi ${b.v}`}</text>
+            <text x={b.x + 55} y={top - 30} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: col }}>{`Gjenstand ${b.k + 1}`}</text>
+            <text x={b.x + 55} y={top - 10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: FG }}>{`vekt ${b.w}, verdi ${b.v}`}</text>
           </g>
         );
       })}
-      <text x={280} y={352} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{"Med 1 og 2: vekt 5 + 4 = 9"}</text>
-      <text x={280} y={370} style={{ fontSize: 13, fontWeight: 700, fill: MUTED }}>{"blir for tung, så 3 er ute."}</text>
+      <text x={280} y={352} style={{ fontSize: 13, fontWeight: 600, fill: MUTED }}>{"Med 1 og 2: vekt 5 + 4 = 9"}</text>
+      <text x={280} y={370} style={{ fontSize: 13, fontWeight: 600, fill: MUTED }}>{"blir for tung, så 3 er ute."}</text>
       <Sekk x={sekkX} y={sekkY} deler={[{ i: 1, w: KW[0], v: KV[0] }, { i: 2, w: KW[1], v: KV[1] }]} />
-      <text x={sekkX + SEKK_B / 2} y={B + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 800, fill: FG }}>{"verdi 3 + 4 = 7"}</text>
+      <text x={sekkX + SEKK_B / 2} y={B + 58} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: FG }}>{"verdi 3 + 4 = 7"}</text>
     </svg>
   );
 }

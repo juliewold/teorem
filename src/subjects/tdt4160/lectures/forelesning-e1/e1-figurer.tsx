@@ -26,7 +26,7 @@ function Verdi({ x, y, verdi }: { x: number; y: number; verdi: Bit }) {
   return (
     <g>
       <rect x={x - 11} y={y - 10} width={22} height={20} rx={5} fill={stil.bg} stroke={stil.c} strokeWidth={1.2} />
-      <text x={x} y={y + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: stil.tekst }}>{verdi}</text>
+      <text x={x} y={y + 4.5} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: stil.tekst }}>{verdi}</text>
     </g>
   );
 }
@@ -64,17 +64,17 @@ export function FigurHalvadderer({ a, b }: { a: Bit; b: Bit }) {
       <Ledning punkter={[[130, 248], [130, 173], [150, 173]]} verdi={b} />
       <Forbindelse x={110} y={72} />
       <Forbindelse x={130} y={248} />
-      <text x={6} y={77} fontSize={14} fontWeight={700} style={{ fill: INK }}>A = {a}</text>
-      <text x={6} y={253} fontSize={14} fontWeight={700} style={{ fill: INK }}>B = {b}</text>
+      <text x={6} y={77} fontSize={14} fontWeight={600} style={{ fill: INK }}>A = {a}</text>
+      <text x={6} y={253} fontSize={14} fontWeight={600} style={{ fill: INK }}>B = {b}</text>
 
       {/* Porter */}
       <Nand x={150} yC={160} />
       <Nand x={270} yC={85} />
       <Nand x={270} yC={235} />
       <Nand x={400} yC={160} />
-      <text x={176} y={124} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={650}>g1 = {h.g1}</text>
-      <text x={296} y={50} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={650}>g2 = {h.g2}</text>
-      <text x={296} y={290} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={650}>g3 = {h.g3}</text>
+      <text x={176} y={124} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={600}>g1 = {h.g1}</text>
+      <text x={296} y={50} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={600}>g2 = {h.g2}</text>
+      <text x={296} y={290} textAnchor="middle" fontSize={13} style={{ fill: INK }} fontWeight={600}>g3 = {h.g3}</text>
 
       {/* Utgangen fra g1 deles til g2, g3 og inverteren */}
       <Ledning punkter={[[212, 160], [240, 160]]} verdi={h.g1} />
@@ -93,8 +93,8 @@ export function FigurHalvadderer({ a, b }: { a: Bit; b: Bit }) {
       <circle cx={305} cy={160} r={5} fill={PANEL} stroke={INK} strokeWidth={1.8} />
       <Ledning punkter={[[310, 160], [345, 160]]} verdi={h.d} />
 
-      <text x={506} y={165} fontSize={14} fontWeight={700} style={{ fill: INK }}>C = {h.c}</text>
-      <text x={316} y={186} fontSize={14} fontWeight={700} style={{ fill: INK }}>D = {h.d}</text>
+      <text x={506} y={165} fontSize={14} fontWeight={600} style={{ fill: INK }}>C = {h.c}</text>
+      <text x={316} y={186} fontSize={14} fontWeight={600} style={{ fill: INK }}>D = {h.d}</text>
     </Figure>
   );
 }
@@ -120,7 +120,7 @@ export function FigurPort({ port, a, b }: { port: Port; a: Bit; b: Bit }) {
       <Ledning punkter={[[harSirkel ? spiss + 11 : spiss, 55], [260, 55]]} verdi={ut} />
       <text x={6} y={erInverter ? 50 : 30} style={{ fill: MUTED }} fontSize={13}>A</text>
       {!erInverter && <text x={6} y={70} style={{ fill: MUTED }} fontSize={13}>B</text>}
-      <text x={300} y={60} style={{ fill: INK }} fontSize={14} fontWeight={650}>Ut = {ut}</text>
+      <text x={300} y={60} style={{ fill: INK }} fontSize={14} fontWeight={600}>Ut = {ut}</text>
     </Figure>
   );
 }
@@ -138,7 +138,7 @@ export function FigurMux({ s, i0, i1 }: { s: Bit; i0: Bit; i1: Bit }) {
       <text x={14} y={48} style={{ fill: MUTED }} fontSize={13}>I0</text>
       <text x={14} y={108} style={{ fill: MUTED }} fontSize={13}>I1</text>
       <text x={176} y={162} style={{ fill: MUTED }} fontSize={13}>S</text>
-      <text x={170} y={92} textAnchor="middle" style={{ fill: INK }} fontSize={13} fontWeight={650}>MUX</text>
+      <text x={170} y={92} textAnchor="middle" style={{ fill: INK }} fontSize={13} fontWeight={600}>MUX</text>
       <Verdi x={70} y={55} verdi={i0} />
       <Verdi x={70} y={115} verdi={i1} />
       <Verdi x={330} y={85} verdi={ut} />
@@ -153,7 +153,7 @@ export function FigurDekoder({ inn }: { inn: Bit[] }) {
   return (
     <Figure label={`Dekoder med inngang ${inn.join("")}. Utgang ${nummer} er 1.`} width={420} height={210}>
       <rect x={130} y={20} width={110} height={170} rx={10} fill={PANEL} stroke={LINE} strokeWidth={1.8} />
-      <text x={185} y={108} textAnchor="middle" style={{ fill: INK }} fontSize={14} fontWeight={650}>Dekoder</text>
+      <text x={185} y={108} textAnchor="middle" style={{ fill: INK }} fontSize={14} fontWeight={600}>Dekoder</text>
       <Ledning punkter={[[20, 70], [130, 70]]} verdi={inn[0]} />
       <Ledning punkter={[[20, 140], [130, 140]]} verdi={inn[1]} />
       <text x={8} y={64} style={{ fill: MUTED }} fontSize={13}>inn 1</text>
@@ -166,7 +166,7 @@ export function FigurDekoder({ inn }: { inn: Bit[] }) {
           <g key={i}>
             <Ledning punkter={[[240, y], [320, y]]} verdi={verdi} />
             <Verdi x={345} y={y} verdi={verdi} />
-            <text x={370} y={y + 5} style={{ fill: verdi === 1 ? INK : MUTED }} fontSize={13} fontWeight={verdi === 1 ? 700 : 400}>Ut {i}</text>
+            <text x={370} y={y + 5} style={{ fill: verdi === 1 ? INK : MUTED }} fontSize={13} fontWeight={verdi === 1 ? 600 : 400}>Ut {i}</text>
           </g>
         );
       })}
@@ -177,7 +177,7 @@ export function FigurDekoder({ inn }: { inn: Bit[] }) {
 // Tekst i figurene. Fargen settes som inline stil, slik at den vinner over den delte regelen for SVG-tekst.
 function Tx({ x, y, fill = INK, size = 13, bold = false, anchor = "start", mono = false, children }: { x: number; y: number; fill?: string; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; mono?: boolean; children: ReactNode }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 650 : 400} fontFamily={mono ? "ui-monospace, monospace" : undefined} style={{ fill }}>
+    <text x={x} y={y} textAnchor={anchor} fontSize={size} fontWeight={bold ? 600 : 400} fontFamily={mono ? "ui-monospace, monospace" : undefined} style={{ fill }}>
       {children}
     </text>
   );
@@ -364,7 +364,7 @@ export function FigurSramValg({ bits, les, sram1, sram2 }: { bits: Bit[]; les: B
       : "Les = 00: ingen brikke svarer";
   return (
     <Figure label={`Adressen ${bits.join("")} med Les ${les[1]}${les[0]}. ${utfall}.`} width={640} height={300}>
-      <text x={40} y={22} style={{ fill: INK }} fontSize={13} fontWeight={650}>Adresse (8 bit)</text>
+      <text x={40} y={22} style={{ fill: INK }} fontSize={13} fontWeight={600}>Adresse (8 bit)</text>
       {bits.map((b, i) => {
         const bitNr = 7 - i;
         const lavBit = i >= 4;
@@ -373,16 +373,16 @@ export function FigurSramValg({ bits, les, sram1, sram2 }: { bits: Bit[]; les: B
           <g key={i}>
             <text x={x(i) + 19} y={50} textAnchor="middle" fontSize={11} style={{ fill: MUTED }}>{bitNr}</text>
             <rect x={x(i)} y={56} width={38} height={40} rx={6} fill={stil ? stil.bg : PANEL} stroke={stil ? stil.c : LINE} strokeWidth={1.4} />
-            <text x={x(i) + 19} y={81} textAnchor="middle" fontSize={15} fontWeight={700} style={{ fill: stil ? stil.tekst : MUTED }}>{b}</text>
+            <text x={x(i) + 19} y={81} textAnchor="middle" fontSize={15} fontWeight={600} style={{ fill: stil ? stil.tekst : MUTED }}>{b}</text>
           </g>
         );
       })}
       <path d={`M${x(4)} 104 V110 H414 V104`} fill="none" stroke={s1.c} strokeWidth={2} />
       <path d={`M40 104 V110 H222 V104`} fill="none" stroke={s2.c} strokeWidth={2} />
       <text x={323} y={130} textAnchor="middle" fontSize={13} style={{ fill: INK }}>SRAM 1 bruker bit 3–0</text>
-      <text x={323} y={148} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: INK }}>adresse {lav}</text>
+      <text x={323} y={148} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: INK }}>adresse {lav}</text>
       <text x={131} y={130} textAnchor="middle" fontSize={13} style={{ fill: INK }}>SRAM 2 bruker bit 7–4</text>
-      <text x={131} y={148} textAnchor="middle" fontSize={13} fontWeight={700} style={{ fill: INK }}>adresse {hoy}</text>
+      <text x={131} y={148} textAnchor="middle" fontSize={13} fontWeight={600} style={{ fill: INK }}>adresse {hoy}</text>
       {[0, 1].map(k => {
         const aktiv = les[k] === 1;
         const s = k === 0 ? s1 : s2;
@@ -399,12 +399,12 @@ export function FigurSramValg({ bits, les, sram1, sram2 }: { bits: Bit[]; les: B
       ].map(c => (
         <g key={c.navn}>
           <rect x={460} y={c.y} width={160} height={56} rx={8} fill={c.en ? c.s.bg : PANEL} stroke={c.en ? c.s.c : LINE} strokeWidth={c.en ? 2 : 1.2} />
-          <text x={472} y={c.y + 22} fontSize={13} fontWeight={700} style={{ fill: INK }}>{c.navn}</text>
+          <text x={472} y={c.y + 22} fontSize={13} fontWeight={600} style={{ fill: INK }}>{c.navn}</text>
           <text x={472} y={c.y + 41} fontSize={12} style={{ fill: c.en ? INK : MUTED }}>{c.en ? `svarer med ${c.v}` : "svarer ikke"}</text>
         </g>
       ))}
       <rect x={40} y={262} width={580} height={30} rx={6} fill={sv.bg} stroke={sv.c} strokeWidth={1.4} />
-      <text x={52} y={282} fontSize={14} fontWeight={650} style={{ fill: sv.tekst }}>{utfall}</text>
+      <text x={52} y={282} fontSize={14} fontWeight={600} style={{ fill: sv.tekst }}>{utfall}</text>
     </Figure>
   );
 }

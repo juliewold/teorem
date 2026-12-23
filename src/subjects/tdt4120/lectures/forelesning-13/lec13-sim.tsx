@@ -93,7 +93,7 @@ export function Graf13({ nodes, edges, nodeRole = {}, aria = "" }) {
         return (
           <g key={n}>
             <circle cx={x} cy={y} r={14} style={{ fill: r ? ROLLE13[r].bg : "var(--surface)", stroke: r ? pageCol(r) : "var(--fg)", strokeWidth: 2 }} />
-            <text x={x} y={y + 5} textAnchor="middle" style={{ fill: r ? pageCol(r) : "var(--fg)", fontSize: 14, fontWeight: 800 }}>{n}</text>
+            <text x={x} y={y + 5} textAnchor="middle" style={{ fill: r ? pageCol(r) : "var(--fg)", fontSize: 14, fontWeight: 600 }}>{n}</text>
           </g>
         );
       })}
@@ -109,7 +109,7 @@ export function TallLinje13({ lo, hi, k, p, svar, ferdig = false, aria = "" }) {
   return (
     <svg viewBox="0 0 360 200" width="100%" style={{ display: "block", maxWidth: 520, margin: "0 auto" }} role="img" aria-label={aria}>
       {/* Tittel med verdiene i sine farger */}
-      <text x="180" y="22" textAnchor="middle" style={{ fontSize: 15, fontWeight: 800 }}>
+      <text x="180" y="22" textAnchor="middle" style={{ fontSize: 15, fontWeight: 600 }}>
         <tspan style={{ fill: pageCol("lo") }}>{"lo = " + lo}</tspan>
         <tspan style={{ fill: "var(--fg)" }}>{"   "}</tspan>
         <tspan style={{ fill: pageCol("hi") }}>{"hi = " + hi}</tspan>
@@ -124,35 +124,35 @@ export function TallLinje13({ lo, hi, k, p, svar, ferdig = false, aria = "" }) {
       ))}
       {/* k: stiplet linje og ja/nei-merke */}
       {k !== null && <line x1={X(k)} y1={62} x2={X(k)} y2={yAks} style={{ stroke: pageCol("k"), strokeWidth: 2, strokeDasharray: "5 4" }} />}
-      {k !== null && <text x={X(k)} y={56} textAnchor="middle" style={{ fill: pageCol("k"), fontSize: 14, fontWeight: 900 }}>{"k"}</text>}
+      {k !== null && <text x={X(k)} y={56} textAnchor="middle" style={{ fill: pageCol("k"), fontSize: 14, fontWeight: 600 }}>{"k"}</text>}
       {svar && (
         <g>
           <rect x={X(k) + 8} y={38} width={44} height={20} rx={8} style={{ fill: svar === "Ja" ? ROLLE13.ok.c : ROLLE13.bad.c }} />
-          <text x={X(k) + 30} y={52} textAnchor="middle" style={{ fill: "#fff", fontSize: 13, fontWeight: 900 }}>{svar}</text>
+          <text x={X(k) + 30} y={52} textAnchor="middle" style={{ fill: "#fff", fontSize: 13, fontWeight: 600 }}>{svar}</text>
         </g>
       )}
       {/* lo og hi: markører under aksen. Er de like, står bare én etikett. */}
       {lo === hi ? (
         <g>
           <circle cx={X(lo)} cy={yAks} r={7} style={{ fill: pageCol("hi") }} />
-          <text x={X(lo)} y={yAks - 14} textAnchor="middle" style={{ fill: pageCol("lo"), fontSize: 13, fontWeight: 900 }}>{"lo = hi"}</text>
+          <text x={X(lo)} y={yAks - 14} textAnchor="middle" style={{ fill: pageCol("lo"), fontSize: 13, fontWeight: 600 }}>{"lo = hi"}</text>
         </g>
       ) : (
         <g>
           <circle cx={X(lo)} cy={yAks} r={6} style={{ fill: pageCol("lo") }} />
           <circle cx={X(hi)} cy={yAks} r={6} style={{ fill: pageCol("hi") }} />
-          <text x={X(lo)} y={yAks - 14} textAnchor="middle" style={{ fill: pageCol("lo"), fontSize: 13, fontWeight: 900 }}>lo</text>
-          <text x={X(hi)} y={yAks - 14} textAnchor="middle" style={{ fill: pageCol("hi"), fontSize: 13, fontWeight: 900 }}>hi</text>
+          <text x={X(lo)} y={yAks - 14} textAnchor="middle" style={{ fill: pageCol("lo"), fontSize: 13, fontWeight: 600 }}>lo</text>
+          <text x={X(hi)} y={yAks - 14} textAnchor="middle" style={{ fill: pageCol("hi"), fontSize: 13, fontWeight: 600 }}>hi</text>
         </g>
       )}
       {/* p: vekten til stien vi har funnet, orange, under aksen */}
       {p !== null && (
         <g>
           <circle cx={X(p)} cy={150} r={5} style={{ fill: pageCol("p") }} />
-          <text x={X(p)} y={170} textAnchor="middle" style={{ fill: pageCol("p"), fontSize: 13, fontWeight: 900 }}>{"p = " + p}</text>
+          <text x={X(p)} y={170} textAnchor="middle" style={{ fill: pageCol("p"), fontSize: 13, fontWeight: 600 }}>{"p = " + p}</text>
         </g>
       )}
-      {ferdig && <text x="180" y="190" textAnchor="middle" style={{ fill: pageCol("ok"), fontSize: 14, fontWeight: 900 }}>{"Korteste vekt er " + lo}</text>}
+      {ferdig && <text x="180" y="190" textAnchor="middle" style={{ fill: pageCol("ok"), fontSize: 14, fontWeight: 600 }}>{"Korteste vekt er " + lo}</text>}
     </svg>
   );
 }

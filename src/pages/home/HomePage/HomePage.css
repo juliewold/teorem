@@ -3,12 +3,12 @@
 .my-subjects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--space-16); }
 
 .product-home.site-container { padding-block: clamp(28px, 5vw, 64px) 0; color: var(--app-text); }
-.product-home h1, .product-home h2, .product-home h3 { margin: 0; line-height: 1.12; letter-spacing: -.035em; }
+.product-home h1, .product-home h2, .product-home h3 { margin: 0; line-height: 1.2; letter-spacing: var(--tracking-heading); }
 .product-home h2 { font-size: clamp(1.65rem, 3.3vw, 2.65rem); }
 .product-home h3 { font-size: clamp(1.15rem, 2vw, 1.42rem); }
 .product-home p { line-height: 1.55; }
 .product-hero { display: grid; grid-template-columns: 1fr 1.03fr; gap: clamp(20px, 4vw, 60px); align-items: center; }
-.product-hero h1 { font-size: clamp(2.23rem, 4.55vw, 4rem); }
+.product-hero h1 { font-size: clamp(2.23rem, 4.55vw, 4rem); line-height: 1.15; letter-spacing: var(--tracking-display); }
 .product-hero h1 em { color: var(--app-accent-bright); font-style: normal; }
 .product-hero-copy > p:not(.landing-eyebrow) { max-width: 46ch; margin: var(--space-16) 0 var(--space-24); color: var(--app-muted); font-size: clamp(1rem, 1.5vw, 1.12rem); }
 .landing-eyebrow, .landing-sample-label { color: var(--app-accent); font-size: var(--text-13); font-weight: var(--weight-semibold); margin: 0 0 var(--space-10); }
