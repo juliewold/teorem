@@ -256,6 +256,9 @@
   background: var(--app-surface);
   text-align: left;
 }
+.exam-match code {
+  white-space: nowrap;
+}
 .exam-match td label {
   display: grid;
   place-items: center;
@@ -347,6 +350,9 @@
   font-weight: 700;
   cursor: pointer;
 }
+.attempt-pdf-pane:has(> .exam-shared) {
+  align-self: stretch;
+}
 .attempt-pdf-pane > .exam-shared {
   position: sticky;
   top: calc(var(--app-topbar-height, 77px) + var(--attempt-bar-height, 0px));
@@ -408,9 +414,18 @@
 .exam-reviewed {
   display: inline-flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: var(--space-4) var(--space-8);
   color: var(--exam-right);
+}
+.attempt-results.exam-set .attempt-review-card {
+  grid-template-columns: minmax(0, 1fr);
+}
+.exam-reviewed.is-right {
+  flex-wrap: nowrap;
+}
+.exam-reviewed svg {
+  flex: none;
 }
 .exam-reviewed.is-wrong {
   color: var(--exam-wrong);

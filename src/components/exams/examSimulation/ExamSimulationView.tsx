@@ -323,6 +323,7 @@ export function ExamSimulationView({ attempt, examSet, title, pdfPath, resolveCa
                   answered && "is-answered",
                   marked && "is-marked",
                   view.started && "is-started",
+                  taskNumber(task.label).length > 3 && "is-long",
                 ].filter(Boolean).join(" ");
                 return (
                   <li key={task.key}>

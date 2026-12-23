@@ -1,22 +1,23 @@
 /* Dark theme for bare elements and the shared page labels. Everything else belongs to its component: use the --app-* tokens,
    and put a rule that only the dark theme needs in the stylesheet of the component. */
 [data-theme="dark"] :is(h1, h2, h3, h4, h5, h6) { color: var(--app-text); }
-[data-theme="dark"] :is(input, textarea, select) { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
+[data-theme="dark"] :is(input, textarea, select):not(.exam-code *) { background: var(--app-surface); color: var(--app-text); border-color: var(--app-border); }
 html[data-theme="dark"] :is(.page-label, .back-link) { color: var(--app-accent); }
 
-/* Extra specificity covers inputs whose component styles include a wrapper. */
-:root[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select) {
+/* Extra specificity covers inputs whose component styles include a wrapper. Fields in a code window keep its own colours,
+   which are the same in both themes. */
+:root[data-theme="dark"] body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), textarea, select):not(.exam-code *) {
   background: var(--app-input);
   border-color: var(--app-control-border);
   color: var(--app-text);
   caret-color: var(--app-accent);
 }
 :root[data-theme="dark"] body :is(input, textarea)::placeholder { color: var(--app-muted); opacity: 1; }
-:root[data-theme="dark"] body :is(input, textarea, select):focus-visible {
+:root[data-theme="dark"] body :is(input, textarea, select):not(.exam-code *):focus-visible {
   border-color: var(--app-accent);
   outline-color: var(--app-accent);
 }
-:root[data-theme="dark"] body :is(input, textarea, select):disabled { background: var(--app-surface); color: var(--app-muted); }
+:root[data-theme="dark"] body :is(input, textarea, select):not(.exam-code *):disabled { background: var(--app-surface); color: var(--app-muted); }
 
 /* The footer is purple in both themes, so its text is dark here. */
 [data-theme="dark"] .footer,
