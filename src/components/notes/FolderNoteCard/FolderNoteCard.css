@@ -68,10 +68,6 @@
 }
 
 /* Dark theme: values that differ from the token used in the light theme. */
-[data-theme="dark"] .folder-note-item:hover {
-  background: var(--app-surface-hover);
-}
-
 [data-theme="dark"] .folder-note-read {
   color: var(--app-muted);
 }

@@ -7,7 +7,7 @@ import { test } from "node:test";
 
 const LIMITS = {
   hexColours: 801,
-  nonStandardBreakpoints: 97,
+  nonStandardBreakpoints: 96,
   importantRules: 44,
   textSizesOutsideScale: 78,
   spacesOutsideScale: 169,

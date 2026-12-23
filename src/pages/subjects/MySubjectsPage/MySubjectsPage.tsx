@@ -1,8 +1,9 @@
 import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MoreHorizontal, Plus } from "lucide-react";
+import { ArrowRight, Pencil, Plus } from "lucide-react";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
+import { renderSubjectIcon } from "../../../components/subjects/SubjectCard/subjectIcon";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
@@ -34,30 +35,37 @@ export const MySubjectsPage = () => {
   const recent = readRecentLearning(user?.id);
   const recentSubject = subjects.find(subject => subject.id === recent?.subjectId);
   const canResume = recent && recentSubject && (isAdmin || publications?.get(recent.subjectId) === true);
-  const addLink = <Link className={buttonClass("quiet", "small")} to="/min-side/fag"><Plus size={16} aria-hidden="true" /> Legg til fag</Link>;
   const empty = !semesterSubjects.length && !semesterSubjectsError;
+  const pickerLink = <Link className={buttonClass("quiet", "small")} to="/min-side/fag">
+    {empty ? <Plus size={16} aria-hidden="true" /> : <Pencil size={16} aria-hidden="true" />} {empty ? "Legg til fag" : "Endre fag"}
+  </Link>;
 
-  return <main className="page-container my-subjects personal-home">
+  return <main className="page-container personal-home">
     <header className="site-page-heading">
       <h1>Min side</h1>
     </header>
-    {canResume && <section className="ui-card recent-learning" aria-label="Fortsett der du slapp">
-      <div><h2>Fortsett der du slapp</h2><p>{recentSubject.code} · {recentSubject.name}</p><strong>{recent.title}</strong></div>
-      <Link className={buttonClass()} to={recent.to}>Fortsett læringen</Link>
+    {canResume && <section className="recent-learning" aria-labelledby="fortsett">
+      <span className="recent-learning-icon" aria-hidden="true">{renderSubjectIcon(recentSubject.icon)}</span>
+      <div>
+        <h2 id="fortsett">Fortsett der du slapp</h2>
+        <strong>{recent.title}</strong>
+        <p><span>{recentSubject.code}</span> {recentSubject.name}</p>
+      </div>
+      <Link className={buttonClass()} to={recent.to}>Fortsett læringen <ArrowRight size={18} aria-hidden="true" /></Link>
     </section>}
     <section aria-labelledby="mine-fag">
       <header className="my-subjects-header">
         <h2 id="mine-fag">Mine fag</h2>
-        {!empty && addLink}
+        {!empty && pickerLink}
       </header>
       {semesterSubjectsError && <p role="alert">{semesterSubjectsError}</p>}
       {statusError && semesterSubjects.length > 0 && <p role="alert">Kunne ikke hente publiseringsstatus for fagene dine.</p>}
       {empty && <div className="ui-card personal-home-empty">
         <h3>Du har ingen fag ennå</h3>
         <p>Legg til fagene du ønsker å jobbe med, så får du dem samlet her.</p>
-        {addLink}
+        {pickerLink}
       </div>}
-      {semesterSubjects.length > 0 && <div className="my-subjects-grid personal-subject-grid">
+      {semesterSubjects.length > 0 && <div className="personal-subject-grid">
         {semesterSubjects.map(saved => {
           const known = subjectIds.includes(saved.subjectId);
           const published = publications?.get(saved.subjectId);
@@ -71,22 +79,11 @@ export const MySubjectsPage = () => {
 };
 
 function PersonalSubjectCard({ saved, canOpen, unavailable }: { saved: SemesterSubject; canOpen: boolean; unavailable: boolean }) {
-  const { removeSubject } = useSemesterSubjects();
-  const [removing, setRemoving] = useState(false);
-  const [failed, setFailed] = useState(false);
   const subject = subjects.find(item => item.id === saved.subjectId);
   const code = saved.customCode ?? subject?.code ?? saved.subjectId.toUpperCase();
   const name = saved.customName ?? subject?.name ?? saved.subjectId;
-  const base = `/fag/${encodeURIComponent(saved.subjectId)}`;
-  const to = `${base}?fra=din-side`;
+  const to = `/fag/${encodeURIComponent(saved.subjectId)}?fra=din-side`;
   const { subjectProgress, isLoading, errorMessage } = useSubjectProgress(canOpen ? saved.subjectId : undefined);
-
-  async function remove() {
-    if (removing) return;
-    setRemoving(true);
-    setFailed(false);
-    if (!(await removeSubject(saved.subjectId))) { setFailed(true); setRemoving(false); }
-  }
 
   return <article className="personal-subject-card">
     <SubjectCard id={saved.subjectId} code={code} name={name} color={subject?.color} icon={subject?.icon}
@@ -94,16 +91,9 @@ function PersonalSubjectCard({ saved, canOpen, unavailable }: { saved: SemesterS
       footer={canOpen ? <div className="personal-subject-progress">
         {errorMessage && <span>Kunne ikke hente fremdriften</span>}
         {!isLoading && !errorMessage && <>
-          <span>Fremdrift <strong>{subjectProgress.progress} %</strong></span>
           <progress max={100} value={subjectProgress.progress} aria-label={`Fremdrift i ${code}`} />
+          <span aria-hidden="true">{subjectProgress.progress} %</span>
         </>}
       </div> : undefined} />
-    <details className="personal-subject-menu">
-      <summary aria-label={`Handlinger for ${code}`}><MoreHorizontal size={20} aria-hidden="true" /></summary>
-      <div>
-        <button type="button" disabled={removing} onClick={() => void remove()}>Fjern fag</button>
-        {failed && <p role="alert">Kunne ikke fjerne faget. Prøv igjen.</p>}
-      </div>
-    </details>
   </article>;
 }

@@ -195,7 +195,7 @@ html[data-theme="dark"] .folder-card-wrapper .folder-card {
   border-color: var(--app-border);
 }
 
-[data-theme="dark"] :is(.folder-card:hover, .folder-card-menu button:hover) {
+[data-theme="dark"] .folder-card-menu button:hover {
   background: var(--app-surface-hover);
   border-color: var(--app-control-border);
   color: var(--app-text);

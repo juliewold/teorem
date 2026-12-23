@@ -78,8 +78,10 @@ function SubjectPicker({ edit, initial, allowed }: { edit: boolean; initial: str
   return <main className="page-container subject-picker">
     <header>
       {!edit && <p className="page-label">Velkommen til Teorem!</p>}
-      <h1>{edit ? "Legg til fag" : "Hvilke fag tar du?"}</h1>
-      <p className="page-description">Velg fagene du ønsker å jobbe med. Du kan alltid legge til eller fjerne fag senere.</p>
+      <h1>{edit ? "Endre fag" : "Hvilke fag tar du?"}</h1>
+      <p className="page-description">{edit
+        ? "Velg fagene du vil ha på Min side. Fremdrift og notater beholdes når du fjerner et fag."
+        : "Velg fagene du ønsker å jobbe med. Du kan alltid legge til eller fjerne fag senere."}</p>
     </header>
     <label htmlFor="picker-subject-search">Søk etter fag</label>
     <input id="picker-subject-search" className="subject-search-input" type="search"
