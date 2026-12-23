@@ -1,0 +1,518 @@
+/* Oppgavetypene i lagrede eksamenssett. Rammen rundt (topplinje, navigasjon, kort) ligger i examSimulation.css.
+   Kodevinduet er mørkt i begge temaer, som i forelesningene. */
+.exam-set {
+  --exam-code-bg: hsl(220 13% 18%);
+  --exam-code-line: hsl(220 13% 28%);
+  --exam-code-fg: hsl(220 14% 78%);
+  --exam-code-weak: hsl(220 10% 62%);
+  --exam-code-string: hsl(95 38% 62%);
+  --exam-code-number: hsl(29 54% 65%);
+  --exam-code-function: hsl(207 82% 70%);
+  --exam-code-keyword: hsl(286 60% 74%);
+  --exam-code-wrong: hsl(355 75% 74%);
+  --exam-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --exam-right: var(--attempt-right, var(--app-success-text));
+  --exam-wrong: var(--attempt-wrong, var(--app-danger-text));
+}
+.exam-set p,
+.exam-list {
+  max-width: 68ch;
+  margin: 0 0 var(--space-12);
+  font-size: var(--text-16);
+  line-height: 1.65;
+}
+.exam-set .attempt-muted {
+  font-size: var(--text-14);
+}
+.exam-list {
+  padding-left: 1.4em;
+}
+.exam-list li + li {
+  margin-top: var(--space-4);
+}
+.exam-set code {
+  font-family: var(--exam-mono);
+  font-size: 0.92em;
+}
+.exam-set :is(p, li, dt, dd, td, legend, figcaption, label) > code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.exam-set a {
+  color: var(--app-accent);
+  font-weight: 600;
+}
+:root[data-theme="dark"] .exam-set a {
+  color: var(--app-accent-light);
+}
+.exam-set .exam-points {
+  margin-top: 0;
+}
+.exam-set h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-18);
+}
+
+/* ---------- Kode ---------- */
+.exam-window {
+  margin: var(--space-6) 0 var(--space-16);
+  min-width: 0;
+}
+.exam-window > figcaption {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-14);
+  color: var(--app-muted);
+}
+.exam-code {
+  border-radius: var(--radius-10);
+  background: var(--exam-code-bg);
+  color: var(--exam-code-fg);
+  overflow: auto;
+}
+.exam-code:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+.exam-code pre {
+  margin: 0;
+  padding: var(--space-12) 0;
+  background: none;
+  color: inherit;
+}
+.exam-code :is(pre, code) {
+  font-family: var(--exam-mono);
+  font-size: var(--text-14);
+  line-height: 1.7;
+}
+.exam-code pre code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font-size: inherit;
+  white-space: pre;
+}
+.exam-code-line {
+  display: flex;
+  min-height: 1.7em;
+  padding-right: var(--space-16);
+}
+.exam-code-number {
+  flex: 0 0 44px;
+  padding-right: var(--space-14);
+  box-sizing: border-box;
+  color: var(--exam-code-weak);
+  text-align: right;
+  user-select: none;
+}
+.exam-code .string { color: var(--exam-code-string); }
+.exam-code :is(.number, .boolean) { color: var(--exam-code-number); }
+.exam-code :is(.builtin, .function) { color: var(--exam-code-function); }
+.exam-code .keyword { color: var(--exam-code-keyword); }
+.exam-code .comment { color: var(--exam-code-weak); font-style: italic; }
+.exam-code pre.exam-output {
+  padding: var(--space-12) var(--space-16);
+  white-space: pre;
+}
+
+/* Kodefeltet: tekstfeltet ligger gjennomsiktig over den fargelagte koden og deler skrift og mål med den. */
+.exam-editor-scroll {
+  max-height: 70vh;
+  border: 1px solid var(--app-border);
+}
+.exam-editor-scroll:focus-within {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 1px;
+}
+.exam-editor-area {
+  display: grid;
+  width: max-content;
+  min-width: 100%;
+  min-height: 320px;
+}
+.exam-editor-area > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.exam-editor-area textarea {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: var(--space-12) var(--space-16) var(--space-12) 44px;
+  box-sizing: border-box;
+  border: 0;
+  outline: 0;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: transparent;
+  caret-color: var(--exam-code-fg);
+  font-family: var(--exam-mono);
+  font-size: var(--text-14);
+  line-height: 1.7;
+  letter-spacing: normal;
+  tab-size: 4;
+  white-space: pre;
+}
+.exam-editor-area textarea::selection {
+  background: color-mix(in srgb, var(--exam-code-function) 35%, transparent);
+}
+.exam-set .exam-editor-hint {
+  margin: var(--space-8) 0 0;
+}
+
+/* ---------- Felt i koden ---------- */
+.exam-gap {
+  max-width: 100%;
+  min-height: 28px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--exam-code-weak);
+  border-radius: var(--radius-6);
+  background: var(--exam-code-line);
+  color: var(--exam-code-fg);
+  font-family: var(--exam-mono);
+  font-size: var(--text-14);
+}
+.exam-gap:focus-visible,
+.exam-slot:focus-visible {
+  outline: 2px solid var(--exam-code-function);
+  outline-offset: 1px;
+}
+.exam-slot {
+  min-height: 34px;
+  padding: var(--space-4) var(--space-10);
+  border: 1px solid var(--app-control-border);
+  border-radius: var(--radius-8);
+  background: var(--app-surface);
+  color: var(--app-text);
+  font: inherit;
+  font-size: var(--text-14);
+  text-align: left;
+  cursor: grab;
+}
+.exam-slot.is-empty {
+  min-width: 160px;
+  border-style: dashed;
+  color: var(--app-muted);
+  cursor: pointer;
+}
+.exam-slot.is-selected {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 1px var(--app-accent);
+}
+.exam-code .exam-slot {
+  min-height: 28px;
+  margin: var(--space-2) 0;
+  padding: 0 var(--space-8);
+  border-color: var(--exam-code-weak);
+  background: var(--exam-code-line);
+  color: var(--exam-code-fg);
+}
+.exam-code .exam-slot.is-empty {
+  background: none;
+  color: var(--exam-code-weak);
+}
+.exam-code .exam-slot.is-selected {
+  border-color: var(--exam-code-function);
+}
+.exam-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-14);
+}
+.exam-order {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-12);
+  padding-left: 2em;
+}
+.exam-order .exam-slot {
+  width: 100%;
+}
+
+/* ---------- Tabeller ---------- */
+.exam-scroll {
+  max-width: 100%;
+  margin: var(--space-6) 0 var(--space-16);
+  overflow-x: auto;
+}
+.exam-set table {
+  border-collapse: collapse;
+  font-size: var(--text-14);
+}
+.exam-match :is(th, td) {
+  padding: var(--space-4) var(--space-8);
+  border-bottom: 1px solid var(--app-border);
+  text-align: center;
+}
+.exam-match th {
+  font-weight: 400;
+}
+.exam-match tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  padding-left: 0;
+  background: var(--app-surface);
+  text-align: left;
+}
+.exam-match td label {
+  display: grid;
+  place-items: center;
+  min-width: 36px;
+  min-height: 36px;
+  cursor: pointer;
+}
+.exam-match input,
+.exam-option input,
+.exam-criteria input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--app-accent);
+}
+.exam-match td svg {
+  color: var(--exam-right);
+  vertical-align: middle;
+}
+.exam-match td svg.is-wrong {
+  color: var(--exam-wrong);
+}
+.exam-table :is(th, td) {
+  padding: var(--space-6) var(--space-14) var(--space-6) 0;
+  border-bottom: 1px solid var(--app-border);
+  text-align: left;
+  vertical-align: top;
+}
+.exam-table th {
+  color: var(--app-muted);
+  font-weight: 600;
+}
+.exam-table table {
+  min-width: min(100%, 420px);
+}
+.exam-scroll > figcaption,
+.exam-plot > figcaption {
+  margin-top: var(--space-8);
+  font-size: var(--text-14);
+  color: var(--app-muted);
+}
+.exam-grid td {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 var(--space-6);
+  border: 1px solid var(--app-control-border);
+  font-family: var(--exam-mono);
+  text-align: center;
+}
+.exam-grid td.is-marked {
+  background: var(--app-soft);
+  box-shadow: inset 0 0 0 2px var(--app-accent);
+  font-weight: 700;
+}
+.exam-grid th {
+  padding: var(--space-2) var(--space-6);
+  color: var(--app-muted);
+  font-size: var(--text-12);
+  font-weight: 400;
+}
+.exam-grid :is(thead, tfoot) td {
+  border: 0;
+}
+
+/* ---------- Flervalg ---------- */
+.exam-choice {
+  margin-bottom: var(--space-24);
+}
+.exam-choice .exam-window {
+  margin-bottom: var(--space-4);
+}
+.exam-option {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  min-width: 0;
+}
+.exam-review-option {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+/* ---------- Felles opplysninger og hjelpemidler ---------- */
+.exam-shared,
+.exam-aids > details {
+  min-width: 0;
+}
+.exam-shared summary,
+.exam-aids summary {
+  padding: var(--space-8) 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.attempt-pdf-pane > .exam-shared {
+  position: sticky;
+  top: calc(var(--app-topbar-height, 77px) + var(--attempt-bar-height, 0px));
+  max-height: calc(100vh - var(--app-topbar-height, 77px) - var(--attempt-bar-height, 0px) - var(--space-16));
+  overflow-y: auto;
+}
+.attempt-review-block .exam-shared {
+  margin-bottom: var(--space-12);
+}
+.exam-aids > details + details {
+  border-top: 1px solid var(--app-border);
+}
+
+/* ---------- Graf ---------- */
+.exam-plot {
+  margin: var(--space-6) 0 var(--space-16);
+}
+.exam-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.exam-plot text {
+  fill: var(--app-muted);
+  font-size: var(--text-13);
+}
+.exam-plot-grid {
+  stroke: var(--app-border);
+}
+.exam-plot-line {
+  fill: none;
+  stroke: var(--app-accent-bright);
+  stroke-width: 2.5;
+}
+.exam-plot-line.is-1 {
+  stroke: var(--app-muted);
+  stroke-dasharray: 7 5;
+}
+.exam-plot-mark {
+  fill: var(--app-surface);
+  stroke: var(--app-accent-bright);
+  stroke-width: 2.5;
+}
+.exam-plot > figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+}
+.exam-plot-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+.exam-plot-key svg {
+  width: 28px;
+}
+
+/* ---------- Resultat og løsning ---------- */
+.exam-reviewed {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  color: var(--exam-right);
+}
+.exam-reviewed.is-wrong {
+  color: var(--exam-wrong);
+}
+.exam-reviewed em {
+  color: var(--app-muted);
+  font-style: normal;
+}
+.exam-reviewed-right {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--exam-right);
+}
+.exam-code :is(.exam-reviewed, .exam-reviewed-right) {
+  color: var(--exam-code-string);
+}
+.exam-code .exam-reviewed.is-wrong {
+  color: var(--exam-code-wrong);
+}
+.exam-code .exam-reviewed em {
+  color: var(--exam-code-weak);
+}
+.attempt-review-list button.tone-partial {
+  border-color: var(--attempt-warn);
+  color: var(--attempt-warn);
+  font-weight: 700;
+}
+.exam-criteria {
+  display: grid;
+}
+.exam-criteria label {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-12);
+  align-items: start;
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--app-border);
+  line-height: 1.5;
+  cursor: pointer;
+}
+.exam-set .exam-criteria-sum {
+  margin-top: var(--space-12);
+  font-weight: 700;
+}
+.exam-solution h4 {
+  margin: var(--space-32) 0 var(--space-8);
+  font-size: var(--text-18);
+}
+.exam-solution h3 + h4 {
+  margin-top: var(--space-12);
+}
+.exam-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: exam-step;
+}
+.exam-steps > li {
+  counter-increment: exam-step;
+}
+.exam-steps > li + li {
+  margin-top: var(--space-24);
+}
+.exam-steps h5 {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-16);
+}
+.exam-steps h5::before {
+  content: counter(exam-step) ". ";
+  color: var(--app-muted);
+}
+.exam-mistakes {
+  margin: 0;
+}
+.exam-mistakes > div {
+  max-width: 68ch;
+  padding: var(--space-10) 0;
+  border-bottom: 1px solid var(--app-border);
+  line-height: 1.6;
+}
+.exam-mistakes dt {
+  font-weight: 700;
+}
+.exam-mistakes dd {
+  margin: var(--space-2) 0 0;
+}
+@media (max-width: 600px) {
+  /* Under 16 px zoomer iPhone inn når et felt får fokus. */
+  .exam-gap,
+  .exam-editor-area :is(textarea, pre) {
+    font-size: var(--text-16);
+  }
+  .exam-code-number {
+    flex-basis: 34px;
+    padding-right: var(--space-10);
+  }
+  .exam-editor-area textarea {
+    padding-left: 34px;
+  }
+  .attempt-pdf-pane > .exam-shared {
+    position: static;
+    max-height: none;
+  }
+}

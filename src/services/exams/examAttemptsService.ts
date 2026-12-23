@@ -1,5 +1,5 @@
 import { supabase } from "../../lib/supabase";
-import type { SelfAssessment } from "../../components/exams/examSimulation/examAttemptModel";
+import type { AnswerKind, SelfAssessment } from "../../components/exams/examSimulation/examAttemptModel";
 
 // Eksamensforsøk. Alle endringer går gjennom databasefunksjoner som bruker serverens klokke.
 // Klienten sender bare svar og oppgavenøkler, aldri tidsfrister eller resultater.
@@ -10,7 +10,7 @@ export type AttemptTask = {
   key: string;
   label: string;
   order: number;
-  kind: "choice" | "text";
+  kind: AnswerKind;
   // Riktig svar vises først når forsøket er avsluttet.
   correctChoice: string | null;
   choiceKey: string | null;
@@ -18,6 +18,11 @@ export type AttemptTask = {
   marked: boolean;
   isCorrect: boolean | null;
   selfAssessment: SelfAssessment;
+  /** Oppgaven feltet hører til, og poeng. Bare i lagrede eksamenssett. */
+  group: string | null;
+  points: number | null;
+  awarded: number | null;
+  criteriaMet: number[] | null;
 };
 
 export type ExamAttempt = {
@@ -49,6 +54,10 @@ export type AttemptSummary = {
   correctCount: number;
   answeredCount: number;
   assessedCount: number;
+  /** Poeng finnes bare i lagrede eksamenssett. */
+  maxPoints: number | null;
+  awardedPoints: number;
+  codeCount: number;
 };
 
 export type AnswerState = {
@@ -137,6 +146,8 @@ export type SimulatableExam = {
   examRef: string;
   title: string;
   durationMinutes: number;
+  /** Bare for lagrede eksamenssett: opplysningene til raden i oversikten. */
+  stored?: { year: number; session: string | null; origin: "university" | "teorem" };
 };
 
 // Eksamener som kan simuleres: PDF-eksamener med registrert varighet, og Eksamensbanken-sett med verifisert varighet.
@@ -150,7 +161,7 @@ export async function listSimulatableExams(subjectId: string): Promise<Simulatab
       .order("year", { ascending: false }),
     supabase
       .from("exam_sets")
-      .select("ref, title, duration_minutes")
+      .select("ref, title, duration_minutes, year, session, origin")
       .eq("subject_id", subjectId)
       .order("ref", { ascending: false }),
   ]);
@@ -159,7 +170,10 @@ export async function listSimulatableExams(subjectId: string): Promise<Simulatab
   if (setsResult.error) throw new Error(setsResult.error.message);
 
   type ExamRow = { id: string; title: string | null; semester: string | null; year: number | null; duration_minutes: number };
-  type SetRow = { ref: string; title: string; duration_minutes: number };
+  type SetRow = {
+    ref: string; title: string; duration_minutes: number;
+    year: number | null; session: string | null; origin: "university" | "teorem" | null;
+  };
 
   const pdfExams: SimulatableExam[] = ((examsResult.data ?? []) as ExamRow[]).map((exam) => ({
     examRef: `db:${exam.id}`,
@@ -171,6 +185,7 @@ export async function listSimulatableExams(subjectId: string): Promise<Simulatab
     examRef: set.ref,
     title: set.title,
     durationMinutes: set.duration_minutes,
+    ...(set.year !== null && set.origin !== null && { stored: { year: set.year, session: set.session, origin: set.origin } }),
   }));
 
   return [...bankSets, ...pdfExams];

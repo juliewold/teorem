@@ -212,6 +212,10 @@
   border-color: var(--attempt-warn);
   color: var(--attempt-text);
 }
+.attempt-tile.is-started:not(.is-current) {
+  border-color: var(--attempt-right);
+  color: var(--attempt-text);
+}
 .attempt-tile-icon {
   color: var(--attempt-right);
 }
