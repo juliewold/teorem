@@ -167,6 +167,10 @@
   gap: var(--space-10);
 }
 
+.result-review-actions > .ui-button {
+  white-space: nowrap;
+}
+
 .result-review-actions > span {
   margin-right: var(--space-4);
 

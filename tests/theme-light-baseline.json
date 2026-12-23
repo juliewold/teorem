@@ -13,7 +13,7 @@
   "src/components/notes/FolderCard/FolderCard.css": "29681872643f40a051cd8143c800c2e8995559a07c40e8894f7a23834cf9ab72",
   "src/components/notes/FolderNoteCard/FolderNoteCard.css": "906d4ec3639f1a04c1efa05d97a94c739934a8fff8333b0f5d995e0e0025c459",
   "src/components/notes/NoteMenu/NoteMenu.css": "5f160648ede4d3643fbd9bd1ff68a02dc4434c6b82f437bbf827f2dea6eeff98",
-  "src/components/progress/ResourceProgress/ResourceProgress.css": "663903a7d098a9319ec18128ed6fc639b18e84a71023e8a32f3df747e4814ca4",
+  "src/components/progress/ResourceProgress/ResourceProgress.css": "ee78d2694a985771db96c9fbfb96989a8a152d377a75604ce4b329bad7eb8ee1",
   "src/components/search/GlobalSearch/GlobalSearch.css": "1fdc59c2c7fc95f388f5a93bc0431902c623892aec6fe3df24afc755e07cae0c",
   "src/components/subjects/SubjectFeatureCard/SubjectFeatureCard.css": "a885b8fa4c950d5f5db72969857b7709d94e121167f186f63a05ec58622e4043",
   "src/pages/CalendarPage/CalendarPage.css": "47e726a86417c4f09dc76cd6fbb945c0aa55dc8f1bfc165cf862f1ff31bd70a1",
@@ -43,7 +43,7 @@
   "src/pages/study/BookProgressPage/BookProgressPage.css": "9ad741f3b0134ffe5c550cb52525ad155dedb1051381340476c3d9402ba2a1c4",
   "src/pages/study/PracticePage/PracticePage.css": "5d6798152d60c99f16df6b7f50ace65f13387ef764d435d134ff1fa6a229cabb",
   "src/pages/study/PracticePage/styles/PracticeProgress.css": "371b25f3c81adfe097efd927c847a29a1ecc0df7f0b570b17a4ae5cb573671df",
-  "src/pages/study/PracticePage/styles/PracticeResult.css": "8afb455482f6ec8bbba0754c4da11c57b180bb46966325fb1a280fd457ab1bc5",
+  "src/pages/study/PracticePage/styles/PracticeResult.css": "7327d4656d686be26126af290321b729b4993024d5be40a1748ef4379a4e8b88",
   "src/pages/study/PracticePage/styles/PracticeSession.css": "543c3d924dffec60dd18e65a65d347487001e92f1623f62f6ae964df82afd7a8",
   "src/pages/study/PracticePage/styles/PracticeSetup.css": "d02e0e5e7b7a9ed9a1f372f64c470066cb9118a866c2f931bd37e71a9881e401",
   "src/pages/study/StudyPlanPage/StudyPlanPage.css": "765723e625c6f3f6a0e3a116cb39cfa5f0beeab0f71475ffb25630e002a35fda",
@@ -52,5 +52,5 @@
   "src/pages/subjects/SubjectPage/SubjectPage.css": "8f18e04ff5d082fa50eaf2db879352943915de50038f76d19213dac28dd90eea",
   "src/pages/subjects/YearsPage/YearsPage.css": "690cb6881c7190f709f3e78f78305e072df470297cc0c2fda2cc8c0b00bb731c",
   "src/pages/videos/AllVideosPage/AllVideosPage.css": "63f7855c29916ab17db764f4791585cf2bd15cac6d863e0154072f892f572ada",
-  "src/pages/videos/VideosPage/VideosPage.css": "59a4d8c7ad680647d06d3e853c84de4c04da550f75cdf31468bbfae50f5f607e"
+  "src/pages/videos/VideosPage/VideosPage.css": "86cf2ef75d86e3a5afb64a7766e026bb3a5df868c650b35597bb91733670cbf2"
 }

@@ -47,17 +47,14 @@
   border: 1px solid color-mix(in srgb, var(--tile-text, var(--app-accent-bright)) 35%, transparent);
   border-radius: var(--radius-16);
   background: color-mix(in srgb, var(--tile-text, var(--app-accent-bright)) 12%, var(--app-surface));
-  box-shadow: var(--app-shadow-raised);
   color: var(--app-text);
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: border-color 0.15s ease;
 }
 
-/* Same lift as the subject cards. */
+/* The border takes the colour of the tile. */
 .topic-tile:hover {
   border-color: var(--tile-text, var(--app-accent-bright));
 }
@@ -131,6 +128,7 @@
 }
 
 .video-card .resource-progress {
+  border: 0;
   padding: 0 var(--space-16) var(--space-16);
 }
 

@@ -276,7 +276,7 @@ export const VideosPage = () => {
                       ) : (
                         <div className="video-consent">
                           <p>Videoen vises her når du har godtatt YouTube-videoer.</p>
-                          <Button size="small"
+                          <Button variant="quiet" size="small"
                             onClick={() => decideYoutube("granted")}
                           >
                             Godta og vis videoene

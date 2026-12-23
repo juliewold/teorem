@@ -56,7 +56,7 @@ export const ResourceProgress = ({
 
   if (status === "loading") {
     return (
-      <section className={`resource-progress resource-progress--${variant}`}>
+      <section className={`${variant === "default" ? "ui-panel " : ""}resource-progress resource-progress--${variant}`}>
         <LoadingPlaceholder label="Laster fremdrift..." />
       </section>
     );
@@ -64,7 +64,7 @@ export const ResourceProgress = ({
 
   if (status === "error") {
     return (
-      <section className={`resource-progress resource-progress--${variant}`}>
+      <section className={`${variant === "default" ? "ui-panel " : ""}resource-progress resource-progress--${variant}`}>
         <ProgressLoadError onRetry={reload} />
       </section>
     );
@@ -73,7 +73,7 @@ export const ResourceProgress = ({
   const isFloating = variant !== "default";
 
   return (
-    <section className={`resource-progress resource-progress--${variant}`}>
+    <section className={`${variant === "default" ? "ui-panel " : ""}resource-progress resource-progress--${variant}`}>
       <label className="resource-completed">
         <input
           type="checkbox"
