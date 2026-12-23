@@ -1,11 +1,8 @@
 import "./HomePage.css";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import { bfsFrames } from "../../../components/animations/bfs";
-import { BfsView } from "../../../components/animations/BfsView";
+import { ArrowRight, GraduationCap, Layers, NotebookPen, Presentation } from "lucide-react";
 import { SubjectCard } from "../../../components/subjects/SubjectCard/SubjectCard";
-import { Button } from "../../../components/ui/Button/Button";
 import { buttonClass } from "../../../components/ui/Button/buttonClass";
 import { homeDescription } from "../../../seo/pages";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
@@ -21,29 +18,14 @@ const candidates = [...subjects].sort((first, second) =>
   || FEATURED.indexOf(first.id) - FEATURED.indexOf(second.id));
 
 const FEATURES = [
-  ["Undervisning", "Figurer og eksempler du kan følge steg for steg."],
-  ["Flashcards", "Repeter begreper, formler og metoder."],
-  ["Notater", "Det viktigste i pensum, samlet og oversiktlig."],
-  ["Eksamensforberedelser", "Tidligere eksamener og oppgaver med løsningsforslag."],
-];
+  [Presentation, "Undervisning", "Figurer og eksempler du kan følge steg for steg."],
+  [Layers, "Flashcards", "Repeter begreper, formler og metoder."],
+  [NotebookPen, "Notater", "Det viktigste i pensum, samlet og oversiktlig."],
+  [GraduationCap, "Eksamensforberedelser", "Tidligere eksamener og oppgaver med løsningsforslag."],
+] as const;
 
-function HeroExample() {
-  // Starts where the first neighbour is found, so the picture shows what the search does.
-  const [step, setStep] = useState(3);
-  const isLast = step === bfsFrames.length - 1;
-  return <section className="ui-panel home-example" aria-labelledby="home-example-title">
-    <header>
-      <h2 id="home-example-title">Bredde-først-søk</h2>
-      <span>TDT4120</span>
-    </header>
-    <BfsView step={step} />
-    <div className="home-example-steps">
-      <Button variant="quiet" size="small" disabled={step === 0} onClick={() => setStep(step - 1)}>Forrige</Button>
-      <span>Steg {step + 1} av {bfsFrames.length}</span>
-      <Button variant="quiet" size="small" onClick={() => setStep(isLast ? 0 : step + 1)}>{isLast ? "Start på nytt" : "Neste"}</Button>
-    </div>
-  </section>;
-}
+// The simulation uses the lecture code and its styles, so it loads on its own. If it fails, the rest of the page stays.
+const HomeSimulation = lazy<ComponentType>(() => import("./HomeSimulation").catch(() => ({ default: () => null })));
 
 function FeaturedSubjects() {
   const [published, setPublished] = useState<typeof candidates>();
@@ -77,7 +59,10 @@ export function HomePage() {
           <p>{homeDescription}</p>
           <Link className={buttonClass()} to="/fag">Utforsk fag</Link>
         </div>
-        <HeroExample />
+        <figure className="home-notes">
+          <img src={noteOne} width={2380} height={3368} alt="Originalt håndskrevet fagnotat med utregninger og figurer" />
+          <img src={noteTwo} width={794} height={1123} alt="En annen side med håndskrevne fagnotater" />
+        </figure>
       </section>
 
       <FeaturedSubjects />
@@ -86,15 +71,19 @@ export function HomePage() {
         <div>
           <h2>Forståelse fremfor pugging</h2>
           <p>Teorem deler vanskelige temaer i små steg, slik at du skjønner hvorfor noe stemmer.</p>
-          <dl>
-            {FEATURES.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
-          </dl>
         </div>
-        <figure className="home-notes">
-          <img src={noteOne} width={2380} height={3368} loading="lazy" alt="Originalt håndskrevet fagnotat med utregninger og figurer" />
-          <img src={noteTwo} width={794} height={1123} loading="lazy" alt="En annen side med håndskrevne fagnotater" />
-        </figure>
+        <ul>
+          {FEATURES.map(([Icon, title, text]) => <li key={title}>
+            <Icon size={22} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>)}
+        </ul>
       </section>
+
+      <Suspense fallback={<div className="home-section home-simulation-loading" aria-hidden="true" />}>
+        <HomeSimulation />
+      </Suspense>
 
       <section className="home-section home-final">
         <h2>Klar for å forstå pensum?</h2>

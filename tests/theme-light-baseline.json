@@ -33,7 +33,7 @@
   "src/pages/exams/ExamOverviewPage/ExamOverviewPage.css": "3279aacfd0c30c92cf396e515ff9f402473e51b3ad11823f41bb855c99f7a9a9",
   "src/pages/exams/ExamViewerPage/ExamViewerPage.css": "c55ca3478a8eed081315f59f88dd73c730404c533e36aba860fdc38fa59f0601",
   "src/pages/flashcards/AllFlashcardsPage/AllFlashcardsPage.css": "dbb27a9af95e32d9a1b74642fdddfea9107a2cf5dedbf569ff67a7e0737a0f7e",
-  "src/pages/home/HomePage/HomePage.css": "05822bcde3618f058df1fdc77d31cea70e9039ea6540ae9388f9087b37674501",
+  "src/pages/home/HomePage/HomePage.css": "1484fe59422cc995f2decc49f5348f7f03b783289f64df25db04eb5daca84479",
   "src/pages/notes/NotePage/NotePage.css": "5fe86480f19a45f340d29d6c51b174babdf7b0c0af8d296e418728656d376aa7",
   "src/pages/notes/NotesPage/NotesPage.css": "1898dc9a862b17484fb15a4e1f38a175f2622b8470239b83121520610e49369d",
   "src/pages/pdfs/PdfViewerPage/PdfViewerPage.css": "c2aa95b5b9e33ee0ca322e0e29ab9368668f23d7d5c1d1c54b85e837253ae5ed",
