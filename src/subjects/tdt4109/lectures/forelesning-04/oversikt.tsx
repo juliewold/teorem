@@ -30,7 +30,7 @@ export function OversiktF4() {
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
           <p><KunnskapsTag type="maa" /> <code>while</code>, <code>for</code>, <code>range</code>, å samle opp et svar, <code>break</code> og nøstede løkker. Du må også kunne følge en løkke for hånd.</p>
           <p><KunnskapsTag type="slaa" /> Kortformene <code>**=</code> og <code>%=</code>, og <code>continue</code>.</p>
-          <p><KunnskapsTag type="utenfor" /> Avrundingsfeil i desimaltall. Du trenger bare å vite at <code>!=</code> er et dårlig valg når tallet har desimaler.</p>
+          <p><KunnskapsTag type="grunn" /> Avrundingsfeil i desimaltall kommer ikke på eksamen. Du trenger bare å vite at <code>!=</code> er et dårlig valg når tallet har desimaler.</p>
           <p>Å endre selve listen mens du går gjennom den, kommer i forelesning 6.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">

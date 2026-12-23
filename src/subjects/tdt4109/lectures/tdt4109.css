@@ -198,6 +198,8 @@
 .fl-root .itgk-kalltre line { stroke: var(--muted); }
 .fl-root .itgk-kalltre text { fill: var(--fg); font: 0.82rem var(--itgk-mono); text-anchor: middle; dominant-baseline: central; }
 .fl-root .itgk-kalltre .is-svar { fill: var(--itgk-tall); font-weight: 650; }
+.fl-root .itgk-flyt :is(polyline, rect, polygon) { fill: none; stroke: var(--muted); }
+.fl-root .itgk-flyt circle { fill: var(--accent); }
 .fl-root .itgk-kalltre figcaption { margin-top: 8px; color: var(--muted); font-size: 0.85rem; }
 .fl-root .itgk-foresporsel .itgk-pil code { overflow-wrap: anywhere; }
 .fl-root .itgk-foresporsel > div { grid-template-columns: 8rem minmax(13rem, 1fr) 8rem; }
@@ -262,7 +264,7 @@
   .fl-root .itgk-niva .itgk-niva { padding-left: 8px; }
   .fl-root .itgk-niva .itgk-verdi { white-space: normal; }
   .fl-root :is(.itgk-jsonvei, .itgk-foresporsel) > div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .fl-root .itgk-kalltre svg { max-width: none; }
+  .fl-root .itgk-kalltre:not(.itgk-flyt) svg { max-width: none; }
   .fl-root .itgk-rutenett :is(th,td) { min-width: 2rem; padding: 5px 6px; }
   .fl-root .itgk-kryss legend { float: none; width: auto; padding: 0 0 4px; }
 }

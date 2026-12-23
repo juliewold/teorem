@@ -10,18 +10,18 @@ const SFF = `def sff(a, b):
 const FORKORT = `def forkort(teller, nevner):
     felles = sff(teller, nevner)
     return teller // felles, nevner // felles`;
-const TIMER = `def startede_timer(minutter):
-    """Antall påbegynte timer."""
-    timer = minutter // 60
-    if minutter % 60 > 0:
-        timer += 1
-    return timer`;
-const PRIS = `def pris(minutter):
-    """Pris i kroner. Første time er gratis, og maks er 200."""
-    timer = startede_timer(minutter)
-    if timer <= 1:
-        return 0
-    return min((timer - 1) * 30, 200)`;
+const KILO = `def startede_kilo(gram):
+    """Gir antall påbegynte kilo."""
+    kilo = gram // 1000
+    if gram % 1000 > 0:
+        kilo += 1
+    return kilo`;
+const PRIS = `def pris(gram):
+    """Gir prisen i kroner for én pakke."""
+    kilo = startede_kilo(gram)
+    if kilo <= 5:
+        return 60
+    return min(60 + (kilo - 5) * 12, 150)`;
 
 export const PROGRAM = {
   // 5.1
@@ -291,38 +291,38 @@ def legg_sammen(a, b, c, d):
 print(legg_sammen(1, 2, 1, 6))`,
 
   // 5.7
-  altIEtt: `minutter = 45
-timer = minutter // 60
-if minutter % 60 > 0:
-    timer += 1
-if timer <= 1:
-    kr = 0
+  altIEtt: `gram = 3200
+kilo = gram // 1000
+if gram % 1000 > 0:
+    kilo += 1
+if kilo <= 5:
+    kr = 60
 else:
-    kr = min((timer - 1) * 30, 200)
-print("EL 123:", kr, "kr")
+    kr = min(60 + (kilo - 5) * 12, 150)
+print("Ida:", kr, "kr")
 
-minutter = 125
-timer = minutter // 60
-if minutter % 60 > 0:
-    timer += 1
-if timer <= 1:
-    kr = 0
+gram = 7400
+kilo = gram // 1000
+if gram % 1000 > 0:
+    kilo += 1
+if kilo <= 5:
+    kr = 60
 else:
-    kr = min((timer - 1) * 30, 200)
-print("EL 456:", kr, "kr")`,
-  timer: TIMER,
+    kr = min(60 + (kilo - 5) * 12, 150)
+print("Omar:", kr, "kr")`,
+  kilo: KILO,
   pris: PRIS,
-  ferdig: `${TIMER}
+  ferdig: `${KILO}
 
 ${PRIS}
 
-def kvittering(skilt, minutter):
-    """Skriver ut én linje for én bil."""
-    print(f"{skilt}: {pris(minutter)} kr")
+def kvittering(navn, gram):
+    """Skriver ut én linje for én pakke."""
+    print(f"{navn}: {pris(gram)} kr")
 
-kvittering("EL 123", 45)
-kvittering("EL 456", 125)
-kvittering("EL 789", 900)`,
+kvittering("Ida", 3200)
+kvittering("Omar", 7400)
+kvittering("Liv", 30000)`,
   rektangel: `def areal(b, h):
     return b * h
 
@@ -335,14 +335,14 @@ def kostnad(b, h, literpris):
 print(kostnad(4, 3, 150))`,
 
   // 5.8
-  prisRiktig: `${TIMER}
+  prisRiktig: `${KILO}
 
 ${PRIS}`,
-  prisFeil: `def pris(minutter):
-    timer = minutter // 60 + 1
-    if timer <= 1:
-        return 0
-    return min((timer - 1) * 30, 200)`,
+  prisFeil: `def pris(gram):
+    kilo = gram // 1000 + 1
+    if kilo <= 5:
+        return 60
+    return min(60 + (kilo - 5) * 12, 150)`,
   feilsok: `def snitt(tall):
     total = 0
     for t in tall:
@@ -421,7 +421,7 @@ def dyre_timer(priser):
 /** Kall med riktig svar. Kjøres i tabellen «Skal gi» og «Gir». */
 export const TESTER = {
   lange: [["tell_lange(['buss', 'sykkel', 'trikk'])", "2"], ["tell_lange(['sykkel', 'buss'])", "1"], ["tell_lange(['buss', 'bil'])", "0"]],
-  pris: [["pris(0)", "0"], ["pris(60)", "0"], ["pris(61)", "30"], ["pris(125)", "60"], ["pris(900)", "200"]],
+  pris: [["pris(1)", "60"], ["pris(5000)", "60"], ["pris(5001)", "72"], ["pris(7400)", "96"], ["pris(30000)", "150"]],
   lengst: [["lengst(['bil', 'trikk', 'buss'])", "'trikk'"], ["lengst(['ape', 'ku'])", "'ape'"], ["lengst([])", "''"]],
   strom: [["dyre_timer([2, 4, 9])", "(5.0, 1)"], ["dyre_timer([3, 3])", "(3.0, 0)"]],
 } as const;

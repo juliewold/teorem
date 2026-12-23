@@ -1,3 +1,4 @@
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
@@ -48,6 +49,19 @@ export function TemaSkriv() {
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov4} />
       </ProvSelv>
+      <LectureFold title="Mer om filer på funksjonsarket" tag="Kan slå opp" ownTag>
+        <Tabell
+          kolonner={["Kode", "Gjør"]}
+          rader={[
+            [<code>fil.writelines(liste)</code>, "skriver alle tekstene i listen, uten å legge til linjeskift"],
+            [<code>open(navn, "r+")</code>, "åpner en fil som finnes, for både lesing og skriving"],
+            [<code>fil.tell()</code>, "sier hvor langt ut i filen du er"],
+            [<code>fil.seek(0)</code>, "går tilbake til starten, så filen kan leses en gang til"],
+            [<code>pickle.dump(data, fil)</code>, "lagrer Python-data i et format bare Python leser. Filen må åpnes med \"wb\""],
+            [<code>pickle.load(fil)</code>, "henter dataene tilbake. Filen må åpnes med \"rb\""],
+          ]}
+        />
+      </LectureFold>
     </div>
   );
 }
