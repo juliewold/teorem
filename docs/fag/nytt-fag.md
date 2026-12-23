@@ -22,7 +22,7 @@ skal ikke kreve endringer i den. Fagets egne figurer og simuleringer ligger i fa
    |---|---|
    | `routes.ts` | `SUBJECT_ID`, `LECTURE_BASE` (`/fag/<id>/forelesninger`) og `SUBJECT_HREF`. |
    | `lectureIndex.ts` | Forelesningene: nummer, tittel og om de er `ready`. |
-   | `forside-oppstart.tsx` | Forsiden og forelesningssidene. Bruker `LectureTopicPage` og `LectureHomeHeader` fra `src/components/lecture/`. |
+   | `forside-oppstart.tsx` | Forsiden, forelesningssidene og pensumoppsummeringen (`forelesninger/pensum`), som fagsiden alltid lenker til. Bruker `LectureTopicPage` og `LectureHomeHeader` fra `src/components/lecture/`. |
    | `lectureApp.tsx` | `export const lectureApp: LectureAppDefinition` med `lectureTitle`, `rootClassName` og `Page`. |
    | `pensum.ts` | `lecturePensum()`, som gir listen over forelesninger på fagsiden. Lastes uten forelesningssidene. |
    | `outline.ts` | `lectureOutline()`, som gir temaene per forelesning. Brukes bare av `npm run outlines`. |
