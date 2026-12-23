@@ -33,7 +33,25 @@ type FolderCardProps = {
   onFolderCreated: (createdFolder: NoteFolder) => void;
   onFolderUpdated: (updatedFolder: NoteFolder) => void;
   onFolderDeleted: (deletedFolderId: string) => void;
+  /** Set for private folders. Without it, the card shows and changes a course folder. */
+  privateStore?: FolderStore;
 };
+
+export type FolderStore = {
+  path: (folderId: string) => string;
+  create: (name: string, parentId: string) => Promise<NoteFolder>;
+  rename: (folderId: string, name: string) => Promise<unknown>;
+  move: (folderId: string, parentId: string | null) => Promise<unknown>;
+  remove: (folderId: string) => Promise<unknown>;
+};
+
+const courseStore = (subjectId: string): FolderStore => ({
+  path: folderId => `/fag/${subjectId}/notater/mappe/${folderId}`,
+  create: (name, parentId) => createNoteFolder(subjectId, name, null, parentId),
+  rename: updateNoteFolder,
+  move: updateNoteFolderParent,
+  remove: deleteNoteFolder,
+});
 
 type FolderModal = "create" | "rename" | "move" | "delete";
 
@@ -46,8 +64,12 @@ export const FolderCard = ({
   onFolderCreated,
   onFolderUpdated,
   onFolderDeleted,
+  privateStore,
 }: FolderCardProps) => {
   const { canEditCourseContent } = useContext(AuthContext);
+  // The private notes page is only for the owner, who can always change them.
+  const canEdit = privateStore !== undefined || canEditCourseContent;
+  const store = privateStore ?? courseStore(subjectId);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const [activeModal, setActiveModal] = useState<FolderModal | null>(null);
@@ -96,18 +118,18 @@ export const FolderCard = ({
   };
 
   const handleCreateSubfolder = async (name: string) => {
-    if (!canEditCourseContent) return;
+    if (!canEdit) return;
 
-    const createdFolder = await createNoteFolder(subjectId, name, null, folder.id);
+    const createdFolder = await store.create(name, folder.id);
 
     onFolderCreated(createdFolder);
     setActiveModal(null);
   };
 
   const handleRename = async (name: string) => {
-    if (!canEditCourseContent) return;
+    if (!canEdit) return;
 
-    await updateNoteFolder(folder.id, name);
+    await store.rename(folder.id, name);
 
     onFolderUpdated({
       ...folder,
@@ -117,9 +139,9 @@ export const FolderCard = ({
   };
 
   const handleMove = async (parentId: string | null) => {
-    if (!canEditCourseContent) return;
+    if (!canEdit) return;
 
-    await updateNoteFolderParent(folder.id, parentId);
+    await store.move(folder.id, parentId);
 
     onFolderUpdated({
       ...folder,
@@ -129,12 +151,12 @@ export const FolderCard = ({
   };
 
   const handleDelete = async () => {
-    if (!canEditCourseContent) return;
+    if (!canEdit) return;
     try {
       setIsDeleteLoading(true);
       setDeleteErrorMessage("");
 
-      await deleteNoteFolder(folder.id);
+      await store.remove(folder.id);
 
       onFolderDeleted(folder.id);
       setActiveModal(null);
@@ -162,7 +184,7 @@ export const FolderCard = ({
     <>
       <div className={`folder-card-wrapper ${folderToneClass(folder)}`}>
         <Link
-          to={`/fag/${subjectId}/notater/mappe/${folder.id}`}
+          to={store.path(folder.id)}
           className="folder-card"
         >
           <span className="folder-card-icon" aria-hidden="true">
@@ -180,7 +202,7 @@ export const FolderCard = ({
           </span>
         </Link>
 
-        {canEditCourseContent && <div className="folder-card-menu" ref={menuRef}>
+        {canEdit && <div className="folder-card-menu" ref={menuRef}>
           <button
             type="button"
             className="folder-card-menu-button"
@@ -222,7 +244,7 @@ export const FolderCard = ({
         </div>}
       </div>
 
-      {canEditCourseContent && activeModal === "create" && (
+      {canEdit && activeModal === "create" && (
         <FolderNameModal
           label="Ny undermappe"
           title={`Opprett i ${folder.name}`}
@@ -236,7 +258,7 @@ export const FolderCard = ({
         />
       )}
 
-      {canEditCourseContent && activeModal === "rename" && (
+      {canEdit && activeModal === "rename" && (
         <FolderNameModal
           label="Mappe"
           title="Gi nytt navn"
@@ -250,7 +272,7 @@ export const FolderCard = ({
         />
       )}
 
-      {canEditCourseContent && activeModal === "move" && (
+      {canEdit && activeModal === "move" && (
         <FolderMoveModal
           folder={folder}
           allFolders={allFolders}
@@ -259,7 +281,7 @@ export const FolderCard = ({
         />
       )}
 
-      {canEditCourseContent && activeModal === "delete" && (
+      {canEdit && activeModal === "delete" && (
         <Dialog label="Slett mappe" title="Er du sikker?" busy={isDeleteLoading} onClose={closeModal}>
             <p className="folder-delete-text">
               Mappen <strong>{folder.name}</strong> blir slettet.

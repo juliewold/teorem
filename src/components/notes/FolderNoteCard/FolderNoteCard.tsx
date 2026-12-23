@@ -6,14 +6,17 @@ import { RatingStars } from "../../common/RatingStars/RatingStars";
 import type { NoteMetadata } from "../../../services/notes/notesService";
 import type { Progress } from "../../../services/progress/progressService";
 import type { NoteChange } from "../NoteCard/NoteCard";
-import { NoteMenu } from "../NoteMenu/NoteMenu";
+import { NoteMenu, type NoteStore } from "../NoteMenu/NoteMenu";
 
 type FolderNoteCardProps = {
-  note: NoteMetadata;
+  note: Pick<NoteMetadata, "id" | "slug" | "title" | "description" | "folderId">;
   subjectId: string;
   /** Left out while progress loads, or when it could not be loaded. */
   progress?: Progress;
   onNoteChanged?: (change: NoteChange) => void;
+  /** Both are set for private notes. Without them, the card shows a course note. */
+  to?: string;
+  privateStore?: NoteStore;
 };
 
 export const FolderNoteCard = ({
@@ -21,8 +24,10 @@ export const FolderNoteCard = ({
   subjectId,
   progress,
   onNoteChanged,
+  to,
+  privateStore,
 }: FolderNoteCardProps) => {
-  const noteUrl = `/fag/${subjectId}/notater/${note.slug}`;
+  const noteUrl = to ?? `/fag/${subjectId}/notater/${note.slug}`;
 
   return (
     <article className="folder-note-item">
@@ -64,6 +69,7 @@ export const FolderNoteCard = ({
           noteTitle={note.title}
           subjectId={subjectId}
           currentFolderId={note.folderId}
+          privateStore={privateStore}
           onNoteChanged={(change) => {
             onNoteChanged?.(change);
           }}
