@@ -28,6 +28,12 @@ Oppsummeringen introduserer ikke noe nytt.
 | Hva delene av en kodelinje betyr | `Deler` |
 | Hva et navn viser til | `Minnefigur` |
 | Hvordan en verdi skifter type | `Kjede` |
+| Hva som skjer når funksjoner kaller hverandre | `Sporing`: tabellen viser også hvor Python er, og bare variablene der |
+| Hvilken vei koden tar | `Veier`: samme kode med ulike startverdier, og linjene som hoppes over, er svake |
+| Hvilke betingelser i en `if`-kjede som sjekkes | `Betingelser` |
+| Hvilke tall en betingelse er sann for | `Tallinje` |
+| Om en funksjon gir riktig svar | `Testtabell`: ventet og faktisk svar for hvert kall |
+| Hvor tegnene i en tekst står | `Tegnrekke` |
 | Flere korte uttrykk og svar | `Tabell` |
 
 Sporingstabellen er den samme som studenten tegner på eksamen. Derfor brukes den fra første gang en variabel dukker opp.
@@ -48,7 +54,8 @@ uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står 
 ## Koden kjøres, den skrives ikke av
 
 - Utskrift, verdier, typer og feil kommer fra tolken i `shared/python.ts`. Skriv aldri et svar for hånd når tolken kan regne det ut.
-- Programmene ligger i `eksempler.ts` i hver forelesning.
+- Programmene ligger i `eksempler.ts` i hver forelesning. Det brukeren skriver til `input()`, ligger i `SVAR` samme sted.
+- Navn på innebygde funksjoner, som `ord` og `sum`, brukes aldri som variabelnavn.
 - `tests/tdt4109-python.test.mjs` kjører programmene og uttrykkene i ekte Python og sammenligner.
 
 ## Pensum og kilder
