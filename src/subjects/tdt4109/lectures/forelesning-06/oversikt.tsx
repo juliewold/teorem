@@ -28,13 +28,13 @@ export function OversiktF6() {
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
-          <p><KunnskapsTag type="maa" /> Å lage, lese og endre lister, slicing, hvilke metoder som gir <code>None</code>, to navn på samme liste, lister som argumenter, tupler og lister i lister.</p>
-          <p><KunnskapsTag type="slaa" /> Navnene på metodene, <code>enumerate</code> og list comprehension.</p>
+          <p><KunnskapsTag type="maa" /> Å lage, lese og endre lister, slicing, hvilke metoder som gir <code>None</code>, to navn på samme liste, lister som argumenter, tupler, lister i lister og å trekke tilfeldig etter bestemte krav.</p>
+          <p><KunnskapsTag type="slaa" /> Navnene på metodene, <code>enumerate</code>, list comprehension og funksjonene i <code>random</code>.</p>
           <p><KunnskapsTag type="utenfor" /> Minneadresser, minnebruk og hvor raske de ulike operasjonene er.</p>
           <p>Kolonner og regning med hele tabeller kommer i forelesning 8.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Lister går igjen i mange av oppgavene. Høsten 2025 var slicing (4 %), listemetoder, listeoperasjoner og en liste med tupler (6,4 %) egne oppgaver, og de fleste funksjonene du skal skrive selv, får inn en liste. Tema 6.11 har åtte oppgaver av samme type.</p>
+          <p>Lister går igjen i mange av oppgavene. Høsten 2025 var slicing (4 %), listemetoder, listeoperasjoner og en liste med tupler (6,4 %) egne oppgaver, og de fleste funksjonene du skal skrive selv, får inn en liste. Tema 6.12 har åtte oppgaver av samme type.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>

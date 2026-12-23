@@ -1,4 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { KodeMedUtskrift } from "../shared/kode";
+import { PROGRAM } from "./eksempler";
 
 // Tema 9.11: velg riktig samling.
 export function TemaVelg() {
@@ -26,7 +28,16 @@ export function TemaVelg() {
       </ol>
 
       <h3>Hvorfor ikke alltid en liste?</h3>
+      <p>Valget avgjør hvor mye kode du må skrive etterpå. Når ble Liv medlem? Med en liste må du lete:</p>
+      <KodeMedUtskrift kode={PROGRAM.somListe} />
+      <p>Med navnet som nøkkel forsvinner løkken:</p>
+      <KodeMedUtskrift kode={PROGRAM.somOrdbok} />
       <p>I en liste må Python se på ett element om gangen til den finner det rette. I en ordbok eller mengde går den nesten rett til svaret, også når det er en million elementer. Du trenger ikke vite hvordan det virker, men du bør kunne si at fordelen med en ordbok er <b>raskt oppslag på en nøkkel som betyr noe</b>.</p>
+
+      <h3>Gjør om til noe som passer</h3>
+      <p>Dataene kommer ikke alltid slik du ønsker. Da lønner det seg å bygge om først, og svare etterpå:</p>
+      <KodeMedUtskrift kode={PROGRAM.gjorOm} />
+      <p>Nå kan du slå opp på navn. Det <i>du har</i> når du spør, bør være nøkkelen. Den må også være unik: Heter to medlemmer Ida, havner turene deres i samme liste.</p>
       <VanligFeil>To lister som må holdes i samme rekkefølge, for eksempel navn og telefonnumre. Sorterer du den ene, stemmer ikke parene lenger. Bruk en ordbok.</VanligFeil>
       <Husk>Oppslag: ordbok. Unike: mengde. Regning: array. Rekkefølge: liste.</Husk>
 
@@ -41,6 +52,12 @@ export function TemaVelg() {
           <li>Tusen temperaturer som skal gjøres om fra celsius til fahrenheit.</li>
           <li>Hvilken brikke som står på hver rute i et stort brett der de fleste rutene er tomme.</li>
         </ol>
+      </ProvSelv>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.gjester} />
+        <p>Navnet er nøkkelen, for det er det du slår opp på. Allergiene er en liste, for noen har ingen og noen har flere. Antallet per rett telles i en ordbok, og allergiene samles i en mengde fordi hver skal nevnes én gang.</p>
+      </>}>
+        <p>Gjester svarer på hvilken mat de vil ha, og hvilke allergier de har. Du skal kunne slå opp en gjest, telle hvor mange som vil ha hver rett, og lage en liste over alle allergiene uten gjentakelser. Hvordan lagrer du svarene?</p>
       </ProvSelv>
     </div>
   );

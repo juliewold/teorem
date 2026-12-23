@@ -330,6 +330,95 @@ t[2][0] = 9
 print(t, len(t[1]))`,
 
   // 6.11
+  terning: `import random
+
+random.seed(5)
+for i in range(6):
+    print(random.randint(1, 6), end=" ")`,
+  velg: `import random
+
+random.seed(5)
+navn = ["Ada", "Cem", "Eva", "Jon"]
+for uke in range(1, 5):
+    print(uke, random.choice(navn))`,
+  utvalg: `import random
+
+random.seed(5)
+navn = ["Ada", "Cem", "Eva", "Jon"]
+print(random.sample(navn, 2))
+print(random.sample(navn, 4))
+print(navn)`,
+  forMange: `import random
+
+navn = ["Ada", "Cem", "Eva", "Jon"]
+print(random.sample(navn, 5))`,
+  stokk: `import random
+
+random.seed(5)
+navn = ["Ada", "Cem", "Eva", "Jon"]
+random.shuffle(navn)
+print(navn)
+svar = random.shuffle(navn)
+print(svar)`,
+  vakter: `import random
+
+def vaktdager(antall, siste_dag):
+    dager = []
+    while len(dager) < antall:
+        dag = random.randint(1, siste_dag)
+        if dag not in dager:
+            dager.append(dag)
+    dager.sort()
+    return dager
+
+random.seed(5)
+print(vaktdager(4, 30))`,
+  vakterKort: `import random
+
+def vaktdager(antall, siste_dag):
+    alle = list(range(1, siste_dag + 1))
+    return sorted(random.sample(alle, antall))
+
+random.seed(5)
+print(vaktdager(4, 30))`,
+  loddA: `import random
+
+def trekk(n, m):
+    ut = []
+    for i in range(n):
+        ut.append(random.randint(1, m))
+    return sorted(ut)
+
+random.seed(5)
+print(trekk(4, 4))`,
+  loddB: `import random
+
+def trekk(n, m):
+    alle = list(range(1, m + 1))
+    return random.sample(alle, n)
+
+random.seed(5)
+print(trekk(4, 4))`,
+  loddC: `import random
+
+def trekk(n, m):
+    alle = list(range(1, m))
+    random.shuffle(alle)
+    return sorted(alle[:n])
+
+random.seed(5)
+print(trekk(4, 4))`,
+  loddD: `import random
+
+def trekk(n, m):
+    alle = list(range(1, m + 1))
+    random.shuffle(alle)
+    return sorted(alle[:n])
+
+random.seed(5)
+print(trekk(4, 4))`,
+
+  // 6.12
   metoder: `x = [3, 1]
 y = x.append(2)
 z = sorted(x)

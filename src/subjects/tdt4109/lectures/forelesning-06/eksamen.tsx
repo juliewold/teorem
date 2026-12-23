@@ -5,7 +5,7 @@ import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER, TILFELDIG } from "./eksempler";
 
-// Tema 6.11: oppgaver på eksamensnivå.
+// Tema 6.12: oppgaver på eksamensnivå.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
@@ -82,7 +82,7 @@ export function TemaEksamen() {
       </>}>
         <p>Rett koden. Må du bytte ut <code>for</code> med <code>while</code>?</p>
       </ProvSelv>
-      <p className="itgk-merk">Trekning av ulike tall var tema høsten 2025. Koden er vår egen.</p>
+      <p className="itgk-merk">Trekning av ulike tall har vært med på begge de to siste eksamenene. Koden er vår egen.</p>
 
       <h3>Oppgave 7: Gjennomsnitt per person</h3>
       <p>Hver rad i <code>data</code> er et navn fulgt av minst ett tall, for eksempel <code>["Ali", 4, 6]</code>. Skriv <code>snittliste(data)</code>, som returnerer en liste med tupler på formen <code>(navn, gjennomsnitt)</code>.</p>

@@ -238,6 +238,15 @@ s.discard(9)
 s.remove(1)
 print(s)
 s.remove(9)`,
+  trekk: `import random
+
+random.seed(5)
+tall = set()
+while len(tall) < 3:
+    nytt = random.randint(1, 5)
+    print("trakk", nytt)
+    tall.add(nytt)
+print(sorted(tall))`,
   tom: `print(type({}))
 print(type(set()))`,
   ikkeIndeks: `s = {1, 2, 3}
@@ -390,6 +399,41 @@ for rad in data:
         beste[navn] = rad["poeng"]
 print(json.dumps(beste))`,
 
+  // 9.11
+  somListe: `medlemmer = [["Ida", 2019], ["Omar", 2022], ["Liv", 2020]]
+
+def finn_aar(medlemmer, navn):
+    for m in medlemmer:
+        if m[0] == navn:
+            return m[1]
+    return None
+
+print(finn_aar(medlemmer, "Liv"))`,
+  somOrdbok: `medlemmer = {"Ida": 2019, "Omar": 2022, "Liv": 2020}
+print(medlemmer.get("Liv"))`,
+  gjorOm: `turer = [["Ida", 12], ["Omar", 7], ["Ida", 5], ["Liv", 9]]
+per_navn = {}
+for navn, km in turer:
+    if navn not in per_navn:
+        per_navn[navn] = []
+    per_navn[navn].append(km)
+print(per_navn)`,
+  gjester: `svar = {
+    "Ida": {"mat": "taco", "allergi": ["nøtter"]},
+    "Omar": {"mat": "suppe", "allergi": []},
+    "Liv": {"mat": "taco", "allergi": ["melk", "egg"]},
+}
+antall = {}
+for navn in svar:
+    mat = svar[navn]["mat"]
+    antall[mat] = antall.get(mat, 0) + 1
+allergier = set()
+for navn in svar:
+    for a in svar[navn]["allergi"]:
+        allergier.add(a)
+print(antall)
+print(sorted(allergier))`,
+
   // 9.12
   lesKode: `def f(tekst):
     d = {}
@@ -422,11 +466,11 @@ print(f("abcab"))`,
     for vare in b:
         ny[vare] += b[vare]
     return ny`,
-  parkering: `def ledige(hus, minst):
+  hytter: `def ledige(hytter, minst):
     ut = []
-    for navn, info in hus.items():
-        fri = info["plasser"] - info["opptatt"]
-        if info["åpent"] and fri >= minst:
+    for navn, info in hytter.items():
+        fri = info["senger"] - info["opptatt"]
+        if info["åpen"] and fri >= minst:
             ut.append(navn)
     return ut`,
   karakterer: `import json
@@ -492,13 +536,13 @@ export const FILER: Partial<Record<keyof typeof PROGRAM, Record<string, string>>
 export const TESTER = {
   slaa: [["slaa_sammen({'a': 1}, {'b': 2})", "{'a': 1, 'b': 2}"], ["slaa_sammen({'a': 1, 'b': 5}, {'b': 2})", "{'a': 1, 'b': 7}"]],
   ledige: [
-    ["ledige({'Nord': {'plasser': 50, 'opptatt': 48, 'åpent': True}, 'Sør': {'plasser': 30, 'opptatt': 10, 'åpent': True}}, 5)", "['Sør']"],
-    ["ledige({'Vest': {'plasser': 90, 'opptatt': 0, 'åpent': False}}, 1)", "[]"],
+    ["ledige({'Fossbu': {'senger': 28, 'opptatt': 26, 'åpen': True}, 'Tindhaug': {'senger': 12, 'opptatt': 4, 'åpen': True}}, 5)", "['Tindhaug']"],
+    ["ledige({'Vidda': {'senger': 40, 'opptatt': 0, 'åpen': False}}, 1)", "[]"],
   ],
 } as const;
 
 /** Programmer som bygges av delene over. Testen kjører også disse i ekte Python. */
-export const EKSTRA: string[] = ([[PROGRAM.vei1, TESTER.slaa], [PROGRAM.vei2, TESTER.slaa], [PROGRAM.vei3, TESTER.slaa], [PROGRAM.vei4, TESTER.slaa], [PROGRAM.parkering, TESTER.ledige]] as const)
+export const EKSTRA: string[] = ([[PROGRAM.vei1, TESTER.slaa], [PROGRAM.vei2, TESTER.slaa], [PROGRAM.vei3, TESTER.slaa], [PROGRAM.vei4, TESTER.slaa], [PROGRAM.hytter, TESTER.ledige]] as const)
   .flatMap(([kode, tester]) => tester.map(([kall]) => `${kode}\nprint(${kall})`));
 
 export const EKSAMEN = {
