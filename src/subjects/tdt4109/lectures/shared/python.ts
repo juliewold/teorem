@@ -2,26 +2,44 @@
 // Python, slik at figurene viser det Python faktisk gjør. Utskrift, typer og feil i forelesningen kommer herfra og
 // skrives ikke for hånd. tests/tdt4109-python.test.mjs sammenligner svarene med ekte Python.
 //
-// Støtter tall, tekst, sannhetsverdier, lister, tupler, operatorer, tilordning, print, input, f-strenger, if, løkker, egne
-// funksjoner og et utvalg ferdige funksjoner og metoder. Alt annet gir en tydelig feil i stedet for et svar som kan være galt.
+// Støtter tall, tekst, sannhetsverdier, lister, tupler, ordbøker, mengder, operatorer, tilordning, print, input, f-strenger,
+// if, løkker, egne funksjoner og et utvalg ferdige funksjoner og metoder. Tekstmetodene, ordbøker med JSON og NumPy ligger i
+// hver sin fil ved siden av. Alt annet gir en tydelig feil i stedet for et svar som kan være galt.
 
-export type TypeNavn = "int" | "float" | "str" | "bool" | "NoneType" | "list" | "tuple" | "range";
+import { ARRAYATTRIBUTTER, arrayattributt, arrayelementer, arraylengde, arraymetode, ARRAYMETODER, arraytekst, endreArray, hentFraArray, npKall, regnArrays, settIArray, tilArray, utenNp, type Array_ } from "./python-array.ts";
+import { delmengde, fraJson, fraNokler, hashbar, krevHashbar, lagMengde, lagOrdbok, MENGDEMETODER, mengdemetode, ORDBOKMETODER, ordbokmetode, regnMengder, settNokkel, slaOppNokkel, slettNokkel, tilJson } from "./python-ordbok.ts";
+import { tekstmetode, TEKSTMETODER } from "./python-tekst.ts";
+
+export type TypeNavn = "int" | "float" | "str" | "bool" | "NoneType" | "list" | "tuple" | "range" | "dict" | "set" | "ndarray";
 export type Verdi =
-  | { type: "int"; v: bigint }
-  | { type: "float"; v: number }
+  /** `np` betyr at tallet kommer fra en NumPy-array. Det regner likt, men har en annen type. */
+  | { type: "int"; v: bigint; np?: boolean }
+  | { type: "float"; v: number; np?: boolean }
   | { type: "str"; v: string }
-  | { type: "bool"; v: boolean }
+  | { type: "bool"; v: boolean; np?: boolean }
   | { type: "NoneType"; v: null }
-  | { type: "type"; v: TypeNavn }
+  | { type: "type"; v: string }
   | Liste
+  | Ordbok
+  | Mengde
+  /** Det keys(), values() og items() gir. */
+  | { type: "dict_keys" | "dict_values" | "dict_items"; v: Verdi[]; kilde: Ordbok }
+  | Array_
+  | { type: "dtype"; v: string }
+  /** Et utdrag inne i en indeks, som 1:3 i a[1:3, 0]. */
+  | { type: "slice"; v: (Verdi | undefined)[] }
+  | Fil
   | { type: "tuple"; v: Verdi[] }
   | { type: "range"; v: [fra: number, til: number, steg: number] }
   | { type: "enumerate"; v: Verdi[] };
-/** En liste er det eneste her som kan endres. Alle navn som viser til den samme listen, deler det samme objektet. */
+/** Lister, ordbøker, mengder og arrays kan endres. Alle navn som viser til den samme, deler det samme objektet. */
 export type Liste = { type: "list"; v: Verdi[] };
+export type Ordbok = { type: "dict"; v: [Verdi, Verdi][] };
+export type Mengde = { type: "set"; v: Verdi[] };
+type Fil = { type: "TextIOWrapper"; v: { navn: string; modus: string; lest: boolean; lukket: boolean } };
 
 // «Vises ikke» er ingen Python-feil. Den brukes når Python gir et svar tolken bevisst ikke dekker.
-export type FeilNavn = "SyntaxError" | "IndentationError" | "NameError" | "UnboundLocalError" | "AttributeError" | "IndexError" | "TypeError" | "ValueError" | "ZeroDivisionError" | "Vises ikke";
+export type FeilNavn = "SyntaxError" | "IndentationError" | "NameError" | "UnboundLocalError" | "AttributeError" | "IndexError" | "TypeError" | "ValueError" | "ZeroDivisionError" | "KeyError" | "RuntimeError" | "JSONDecodeError" | "FileNotFoundError" | "Vises ikke";
 export type Feil = { navn: FeilNavn; melding: string; forklaring: string };
 export type Minne = ReadonlyMap<string, Verdi>;
 
@@ -35,7 +53,7 @@ export class PythonFeil extends Error {
 
 // ---------- Verdier ----------
 
-function floatTekst(x: number): string {
+export function floatTekst(x: number): string {
   if (Number.isNaN(x)) return "nan";
   if (!Number.isFinite(x)) return x > 0 ? "inf" : "-inf";
   if (Object.is(x, -0)) return "-0.0";
@@ -51,11 +69,20 @@ function floatTekst(x: number): string {
 
 /** Slik verdien skrives i kode: tekst har fnutter. */
 export function repr(verdi: Verdi): string {
+  if (verdi.type === "ndarray") return arraytekst(verdi.v, true);
+  if ("np" in verdi && verdi.np) return `np.${verdi.type === "bool" ? `${tekst(verdi)}_` : `${verdi.type}64(${tekst(verdi)})`}`;
+  if (verdi.type === "dtype") return `dtype('${verdi.v}')`;
   if (verdi.type !== "str") return tekst(verdi);
   const fnutt = verdi.v.includes("'") && !verdi.v.includes('"') ? '"' : "'";
-  const innhold = verdi.v.replace(/\\/g, "\\\\").replace(/\n/g, "\\n");
+  const innhold = verdi.v.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/\t/g, "\\t");
   return fnutt + (fnutt === "'" ? innhold.replace(/'/g, "\\'") : innhold) + fnutt;
 }
+
+/** Slik verdien vises i figurene. Et tall fra en array vises som et vanlig tall. */
+export const vis = (verdi: Verdi): string => ("np" in verdi && verdi.np ? tekst(verdi) : repr(verdi));
+
+/** Brukes for å se om en variabel er endret. Lange arrays har ingen utskrift her, så de sammenlignes tall for tall. */
+const kjennetegn = (verdi: Verdi) => (verdi.type === "ndarray" ? `${verdi.v.form}|${verdi.v.idx.map(i => verdi.v.buf[i])}` : repr(verdi));
 
 /** Slik verdien vises av print: tekst har ikke fnutter. */
 export function tekst(verdi: Verdi): string {
@@ -65,12 +92,26 @@ export function tekst(verdi: Verdi): string {
     case "str": return verdi.v;
     case "bool": return verdi.v ? "True" : "False";
     case "NoneType": return "None";
-    case "type": return `<class '${verdi.v}'>`;
+    case "type": return `<class '${verdi.v === "ndarray" ? "numpy.ndarray" : ["int64", "float64"].includes(verdi.v) ? `numpy.${verdi.v}` : verdi.v}'>`;
+    case "dict": return `{${verdi.v.map(([n, v]) => `${repr(n)}: ${repr(v)}`).join(", ")}}`;
+    case "set": return verdi.v.length ? `{${ordnet(verdi).map(repr).join(", ")}}` : "set()";
+    case "dict_keys": case "dict_values": case "dict_items": return `${verdi.type}([${verdi.v.map(repr).join(", ")}])`;
+    case "ndarray": return arraytekst(verdi.v, false);
+    case "dtype": return verdi.v;
+    case "slice": return `${verdi.v[0] ? repr(verdi.v[0]) : ""}:${verdi.v[1] ? repr(verdi.v[1]) : ""}${verdi.v[2] ? `:${repr(verdi.v[2])}` : ""}`;
+    case "TextIOWrapper": return `<_io.TextIOWrapper name='${verdi.v.navn}' mode='${verdi.v.modus}' encoding='UTF-8'>`;
     case "list": return `[${verdi.v.map(repr).join(", ")}]`;
     case "tuple": return verdi.v.length === 1 ? `(${repr(verdi.v[0])},)` : `(${verdi.v.map(repr).join(", ")})`;
     case "range": return `range(${verdi.v[2] === 1 ? verdi.v.slice(0, 2).join(", ") : verdi.v.join(", ")})`;
     case "enumerate": return "<enumerate object>";
   }
+}
+
+/** En mengde har ingen fast rekkefølge i Python. Her vises den alltid sortert, slik Python viser små heltall. */
+function ordnet(m: Mengde): Verdi[] {
+  const tall = m.v.every(erTall);
+  if (!tall && !m.v.every(v => v.type === "str")) return m.v;
+  return [...m.v].sort((a, b) => (tall ? somFloat(a) - somFloat(b) : (a.v as string) < (b.v as string) ? -1 : 1));
 }
 
 // Hver liste har et nummer. Kopien som lagres for en figur, beholder nummeret, slik at figuren kan vise at to navn viser
@@ -84,20 +125,29 @@ export function objektnummer(verdi: Verdi): number {
 
 /** Verdien slik den er nå. Senere endringer i en liste endrer ikke bildet. */
 function bilde(verdi: Verdi): Verdi {
-  if (verdi.type !== "list" && verdi.type !== "tuple") return verdi;
-  const kopi: Verdi = { type: verdi.type, v: verdi.v.map(bilde) };
+  let kopi: Verdi;
+  switch (verdi.type) {
+    case "list": case "tuple": case "set": kopi = { type: verdi.type, v: verdi.v.map(bilde) }; break;
+    case "dict": kopi = { type: "dict", v: verdi.v.map(([n, v]) => [n, bilde(v)]) }; break;
+    case "ndarray": kopi = tilArray(verdi); break;
+    default: return verdi;
+  }
   nummer.set(kopi, objektnummer(verdi));
   return kopi;
 }
 
-const liste = (v: Verdi[]): Liste => ({ type: "list", v });
+export const liste = (v: Verdi[]): Liste => ({ type: "list", v });
+const ERSAMLING = new Set<Verdi["type"]>(["str", "list", "tuple", "range", "enumerate", "dict", "set", "dict_keys", "dict_values", "dict_items", "ndarray"]);
 const erSekvens = (v: Verdi): v is Extract<Verdi, { type: "list" | "tuple" }> => v.type === "list" || v.type === "tuple";
 
 /** Verdiene en løkke, list() eller sum() går gjennom. */
 export function elementer(verdi: Verdi): Verdi[] {
   switch (verdi.type) {
     case "str": return [...verdi.v].map(v => ({ type: "str", v }));
-    case "list": case "tuple": case "enumerate": return verdi.v;
+    case "list": case "tuple": case "enumerate": case "dict_keys": case "dict_values": case "dict_items": return verdi.v;
+    case "dict": return verdi.v.map(([n]) => n);
+    case "set": return ordnet(verdi);
+    case "ndarray": return arrayelementer(verdi);
     case "range": {
       const [fra, til, steg] = verdi.v;
       return Array.from({ length: Math.max(0, Math.ceil((til - fra) / steg)) }, (_, i) => int(BigInt(fra + i * steg)));
@@ -106,24 +156,30 @@ export function elementer(verdi: Verdi): Verdi[] {
   }
 }
 
-const erTall = (v: Verdi): v is Extract<Verdi, { type: "int" | "float" | "bool" }> =>
+export const erTall = (v: Verdi): v is Extract<Verdi, { type: "int" | "float" | "bool" }> =>
   v.type === "int" || v.type === "float" || v.type === "bool";
-const somInt = (v: Verdi): bigint => (v.type === "bool" ? (v.v ? 1n : 0n) : (v.v as bigint));
-const somFloat = (v: Verdi): number => (v.type === "float" ? v.v : Number(somInt(v)));
-const int = (v: bigint): Verdi => ({ type: "int", v });
-const float = (v: number): Verdi => ({ type: "float", v });
-const bool = (v: boolean): Verdi => ({ type: "bool", v });
+export const somInt = (v: Verdi): bigint => (v.type === "bool" ? (v.v ? 1n : 0n) : (v.v as bigint));
+export const somFloat = (v: Verdi): number => (v.type === "float" ? v.v : Number(somInt(v)));
+export const int = (v: bigint): Verdi => ({ type: "int", v });
+export const float = (v: number): Verdi => ({ type: "float", v });
+export const bool = (v: boolean): Verdi => ({ type: "bool", v });
 
-const TYPE_TEKST: Record<Verdi["type"], string> = {
+export const TYPE_TEKST: Record<Verdi["type"], string> = {
   int: "et heltall", float: "et flyttall", str: "tekst", bool: "en sannhetsverdi", type: "en type", NoneType: "None",
-  list: "en liste", tuple: "et tuppel", range: "en range", enumerate: "en enumerate",
+  list: "en liste", tuple: "et tuppel", range: "en range", enumerate: "en enumerate", dict: "en ordbok", set: "en mengde", ndarray: "en array", dtype: "en datatype",
+  dict_keys: "nøklene i en ordbok", dict_values: "verdiene i en ordbok", dict_items: "parene i en ordbok", slice: "et utdrag", TextIOWrapper: "en fil",
 };
 export const INGEN: Verdi = { type: "NoneType", v: null };
 
 /** Det Python regner som sant i en betingelse. Bare 0, tom tekst, tomme samlinger, None og False er usant. */
 export const erSann = (v: Verdi): boolean =>
-  v.type === "NoneType" ? false : v.type === "type" || v.type === "enumerate" ? true : v.type === "str" ? v.v !== ""
-    : v.type === "range" ? elementer(v).length > 0 : erSekvens(v) ? v.v.length > 0 : somFloat(v) !== 0;
+  v.type === "NoneType" ? false : ["type", "enumerate", "dtype", "slice", "TextIOWrapper"].includes(v.type) ? true : v.type === "str" ? v.v !== ""
+    : v.type === "ndarray" ? arraySann(v) : erTall(v) ? somFloat(v) !== 0 : elementer(v).length > 0;
+
+function arraySann(a: Array_): boolean {
+  if (a.v.idx.length === 1) return Boolean(a.v.buf[a.v.idx[0]]);
+  throw new PythonFeil("ValueError", "The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()", "En sammenligning med en array gir mange svar, og if trenger bare ett.");
+}
 
 // ---------- Tokens ----------
 
@@ -132,9 +188,9 @@ const MONSTRE: [Token["slag"], RegExp][] = [
   ["mellomrom", /^\s+/],
   ["kommentar", /^#.*/],
   ["tall", /^(?:\d[\d_]*\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/],
-  ["tekst", /^(?:""".*?"""|[fF]?'(?:\\.|[^'\\])*'|[fF]?"(?:\\.|[^"\\])*")/],
+  ["tekst", /^(?:""".*?"""|[fFrR]?'(?:\\.|[^'\\])*'|[fFrR]?"(?:\\.|[^"\\])*")/],
   ["navn", /^[\p{L}_][\p{L}\p{N}_]*/u],
-  ["op", /^(?:\*\*=|\/\/=|\*\*|\/\/|==|!=|<=|>=|\+=|-=|\*=|\/=|%=|[-+*/%<>=(),:[\]{}.])/],
+  ["op", /^(?:\*\*=|\/\/=|\*\*|\/\/|==|!=|<=|>=|\+=|-=|\*=|\/=|%=|\|=|&=|[-+*/%<>=(),:[\]{}.|&^])/],
 ];
 
 /** Deler én kodelinje i tokens. Alt er med, slik at tokenene satt sammen gir linjen tilbake. */
@@ -152,7 +208,7 @@ export function tokens(linje: string): Token[] {
 
 // ---------- Uttrykkstre ----------
 
-type BinOp = "+" | "-" | "*" | "/" | "//" | "%" | "**" | "==" | "!=" | "<" | "<=" | ">" | ">=" | "in" | "not in" | "is" | "is not";
+export type BinOp = "|" | "&" | "^" | "+" | "-" | "*" | "/" | "//" | "%" | "**" | "==" | "!=" | "<" | "<=" | ">" | ">=" | "in" | "not in" | "is" | "is not";
 /** En bit av en f-streng: fast tekst, eller et uttrykk med valgfri formatering. */
 type FBit = string | { spek: string };
 export type Node =
@@ -168,6 +224,11 @@ export type Node =
   | { slag: "fstreng"; fnutt: string; bits: FBit[]; uttrykk: Node[] }
   | { slag: "indeks"; obj: Node; i: Node }
   | { slag: "snitt"; obj: Node; deler: [Node | undefined, Node | undefined, Node | undefined]; kolon: number }
+  /** Et av utdragene i en indeks med flere deler, som : i a[:, 0]. */
+  | { slag: "omrade"; deler: (Node | undefined)[] }
+  /** Innholdet i {}. I en ordbok står nøkkel og verdi annenhver gang. */
+  | { slag: "krolle"; type: "dict" | "set"; ledd: Node[] }
+  | { slag: "attributt"; obj: Node; navn: string }
   | { slag: "samling"; type: "list" | "tuple"; ledd: Node[]; /** Et tuppel uten parentes, som i return a, b. */ bar?: boolean }
   | { slag: "bygg"; uttrykk: Node; navn: string[]; iter: Node; hvis?: Node; kilde: string }
   | { slag: "metode"; obj: Node; navn: string; args: Node[]; nokler: string[] }
@@ -186,7 +247,9 @@ function barn(node: Node): Node[] {
     case "fstreng": return node.uttrykk;
     case "indeks": return [node.obj, node.i];
     case "snitt": return [node.obj, ...node.deler.filter(d => d !== undefined)];
-    case "samling": return node.ledd;
+    case "omrade": return node.deler.filter(d => d !== undefined);
+    case "attributt": return [node.obj];
+    case "samling": case "krolle": return node.ledd;
     // Resten av en list comprehension regnes ut én gang per verdi, og har sine egne navn.
     case "bygg": return [node.iter];
     case "metode": return [node.obj, ...node.args];
@@ -195,13 +258,16 @@ function barn(node: Node): Node[] {
 }
 
 const NIVA: Record<BinOp, number> = {
-  in: 1, "not in": 1, is: 1, "is not": 1, "==": 1, "!=": 1, "<": 1, "<=": 1, ">": 1, ">=": 1, "+": 2, "-": 2, "*": 3, "/": 3, "//": 3, "%": 3, "**": 5,
+  in: 1, "not in": 1, is: 1, "is not": 1, "==": 1, "!=": 1, "<": 1, "<=": 1, ">": 1, ">=": 1,
+  "|": 2, "^": 3, "&": 4, "+": 5, "-": 5, "*": 6, "/": 6, "//": 6, "%": 6, "**": 8,
 };
-const FUNKSJONER = new Set(["int", "float", "str", "bool", "type", "round", "abs", "len", "min", "max", "ord", "chr", "range", "list", "tuple", "sum", "sorted", "enumerate"]);
-const TYPER = new Set(["int", "float", "str", "bool", "list", "tuple", "range"]);
-const METODER = new Set(["lower", "upper", "strip", "startswith", "endswith", "isdigit", "isalpha", "count"]);
+const FUNKSJONER = new Set(["int", "float", "str", "bool", "type", "round", "abs", "len", "min", "max", "ord", "chr", "range", "list", "tuple", "sum", "sorted", "enumerate", "dict", "set"]);
+const TYPER = new Set(["int", "float", "str", "bool", "list", "tuple", "range", "dict", "set"]);
+/** Moduler som skrives med punktum: math.sqrt, np.array. */
+const MODULER = new Set(["math", "np", "json", "copy"]);
 const LISTEMETODER = new Set(["append", "extend", "insert", "pop", "remove", "sort", "reverse", "index", "count", "copy", "clear"]);
-const RESERVERT = new Set(["and", "or", "not", "if", "elif", "else", "def", "return", "in", "is", "import", "from", "pass", "for", "while", "class", "break", "continue", "global", "del"]);
+const RESERVERT = new Set(["and", "or", "not", "if", "elif", "else", "def", "return", "in", "is", "import", "from", "pass", "for", "while", "class", "break", "continue", "global", "del", "with", "as"]);
+const METODER = new Set([...TEKSTMETODER, ...LISTEMETODER, ...ORDBOKMETODER, ...MENGDEMETODER, ...ARRAYMETODER, "read", "write", "close"]);
 const syntaksfeil = (forklaring: string, melding = "invalid syntax") => new PythonFeil("SyntaxError", melding, forklaring);
 
 class Parser {
@@ -215,6 +281,7 @@ class Parser {
   private ta(ventet?: string): Token {
     const token = this.t[this.i];
     if (!token || (ventet && token.tekst !== ventet)) {
+      if (ventet === "}") throw syntaksfeil(token ? `Python forventet et komma eller } før ${token.tekst}. Mangler det et komma?` : "En krøllparentes er åpnet, men ikke lukket.", token ? "invalid syntax" : "'{' was never closed");
       if (ventet === "]" && !token) throw syntaksfeil("En hakeparentes er åpnet, men ikke lukket.", "'[' was never closed");
       if ((ventet === ")" || ventet === "]") && token) throw syntaksfeil(`Python forventet et komma eller ${ventet} før ${token.tekst}. Mangler det et komma?`);
       throw ventet === ")" && !token ? syntaksfeil("En parentes er åpnet, men ikke lukket.", "'(' was never closed") : syntaksfeil("Uttrykket er ikke ferdig skrevet.");
@@ -270,6 +337,25 @@ class Parser {
     const navngitte = new Map<string, Node>();
     const args = this.argumenter(navngitte);
     return { args: [...args, ...navngitte.values()], nokler: [...navngitte.keys()] };
+  }
+
+  /** Leser resten av en ordbok eller en mengde etter {. */
+  private krolle(): Node {
+    const ledd: Node[] = [];
+    let type: "dict" | "set" = "dict";
+    while (this.se() !== "}") {
+      ledd.push(this.uttrykk());
+      if (ledd.length === 1) type = this.se() === ":" ? "dict" : "set";
+      if (type === "dict") {
+        if (this.se() !== ":") throw syntaksfeil("Hver nøkkel i en ordbok skal ha kolon og en verdi.", "':' expected after dictionary key");
+        this.ta();
+        ledd.push(this.uttrykk());
+      }
+      if (this.se() === "for") throw new PythonFeil("Vises ikke", "for", "for inne i en ordbok eller en mengde er ikke tatt med her.");
+      if (this.se() === ",") this.ta(); else break;
+    }
+    this.ta("}");
+    return { slag: "krolle", type, ledd };
   }
 
   /** Leser resten av en liste etter [, som verdier med komma mellom eller som en list comprehension. */
@@ -354,7 +440,7 @@ class Parser {
   }
 
   private binar(niva: number): Node {
-    if (niva > 3) return this.fortegn();
+    if (niva > 6) return this.fortegn();
     let v = this.binar(niva + 1);
     while (this.se() && NIVA[this.se() as BinOp] === niva) {
       const op = this.ta().tekst as BinOp;
@@ -386,22 +472,45 @@ class Parser {
     for (;;) {
       if (this.se() === "[") {
         this.ta();
-        const deler: [Node?, Node?, Node?] = [];
-        let kolon = 0;
-        while (this.se() !== "]" && !this.ferdig()) {
-          if (this.se() === ":" && kolon < 2) { this.ta(); kolon++; } else if (deler[kolon]) break; else deler[kolon] = this.uttrykk();
+        const ledd: Node[] = [];
+        for (;;) {
+          const { deler, kolon } = this.utdrag();
+          if (kolon === 0 && !deler[0]) {
+            if (ledd.length === 0 && this.se() === "]") throw syntaksfeil("Det må stå en indeks mellom hakeparentesene.");
+            break;
+          }
+          if (ledd.length === 0 && this.se() !== ",") {
+            this.ta("]");
+            node = kolon ? { slag: "snitt", obj: node, deler: [deler[0], deler[1], deler[2]], kolon } : { slag: "indeks", obj: node, i: deler[0] as Node };
+            break;
+          }
+          ledd.push(kolon ? { slag: "omrade", deler } : deler[0] as Node);
+          if (this.se() === ",") this.ta();
         }
-        if (kolon === 0 && !deler[0] && this.se() === "]") throw syntaksfeil("Det må stå en indeks mellom hakeparentesene.");
-        this.ta("]");
-        node = kolon ? { slag: "snitt", obj: node, deler: [deler[0], deler[1], deler[2]], kolon } : { slag: "indeks", obj: node, i: deler[0] as Node };
+        if (ledd.length) {
+          this.ta("]");
+          node = { slag: "indeks", obj: node, i: { slag: "samling", type: "tuple", ledd, bar: true } };
+        }
       } else if (this.se() === ".") {
         this.ta();
         const navn = this.ta().tekst;
-        if (node.slag === "navn" && node.navn === "math") {
-          node = this.se() === "(" ? { slag: "kall", navn: `math.${navn}`, ...this.kallargumenter() } : { slag: "navn", navn: `math.${navn}` };
-        } else node = { slag: "metode", obj: node, navn, ...this.kallargumenter() };
+        if (node.slag === "navn" && MODULER.has(node.navn)) {
+          const fullt = `${node.navn}.${navn}`;
+          node = this.se() === "(" ? { slag: "kall", navn: fullt, ...this.kallargumenter() } : { slag: "navn", navn: fullt };
+        } else if (this.se() !== "(") node = { slag: "attributt", obj: node, navn };
+        else node = { slag: "metode", obj: node, navn, ...this.kallargumenter() };
       } else return node;
     }
+  }
+
+  /** Én del av en indeks: et uttrykk, eller et utdrag med kolon. */
+  private utdrag() {
+    const deler: [Node?, Node?, Node?] = [];
+    let kolon = 0;
+    while (this.se() !== "]" && this.se() !== "," && !this.ferdig()) {
+      if (this.se() === ":" && kolon < 2) { this.ta(); kolon++; } else if (deler[kolon]) break; else deler[kolon] = this.uttrykk();
+    }
+    return { deler: [deler[0], deler[1], deler[2]], kolon };
   }
 
   private atom(): Node {
@@ -413,6 +522,7 @@ class Parser {
     }
     if (token.slag === "tekst") {
       if (/^f/i.test(token.tekst)) return lesFstreng(token.tekst);
+      if (/^r/i.test(token.tekst)) return { slag: "verdi", kilde: token.tekst, verdi: { type: "str", v: token.tekst.slice(2, -1) } };
       const n = token.tekst.startsWith('"""') ? 3 : 1;
       return { slag: "verdi", kilde: token.tekst, verdi: { type: "str", v: avkod(token.tekst.slice(n, -n)) } };
     }
@@ -424,6 +534,7 @@ class Parser {
       return { slag: "navn", navn: token.tekst };
     }
     if (token.tekst === "[") return this.liste();
+    if (token.tekst === "{") return this.krolle();
     if (token.tekst === "(") {
       if (this.se() === ")") { this.ta(); return { slag: "samling", type: "tuple", ledd: [] }; }
       const indre = this.uttrykk();
@@ -454,7 +565,7 @@ const skrivTokens = (t: Token[]) => t.reduce((ut, { slag, tekst: ord }, i) => {
   return ut + (tett || (slag === "op" && ord === "[" && ordForan && !RESERVERT.has(forrige.tekst)) ? "" : " ") + ord;
 }, "");
 
-const avkod = (t: string) => t.replace(/\\(.)/g, (hele, c: string) => ({ n: "\n", t: "\t", "\\": "\\", "'": "'", '"': '"' })[c] ?? hele);
+const avkod = (t: string) => t.replace(/\\(?:u([0-9a-f]{4})|(.))/gi, (hele, kode: string | undefined, c: string) => kode ? String.fromCharCode(parseInt(kode, 16)) : ({ n: "\n", t: "\t", "\\": "\\", "'": "'", '"': '"' })[c] ?? hele);
 
 function lesFstreng(kilde: string): Node {
   const kropp = kilde.slice(2, -1);
@@ -505,15 +616,26 @@ export function lesUttrykk(kilde: string, flere = false): Node {
 
 // ---------- Utregning av én operasjon ----------
 
-function regn(op: BinOp, a: Verdi, b: Verdi): Verdi {
+/** Regning med et tall fra en array gir et tall av NumPys type. */
+export function regn(op: BinOp, a: Verdi, b: Verdi): Verdi {
+  if (!op.includes("i") && (a.type === "ndarray" || b.type === "ndarray")) return regnArrays(op, a, b);
+  const svar = regnEnkelt(op, a, b);
+  return erTall(svar) && !op.includes("i") && (("np" in a && a.np) || ("np" in b && b.np)) ? { ...svar, np: true } : svar;
+}
+
+function regnEnkelt(op: BinOp, a: Verdi, b: Verdi): Verdi {
   if (op === "is" || op === "is not") return bool((a.type === b.type) === (op === "is"));
   if (op === "in" || op === "not in") {
-    if (erSekvens(b) || b.type === "range") return bool(elementer(b).some(e => like(a, e)) === (op === "in"));
+    if (b.type === "dict" || b.type === "set") krevHashbar(a, b.type === "dict" ? "nøkkel" : "element");
+    if (b.type !== "str" && ERSAMLING.has(b.type)) return bool((b.type === "ndarray" ? elementer(arraymetode(b, "flatten", [])) : elementer(b)).some(e => like(a, e)) === (op === "in"));
     if (b.type !== "str") throw new PythonFeil("TypeError", `argument of type '${b.type}' is not iterable`, `${op} leter i en tekst eller en samling, ikke i ${TYPE_TEKST[b.type]}.`);
     if (a.type !== "str") throw new PythonFeil("TypeError", `'in <string>' requires string as left operand, not ${a.type}`, "Bare tekst kan finnes inne i en tekst.");
     return bool(b.v.includes(a.v) === (op === "in"));
   }
   if (NIVA[op] === 1) return sammenlign(op, a, b);
+  if (a.type === "set" && b.type === "set" && (op === "|" || op === "&" || op === "-" || op === "^")) return regnMengder(op, a.v, b.v);
+  if ((op === "|" || op === "&" || op === "^") && erTall(a) && erTall(b)) throw new PythonFeil("Vises ikke", op, `${op} mellom tall er ikke tatt med her.`);
+  if (op === "|" && a.type === "dict" && b.type === "dict") throw new PythonFeil("Vises ikke", op, "| mellom to ordbøker er ikke tatt med her.");
   if (op === "+" && erSekvens(a) && a.type === b.type) return { type: a.type, v: [...a.v, ...(b.v as Verdi[])] };
   if (op === "+" && erSekvens(a)) {
     throw new PythonFeil("TypeError", `can only concatenate ${a.type} (not "${b.type}") to ${a.type}`,
@@ -589,7 +711,10 @@ function regn(op: BinOp, a: Verdi, b: Verdi): Verdi {
   }
 }
 
-function like(a: Verdi, b: Verdi): boolean {
+export function like(a: Verdi, b: Verdi): boolean {
+  if (a.type === "ndarray" || b.type === "ndarray") throw new PythonFeil("Vises ikke", "==", "Sammenligning av arrays inne i en samling er ikke tatt med her.");
+  if (a.type === "dict" && b.type === "dict") return a.v.length === b.v.length && a.v.every(([n, v]) => b.v.some(([m, w]) => like(n, m) && like(v, w)));
+  if (a.type === "set" && b.type === "set") return a.v.length === b.v.length && delmengde(a.v, b.v);
   if (erTall(a) && erTall(b)) return somFloat(a) === somFloat(b);
   if (erSekvens(a) && a.type === b.type) return a.v.length === (b.v as Verdi[]).length && a.v.every((x, i) => like(x, (b.v as Verdi[])[i]));
   if (a.type === "range" || b.type === "range") throw new PythonFeil("Vises ikke", "range", "Sammenligning av range er ikke tatt med her.");
@@ -599,6 +724,10 @@ function like(a: Verdi, b: Verdi): boolean {
 function sammenlign(op: BinOp, a: Verdi, b: Verdi): Verdi {
   const tall = erTall(a) && erTall(b);
   if (op === "==" || op === "!=") return bool(like(a, b) === (op === "=="));
+  if (a.type === "set" && b.type === "set") {
+    const [liten, stor] = op.startsWith("<") ? [a.v, b.v] : [b.v, a.v];
+    return bool(delmengde(liten, stor) && (op.length === 2 || liten.length < stor.length));
+  }
   // Lister og tupler sammenlignes verdi for verdi. Den første forskjellen avgjør.
   if (erSekvens(a) && a.type === b.type) {
     const y = b.v as Verdi[];
@@ -652,7 +781,7 @@ function formater(verdi: Verdi, spek: string): string {
 const antallFeil = (navn: string, antall: number) => new PythonFeil("TypeError", `${navn}() got ${antall} arguments`, `Antallet verdier i parentesen til ${navn}() er feil.`);
 
 /** Plassen et tall peker på. Negative tall teller bakfra. */
-const plass = (i: number, lengde: number) => (i < 0 ? i + lengde : i);
+export const plass = (i: number, lengde: number) => (i < 0 ? i + lengde : i);
 
 function sorter(verdier: Verdi[], omvendt: boolean): Verdi[] {
   return [...verdier].sort((a, b) => {
@@ -711,27 +840,21 @@ function listemetode(obj: Extract<Verdi, { type: "list" | "tuple" }>, navn: stri
 function metode(obj: Verdi, navn: string, args: Verdi[], nokler: string[]): Verdi {
   if (obj.type === "list" && LISTEMETODER.has(navn)) return listemetode(obj, navn, args, nokler);
   if (obj.type === "tuple" && (navn === "index" || navn === "count")) return listemetode(obj, navn, args, nokler);
-  if (obj.type !== "str" || (LISTEMETODER.has(navn) && !METODER.has(navn) && navn !== "index")) {
-    if (!METODER.has(navn) && !LISTEMETODER.has(navn)) throw new PythonFeil("Vises ikke", navn, `Metoden ${navn} er ikke tatt med her.`);
-    throw new PythonFeil("AttributeError", `'${obj.type}' object has no attribute '${navn}'`,
-      obj.type === "NoneType" ? `Verdien er None, og None har ingen metode som heter ${navn}.` : `${TYPE_TEKST[obj.type][0].toUpperCase()}${TYPE_TEKST[obj.type].slice(1)} har ingen metode som heter ${navn}.`);
-  }
-  if (!METODER.has(navn)) throw new PythonFeil("Vises ikke", navn, `Metoden ${navn} er ikke tatt med her.`);
-  const arg = args[0]?.type === "str" ? args[0].v : "";
-  switch (navn) {
-    case "lower": return { type: "str", v: obj.v.toLowerCase() };
-    case "upper": return { type: "str", v: obj.v.toUpperCase() };
-    case "strip": return { type: "str", v: obj.v.trim() };
-    case "startswith": return bool(obj.v.startsWith(arg));
-    case "endswith": return bool(obj.v.endsWith(arg));
-    case "isdigit": return bool(/^\d+$/.test(obj.v));
-    case "isalpha": return bool(/^\p{L}+$/u.test(obj.v));
-    default: return int(BigInt(arg ? obj.v.split(arg).length - 1 : obj.v.length + 1));
-  }
+  if (nokler.length) throw new PythonFeil("Vises ikke", navn, `${navn}() med navn på argumentene er ikke tatt med her.`);
+  if (obj.type === "str" && TEKSTMETODER.has(navn)) return tekstmetode(obj.v, navn, args);
+  if (obj.type === "dict" && ORDBOKMETODER.has(navn)) return ordbokmetode(obj, navn, args);
+  if (obj.type === "set" && MENGDEMETODER.has(navn)) return mengdemetode(obj, navn, args);
+  if (obj.type === "ndarray" && ARRAYMETODER.has(navn)) return arraymetode(obj, navn, args);
+  if (obj.type === "type" && obj.v === "dict" && navn === "fromkeys") return fraNokler(args);
+  if (!METODER.has(navn) || obj.type === "type" || ("np" in obj && obj.np)) throw new PythonFeil("Vises ikke", navn, `Metoden ${navn} er ikke tatt med her.`);
+  throw new PythonFeil("AttributeError", `'${obj.type === "ndarray" ? "numpy.ndarray" : obj.type}' object has no attribute '${navn}'`,
+    obj.type === "NoneType" ? `Verdien er None, og None har ingen metode som heter ${navn}.` : `${stor(TYPE_TEKST[obj.type])} har ingen metode som heter ${navn}.`);
 }
 
+const stor = (t: string) => t[0].toUpperCase() + t.slice(1);
+
 /** Plassene et utdrag dekker, i den rekkefølgen de hentes. Samme regler som i Python. */
-function snittplasser(lengde: number, deler: (Verdi | undefined)[]): number[] {
+export function snittplasser(lengde: number, deler: (Verdi | undefined)[]): number[] {
   const [fra, til, steg] = deler.map(d => {
     if (!d || d.type === "NoneType") return undefined;
     if (d.type !== "int" && d.type !== "bool") throw new PythonFeil("TypeError", "slice indices must be integers or None", "Tallene i et utdrag må være heltall.");
@@ -750,13 +873,20 @@ function utdrag(obj: Verdi, deler: (Verdi | undefined)[]): Verdi {
     const tegn = obj.v;
     return { type: "str", v: snittplasser(tegn.length, deler).map(i => tegn[i]).join("") };
   }
-  if (!erSekvens(obj)) throw new PythonFeil("TypeError", `'${obj.type}' object is not subscriptable`, `${TYPE_TEKST[obj.type]} har ingen plasser å hente fra.`);
+  if (obj.type === "ndarray") return hentFraArray(obj, [{ type: "slice", v: deler }]);
+  if (obj.type === "dict") throw new PythonFeil("KeyError", "slice(None, None, None)", "En ordbok har ingen plasser, så den kan ikke deles opp med kolon.");
+  if (!erSekvens(obj)) throw new PythonFeil("TypeError", `'${obj.type}' object is not subscriptable`, `${stor(TYPE_TEKST[obj.type])} har ingen plasser å hente fra.`);
   return { type: obj.type, v: snittplasser(obj.v.length, deler).map(i => obj.v[i]) };
 }
 
+/** Delene av en indeks. a[1, 2] har to, og a[1] har én. */
+const indeksdeler = (i: Verdi): Verdi[] => (i.type === "tuple" ? i.v : [i]);
+
 function indekser(obj: Verdi, i: Verdi): Verdi {
+  if (obj.type === "dict") return slaOppNokkel(obj, i);
+  if (obj.type === "ndarray") return hentFraArray(obj, indeksdeler(i));
   if (erSekvens(obj)) return obj.v[gyldigPlass(obj, i)];
-  if (obj.type !== "str") throw new PythonFeil("TypeError", `'${obj.type}' object is not subscriptable`, `${TYPE_TEKST[obj.type]} har ingen plasser å hente fra.`);
+  if (obj.type !== "str") throw new PythonFeil("TypeError", `'${obj.type}' object is not subscriptable`, `${stor(TYPE_TEKST[obj.type])} har ingen plasser å hente fra.`);
   if (i.type !== "int" && i.type !== "bool") throw new PythonFeil("TypeError", `string indices must be integers, not '${i.type}'`, "Plassnummeret må være et heltall.");
   const n = Number(somInt(i));
   const tegn = obj.v[n < 0 ? n + obj.v.length : n];
@@ -773,12 +903,14 @@ function gyldigPlass(obj: Extract<Verdi, { type: "list" | "tuple" }>, i: Verdi):
   return p;
 }
 
-const MATH_VERDIER: Record<string, number> = { "math.pi": Math.PI, "math.e": Math.E };
+const MATH_VERDIER: Record<string, number> = { "math.pi": Math.PI, "math.e": Math.E, "np.pi": Math.PI, "np.e": Math.E };
 
 function mathKall(navn: string, args: Verdi[]): Verdi {
   const [a] = args;
+  if (a?.type === "ndarray") throw new PythonFeil("TypeError", "only length-1 arrays can be converted to Python scalars", `${navn}() tar bare ett tall. Bruk np.${navn}() på en array.`);
   if (args.length !== 1 || !erTall(a)) throw new PythonFeil("TypeError", "must be real number", `${navn}() trenger ett tall.`);
   const x = somFloat(a);
+  if (navn === "math.sin" || navn === "math.cos") return float(navn === "math.sin" ? Math.sin(x) : Math.cos(x));
   if (navn === "math.floor") return int(BigInt(Math.floor(x)));
   if (navn === "math.ceil") return int(BigInt(Math.ceil(x)));
   if (navn === "math.sqrt") {
@@ -807,7 +939,7 @@ function rund(x: number, desimaler: number): number {
 
 /** Python 3.12 og nyere tar vare på avrundingsfeilen underveis når sum() legger sammen flyttall. */
 function summer(verdier: Verdi[], start: Verdi): Verdi {
-  if (!verdier.some(v => v.type === "float") || ![start, ...verdier].every(erTall)) return verdier.reduce((s, v) => regn("+", s, v), start);
+  if (verdier.some(v => "np" in v && v.np) || !verdier.some(v => v.type === "float") || ![start, ...verdier].every(erTall)) return verdier.reduce((s, v) => regn("+", s, v), start);
   let sum = somFloat(start);
   let rest = 0;
   for (const v of verdier) {
@@ -830,8 +962,11 @@ function sekvensfunksjon(navn: string, args: Verdi[], valg: Map<string, Verdi>):
     return { type: "range", v: n.length === 1 ? [0, n[0], 1] : [n[0], n[1], n[2] ?? 1] };
   }
   if ((navn === "list" || navn === "tuple") && args.length === 0) return { type: navn, v: [] };
+  if ((navn === "dict" || navn === "set") && args.length === 0) return navn === "dict" ? lagOrdbok([]) : lagMengde([]);
   if (args.length !== 1 && !(navn === "sum" && args.length === 2)) throw antallFeil(navn, args.length);
   switch (navn) {
+    case "set": return lagMengde(elementer(a));
+    case "dict": return a.type === "dict" ? ordbokmetode(a, "copy", []) : lagOrdbok(elementer(a).map(par => pakkUt(par, 2) as [Verdi, Verdi]));
     case "list": return liste([...elementer(a)]);
     case "tuple": return { type: "tuple", v: [...elementer(a)] };
     case "sorted": return liste(sorter(elementer(a), Boolean(valg.get("reverse") && erSann(valg.get("reverse") as Verdi))));
@@ -843,7 +978,7 @@ function sekvensfunksjon(navn: string, args: Verdi[], valg: Map<string, Verdi>):
 function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
   if (!FUNKSJONER.has(navn)) throw new PythonFeil("NameError", `name '${navn}' is not defined`, `Python kjenner ikke navnet ${navn}.`);
   const { args, valg } = navngitt(navn, alle, nokler, navn === "sorted" ? ["reverse"] : []);
-  if (["range", "list", "tuple", "sum", "sorted", "enumerate"].includes(navn)) return sekvensfunksjon(navn, args, valg);
+  if (["range", "list", "tuple", "sum", "sorted", "enumerate", "dict", "set"].includes(navn)) return sekvensfunksjon(navn, args, valg);
   if (navn === "min" || navn === "max") {
     if (args.length === 0) throw antallFeil(navn, 0);
     const verdier = args.length === 1 ? elementer(args[0]) : args;
@@ -856,11 +991,12 @@ function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
   }
   const [a] = args;
   switch (navn) {
-    case "type": return { type: "type", v: a.type as TypeNavn };
+    case "type": return { type: "type", v: "np" in a && a.np ? `${a.type}64` : a.type };
     case "str": return { type: "str", v: tekst(a) };
     case "bool": return bool(erSann(a));
     case "len":
-      if (erSekvens(a) || a.type === "range") return int(BigInt(elementer(a).length));
+      if (a.type === "ndarray") return int(BigInt(arraylengde(a)));
+      if (a.type !== "str" && a.type !== "enumerate" && ERSAMLING.has(a.type)) return int(BigInt(elementer(a).length));
       if (a.type !== "str") throw new PythonFeil("TypeError", `object of type '${a.type}' has no len()`, `len() teller tegn i en tekst, og ${TYPE_TEKST[a.type]} har ingen lengde.`);
       return int(BigInt(a.v.length));
     case "ord":
@@ -889,7 +1025,9 @@ function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
       if (!erTall(a)) throw new PythonFeil("TypeError", `float() argument must be a string or a real number, not '${a.type}'`, `float() kan ikke lage et tall av ${TYPE_TEKST[a.type]}.`);
       return float(somFloat(a));
     default: {
+      if (a.type === "ndarray" && navn === "abs") return npKall("abs", [a], new Map(), ingenFiler);
       if (!erTall(a)) throw new PythonFeil("TypeError", `bad operand type for ${navn}(): '${a.type}'`, `${navn}() trenger et tall.`);
+      if ("np" in a && a.np && (navn === "abs" || args.length === 2)) return { ...kall(navn, [utenNp(a), ...args.slice(1)], nokler), np: true } as Verdi;
       if (navn === "abs") return a.type === "float" ? float(Math.abs(a.v)) : int(somInt(a) < 0n ? -somInt(a) : somInt(a));
       if (args.length === 1) return a.type === "float" ? int(BigInt(rund(a.v, 0))) : int(somInt(a));
       if (args[1].type !== "int" && args[1].type !== "bool") {
@@ -899,6 +1037,40 @@ function kall(navn: string, alle: Verdi[], nokler: string[]): Verdi {
       return somInt(args[1]) < 0n ? int(BigInt(rund(Number(somInt(a)), Number(somInt(args[1]))))) : int(somInt(a));
     }
   }
+}
+
+const ingenFiler = (navn: Verdi): string => {
+  throw new PythonFeil("FileNotFoundError", `[Errno 2] No such file or directory: ${repr(navn)}`, `Filen ${repr(navn)} finnes ikke i mappen programmet kjøres fra.`);
+};
+
+/** Verdier som er like, men uten noe felles. Brukes av copy.deepcopy(). */
+function dypKopi(v: Verdi): Verdi {
+  switch (v.type) {
+    case "list": case "tuple": case "set": return { type: v.type, v: v.v.map(dypKopi) };
+    case "dict": return { type: "dict", v: v.v.map(([n, x]) => [n, dypKopi(x)]) };
+    case "ndarray": return tilArray(v);
+    default: return v;
+  }
+}
+
+/** Funksjonene i math, np, json og copy. Filer finnes bare inne i et program. */
+function modulkall(navn: string, alle: Verdi[], nokler: string[], lesFil: (navn: Verdi) => string): Verdi {
+  const [modul, funksjon] = navn.split(".");
+  if (modul === "math") return mathKall(navn, alle);
+  const forste = alle.length - nokler.length;
+  const args = alle.slice(0, forste);
+  const valg = new Map(nokler.map((n, i) => [n, alle[forste + i]]));
+  if (modul === "np") return npKall(funksjon, args, valg, lesFil);
+  if (navn === "copy.deepcopy" || navn === "copy.copy") return funksjon === "copy" ? metode(args[0], "copy", [], []) : dypKopi(args[0]);
+  if (navn === "json.dumps") {
+    const indent = valg.get("indent");
+    return { type: "str", v: tilJson(args[0], { indent: indent && indent.type !== "NoneType" ? Number(somInt(indent)) : undefined, ascii: !valg.has("ensure_ascii") || erSann(valg.get("ensure_ascii") as Verdi) }) };
+  }
+  if (navn === "json.loads") {
+    if (args[0]?.type !== "str") throw new PythonFeil("TypeError", `the JSON object must be str, bytes or bytearray, not ${args[0]?.type}`, "json.loads() leser tekst. Verdien er allerede noe annet.");
+    return fraJson(args[0].v);
+  }
+  throw new PythonFeil("Vises ikke", navn, `${navn} er ikke tatt med her.`);
 }
 
 // ---------- Stegvis utregning ----------
@@ -927,6 +1099,7 @@ function neste(node: Node): Node | null {
     case "logisk": {
       const v = ferdig(node.v);
       if (!v) return neste(node.v);
+      if (v.type === "ndarray") return node;
       return erSann(v) === (node.op === "or") ? node : neste(node.h) ?? node;
     }
     case "kjede":
@@ -962,7 +1135,9 @@ function bytt(node: Node, mal: Node | Oppslag, ny?: Node): Node {
     case "fstreng": return { ...node, uttrykk: node.uttrykk.map(u => utenPar(b(u))) };
     case "indeks": return { ...node, obj: b(node.obj), i: utenPar(b(node.i)) };
     case "snitt": return { ...node, obj: b(node.obj), deler: node.deler.map(d => d && utenPar(b(d))) as typeof node.deler };
-    case "samling": return { ...node, ledd: node.ledd.map(l => utenPar(b(l))) };
+    case "omrade": return { ...node, deler: node.deler.map(d => d && utenPar(b(d))) };
+    case "attributt": return { ...node, obj: b(node.obj) };
+    case "samling": case "krolle": return { ...node, ledd: node.ledd.map(l => utenPar(b(l))) };
     case "bygg": return { ...node, iter: b(node.iter) };
     case "metode": return { ...node, obj: b(node.obj), args: node.args.map(a => utenPar(b(a))) };
     case "bin": {
@@ -978,6 +1153,11 @@ function bytt(node: Node, mal: Node | Oppslag, ny?: Node): Node {
 const utenPar = (node: Node): Node => (node.slag === "verdi" && node.par ? { ...node, par: false } : node);
 const somNode = (verdi: Verdi): Node => ({ slag: "verdi", verdi });
 
+function krolleverdi({ type, ledd }: Extract<Node, { slag: "krolle" }>): Verdi {
+  const v = ledd.map(l => ferdig(l) as Verdi);
+  return type === "set" ? lagMengde(v) : lagOrdbok(v.flatMap((n, i) => (i % 2 ? [] : [[n, v[i + 1]] as [Verdi, Verdi]])));
+}
+
 /** En liste der alle verdiene er regnet ut, er ferdig. Den lages på nytt hver gang linjen kjøres. */
 function samle(node: Node): Node {
   const s = (n: Node): Node => samle(n);
@@ -986,6 +1166,17 @@ function samle(node: Node): Node {
       const ledd = node.ledd.map(s);
       return ledd.every(l => l.slag === "verdi") ? somNode({ type: node.type, v: ledd.map(l => ferdig(l) as Verdi) }) : { ...node, ledd };
     }
+    case "krolle": {
+      const ledd = node.ledd.map(s);
+      // En nøkkel som kan endres, er en feil. Den oppdages når ordboken lages, i et eget steg.
+      const klar = ledd.every(l => l.slag === "verdi") && ledd.every((l, i) => (node.type === "dict" && i % 2 === 1) || hashbar(ferdig(l) as Verdi));
+      return klar ? somNode(krolleverdi({ ...node, ledd })) : { ...node, ledd };
+    }
+    case "omrade": {
+      const deler = node.deler.map(d => d && s(d));
+      return deler.every(d => !d || d.slag === "verdi") ? somNode({ type: "slice", v: deler.map(d => d && ferdig(d)) }) : { ...node, deler };
+    }
+    case "attributt": return { ...node, obj: s(node.obj) };
     case "verdi": case "navn": return node;
     case "par": return { ...node, indre: s(node.indre) };
     case "minus": case "ikke": return { ...node, arg: s(node.arg) };
@@ -1008,7 +1199,7 @@ function skriv(node: Node, mal: Node | null, aktiv = false): Bit[] {
     ...(i ? [ord(", ")] : []), ...(i >= args.length - nokler.length ? [ord(`${nokler[i - args.length + nokler.length]}=`)] : []), ...skriv(a, mal, pa)]);
   switch (node.slag) {
     case "verdi": {
-      const bit: Bit = { tekst: node.kilde ?? (node.verdi.type === "type" ? node.verdi.v : repr(node.verdi)), aktiv: pa, type: node.verdi.type };
+      const bit: Bit = { tekst: node.kilde ?? (node.verdi.type === "type" ? node.verdi.v : vis(node.verdi)), aktiv: pa, type: node.verdi.type };
       return node.par ? [ord("("), bit, ord(")")] : [bit];
     }
     case "navn": return [{ ...ord(node.navn), navn: true }];
@@ -1016,7 +1207,14 @@ function skriv(node: Node, mal: Node | null, aktiv = false): Bit[] {
     case "logisk": return [...skriv(node.v, mal, pa), ord(` ${node.op} `), ...skriv(node.h, mal, pa)];
     case "kjede": return node.ledd.flatMap((l, i) => [...(i ? [ord(` ${node.ops[i - 1]} `)] : []), ...skriv(l, mal, pa)]);
     case "valg": return [...skriv(node.ja, mal, pa), ord(" if "), ...skriv(node.betingelse, mal, pa), ord(" else "), ...skriv(node.nei, mal, pa)];
-    case "indeks": return [...skriv(node.obj, mal, pa), ord("["), ...skriv(node.i, mal, pa), ord("]")];
+    case "indeks": {
+      // a[0, 1] skrives uten parentes rundt tuppelet når det er en array.
+      const deler = node.i.slag === "verdi" && node.i.verdi.type === "tuple" && ferdig(node.obj)?.type !== "dict" ? [ord(node.i.verdi.v.map(repr).join(", "))] : skriv(node.i, mal, pa);
+      return [...skriv(node.obj, mal, pa), ord("["), ...deler, ord("]")];
+    }
+    case "omrade": return node.deler.flatMap((d, i) => [...(i === 1 || (i === 2 && d) ? [ord(":")] : []), ...(d ? skriv(d, mal, pa) : [])]);
+    case "attributt": return [...skriv(node.obj, mal, pa), ord(`.${node.navn}`)];
+    case "krolle": return [ord("{"), ...node.ledd.flatMap((l, i) => [...(i ? [ord(node.type === "dict" && i % 2 ? ": " : ", ")] : []), ...skriv(l, mal, pa)]), ord("}")];
     case "metode": return [...skriv(node.obj, mal, pa), ord(`.${node.navn}(`), ...rekke(node.args, node.nokler), ord(")")];
     case "snitt": return [...skriv(node.obj, mal, pa), ord("["),
       ...node.deler.flatMap((d, i) => [...(i > 0 && i <= node.kolon ? [ord(":")] : []), ...(d ? skriv(d, mal, pa) : [])]), ord("]")];
@@ -1064,12 +1262,14 @@ function sisteOperasjon({ op, v, h }: Extract<Node, { slag: "bin" }>): string {
   const typer = [v.verdi.type, h.verdi.type];
   if (op === "is" || op === "is not") return "is None spør om verdien er None.";
   if (op === "in" || op === "not in") {
-    return typer[1] === "str" ? "in spør om teksten til venstre finnes i teksten til høyre." : `in spør om verdien finnes i ${typer[1] === "list" ? "listen" : "samlingen"}.`;
+    return typer[1] === "str" ? "in spør om teksten til venstre finnes i teksten til høyre." : typer[1] === "dict" ? "in leter bare blant nøklene i ordboken." : `in spør om verdien finnes i ${typer[1] === "list" ? "listen" : typer[1] === "set" ? "mengden" : "samlingen"}.`;
   }
-  if (NIVA[op] === 1) {
+  if (NIVA[op] === 1 && !typer.includes("ndarray")) {
     if (typer[0] === "str" && typer[1] === "str" && op !== "==" && op !== "!=") return "Tekst sammenlignes tegn for tegn.";
     return typer.includes("str") && typer[0] !== typer[1] ? "Tekst og tall er aldri like." : "En sammenligning gir alltid True eller False.";
   }
+  if (typer.includes("ndarray")) return NIVA[op] === 1 ? "Sammenligningen gjøres for hvert element." : `${op} gjøres for hvert element i arrayen.`;
+  if (typer.includes("set")) return ({ "|": "| gir alt som er i minst én av mengdene.", "&": "& gir det som er i begge.", "-": "- gir det som bare er i den første.", "^": "^ gir det som er i nøyaktig én av dem." } as Record<string, string>)[op] ?? "Siste operasjon.";
   if (typer.includes("list")) return op === "+" ? "+ skjøter listene til en ny liste." : "* gjentar innholdet i en ny liste.";
   if (typer.includes("tuple")) return op === "+" ? "+ skjøter tuplene til et nytt tuppel." : "* gjentar innholdet i et nytt tuppel.";
   if (typer.includes("str")) return op === "+" ? "+ skjøter tekstene." : "* gjentar teksten.";
@@ -1093,6 +1293,10 @@ function kallGrunn({ navn, args }: Extract<Node, { slag: "kall" }>): string {
   if (navn === "range") return "range() lager en rekke av heltall.";
   if (navn === "list") return "list() lager en ny liste med de samme verdiene.";
   if (navn === "tuple") return "tuple() lager et tuppel med de samme verdiene.";
+  if (navn === "set") return "set() lager en mengde uten gjentakelser.";
+  if (navn === "np.array") return "Lager en array med de samme verdiene.";
+  if (navn === "json.dumps") return "Lager tekst i JSON-format.";
+  if (navn === "json.loads") return "Leser JSON-tekst og lager Python-verdier.";
   if (navn === "sum") return "sum() legger sammen verdiene.";
   if (navn === "sorted") return "sorted() gir en ny, sortert liste.";
   if (navn === "min") return "min() gir den minste verdien.";
@@ -1110,6 +1314,12 @@ const METODEGRUNN: Record<string, string> = {
   copy: "copy() gir en ny liste med det samme innholdet.",
 };
 
+const TEKSTGRUNN: Record<string, string> = {
+  split: "split() deler teksten og gir en liste.", join: "join() setter tekstene sammen med skilletegnet mellom.", replace: "replace() gir en ny tekst med byttene.",
+  strip: "strip() gir teksten uten tegnene i endene.", upper: "upper() gir en ny tekst med store bokstaver.", lower: "lower() gir en ny tekst med små bokstaver.",
+  find: "find() gir plassen til det første treffet, eller −1.", count: "count() teller treffene.",
+};
+
 function begrunn(rot: Node, mal: Node): string {
   const far = forelder(rot, mal);
   if (mal.slag === "logisk") {
@@ -1124,11 +1334,17 @@ function begrunn(rot: Node, mal: Node): string {
   if (mal.slag === "kjede") return "Alle sammenligningene i kjeden må være sanne.";
   if (mal.slag === "valg") return "Betingelsen velger hvilken av de to verdiene det blir.";
   if (mal.slag === "fstreng") return "Verdiene settes inn i teksten.";
-  if (mal.slag === "indeks") return ferdig(mal.obj)?.type === "str" ? "Hent tegnet på denne plassen." : "Hent verdien på denne plassen.";
+  if (mal.slag === "indeks") return ferdig(mal.obj)?.type === "str" ? "Hent tegnet på denne plassen." : ferdig(mal.obj)?.type === "dict" ? "Slå opp nøkkelen og hent verdien." : "Hent verdien på denne plassen.";
   if (mal.slag === "snitt") return "Hent utdraget. Plassen etter kolonet er ikke med.";
   if (mal.slag === "bygg") return "Regn ut uttrykket én gang for hver verdi, og samle svarene i en ny liste.";
   if (mal.slag === "metode" && ferdig(mal.obj)?.type === "list" && METODEGRUNN[mal.navn]) return METODEGRUNN[mal.navn];
-  if (mal.slag === "metode") return `.${mal.navn}() gir en ny verdi.`;
+  if (mal.slag === "metode") {
+    const type = ferdig(mal.obj)?.type;
+    if (type === "str" && TEKSTGRUNN[mal.navn]) return TEKSTGRUNN[mal.navn];
+    if (type === "dict" && mal.navn === "get") return "get() gir verdien, eller reserveverdien når nøkkelen mangler.";
+    return `.${mal.navn}() gir en ny verdi.`;
+  }
+  if (mal.slag === "attributt") return mal.navn === "shape" ? "shape gir antall rader og kolonner." : `.${mal.navn} er en opplysning om arrayen.`;
   if (mal.slag === "kall") return far?.node.slag === "kall" ? "Innerste funksjon først." : kallGrunn(mal);
   if (!far) return mal.slag === "bin" ? sisteOperasjon(mal) : "Siste operasjon.";
   if (far.node.slag === "par") return "Parentesen først.";
@@ -1149,9 +1365,13 @@ const navnI = (node: Node): string[] => (node.slag === "navn" ? [node.navn] : ba
 
 /** Det et uttrykk kan bruke i tillegg til variablene: egne funksjoner, importerte moduler og inndata. */
 export type Miljo = {
+  /** Uten en liste over moduler er alle bortsett fra math tilgjengelige. */
   moduler?: ReadonlySet<string>;
   /** Kaller en egen funksjon, input eller print. Gir undefined når navnet ikke er en av dem. */
   kall?: (navn: string, args: Verdi[], nokler: string[]) => Verdi | undefined;
+  /** Innholdet i en fil programmet har tilgang til. */
+  lesFil?: (navn: Verdi) => string;
+  filmetode?: (fil: Fil, navn: string, args: Verdi[]) => Verdi;
 };
 
 /** Leser «x = 5; navn = "Ada"» til variabler. Brukes av figurer som regner ut et uttrykk med variabler. */
@@ -1164,12 +1384,14 @@ export function minneFra(kilde?: string): Minne {
   return minne;
 }
 
+const harModul = (navn: string, miljo: Miljo) => miljo.moduler?.has(navn.split(".")[0]) ?? !navn.startsWith("math.");
+
 /** Regner ut et uttrykk og gir hvert steg. Syntaksfeil kastes, andre feil ligger i det siste steget. */
 export function regnUt(kilde: string | Node, minne: Minne = new Map(), miljo: Miljo = {}): Utregning {
   let node = typeof kilde === "string" ? lesUttrykk(kilde, true) : kilde;
   node = samle(utenPar(node));
   const steg: Steg[] = [];
-  const slaOpp: Oppslag = navn => minne.get(navn) ?? (miljo.moduler?.has("math") && navn in MATH_VERDIER ? float(MATH_VERDIER[navn])
+  const slaOpp: Oppslag = navn => minne.get(navn) ?? (navn in MATH_VERDIER && harModul(navn, miljo) ? float(MATH_VERDIER[navn])
     : TYPER.has(navn) ? { type: "type", v: navn as TypeNavn } : undefined);
   const navn = [...new Set(navnI(node))];
   // Verdiene til variablene settes inn i ett steg, så utregningen blir kort å følge.
@@ -1177,7 +1399,7 @@ export function regnUt(kilde: string | Node, minne: Minne = new Map(), miljo: Mi
     const bits = skriv(node, null).map(bit => ({ ...bit, aktiv: Boolean(bit.navn) }));
     const bare = node.slag === "navn";
     node = samle(utenPar(bytt(node, slaOpp)));
-    steg.push({ bits, grunn: "Bytt ut navnene med verdiene.", operasjon: navn.map(n => `${n} er ${repr(slaOpp(n) as Verdi)}`).join(", "),
+    steg.push({ bits, grunn: "Bytt ut navnene med verdiene.", operasjon: navn.map(n => `${n} er ${vis(slaOpp(n) as Verdi)}`).join(", "),
       resultat: bare && node.slag === "verdi" ? bilde(node.verdi) : undefined });
   }
   for (;;) {
@@ -1204,7 +1426,7 @@ export function regnUt(kilde: string | Node, minne: Minne = new Map(), miljo: Mi
 export function fasit(uttrykk: string, svar: "verdi" | "type", med?: string): string {
   try {
     const { svar: verdi } = regnUt(uttrykk, minneFra(med));
-    return verdi ? (svar === "type" ? verdi.type : repr(verdi)) : "Error";
+    return verdi ? (svar === "type" ? verdi.type : vis(verdi)) : "Error";
   } catch (e) {
     if (e instanceof PythonFeil) return "Error";
     throw e;
@@ -1213,7 +1435,7 @@ export function fasit(uttrykk: string, svar: "verdi" | "type", med?: string): st
 
 /** Pakker ut verdier til navn, som i a, b = verdi. */
 function pakkUt(verdi: Verdi, antall: number): Verdi[] {
-  if (!erSekvens(verdi) && verdi.type !== "str" && verdi.type !== "range") {
+  if (!ERSAMLING.has(verdi.type)) {
     throw new PythonFeil("TypeError", `cannot unpack non-iterable ${verdi.type} object`, `Det er ${antall} navn til venstre, men bare én verdi til høyre.`);
   }
   const verdier = [...elementer(verdi)];
@@ -1238,9 +1460,10 @@ function utfor(node: Node, minne: Minne, miljo: Miljo): Verdi {
     const args = node.args.map(verdi);
     const egen = miljo.kall?.(node.navn, args, node.nokler);
     if (egen) return egen;
-    if (!node.navn.startsWith("math.")) return kall(node.navn, args, node.nokler);
-    if (!miljo.moduler?.has("math")) throw new PythonFeil("NameError", "name 'math' is not defined", "Modulen math må importeres først.");
-    return mathKall(node.navn, args);
+    if (!node.navn.includes(".")) return kall(node.navn, args, node.nokler);
+    const [modul] = node.navn.split(".");
+    if (!harModul(node.navn, miljo)) throw new PythonFeil("NameError", `name '${modul}' is not defined`, `Modulen ${modul} må importeres først.`);
+    return modulkall(node.navn, args, node.nokler, miljo.lesFil ?? ingenFiler);
   }
   if (node.slag === "logisk") return erSann(verdi(node.v)) === (node.op === "or") ? verdi(node.v) : verdi(node.h);
   if (node.slag === "ikke") return bool(!erSann(verdi(node.arg)));
@@ -1250,12 +1473,24 @@ function utfor(node: Node, minne: Minne, miljo: Miljo): Verdi {
   }
   if (node.slag === "indeks") return indekser(verdi(node.obj), verdi(node.i));
   if (node.slag === "snitt") return utdrag(verdi(node.obj), node.deler.map(d => d && verdi(d)));
+  if (node.slag === "krolle") {
+    node.ledd.forEach((l, i) => { if (node.type === "set" || i % 2 === 0) krevHashbar(verdi(l), node.type === "set" ? "element" : "nøkkel"); });
+    return krolleverdi(node);
+  }
+  if (node.slag === "attributt") {
+    const obj = verdi(node.obj);
+    if (obj.type === "ndarray" && ARRAYATTRIBUTTER.has(node.navn)) return arrayattributt(obj, node.navn);
+    if (ARRAYATTRIBUTTER.has(node.navn) && !("np" in obj && obj.np)) throw new PythonFeil("AttributeError", `'${obj.type}' object has no attribute '${node.navn}'`, `${stor(TYPE_TEKST[obj.type])} har ikke ${node.navn}. Det har bare arrays.`);
+    if (METODER.has(node.navn)) throw new PythonFeil("Vises ikke", node.navn, `Mangler det parenteser etter ${node.navn}?`);
+    throw new PythonFeil("AttributeError", `'${obj.type}' object has no attribute '${node.navn}'`, obj.type === "dict" ? "Verdiene i en ordbok hentes med nøkkelen i hakeparenteser." : `${stor(TYPE_TEKST[obj.type])} har ingenting som heter ${node.navn}.`);
+  }
   if (node.slag === "bygg") {
     return liste(elementer(verdi(node.iter)).flatMap(v => {
       const inni = new Map([...minne, ...(node.navn.length === 1 ? [[node.navn[0], v] as const] : pakkUt(v, node.navn.length).map((x, i) => [node.navn[i], x] as const))]);
       return node.hvis && !erSann(delsvar(node.hvis, inni, miljo)) ? [] : [delsvar(node.uttrykk, inni, miljo)];
     }));
   }
+  if (node.slag === "metode" && verdi(node.obj).type === "TextIOWrapper" && miljo.filmetode) return miljo.filmetode(verdi(node.obj) as Fil, node.navn, node.args.map(verdi));
   if (node.slag === "metode") return metode(verdi(node.obj), node.navn, node.args.map(verdi), node.nokler);
   if (node.slag === "fstreng") {
     let nr = 0;
@@ -1285,7 +1520,8 @@ type Setning =
   | { slag: "hvis"; linje: number; grener: { linje: number; ord: string; betingelse?: Node; kropp: Setning[] }[] }
   | { slag: "def"; linje: number; navn: string; param: { navn: string; standard?: Node }[]; kropp: Setning[] }
   | { slag: "retur"; linje: number; uttrykk?: Node }
-  | { slag: "import"; linje: number; modul: string; navn?: string[] }
+  | { slag: "import"; linje: number; modul: string; navn?: string[]; som?: string }
+  | { slag: "med"; linje: number; uttrykk: Node; navn: string; kropp: Setning[] }
   | { slag: "pass"; linje: number };
 
 export type MinneRad = { navn: string; verdi: Verdi; endret: boolean };
@@ -1314,7 +1550,7 @@ export type ProgramSteg = {
   skrevet?: string;
   feil?: Feil;
 };
-export type Kjoring = { steg: ProgramSteg[]; utskrift: string[]; raa: string; feil?: Feil & { linje: number } };
+export type Kjoring = { steg: ProgramSteg[]; utskrift: string[]; raa: string; feil?: Feil & { linje: number }; /** Filene slik de er når programmet er ferdig. */ filer?: Record<string, string> };
 
 /** Merker rundt det brukeren skriver i utskriften. */
 export const INN = "\u0002";
@@ -1409,6 +1645,11 @@ class Programleser {
         const { betingelse, kropp } = this.gren(l, "while");
         return { slag: "while", linje: l.nr, betingelse: betingelse as Node, kropp };
       }
+      if (ord === "with") {
+        const m = /^with\s+(.+)\s+as\s+([\p{L}_][\p{L}\p{N}_]*)\s*(:.*)?$/u.exec(l.kilde);
+        if (!m) throw syntaksfeil("Skriv with open(filnavn) as navn, med kolon til slutt.");
+        return { slag: "med", linje: l.nr, uttrykk: lesUttrykk(m[1]), navn: m[2], kropp: this.kropp(l, m[3] ?? "", "'with' statement") };
+      }
       if (ord === "for") {
         const rest = l.kilde.slice(3);
         const { pos: ordIn } = finnUtenfor(rest, t => t.tekst === "in");
@@ -1466,11 +1707,11 @@ function lesSetning(kilde: string, linje: number): Setning {
   if (forst === "global") return { slag: "global", linje, navn: t.slice(1).filter(x => x.slag === "navn").map(x => x.tekst) };
   if (forst === "del") return { slag: "del", linje, mal: somMal(lesUttrykk(kilde.slice(3))) };
   if (forst === "import" || forst === "from") {
-    const m = /^(?:import (\w+)|from (\w+) import ([\w, ]+))$/.exec(kilde.replace(/\s*#.*$/, ""));
+    const m = /^(?:import (\w+)(?: as (\w+))?|from (\w+) import ([\w, ]+))$/.exec(kilde.replace(/\s*#.*$/, ""));
     if (!m) throw new PythonFeil("Vises ikke", "import", "Denne formen for import er ikke tatt med her.");
-    return { slag: "import", linje, modul: m[1] ?? m[2], navn: m[3]?.split(",").map(n => n.trim()) };
+    return { slag: "import", linje, modul: m[1] ?? m[3], som: m[2], navn: m[4]?.split(",").map(n => n.trim()) };
   }
-  const { pos, tekst: tegn } = finnUtenfor(kilde, x => /^(=|\+=|-=|\*=|\/=|\/\/=|%=|\*\*=)$/.test(x.tekst));
+  const { pos, tekst: tegn } = finnUtenfor(kilde, x => /^(=|\+=|-=|\*=|\/=|\/\/=|%=|\*\*=|\|=|&=)$/.test(x.tekst));
   if (pos >= 0 && forst !== "print") {
     if (!kilde.slice(0, pos).trim()) throw syntaksfeil("Til venstre for = må det stå et variabelnavn.");
     let venstre: Node;
@@ -1523,6 +1764,7 @@ const tildelte = (kropp: Setning[]): string[] => kropp.flatMap(s => {
     case "tilordning": return s.mal.flatMap(m => (m.slag === "navn" ? [m.navn] : []));
     case "for": return [...s.navn, ...tildelte(s.kropp)];
     case "while": return tildelte(s.kropp);
+    case "med": return [s.navn, ...tildelte(s.kropp)];
     case "hvis": return s.grener.flatMap(g => tildelte(g.kropp));
     default: return [];
   }
@@ -1542,8 +1784,10 @@ class Kjorer {
   private readonly moduler = new Set<string>();
   private readonly alias = new Map<string, string>();
   private readonly svar: string[];
-  constructor(svar: string[]) {
+  readonly filer: Map<string, string>;
+  constructor(svar: string[], filer: Record<string, string>) {
     this.svar = [...svar];
+    this.filer = new Map(Object.entries(filer));
   }
 
   start(program: Setning[]) {
@@ -1565,16 +1809,16 @@ class Kjorer {
       ...(steg.svar && { svar: bilde(steg.svar) }), ...(steg.args && { args: steg.args.map(bilde) }),
       minne: rader.map(([navn, verdi]) => {
         const for_ = ramme.forrige.get(navn);
-        return { navn, verdi: bilde(verdi), endret: Boolean(endret?.includes(navn)) || (for_ !== undefined && for_ !== repr(verdi)) };
+        return { navn, verdi: bilde(verdi), endret: Boolean(endret?.includes(navn)) || (for_ !== undefined && for_ !== kjennetegn(verdi)) };
       }),
     });
-    ramme.forrige = new Map(rader.map(([navn, verdi]) => [navn, repr(verdi)]));
+    ramme.forrige = new Map(rader.map(([navn, verdi]) => [navn, kjennetegn(verdi)]));
   }
 
   private miljo(ramme: Ramme, linje: number): { minne: Minne; miljo: Miljo } {
     return {
       minne: ramme === this.globale ? ramme.minne : new Map([...[...this.globale.minne].filter(([n]) => !ramme.lokale.has(n)), ...ramme.minne]),
-      miljo: { moduler: this.moduler, kall: (navn, args, nokler) => this.kall(navn, args, nokler, ramme, linje) },
+      miljo: { moduler: this.moduler, kall: (navn, args, nokler) => this.kall(navn, args, nokler, ramme, linje), lesFil: navn => this.filer.get(tekst(navn)) ?? ingenFiler(navn), filmetode: (fil, navn, args) => this.filmetode(fil, navn, args) },
     };
   }
 
@@ -1598,7 +1842,12 @@ class Kjorer {
     }
     const { minne, miljo } = this.miljo(ramme, linje);
     const o = delsvar(mal.obj, minne, miljo);
-    if (o.type !== "list") throw new PythonFeil("TypeError", `'${o.type}' object does not support item assignment`, `${TYPE_TEKST[o.type][0].toUpperCase()}${TYPE_TEKST[o.type].slice(1)} kan ikke endres etter at den er laget.`);
+    if (o.type === "dict" && mal.slag === "indeks") { settNokkel(o, delsvar(mal.i, minne, miljo), verdi); return undefined; }
+    if (o.type === "ndarray") {
+      settIArray(o, mal.slag === "indeks" ? indeksdeler(delsvar(mal.i, minne, miljo)) : [{ type: "slice", v: mal.deler.map(d => d && delsvar(d, minne, miljo)) }], verdi);
+      return undefined;
+    }
+    if (o.type !== "list") throw new PythonFeil("TypeError", `'${o.type}' object does not support item assignment`, o.type === "set" ? "En mengde har ingen plasser. Bruk add()." : `${stor(TYPE_TEKST[o.type])} kan ikke endres etter at den er laget.`);
     if (mal.slag === "indeks") {
       o.v[gyldigPlass(o, delsvar(mal.i, minne, miljo))] = verdi;
       return undefined;
@@ -1623,6 +1872,8 @@ class Kjorer {
     }
     const { minne, miljo } = this.miljo(ramme, linje);
     const o = delsvar(mal.obj, minne, miljo);
+    if (o.type === "dict" && mal.slag === "indeks") return slettNokkel(o, delsvar(mal.i, minne, miljo));
+    if (o.type === "ndarray") throw new PythonFeil("ValueError", "cannot delete array elements", "En array har fast størrelse, så ingenting kan fjernes.");
     if (o.type !== "list") throw new PythonFeil("TypeError", `'${o.type}' object doesn't support item deletion`, `Du kan ikke fjerne noe fra ${TYPE_TEKST[o.type]}.`);
     const bort = new Set(mal.slag === "indeks" ? [gyldigPlass(o, delsvar(mal.i, minne, miljo))] : snittplasser(o.v.length, mal.deler.map(d => d && delsvar(d, minne, miljo))));
     o.v.splice(0, o.v.length, ...o.v.filter((_, n) => !bort.has(n)));
@@ -1676,7 +1927,9 @@ class Kjorer {
       return { type: "str", v: svar };
     }
     const modul = this.alias.get(navn);
-    if (modul) return mathKall(modul, args);
+    if (modul) return modulkall(modul, args, nokler, ingenFiler);
+    if (navn === "open") return this.apne(args);
+    if (navn === "json.dump" || navn === "json.load") return this.jsonFil(navn, args, nokler);
     const f = this.funksjoner.get(navn);
     if (!f) return undefined;
     const minne = this.parametre(f, args, nokler);
@@ -1688,6 +1941,57 @@ class Kjorer {
     const slutt = this.blokk(f.kropp, ny, undefined);
     if (slutt && typeof slutt === "object") return slutt.retur;
     this.logg(ny, { linje: siste(f.kropp), slag: "retur", navn, svar: INGEN });
+    return INGEN;
+  }
+
+  private importer({ modul, navn, som, linje }: Extract<Setning, { slag: "import" }>) {
+    const kjent = modul === "numpy" ? som === "np" : modul === "math" || modul === "json" || modul === "copy";
+    if (!kjent) throw new Stopp({ navn: "Vises ikke", melding: modul, forklaring: `Modulen ${modul} er ikke tatt med her.`, linje });
+    if (navn) navn.forEach(n => this.alias.set(n, `${modul}.${n}`)); else this.moduler.add(som ?? modul);
+  }
+
+  /** open(navn, modus). Filene finnes bare i minnet mens programmet kjører. */
+  private apne(args: Verdi[]): Verdi {
+    const navn = tekst(args[0]);
+    const modus = args[1] ? tekst(args[1]) : "r";
+    if (!["r", "w", "a"].includes(modus)) throw new PythonFeil("Vises ikke", modus, "Bare r, w og a er tatt med her.");
+    if (modus === "r" && !this.filer.has(navn)) ingenFiler(args[0]);
+    if (modus !== "r") this.filer.set(navn, modus === "a" ? this.filer.get(navn) ?? "" : "");
+    return { type: "TextIOWrapper", v: { navn, modus, lest: false, lukket: false } };
+  }
+
+  private jsonFil(navn: string, args: Verdi[], nokler: string[]): Verdi {
+    if (!this.moduler.has("json")) throw new PythonFeil("NameError", "name 'json' is not defined", "Modulen json må importeres først.");
+    const skriver = navn === "json.dump";
+    const fil = args[skriver ? 1 : 0];
+    if (fil?.type === "str") throw new PythonFeil("AttributeError", `'str' object has no attribute '${skriver ? "write" : "read"}'`, `${navn}() trenger en åpen fil, ikke filnavnet.`);
+    if (fil?.type !== "TextIOWrapper") throw new PythonFeil("TypeError", `${navn.slice(5)}() missing 1 required positional argument`, `${navn}() trenger en åpen fil.`);
+    if (!skriver) return fraJson(this.les(fil));
+    const { v } = modulkall("json.dumps", [args[0], ...args.slice(2)], nokler, ingenFiler);
+    return this.skriv(fil, v as string);
+  }
+
+  private filmetode(fil: Fil, navn: string, args: Verdi[]): Verdi {
+    if (navn === "read") return { type: "str", v: this.les(fil) };
+    if (navn === "close") { fil.v.lukket = true; return INGEN; }
+    if (navn !== "write") throw new PythonFeil("Vises ikke", navn, `Metoden ${navn} er ikke tatt med her.`);
+    if (args[0]?.type !== "str") throw new PythonFeil("TypeError", `write() argument must be str, not ${args[0]?.type}`, "Bare tekst kan skrives til en fil.");
+    this.skriv(fil, args[0].v);
+    return int(BigInt(args[0].v.length));
+  }
+
+  private les(fil: Fil): string {
+    if (fil.v.lukket) throw new PythonFeil("ValueError", "I/O operation on closed file.", "Filen er lukket. Les den inne i with-blokken.");
+    if (fil.v.modus !== "r") throw new PythonFeil("Vises ikke", "read", "Filen er åpnet for skriving.");
+    const innhold = fil.v.lest ? "" : this.filer.get(fil.v.navn) ?? "";
+    fil.v.lest = true;
+    return innhold;
+  }
+
+  private skriv(fil: Fil, innhold: string): Verdi {
+    if (fil.v.lukket) throw new PythonFeil("ValueError", "I/O operation on closed file.", "Filen er lukket. Skriv til den inne i with-blokken.");
+    if (fil.v.modus === "r") throw new PythonFeil("Vises ikke", "write", "Filen er åpnet for lesing.");
+    this.filer.set(fil.v.navn, (this.filer.get(fil.v.navn) ?? "") + innhold);
     return INGEN;
   }
 
@@ -1710,11 +2014,20 @@ class Kjorer {
           this.logg(ramme, { linje: s.linje, slag: "del", navn: klartekst(s.mal) });
           break;
         case "import":
-          if (s.modul !== "math") throw new Stopp({ navn: "Vises ikke", melding: s.modul, forklaring: `Modulen ${s.modul} er ikke tatt med her.`, linje: s.linje });
-          if (s.navn) s.navn.forEach(n => (`math.${n}` in MATH_VERDIER ? ramme.minne.set(n, float(MATH_VERDIER[`math.${n}`])) : this.alias.set(n, `math.${n}`)));
-          else this.moduler.add(s.modul);
+          this.importer(s);
+          for (const n of s.navn ?? []) if (`${s.modul}.${n}` in MATH_VERDIER) ramme.minne.set(n, float(MATH_VERDIER[`${s.modul}.${n}`]));
           this.logg(ramme, { linje: s.linje, slag: "import", navn: s.modul });
           break;
+        case "med": {
+          const u = this.regn(s.uttrykk, ramme, s.linje, "tilordning");
+          const fil = u.svar as Fil;
+          ramme.minne.set(s.navn, fil);
+          this.logg(ramme, { linje: s.linje, slag: "tilordning", utregninger: [u], tildelt: [{ mal: s.navn, verdi: fil }] });
+          const slutt = this.blokk(s.kropp, ramme, videre);
+          fil.v.lukket = true;
+          if (slutt) return slutt;
+          break;
+        }
         case "def":
           this.funksjoner.set(s.navn, { ...s, verdier: new Map(s.param.flatMap(p => (p.standard ? [[p.navn, this.regn(p.standard, ramme, s.linje, "def").svar as Verdi] as const] : []))) });
           this.logg(ramme, { linje: s.linje, slag: "def", navn: s.navn });
@@ -1742,6 +2055,12 @@ class Kjorer {
             break;
           }
           const u = this.regn(s.uttrykk, ramme, s.linje, "tilordning");
+          if (gammel?.type === "ndarray" && s.mal[0].slag === "navn") {
+            // += på en array endrer tallene i den samme arrayen.
+            this.prov(ramme, s.linje, "tilordning", [u], () => endreArray(gammel, u.svar as Verdi));
+            this.logg(ramme, { linje: s.linje, slag: "tilordning", utregninger: [u], tildelt: [{ mal: klartekst(s.mal[0]), verdi: bilde(gammel) }] });
+            break;
+          }
           const verdier = this.prov(ramme, s.linje, "tilordning", [u], () => (s.mal.length === 1 ? [u.svar as Verdi] : pakkUt(u.svar as Verdi, s.mal.length)));
           const berort = this.prov(ramme, s.linje, "tilordning", [u], () => s.mal.map((m, n) => this.sett(m, verdier[n], ramme, s.linje)));
           this.logg(ramme, { linje: s.linje, slag: "tilordning", utregninger: [u], tildelt: s.mal.map((m, n) => ({ mal: klartekst(m), verdi: bilde(verdier[n]) })) }, berort.filter(n => n !== undefined));
@@ -1772,7 +2091,15 @@ class Kjorer {
     // Listen leses mens løkken går, så endringer i den merkes. De andre samlingene kan ikke endres.
     const verdier = this.prov(ramme, s.linje, "for", [u], () => elementer(u.svar as Verdi));
     const navn = s.navn.join(", ");
+    // En ordbok eller en mengde kan ikke få flere eller færre nøkler mens løkken går gjennom den.
+    const samling = u.svar as Verdi;
+    const vokter = samling.type === "dict" || samling.type === "set" ? samling : "kilde" in samling ? samling.kilde : undefined;
+    const antall = vokter?.v.length;
+    const uendret = () => this.prov(ramme, s.linje, "for", [], () => {
+      if (vokter && vokter.v.length !== antall) throw new PythonFeil("RuntimeError", `${vokter.type === "set" ? "Set" : "dictionary"} changed size during iteration`, `Du kan ikke legge til eller fjerne noe i ${vokter.type === "set" ? "mengden" : "ordboken"} mens løkken går gjennom den.`);
+    });
     for (let i = 0; i < verdier.length; i++) {
+      uendret();
       const deler = this.prov(ramme, s.linje, "for", [], () => (s.navn.length === 1 ? [verdier[i]] : pakkUt(verdier[i], s.navn.length)));
       s.navn.forEach((n, k) => (ramme.hentet.has(n) ? this.globale : ramme).minne.set(n, deler[k]));
       this.logg(ramme, { linje: s.linje, slag: "for", navn, utregninger: i ? [] : [u], svar: verdier[i], runde: i + 1, videre: s.kropp[0].linje }, s.navn);
@@ -1780,6 +2107,7 @@ class Kjorer {
       if (slutt === "break") return undefined;
       if (typeof slutt === "object") return slutt;
     }
+    uendret();
     this.logg(ramme, { linje: s.linje, slag: "for", navn, utregninger: verdier.length ? [] : [u], videre: etter });
     return undefined;
   }
@@ -1787,7 +2115,7 @@ class Kjorer {
   private whileLokke(s: Extract<Setning, { slag: "while" }>, ramme: Ramme, etter: number | undefined): Slutt | undefined {
     for (let runde = 1; ; runde++) {
       const u = this.regn(s.betingelse, ramme, s.linje, "betingelse");
-      const ja = erSann(u.svar as Verdi);
+      const ja = this.prov(ramme, s.linje, "betingelse", [u], () => erSann(u.svar as Verdi));
       this.logg(ramme, { linje: s.linje, slag: "betingelse", navn: "while", utregninger: [u], svar: bool(ja), runde: ja ? runde : undefined, videre: ja ? s.kropp[0].linje : etter });
       if (!ja) return undefined;
       const slutt = this.blokk(s.kropp, ramme, s.linje);
@@ -1800,7 +2128,7 @@ class Kjorer {
     for (const [i, gren] of s.grener.entries()) {
       if (!gren.betingelse) return this.blokk(gren.kropp, ramme, etter);
       const u = this.regn(gren.betingelse, ramme, gren.linje, "betingelse");
-      const ja = erSann(u.svar as Verdi);
+      const ja = this.prov(ramme, gren.linje, "betingelse", [u], () => erSann(u.svar as Verdi));
       const neste = s.grener[i + 1];
       const videre = ja ? gren.kropp[0].linje : neste ? (neste.betingelse ? neste.linje : neste.kropp[0].linje) : etter;
       this.logg(ramme, { linje: gren.linje, slag: "betingelse", navn: gren.ord, utregninger: [u], svar: bool(ja), videre });
@@ -1815,8 +2143,8 @@ const siste = (kropp: Setning[]): number => {
   return s.slag === "hvis" ? siste(s.grener[s.grener.length - 1].kropp) : s.linje;
 };
 
-/** Kjører et program. `svar` er det brukeren skriver til hver input(). En syntaksfeil oppdages før noe kjøres, slik som i Python. */
-export function kjorProgram(kilde: string, svar: string[] = []): Kjoring {
+/** Kjører et program. `svar` er det brukeren skriver til hver input(), og `filer` er filene programmet kan lese. En syntaksfeil oppdages før noe kjøres, slik som i Python. */
+export function kjorProgram(kilde: string, svar: string[] = [], filer: Record<string, string> = {}): Kjoring {
   let program: Setning[];
   try {
     program = new Programleser(kilde).alt();
@@ -1824,12 +2152,12 @@ export function kjorProgram(kilde: string, svar: string[] = []): Kjoring {
     if (!(e instanceof Lesefeil)) throw e;
     return { steg: [], utskrift: [], raa: "", feil: e.feil };
   }
-  const kjorer = new Kjorer(svar);
+  const kjorer = new Kjorer(svar, filer);
   try {
     kjorer.start(program);
   } catch (e) {
     if (!(e instanceof Stopp)) throw e;
     return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa, feil: e.feil };
   }
-  return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa };
+  return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa, filer: Object.fromEntries(kjorer.filer) };
 }
