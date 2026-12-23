@@ -104,19 +104,22 @@ function own(source, variables) {
 
 // Each finished lecture: its programs, exam tables and every expression its pages show with an answer, which is
 // uttrykk="…" (with med="…"), uttrykk={'…'} and rad("…", …).
-const LECTURES = await Promise.all(READY_LECTURES.map(async ({ key }) => {
-  const folder = new URL(`../src/subjects/tdt4109/lectures/forelesning-${key.slice(1).padStart(2, "0")}/`, import.meta.url);
+async function readPages(key, name) {
+  const folder = new URL(`../src/subjects/tdt4109/lectures/${name}/`, import.meta.url);
   const { PROGRAM, SVAR = {}, FILER = {}, EKSAMEN = {}, EKSTRA = [] } = await import(new URL("eksempler.ts", folder));
-  const pages = readdirSync(folder).filter(name => name.endsWith(".tsx")).map(name => readFileSync(new URL(name, folder), "utf8"));
+  const pages = readdirSync(folder).filter(file => file.endsWith(".tsx")).map(file => readFileSync(new URL(file, folder), "utf8"));
   const shown = pages.flatMap(page => [
     ...[...page.matchAll(/ uttrykk=(?:"([^"]+)"|\{'([^']+)'\})(?: med="([^"]+)")?/g)].map(m => [m[1] ?? m[2], m[3]]),
     ...[...page.matchAll(/\brad\(("(?:[^"\\]|\\.)*")/g)].map(m => [JSON.parse(m[1])]),
   ]);
   const tables = pages.flatMap(page => [...page.matchAll(/svar="(verdi|type)" uttrykk=\{EKSAMEN\.(\w+)\}(?: med="([^"]+)")? valg=\{(\[.*?\])\} \/>/g)])
-    .map(([, svar, name, med, choices]) => ({ svar, name, med, choices: JSON.parse(choices) }));
-  return { key, PROGRAM, SVAR, FILER, EKSAMEN, EKSTRA, shown, tables };
-}));
-const SHOWN = LECTURES.flatMap(lecture => lecture.shown);
+    .map(([, svar, table, med, choices]) => ({ svar, name: table, med, choices: JSON.parse(choices) }));
+  return { key, PROGRAM, SVAR, FILER, EKSAMEN, EKSTRA, pages, shown, tables };
+}
+const LECTURES = await Promise.all(READY_LECTURES.map(({ key }) => readPages(key, `forelesning-${key.slice(1).padStart(2, "0")}`)));
+// The course summary (Pensumoppsummering) shows code and answers in the same way.
+const SUMMARY = await readPages("pensum", "pensum");
+const SHOWN = [...LECTURES, SUMMARY].flatMap(lecture => lecture.shown);
 const TASKS = LECTURES.flatMap(({ tables, EKSAMEN }) => tables.flatMap(({ name, med }) => EKSAMEN[name].map(u => [u.regn ?? u.vis, med])));
 
 const VALUES = ["0", "7", "-3", "2.5", "3.0", "-0.5", "'ab'", "''", "'4'", "True", "False"];
@@ -239,7 +242,7 @@ test("expressions give the same value, type and error as Python", t => {
 });
 
 test("every program in the lectures prints the same and stops with the same error as Python", t => {
-  const programs = LECTURES.flatMap(({ key, PROGRAM, SVAR, FILER, EKSTRA }) => [
+  const programs = [...LECTURES, SUMMARY].flatMap(({ key, PROGRAM, SVAR, FILER, EKSTRA }) => [
     ...Object.entries(PROGRAM).map(([name, source]) => ({ name: `${key} ${name}`, source, answers: SVAR[name] ?? [], files: FILER[name] })),
     ...EKSTRA.map(source => ({ name: `${key} extra`, source, answers: [] })),
   ]);
@@ -306,6 +309,22 @@ test("every learning goal has a source and a theme, and every theme has a goal",
       assert.ok(LAERINGSMAL[key].some(goal => goal.temaer.includes(theme.id)), theme.title);
     }
   }
+});
+
+test("the course summary covers every lecture and links to themes that exist", async () => {
+  const { LECTURE_OUTLINES } = await import("../src/subjects/generated/lectureOutlines.ts");
+  const numbers = SUMMARY.pages.flatMap(page => [
+    ...[...page.matchAll(/temaer=\{(\[.*?\])\}/g)].flatMap(m => JSON.parse(m[1])),
+    ...[...page.matchAll(/<Tema nr="([^"]+)"/g)].map(m => m[1]),
+  ]);
+  for (const number of numbers) {
+    const [lecture, label] = number.split(".");
+    assert.ok(LECTURE_OUTLINES.tdt4109[`f${lecture}`]?.some(theme => theme.label === label), number);
+  }
+  for (const { key } of LECTURES) assert.ok(numbers.some(number => `f${number.split(".")[0]}` === key), key);
+  // Every program is shown, so an unused one is noticed.
+  const text = SUMMARY.pages.join("\n");
+  for (const name of Object.keys(SUMMARY.PROGRAM)) assert.match(text, new RegExp(`navn="${name}"|PROGRAM\\.${name}\\b`), name);
 });
 
 test("the lecture module does not import from another subject", () => {
