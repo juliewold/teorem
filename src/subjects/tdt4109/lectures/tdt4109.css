@@ -222,6 +222,38 @@
 .fl-root .itgk-plott .is-kake path { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
 .fl-root .itgk-plott .is-andel { fill: var(--fg); font-weight: 650; }
 
+/* ---------- Pensumoppsummering ---------- */
+.fl-root .itgk-pensum { max-width: 46rem; margin: 0 auto; }
+.fl-root .itgk-innhold { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 16px 32px; margin: 24px 0 8px; }
+.fl-root .itgk-innhold h2 { margin: 0 0 4px; color: var(--muted); font-size: 0.85rem; font-weight: 600; }
+.fl-root .itgk-innhold ol { margin: 0; padding: 0; list-style: none; }
+.fl-root .itgk-innhold li { margin: 0; }
+.fl-root .itgk-innhold a { display: flex; gap: 8px; padding: 5px 0; color: var(--fg); line-height: 1.4; text-decoration: none; }
+.fl-root .itgk-innhold a:hover { text-decoration: underline; }
+.fl-root .itgk-innhold a > span { flex: 0 0 1.4rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fl-root .itgk-pensum > section { padding: 28px 0 0; border-top: 1px solid var(--line); margin-top: 28px; scroll-margin-top: var(--app-topbar-height, 77px); }
+.fl-root .itgk-pensum > section > h2 { margin: 0 0 12px; }
+.fl-root .itgk-pensum > section > h2 > span { margin-right: 12px; color: var(--muted); }
+.fl-root .itgk-pensum > section > h2 > a { color: inherit; text-decoration: none; }
+.fl-root .itgk-pensum > section > h2 > a:hover { text-decoration: underline; }
+.fl-root .itgk-pensum h3 { margin: 1.6em 0 0.4em; padding: 0; border: 0; font-size: 1.05rem; }
+.fl-root .itgk-pensum :is(p, ul, ol) { margin-block: 8px; }
+.fl-root .itgk-pensum .itgk-tabell { margin: 8px 0 14px; }
+.fl-root .itgk-pensum .itgk-tabell :is(th,td) { padding-block: 5px; line-height: 1.4; }
+.fl-root .itgk-pensum figure { margin: 12px 0 14px; }
+.fl-root .itgk-pensum .itgk-kode { margin: 8px 0 12px; }
+.fl-root .itgk-pensum .itgk-kode pre { padding: 10px 0; }
+.fl-root .itgk-pensum .itgk-kode :is(pre,code) { line-height: 1.55; }
+.fl-root .itgk-pensum .itgk-kode :is(pre,code), .fl-root .itgk-pensum .itgk-utskrift-linjer { font-size: 0.85rem; }
+.fl-root .itgk-pensum .itgk-linjenr { flex-basis: 2rem; padding-right: 12px; }
+.fl-root .itgk-pensum .itgk-utskrift { padding: 6px 18px 10px 2rem; }
+.fl-root .itgk-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 6px 16px; align-items: start; }
+.fl-root .itgk-par > div { min-width: 0; }
+.fl-root .itgk-pensum .itgk-par-tittel { margin: 10px 0 0; font-weight: 600; font-size: 0.95rem; }
+.fl-root.itgk .itgk-pensum .itgk-par-tittel > code { padding: 0; background: none; }
+.fl-root .itgk-lesmer { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 18px 0 0; font-size: 0.92rem; }
+.fl-root .itgk-lesmer span { color: var(--muted); }
+
 /* ---------- Kjør linje for linje, og kryssoppgaver ---------- */
 .fl-root .itgk-knapper { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 12px 0; }
 .fl-root .itgk-knapper > span { color: var(--muted); font-size: 0.92rem; }

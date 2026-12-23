@@ -85,6 +85,16 @@ uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står 
 - Tilfeldige tall trekkes likt som i Python. Programmer med `random` starter med `random.seed`, så leseren får samme svar.
 - Filer som programmene leser, ligger i `FILER` i `eksempler.ts`.
 
+## Pensumoppsummeringen
+
+`lectures/pensum/` er hele kurset på én side, på adressen `forelesninger/pensum`. Den er til repetisjon rett før eksamen.
+
+- Én del per forelesning, og så delene som går på tvers: forskjeller, mønstre, feilmeldinger og siste sjekk.
+- Alt vises uten å klikke, og innholdslisten øverst går rett til en del.
+- Tabeller, figurer og korte programmer kommer før tekst. Forklaringen står i temaet, og hver del lenker dit med `LesMer`.
+- Den innfører ikke noe nytt. Endres et tema, må delen som bygger på det, sjekkes.
+- `LesMer` og `Tema` tar nummeret leseren ser, for eksempel `6.11`. Testen sier fra når et nummer ikke finnes.
+
 ## Pensum og kilder
 
 - Emnet har ingen nummerert målliste. Målene i `laeringsmal.ts` er formulert ut fra emnematerialet, og hvert mål har kilde og tema.
