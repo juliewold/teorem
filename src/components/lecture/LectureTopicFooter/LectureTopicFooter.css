@@ -22,7 +22,7 @@
   border-radius: 10px;
   background: var(--app-surface);
   color: var(--app-text);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   text-decoration: none;
 }
 

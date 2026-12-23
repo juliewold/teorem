@@ -79,7 +79,7 @@ export const NotePage = () => {
 
   if (isLoadingNote) {
     return (
-      <main className="note-page site-container">
+      <main className="note-page page-container">
         <LoadingPlaceholder label="Laster notat..." />
       </main>
     );
@@ -87,7 +87,7 @@ export const NotePage = () => {
 
   if (!subject || !note) {
     return (
-      <main className="note-page site-container">
+      <main className="note-page page-container">
 
         <h1>Fant ikke notatet</h1>
 
@@ -99,7 +99,7 @@ export const NotePage = () => {
   const resourceId = noteProgressId(subject.id, note.slug);
 
   return (
-    <main className="note-page site-container">
+    <main className="note-page page-container">
       <nav
         className="note-navigation note-navigation-sticky"
         aria-label="Navigasjon mellom notater"

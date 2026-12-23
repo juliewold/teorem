@@ -7,7 +7,7 @@
 .fl-root .eks-eyebrow { font-size: 13px; color: var(--muted); letter-spacing: 0.02em; }
 .fl-root .eks-ingress { color: var(--muted); margin: 0 0 10px; font-size: 0.95rem; }
 .fl-root .eks-om { margin: 0 0 16px; font-size: 0.95rem; }
-.fl-root .eks-om > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.fl-root .eks-om > summary { cursor: pointer; font-weight: var(--weight-semibold); color: var(--accent); }
 .fl-root .eks-om p { margin: 8px 0 0; }
 .fl-root .eks-oversikt, .fl-root .eks-avvik { margin: 0 0 18px; padding: 12px 0 0; border-top: 1px solid var(--line); }
 .fl-root .eks-oversikt h2, .fl-root .eks-avvik h2 { margin: 0 0 8px; font-size: 1.1rem; }
@@ -31,22 +31,22 @@
 .fl-root .eks-liste, .fl-root .eks-rekke { padding-left: 20px; margin: 6px 0; }
 .fl-root .eks-tekst-liten { font-size: 14px; color: var(--muted); }
 .fl-root .eks-svarliste { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 4px; }
-.fl-root .eks-svarliste code { font-weight: 700; }
+.fl-root .eks-svarliste code { font-weight: var(--weight-semibold); }
 .fl-root .eks-losning { display: grid; gap: 12px; min-width: 0; }
 .fl-root .eks-finne { border-left: 4px solid var(--accent); padding: 6px 10px; background: var(--bg); border-radius: 8px; }
-.fl-root .eks-finne > span { display: block; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+.fl-root .eks-finne > span { display: block; font-weight: var(--weight-semibold); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
 .fl-root .eks-kildenote { font-size: 14px; color: var(--muted); margin: 0; }
 .fl-root .eks-se-etter { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
-.fl-root .eks-se-etter > span { font-weight: 700; color: var(--fg); }
+.fl-root .eks-se-etter > span { font-weight: var(--weight-semibold); color: var(--fg); }
 .fl-root .eks-tabell-liten { border-collapse: collapse; margin: 8px 0; font-size: 14px; max-width: 100%; display: block; overflow-x: auto; }
 .fl-root .eks-tabell-liten th, .fl-root .eks-tabell-liten td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
 .fl-root .eks-tabell-liten th { background: var(--bg); }
 .fl-root .eks-kontrolltabell td { text-align: center; min-width: 4.5rem; }
-.fl-root .eks-kontrolltabell td code { font-weight: 700; }
+.fl-root .eks-kontrolltabell td code { font-weight: var(--weight-semibold); }
 .fl-root .eks-bitfelt { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 8px 0; display: grid; gap: 6px; min-width: 0; }
 .fl-root .eks-bitfelt-tittel { font-size: 13px; color: var(--muted); }
 .fl-root .eks-bitfelt-rad { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; min-width: 0; }
-.fl-root .eks-bitfelt-navn { font-weight: 700; min-width: 5.5rem; }
+.fl-root .eks-bitfelt-navn { font-weight: var(--weight-semibold); min-width: 5.5rem; }
 .fl-root .eks-bitfelt-pos { color: var(--muted); font-size: 13px; min-width: 4.5rem; }
 .fl-root .eks-bitfelt-verdi { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; padding: 2px 8px; border-radius: 6px; overflow-wrap: anywhere; word-break: break-all; }
 .fl-root .eks-bitfelt-merke { color: var(--muted); font-size: 13px; }
@@ -55,27 +55,27 @@
 .fl-root .eks-signaler { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .fl-root .eks-signal { display: inline-flex; align-items: center; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
 .fl-root .eks-signal-navn { padding: 4px 8px; background: var(--bg); font-size: 14px; }
-.fl-root .eks-signal-verdi { padding: 4px 10px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.fl-root .eks-signal-verdi { padding: 4px 10px; font-weight: var(--weight-semibold); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .fl-root .eks-signal-1 .eks-signal-verdi { background: #dcfce7; color: #14532d; }
 .fl-root .eks-signal-0 .eks-signal-verdi { background: var(--surface); color: var(--muted); }
 .fl-root .eks-signal-x .eks-signal-verdi { background: #fef9c3; color: #713f12; }
 .fl-root .eks-kjede { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin: 10px 0; }
 .fl-root .eks-kjede-steg { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .fl-root .eks-node { border: 2px solid; border-radius: 10px; padding: 8px 10px; background: var(--surface); font-size: 14px; min-width: 11rem; }
-.fl-root .eks-node-tittel { font-weight: 700; margin-bottom: 4px; }
+.fl-root .eks-node-tittel { font-weight: var(--weight-semibold); margin-bottom: 4px; }
 .fl-root .eks-node span { color: var(--muted); }
 .fl-root .eks-node code { overflow-wrap: anywhere; }
 .fl-root .eks-kjede-pil { color: var(--muted); font-size: 13px; white-space: nowrap; }
 .fl-root .eks-samlebaand-wrap { overflow-x: auto; max-width: 100%; margin: 8px 0; }
 .fl-root .eks-samlebaand { border-collapse: collapse; font-size: 13px; }
 .fl-root .eks-samlebaand th, .fl-root .eks-samlebaand td { border: 1px solid var(--line); padding: 4px 6px; text-align: center; min-width: 3rem; white-space: nowrap; }
-.fl-root .eks-samlebaand th[scope="row"] { text-align: left; white-space: nowrap; font-weight: 600; }
+.fl-root .eks-samlebaand th[scope="row"] { text-align: left; white-space: nowrap; font-weight: var(--weight-semibold); }
 .fl-root .eks-celle-IF { background: #ede9fe; color: #5b21b6; }
 .fl-root .eks-celle-ID { background: #ccfbf1; color: #0f766e; }
 .fl-root .eks-celle-EX { background: #fef3c7; color: #92400e; }
 .fl-root .eks-celle-MEM { background: #e0e7ff; color: #3730a3; }
 .fl-root .eks-celle-WB { background: #dcfce7; color: #14532d; }
-.fl-root .eks-celle-stall { background: #fee2e2; color: #991b1b; font-weight: 700; }
+.fl-root .eks-celle-stall { background: #fee2e2; color: #991b1b; font-weight: var(--weight-semibold); }
 .fl-root .eks-celle-flush { background: var(--surface); color: var(--muted); font-style: italic; }
 .fl-root .eks-poeng { border-collapse: collapse; font-size: 14px; max-width: 100%; }
 .fl-root .eks-poeng th, .fl-root .eks-poeng td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; }
@@ -112,7 +112,7 @@
 .fl-root .eks-bits { margin: 8px 0; min-width: 0; }
 .fl-root .eks-bits-rad { display: flex; gap: 4px; min-width: 0; }
 .fl-root .eks-bits-felt { min-width: 0; padding: 6px 8px; border-radius: 6px; color: #fff; display: flex; flex-direction: column; gap: 2px; flex-basis: 0; overflow: hidden; }
-.fl-root .eks-bits-navn { font-weight: 700; font-size: 13px; overflow-wrap: anywhere; }
+.fl-root .eks-bits-navn { font-weight: var(--weight-semibold); font-size: 13px; overflow-wrap: anywhere; }
 .fl-root .eks-bits-pos { font-size: 12px; opacity: 0.9; }
 .fl-root .eks-bits-skala { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .fl-root .eks-minneoppslag code { overflow-wrap: anywhere; word-break: break-all; }

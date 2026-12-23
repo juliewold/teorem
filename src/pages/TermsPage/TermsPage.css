@@ -1,7 +1,5 @@
 .terms-page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 var(--space-16);
+  max-width: var(--page-width-text);
 }
 .terms-section {
   margin-top: 28px;

@@ -31,6 +31,7 @@
 
 .pdf-card h3 {
   margin: 0;
+  font-weight: var(--weight-medium);
 }
 
 .pdf-arrow {
@@ -61,7 +62,7 @@
 .pdf-lecture-number {
   color: var(--app-accent);
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 
 .pdf-card-file {
@@ -75,7 +76,7 @@
   align-items: center;
 
   color: var(--app-accent);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   font-size: var(--text-14);
 }
 
@@ -87,7 +88,7 @@
   padding-right: 72px;
 }
 
-.favorite-button {
+.pdf-card-wrapper .favorite-button {
   position: absolute;
   top: 18px;
   right: 18px;
@@ -113,13 +114,13 @@
     transform 0.2s ease;
 }
 
-.favorite-button:hover {
+.pdf-card-wrapper .favorite-button:hover {
   background: var(--app-soft);
   color: var(--app-accent);
   transform: scale(1.08);
 }
 
-.favorite-button.is-favorite {
+.pdf-card-wrapper .favorite-button.is-favorite {
   color: var(--app-accent);
 }
 .pdf-folder {

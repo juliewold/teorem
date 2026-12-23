@@ -17,7 +17,7 @@
 @media (max-width: 700px){.topic-learning .topic-concept-list { grid-template-columns: 1fr; }
 }
 .topic-learning .topic-subtopic-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-8); }
-.topic-learning .topic-subtopic-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-14); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: inherit; text-decoration: none; font-weight: 600; }
+.topic-learning .topic-subtopic-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-12); padding: var(--space-12) var(--space-14); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); color: inherit; text-decoration: none; font-weight: var(--weight-medium); }
 .topic-learning .topic-subtopic-list a:hover { border-color: var(--app-accent); color: var(--app-accent); }
 .topic-learning .topic-concept-list { display: flex; flex-wrap: wrap; gap: var(--space-8); }
 .topic-learning .topic-concept-list a { display: block; padding: var(--space-4) var(--space-10); border: 1px solid var(--app-border); border-radius: var(--radius-8); background: var(--app-surface); font-size: var(--text-14); }

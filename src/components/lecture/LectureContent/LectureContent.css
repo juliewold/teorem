@@ -65,7 +65,7 @@ the pipeline diagram keeps its own scroll box. */
   list-style: none;
   cursor: pointer;
   color: var(--fg);
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
 }
 .fl-root details.lec-fold > summary::-webkit-details-marker { display: none; }
 /* Chevron, drawn with borders so it needs no icon in the markup. Points right when closed, down when open. */
@@ -115,13 +115,13 @@ the pipeline diagram keeps its own scroll box. */
   background: var(--accent-soft);
   color: var(--accent);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .fl-root .lec-fold-tag.is-own {
   background: none;
   color: var(--muted);
   box-shadow: inset 0 0 0 1px var(--line);
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 /* ---------- Simulation controls ---------- */
 

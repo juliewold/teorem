@@ -107,7 +107,7 @@
   cursor: not-allowed;
 }
 .exam-notes-picker-title {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .exam-notes-picker-meta {
   color: var(--app-muted);

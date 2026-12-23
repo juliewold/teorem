@@ -5,15 +5,15 @@
 .curriculum-progress { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-8); margin-top: var(--space-14); font-size: var(--text-12); color: var(--app-muted); }
 .curriculum-progress-bar { height: 6px; border-radius: var(--radius-pill); background: var(--app-soft); overflow: hidden; }
 .curriculum-progress-bar span { display: block; height: 100%; border-radius: inherit; background: var(--app-accent-bright); transition: width .2s ease; }
-.curriculum-progress-count { font-variant-numeric: tabular-nums; font-weight: 600; color: var(--app-text); }
+.curriculum-progress-count { font-variant-numeric: tabular-nums; font-weight: var(--weight-medium); color: var(--app-text); }
 .curriculum-navigation ul { list-style: none; padding: 0; margin: 0; }
-.curriculum-nav-heading { margin: 20px var(--space-10) var(--space-6); font-size: var(--text-12); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--app-muted); }
+.curriculum-nav-heading { margin: 20px var(--space-10) var(--space-6); font-size: var(--text-12); font-weight: var(--weight-semibold); letter-spacing: .08em; text-transform: uppercase; color: var(--app-muted); }
 .curriculum-nav-message { margin: var(--space-16) var(--space-10); font-size: var(--text-14); color: var(--app-muted); }
 .curriculum-navigation a { display: flex; align-items: flex-start; gap: var(--space-10); padding: var(--space-8) var(--space-10); border-radius: var(--radius-8); text-decoration: none; font-size: var(--text-14); line-height: 1.4; color: inherit; overflow-wrap: anywhere; }
 .curriculum-navigation a:hover { background: var(--app-soft); }
 .curriculum-navigation a:focus-visible { outline: 2px solid var(--app-accent); outline-offset: 1px; }
 .curriculum-tool svg { flex: none; margin-top: 1px; color: var(--app-muted); }
-.curriculum-navigation a.active, .curriculum-navigation a.is-active { background: var(--app-accent-soft); color: var(--app-accent); font-weight: 600; }
+.curriculum-navigation a.active, .curriculum-navigation a.is-active { background: var(--app-accent-soft); color: var(--app-accent); font-weight: var(--weight-medium); }
 .curriculum-navigation a.active svg { color: inherit; }
 .curriculum-unit-number { flex: none; min-width: 2.2em; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-12); line-height: 1.75; color: var(--app-muted); }
 .curriculum-unit-link.is-active .curriculum-unit-number { color: inherit; }

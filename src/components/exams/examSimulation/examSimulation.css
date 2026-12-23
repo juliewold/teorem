@@ -51,7 +51,7 @@
   background: var(--app-action);
   border-color: var(--app-action);
   color: var(--app-on-action);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-submit:hover:not(:disabled) {
   background: var(--app-action-hover);
@@ -82,7 +82,7 @@
 .attempt-bar-kicker {
   margin: 0;
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--attempt-muted);
@@ -143,7 +143,7 @@
   align-items: center;
   cursor: pointer;
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   list-style: none;
 }
 .attempt-nav-details summary::-webkit-details-marker {
@@ -151,7 +151,7 @@
 }
 .attempt-nav-details summary span {
   color: var(--attempt-muted);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
 }
 .attempt-grid {
@@ -201,13 +201,13 @@
   border: 1px solid var(--attempt-right);
   background: var(--attempt-answered-bg);
   color: var(--attempt-text);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-tile.is-current {
   border: 2px solid var(--attempt-accent);
   background: var(--attempt-accent);
   color: var(--attempt-on-accent);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-tile.is-marked:not(.is-current) {
   border-style: solid;
@@ -288,7 +288,7 @@
 }
 .attempt-pager-position {
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -329,7 +329,7 @@
 .attempt-mark.is-marked {
   border-color: var(--attempt-warn);
   color: var(--attempt-warn);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-question-body p {
   max-width: 68ch;
@@ -356,7 +356,7 @@
   padding: 0;
   margin-bottom: var(--space-8);
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-option {
   display: grid;
@@ -382,7 +382,7 @@
   accent-color: var(--attempt-accent);
 }
 .attempt-option-letter {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   color: var(--attempt-muted);
 }
 .attempt-note {
@@ -391,7 +391,7 @@
 .attempt-answer-label {
   display: block;
   margin: var(--space-12) 0 var(--space-6);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-textarea {
   width: 100%;
@@ -484,12 +484,12 @@
 .attempt-review-list button.tone-right {
   border-color: var(--attempt-right);
   color: var(--attempt-right);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-review-list button.tone-wrong {
   border-color: var(--attempt-wrong);
   color: var(--attempt-wrong);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-review-list button.tone-open {
   color: var(--attempt-muted);
@@ -549,13 +549,13 @@
 }
 .attempt-review-option .tag {
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   color: var(--attempt-muted);
 }
 .attempt-status {
   display: inline-block;
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-status.tone-right {
   color: var(--attempt-right);
@@ -571,13 +571,13 @@
 .attempt-assess-option.is-selected {
   border-color: var(--attempt-accent);
   background: var(--attempt-accent-soft);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .attempt-answer-readonly {
   white-space: pre-wrap;
 }
 .attempt-solution-link {
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   color: var(--attempt-accent);
 }
 @media (max-width: 760px){.attempt-bar {

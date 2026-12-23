@@ -20,7 +20,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -46,7 +46,7 @@
   color: var(--app-text);
 
   font-size: clamp(2.6rem, 4.5vw, 3.3rem);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
@@ -85,7 +85,7 @@
   color: var(--app-text);
 
   font-size: clamp(2.6rem, 4.5vw, 3.3rem);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   line-height: 1.05;
   letter-spacing: -0.04em;
 }
@@ -174,7 +174,7 @@
   color: var(--app-text);
 
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .editable-note-topic-group {
@@ -187,7 +187,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .editable-note-topic-toggle {
@@ -207,7 +207,7 @@
 
   font: inherit;
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 
   cursor: pointer;
   text-align: left;
@@ -234,7 +234,7 @@
   color: var(--app-accent);
 
   font-size: var(--text-12);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .editable-note-topic-toggle + .editable-note-subtopic-options {
@@ -261,7 +261,7 @@
   color: var(--app-text);
 
   font-size: var(--text-13);
-  font-weight: 500;
+  font-weight: var(--weight-medium);
 
   cursor: pointer;
 }
@@ -301,7 +301,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-13);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .editable-note-classification-display span + span::before {
@@ -422,8 +422,8 @@
 }
 .editable-note-editing .editable-note-save-status { font-size: var(--text-13); }
 .editable-note-classification-details { margin-top: var(--space-12); font-size: var(--text-14); color: var(--app-muted); }
-.editable-note-classification-details > summary { cursor: pointer; font-weight: 600; line-height: 1.6; }
-.editable-note-classification-details > summary > span { font-weight: 400; margin-left: var(--space-8); overflow-wrap: anywhere; }
+.editable-note-classification-details > summary { cursor: pointer; font-weight: var(--weight-medium); line-height: 1.6; }
+.editable-note-classification-details > summary > span { font-weight: var(--weight-regular); margin-left: var(--space-8); overflow-wrap: anywhere; }
 .editable-note-classification-details .editable-note-multiple-subtopics { margin: var(--space-10) 0 0; padding: var(--space-12); max-height: 260px; overflow-y: auto; }
 .editable-note-editing :is(summary, input, textarea, button):focus-visible { outline: 2px solid var(--app-accent); outline-offset: 3px; }
 

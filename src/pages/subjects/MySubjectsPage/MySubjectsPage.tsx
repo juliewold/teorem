@@ -37,7 +37,7 @@ export const MySubjectsPage = () => {
   const addLink = <Link className={buttonClass("quiet", "small")} to="/min-side/fag"><Plus size={16} aria-hidden="true" /> Legg til fag</Link>;
   const empty = !semesterSubjects.length && !semesterSubjectsError;
 
-  return <main className="site-container my-subjects personal-home site-heading-page">
+  return <main className="page-container my-subjects personal-home">
     <header className="site-page-heading">
       <h1>Min side</h1>
     </header>

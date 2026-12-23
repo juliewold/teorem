@@ -1,31 +1,13 @@
-.calendar-page {
-  margin-block: var(--space-24) var(--space-48);
-}
-
 .calendar-header {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-24);
 }
-
-.calendar-label {
-  margin: 0 0 var(--space-6);
-
-  color: var(--app-accent);
-
-  font-size: var(--text-13);
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .calendar-header h1 {
   margin: 0 0 var(--space-8);
 
   color: var(--app-text);
-
-  font-size: 2.6rem;
 }
 
 .calendar-header > div > p:last-child {
@@ -74,7 +56,7 @@
   color: var(--app-accent);
 
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -89,7 +71,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .calendar-edit-series-info {
@@ -110,7 +92,7 @@
   color: var(--app-text);
 
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .calendar-time-grid {
@@ -203,7 +185,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -288,7 +270,7 @@
   color: var(--app-muted);
 
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 
   cursor: pointer;
 }
@@ -353,7 +335,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   text-align: center;
   text-transform: uppercase;
 }
@@ -411,7 +393,7 @@
   color: var(--app-text);
 
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 
 .calendar-day-number-today {
@@ -458,14 +440,14 @@
   color: var(--app-accent);
 
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
 }
 
 .calendar-event-subject {
   color: var(--app-accent);
 
   font-size: 0.66rem;
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.03em;
   text-transform: uppercase;
 
@@ -645,7 +627,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   text-transform: uppercase;
 }
 
@@ -717,7 +699,7 @@
 
   color: var(--app-muted);
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 
   border-bottom: 1px solid var(--app-border);
 }
@@ -804,7 +786,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-13);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   text-transform: uppercase;
 }
 
@@ -873,7 +855,7 @@
   color: var(--app-muted);
 
   font-size: var(--text-12);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 /* -------------------------------------------------- */
@@ -881,16 +863,8 @@
 /* -------------------------------------------------- */
 
 @media (max-width: 700px) {
-  .calendar-page {
-    margin-block: var(--space-24) var(--space-48);
-  }
-
   .calendar-header {
     flex-direction: column;
-  }
-
-  .calendar-header h1 {
-    font-size: var(--text-32);
   }
 
   .calendar-new-event-button {

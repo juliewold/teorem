@@ -4,7 +4,7 @@
 }
 .math-dialog-content label {
   color: var(--app-text);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .math-dialog-content textarea {
   width: 100%;
@@ -47,7 +47,7 @@
   color: var(--app-text);
   font: inherit;
   font-size: var(--text-16);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   cursor: pointer;
 }
 .math-symbol-button:hover {
@@ -62,7 +62,7 @@
 }
 .math-preview-label {
   color: var(--app-text);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .math-preview {
   display: flex;
@@ -88,7 +88,7 @@
   margin: 0;
   color: var(--app-danger-text);
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .math-symbol-groups { gap: var(--space-10); }
 .math-symbol-groups select {

@@ -90,7 +90,7 @@ export const SettingsPage = () => {
     }
   };
   return (
-    <main className="page-container">
+    <main className="page-container settings-page">
       <p className="page-label">Konto</p>
 
       <h1>Innstillinger</h1>

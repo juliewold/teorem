@@ -1,24 +1,7 @@
-.programming-page {
-  padding-block: var(--space-48);
-
-  margin-block: 0;
-}
-
 .programming-hero {
   margin-bottom: 40px;
 }
-
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  font-size: var(--text-13);
-  font-weight: 700;
-  color: var(--app-accent);
-  margin-bottom: var(--space-12);
-}
-
 .programming-hero h1 {
-  font-size: clamp(2.2rem, 5vw, 4rem);
   margin-bottom: var(--space-16);
 }
 
@@ -63,7 +46,7 @@
   padding: var(--space-8) var(--space-12);
   border-radius: var(--radius-pill);
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   text-decoration: none;
   transition: 0.2s ease;
 }

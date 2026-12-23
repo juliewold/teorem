@@ -6,7 +6,7 @@
 .ui-field-label {
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 .ui-field-hint {
   color: var(--app-muted);

@@ -82,7 +82,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const saved = semesterSubjects.find(item => item.subjectId === subjectId);
   const code = saved?.customCode ?? subject?.code;
   const name = saved?.customName ?? subject?.name;
-  if (!code || !name) return <main className="subject-page site-container"><h1>Fant ikke faget</h1></main>;
+  if (!code || !name) return <main className="subject-page page-container"><h1>Fant ikke faget</h1></main>;
 
   const link = (path: string) => withSubjectOrigin(`/fag/${encodeURIComponent(subjectId)}/${path}`, search);
   const destination = pathname + search;
@@ -124,7 +124,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
     : hasPensum && firstPensumPath ? { to: link(firstPensumPath), label: "Start i pensum" }
     : undefined;
 
-  return <main className={progress ? "subject-page site-container subject-page-tabs" : "subject-page site-container subject-overview"}>
+  return <main className={progress ? "subject-page page-container subject-page-tabs" : "subject-page page-container subject-overview"}>
     {progress ? <>
       <SubjectPageHeader subjectId={subjectId} title="Fremdrift" description={`Hvordan du ligger an i ${name}.`} />
       <SubjectProgress key={subjectId} subjectId={subjectId} />

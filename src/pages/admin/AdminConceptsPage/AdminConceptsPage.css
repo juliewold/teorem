@@ -22,7 +22,7 @@
 
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .admin-concepts-form select {
@@ -62,7 +62,7 @@
 
   color: var(--app-accent);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   text-transform: uppercase;
 }
 

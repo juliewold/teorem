@@ -49,14 +49,14 @@ export const FavoritesPage = () => {
 
   if (isLoadingFavorites) {
     return (
-      <main className="favorites-page site-container">
+      <main className="favorites-page page-container">
         <LoadingPlaceholder label="Laster favoritter..." />
       </main>
     );
   }
 
   return (
-    <main className="favorites-page site-container">
+    <main className="favorites-page page-container">
       <p className="favorites-label">Mine studier</p>
       <h1>Favoritter</h1>
 

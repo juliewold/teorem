@@ -32,7 +32,7 @@
   margin-top: var(--space-8);
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .admin-video-form input,
@@ -89,7 +89,7 @@
   margin: 0 0 var(--space-16);
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -111,7 +111,7 @@
 .video-preview-structure span {
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -207,7 +207,7 @@
   background: var(--app-surface);
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
 }
 
 .uploaded-video-subtopic-list {
@@ -280,7 +280,7 @@
   background: var(--app-soft);
   color: var(--app-accent);
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
 }
 
 .uploaded-video-actions {

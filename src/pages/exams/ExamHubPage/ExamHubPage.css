@@ -1,7 +1,7 @@
 /* Eksamensoversikten: ett fag, to faner, kompakte rader grupert etter år. */
 
 .exam-hub {
-  max-width: 880px;
+  max-width: var(--page-width-reading);
 }
 .exam-hub-tabs {
   display: flex;
@@ -13,7 +13,7 @@
   position: relative;
   padding: var(--space-10) var(--space-12) var(--space-12);
   color: var(--app-muted);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   text-decoration: none;
 }
 .exam-hub-tabs a:hover {
@@ -39,7 +39,7 @@
   margin: 0 0 var(--space-6);
   color: var(--app-muted);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -76,7 +76,7 @@
   gap: var(--space-8);
 }
 .exam-row-name {
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   line-height: 1.3;
 }
 .exam-row-meta {
@@ -91,7 +91,7 @@
   background: var(--app-soft);
   color: var(--app-muted);
   font-size: var(--text-12);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   white-space: nowrap;
 }
 .exam-cover.tone-complete {
@@ -147,7 +147,7 @@
   color: var(--app-text);
   font: inherit;
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;

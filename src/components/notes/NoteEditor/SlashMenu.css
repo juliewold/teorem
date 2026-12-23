@@ -41,7 +41,7 @@
 .slash-menu-title {
   color: var(--app-text);
   font-size: var(--text-15);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .slash-menu-description {
   margin-top: var(--space-2);

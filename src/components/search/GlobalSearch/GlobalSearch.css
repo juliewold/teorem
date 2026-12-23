@@ -71,7 +71,7 @@
 .search-title {
   overflow: hidden;
   color: var(--app-text);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

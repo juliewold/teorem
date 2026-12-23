@@ -43,7 +43,7 @@
   margin: 0 0 var(--space-4);
   color: var(--app-accent);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }

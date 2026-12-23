@@ -27,7 +27,7 @@
 .read-only-note-content h3 {
   color: #241e2e;
 
-  font-weight: 750;
+  font-weight: var(--weight-semibold);
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
@@ -170,7 +170,7 @@
   font-style: italic;
 }
 .read-only-note-content .hljs-strong {
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .read-only-note-content hr {
   margin: 2.4rem 0;
@@ -261,7 +261,7 @@
   background: #f6f1fd;
   color: #463752;
 
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .note-editor-content td,
 .read-only-note-content td {
@@ -332,7 +332,7 @@
   gap: 0.45rem;
 
   font-size: 0.96rem;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .note-editor-content .note-callout-heading svg,
 .read-only-note-content .note-callout-heading svg {
@@ -543,7 +543,7 @@
 .read-only-note { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: none; padding: 0 0 3rem; }
 .note-reading-body { min-width: 0; width: 100%; max-width: 720px; margin: 0 auto; }
 .note-outline { color: var(--app-muted); font-size: .84rem; }
-.note-outline summary { cursor: pointer; font-weight: 700; padding: 8px 0; color: var(--app-text); }
+.note-outline summary { cursor: pointer; font-weight: var(--weight-semibold); padding: 8px 0; color: var(--app-text); }
 .note-outline ol { list-style: none; padding: 0; margin: 8px 0 0; }
 .note-outline a { display: block; padding: 7px 10px; border-left: 2px solid var(--app-border); color: inherit; text-decoration: none; overflow-wrap: anywhere; line-height: 1.45; }
 .note-outline a:hover, .note-outline a[aria-current] { color: var(--app-accent); background: var(--app-accent-soft); border-color: var(--app-accent-bright); }

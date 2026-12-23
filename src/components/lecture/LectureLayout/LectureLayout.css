@@ -107,7 +107,7 @@ body:has(.lec-layout) .footer { display: none; }
   color: var(--fg);
   font: inherit;
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
   cursor: pointer;
 }
 .fl-root .lec-toggle:hover { border-color: var(--app-accent); }

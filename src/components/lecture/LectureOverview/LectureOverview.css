@@ -11,7 +11,7 @@
   margin: 0 0 4px;
   color: var(--muted);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: var(--weight-semibold);
 }
 .fl-root .lec-ov-title {
   margin: 0;
@@ -27,7 +27,7 @@
 .fl-root .lec-ov-intro p { margin: 0 0 8px; }
 .fl-root .lec-ov-intro p:last-child { margin-bottom: 0; }
 .fl-root .lec-ov-question { color: var(--muted); }
-.fl-root .lec-ov-question b { color: var(--fg); font-weight: 600; }
+.fl-root .lec-ov-question b { color: var(--fg); font-weight: var(--weight-semibold); }
 /* The figure keeps its own size up to the column width. Wide figures scroll sideways instead of shrinking text. */
 .fl-root .lec-ov-figure { margin: 20px 0 4px; }
 .fl-root .lec-ov-figure-body { overflow-x: auto; }
@@ -59,7 +59,7 @@
   list-style: none;
   cursor: pointer;
   color: var(--fg);
-  font-weight: 650;
+  font-weight: var(--weight-semibold);
 }
 .fl-root .lec-ov-section > summary::-webkit-details-marker { display: none; }
 .fl-root .lec-ov-section > summary:hover .lec-ov-section-title { color: var(--accent); }
@@ -70,7 +70,7 @@
 }
 .fl-root .lec-ov-chevron { flex-shrink: 0; color: var(--muted); transition: transform 0.15s ease; }
 .fl-root .lec-ov-section[open] > summary .lec-ov-chevron { transform: rotate(90deg); }
-.fl-root .lec-ov-section-meta { margin-left: auto; color: var(--muted); font-size: 0.86rem; font-weight: 500; }
+.fl-root .lec-ov-section-meta { margin-left: auto; color: var(--muted); font-size: 0.86rem; font-weight: var(--weight-medium); }
 .fl-root .lec-ov-section-body {
   padding: 0 0 16px 26px;
   font-size: 0.95rem;
@@ -93,7 +93,7 @@
 .fl-root .lec-goal:first-child { border-top: 0; padding-top: 2px; }
 .fl-root .lec-goal-code {
   color: var(--fg);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -108,7 +108,7 @@
   margin: 4px 0 0;
   font-size: 0.88rem;
 }
-.fl-root .lec-goal-links a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.fl-root .lec-goal-links a { color: var(--accent); font-weight: var(--weight-semibold); text-decoration: none; }
 .fl-root .lec-goal-links a:hover { text-decoration: underline; }
 .fl-root .lec-ov-small { color: var(--muted); font-size: 0.88rem; }
 @media (max-width: 599px){.fl-root .lec-ov-section-body { padding-left: 0; }

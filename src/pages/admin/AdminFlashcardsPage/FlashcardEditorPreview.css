@@ -15,7 +15,7 @@
   margin: 0;
   color: var(--app-muted);
   font-size: var(--text-12);
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -33,7 +33,7 @@
   color: var(--app-text);
   font: inherit;
   font-size: var(--text-13);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   cursor: pointer;
 }
 .fc-preview-restart:hover {
@@ -44,7 +44,7 @@
   margin: 0;
   color: var(--app-accent);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 /* Same card as in practice, scaled to the editor pane. */
 .admin-flashcard-preview .fc-preview-card {

@@ -3,7 +3,7 @@ import { Search } from "lucide-react";
 import "./Curriculum.css";
 
 export function CurriculumPage({ label, title, children, className = "" }: { label: string; title: string; children: ReactNode; className?: string }) {
-  return <main className={`curriculum-page site-container ${className}`}>
+  return <main className={`curriculum-page page-container ${className}`}>
     <header className="curriculum-page-header"><p className="curriculum-label">{label}</p><h1>{title}</h1></header>
     {children}
   </main>;

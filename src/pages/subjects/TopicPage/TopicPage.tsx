@@ -49,7 +49,7 @@ function TopicDetails({ subjectId, topicId }: { subjectId?: string; topicId?: st
   const conceptLinks = (concepts: LearningData["concepts"]) => <ul className="topic-concept-list">{concepts.map(concept => <li key={concept.id}>
     <Link to={conceptFromSubject(concept.slug, pathname, search)}><MathText>{concept.name}</MathText></Link>
   </li>)}</ul>;
-  return <main className="topic-page topic-learning learning-page site-container">
+  return <main className="topic-page topic-learning learning-page page-container">
     {error ? <p role="alert">{error}</p> : !data ? <LoadingPlaceholder label="Laster tema..." /> : <>
       <header><p className="learning-label">Tema</p><h1>{data.topic.name}</h1>
         {data.introductionError && <p role="alert">{data.introductionError}</p>}

@@ -10,7 +10,7 @@
 .lp-slot { border: 1.5px dashed transparent; }
 .lp-slot span { position: absolute; top: calc(100% + 4px); left: 0; right: 0; text-align: center; font-size: .78rem; color: var(--app-muted); }
 .lp-slot.is-hole { border-color: var(--app-border); }
-.lp-cell { display: flex; align-items: center; justify-content: center; font-size: clamp(1rem, 2.4vw, 1.4rem); font-weight: 700; border: 1.5px solid var(--app-border); background: var(--app-surface); color: var(--app-text);
+.lp-cell { display: flex; align-items: center; justify-content: center; font-size: clamp(1rem, 2.4vw, 1.4rem); font-weight: var(--weight-semibold); border: 1.5px solid var(--app-border); background: var(--app-surface); color: var(--app-text);
   transform: translate(calc(var(--slot) * (var(--cell) + var(--gap))), calc(var(--lift) * (-1 * var(--cell) - 14px)));
   transition: transform .55s cubic-bezier(.3, .9, .3, 1), background .3s, border-color .3s, box-shadow .3s; }
 .lp-cell.is-sorted { border-color: #16a34a; background: color-mix(in srgb, #16a34a 16%, var(--app-surface)); }
@@ -20,7 +20,7 @@
 .lp-anim-code li { counter-increment: line; display: flex; padding: 3px 14px; border-left: 3px solid transparent; transition: background .3s, border-color .3s; }
 .lp-anim-code li::before { content: counter(line); width: 1.8em; flex: none; color: var(--app-muted); }
 .lp-anim-code code { white-space: pre; background: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-.lp-anim-code li.is-active { border-left-color: var(--app-accent); background: var(--app-soft); font-weight: 650; }
+.lp-anim-code li.is-active { border-left-color: var(--app-accent); background: var(--app-soft); font-weight: var(--weight-semibold); }
 .lp-anim-caption { grid-column: 1 / -1; min-height: 3.2em; margin: 0; padding: 12px 16px; border-radius: 12px; font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.55; background: var(--app-soft); }
 .lp-graph { display: block; width: 100%; min-width: 0; height: auto; max-height: min(50vh, 400px); }
 .lp-anim > * { min-width: 0; }
@@ -34,14 +34,14 @@
 .lp-graph-node.is-black { fill: color-mix(in srgb, #16a34a 16%, var(--app-surface)); stroke: #16a34a; }
 .lp-graph-node.is-current { fill: var(--app-soft); stroke: var(--app-accent); stroke-width: 3; }
 .lp-graph-text { font-family: system-ui, sans-serif; font-size: 13px; fill: var(--app-text); paint-order: stroke; stroke: var(--app-surface); stroke-width: 4px; stroke-linejoin: round; }
-.lp-graph-text.is-strong { font-weight: 650; }
+.lp-graph-text.is-strong { font-weight: var(--weight-semibold); }
 .lp-graph-text.is-small { font-size: 11.5px; }
 .lp-graph-text.is-label { font-size: 11.5px; fill: var(--app-muted); }
 .lp-anim-vars .is-rejected { opacity: .5; text-decoration: line-through; }
 .lp-anim-table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: .9rem; font-variant-numeric: tabular-nums; text-align: center; }
 .lp-anim-table th, .lp-anim-table td { padding: 4px 6px; border-bottom: 1px solid var(--app-border); }
 .lp-anim-vars .is-rejected { opacity: .5; text-decoration: line-through; }
-.lp-anim-table td.is-changed { color: var(--app-accent); font-weight: 700; background: var(--app-soft); }
+.lp-anim-table td.is-changed { color: var(--app-accent); font-weight: var(--weight-semibold); background: var(--app-soft); }
 .lp-graph-stage { display: grid; align-content: start; gap: 12px; }
 @media (max-width: 860px){.lp-anim { grid-template-columns: 1fr; }
 }

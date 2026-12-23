@@ -109,7 +109,7 @@
   background: #1f1a2b;
   color: #ffffff;
   font-size: 0.84rem;
-  font-weight: 400;
+  font-weight: var(--weight-regular);
   line-height: 1.4;
   box-shadow: 0 6px 18px rgba(20, 14, 30, 0.25);
   overflow-wrap: anywhere;
@@ -125,7 +125,7 @@
 }
 .exam-mark-popover-header strong {
   font-size: 0.76rem;
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   letter-spacing: 0.01em;
   color: #e6dbff;
 }

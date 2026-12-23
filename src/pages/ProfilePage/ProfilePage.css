@@ -1,11 +1,10 @@
 .profile-page {
   min-height: calc(100vh - 140px);
-  padding-block: var(--space-48);
 }
 
 .profile-card {
   width: 100%;
-  max-width: 760px;
+  max-width: var(--page-width-text);
   margin: 0 auto;
   padding: 40px;
 
@@ -13,16 +12,8 @@
   border-radius: var(--radius-24);
   box-shadow: var(--app-shadow-raised);
 }
-
-.profile-label {
-  margin: 0 0 var(--space-8);
-  color: var(--app-accent);
-  font-weight: 600;
-}
-
 .profile-card h1 {
   margin: 0 0 var(--space-32);
-  font-size: var(--text-32);
 }
 
 .profile-summary {
@@ -51,7 +42,7 @@
   color: var(--app-on-action);
 
   font-size: var(--text-24);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 
 .profile-summary h2 {
@@ -72,7 +63,7 @@
 
   color: var(--app-accent);
   font-size: var(--text-14);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .profile-form {
@@ -83,7 +74,7 @@
 
 .profile-form label {
   margin-top: var(--space-8);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .profile-form input {

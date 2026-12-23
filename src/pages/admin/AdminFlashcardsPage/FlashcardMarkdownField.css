@@ -21,7 +21,7 @@
 .fc-field-title label {
   color: var(--app-text);
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .fc-required {
   color: var(--app-accent);
@@ -32,7 +32,7 @@
   background: var(--app-soft);
   color: var(--app-muted);
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   line-height: 1.6;
   white-space: nowrap;
 }
@@ -77,7 +77,7 @@
   color: var(--app-text);
   font: inherit;
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   line-height: 1;
   cursor: pointer;
   white-space: nowrap;
@@ -91,14 +91,14 @@
   outline-offset: 1px;
 }
 .fc-tool-bold {
-  font-weight: 800;
+  font-weight: var(--weight-semibold);
 }
 .fc-tool-italic {
   font-style: italic;
   font-family: Georgia, "Times New Roman", serif;
 }
 .fc-tool-text {
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 .fc-tool-sep {
   width: 1px;

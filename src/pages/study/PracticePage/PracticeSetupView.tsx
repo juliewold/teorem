@@ -91,7 +91,7 @@ export function PracticeSetupView({
   groupedMasteryStatistics,
 }: PracticeSetupViewProps) {
   return (
-    <main className="practice-page site-container">
+    <main className="practice-page page-container">
       {saveStatus}
 
       <SubjectPageHeader subjectId={subjectId} title="Oppgaver"

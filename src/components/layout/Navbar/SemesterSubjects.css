@@ -35,14 +35,14 @@
 
   color: var(--app-muted);
   font-size: var(--text-13);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
 }
 .semester-subject-item h3 {
   margin: 0;
 
   color: var(--app-text);
   font-size: var(--text-16);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   line-height: 1.35;
 }
 .semester-subject-purple .semester-subject-indicator {

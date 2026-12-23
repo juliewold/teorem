@@ -46,7 +46,7 @@
   margin: 0 0 var(--space-8);
 
   font-size: var(--text-14);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 
   color: var(--app-muted);
 }
@@ -55,6 +55,7 @@
 
   font-size: 1.1rem; /* 18px breaks long course names on a phone */
   line-height: 1.35;
+  font-weight: var(--weight-medium);
 }
 .subject-year {
   margin: auto 0 0;

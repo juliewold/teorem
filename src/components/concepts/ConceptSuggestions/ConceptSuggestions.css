@@ -7,7 +7,7 @@
 .concept-suggestions h2 {
   margin: 0 0 var(--space-16);
   font-size: var(--text-20);
-  font-weight: 700;
+  font-weight: var(--weight-semibold);
   color: var(--app-text);
 }
 
@@ -38,7 +38,7 @@
 .concept-suggestion-content h3 {
   margin: 0 0 var(--space-6);
   font-size: var(--text-16);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
   color: var(--app-text);
 }
 
@@ -61,7 +61,7 @@
 
   color: var(--app-muted);
   font-size: var(--text-12);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .concept-suggestion-actions {
@@ -89,7 +89,7 @@
 
 .concept-suggestion-content input {
   margin-bottom: var(--space-8);
-  font-weight: 600;
+  font-weight: var(--weight-medium);
 }
 
 .concept-suggestion-content select {
