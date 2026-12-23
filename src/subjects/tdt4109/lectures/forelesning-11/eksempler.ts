@@ -719,9 +719,9 @@ print(produkt([2, 3, 4]))`,
 print(dybde([1, 2]))
 print(dybde([1, [2, [3]], [4]]))`,
   resultat: `def topp(resultater, n):
-    rekkefolge = sorted(resultater, key=lambda r: (r["tid"], r["navn"]))
+    i_orden = sorted(resultater, key=lambda r: (r["tid"], r["navn"]))
     navn = []
-    for r in rekkefolge[:n]:
+    for r in i_orden[:n]:
         navn.append(r["navn"])
     return navn
 
