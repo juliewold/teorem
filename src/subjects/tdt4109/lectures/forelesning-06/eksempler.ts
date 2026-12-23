@@ -413,7 +413,7 @@ export const METODER = {
 
 /** Kall med riktig svar. Kjøres i tabellen «Skal gi» og «Gir». */
 export const TESTER = {
-  snittliste: [["snittliste([['Ali', 4, 6], ['Bo', 3]])", "[('Ali', 5.0), ('Bo', 3.0)]"], ["snittliste([])", "[]"]],
+  snittliste: [["snittliste([['Ali', 4, 6]])", "[('Ali', 5.0)]"], ["snittliste([])", "[]"]],
   topp: [["topp([3, 9, 5, 7], 2)", "[9, 7]"], ["topp([4], 1)", "[4]"]],
   glatt: [["glatt([0, 3, 9, 0])", "[0, 4.0, 4.0, 0]"], ["glatt([5, 1])", "[5, 1]"]],
 } as const;

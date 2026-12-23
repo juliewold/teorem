@@ -8,7 +8,7 @@ import { PROGRAM } from "./eksempler";
 export function TemaSlicing() {
   return (
     <div className="itgk-tema">
-      <p>Med kolon mellom hakeparentesene henter du flere elementer på én gang. Det kalles <b>slicing</b>, eller et utdrag:</p>
+      <p>Med kolon mellom hakeparentesene henter du flere elementer på én gang. Det kalles <b>slicing</b>, eller et utdrag. Her er <code>a = [10, 20, 30, 40, 50]</code>:</p>
       <Utdrag navn="a" uttrykk="[10, 20, 30, 40, 50]" utdrag={["1:4", "0:2", "3:5"]} />
       <p><code>a[1:4]</code> starter på plass 1 og stopper <i>før</i> plass 4. Det er samme regel som for <code>range(1, 4)</code>. Utdraget er en ny liste, og <code>a</code> er uendret.</p>
       <Husk>Starten er med, stoppen er ikke med. Antallet er stopp minus start.</Husk>
@@ -19,7 +19,7 @@ export function TemaSlicing() {
 
       <h3>Negative plasser</h3>
       <Utdrag navn="a" uttrykk="[10, 20, 30, 40, 50]" utdrag={["-2:", ":-1", "1:-1"]} />
-      <p><code>a[-2:]</code> er de to siste, og <code>a[:-1]</code> er alt unntatt det siste. Legg merke til at <code>-2:0</code> <i>ikke</i> gir de to siste. 0 er plassen helt foran.</p>
+      <p><code>a[-2:]</code> er de to siste, og <code>a[:-1]</code> er alt unntatt det siste. Legg merke til at <code>a[-2:0]</code> <i>ikke</i> gir de to siste. 0 er plassen helt foran.</p>
 
       <h3>Tekst virker på samme måte</h3>
       <Utdrag navn="s" uttrykk="'python'" utdrag={["0:3", "2:5", "-3:"]} />
