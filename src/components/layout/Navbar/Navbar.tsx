@@ -61,7 +61,7 @@ const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
 export const Navbar = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { user, isLoading, signOut } = useContext(AuthContext);
+  const { user, isAdmin, isLoading, signOut } = useContext(AuthContext);
   const [username, setUsername] = useState("");
   const { dark, toggleTheme } = useTheme();
   const topbar = useRef<HTMLElement>(null);
@@ -132,6 +132,7 @@ export const Navbar = () => {
         <nav className="topbar-nav" aria-label="Hovednavigasjon">
           <NavLink to={user ? "/min-side" : "/"} end onClick={closeMenus}>{user ? "Min side" : "Hjem"}</NavLink>
           <NavLink to="/fag" onClick={closeMenus}>Fag</NavLink>
+          {isAdmin && <NavLink to="/mine-notater" onClick={closeMenus}>Mine notater</NavLink>}
         </nav>
         {user && <div className="app-search site-search-field"><Search size={18} aria-hidden="true" /><GlobalSearch onNavigate={closeMenus} /></div>}
         <div className="app-topbar-actions">
