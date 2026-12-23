@@ -34,6 +34,12 @@ Oppsummeringen introduserer ikke noe nytt.
 | Hvilke tall en betingelse er sann for | `Tallinje` |
 | Om en funksjon gir riktig svar | `Testtabell`: ventet og faktisk svar for hvert kall |
 | Hvor tegnene i en tekst står | `Tegnrekke` |
+| Hva som skjer i hver runde i en løkke | `Runder`: én rad per runde, med betingelsen for `while` |
+| Hvilke tall `range` gir | `Rangelinje` |
+| Hvor verdiene i en liste står | `Plasser` |
+| Hvilke plasser et utdrag tar med | `Utdrag` |
+| Hva en listemetode gjør, og hva kallet gir | `Metoder`: alle radene starter med samme liste |
+| Hvilke navn som deler en liste | `Navnefigur`: én strek samler navnene som viser til samme liste |
 | Flere korte uttrykk og svar | `Tabell` |
 
 Sporingstabellen er den samme som studenten tegner på eksamen. Derfor brukes den fra første gang en variabel dukker opp.
