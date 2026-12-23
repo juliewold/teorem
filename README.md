@@ -22,9 +22,8 @@ progress into one workspace.
 | Web application | `src/` | React and TypeScript UI, Vite build, routes, and data access |
 | Subject content | `src/subjects/` | Course settings, lectures, lessons, flashcards, exams and practice, one folder per course |
 | Shared reference data | `src/data/` | Programming reference, concepts, note simulations and example graphs |
-| Documentation | `docs/` | Standards, control reports, subject guide, and operations guides (see `docs/README.md`) |
+| Documentation | `docs/` | `standarder/` (standards), `fag/` (course guides) and `drift/` (operations) |
 | Data and authentication | `supabase/` | Database baseline and migrations, synthetic seed, database tests, and the `delete-account` Edge Function |
-| Database history | `database/history/` | Migrations and rollbacks from before the baseline. For reference only, never run |
 | Verification | `tests/` | Node tests and browser fixtures (database tests are in `supabase/tests/`) |
 
 The note editor uses Tiptap and KaTeX. Supabase provides authentication,
@@ -79,8 +78,20 @@ python3 supabase/tests/run.py   # database, needs Docker, the Supabase CLI and p
 See the [test guide](tests/README.md) for browser fixtures and isolated
 database tests. `npm run preview` serves the production build locally.
 
-## Contributing
+## Guides
 
-Read [AGENTS.md](AGENTS.md) for repository conventions. For updates to
-course material, consult the [TDT4120 module overview](docs/fag/tdt4120-forelesninger.md)
-and its [pedagogical standard](docs/standarder/tdt4120-pedagogisk-standard.md).
+Read [AGENTS.md](AGENTS.md) for repository conventions. The guides are in Norwegian.
+
+- **Course content:** [new course](docs/fag/nytt-fag.md),
+  [TDT4120 lectures](docs/fag/tdt4120-forelesninger.md),
+  [structure of the course reviews](docs/standarder/pensumgjennomgang-standard.md),
+  teaching standards for [TDT4120](docs/standarder/tdt4120-pedagogisk-standard.md) and
+  [TDT4160](docs/standarder/tdt4160-pedagogisk-standard.md), and the
+  [visual standard for simulations](docs/standarder/visuell-standard-simulering.md)
+- **Design:** [design system](docs/standarder/design-tokens.md)
+- **Operations:** [database](docs/drift/database.md),
+  [migrations](docs/drift/database-migrations.md),
+  [backup and restore](docs/drift/backup-and-restore.md),
+  [publishing course notes](docs/drift/content-publishing.md),
+  [sign-in](docs/drift/auth-setup.md),
+  [account deletion](docs/drift/account-deletion.md) and [SEO](docs/drift/seo.md)
