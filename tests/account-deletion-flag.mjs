@@ -30,6 +30,7 @@ for (const value of [undefined, 'false', '', 'TRUE', '1', 'true']) {
    startGoogleReauthentication() { throw Error('Sign-in not called in flag tests'); },
   },
   '../../services/auth/googleSignInRules': { hasPasswordLogin: () => true },
+  '../../services/notes/privateNoteDrafts': { removeDrafts() { throw Error('Drafts not touched in flag tests'); } },
   '../../services/media/youtubeConsent': { getYoutubeChoice: () => null, clearYoutubeChoice() {} },
   '../../services/account/accountDataExportService': {
    buildAccountExport() { throw Error('Export not called in flag tests'); },
