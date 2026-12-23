@@ -6,10 +6,10 @@ import { VerdiTekst } from "./verdier";
 type Kall = { navn: string; tekst: string; retur?: ProgramSteg; barn: Kall[]; dybde: number };
 
 /** Alle kallene i programmet, med kallene hvert av dem gjør. */
-function kallene(kode: string): Kall[] {
+function kallene(kode: string, filer?: Record<string, string>): Kall[] {
   const rot: Kall = { navn: "", tekst: "", barn: [], dybde: -1 };
   const apne = [rot];
-  for (const s of kjorProgram(kode).steg) {
+  for (const s of kjorProgram(kode, [], filer).steg) {
     if (s.slag === "kall") {
       const kall: Kall = { navn: s.navn ?? "", tekst: `${s.navn}(${(s.args ?? []).map(repr).join(", ")})`, barn: [], dybde: apne.length - 1 };
       apne[apne.length - 1].barn.push(kall);
@@ -62,9 +62,9 @@ const utenLike = (barn: Kall[]): Kall[] => [...new Map(barn.map(k => [k.navn, { 
  * Tre over kallene i programmet. Under hvert kall står svaret, og strekene går til kallene det gjorde selv.
  * `bare` tar med kallene til én funksjon. Med `bareNavn` vises hver funksjon én gang under den som bruker den, uten argumenter og svar.
  */
-export function Kalltre({ kode, bare, bareNavn, tittel }: { kode: string; bare?: string; bareNavn?: boolean; tittel: string }) {
+export function Kalltre({ kode, filer, bare, bareNavn, tittel }: { kode: string; filer?: Record<string, string>; bare?: string; bareNavn?: boolean; tittel: string }) {
   const plukk = (k: Kall): Kall => ({ ...k, barn: k.barn.filter(b => !bare || b.navn === bare).map(plukk) });
-  const rotter = bareNavn ? utenLike(kallene(kode)) : kallene(kode).slice(-1).map(plukk);
+  const rotter = bareNavn ? utenLike(kallene(kode, filer)) : kallene(kode, filer).slice(-1).map(plukk);
   const noder: { kall: Kall; x: number; y: number; far?: { x: number; y: number } }[] = [];
   let neste = 0;
   const legg = (k: Kall, y: number): { x: number; y: number } => {
