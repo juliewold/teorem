@@ -9,8 +9,11 @@ export const SELF_ASSESSMENT_OPTIONS: { value: SelfAssessment; label: string }[]
   { value: "wrong", label: "Feil" },
 ];
 
+/** Flervalg og korte svar rettes automatisk. Langsvar og kode vurderer studenten selv. */
+export type AnswerKind = "choice" | "text" | "short" | "code";
+
 export type TaskAnswerView = {
-  kind: "choice" | "text";
+  kind: AnswerKind;
   choiceKey: string | null;
   answerText: string | null;
   marked: boolean;
@@ -21,6 +24,19 @@ export type TaskAnswerView = {
 export function isAnswered(task: Pick<TaskAnswerView, "kind" | "choiceKey" | "answerText">): boolean {
   if (task.kind === "choice") return task.choiceKey !== null;
   return task.answerText !== null && task.answerText.trim().length > 0;
+}
+
+export type TaskGroup<T> = { key: string; label: string; tasks: T[] };
+
+/** En oppgave kan ha flere svarfelt. Uten gruppe er hvert felt en egen oppgave. */
+export function groupAttemptTasks<T extends { key: string; label: string; group?: string | null }>(tasks: T[]): TaskGroup<T>[] {
+  const groups: TaskGroup<T>[] = [];
+  for (const task of tasks) {
+    const last = groups.at(-1);
+    if (task.group && last?.key === task.group) last.tasks.push(task);
+    else groups.push({ key: task.group ?? task.key, label: task.label, tasks: [task] });
+  }
+  return groups;
 }
 
 // Sekundene som gjenstår, målt mot serverens klokke. Klientens klokke brukes bare til å telle ned
