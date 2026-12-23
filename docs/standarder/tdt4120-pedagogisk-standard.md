@@ -2,7 +2,7 @@
 
 Forelesningsmodulen dekker læringsmålene i Algoritmer og datastrukturer. Hvert tema
 skal kunne brukes til å lære metoden, forstå forutsetningene og etterprøve et
-eksempel. Dokumentert pensumdekning finnes i pensumkontrollene per forelesning.
+eksempel.
 Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
 
 ## Kilder og dekning
@@ -44,6 +44,9 @@ originalkilden. Tekstuttrekk fra PDF kan miste eksponenter og symboler.
 - Kontroller representative steg, avslutning, neste/forrige og lange sekvenser.
   Test lys og mørk modus og smale skjermer i ordinær Teorem med vanlig
   innlogging ved designgjennomgang.
-- Oppdater pensumkontrollen når læringsmål, kildegrunnlag eller kjente avvik
-  endres. Bruk den [visuelle standarden](visuell-standard-simulering.md) og
+- Sammenlign med løsningsforslaget når eksamenskort endres, og prøv algoritmen på
+  et vanlig tilfelle og et grensetilfelle.
+- `scripts/tdt4120/pdfdump.swift` henter tekst og sidebilder fra en lokal PDF.
+  Legg PDF-er, resultater og kontrollrapporter utenfor repositoryet.
+- Bruk den [visuelle standarden](visuell-standard-simulering.md) og
   [moduloversikten](../fag/tdt4120-forelesninger.md) ved endring av komponenter.

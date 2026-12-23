@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Forelesning 10: simuleringene for Bellman-Ford, DAG-Shortest-Paths, Dijkstra og PRINT-PATH.
 // Pseudokodene for Bellman-Ford, DAG-Shortest-Paths og Dijkstra følger foreleserens lysark. PRINT-PATH er
-// ikke i lysarkene for forelesning 10, og er fra CLRS 4. utgave, side 608. Det er merket som avvik i pensumkontrollen.
+// ikke i lysarkene for forelesning 10, og er fra CLRS 4. utgave, side 608.
 // Alle steg genereres av algoritmene i lec10-algoritmer.ts, slik at tidslinjen er rekkefølgen i algoritmen.
 import * as React from "react";
 import { Sim10, G10, SimIntro10, dd, wt } from "./lec10-felles";

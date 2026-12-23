@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Forelesning 6: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, gul boks og tekst.
 // Fargene er de delte variablene --v-* (shared/felles-farger.ts). Variabelnavnet bestemmer fargen.
-// Tabellen står i docs/standarder/visuell-standard-simulering.md under «Fargestandard for forelesning 6».
+// Tabellen står i docs/standarder/visuell-standard-simulering.md under «Farger» (avsnitt 4).
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 

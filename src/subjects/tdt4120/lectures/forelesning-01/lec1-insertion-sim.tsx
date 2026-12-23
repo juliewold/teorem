@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Insertion-Sort (forelesning 1). Pseudokoden er identisk med lysarkene (slide 84–93 og 174–193).
 // Figuren er horisontal: arrayet ligger på én rad, og elementene glir ett steg om gangen.
-// Markeringene (indeks, verdi, gruppe, pil) er forklart i docs/kontroll/tdt4120/tdt4120-kvalitetssikring.md, «Visuelle prinsipper for simuleringer».
+// Markeringene (indeks, verdi, gruppe, pil) er forklart i docs/standarder/visuell-standard-simulering.md, avsnitt 5.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { Vars, rt } from "../shared/felles-komponenter";
