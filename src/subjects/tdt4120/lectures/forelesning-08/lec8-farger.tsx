@@ -58,7 +58,7 @@ const NOYTRAL = { color: "#1c1917", border: "#78716c", background: "#ffffff" };
 export function chip8(name: string) {
   if (!isRole(name) || name === "t") return NOYTRAL;
   const c = CHIP8[name];
-  return { color: c, border: c, background: mixWhite(c, 0.14) };
+  return { color: c, border: c, background: mixWhite(c, 0.06) };
 }
 
 // Tekstfarge for ord direkte på sidens bakgrunn. Bruker CSS-variablene i lec8.css, som er lysere i mørk modus.

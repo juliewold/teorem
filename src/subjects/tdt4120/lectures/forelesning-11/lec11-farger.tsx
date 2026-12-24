@@ -15,9 +15,9 @@ import { mixWhite } from "../shared/felles-farger";
 // gul boks og KaTeX. light er for lys flate (gul boks, brikker, formler), og dark er for mørk flate (figur og matrise
 // i mørk modus). Hver rolle har én tonefamilie, og rollene er holdt tydelig fra hverandre (i, j, k, d og π).
 export const ROLLE11 = {
-  i:   { light: "#1d4ed8", dark: "#60a5fa" },  // blå: rad og indeks i
+  i:   { light: "#1d4ed8", dark: "#93c5fd" },  // blå: rad og indeks i
   j:   { light: "#db2777", dark: "#f9a8d4" },  // rosa: kolonne og indeks j
-  k:   { light: "#7c3aed", dark: "#a78bfa" },  // violett: mellomnoden k
+  k:   { light: "#7c3aed", dark: "#c4b5fd" },  // violett: mellomnoden k
   d:   { light: "#15803d", dark: "#86efac" },  // grønn: avstand d
   pi:  { light: "#854d0e", dark: "#e9c46a" },  // brungull: forgjenger π
   w:   { light: "#475569", dark: "#cbd5e1" },  // skifer: vekter i W
@@ -111,7 +111,7 @@ const NOYTRAL11 = { color: "#1c1917", border: "#78716c", background: "#ffffff" }
 export function chip11(c: string) {
   const col = YBOX11[c];
   if (!col) return NOYTRAL11;
-  return { color: col, border: col, background: mixWhite(col, 0.14) };
+  return { color: col, border: col, background: mixWhite(col, 0.06) };
 }
 const INDEKS11 = new Set(["i", "j", "k"]);
 // Verdi-brikke (firkant). c er rollen: d, pi, t, neg, eller tom for nøytral.

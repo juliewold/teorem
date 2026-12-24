@@ -1,6 +1,6 @@
 // Forelesning 6, tema 4: LCS. To små figurer for temasiden: eksemplet ABCB og BDCAB, og de tre tilfellene i rekurrensen.
 // Pilene følger samme konvensjon som i resten av temaene: en pil fra A til B betyr at A trenger svaret til B.
-import { VCOL6 } from "./lec6-farger";
+import { VCOL6, paaTone } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
 import { rt } from "../shared/felles-komponenter";
 import { SVG_STIL } from "../shared/felles-svg";
@@ -24,7 +24,7 @@ export function LcsStrengFig() {
   const boks = (x: number, y: number, bokstav: string, match: boolean) => (
     <g key={"b" + x + "-" + y}>
       <rect x={x} y={y} width={bs} height={bs} rx={8} style={{ fill: match ? tint(VCOL6.j, 22) : SURF, stroke: match ? VCOL6.j : "#94a3b8", strokeWidth: match ? 3 : 2 }} />
-      <text x={x + bs / 2} y={y + bs / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: match ? VCOL6.j : MUTED }}>{bokstav}</text>
+      <text x={x + bs / 2} y={y + bs / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: match ? paaTone(VCOL6.j) : MUTED }}>{bokstav}</text>
     </g>
   );
   return (
@@ -48,7 +48,7 @@ function Rute({ x, y, tekst, farge = VCOL6.j }: { x: number; y: number; tekst?: 
   return (
     <g>
       <rect x={x} y={y} width={s} height={s} rx={8} style={{ fill: tom ? "transparent" : tint(farge, 18), stroke: tom ? "#94a3b8" : farge, strokeWidth: tom ? 2 : 3, strokeDasharray: tom ? "5 4" : undefined }} />
-      {!tom && <text x={x + s / 2} y={y + s / 2 + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: farge }}>{tekst}</text>}
+      {!tom && <text x={x + s / 2} y={y + s / 2 + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: paaTone(farge) }}>{tekst}</text>}
     </g>
   );
 }

@@ -5,7 +5,7 @@
 // Ryggsekkene er tegnet høyere enn de er brede. Høyden på en gjenstand er vekten gange ENHET_H, og den stables loddrett.
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { kopi6, merk6, Sim6, tomTabell6, type Pil6, type Pos6, type Step6, type Tabell6 } from "./lec6-felles";
-import { VCOL6, GJENSTAND6, GJENSTAND_MK6 } from "./lec6-farger";
+import { VCOL6, GJENSTAND6, GJENSTAND_MK6, paaTone } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
 import { SVG_STIL } from "../shared/felles-svg";
 
@@ -156,7 +156,7 @@ export function Sekk({ x, y, kap = KCAP, deler, enhet = ENHET_H, farge = i => GJ
           <g key={"d" + d.i}>
             <rect x={x + 10} y={d.top + 2} width={SEKK_B - 20} height={d.h - 4} rx={7} style={{ fill: d.del ? `url(#${id}-h${d.i})` : tint(col, 22), stroke: col, strokeWidth: 2.4 }} />
             {d.del && <rect x={cx - 50} y={d.top + d.h / 2 - 24} width={100} height={50} rx={7} style={{ fill: SURF, stroke: col, strokeWidth: 1.2 }} />}
-            <text x={cx} y={d.top + d.h / 2 - 2} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: tekstFarge(d.i) }}>{l1}</text>
+            <text x={cx} y={d.top + d.h / 2 - 2} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: paaTone(tekstFarge(d.i)) }}>{l1}</text>
             <text x={cx} y={d.top + d.h / 2 + 14} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: FG }}>{l2}</text>
           </g>
         );
@@ -209,7 +209,7 @@ function KnapTabell({ st, ryggsekk = false }: { st: KnapSteg; ryggsekk?: boolean
         return (
           <g key={"c" + i + "-" + j}>
             <rect x={x} y={y} width={SK} height={SK} rx={8} style={{ fill, stroke, strokeWidth: akt || src ? 3.4 : 2.2, strokeDasharray: todo ? "5 4" : undefined }} />
-            <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 21, fontWeight: 600, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? farge : FG }}>{todo ? "" : String(c.val)}</text>
+            <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 21, fontWeight: 600, fill: todo ? "#94a3b8" : akt ? paaTone(VCOL6.j) : src ? paaTone(farge) : FG }}>{todo ? "" : String(c.val)}</text>
           </g>
         );
       }))}
@@ -217,7 +217,7 @@ function KnapTabell({ st, ryggsekk = false }: { st: KnapSteg; ryggsekk?: boolean
       {cur && (
         <g>
           <line x1={kolX(KCAP) + SK + 20} y1={radY(cur.i) + SK / 2} x2={kolX(KCAP) + SK + 5} y2={radY(cur.i) + SK / 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
-          <rect x={kolX(KCAP) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={56} height={22} rx={11} style={{ fill: VCOL6.j }} />
+          <rect x={kolX(KCAP) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={56} height={22} rx={11} style={{ fill: paaTone(VCOL6.j) }} />
           <text x={kolX(KCAP) + SK + 48} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "var(--surface)" }}>{`i = ${cur.i}`}</text>
         </g>
       )}

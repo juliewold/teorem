@@ -30,6 +30,9 @@ export const VCOL6 = {
 // Fargen til en variabel. Et navn uten egen farge får vanlig tekstfarge.
 const farge6 = (navn: string) => (VCOL6 as Record<string, string | undefined>)[navn] ?? "var(--fg)";
 
+// Tekst i en rute som er tonet i samme farge. Den blandes med tekstfargen, så den er lesbar i begge temaer.
+export const paaTone = (farge: string) => `color-mix(in srgb, ${farge} 60%, var(--fg))`;
+
 // Indekser vises som piller, verdier som firkanter.
 const INDEKS6 = ["i", "j"];
 

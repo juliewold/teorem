@@ -139,7 +139,7 @@ export function EnLokkeFigur() {
       <div className="viz-head"><b className="viz-title">Én løkke over <span style={{ color: "var(--pink)" }}>n</span> elementer</b></div>
       <div style={{ display: "flex", height: 44, borderRadius: 10, overflow: "hidden", border: "1px solid var(--line)", margin: "10px 0 6px" }} role="img" aria-label={`Totalt ${total} operasjoner, fordelt på linjene`}>
         {seg.map((s, k) => (
-          <div key={k} title={s.label} style={{ width: (s.v / total) * 100 + "%", background: s.c, color: "#fff", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, borderRight: "1px solid var(--bg)" }}>{s.v}</div>
+          <div key={k} title={s.label} style={{ width: (s.v / total) * 100 + "%", background: s.c, color: "var(--surface)", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, borderRight: "1px solid var(--bg)" }}>{s.v}</div>
         ))}
       </div>
       <ul className="plain small" style={{ margin: "0 0 8px" }}>
@@ -190,7 +190,7 @@ export function ToLokkerFigur() {
         width: "100%", aspectRatio: "1 / 1", maxWidth: 46, fontSize: 13,
         background: now ? "var(--orange)" : done ? "var(--teal)" : "var(--surface)",
         borderColor: now ? "var(--orange)" : done ? "var(--teal)" : "var(--line)",
-        color: done || now ? "#fff" : "var(--muted)"
+        color: done || now ? "var(--surface)" : "var(--muted)"
       })}>{done || now ? "1" : ""}</div>
     );
   };
@@ -262,7 +262,7 @@ export function KonstantFigur() {
       </div>
       <div style={{ display: "flex", height: 48, borderRadius: 10, overflow: "hidden", border: "1px solid var(--line)" }} role="img" aria-label={`n²-leddet er ${(share * 100).toFixed(1)} prosent av totalen`}>
         {parts.map((p, k) => (
-          <div key={k} style={{ width: Math.max((p.v / total) * 100, 0.6) + "%", background: p.c, color: "#fff", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, overflow: "hidden", whiteSpace: "nowrap" }}>
+          <div key={k} style={{ width: Math.max((p.v / total) * 100, 0.6) + "%", background: p.c, color: "var(--surface)", fontWeight: 600, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, overflow: "hidden", whiteSpace: "nowrap" }}>
             {p.v / total > 0.12 ? p.label : ""}
           </div>
         ))}
@@ -275,7 +275,7 @@ export function KonstantFigur() {
         <input id="konst-n" type="range" min="0" max={KONST_N.length - 1} value={ni} onChange={e => setNi(Number(e.target.value))} />
       </div>
       <div className="row" style={{ gap: 6, flexWrap: "wrap" }}>
-        {KONST_N.map((v, k) => <button key={v} onClick={() => setNi(k)} aria-pressed={k === ni} style={{ minHeight: 30, background: k === ni ? "var(--accent)" : undefined, color: k === ni ? "#fff" : undefined }}>n = {v.toLocaleString("no-NO")}</button>)}
+        {KONST_N.map((v, k) => <button key={v} onClick={() => setNi(k)} aria-pressed={k === ni} style={{ minHeight: 30, background: k === ni ? "var(--accent)" : undefined, color: k === ni ? "var(--surface)" : undefined }}>n = {v.toLocaleString("no-NO")}</button>)}
       </div>
       <p style={{ margin: "10px 0 0" }}>
         Når n blir stor, bestemmer det raskest voksende leddet nesten alt. Vi skriver derfor bare <b>Θ(n²)</b>: konstanten 3 og de mindre leddene 5n og 2 utelates.

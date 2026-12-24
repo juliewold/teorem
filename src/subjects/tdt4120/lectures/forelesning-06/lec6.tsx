@@ -134,11 +134,12 @@ function DynamicProgramming() {
       <h3>Top-down og bottom-up (F3, F4)</h3>
       <p>Top-down starter fra hovedinstansen og kaller seg selv. Med memoisering regnes hver delinstans ut én gang. Bottom-up starter fra grunntilfellene og fyller tabellen i avhengighetsrekkefølge.</p>
       <TopDownBottomUpT3 />
-      <h3>Topologisk rekkefølge</h3>
+      <h3>Omvendt topologisk rekkefølge</h3>
       <LessonDefinitions definitions={[
-        { term: "Topologisk rekkefølge", text: "En rekkefølge der hver delinstans kommer etter alle delinstansene den trenger." },
+        { term: "Topologisk rekkefølge", text: "En rekkefølge av nodene i en DAG der A kommer før B for hver pil fra A til B." },
+        { term: "Omvendt topologisk rekkefølge", text: "Den motsatte rekkefølgen. I delinstansgrafen kommer hver delinstans da etter alle delinstansene den trenger." },
       ]} />
-      <p>{rt("Bottom-up må bruke en slik rekkefølge. Trappen har flere gyldige rekkefølger, for eksempel kan $f(1)$ og $f(0)$ bytte plass. Tallene i bottom-up-figuren over er én av dem.")}</p>
+      <p>{rt("Pilene går fra en delinstans til dem den trenger. Derfor må bottom-up bruke en omvendt topologisk rekkefølge. Trappen har flere gyldige rekkefølger, for eksempel kan $f(1)$ og $f(0)$ bytte plass. Tallene i bottom-up-figuren over er én av dem.")}</p>
       <h3>Designmetoden i fire steg (F2)</h3>
       <ol className="plain">
         <li>Karakteriser en optimal løsning. Trappen: siste steg er 1 eller 2.</li>
