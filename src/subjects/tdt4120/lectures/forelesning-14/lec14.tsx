@@ -178,9 +178,9 @@ function HamCycle() {
       <LectureFold title="Fordypning: Fra VERTEX-COVER til HAM-CYCLE steg for steg, og beviset">
         <N14VcHamStepper />
         <ProofIdea points={[
-          ["Idé", "En widget per kant, med tre måter å gå gjennom den. En nabeliste per node, og selektorer 1 og 2 som gjør at sykelen velger akkurat $k$ lister."],
+          ["Idé", "En widget per kant, med tre måter å gå gjennom den. En nodeliste per node, og $k$ selektorer som gjør at sykelen velger akkurat $k$ lister. I eksempelet er $k = 2$."],
           ["Ja ⇔ ja", "Ja ⇒: et nodedekke med $k$ noder gir en sykel som besøker listene til de valgte nodene. Ja ⇐: en hamiltonsykel velger $k$ lister, og de valgte nodene er et nodedekke."],
-          ["Tid og NP", "Størrelsen er lineær i $G$. HAM-CYCLE er NP-komplett. Den fulle konstruksjonen (12 noder per kant) står i CLRS 34.5.3, og den trenger vi ikke kunne utenat."],
+          ["Tid og NP", "Størrelsen er polynomisk i størrelsen på $G$: 12 noder per kant og $k$ selektorer, og hver selektor har kanter til begge endene av alle nodelistene. HAM-CYCLE er i NP, fordi rekkefølgen av nodene er et sertifikat, så HAM-CYCLE er NP-komplett. Den fulle konstruksjonen står i CLRS 34.5.3, og den trenger vi ikke kunne utenat."],
         ]} />
       </LectureFold>
 
