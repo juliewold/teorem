@@ -1,14 +1,14 @@
-// @ts-nocheck
 // Decode-PFC (lysark 149–158, pseudokoden er lysarkets). Samme tre som bygges i Huffman-simuleringen, slik at det bare
 // finnes ett tre i temaet. Bitstrengen er koden for DACB: D = 1, A = 010, C = 00, B = 011.
 // Figuren viser bitstrengen som en rad med brikker, treet med kanten som følges, noden vi kommer til, og meldingen
 // som bygges opp. Fargene er rollene i lec7-farger.tsx: biten er himmelblå (C), noden vi står på er rosa (x), og tegn er indigo.
-import * as React from "react";
-import { Sim7 } from "./lec7-felles";
+import type { ReactNode } from "react";
+import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
+import { Sim7, type Step7 } from "./lec7-felles";
 import { HT, HUFF_ROOT, huffPath } from "./lec7-slide-sim";
-import { chip7, txt7, TEKST_MORK } from "./lec7-farger";
+import { chip7, txt7 } from "./lec7-farger";
 
-export const DECODE_CODE = [
+export const DECODE_CODE: CodeLine[] = [
   { hdr: true, t: "Decode-PFC(T, C, n)" },
   { n: "1", ln: 1, t: "x = T.root" },
   { n: "2", ln: 2, t: "for i = 1 to n" },
@@ -20,22 +20,25 @@ export const DECODE_CODE = [
   { n: "8", ln: 8, t: "    x = T.root" }
 ];
 
-export const DECODE_BITS = "101000011"; // DACB
+const DECODE_BITS = "101000011"; // DACB
 
 // Nøytrale brikker (ikke aktive) bruker de nøytrale tokenene i lec7.css, slik at de er mørke i mørk modus, som i Huffman-figuren.
 const NOYTRAL7 = { background: "var(--n7-bg)", border: "var(--n7-border)", color: "var(--n7-text)" };
 
-const lbl = id => (HT[id].kids ? "sum " + HT[id].f : id + " (" + HT[id].f + ")");
+const lbl = (id: string) => (HT[id].kids ? "sum " + HT[id].f : id + " (" + HT[id].f + ")");
 
 // Geometri for treet i denne figuren. Samme tre som i Huffman, men litt tettere, med plass til bitrad og meldingsrad over.
 const R = 21, TOPP = 96;
-const colX = s => 70 + s * 105;
-const rowY = r => 150 - r * 48 + TOPP;
+const colX = (s: number) => 70 + s * 105;
+const rowY = (r: number) => 150 - r * 48 + TOPP;
 const BIT_X0 = 20, BIT_W = 36, BIT_Y = 8;
 const MEL_Y = 50;
 
+/** i er biten som leses, node er noden vi står på, hot er kanten som følges, og skrevet er meldingen så langt. */
+type DecodeSteg = Step7 & { i: number; node: string | null; hot: readonly [fra: string, til: string] | null; skrevet: string[] };
+
 // Bitraden: lest, nåværende og ulest bit. Den nåværende biten har en pil og er fylt.
-function BitRad({ i }) {
+function BitRad({ i }: { i: number }) {
   return (
     <g>
       {DECODE_BITS.split("").map((b, k) => {
@@ -59,9 +62,10 @@ function BitRad({ i }) {
 }
 
 // Tre med kanter og noder. Kanten som følges, og noden vi er kommet til, er fremhevet. Resten av treet er dempet.
-function Tre({ x, hot, path, node }) {
-  const edges = [];
-  const pathSet = new Set(path || []);
+function Tre({ hot, node }: Pick<DecodeSteg, "hot" | "node">) {
+  const edges: ReactNode[] = [];
+  // Uten en node vi står på vises hele treet.
+  const pathSet = new Set(node ? huffPath(node).path : Object.keys(HT));
   const bit = chip7("C");
   Object.keys(HT).forEach(id => {
     const k = HT[id].kids;
@@ -72,7 +76,7 @@ function Tre({ x, hot, path, node }) {
       const ux = dx / len, uy = dy / len;
       // Kanten går fra kant til kant av sirklene, så den aldri går gjennom en node.
       const sx = x1 + ux * R, sy = y1 + uy * R, ex = x2 - ux * R, ey = y2 - uy * R;
-      const lit = hot && hot[0] === id && hot[1] === kid;
+      const lit = hot !== null && hot[0] === id && hot[1] === kid;
       const onPath = pathSet.has(id) && pathSet.has(kid);
       edges.push(
         <g key={id + "-" + kid} opacity={onPath || lit ? 1 : 0.5}>
@@ -83,18 +87,18 @@ function Tre({ x, hot, path, node }) {
     });
   });
   return (
-    <g transform={`translate(${x},0)`}>
+    <g>
       {edges}
       {Object.keys(HT).map(id => {
         const d = HT[id];
         const cx = colX(d.slot), cy = rowY(d.row);
         const onPath = pathSet.has(id);
         const isNode = node === id;
-        const c = isNode ? chip7("x") : null;
+        const c = isNode ? chip7("x") : NOYTRAL7;
         return (
           <g key={id} opacity={onPath || isNode ? 1 : 0.5}>
-            <circle data-chip={isNode ? "x" : "t"} cx={cx} cy={cy} r={R} style={{ fill: (c || NOYTRAL7).background, stroke: (c || NOYTRAL7).border }} strokeWidth={isNode ? 4 : 2} />
-            <text x={cx} y={cy + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: (c || NOYTRAL7).color }}>{d.f}</text>
+            <circle data-chip={isNode ? "x" : "t"} cx={cx} cy={cy} r={R} style={{ fill: c.background, stroke: c.border }} strokeWidth={isNode ? 4 : 2} />
+            <text x={cx} y={cy + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: c.color }}>{d.f}</text>
             {d.kids === null && <text x={cx} y={cy + R + 20} textAnchor="middle" style={{ fontSize: 17, fontWeight: 600, fill: txt7("tegn") }}>{id}</text>}
           </g>
         );
@@ -104,7 +108,7 @@ function Tre({ x, hot, path, node }) {
 }
 
 // Meldingsraden: tegnene som er skrevet ut så langt, som brikker i tegnets farge.
-function Melding({ skrevet, ferdig }) {
+function Melding({ skrevet, ferdig }: { skrevet: readonly string[]; ferdig?: boolean }) {
   return (
     <g>
       <text x={BIT_X0} y={MEL_Y + 22} style={{ fontSize: 14, fontWeight: 600, fill: "var(--fg)" }}>Melding:</text>
@@ -122,30 +126,30 @@ function Melding({ skrevet, ferdig }) {
   );
 }
 
-function DecodeFig({ st }) {
+function DecodeFig({ st }: { st: DecodeSteg }) {
   return (
     <svg viewBox="0 0 455 306" width="455" height="306" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Bitstrengen, treet og meldingen i Decode-PFC">
       <BitRad i={st.i} />
       <Melding skrevet={st.skrevet} ferdig={st.final} />
-      <Tre x={0} hot={st.hot} path={st.node ? huffPath(st.node).path : Object.keys(HT)} node={st.node} />
+      <Tre hot={st.hot} node={st.node} />
     </svg>
   );
 }
 
 // Stegene: ett steg per bit (kanten som følges, og noden vi kommer til), og ett ekstra steg når vi er ved et blad
 // (tegnet skrives ut). Bitene og tegnene lagres i tilstanden, så figuren og meldingen alltid viser samme steg.
-export function decodeSteps() {
-  const out = [];
+function decodeSteps() {
+  const out: DecodeSteg[] = [];
   let x = HUFF_ROOT;
-  let prev = null;
-  const skrevet = [];
+  let prev: string | null = null;
+  const skrevet: string[] = [];
   let i = 0;
-  const snap = o => out.push(Object.assign({
-    line: null, banner: "", what: "", cond: "", final: false, nxt: [],
+  const snap = (o: Partial<DecodeSteg> & Pick<Step7, "line" | "banner" | "what">) => out.push({
     i, node: x, hot: prev ? [prev, x] : null, skrevet: skrevet.slice(),
     vars: [["i", i], ["C[i]", i ? DECODE_BITS[i - 1] : "–", "C"], ["x", lbl(x), "x"], ["tegn", skrevet.length ? skrevet[skrevet.length - 1] : "–", "tegn"]],
-    counters: [["Biter lest", i], ["Tegn skrevet", skrevet.length]]
-  }, o));
+    counters: [["Biter lest", i], ["Tegn skrevet", skrevet.length]],
+    ...o
+  });
 
   snap({
     line: "1", banner: "Start i roten: {{x:sum 61}}. Vi leser bitene fra venstre",
@@ -155,7 +159,9 @@ export function decodeSteps() {
   for (let k = 1; k <= DECODE_BITS.length; k++) {
     const b = DECODE_BITS[k - 1];
     const from = x;
-    const to = HT[from].kids[b === "0" ? 0 : 1];
+    const kids = HT[from].kids;
+    if (!kids) break; // et blad er alltid etterfulgt av roten
+    const to = kids[b === "0" ? 0 : 1];
     i = k;
     prev = from;
     x = to;
@@ -177,32 +183,23 @@ export function decodeSteps() {
   }
   // Sluttsteget: all bitstrengen er lest, og meldingen er ferdig. Siste aktive linje står fortsatt markert.
   snap({
-    final: true, line: null, node: null, hot: null,
+    final: true, line: null, node: null, hot: null, i: DECODE_BITS.length,
+    vars: [["i", DECODE_BITS.length], ["C[i]", "–", "C"], ["x", lbl(HUFF_ROOT), "x"], ["tegn", skrevet.join(" "), "ok"]],
     banner: `Meldingen er [[ok:${skrevet.join("")}]]`,
     what: "Ingen skilletegn trengs, fordi ingen kode er begynnelsen på en annen."
   });
-  // Sluttsteget viser alle bitene som lest og meldingen i grønt.
-  out[out.length - 1].i = DECODE_BITS.length;
-  out[out.length - 1].vars = [["i", DECODE_BITS.length], ["C[i]", "–", "C"], ["x", lbl(HUFF_ROOT), "x"], ["tegn", skrevet.join(" "), "ok"]];
   return out;
 }
-export const DECODE_STEPS = decodeSteps();
+const DECODE_STEPS = decodeSteps();
 
-export const DECODE_VARS = [
-  { name: "i", note: "bit nr." },
-  { name: "C[i]", note: "bit" },
-  { name: "x", note: "node" },
-  { name: "tegn", note: "skrevet ut" }
-];
+const DECODE_DESC = { i: "bit nr.", "C[i]": "bit", x: "node", tegn: "skrevet ut" };
 
 export function SimDecode() {
-  const desc = {};
-  DECODE_VARS.forEach(d => { desc[d.name] = d.note; });
   return (
     <Sim7 title="Decode-PFC: les bitene fra roten, og skriv ut tegnet når du er ved et blad"
-      steps={DECODE_STEPS} code={DECODE_CODE} figW={455} figH={306} minYellow={96}
+      steps={DECODE_STEPS} code={DECODE_CODE} figW={455} figH={306}
       intro={"Bitstrengen 101000011 er koden for DACB. Figuren viser koden og treet som hører sammen."}
-      desc={desc}
+      desc={DECODE_DESC}
       renderFigure={st => <DecodeFig st={st} />} />
   );
 }

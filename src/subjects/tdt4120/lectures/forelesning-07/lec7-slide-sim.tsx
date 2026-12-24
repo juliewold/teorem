@@ -1,4 +1,3 @@
-// @ts-nocheck
 // ---------- Forelesning 7: simuleringer med pseudokoden fra lysarkene ----------
 // GREEDY-ACTIVITY-SELECTOR: lysark trykt 138–145 (PDF 100–107). Pseudokoden er gjengitt linje for linje.
 //   Figuren følger lysark 98 (aktivitetene som bokser på en felles tidslinje). Data er som lysark 98 (CLRS 15.1).
@@ -7,15 +6,16 @@
 //   (A = 5, B = 9, C = 12, D = 35), slik at hele algoritmen og treet får plass på skjermen. Eksamenskortene bruker sine egne tall.
 //
 // Fargene er rollene i lec7-farger.tsx (chip7). Samme rolle har samme farge i figur, pseudokode, variabelpanel og gul boks.
-import * as React from "react";
-import { F7Player } from "./lec7-player";
-import { chip7, lt, txt7 } from "./lec7-farger";
+import type { ReactNode } from "react";
+import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
+import { Sim7, type Step7 } from "./lec7-felles";
+import { lt, txt7 } from "./lec7-farger";
 
 // ---- GREEDY-ACTIVITY-SELECTOR ----
-export const ACT_NAMES = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11"];
-export const ACT_S = [1, 3, 0, 5, 3, 5, 6, 8, 8, 2, 12];
-export const ACT_F = [4, 5, 6, 7, 9, 9, 10, 11, 12, 14, 16];
-export const ACT_CODE = [
+const ACT_NAMES = ["a1", "a2", "a3", "a4", "a5", "a6", "a7", "a8", "a9", "a10", "a11"];
+const ACT_S = [1, 3, 0, 5, 3, 5, 6, 8, 8, 2, 12];
+const ACT_F = [4, 5, 6, 7, 9, 9, 10, 11, 12, 14, 16];
+export const ACT_CODE: CodeLine[] = [
   { hdr: true, t: "Greedy-Activity-Selector(s, f, n)" },
   { n: "1", ln: 1, t: "A = {a1}", m: "Det lønner seg alltid å ta med første element. a1 slutter tidligst." },
   { n: "2", ln: 2, t: "k = 1", m: "k er indeksen til den siste valgte aktiviteten." },
@@ -25,26 +25,27 @@ export const ACT_CODE = [
   { n: "6", ln: 6, t: "    k = m", m: "aₘ er nå det som slutter sist av de valgte." },
   { n: "7", ln: 7, t: "return A", m: "Den grådige løsningen er ferdig." }
 ];
-export const ACT_VARS = [
-  { name: "A", note: "valgte aktiviteter så langt" },
-  { name: "k", note: "siste valgte aktivitet" },
-  { name: "m", note: "aktiviteten vi vurderer nå" },
-  { name: "s[m]", note: "starttiden til aₘ" },
-  { name: "f[k]", note: "sluttiden til aₖ (siste valgte)" }
-];
+const ACT_DESC = {
+  "A": "valgte aktiviteter så langt",
+  "k": "siste valgte aktivitet",
+  "m": "aktiviteten vi vurderer nå",
+  "s[m]": "starttiden til aₘ",
+  "f[k]": "sluttiden til aₖ (siste valgte)"
+};
 
-const navnene = list => list.map(i => ACT_NAMES[i]).join(", ");
+const navnene = (list: readonly number[]) => list.map(i => ACT_NAMES[i]).join(", ");
 
-export function actSteps() {
-  const n = ACT_NAMES.length, out = [];
-  const sel = [], rej = [];
-  let k = 0, cur = null, cmp = 0;
-  const snap = o => {
+/** sel er valgt, rej er forkastet, kT er f[k], og band er tiden der aktiviteten overlapper den siste valgte. */
+type ActView = { sel: number[]; rej: number[]; cur: number | null; kT: number | null; band?: readonly [fra: number, til: number]; done: boolean };
+type ActSteg = Step7 & { view: ActView };
+function actSteps() {
+  const n = ACT_NAMES.length, out: ActSteg[] = [];
+  const sel: number[] = [], rej: number[] = [];
+  let k = 0, cur: number | null = null, cmp = 0;
+  const snap = ({ band, ...o }: Partial<Step7> & Pick<Step7, "banner" | "what"> & Pick<ActView, "band">) => {
     out.push({
-      line: o.line === undefined ? null : o.line, banner: o.banner, what: o.what || "", cond: o.cond || "", final: !!o.final,
-      vars: o.vars || [], counters: [["Sammenligninger", cmp]],
-      view: { sel: sel.slice(), rej: rej.slice(), cur, kT: sel.length ? ACT_F[k] : null, band: o.band || null, done: !!o.final },
-      nxt: o.nxt || []
+      line: null, vars: [], ...o, counters: [["Sammenligninger", cmp]],
+      view: { sel: sel.slice(), rej: rej.slice(), cur, kT: sel.length ? ACT_F[k] : null, band, done: !!o.final }
     });
   };
   snap({ banner: "Elleve aktiviteter, sortert etter sluttid", what: "Sluttidene står i rekkefølge. Ingen er valgt ennå." });
@@ -55,7 +56,7 @@ export function actSteps() {
     cur = m; cmp++;
     const ok = ACT_S[m] >= ACT_F[k];
     const cond = `{{s:${ACT_S[m]}}} ≥ {{f:${ACT_F[k]}}}: ${ok ? "[[ok:Ja]]" : "[[bad:Nei]]"}`;
-    const vars = [["m", m + 1], ["s[m]", ACT_S[m], "s"], ["f[k]", ACT_F[k], "f"]];
+    const vars: Step7["vars"] = [["m", m + 1], ["s[m]", ACT_S[m], "s"], ["f[k]", ACT_F[k], "f"]];
     if (ok) {
       snap({ line: ["3", "4"], banner: `Aktivitet {{pm:${m + 1}}} starter kl. {{s:${ACT_S[m]}}}`, cond, what: `[[m:a${m + 1}]] starter etter at [[k:a${k + 1}]] er ferdig, så den overlapper ikke.`, nxt: [{ n: "5", c: "ja", tag: "sant: ta med" }], vars });
       sel.push(m);
@@ -71,17 +72,17 @@ export function actSteps() {
   snap({ final: true, line: "7", banner: `[[A:A = {${navnene(sel)}}]]: [[ok:${sel.length} aktiviteter]]`, what: "Ingen av dem overlapper.", vars: [["A", navnene(sel), "ok"]] });
   return out;
 }
-export const ACT_STEPS = actSteps();
+const ACT_STEPS = actSteps();
 
 // Tidslinjen: hver aktivitet er en bar. Valgte er grønnturkis (A), og grønne når algoritmen er ferdig.
 // Aktiviteten vi vurderer er gull (m), forkastede er stiplet og grå, og f[k] er den lilla streken.
-export function ActTimeline({ view }) {
+function ActTimeline({ view }: { view: ActView }) {
   const rowH = 26, labW = 40, maxT = 17;
-  const pct = t => (t / maxT) * 100;
+  const pct = (t: number) => (t / maxT) * 100;
   const TOP = 18; // plass over radene til etiketten for f[k]
   const H = ACT_NAMES.length * rowH + 22 + TOP;
   // Farger som CSS-variabler (lec7.css): samme roller som før, men mørke, nøytrale bakgrunner i mørk modus.
-  const tint = role => `color-mix(in srgb, var(--t7-${role}) 26%, var(--surface))`;
+  const tint = (role: string) => `color-mix(in srgb, var(--t7-${role}) 26%, var(--surface))`;
   return (
     <div style={{ position: "relative", height: H, margin: "0 0 10px", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", overflow: "hidden" }}>
       {ACT_NAMES.map((nm, i) => (
@@ -89,9 +90,9 @@ export function ActTimeline({ view }) {
       ))}
       <div style={{ position: "absolute", left: labW, right: 8, top: TOP, bottom: 20 }}>
         {view.band && <div data-chip="dim" style={{ position: "absolute", left: pct(view.band[0]) + "%", width: pct(view.band[1] - view.band[0]) + "%", top: 0, bottom: 0, background: "var(--tl-band)", borderLeft: "2px dotted var(--n7-border)", borderRight: "2px dotted var(--n7-border)" }} />}
-        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: -19, transform: "translateX(-50%)", fontSize: 13, fontWeight: 600, color: "var(--t7-f)", background: "var(--surface)", border: "1.5px solid var(--t7-f)", borderRadius: 6, padding: "0 4px", lineHeight: "16px", whiteSpace: "nowrap" }}>f[k] = {view.kT}</div>}
-        {view.kT !== null && view.kT !== undefined && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: 0, bottom: 0, borderLeft: "2.5px solid var(--t7-f)" }} />}
-        {ACT_NAMES.map((nm, i) => {
+        {view.kT !== null && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: -19, transform: "translateX(-50%)", fontSize: 13, fontWeight: 600, color: "var(--t7-f)", background: "var(--surface)", border: "1.5px solid var(--t7-f)", borderRadius: 6, padding: "0 4px", lineHeight: "16px", whiteSpace: "nowrap" }}>f[k] = {view.kT}</div>}
+        {view.kT !== null && <div data-chip="f" style={{ position: "absolute", left: pct(view.kT) + "%", top: 0, bottom: 0, borderLeft: "2.5px solid var(--t7-f)" }} />}
+        {ACT_NAMES.map((_, i) => {
           const selected = view.sel.includes(i), rejected = view.rej.includes(i) && view.cur !== i, current = view.cur === i;
           const role = rejected ? "dim" : current ? "m" : selected ? (view.done ? "ok" : "A") : "t";
           const style = rejected || role === "t"
@@ -116,17 +117,17 @@ export function ActTimeline({ view }) {
 
 export function SimActivitySelector() {
   return (
-    <F7Player title="Greedy-Activity-Selector: elleve aktiviteter (CLRS 15.1)" steps={ACT_STEPS} codeLines={ACT_CODE}
-      varDefs={ACT_VARS}
+    <Sim7 title="Greedy-Activity-Selector: elleve aktiviteter (CLRS 15.1)" steps={ACT_STEPS} code={ACT_CODE}
+      desc={ACT_DESC}
       intro={"Vi vil velge flest mulig aktiviteter som ikke overlapper. Aktivitetene er sortert etter sluttid. Den lilla streken viser sluttiden til siste valgte aktivitet (f[k])."}
-      render={st => <ActTimeline view={st.view} />} figH={312} explH={100} gulVariant="mork" />
+      renderFigure={st => <ActTimeline view={st.view} />} figH={312} minYellow={100} morkGul />
   );
 }
 
 // ---- HUFFMAN (lysark trykt 214–225) ----
-export const HUFF_LETTERS = ["A", "B", "C", "D"];
-export const HUFF_FREQ = [5, 9, 12, 35];
-export const HUFF_CODE = [
+const HUFF_LETTERS = ["A", "B", "C", "D"];
+const HUFF_FREQ = [5, 9, 12, 35];
+export const HUFF_CODE: CodeLine[] = [
   { hdr: true, t: "Huffman(C)" },
   { n: "1", ln: 1, t: "n = |C|", m: "Antall tegn." },
   { n: "2", ln: 2, t: "Q = C", m: "Q er en prioritetskø, basert på frekvens: sjeldne tegn først." },
@@ -139,27 +140,30 @@ export const HUFF_CODE = [
   { n: "9", ln: 9, t: "  Insert(Q, z)", m: "Sett dette «tegnet» tilbake i køen." },
   { n: "10", ln: 10, t: "return Extract-Min(Q)", m: "Til slutt har vi bare én node i Q: roten i treet." }
 ];
-export const HUFF_VARS = [
-  { name: "n", note: "antall tegn" },
-  { name: "i", note: "nummer på sammenslåingen" },
-  { name: "Q", note: "køen: trærne som ikke er tatt ut ennå" },
-  { name: "x", note: "tatt ut: minste tre (venstre barn)" },
-  { name: "y", note: "tatt ut: nest minste tre (høyre barn)" },
-  { name: "z", note: "ny node som slår sammen x og y" },
-  { name: "z.freq", note: "frekvensen til z: x.freq + y.freq" }
-];
+const HUFF_DESC = {
+  "n": "antall tegn",
+  "i": "nummer på sammenslåingen",
+  "Q": "køen: trærne som ikke er tatt ut ennå",
+  "x": "tatt ut: minste tre (venstre barn)",
+  "y": "tatt ut: nest minste tre (høyre barn)",
+  "z": "ny node som slår sammen x og y",
+  "z.freq": "frekvensen til z: x.freq + y.freq"
+};
 
 // Bladene står i fast rekkefølge (C A B D), slik at posisjonene er de samme i alle steg.
 // Hver node sentreres over bladene i sitt eget undertre. Høyden er én over det høyeste barnet, så treet bygges nedenfra.
-const HUFF_LEAF_SLOT = { C: 0, A: 1, B: 2, D: 3 };
-export const HT = {};
+const HUFF_LEAF_SLOT: Record<string, number> = { C: 0, A: 1, B: 2, D: 3 };
+/** En node i treet: frekvensen, barna, plassen (slot) og høyden (row). lo og hi er bladene lengst til venstre og høyre. */
+type HuffNode = { f: number; kids: readonly [venstre: string, hoyre: string] | null; slot: number; lo: number; hi: number; row: number };
+export const HT: Record<string, HuffNode> = {};
 HUFF_LETTERS.forEach((l, i) => { HT[l] = { f: HUFF_FREQ[i], kids: null, slot: HUFF_LEAF_SLOT[l], lo: HUFF_LEAF_SLOT[l], hi: HUFF_LEAF_SLOT[l], row: 0 }; });
-const htF = id => HT[id].f;
+const htF = (id: string) => HT[id].f;
 
 // Kjører algoritmen én gang og husker køen før og etter hvert steg. Navnet på en node er bokstavene i den, sortert.
-export function huffMerges() {
+type Merge = { i: number; x: string; y: string; z: string; f: number; qBefore: string[]; qMid: string[]; qAfter: string[] };
+function huffMerges() {
   let Q = HUFF_LETTERS.slice();
-  const merges = [];
+  const merges: Merge[] = [];
   for (let i = 1; i <= HUFF_LETTERS.length - 1; i++) {
     Q.sort((a, b) => htF(a) - htF(b));
     const qBefore = Q.slice();
@@ -176,40 +180,37 @@ export function huffMerges() {
   }
   return merges;
 }
-export const HUFF_MERGES = huffMerges();
+const HUFF_MERGES = huffMerges();
 export const HUFF_ROOT = HUFF_MERGES[HUFF_MERGES.length - 1].z;
 
 // Finner veien fra roten til et tegn, og bitene (venstre = 0, høyre = 1).
-export function huffPath(target) {
-  const stack = [[HUFF_ROOT, [HUFF_ROOT], ""]];
-  while (stack.length) {
-    const [id, path, bits] = stack.pop();
-    if (id === target) return { path, bits };
-    const k = HT[id].kids;
-    if (k) {
-      stack.push([k[1], path.concat(k[1]), bits + "1"]);
-      stack.push([k[0], path.concat(k[0]), bits + "0"]);
-    }
-  }
-  return null;
+export function huffPath(target: string, id = HUFF_ROOT, path = [HUFF_ROOT], bits = ""): { path: string[]; bits: string } {
+  const kids = HT[id].kids;
+  if (id === target || !kids) return { path, bits };
+  // Navnet på en node er bokstavene i den, så målet ligger under barnet som har den første bokstaven i målet.
+  const j = kids[0].includes(target[0]) ? 0 : 1;
+  return huffPath(target, kids[j], [...path, kids[j]], bits + j);
 }
 
-const koe = ids => ids.map(id => `${id} = ${htF(id)}`).join("   ");
+const koe = (ids: readonly string[]) => ids.map(id => `${id} = ${htF(id)}`).join("   ");
 
-export function huffSteps() {
-  const out = [];
-  const label = id => id + " = " + htF(id);
+/** made er nodene som finnes, queue er køen, hi er noder med tykk kant, og roles er rollen (fargen) til en node. */
+type HuffSteg = Step7 & {
+  made: string[]; queue: string[]; hi: string[]; roles: Record<string, string | undefined>; codes: boolean;
+  formula?: string; table?: { cols: string[]; rows: (string | number)[][] }; path?: string[];
+};
+function huffSteps() {
+  const out: HuffSteg[] = [];
+  const label = (id: string) => id + " = " + htF(id);
   const made = HUFF_LETTERS.slice(); // bladene finnes i treet fra start
   let visKoder = false; // kodene under bladene vises når treet er ferdig bygget
-  const snap = o => out.push({
-    line: o.line === undefined ? null : o.line, banner: o.banner, what: o.what || "", cond: "", final: !!o.final,
-    vars: o.vars || [], counters: [["Trær i køen", (o.queue || []).length]],
-    made: made.slice(), queue: o.queue || [], hi: o.hi || [], roles: o.roles || {}, zid: o.zid || null,
-    formula: o.formula || "", table: o.table || null, path: o.path || null, nxt: [], codes: visKoder
+  const snap = ({ queue = [], ...o }: Partial<HuffSteg> & Pick<Step7, "banner" | "what">) => out.push({
+    line: null, vars: [], hi: [], roles: {}, ...o,
+    queue, counters: [["Trær i køen", queue.length]], made: made.slice(), codes: visKoder
   });
   const q0 = HUFF_LETTERS.slice().sort((a, b) => htF(a) - htF(b));
 
-  snap({ line: null, banner: "Vi vil gi hvert tegn en kode, så teksten blir kortest mulig", what: "Kodelengden er dybden i treet. Sjeldne tegn skal stå dypt.", formula: "Bit totalt = Σ (frekvens · kodelengde)" });
+  snap({ banner: "Vi vil gi hvert tegn en kode, så teksten blir kortest mulig", what: "Kodelengden er dybden i treet. Sjeldne tegn skal stå dypt.", formula: "Bit totalt = Σ (frekvens · kodelengde)" });
   snap({ line: "1", banner: "Antall tegn: {{n:4}}", what: "Frekvensene: {{tegn:A = 5}} {{tegn:B = 9}} {{tegn:C = 12}} {{tegn:D = 35}}", vars: [["n", 4]] });
   snap({ line: "2", banner: "[[Q:Q]]: alle tegnene, sortert på frekvens", what: "Minst frekvens står først.", vars: [["Q", koe(q0), "Q"]], queue: q0 });
 
@@ -219,7 +220,7 @@ export function huffSteps() {
     snap({ line: "5", banner: `[[x:x]] = Extract-Min([[Q:Q]]) = {{x:${label(x)}}}`, what: "Minst frekvens. Den blir venstre barn.", vars: [["x", label(x), "x"], ["Q", koe(qBefore.filter(id => id !== x)), "Q"]], queue: qBefore.filter(id => id !== x), hi: [x], roles: { [x]: "x" } });
     snap({ line: "6", banner: `[[y:y]] = Extract-Min([[Q:Q]]) = {{y:${label(y)}}}`, what: "Nest minst. Den blir høyre barn.", vars: [["x", label(x), "x"], ["y", label(y), "y"], ["Q", koe(qMid), "Q"]], queue: qMid, hi: [y], roles: { [x]: "x", [y]: "y" } });
     made.push(z);
-    snap({ line: ["7", "8"], banner: `Ny node [[z:z]] får barna {{x:${x}}} (venstre) og {{y:${y}}} (høyre)`, what: `[[z:z.freq]] = {{x:${htF(x)}}} + {{y:${htF(y)}}} = {{z:${f}}}`, vars: [["x", label(x), "x"], ["y", label(y), "y"], ["z.freq", f, "z"]], queue: qMid, zid: z, roles: { [x]: "x", [y]: "y", [z]: "z" } });
+    snap({ line: ["7", "8"], banner: `Ny node [[z:z]] får barna {{x:${x}}} (venstre) og {{y:${y}}} (høyre)`, what: `[[z:z.freq]] = {{x:${htF(x)}}} + {{y:${htF(y)}}} = {{z:${f}}}`, vars: [["x", label(x), "x"], ["y", label(y), "y"], ["z.freq", f, "z"]], queue: qMid, roles: { [x]: "x", [y]: "y", [z]: "z" } });
     snap({ line: "9", banner: `Sett {{z:${label(z)}}} tilbake i køen`, what: `Køen: ${qAfter.map(id => `{{${id === z ? "z" : "Q"}:${label(id)}}}`).join(" ")}`, vars: [["Q", koe(qAfter), "Q"]], queue: qAfter, roles: { [z]: "z" } });
   }
 
@@ -228,41 +229,34 @@ export function huffSteps() {
 
   for (const L of ["D", "C", "A", "B"]) {
     const { path, bits } = huffPath(L);
-    snap({ line: null, banner: `Kode for [[tegn:${L}]]: [[C:${bits}]]`, what: `Gå fra roten til [[tegn:${L}]]: {{C:0}} er venstre, {{C:1}} er høyre.`, path, queue: [], roles: {} });
+    snap({ banner: `Kode for [[tegn:${L}]]: [[C:${bits}]]`, what: `Gå fra roten til [[tegn:${L}]]: {{C:0}} er venstre, {{C:1}} er høyre.`, path });
   }
 
   const codeRows = HUFF_LETTERS.map(L => { const { bits } = huffPath(L); return { L, bits, f: htF(L) }; });
-  snap({ line: null, banner: "Alle kodene", what: "Ingen kode er begynnelsen på en annen.", table: { cols: ["Tegn", "Frekvens", "Kode", "Kodelengde"], rows: codeRows.map(r => [r.L, r.f, r.bits, r.bits.length]) } });
-  snap({ line: null, banner: "Kostnad: frekvens · kodelengde for hvert tegn", what: "Hvert tegn bidrar med frekvensen ganger antall bit i koden.", formula: "Bit totalt = Σ (frekvens · kodelengde)" });
-  snap({ line: null, banner: "Sett inn tallene for hvert tegn", what: "Ett produkt per tegn, så legger vi dem sammen.", table: { cols: ["Tegn", "Frekvens", "Kodelengde", "Bit"], rows: codeRows.map(r => [r.L, r.f, r.bits.length, `${r.f} · ${r.bits.length} = ${r.f * r.bits.length}`]) } });
+  snap({ banner: "Alle kodene", what: "Ingen kode er begynnelsen på en annen.", table: { cols: ["Tegn", "Frekvens", "Kode", "Kodelengde"], rows: codeRows.map(r => [r.L, r.f, r.bits, r.bits.length]) } });
+  snap({ banner: "Kostnad: frekvens · kodelengde for hvert tegn", what: "Hvert tegn bidrar med frekvensen ganger antall bit i koden.", formula: "Bit totalt = Σ (frekvens · kodelengde)" });
+  snap({ banner: "Sett inn tallene for hvert tegn", what: "Ett produkt per tegn, så legger vi dem sammen.", table: { cols: ["Tegn", "Frekvens", "Kodelengde", "Bit"], rows: codeRows.map(r => [r.L, r.f, r.bits.length, `${r.f} · ${r.bits.length} = ${r.f * r.bits.length}`]) } });
   const total = codeRows.reduce((s, r) => s + r.f * r.bits.length, 0);
-  snap({ final: true, line: null, banner: `Summen er [[ok:${total} bit]]`, what: "Med fast lengde (2 bit per tegn) hadde vi brukt {{t:122}} bit.", formula: codeRows.map(r => r.f * r.bits.length).join(" + ") + ` = [[ok:${total}]]`, hi: [HUFF_ROOT], roles: { [HUFF_ROOT]: "ok" } });
+  snap({ final: true, banner: `Summen er [[ok:${total} bit]]`, what: "Med fast lengde (2 bit per tegn) hadde vi brukt {{t:122}} bit.", formula: codeRows.map(r => r.f * r.bits.length).join(" + ") + ` = [[ok:${total}]]`, hi: [HUFF_ROOT], roles: { [HUFF_ROOT]: "ok" } });
   return out;
 }
-export const HUFF_STEPS = huffSteps();
+const HUFF_STEPS = huffSteps();
 
 // Figuren: treet, alltid på samme plass. Tegnene står under bladene. Rolle styrer farge (chip7), og en kant på banen er himmelblå (bit).
 // Rollefarger i tre og kø: en mørk tone i mørk modus og en lys i lys modus, med lesbar tekst (lec7.css).
-const rolleBakgrunn = r => `color-mix(in srgb, var(--t7-${r}) 12%, var(--surface))`;
-const rolleTekst = r => `color-mix(in srgb, var(--t7-${r}) 60%, var(--fg))`;
+const rolleBakgrunn = (r: string) => `color-mix(in srgb, var(--t7-${r}) 12%, var(--surface))`;
+const rolleTekst = (r: string) => `color-mix(in srgb, var(--t7-${r}) 60%, var(--fg))`;
 
-export function HuffFigure({ st }) {
-  const W = 436, H = 270, colX = s => 60 + s * 105, rowY = r => 196 - r * 50, R = 22;
-  const made = st.made || [];
-  const hi = st.hi || [];
-  const roles = st.roles || {};
-  const path = st.path || null;
-  const hot = st.hot || null;
-  const queue = st.queue || [];
-  const onPath = (a, b) => path && path.includes(a) && path.includes(b) && Math.abs(path.indexOf(a) - path.indexOf(b)) === 1;
-  const isHot = (a, b) => hot && ((hot[0] === a && hot[1] === b) || (hot[0] === b && hot[1] === a));
-  const edges = [];
+function HuffFigure({ st }: { st: HuffSteg }) {
+  const W = 436, H = 270, colX = (s: number) => 60 + s * 105, rowY = (r: number) => 196 - r * 50, R = 22;
+  const { made, hi, roles, queue, path = [] } = st;
+  const edges: ReactNode[] = [];
   made.forEach(id => {
     const k = HT[id].kids;
     if (!k) return;
     k.forEach((kid, j) => {
       const x1 = colX(HT[id].slot), y1 = rowY(HT[id].row), x2 = colX(HT[kid].slot), y2 = rowY(HT[kid].row);
-      const lit = onPath(id, kid) || isHot(id, kid);
+      const lit = path.includes(id) && path.includes(kid);
       edges.push(
         <g key={id + "-" + kid}>
           <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: lit ? "var(--t7-C)" : "var(--fg)" }} strokeWidth={lit ? 4 : 2} />
@@ -278,14 +272,14 @@ export function HuffFigure({ st }) {
         const d = HT[id];
         const cx = colX(d.slot), cy = rowY(d.row);
         const active = hi.includes(id);
-        const role = roles[id] || (queue.includes(id) ? "Q" : null);
+        const role = roles[id] ?? (queue.includes(id) ? "Q" : undefined);
         // Trær som er slått sammen, og som ikke er i køen eller aktive nå, dempes. Bladene er alltid synlige.
         const dim = !st.final && d.kids !== null && !role && !active;
         // Nøytrale noder er mørke i mørk modus. Rollene x, y og z står over noden, så de to minste og sammenslåingen er tydelige.
         const stroke = role ? `var(--t7-${role})` : "var(--n7-border)";
         const fill = role ? rolleBakgrunn(role) : "var(--n7-bg)";
         const numCol = role ? rolleTekst(role) : "var(--n7-text)";
-        const navn = ["x", "y", "z"].includes(role) ? role : null;
+        const navn = role && ["x", "y", "z"].includes(role) ? role : null;
         const kode = st.codes && d.kids === null ? huffPath(id).bits : null;
         return (
           <g key={id} opacity={dim ? 0.4 : 1}>
@@ -302,16 +296,15 @@ export function HuffFigure({ st }) {
 }
 
 // Området under figuren: formel, tabell eller køen. Høyden er reservert, så den ikke hopper mellom stegene.
-export function HuffExtra(st) {
-  const queue = st.queue || [];
-  const roles = st.roles || {};
+function HuffExtra(st: HuffSteg) {
+  const { queue, roles, table } = st;
   return (
     <div>
       {st.formula && <div style={{ textAlign: "center", fontSize: 17, fontWeight: 600, margin: "2px 0 6px" }}>{lt(st.formula, true)}</div>}
-      {st.table && (() => {
+      {table && (() => {
         // Tabellen snus til én rad per egenskap og én kolonne per tegn, så den blir lav og bred (kompakt layout).
-        const kolonner = ["", ...st.table.rows.map(r => r[0])];
-        const rader = st.table.cols.slice(1).map((c, j) => [c, ...st.table.rows.map(r => r[j + 1])]);
+        const kolonner = ["", ...table.rows.map(r => r[0])];
+        const rader = table.cols.slice(1).map((c, j) => [c, ...table.rows.map(r => r[j + 1])]);
         return (
           <div style={{ overflowX: "auto", margin: "0 0 4px" }}>
             <table className="tab" style={{ margin: "0 auto", fontSize: 13 }}>
@@ -321,7 +314,7 @@ export function HuffExtra(st) {
           </div>
         );
       })()}
-      {!st.table && queue.length > 0 && (
+      {!table && queue.length > 0 && (
         <div>
           <div style={{ fontSize: 13, color: "var(--muted)", fontWeight: 600, marginBottom: 4 }}>Prioritetskø Q (minst frekvens først)</div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -340,9 +333,9 @@ export function HuffExtra(st) {
 
 export function SimHuffman() {
   return (
-    <F7Player title="Huffman: slå sammen de to minste trærne (CLRS 15.3)" steps={HUFF_STEPS} codeLines={HUFF_CODE}
-      varDefs={HUFF_VARS}
+    <Sim7 title="Huffman: slå sammen de to minste trærne (CLRS 15.3)" steps={HUFF_STEPS} code={HUFF_CODE}
+      desc={HUFF_DESC}
       intro={"Huffman bygger treet nedenfra: vi slår sammen de to minste trærne. Sjeldne tegn havner dypt, og får lange koder."}
-      render={st => <HuffFigure st={st} />} extra={HuffExtra} figH={270} extraH={150} explH={90} gulVariant="mork" />
+      renderFigure={st => <HuffFigure st={st} />} extra={HuffExtra} figH={270} extraH={150} minYellow={90} morkGul />
   );
 }

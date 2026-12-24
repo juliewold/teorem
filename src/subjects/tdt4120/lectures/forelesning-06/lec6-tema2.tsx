@@ -1,21 +1,20 @@
-// @ts-nocheck
 // Forelesning 6, tema 2: stavkapping. Simuleringen «alle første kutt» og delinstansgrafen for n = 4.
 // Farger: én farge per stavlengde (LCOL i lec6-rod.tsx). Første bit får fargen til sin lengde, resten fargen til sin lengde.
-import * as React from "react";
-import { Sim6 } from "./lec6-felles";
+import { Sim6, type Step6 } from "./lec6-felles";
 import { VCOL6 } from "./lec6-farger";
 import { LCOL, LenMarkers } from "./lec6-rod";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
-const tint = (c, p = 22) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
+const tint = (c: string, p: number) => `color-mix(in srgb, ${c} ${p}%, transparent)`;
 
 // Prisene p[1…4] og verdiene r[0…4]. Dette er den samme tabellen som i simuleringene.
 const SP = [0, 1, 5, 8, 9];   // p[0…4]
 const RS = [0, 1, 5, 8, 10];  // r[0…4]
 
-const STAV_STEG = [
+type StavSteg = Step6 & { i: number | null; fin: boolean };
+const STAV_STEG: StavSteg[] = [
   { i: null, fin: false, eq: "Staven er 4 cm. Hvor bør vi kutte først?", txt: "Vi prøver alle første kutt, fra 1 cm til 4 cm, og regner ut prisen for hvert.", vars: [["n", 4]] },
   { i: 1, fin: false, eq: "{{i:1}}: {{t:9}} = {{p:1}} + {{r:8}}", txt: "Kutt {{i:1}} cm gir {{p:1}} kr. Resten er verdt {{r:8}} kr. Totalt {{t:9}} kr.", vars: [["i", 1], ["t", 9]] },
   { i: 2, fin: false, eq: "{{i:2}}: {{t:10}} = {{p:5}} + {{r:5}}", txt: "Kutt {{i:2}} cm gir {{p:5}} kr. Resten er verdt {{r:5}} kr. Totalt {{t:10}} kr.", vars: [["i", 2], ["t", 10]] },
@@ -25,12 +24,12 @@ const STAV_STEG = [
 ];
 
 // Staven, prisen for hver bit, og totalen for hvert første kutt. Hver stavlengde har sin farge.
-function StavFig({ st }) {
+function StavFig({ st }: { st: StavSteg }) {
   const i = st.i, fin = st.fin;
   const x0 = 60, u = 150, y = 132, h = 50;
   const alle = [1, 2, 3, 4];
   const vis = fin ? alle : alle.filter(k => i !== null && k <= i);
-  const T = (k) => SP[k] + RS[4 - k];
+  const T = (k: number) => SP[k] + RS[4 - k];
   const bl = 352;
   return (
     <svg viewBox="0 0 680 380" width="680" height="380" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Stav på 4 cm: alle første kutt, prisen for hver bit, og totalen for hvert kutt">
@@ -76,7 +75,7 @@ function StavFig({ st }) {
 
 export function SimStavValg() {
   return (
-    <Sim6 noCode steps={STAV_STEG} title="Stavkapping: alle første kutt" figW={680} figH={380} maxScale={1.15} minYellow={80}
+    <Sim6 steps={STAV_STEG} figW={680} figH={380}
       renderFigure={(st) => <StavFig st={st} />} />
   );
 }
@@ -84,10 +83,10 @@ export function SimStavValg() {
 // Delinstansgrafen for stav 4: én rad med r[4] til r[0]. Pilen fra r[j] til r[j − i] har fargen og tallet i.
 // Buene er like høye per lengde, og ingen bue går gjennom en annen node.
 export function DelgrafStavFig() {
-  const xs = (k) => 70 + 130 * (4 - k);
+  const xs = (k: number) => 70 + 130 * (4 - k);
   const Y = 170, rad = 24;
   const kanter = [[4, 3], [4, 2], [4, 1], [4, 0], [3, 2], [3, 1], [3, 0], [2, 1], [2, 0], [1, 0]];
-  const bue = ([a, b]) => {
+  const bue = ([a, b]: number[]) => {
     const i = a - b;
     const x1 = xs(a) + rad + 2, x2 = xs(b) - rad - 4;
     const rx = (x2 - x1) / 2, ry = 34 * i;

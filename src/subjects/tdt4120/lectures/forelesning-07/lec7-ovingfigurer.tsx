@@ -1,11 +1,10 @@
-// @ts-nocheck
 // Figurer til øving 7 (kortene i eksamen/lec7-kort.tsx). Fargene er de samme variablene som i resten av forelesning 7.
-import * as React from "react";
+import type { CSSProperties } from "react";
 
 // Brønnbygging (oppgave 20): landsbyer på veien og brønnene som greedy setter ut, med r = 2.
 // Landsbyene ligger på 1, 3, 4, 8, 9 og 12. Første brønn settes på 1 + 2 = 3, og dekker [1, 5].
 // Neste uovervåkede landsby er 8, så brønnen settes på 10, og dekker [8, 12].
-const X = p => 30 + p * 30;
+const X = (p: number) => 30 + p * 30;
 export function OvWellFig() {
   const landsbyer = [1, 3, 4, 8, 9, 12];
   const brønner = [3, 10];
@@ -36,13 +35,13 @@ export function OvWellFig() {
 
 // Myntveksling (oppgave 18): beløpet 95 med mynter 1, 15, 30, 45, 50, 60 og 100.
 // Grådig tar først 60, så 30, og deretter fem 1-mynter: 7 mynter. Optimalt er 50 + 45: 2 mynter.
-const COIN_STYLE = farge => ({
+const COIN_STYLE = (farge: string): CSSProperties => ({
   display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, boxSizing: "border-box",
   borderRadius: 999, border: "2px solid " + farge, background: "color-mix(in srgb, " + farge + " 16%, var(--surface))",
   color: "color-mix(in srgb, " + farge + " 70%, var(--fg))", fontWeight: 600, fontVariantNumeric: "tabular-nums"
 });
 // Mynterne står på en rad, og resultatet står under, så den siste mynten ikke bryter linjen.
-function MynteRad({ etikett, verdier, farge, forklaring }) {
+function MynteRad({ etikett, verdier, farge, forklaring }: { etikett: string; verdier: number[]; farge: string; forklaring: string }) {
   return (
     <div style={{ margin: "8px 0" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>

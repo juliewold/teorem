@@ -1,9 +1,7 @@
-// @ts-nocheck
 // Forelesning 7: drinkproblemet (lysark 45–61). Intuisjonen for fraksjonell ryggsekk: fyll glasset med dyreste drikke først.
 // Flaskene viser faktiske liter, og de tømmes etter hvert som glasset fylles. Glasset viser ledig plass og samlet verdi.
 // Flaskene har rollene g1, g2 og g3 (samme som gjenstandene i fraksjonell ryggsekk) i flaske, glass, beregning og gul boks.
-import * as React from "react";
-import { Sim7 } from "./lec7-felles";
+import { Sim7, type Step7 } from "./lec7-felles";
 import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
 
 const LITER = 30; // 1 l er 30 px i figuren
@@ -11,7 +9,7 @@ const BUNN = 232; // y for bunnen av flaskene og glasset
 const GLASS_L = 6;
 // Prisene følger stjernene på lysark 47: flere stjerner gir både bedre kvalitet og høyere pris. X har én stjerne (2 kr/l),
 // Y to (5 kr/l) og Z tre (8 kr/l). Størrelsene er valgt for at eksemplet skal gå opp: 6 l i glasset.
-const FLASKER = [
+const FLASKER: { navn: Drikke; kap: number; pris: number; rolle: string; x: number }[] = [
   { navn: "X", kap: 3, pris: 2, rolle: "g1", x: 28 },
   { navn: "Y", kap: 4, pris: 5, rolle: "g2", x: 118 },
   { navn: "Z", kap: 5, pris: 8, rolle: "g3", x: 208 },
@@ -20,8 +18,13 @@ const GLASS_X = 330, GLASS_W = 150;
 
 // Tilstanden i hvert steg: liter igjen i hver flaske (b), innholdet i glasset fra bunnen (g), ledig plass og verdi.
 // hl: flasken som vurderes nå. bytte: markeringen for byttet. Hvert steg viser det som faktisk skjer.
+type Drikke = "X" | "Y" | "Z";
+type Tilstand = {
+  b: Record<Drikke, number>; g: (readonly [navn: Drikke, liter: number])[]; ledig: number; verdi: number;
+  hl?: Drikke; bytte?: boolean; final?: boolean; banner: string; cond?: string; what: string;
+};
 const S0 = { b: { X: 3, Y: 4, Z: 5 }, g: [], ledig: 6, verdi: 0 };
-const STEG = [
+const STEG: Tilstand[] = [
   { ...S0, banner: "Glasset rommer {{rest:6}} l. Hvilken drikke gir mest verdi?", what: "[[g1:X]], [[g2:Y]] og [[g3:Z]] har ulik pris per liter." },
   { ...S0, banner: "Dyreste først: [[g3:Z]] ({{g3:8}} kr/l), [[g2:Y]] ({{g2:5}} kr/l), [[g1:X]] ({{g1:2}} kr/l)", what: "Vi fyller glasset med det som gir mest kroner per liter." },
   { ...S0, hl: "Z", banner: "Passer alt av [[g3:Z]]? {{g3:5}} l ≤ {{rest:6}} l", cond: "[[ok:Ja]]", what: "[[g3:Z]] er dyrest, så vi tar alt av den." },
@@ -32,9 +35,7 @@ const STEG = [
   { b: { X: 3, Y: 3, Z: 0 }, g: [["Z", 5], ["Y", 1]], ledig: 0, verdi: 45, final: true, banner: "Størst mulig verdi: [[ok:45 kr]]", what: "Glasset er fullt av de dyreste litrene." },
 ];
 
-const navn = r => FLASKER.find(f => f.navn === r);
-
-function Flaske({ f, b, hl, bytte }) {
+function Flaske({ f, b, hl, bytte }: { f: (typeof FLASKER)[number]; b: number; hl?: Drikke; bytte: boolean }) {
   const kap = f.kap * LITER, h = b * LITER, top = BUNN - kap;
   const c = chip7(f.rolle);
   return (
@@ -52,7 +53,7 @@ function Flaske({ f, b, hl, bytte }) {
 }
 
 export function SimDrink() {
-  const steg = STEG.map(s => ({
+  const steg = STEG.map((s): Tilstand & Step7 => ({
     ...s,
     vars: [
       ["ledig", s.ledig, "rest"],
@@ -61,17 +62,17 @@ export function SimDrink() {
     line: null,
   }));
   return (
-    <Sim7 title="Drinkproblemet: fyll glasset med dyreste først" noCode steps={steg} figW={520} figH={290} minYellow={96}
+    <Sim7 title="Drinkproblemet: fyll glasset med dyreste først" steps={steg} figW={520} figH={290}
       desc={{ ledig: "plass igjen i glasset (l)", verdi: "samlet kr så langt" }}
       renderFigure={(st) => {
         let y = BUNN;
-        const hl = st.hl || null;
         return (
           <svg viewBox="0 0 520 290" width="520" height="290" style={{ display: "block", maxWidth: "100%", height: "auto", overflow: "visible" }} role="img" aria-label="Tre flasker med liter igjen, og et glass på 6 liter med det som er fylt">
-            {FLASKER.map(f => <Flaske key={f.navn} f={f} b={st.b[f.navn]} hl={hl} bytte={!!st.bytte && f.navn === "X"} />)}
+            {FLASKER.map(f => <Flaske key={f.navn} f={f} b={st.b[f.navn]} hl={st.hl} bytte={!!st.bytte && f.navn === "X"} />)}
             <rect x={GLASS_X} y={BUNN - GLASS_L * LITER} width={GLASS_W} height={GLASS_L * LITER} rx={6} style={{ fill: "var(--surface)", stroke: "var(--muted)", strokeWidth: 2.6 }} />
             {st.g.map(([r, l]) => {
-              const f = navn(r);
+              const f = FLASKER.find(flaske => flaske.navn === r);
+              if (!f) return null;
               const h = l * LITER;
               y -= h;
               return (

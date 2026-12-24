@@ -1,6 +1,6 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 import * as React from "react";
-import { LectureFold, SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Felles komponenter ----------
 // Fargekoder for variabler og begreper (brukes overalt):
@@ -263,21 +263,5 @@ export function PseudoBlock({ title, lines }: { title: string; lines: readonly s
         <span key={k} className="ln"><span className="num">{k + 1}</span>{medNotasjon(line)}</span>
       ))}
     </div>
-  );
-}
-
-// Må kunne-boksen under en tema-oppsummering: hva studenten må kunne, og hvorfor det er viktig.
-export function Maa({ kunne, hvorfor }: { kunne: React.ReactNode; hvorfor: React.ReactNode }) {
-  return (
-    <div className="rule">
-      <b>Må kunne:</b> {rt(kunne)}
-      <div className="muted" style={{ fontSize: 14, marginTop: 2 }}><b>Hvorfor:</b> {rt(hvorfor)}</div>
-    </div>
-  );
-}
-
-export function Fordyp({ tittel, children }: { tittel: React.ReactNode; children: React.ReactNode }) {
-  return (
-    <LectureFold title={rt(tittel)}>{children}</LectureFold>
   );
 }
