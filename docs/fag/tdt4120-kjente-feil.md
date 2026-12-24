@@ -23,6 +23,7 @@ vanskeligere enn låsen. Resten av temaet har riktig retning.
 - `f14/6`: Fordypningen sier at konstruksjonen fra VERTEX-COVER er lineær i størrelsen på $G$. Selektorene har kanter til alle nodelistene,
   så antall kanter er $16|E| + (2k - 1)|V|$. Det er polynomisk, men ikke lineært (CLRS 34.5.3).
 - `f14/6`: Simuleringen sier at sykelen starter i selektor 1 og slutter i selektor 2. En sykel går gjennom begge selektorene og tilbake.
+- Reduksjonskartet i `f14` sier at LONG-PATH ikke er vist NP-komplett i forelesningene. `f13/3` og `f14/6` viser at den er det.
 
 ## Svake farger i forelesningene i mørkt tema
 
