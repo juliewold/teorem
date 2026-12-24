@@ -89,7 +89,7 @@ Read [AGENTS.md](AGENTS.md) for repository conventions. The guides are in Norweg
   [TDT4120](docs/standarder/tdt4120-pedagogisk-standard.md) and
   [TDT4160](docs/standarder/tdt4160-pedagogisk-standard.md), and the
   [visual standard for simulations](docs/standarder/visuell-standard-simulering.md)
-- **Design:** [design system](docs/standarder/design-tokens.md)
+- **Design:** [design system](docs/standarder/design-tokens.md) and [shared teaching components](docs/standarder/undervisningskomponenter.md)
 - **Operations:** [database](docs/drift/database.md),
   [migrations](docs/drift/database-migrations.md),
   [backup and restore](docs/drift/backup-and-restore.md),
