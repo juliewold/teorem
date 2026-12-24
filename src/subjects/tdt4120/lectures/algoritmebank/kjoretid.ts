@@ -1,4 +1,6 @@
-// Kjøretider for Algoritmebanken. Kildene er CLRS 4. utgave, forelesningslysarkene 2026 og pensumheftet 2026.
+import type { Runtime } from "../../bibliotek/algoritmer/fakta";
+
+// Kjøretider for algoritmene som ikke er flyttet til fagbiblioteket ennå (se fakta.ts). Kildene er CLRS 4. utgave, forelesningslysarkene 2026 og pensumheftet 2026.
 // Der kildene ikke oppgir en grense, er den utledet fra pseudokoden som vises for oppføringen.
 //
 // Terminologi og notasjon som i undervisningen:
@@ -16,11 +18,7 @@
 const RANG: Record<string, number> = { "Beste": 1, "Alle tilfeller": 2, "Forventet": 3, "Gjennomsnittlig": 3, "Amortisert": 4, "Verste": 5 };
 const FARGE: Record<string, string> = { "Beste": "green", "Alle tilfeller": "blue", "Forventet": "teal", "Gjennomsnittlig": "purple", "Amortisert": "orange", "Verste": "red" };
 
-const KT: Record<string, string[][]> = {
-  "Insertion-Sort": [
-    ["Beste", "$\\Theta(n)$", "allerede sortert: hvert kort gir én while-test, som er usann med én gang, og ingen flytt"],
-    ["Gjennomsnittlig", "$\\Theta(n^2)$", "uniform permutasjon av ulike nøkler: halvparten av parene står i feil rekkefølge, så i snitt $\\frac{n(n-1)}{4}$ flytt"],
-    ["Verste", "$\\Theta(n^2)$", "omvendt sortert: kort nr. $i$ flyttes forbi $i - 1$ kort, og $1 + 2 + \\cdots + (n - 1) = \\frac{n(n-1)}{2}$ flytt"]],
+export const KT: Record<string, string[][]> = {
   "Merge-Sort": [
     ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$\\lg n$ nivåer i rekursjonstreet, og hvert nivå koster $\\Theta(n)$"]],
   "Quicksort": [
@@ -266,8 +264,7 @@ const KT: Record<string, string[][]> = {
 };
 
 // Variabler i kjøretidsuttrykkene. Vises under tabellen på detaljsiden.
-export const VARIABLER = {
-  "Insertion-Sort": "$n$ = antall elementer",
+export const VARIABLER: Record<string, string> = {
   "Merge-Sort": "$n$ = antall elementer",
   "Quicksort": "$n$ = antall elementer",
   "Randomized-Quicksort": "$n$ = antall elementer",
@@ -347,9 +344,8 @@ const tilfelleType = (tekst: string) => iStarten(tekst) || TYPER.find(t => tekst
 const rang = (tekst: string) => RANG[iStarten(tekst) || ""] || 6;
 
 // Kjøretidsradene for én oppføring, i fast rekkefølge og med fast farge per tilfelle, både på forsiden og detaljsiden.
-export function kjoretidRader(navn: string) {
-  const rader = KT[navn] || [];
-  return rader
-    .map(([tilfelle, formel, hvorfor]: string[]) => ({ tilfelle, formel, hvorfor, farge: FARGE[tilfelleType(tilfelle)] || "red" }))
-    .sort((a: { tilfelle: string }, b: { tilfelle: string }) => rang(a.tilfelle) - rang(b.tilfelle));
+export function kjoretidRader(runtimes: readonly Runtime[]) {
+  return runtimes
+    .map(({ case: tilfelle, time, why }) => ({ tilfelle, formel: time, hvorfor: why, farge: FARGE[tilfelleType(tilfelle)] || "red" }))
+    .sort((a, b) => rang(a.tilfelle) - rang(b.tilfelle));
 }

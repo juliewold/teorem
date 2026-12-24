@@ -1,27 +1,25 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { test } from "node:test";
-import vm from "node:vm";
-import ts from "typescript";
+import { after, test } from "node:test";
+import { createServer } from "vite";
 
 const dir = new URL("../src/subjects/tdt4120/lectures/algoritmebank/", import.meta.url);
 
-async function loadTs(name) {
-  const source = await readFile(new URL(name, dir), "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
-  });
-  const mod = new vm.SourceTextModule(outputText);
-  await mod.link(() => {});
-  await mod.evaluate();
-  return mod.namespace;
-}
+const server = await createServer({
+  configFile: false, appType: "custom", logLevel: "error",
+  server: { middlewareMode: true, watch: null, hmr: false, ws: false },
+  optimizeDeps: { noDiscovery: true },
+});
+after(() => server.close());
+const load = path => server.ssrLoadModule("/src/subjects/tdt4120/" + path);
 
 const bankSource = await readFile(new URL("algoritmebanken.tsx", dir), "utf8");
 // Navnene i algoritmebanken: hver oppføring har n: "<navn>" og l: "<forelesning>".
 const bankNames = [...bankSource.matchAll(/\{ n: "([^"]+)", (?:pal: \w+, )?l: "/g)].map(match => match[1]);
-const { kjoretidRader, VARIABLER } = await loadTs("kjoretid.ts");
-const { HV } = await loadTs("hvordan.ts");
+const { KT, kjoretidRader: rowsOf, VARIABLER } = await load("lectures/algoritmebank/kjoretid.ts");
+const { HV } = await load("lectures/algoritmebank/hvordan.ts");
+const { factsOf, FROM_LIBRARY } = await load("lectures/algoritmebank/fakta.ts");
+const kjoretidRader = name => rowsOf(factsOf({ n: name }).runtimes);
 
 test("the algorithm bank has unique entry names", () => {
   assert.equal(new Set(bankNames).size, bankNames.length);
@@ -52,4 +50,22 @@ test("Heapsort keeps its best case and separates equal keys from distinct keys",
   assert.equal(ulike?.formel, "$\\Theta(n \\lg n)$");
   assert.equal(like?.formel, "$\\Theta(n)$");
   assert.ok(rows.some(row => row.tilfelle === "Verste" && row.formel === "$\\Theta(n \\lg n)$"));
+});
+
+test("an algorithm in the library is not described in the bank as well", () => {
+  for (const name of Object.keys(FROM_LIBRARY)) {
+    assert.ok(bankNames.includes(name), `ukjent oppføring «${name}»`);
+    for (const table of [KT, VARIABLER, HV]) assert.ok(!(name in table), `${name} står også i algoritmebanken`);
+    assert.doesNotMatch(bankSource, new RegExp(`\\{ n: "${name}",[^\\n]* d: "`));
+  }
+});
+
+test("the flashcards and the lesson give the runtimes in the library", async () => {
+  const { runtimeCards } = await load("flashcards/tdt4120RuntimeCards.ts");
+  const { lesson } = await load("lessons/01.ts");
+  const blocks = lesson.sections.flatMap(section => section.blocks);
+  const table = blocks.find(block => block.type === "table" && block.head.join() === "Tilfelle,Input,Kjøretid").rows;
+  const times = factsOf({ n: "Insertion-Sort" }).runtimes.map(row => row.time);
+  assert.deepEqual(["best", "average", "worst"].map(name => runtimeCards.find(card => card.slug === "runtime-insertion-" + name).answer), times);
+  assert.deepEqual(table.map(row => row[2]), times);
 });

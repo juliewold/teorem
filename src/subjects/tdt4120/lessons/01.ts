@@ -1,4 +1,6 @@
+import { lessonLines } from "../../../components/lesson/PseudocodeWindow/codeLines";
 import type { Lesson } from "../../../components/lesson/types";
+import { INSERTION_SORT_CODE } from "../bibliotek/algoritmer/insertion-sort/pseudokode";
 import { BestWorstFigure, GrowthFigure, InsertionStepFigure, InvariantFigure, ProblemInstanceFigure, ThetaSandwichFigure } from "./figures01";
 
 const drive = (label: string, id: string) => ({ label, url: `https://drive.google.com/file/d/${id}/view`, kind: "drive" as const });
@@ -100,15 +102,7 @@ export const lesson: Lesson = {
       title: "Insertion-Sort",
       blocks: [
         { type: "text", text: "Ideen er som å sortere kort på hånden: hold de første kortene sortert, ta opp ett nytt kort og skyv det inn på riktig plass." },
-        { type: "pseudocode", title: "Insertion-Sort(A, n)", lines: [
-          "for i = 2 to n",
-          "    key = A[i]",
-          "    j = i - 1",
-          "    while j > 0 and A[j] > key",
-          "        A[j + 1] = A[j]",
-          "        j = j - 1",
-          "    A[j + 1] = key",
-        ], caption: "Linje 2 tar vare på elementet som skal inn. Linje 4–6 skyver større elementer mot høyre. Linje 7 setter $key$ inn i hullet." },
+        { type: "pseudocode", title: "Insertion-Sort(A, n)", lines: lessonLines(INSERTION_SORT_CODE), caption: "Linje 2 tar vare på elementet som skal inn. Linje 4–6 skyver større elementer mot høyre. Linje 7 setter $key$ inn i hullet." },
         { type: "figure", component: InsertionStepFigure, caption: "Runde $i = 5$ på $\\langle 2, 4, 5, 6, 1, 3 \\rangle$: alle fire elementene til venstre er større enn $key = 1$ og flyttes ett hakk." },
         { type: "example", title: "Eksempel: sorter $\\langle 5, 2, 4, 6, 1, 3 \\rangle$ for hånd", open: true, blocks: [
           { type: "table", head: ["$i$", "$key$", "Flyttinger", "Tabellen etter runden"], rows: [

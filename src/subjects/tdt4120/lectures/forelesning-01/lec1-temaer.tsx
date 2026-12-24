@@ -6,6 +6,7 @@ import * as React from "react";
 import { RuntimeDerivation, TemaPlan, Why, rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { StaticArr, VizLegend } from "../shared/felles-algoritmevisualisering";
+import { INSERTION_SORT_FACTS } from "../../bibliotek/algoritmer/insertion-sort/fakta";
 import { runInsertionSort } from "../../bibliotek/algoritmer/insertion-sort/kjoring";
 import { InsertionSortSimulation } from "../../bibliotek/algoritmer/insertion-sort/Simulering";
 import { FL_BASE } from "../routes";
@@ -262,9 +263,9 @@ export function Tema3() {
       <p>En påstand som er sann før hver runde. For Insertion-Sort: {rt("$A[1 : i-1]$ er sortert.")}</p>
       <InvariantFigure />
       <ol className="plain">
-        <li><b className="c-blue">Initialisering:</b> {rt("før første runde er $A[1 : 1]$ sortert. Ett element er alltid sortert.")}</li>
-        <li><b className="c-purple">Vedlikehold:</b> {rt("hvis $A[1 : i-1]$ er sortert før runden, er $A[1 : i]$ sortert etter at key er satt inn.")}</li>
-        <li><b className="c-green">Terminering:</b> {rt("løkken stopper med $i = n + 1$. Da gir invarianten at hele tabellen er sortert.")}</li>
+        {INSERTION_SORT_FACTS.correctness.steps.map(({ label, text }, k) => (
+          <li key={label}><b className={["c-blue", "c-purple", "c-green"][k]}>{label}:</b> {rt(text)}</li>
+        ))}
       </ol>
       <p className="small"><b>Sterk induksjon:</b> {rt("anta at $P(k)$ er sann for alle $k < n$, og vis $P(n)$. Samme metode, bare med mer å anta.")}</p>
     </div>
@@ -318,11 +319,10 @@ export function Tema4() {
       <RuntimeDerivation title="Insertion-Sort" code={[]} cols={["Beste (sortert)", "Verste (snudd)"]} rows={[{ line: "1", code: "for i = 2 to n", counts: ["$n$", "$n$"], why: "i = 2, 3, …, n, pluss én gang til når løkken stopper" }, { line: "2", code: "key = A[i]", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "3", code: "j = i − 1", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "4", code: "while j > 0 and A[j] > key", counts: ["$n - 1$", "$\\frac{n(n+1)}{2} - 1$"], why: "beste: én while-test per kort. Verste: én per flytt, pluss én til som stopper løkka (9 for n = 4)" }, { line: "5", code: "A[j + 1] = A[j]", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "beste: ingen flytt. Verste: kort nr. i flyttes i − 1 ganger" }, { line: "6", code: "j = j − 1", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "én gang per flytt" }, { line: "7", code: "A[j + 1] = key", counts: ["$n - 1$", "$n - 1$"], why: "én gang per kort" }]} lineColors={{ "1": "blue", "2": "purple", "3": "orange", "4": "teal", "5": "pink", "6": "green", "7": "amber" }} sums={["Beste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(n - 1)$]] + [[amber:$(n - 1)$]] $= 5n - 4$. Største ledd: $n$. Svar: [[green:$\\Theta(n)$]]", "Verste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(\\frac{n(n+1)}{2} - 1)$]] + [[pink:$\\frac{n(n-1)}{2}$]] + [[green:$\\frac{n(n-1)}{2}$]] + [[amber:$(n - 1)$]] $= \\frac{3n^2 + 7n - 8}{2}$. Største ledd: $n^2$. Svar: [[green:$\\Theta(n^2)$]]"]} result="Vi tar det største leddet og dropper resten. Beste: $\Theta(n)$. Verste: $\Theta(n^2)$." />
       <h3>Egenskaper (Z2 og Z5)</h3>
       <ul className="plain">
-        <li><b>Tilleggskrav:</b> ingen. Tallene må bare kunne sammenlignes med {rt("$>$")}.</li>
-        <li><b>Plass:</b> sorterer på plass (in-place). Bare {rt("$O(1)$")} ekstra plass, for {rt("$i$, $j$ og $key$")}.</li>
-        <li><b>Stabil:</b> ja. Linje 4 bruker strengt {rt("$>$")}, så like tall beholder rekkefølgen.</li>
-        <li><b>Styrke:</b> god på små tabeller. Den er effektiv for et lite antall elementer, og {rt("$\\Theta(n)$")} i beste tilfelle.</li>
-        <li><b>Svakhet:</b> {rt("$\\Theta(n^2)$")} i verste og gjennomsnittlig tilfelle. {rt("For store $n$ er Merge-Sort raskere, med $\\Theta(n \\lg n)$ (forelesning 3).")}</li>
+        <li><b>Krav:</b> {rt(INSERTION_SORT_FACTS.requirements[0])}</li>
+        {INSERTION_SORT_FACTS.properties.map(({ label, text }) => (
+          <li key={label}><b>{label}:</b> {rt(text)}{label === "Svakhet" && " Se forelesning 3."}</li>
+        ))}
       </ul>
 
       <div className="rule"><b>Huskeregel:</b> <span className="c-blue">i</span> peker på kortet du tar. <span className="c-orange">j</span> går mot venstre. Når <span className="c-orange">j</span> stopper, settes <span className="c-purple">key</span> inn rett til høyre for <span className="c-orange">j</span>.</div>
