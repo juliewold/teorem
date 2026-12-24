@@ -1,14 +1,11 @@
 /* Shared design standard for the teaching on a topic page (.lec-body), in every subject.
-   - Text reads in one column (--lec-read-w). Figures, tables and simulations keep the full content width.
+   - Everything starts at the left edge of the lecture column (--lec-column-w). Running text and lists stop at the reading
+     width (--lec-read-w). Headings, figures, tables, code and simulations use the whole column.
    - Headings and dividers are quiet: thin lines, no coloured frames.
    - Collapsible sections (.lec-fold) look like the sections on the lecture overview.
    Colours come from the lecture stylesheet (--fg, --muted, --line, --accent), so light and dark mode follow. */
 
-.fl-root .lec-body {
-  --lec-read-w: 46rem;
-}
-/* Reading width for running text in the topic flow. Wider elements (figures, tables, simulations) are not touched. */
-.fl-root .lec-body > div > :is(p,ul,ol,h3,h4,.rule), .fl-root .lec-body > div > section > :is(p,ul,ol,h3,h4,.rule), .fl-root .lec-body > div > section > section > :is(p,ul,ol,h3,h4,.rule), .fl-root .lec-fold-body > :is(p,ul,ol,h4,.rule){
+.fl-root .lec-body > div > :is(p,ul,ol), .fl-root .lec-body > div > section > :is(p,ul,ol), .fl-root .lec-body > div > section > section > :is(p,ul,ol), .fl-root .lec-fold-body > :is(p,ul,ol){
   max-width: var(--lec-read-w);
 }
 .fl-root .lec-body p { max-width: var(--lec-read-w); line-height: 1.6; }
@@ -22,7 +19,7 @@ the pipeline diagram keeps its own scroll box. */
 .fl-root .lec-body .t4160-kl-scroll svg { max-width: none; }
 /* Headings inside the teaching: one size per level, a thin divider under section headings. */
 .fl-root .lec-body h3 {
-  margin: 2rem 0 0.6rem;
+  margin: 2.5rem 0 0.6rem;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--line);
   font-size: 1.2rem;

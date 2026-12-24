@@ -1,17 +1,16 @@
-/* Body of the lecture sidebar. The panel itself (position, background, divider, back link, hide button) is in LectureLayout.css. */
+/* Body of the lecture sidebar. The panel itself (position, divider, back link, hide button) is in LectureLayout.css.
+   Order of importance: the lecture title, the current theme, the other themes, then the small labels. */
 
-/* Lecture switcher: a quiet title with a line under it. The open list floats over the theme list, so opening it does not move the themes. */
+/* Lecture switcher. The open list floats over the theme list, so opening it does not move the themes. */
 .fl-root .lec-menu {
   position: relative;
   min-width: 0;
 }
 .fl-root .lec-menu-summary {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
-  padding: 0 0 12px;
-  border-bottom: 1px solid var(--line);
+  gap: var(--space-10);
   color: var(--fg);
   cursor: pointer;
   list-style: none;
@@ -19,182 +18,113 @@
 .fl-root .lec-menu-summary::-webkit-details-marker { display: none; }
 .fl-root .lec-menu-summary:hover .lec-menu-title { color: var(--app-accent); }
 .fl-root .lec-menu-summary:focus-visible,
-.fl-root .lec-menu-list a:focus-visible,
-.fl-root .lec-item:focus-visible {
+.fl-root .lec-menu-list a:focus-visible {
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
 .fl-root .lec-menu-summary svg {
   flex-shrink: 0;
+  margin-bottom: var(--space-4);
   color: var(--muted);
   transition: transform 0.15s ease;
 }
 .fl-root .lec-menu[open] .lec-menu-summary svg { transform: rotate(180deg); }
-.fl-root .lec-menu-text { display: grid; gap: 3px; min-width: 0; }
+.fl-root .lec-menu-text { display: grid; gap: var(--space-4); min-width: 0; }
 .fl-root .lec-menu-heading {
   color: var(--muted);
-  font-size: 0.85rem;
-  font-weight: var(--weight-medium);
+  font-size: var(--text-13);
   line-height: 1.3;
 }
 .fl-root .lec-menu-title {
   color: var(--fg);
-  font-size: 1.02rem;
-  font-weight: var(--weight-medium);
-  line-height: 1.3;
+  font-size: var(--text-15);
+  line-height: 1.35;
   overflow-wrap: break-word;
 }
+.fl-root .lec-menu-summary .lec-menu-title { font-size: var(--text-18); font-weight: var(--weight-semibold); }
 .fl-root .lec-menu-list {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  z-index: 20;
+  z-index: var(--layer-sticky);
   display: grid;
-  gap: 2px;
-  margin: 8px 0 0;
-  padding: 4px;
+  gap: var(--space-2);
+  margin: var(--space-8) 0 0;
+  padding: var(--space-4);
   max-height: min(60vh, 440px);
   overflow-y: auto;
   overscroll-behavior: contain;
   list-style: none;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius-10);
   background: var(--surface);
-  box-shadow: 0 12px 28px color-mix(in srgb, #000 16%, transparent);
+  box-shadow: var(--app-shadow-floating);
 }
 .fl-root .lec-menu-list a {
   display: grid;
-  gap: 2px;
-  padding: 7px 10px;
-  border-radius: 8px;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-10);
+  border-radius: var(--radius-8);
   color: var(--fg);
   text-decoration: none;
 }
-.fl-root .lec-menu-list a:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-.fl-root .lec-menu-list a[aria-current="true"] { background: var(--app-accent-soft); }
-.fl-root .lec-menu-list a[aria-current="true"] .lec-menu-title { font-weight: var(--weight-semibold); }
-/* The overview is the first row of the navigation, styled like a theme row: no frame, the icon sits where the
-   status circles are, and the current row gets the same soft background. It is pulled out like the theme list. */
-.fl-root .lec-overview {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: none;
-  min-height: 32px;
-  margin: 0 -8px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  color: var(--fg);
-  font-size: 0.95rem;
-  font-weight: var(--weight-semibold);
-  line-height: 1.3;
-  text-decoration: none;
-}
-.fl-root .lec-overview svg {
-  flex: 0 0 16px;
-  color: var(--app-accent);
-}
-.fl-root .lec-overview:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-.fl-root .lec-overview:focus-visible {
-  outline: 2px solid var(--app-accent);
-  outline-offset: 2px;
-}
-.fl-root .lec-overview.is-current {
-  background: var(--app-accent-soft);
-  color: var(--app-accent);
-}
-/* Small label above the theme list, so the list reads as a section of the panel. */
-.fl-root .lec-section-label {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: var(--weight-semibold);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-/* Theme list: no numbers and no frames. The list is pulled out to the panel edge so the status circles line up with the headings. */
-/* The scroll area is pulled out by 8px on each side, so the active highlight is not clipped and the dots line up with the headings. */
-.fl-root .lec-scroll {
-  margin: 0 -8px;
-  padding-bottom: 8px;
-}
-.fl-root .lec-list {
-  display: grid;
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.fl-root .lec-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 32px;
-  padding: 4px 8px;
-  border-radius: 8px;
-  color: var(--fg);
-  font-size: 0.95rem;
-  line-height: 1.3;
-  text-decoration: none;
-}
-.fl-root .lec-item:hover { background: color-mix(in srgb, var(--fg) 6%, transparent); }
-/* The active theme uses Teorem's sidebar pattern: soft lilac background and accent text. */
-.fl-root .lec-item.is-current {
-  background: var(--app-accent-soft);
-  color: var(--app-accent);
-  font-weight: var(--weight-semibold);
-}
+.fl-root .lec-menu-list a:hover { background: var(--app-soft); }
+.fl-root .lec-menu-list a[aria-current="true"] .lec-menu-title { color: var(--app-accent); font-weight: var(--weight-medium); }
 
+/* The rows: the overview first, then the themes. They reach both edges of the panel, so the mark on the current row
+   sits on the panel edge and the icons line up with the headings. */
+.fl-root .lec-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  flex: none;
+  padding: var(--space-10) var(--lec-panel-x);
+  color: var(--muted);
+  font-size: var(--text-15);
+  line-height: 1.4;
+  text-decoration: none;
+}
+.fl-root .lec-overview { margin: 0 calc(-1 * var(--lec-panel-x)); }
+.fl-root .lec-overview svg { flex: 0 0 16px; margin-top: 2.5px; }
+.fl-root .lec-item:hover { background: var(--app-soft); color: var(--fg); }
+.fl-root .lec-item:focus-visible { outline: 2px solid var(--app-accent); outline-offset: -2px; }
+.fl-root .lec-item.is-current { color: var(--app-accent); font-weight: var(--weight-medium); }
+.fl-root .lec-item.is-current::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-4) auto var(--space-4) 0;
+  width: 3px;
+  border-radius: 0 var(--radius-4) var(--radius-4) 0;
+  background: var(--app-accent-bright);
+}
 .fl-root .lec-item-text {
   flex: 1 1 auto;
   min-width: 0;
   overflow-wrap: break-word;
 }
 
-/* One circle per theme. Unrated and unread: empty ring. Rating: filled with the rating colour. Read: white check. */
-.fl-root .lec-status {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  box-sizing: border-box;
-  color: #fff;
+/* Progress for the whole lecture: the heading of the theme list, always in view above it. */
+.fl-root .lec-progress { display: grid; gap: var(--space-8); }
+.fl-root .lec-progress-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+  max-width: none;
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-13);
+  line-height: 1.3;
 }
-
-.fl-root .lec-status.is-read {
-  border-color: var(--muted);
-  background: var(--muted);
-}
-
-.fl-root .lec-status.rating-stars-1,
-.fl-root .lec-status.rating-stars-2,
-.fl-root .lec-status.rating-stars-3,
-.fl-root .lec-status.rating-stars-4,
-.fl-root .lec-status.rating-stars-5 {
-  border-color: var(--rating-color);
-  background: var(--rating-color);
-}
-
-/* Progress for the whole lecture, right under the theme list. */
-.fl-root .lec-progress {
-  display: grid;
-  gap: 8px;
-  margin: 18px 8px 0;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-
+.fl-root .lec-progress-row > :first-child { color: var(--fg); font-weight: var(--weight-medium); }
 .fl-root .lec-progress-bar {
-  height: 6px;
-  border-radius: 999px;
+  height: 4px;
+  border-radius: var(--radius-pill);
   background: var(--line);
   overflow: hidden;
 }
-
 .fl-root .lec-progress-bar span {
   display: block;
   height: 100%;
@@ -202,8 +132,37 @@
   background: var(--app-accent-bright);
 }
 
-.fl-root .lec-progress-text {
+.fl-root .lec-scroll { margin: 0 calc(-1 * var(--lec-panel-x)); }
+.fl-root .lec-list {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.88rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* One circle per theme, beside the first line of the title. Unrated and unread: empty ring. Rating: filled with the
+   rating colour. Read: white check. */
+.fl-root .lec-status {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  margin-top: 2.5px;
+  border: 1.5px solid var(--app-control-border);
+  border-radius: var(--radius-pill);
+  box-sizing: border-box;
+  color: #fff;
+}
+.fl-root .lec-status.is-read {
+  border-color: var(--muted);
+  background: var(--muted);
+}
+.fl-root .lec-status:is(.rating-stars-1, .rating-stars-2, .rating-stars-3, .rating-stars-4, .rating-stars-5) {
+  border-color: var(--rating-color);
+  background: var(--rating-color);
+}
+
+/* Finger-sized rows where the panel is stacked above the content, closer rows in the column beside it. */
+@media (min-width: 900px) {
+  .fl-root .lec-item { padding-block: var(--space-6); }
 }

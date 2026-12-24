@@ -105,7 +105,8 @@ komponenter legges inn i `theme.css`.
   globale, så en side avgrenser egne regler med sin egen klasse.
 - Siden er en `<main className="page-container">`. Rammen gir marg og luft over og under. Siden setter ikke dette selv.
 - Tre bredder: oversikter bruker full bredde (1280 px), arbeidssider i én spalte `--page-width-reading` (880 px), og
-  løpende tekst `--page-width-text` (760 px). Undervisningen har egen lesebredde.
+  løpende tekst `--page-width-text` (760 px). Undervisningen har egen
+  kolonne og lesebredde, satt ett sted for alle fag i `LectureLayout.css`.
 
 ## Hjørner, skygger og lag
 

@@ -1,5 +1,5 @@
 /* The lecture panel. On wide screens it is a full-height column flush to the left edge, from under the top bar down to the
-   bottom of the page, with its own surface and a thin divider. Phones stack it above the content. */
+   bottom of the page, on the page background with a thin divider. Phones stack it above the content. */
 
 /* Lecture pages use the full width and no bottom padding, so the panel runs down to the bottom of the page. */
 .page-container:has(.lec-layout) {
@@ -14,7 +14,13 @@
 /* The lecture view is a work surface: the large site footer is left out here and kept on every other page. */
 body:has(.lec-layout) .footer { display: none; }
 .fl-root .lec-layout {
-  --lec-sidebar-w: 268px;
+  --lec-sidebar-w: 280px;
+  --lec-panel-x: 20px;
+  /* One column for every subject: headings, cards, code, tables and simulations share both edges, and running text keeps
+     the reading width from the left edge (see LectureContent.css). */
+  --lec-column-w: 60rem;
+  --lec-read-w: 46rem;
+  --lec-gutter: clamp(20px, 3vw, 40px);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* Without the site footer, a short page must still fill the window, so the panel column reaches the bottom. */
@@ -26,9 +32,9 @@ body:has(.lec-layout) .footer { display: none; }
 .fl-root .lec-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-16);
   min-width: 0;
-  padding: 16px 20px 24px;
+  padding: var(--space-16) var(--lec-panel-x) var(--space-24);
   /* No scroll anchoring: the page or the theme list must not jump when content above it changes size. */
   overflow-anchor: none;
   overscroll-behavior: contain;
@@ -50,7 +56,7 @@ body:has(.lec-layout) .footer { display: none; }
   min-height: 36px;
   margin-bottom: 0;
   color: var(--app-accent);
-  font-size: 0.92rem;
+  font-size: var(--text-14);
 }
 
 .fl-root .lec-icon-btn {
@@ -78,14 +84,14 @@ body:has(.lec-layout) .footer { display: none; }
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
-/* The content column. The lecture footer ends the page, with some room below it. */
+/* The content column, in the middle of the space beside the panel. The lecture footer ends the page, with some room below it. */
 .fl-root .lec-main {
   min-width: 0;
   width: 100%;
-  max-width: 1120px;
+  max-width: calc(var(--lec-column-w) + 2 * var(--lec-gutter));
   box-sizing: border-box;
   margin-inline: auto;
-  padding: 32px clamp(20px, 3vw, 40px) 40px;
+  padding: 32px var(--lec-gutter) 40px;
 }
 .fl-root .lec-toolbar {
   display: flex;
@@ -115,7 +121,6 @@ body:has(.lec-layout) .footer { display: none; }
     grid-template-columns: var(--lec-sidebar-w) minmax(0, 1fr);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail {
-    background: var(--surface);
     border-right: 1px solid var(--line);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
@@ -130,7 +135,7 @@ body:has(.lec-layout) .footer { display: none; }
     overflow: hidden;
     background: none;
   }
-/* Only the theme list and the progress scroll, together. Back link, lecture switcher and overview stay in place. */
+/* Only the theme list scrolls. Back link, lecture switcher, overview and progress stay in place. */
   .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar > .lec-scroll {
     flex: 0 1 auto;
     min-height: 0;
@@ -144,11 +149,9 @@ body:has(.lec-layout) .footer { display: none; }
       gap: 10px;
       padding-top: 12px;
     }
-.fl-root .lec-layout.is-sidebar-open .lec-menu-summary { padding-bottom: 8px; }
 }
 }
 @media (max-width: 899px){.fl-root .lec-layout.is-sidebar-open > .lec-rail {
-    background: var(--surface);
     border-bottom: 1px solid var(--line);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
@@ -157,5 +160,5 @@ body:has(.lec-layout) .footer { display: none; }
     overscroll-behavior: contain;
     padding-bottom: 16px;
   }
-.fl-root .lec-main { padding-top: 24px; padding-inline: 20px; }
+.fl-root .lec-main { padding-top: 24px; }
 }

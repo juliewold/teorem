@@ -1,5 +1,5 @@
 /* Stiler for TDT4109-forelesningene, over den felles forelesningsstilen i components/lecture.
-   Kodevinduet er den eneste flaten med bakgrunn. Resten bygges av tekst, luft og tynne linjer, i én felles bredde. */
+   Kodevinduet er den eneste flaten med bakgrunn. Resten bygges av tekst, luft og tynne linjer. */
 .fl-root.itgk {
   /* Kodevinduet er mørkt i begge temaer. Fargene er One Dark, som på programmeringssidene. Kommentarene er lysere enn
      i originalen, slik at de kan leses. */
@@ -24,9 +24,6 @@
   --itgk-tall: var(--itgk-kode-tall);
   --itgk-feil: var(--itgk-kode-feil);
 }
-/* Overskrift, tekst, kode, tabeller og bunnlinje deler én lesebredde, midt i innholdsfeltet. */
-.fl-root.itgk .lec-main { max-width: calc(46rem + 2 * clamp(20px, 3vw, 40px)); }
-.fl-root.itgk .lec-body h3 { margin-top: 2.6rem; }
 .fl-root.itgk code { font-family: var(--itgk-mono); font-size: 0.94em; }
 /* Flere mellomrom på rad betyr noe i kode. */
 .fl-root.itgk .itgk-tema :is(p,li,td) > code { white-space: pre-wrap; }

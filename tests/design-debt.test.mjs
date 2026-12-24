@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 791,
+  hexColours: 790,
   nonStandardBreakpoints: 95,
   importantRules: 44,
   textSizesOutsideScale: 78,
