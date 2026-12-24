@@ -214,9 +214,11 @@ function DynamicTables() {
         ["$1 + 2 + 4 + \\cdots + n/2$, med $n = 2^h$", "$n - 1$"],
         ["$1 + 2 + 3 + \\cdots + n$", "$\\frac{n(n+1)}{2}$"],
       ]} />
-      <p><b>Generelt:</b> {rt("Ved $n$ innsettinger kopieres høyst dette antallet elementer:")}</p>
+      <p><b>{rt("Når $n$ er en toerpotens:")}</b> {rt("Tabellen blir full ved størrelsene $1, 2, 4, \\ldots, n/2$. Antall kopierte elementer er da:")}</p>
       <LessonFormula latex="1 + 2 + 4 + \cdots + n/2 = n - 1" />
-      <p>{rt("Innsettingene koster $n$ selv, så totalt er kostnaden under $2n$, og snittet er under $2$ per innsetting.")}</p>
+      <p>{rt("Innsettingene koster $n$ selv. Totalt er kostnaden $2n - 1$, og snittet er under $2$ per innsetting.")}</p>
+      <p><b>{rt("For alle $n$:")}</b> {rt("Den siste kopieringen flytter færre enn $n$ elementer, og de tidligere kopieringene flytter til sammen færre enn den siste. Derfor kopierer vi under $2n$ elementer.")}</p>
+      <LessonFormula latex="\underbrace{n}_{\text{innsettinger}} + \underbrace{\text{under } 2n}_{\text{kopieringer}} < 3n" caption="Snittet er under $3$ per innsetting, altså amortisert $\Theta(1)$. Med $n = 9$ kopierer vi $1 + 2 + 4 + 8 = 15$ elementer, og kostnaden er $9 + 15 = 24$." />
 
       <h3>Verstefall, amortisert og gjennomsnitt</h3>
       <LessonTable label="Forskjellen på verstefall, amortisert og gjennomsnitt" rowNames columns={["Begrep", "Hva tar vi snitt over?", "Svar for tabelldobling"]} rows={[
