@@ -17,6 +17,7 @@ Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbibl
 
 | Fil | Ansvar |
 |---|---|
+| `fakta.ts` | Det som er sant om algoritmen: hva den gjør, problem, idé, krav, kjøretider, korrekthet og egenskaper. Formen er `AlgorithmFacts` i `algoritmer/fakta.ts`. |
 | `pseudokode.ts` | Linjene, likt lysarkene. |
 | `kjoring.ts` | Kjører algoritmen på en vilkårlig tabell og gir én tilstand per steg. Bare fakta, ingen tekst eller farger. |
 | `forklaring.ts` | Forklaringen til et steg, og hvilken linje en test hopper til. |
@@ -37,4 +38,16 @@ Tegninger som flere algoritmer deler, ligger i `bibliotek/visninger/` (`ValueBox
   står to tegn lenger inn enn linjen den hører til.
 - **`SimulationPresentation`** lar siden rundt skjule kode eller forklaring, for eksempel på flashcards.
 
-Kortene med kjøretid, forutsetninger og korrekthet ligger fortsatt i `lectures/algoritmebank/`.
+## Algoritmebanken
+
+Banken eier rekkefølgen, nivåene, søkeordene og visningen. Det faglige innholdet henter den med `factsOf` i
+`lectures/algoritmebank/fakta.ts`. Er algoritmen flyttet, kommer det fra biblioteket. Ellers kommer det fra tabellene i
+`kjoretid.ts` og `hvordan.ts`. Når en algoritme flyttes:
+
+1. Lag `fakta.ts` i mappen til algoritmen, og legg den til i `FROM_LIBRARY`.
+2. Slett radene i `kjoretid.ts` og `hvordan.ts`, og beskrivelsen (`d`) i `algoritmebanken.tsx`. En test feiler hvis de blir stående.
+
+Når alle er flyttet, slettes tabellene.
+
+Forelesninger og pensumtekster forklarer stoffet med egne ord og i egen rekkefølge. Pseudokode, kjøretider, krav og egenskaper henter
+de fra biblioteket når teksten er den samme. Flashcards ligger i databasen, så en test sjekker at svarene stemmer med biblioteket.

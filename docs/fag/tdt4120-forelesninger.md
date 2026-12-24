@@ -15,7 +15,7 @@ og ingen Babel-kompilering i nettleseren.
 | `forelesning-02a/`, `forelesning-02b/` | Forelesning 2a og 2b. Begge har støttestoff, se `lec2a.tsx` og `lec2b.tsx`. |
 | `shared/` | Felles komponenter og simulatorer. Brukes av flere forelesninger. |
 | `../exams/` | Eksamenskort (`EXAM_CARDS_PART_*`). Kortene er delt etter kildefil, ikke etter forelesning. Feltet `lecture` sier hvilken forelesning kortet hører til. |
-| `algoritmebank/` | Algoritmebanken og nivåene (`levels.ts`). |
+| `algoritmebank/` | Algoritmebanken og nivåene (`levels.ts`). Faginnholdet hentes fra fagbiblioteket når algoritmen er flyttet dit. |
 | `oversikt.tsx` | Oversiktssiden for hver forelesning (`LEC_OVERVIEW`). |
 | `forside-oppstart.tsx` | Forsiden for forelesningene og rutingen innenfor forelesningsmodulen. Forelesningssiden selv (temaer, sidepanel, fremdrift) er felles, se under. |
 | `lectureApp.tsx` | Det forelesningssiden trenger fra modulen: adresse, rotklasse og innhold. Fagets `lectureApp` i konfigurasjonen velger denne. |
@@ -69,3 +69,26 @@ så en gammel utregning aldri vises. Simuleringen utelates når den viser et ann
 Materialet inneholder eksamensoppgaver, løsningsforslag og figurer fra NTNU. Bygget legger all kode, også
 innholdet, i statiske JavaScript-filer. Innlogging i appen skjuler derfor ikke innholdet hvis appen publiseres
 på GitHub Pages. Avklar publiseringsrettigheter før nytt kildemateriale legges til.
+
+## Kjente problemer
+
+Målt på 375 px bredde 24. desember 2026. Problemene fantes før fagbiblioteket, og rettes i egne PR-er.
+
+**For brede sider på mobil**
+
+| Side | Bredde |
+|---|---|
+| Flashcards for ett tema (`/fag/tdt4120/flashcards/<tema>`) med en åpen simulering | 620 px |
+| Algoritmebanken: INORDER-TREE-WALK | 522 px |
+| Algoritmebanken: MAX-HEAPIFY | 437 px |
+| Algoritmebanken: LCS-Length | 397 px |
+| Algoritmebanken: Perfekt hashing | 387 px |
+| Algoritmebanken: Connected-Components og Same-Component | 383 px |
+
+På flashcard-siden vokser rutenettet med innholdet. `grid-template-columns: minmax(0, 1fr)` på `.flashcard-tema-cards` og
+`.flashcard-tema-item` gir riktig bredde (prøvd i nettleseren, ikke lagt inn). Årsaken på de andre sidene er ikke undersøkt.
+
+**Pseudokode og simuleringer i flashcards er vanskelige å finne**
+
+Hjelpemidlene vises bare på flashcard-siden for ett tema. Ingen side lenker dit, og den vanlige øvingen (`FlashcardDrill`) viser dem ikke.
+Det må avklares om øvingen skal vise dem, eller om temaoversikten skal lenke til siden.

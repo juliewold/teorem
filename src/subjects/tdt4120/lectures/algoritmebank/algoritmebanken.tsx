@@ -2,8 +2,8 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { isOrdinaryExamCard } from "../../../../services/exams/examBank/examBankModel";
 import { LVL } from "./levels";
-import { kjoretidRader, VARIABLER } from "./kjoretid";
-import { HV } from "./hvordan";
+import { kjoretidRader } from "./kjoretid";
+import { factsOf } from "./fakta";
 import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
@@ -117,7 +117,7 @@ export const TD_CODE = [
 
 export const ALG_BANK = [
   { cat: "Sortering", items: [
-    { n: "Insertion-Sort", l: "1", d: "Sorterer en tabell ved å sette inn ett og ett tall på riktig plass.", sim: InsertionSortSimulation, pseudo: INSERTION_SORT_CODE, },
+    { n: "Insertion-Sort", l: "1", sim: InsertionSortSimulation, pseudo: INSERTION_SORT_CODE, },
     { n: "Merge-Sort", l: "3", d: "Deler tabellen i to, sorterer hver halvdel og flettes sammen.", sim: SimMerge, pseudo: MS_CODE, },
     { n: "Quicksort", l: "3", d: "Sorterer en tabell ved å dele den rundt en pivot, og sortere de to delene hver for seg.", sim: QsTreeSim, pseudo: QS_CODE, },
     { n: "Randomized-Quicksort", l: "3", d: "Samme som Quicksort, men pivoten velges tilfeldig.", sim: QsRandSim, pseudo: RQ_CODE, },
@@ -402,9 +402,11 @@ function AlgorithmPicker({ entry }) {
   );
 }
 
+const withLabel = ({ label, text }) => (label ? `${label}: ${text}` : text);
+
 // Kjøretid på forsiden: de samme radene som på detaljsiden, uten forklaringen.
-function KortKjoretid({ n }) {
-  const rader = kjoretidRader(n);
+function KortKjoretid({ it }) {
+  const rader = kjoretidRader(factsOf(it).runtimes);
   return (
     <div className="algkort-tid">
       {rader.map((r, k) => (
@@ -421,7 +423,7 @@ function AlgKort({ it }) {
     <Link className="algkort" to={to(it.slug)} state={state} aria-label={it.n + ", forelesning " + it.l + ", " + NIVA_TEKST[m.lvl]}>
       <div className="algkort-fig"><Forhandsvisning name={it.n} /></div>
       <div className="algkort-navn">{it.n}</div>
-      <KortKjoretid n={it.n} />
+      <KortKjoretid it={it} />
       <div className="algkort-bunn">
         <span>Forelesning {it.l} · {typeOf(it)}</span>
         <LvlBadge lvl={m.lvl} />
@@ -547,10 +549,8 @@ export function AlgPage({ slug }) {
   const Sim = simOf(it);
   const Figur = it.figur;
   const pseudo = pseudoOf(it);
-  const rader = kjoretidRader(it.n);
-  const forut = (HV[it.n] && HV[it.n].f) || [];
-  const hv = HV[it.n] || {};
-  const variabel = VARIABLER[it.n];
+  const { summary, problem, idea, requirements = [], runtimes, variables, correctness, properties } = factsOf(it);
+  const rader = kjoretidRader(runtimes);
   const cards = (getExamCards() || []).filter(c => (meta.lvl === "stotte" ? !isOrdinaryExamCard(c) : isOrdinaryExamCard(c)) && examMatches(c, meta.kw));
   return (
     <div className="algside">
@@ -561,7 +561,7 @@ export function AlgPage({ slug }) {
       </nav>
       <p className="muted small" style={{ margin: "8px 0 0" }}>Forelesning {it.l}: {LEC_TITLE[it.l]} · {typeOf(it)} · <LvlBadge lvl={meta.lvl} /></p>
       <h1>{it.n}</h1>
-      <p className="alg-kort">{rt(it.d)}</p>
+      <p className="alg-kort">{rt(summary)}</p>
       <h2>{Sim ? "Simulering" : pseudo ? (harForhandsvisning(it.n) ? "Figur og pseudokode" : "Pseudokode") : "Figur"}</h2>
       <div className="algside-sim">
         {Sim ? <Sim /> : (
@@ -586,17 +586,17 @@ export function AlgPage({ slug }) {
             </tbody>
           </table>
         ) : <p className="muted">Ingen kjøretid: dette er ikke en algoritme.</p>}
-        {variabel && <p className="small"><b>Variabler:</b> {rt(variabel)}</p>}
+        {variables && <p className="small"><b>Variabler:</b> {rt(variables)}</p>}
       </div>
-      {(hv.h || hv.p || forut.length > 0 || hv.k || rader.length > 0 || hv.s) && <h2>Faglige forklaringer</h2>}
-      {hv.h && <AlgSeksjon tittel="Hvordan fungerer den?" apen><p>{rt(hv.h)}</p></AlgSeksjon>}
-      {(hv.p || forut.length > 0) && (
+      {(idea || problem || requirements.length > 0 || correctness || rader.length > 0 || properties) && <h2>Faglige forklaringer</h2>}
+      {idea && <AlgSeksjon tittel="Hvordan fungerer den?" apen><p>{rt(idea)}</p></AlgSeksjon>}
+      {(problem || requirements.length > 0) && (
         <AlgSeksjon tittel="Problem og forutsetninger">
-          {hv.p && <p><b>Problem:</b> {rt(hv.p)}</p>}
-          {forut.length > 0 && <p><b>Forutsetninger:</b> {forut.map((f, k) => <span key={k}>{k ? " · " : ""}{rt(f)}</span>)}</p>}
+          {problem && <p><b>Problem:</b> {rt(problem)}</p>}
+          {requirements.length > 0 && <p><b>Forutsetninger:</b> {requirements.map((f, k) => <span key={k}>{k ? " · " : ""}{rt(f)}</span>)}</p>}
         </AlgSeksjon>
       )}
-      {hv.k && <AlgSeksjon tittel="Hvorfor er den riktig?"><p>{rt(hv.k)}</p></AlgSeksjon>}
+      {correctness && <AlgSeksjon tittel="Hvorfor er den riktig?"><p>{rt([correctness.claim, ...(correctness.steps ?? []).map(withLabel)].join(" "))}</p></AlgSeksjon>}
       {rader.length > 0 && (
         <AlgSeksjon tittel="Hvorfor har den kjøretiden?">
           <ul className="plain small">
@@ -604,9 +604,9 @@ export function AlgPage({ slug }) {
           </ul>
         </AlgSeksjon>
       )}
-      {hv.s && (
+      {properties && (
         <AlgSeksjon tittel="Styrker og svakheter">
-          <ul className="plain small">{hv.s.map((s, k) => <li key={k}>{rt(s)}</li>)}</ul>
+          <ul className="plain small">{properties.map((property, k) => <li key={k}>{rt(withLabel(property))}</li>)}</ul>
         </AlgSeksjon>
       )}
       <p className="small"><b>Tilhørende forelesning:</b> <a href={FL_BASE + "/f" + it.l}>Forelesning {it.l}: {LEC_TITLE[it.l]}</a></p>

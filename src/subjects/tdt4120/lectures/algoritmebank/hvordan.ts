@@ -1,19 +1,7 @@
-// «Hvordan fungerer den?» og forutsetninger for hver oppføring i Algoritmebanken.
+// «Hvordan fungerer den?» og forutsetninger for algoritmene som ikke er flyttet til fagbiblioteket ennå (se fakta.ts).
 // h = hovedideen (kort). f = forutsetninger som kjøretiden og korrektheten krever.
 // p = problemet (input og output), k = korrekthet, s = styrker og svakheter. p, k og s vises bare når de finnes.
 export const HV = {
-  "Insertion-Sort": {
-    p: "Input er en tabell $A[1 : n]$ med $n$ elementer som kan sammenlignes med $\\le$. Output er de samme elementene i sortert rekkefølge.",
-    h: "Tar ett element av gangen og setter det inn på riktig plass i den sorterte delen til venstre. Større elementer flyttes ett hakk til høyre for å gi plass.",
-    k: "Løkkeinvarianten er at $A[1 : i - 1]$ er sortert før hver runde. Initialisering: $A[1 : 1]$ er sortert fra start. Vedlikehold: innsettingen gjør $A[1 : i]$ sortert. Terminering: løkka stopper med $i = n + 1$, så hele tabellen er sortert.",
-    s: [
-      "Stabil: ja, fordi linje 4 bruker strengt $>$.",
-      "På plass: bare $O(1)$ ekstra plass, til $i$, $j$ og key.",
-      "Styrke: god på små tabeller, og $\\Theta(n)$ når tabellen allerede er sortert.",
-      "Svakhet: $\\Theta(n^2)$ i gjennomsnitt og verste tilfelle."
-    ],
-    f: ["Ingen tilleggskrav. Tallene må bare kunne sammenlignes med $>$."]
-  },
   "Merge-Sort": {
     p: "Input er en tabell $A[1 : n]$ med $n$ tall som kan sammenlignes med $\\le$. Output er de samme tallene i stigende rekkefølge.",
     h: "Deler tabellen i to like halvdeler, sorterer hver halvdel rekursivt, og fletter de to sorterte halvdelene sammen. Flettingen velger alltid det minste av de to hodene.",
