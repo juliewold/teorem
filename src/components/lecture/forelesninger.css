@@ -376,6 +376,17 @@
   --v-i: #7fb0ff; --v-j: #ffb07a; --v-k: #e879f9; --v-n: #ff8dc2; --v-R: #ff9fb8; --v-m: #facc15;
   --v-p: #e0b07a; --v-q: #67e8f9; --v-key: #c4a7ff; --v-r: #7ee69b; --v-A: #5ee0d2; --v-L: #67d4f7;
   --v-d: #fbbf24; --v-C: #a3e635; --v-B: #a5b4fc; --v-ptr: #7dd3fc; --v-w: #67d4f7; --v-y: #bef264; --v-z: #cbd5e1;
+  /* Bro for rollefarger med egen lys verdi: var(--theme-v-x, <lys farge>). Bare satt i mørk modus, så lys modus er uendret. */
+  --theme-v-i: var(--v-i); --theme-v-L: var(--v-L); --theme-v-A: var(--v-A); --theme-v-B: var(--v-B); --theme-v-C: var(--v-C);
+  --theme-v-key: var(--v-key); --theme-v-p: var(--v-p); --theme-v-m: var(--v-m); --theme-v-r: var(--v-r); --theme-v-R: var(--v-R);
+  --theme-v-y: var(--v-y); --theme-v-n: var(--v-n); --theme-v-ptr: var(--v-ptr); --theme-v-d: var(--v-d);
+  --theme-v-ok: var(--green); --theme-v-bad: var(--red);
+}
+/* Flater som er lyse i begge moduser (den gule boksen). Broen slås av, så teksten beholder de mørke fargene. */
+.fl-root .lys-flate {
+  --theme-text: initial; --theme-v-i: initial; --theme-v-L: initial; --theme-v-A: initial; --theme-v-B: initial; --theme-v-C: initial;
+  --theme-v-key: initial; --theme-v-p: initial; --theme-v-m: initial; --theme-v-r: initial; --theme-v-R: initial;
+  --theme-v-y: initial; --theme-v-n: initial; --theme-v-ptr: initial; --theme-v-d: initial; --theme-v-ok: initial; --theme-v-bad: initial;
 }
 .fl-root .v-i, .fl-root .pseudo .v-i { color: var(--v-i); font-weight: var(--weight-semibold); }
 .fl-root .v-j, .fl-root .pseudo .v-j { color: var(--v-j); font-weight: var(--weight-semibold); }
@@ -481,8 +492,7 @@
 /* Læringsmål-tabellen: lange mål brytes over flere linjer, og ingen kolonne kuttes eller får horisontal scrolling. Gjelder alle forelesninger. */
 .fl-root table.tab.goals { display: table; overflow: visible; table-layout: fixed; width: 100%; }
 .fl-root table.tab.goals th, .fl-root table.tab.goals td { white-space: normal; word-break: normal; overflow-wrap: anywhere; vertical-align: top; }
-/* Forelesning 11: formler med variabelfarger. Ingen bakgrunn bak formler. KaTeX får fargen som fast hex-verdi
-   fra MATH11 i lec11-farger.tsx (én kilde for rollefargene), og formelen står på en lys flate i begge moduser. */
+/* Forelesning 11: formler med variabelfarger. Ingen bakgrunn bak formler. Fargene er --c11-* og følger temaet. */
 .c11-math .katex { background: none; }
 /* Forelesning 11: tabeller bryter lange celler over linjer, i stedet for å gå utenfor tabellen. */
 table.c11-tab { width: 100%; }

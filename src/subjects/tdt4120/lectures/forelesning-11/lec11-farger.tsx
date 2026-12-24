@@ -9,6 +9,7 @@
 // Negative vekter og negative avstander er røde. Det er ikke en variabel.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
+import { formulaColour } from "../../../../components/common/MathText/texToHtml";
 import { rt } from "../shared/felles-komponenter";
 import { mixWhite } from "../shared/felles-farger";
 
@@ -63,9 +64,6 @@ export const OK11 = "#166534";
 export const BAD11 = "#b91c1c";
 export const YBOX11 = { ...LIGHT11, ok: OK11, bad: BAD11 };
 
-// Mellomtoner i KaTeX (KaTeX kan ikke bruke CSS-variabler). Kontrast mot hvit er minst 4,5:1.
-export const MATH11 = { ...LIGHT11 };
-
 // Kantfarger i grafen. Vanlige kanter er nøytrale. Relevante veier har samme strek som kantene, og får bare farge etter
 // variabelen som de representerer.
 export const EDGE11 = { plain: "#94a3b8", rel: "var(--fg)", neg: ROLLE11.neg.light, off: "#64748b" };
@@ -103,9 +101,10 @@ export function fmt(v) {
   return String(v).replace("-", "−");
 }
 
-// KaTeX kan ikke bruke CSS-variabler, så formler får fargen fra MATH11. Mellomtonene har ikke nok kontrast mot både
-// hvit og mørk bakgrunn (en farge kan ikke nå 4,5:1 mot begge). Derfor settes hver formel på en lys flate i begge
-// moduser (klassen .c11-math i forelesninger.css), slik at variabelfargene er lesbare. Bare enkeltbokstaver i $...$ farges.
+// Farger i formler: de samme --c11-* som resten av forelesningen, så formlene følger temaet.
+const MATH11 = Object.fromEntries(Object.entries(LIGHT11).map(([k, lys]) => [k, formulaColour(`--c11-${k}`, lys)]));
+
+// Bare enkeltbokstaver i $...$ farges.
 export function colourMath11(t) {
   if (typeof t !== "string") return t;
   return t.replace(/\$([^$]+)\$/g, (m, inner) => {
@@ -186,11 +185,10 @@ export function VarsPanel11({ vars }) {
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
       {vars.map(([name, val, key], k) => {
-        const col = YBOX11[key] || "#1c1917";
         const isIdx = INDEKS11[key];
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontWeight: 600, fontSize: 15, color: key && YBOX11[key] ? col : "var(--fg)" }}>{name}</span>
+            <span style={{ fontWeight: 600, fontSize: 15, color: VCOL11[key] || "var(--fg)" }}>{name}</span>
             {isIdx ? <Idx11 c={key}>{String(val)}</Idx11> : <Val11 c={key && YBOX11[key] ? (typeof val === "string" && val.startsWith("−") ? "neg" : key) : ""} minW={38}>{val === null || val === undefined ? "–" : String(val)}</Val11>}
           </span>
         );

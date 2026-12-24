@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { rolleFarge } from "../forelesning-03/riscv";
-import { brikkeStil, rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
+import { PASTELL_TEKST, brikkeStil, rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
 import { ROLLE_FOR } from "../shared/farger";
 import { FORLOP, SPOR, SYKEL_BEGRUNNELSE, TILSTANDER, type InstruksjonsType, type KontrollOrd } from "./lec6-logikk";
 
@@ -244,6 +244,9 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
     if (!komp.has(id)) return { fill: "var(--surface)", stroke: "var(--muted)", op: 0.6, sw: 2.2 };
     return { fill: rolleStil(r).bg, stroke: rolleStil(r).c, op: 1, sw: 4.5 };
   };
+  // Tekst inni en komponent. En aktiv komponent er pastell i begge moduser, og trenger mørk tekst. Ellers følger teksten temaet.
+  const navn = (id: KompId) => (komp.has(id) ? PASTELL_TEKST : "var(--fg)");
+  const verdi = (id: KompId, r: Rolle) => (komp.has(id) ? rolleStil(r).c : rolleFarge(r));
   const vst = (id: VeiId) => {
     const l = VEI[id];
     if (!veier.has(id)) return { stroke: "var(--muted)", op: 0.45, sw: 2.6 };
@@ -299,46 +302,46 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
       {/* PC */}
       <g>
         <rect x={33} y={497} width={57} height={151} rx={6} fill={kst("pc").fill} stroke={kst("pc").stroke} strokeWidth={kst("pc").sw} opacity={kst("pc").op} />
-        {vt(61, 565, "PC", "var(--fg)", true, 30)}
-        {vis && vt(61, 612, vis.pc, rolleFarge("pc"), true, 34)}
+        {vt(61, 565, "PC", navn("pc"), true, 30)}
+        {vis && vt(61, 612, vis.pc, verdi("pc", "pc"), true, 34)}
       </g>
 
       {/* Mux før minnet (IorD): 0 er PC, 1 er ALUOut */}
       <g>
         <rect x={128} y={548} width={48} height={140} rx={24} fill={kst("mIorD").fill} stroke={kst("mIorD").stroke} strokeWidth={kst("mIorD").sw} opacity={kst("mIorD").op} />
-        {vt(152, 580, "0", "var(--fg)", true, 26)}
-        {vt(152, 662, "1", "var(--fg)", true, 26)}
+        {vt(152, 580, "0", navn("mIorD"), true, 26)}
+        {vt(152, 662, "1", navn("mIorD"), true, 26)}
       </g>
 
       {/* Minnet: adresse inn, MemData ut, skrivedata inn */}
       <g>
         <rect x={207} y={590} width={153} height={262} rx={6} fill={kst("mem").fill} stroke={kst("mem").stroke} strokeWidth={kst("mem").sw} opacity={kst("mem").op} />
-        {vt(216, 618, "Address", "var(--fg)", false, 24, "start")}
-        {vis && vis.adresse !== undefined && vt(216, 652, `adr ${vis.adresse}`, rolleFarge("minne"), true, 26, "start")}
-        {vt(283, 700, "Memory", "var(--fg)", true, 28)}
-        {vt(243, 728, "MemData", "var(--fg)", false, 24, "start")}
-        {vt(216, 800, "Write", "var(--fg)", false, 24, "start")}
-        {vt(216, 826, "data", "var(--fg)", false, 24, "start")}
-        {vis && vis.typ === "sw" && vis.tilstand === 5 && vt(283, 848, `data ${vis.b}`, rolleFarge("minne"), true, 26)}
+        {vt(216, 618, "Address", navn("mem"), false, 24, "start")}
+        {vis && vis.adresse !== undefined && vt(216, 652, `adr ${vis.adresse}`, verdi("mem", "minne"), true, 26, "start")}
+        {vt(283, 700, "Memory", navn("mem"), true, 28)}
+        {vt(243, 728, "MemData", navn("mem"), false, 24, "start")}
+        {vt(216, 800, "Write", navn("mem"), false, 24, "start")}
+        {vt(216, 826, "data", navn("mem"), false, 24, "start")}
+        {vis && vis.typ === "sw" && vis.tilstand === 5 && vt(283, 848, `data ${vis.b}`, verdi("mem", "minne"), true, 26)}
       </g>
 
       {/* Minnedata, vist under minnet når den er i bruk */}
       {vis && vis.minneData !== undefined && (vis.tilstand === 0 || vis.tilstand === 3) && (
-        vt(283, 760, vis.tilstand === 0 ? `instr. ${vis.ir}` : `les ${vis.minneData}`, rolleFarge("minne"), true, vis.tilstand === 0 ? 20 : 26)
+        vt(283, 760, vis.tilstand === 0 ? `instr. ${vis.ir}` : `les ${vis.minneData}`, verdi("mem", "minne"), true, vis.tilstand === 0 ? 20 : 26)
       )}
 
       {/* Instruksjonsregisteret med feltene */}
       <g>
         <rect x={412} y={490} width={155} height={387} rx={4} fill={kst("ir").fill} stroke={kst("ir").stroke} strokeWidth={kst("ir").sw} opacity={kst("ir").op} />
-        {vt(432, 517, "Instruction", "var(--fg)", false, 24, "start")}
-        {vt(432, 545, "[6–0]", "var(--fg)", false, 24, "start")}
-        {vt(432, 589, "Instruction", "var(--fg)", false, 24, "start")}
-        {vt(432, 617, "[19–15]", "var(--fg)", false, 24, "start")}
-        {vt(432, 672, "[24–20]", "var(--fg)", false, 24, "start")}
-        {vt(432, 734, "Instruction", "var(--fg)", false, 24, "start")}
-        {vt(432, 762, "[11–7]", "var(--fg)", false, 24, "start")}
-        {vt(490, 826, "Instruction", "var(--fg)", true, 26)}
-        {vt(490, 856, "register", "var(--fg)", true, 26)}
+        {vt(432, 517, "Instruction", navn("ir"), false, 24, "start")}
+        {vt(432, 545, "[6–0]", navn("ir"), false, 24, "start")}
+        {vt(432, 589, "Instruction", navn("ir"), false, 24, "start")}
+        {vt(432, 617, "[19–15]", navn("ir"), false, 24, "start")}
+        {vt(432, 672, "[24–20]", navn("ir"), false, 24, "start")}
+        {vt(432, 734, "Instruction", navn("ir"), false, 24, "start")}
+        {vt(432, 762, "[11–7]", navn("ir"), false, 24, "start")}
+        {vt(490, 826, "Instruction", navn("ir"), true, 26)}
+        {vt(490, 856, "register", navn("ir"), true, 26)}
       </g>
       {vt(490, 925, "Instruction [31–0]", "var(--fg)", false, 24)}
       {vis && vt(490, 955, vis.ir, rolleFarge("opcode"), true, 22)}
@@ -346,27 +349,27 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
       {/* MDR */}
       <g>
         <rect x={420} y={977} width={123} height={106} rx={4} fill={kst("mdr").fill} stroke={kst("mdr").stroke} strokeWidth={kst("mdr").sw} opacity={kst("mdr").op} />
-        {vt(481, 998, "Memory", "var(--fg)", true, 22)}
-        {vt(481, 1023, "data", "var(--fg)", true, 22)}
-        {vt(481, 1046, "register", "var(--fg)", true, 22)}
-        {vis && vt(481, 1074, vis.mdr, rolleFarge("minne"), true, 26)}
+        {vt(481, 998, "Memory", navn("mdr"), true, 22)}
+        {vt(481, 1023, "data", navn("mdr"), true, 22)}
+        {vt(481, 1046, "register", navn("mdr"), true, 22)}
+        {vis && vt(481, 1074, vis.mdr, verdi("mdr", "minne"), true, 26)}
       </g>
 
       {/* Registerfila */}
       <g>
         <rect x={792} y={561} width={220} height={334} rx={4} fill={kst("reg").fill} stroke={kst("reg").stroke} strokeWidth={kst("reg").sw} opacity={kst("reg").op} />
-        {vt(805, 592, "Read", "var(--fg)", false, 24, "start")}
-        {vt(805, 620, "register 1", "var(--fg)", false, 24, "start")}
-        {vt(805, 680, "Read", "var(--fg)", false, 24, "start")}
-        {vt(805, 706, "register 2", "var(--fg)", false, 24, "start")}
-        {vt(805, 740, "Write", "var(--fg)", false, 24, "start")}
-        {vt(805, 766, "register", "var(--fg)", false, 24, "start")}
-        {vt(805, 842, "Write", "var(--fg)", false, 24, "start")}
-        {vt(805, 868, "data", "var(--fg)", false, 24, "start")}
-        {vt(1003, 612, "Read", "var(--fg)", false, 24, "end")}
-        {vt(1003, 638, "data 1", "var(--fg)", false, 24, "end")}
-        {vt(1003, 762, "Read", "var(--fg)", false, 24, "end")}
-        {vt(1003, 788, "data 2", "var(--fg)", false, 24, "end")}
+        {vt(805, 592, "Read", navn("reg"), false, 24, "start")}
+        {vt(805, 620, "register 1", navn("reg"), false, 24, "start")}
+        {vt(805, 680, "Read", navn("reg"), false, 24, "start")}
+        {vt(805, 706, "register 2", navn("reg"), false, 24, "start")}
+        {vt(805, 740, "Write", navn("reg"), false, 24, "start")}
+        {vt(805, 766, "register", navn("reg"), false, 24, "start")}
+        {vt(805, 842, "Write", navn("reg"), false, 24, "start")}
+        {vt(805, 868, "data", navn("reg"), false, 24, "start")}
+        {vt(1003, 612, "Read", navn("reg"), false, 24, "end")}
+        {vt(1003, 638, "data 1", navn("reg"), false, 24, "end")}
+        {vt(1003, 762, "Read", navn("reg"), false, 24, "end")}
+        {vt(1003, 788, "data 2", navn("reg"), false, 24, "end")}
         {vt(880, 548, "Registerfil", "var(--fg)", true, 26)}
       </g>
       {vis && veier.has("rs1Rd") && vt(906, 930, `Les: ${[REG[vis.typ].rs1, REG[vis.typ].rs2].filter(Boolean).join(", ")}`, rolleFarge("rs1"), true, 24)}
@@ -376,62 +379,62 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
       <g>
         <rect x={1032} y={614} width={56} height={62} rx={4} fill={kst("A").fill} stroke={kst("A").stroke} strokeWidth={kst("A").sw} opacity={kst("A").op} />
         {vt(1060, 603, "A", "var(--fg)", true, 24)}
-        {vis && vt(1060, 655, vis.a, rolleFarge("rs1"), true, 28)}
+        {vis && vt(1060, 655, vis.a, verdi("A", "rs1"), true, 28)}
         <rect x={1032} y={764} width={56} height={60} rx={4} fill={kst("B").fill} stroke={kst("B").stroke} strokeWidth={kst("B").sw} opacity={kst("B").op} />
         {vt(1060, 753, "B", "var(--fg)", true, 24)}
-        {vis && vt(1060, 803, vis.b, rolleFarge("rs2"), true, 28)}
+        {vis && vt(1060, 803, vis.b, verdi("B", "rs2"), true, 28)}
       </g>
 
       {/* Multiplekser for ALU-innganger */}
       <g>
         <rect x={1120} y={561} width={52} height={140} rx={24} fill={kst("mAluA").fill} stroke={kst("mAluA").stroke} strokeWidth={kst("mAluA").sw} opacity={kst("mAluA").op} />
-        {vt(1146, 592, "0", "var(--fg)", true, 26)}
-        {vt(1146, 672, "1", "var(--fg)", true, 26)}
+        {vt(1146, 592, "0", navn("mAluA"), true, 26)}
+        {vt(1146, 672, "1", navn("mAluA"), true, 26)}
         {vt(1146, 540, "ALUSrcA", "var(--muted)", false, 20)}
       </g>
       <g>
         <rect x={1143} y={765} width={62} height={125} rx={26} fill={kst("mAluB").fill} stroke={kst("mAluB").stroke} strokeWidth={kst("mAluB").sw} opacity={kst("mAluB").op} />
-        {vt(1174, 800, "0", "var(--fg)", true, 26)}
-        {vt(1174, 832, "1", "var(--fg)", true, 26)}
-        {vt(1174, 868, "2", "var(--fg)", true, 26)}
+        {vt(1174, 800, "0", navn("mAluB"), true, 26)}
+        {vt(1174, 832, "1", navn("mAluB"), true, 26)}
+        {vt(1174, 868, "2", navn("mAluB"), true, 26)}
         {vt(1174, 912, "ALUSrcB", "var(--muted)", false, 20)}
       </g>
       <g>
         <rect x={1074} y={836} width={34} height={26} rx={4} fill={kst("const4").fill} stroke={kst("const4").stroke} strokeWidth={kst("const4").sw} opacity={kst("const4").op} />
-        {vt(1091, 856, "4", "var(--fg)", true, 22)}
+        {vt(1091, 856, "4", navn("const4"), true, 22)}
       </g>
 
       {/* Immediate-generatoren */}
       <g>
         <ellipse cx={846} cy={1040} rx={56} ry={100} fill={kst("immgen").fill} stroke={kst("immgen").stroke} strokeWidth={kst("immgen").sw} opacity={kst("immgen").op} />
-        {vt(846, 1030, "Imm", "var(--fg)", true, 26)}
-        {vt(846, 1060, "Gen", "var(--fg)", true, 26)}
-        {vis && komp.has("immgen") && vt(846, 1096, `imm ${IMM[vis.typ] ?? "–"}`, rolleFarge("imm"), true, 22)}
+        {vt(846, 1030, "Imm", navn("immgen"), true, 26)}
+        {vt(846, 1060, "Gen", navn("immgen"), true, 26)}
+        {vis && komp.has("immgen") && vt(846, 1096, `imm ${IMM[vis.typ] ?? "–"}`, verdi("immgen", "imm"), true, 22)}
       </g>
 
       {/* ALU og ALUOut */}
       <g>
         <polygon points="1245,605 1385,680 1385,760 1245,835 1245,765 1272,720 1245,675" fill={kst("alu").fill} stroke={kst("alu").stroke} strokeWidth={kst("alu").sw} opacity={kst("alu").op} />
-        {vt(1305, 712, "ALU", "var(--fg)", true, 28)}
-        {vis && komp.has("alu") && vt(1305, 770, vis.aluRes, rolleFarge("funct3"), true, 30)}
+        {vt(1305, 712, "ALU", navn("alu"), true, 28)}
+        {vis && komp.has("alu") && vt(1305, 770, vis.aluRes, verdi("alu", "funct3"), true, 30)}
         {vis && komp.has("alu") && vt(1305, 600, `${vis.aluA} ${vis.aluB}`, "var(--muted)", false, 20)}
-        {vt(1348, 672, "Zero", "var(--fg)", false, 20)}
-        {vt(1340, 738, "ALU result", "var(--fg)", false, 20, "middle")}
+        {vt(1348, 672, "Zero", navn("alu"), false, 20)}
+        {vt(1340, 738, "ALU result", navn("alu"), false, 20, "middle")}
       </g>
       <g>
         <rect x={1462} y={700} width={110} height={78} rx={4} fill={kst("aluOut").fill} stroke={kst("aluOut").stroke} strokeWidth={kst("aluOut").sw} opacity={kst("aluOut").op} />
-        {vt(1517, 732, "ALUOut", "var(--fg)", true, 24)}
-        {vis && vt(1517, 772, vis.aluOut, rolleFarge("rd"), true, 28)}
+        {vt(1517, 732, "ALUOut", navn("aluOut"), true, 24)}
+        {vis && vt(1517, 772, vis.aluOut, verdi("aluOut", "rd"), true, 28)}
       </g>
 
       {/* Kontrollenheten: utganger øverst, Op inn nederst */}
       <g>
         <ellipse cx={701} cy={242} rx={70} ry={186} fill={kst("ctrl").fill} stroke={kst("ctrl").stroke} strokeWidth={kst("ctrl").sw} opacity={kst("ctrl").op} />
-        {vt(701, 178, "Outputs", "var(--fg)", false, 24)}
-        {vt(701, 250, "Control", "var(--fg)", true, 28)}
-        {vt(701, 318, "Op", "var(--fg)", false, 24)}
-        {vt(701, 346, "[6–0]", "var(--fg)", false, 24)}
-        {vis && vt(701, 392, OP_TEKST[vis.typ], rolleFarge("opcode"), true, 22)}
+        {vt(701, 178, "Outputs", navn("ctrl"), false, 24)}
+        {vt(701, 250, "Control", navn("ctrl"), true, 28)}
+        {vt(701, 318, "Op", navn("ctrl"), false, 24)}
+        {vt(701, 346, "[6–0]", navn("ctrl"), false, 24)}
+        {vis && vt(701, 392, OP_TEKST[vis.typ], verdi("ctrl", "opcode"), true, 22)}
       </g>
 
       {/* Porter for PC-skrivingen: AND (PCWriteCond og Zero), OR (PCWrite og AND) */}
@@ -443,13 +446,13 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
       {/* Multiplekserne for PC og skrivedata */}
       <g>
         <rect x={1562} y={350} width={62} height={145} rx={24} fill={kst("mPcSrc").fill} stroke={kst("mPcSrc").stroke} strokeWidth={kst("mPcSrc").sw} opacity={kst("mPcSrc").op} />
-        {vt(1592, 384, "0", "var(--fg)", true, 26)}
-        {vt(1592, 440, "1", "var(--fg)", true, 26)}
+        {vt(1592, 384, "0", navn("mPcSrc"), true, 26)}
+        {vt(1592, 440, "1", navn("mPcSrc"), true, 26)}
       </g>
       <g>
         <rect x={698} y={845} width={48} height={140} rx={24} fill={kst("mMemToReg").fill} stroke={kst("mMemToReg").stroke} strokeWidth={kst("mMemToReg").sw} opacity={kst("mMemToReg").op} />
-        {vt(722, 877, "0", "var(--fg)", true, 26)}
-        {vt(722, 974, "1", "var(--fg)", true, 26)}
+        {vt(722, 877, "0", navn("mMemToReg"), true, 26)}
+        {vt(722, 974, "1", navn("mMemToReg"), true, 26)}
       </g>
 
       {/* Forklaring av ledningene inne i figuren */}
@@ -674,7 +677,7 @@ export function FlersyklusLab() {
                 <thead><tr><th>Syklus</th><th>Tilstand</th><th>PC</th><th>IR</th><th>A</th><th>B</th><th>ALUOut</th><th>MDR</th><th>Skrevet</th></tr></thead>
                 <tbody>
                   {SPOR[typ].steg.map((s, i) => (
-                    <tr key={i} aria-current={i === steg ? "step" : undefined} style={i === steg ? { background: "var(--f3-pc-bg)" } : undefined}>
+                    <tr key={i} aria-current={i === steg ? "step" : undefined} style={i === steg ? { background: "var(--f3-pc-bg)", color: PASTELL_TEKST } : undefined}>
                       <td>{i + 1}</td><td>{s.tilstand}</td><td><code>{s.PC}</code></td><td><code>{s.IR}</code></td><td><code>{s.A}</code></td><td><code>{s.B}</code></td><td><code>{s.ALUOut}</code></td><td><code>{s.MDR}</code></td><td>{s.skrevet}</td>
                     </tr>
                   ))}

@@ -142,9 +142,9 @@ export function FigurFaredeteksjon() {
 
       {/* PCWrite og IF/IDWrite: stans av PC og IF/ID */}
       <path d="M520 30 V14 H48 V220" fill="none" strokeWidth={2} style={{ stroke: stans.c }} markerEnd={pil} />
-      <text x={250} y={10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: stans.c }}>PCWrite</text>
+      <text x={250} y={10} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: stans.side }}>PCWrite</text>
       <path d="M500 86 V96 H258 V130" fill="none" strokeWidth={2} style={{ stroke: stans.c }} markerEnd={pil} />
-      <text x={300} y={90} style={{ fontSize: 13, fontWeight: 600, fill: stans.c }}>IF/IDWrite</text>
+      <text x={300} y={90} style={{ fontSize: 13, fontWeight: 600, fill: stans.side }}>IF/IDWrite</text>
 
       {/* Inngangene til faredeteksjon: registerne i IF/ID, og Rd og MemRead i ID/EX */}
       <path d="M258 340 V372 H545 V86" {...linje} strokeWidth={1.6} style={{ stroke: "var(--muted)" }} markerEnd={pil} />

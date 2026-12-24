@@ -112,7 +112,7 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
     <div className="t4160-f7-scroll">
       <svg viewBox="0 0 1000 596" role="img" aria-label={`Den fullstendige datastien ved sykel ${sykel}`} className="t4160-f6-svg t4160-f7-datasti t4160-f7-komplett">
         {HODER.map(h => (
-          <text key={h.steg} x={h.x} y={22} textAnchor="middle" style={{ fill: aktivt(h.steg) ? farge(h.steg).c : "var(--muted)", fontSize: 15, fontWeight: 600 }}>{h.tekst}</text>
+          <text key={h.steg} x={h.x} y={22} textAnchor="middle" style={{ fill: aktivt(h.steg) ? farge(h.steg).side : "var(--muted)", fontSize: 15, fontWeight: 600 }}>{h.tekst}</text>
         ))}
 
         {LEDNINGER.map((l, n) => {
@@ -170,7 +170,7 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
 
         {/* Registerfila og MemtoReg-multiplekseren viser signalene som er i bruk i sykelen. */}
         {wbVerdi !== undefined && (
-          <text x={268} y={334} style={{ fill: farge("ID").tekst, fontSize: 13, fontWeight: 600 }}>{`RegWrite ${wbVerdi}`}</text>
+          <text x={268} y={334} style={{ fill: farge("ID").side, fontSize: 13, fontWeight: 600 }}>{`RegWrite ${wbVerdi}`}</text>
         )}
         {memVerdi !== undefined && (
           <>
@@ -179,9 +179,9 @@ export function FigurKomplettDatasti({ program, sykel }: { program: Instr[]; syk
           </>
         )}
 
-        <text x={44} y={34} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 600 }}>PCSrc</text>
-        <text x={14} y={520} style={{ fill: farge("MEM").c, fontSize: 13, fontWeight: 600 }}>Hoppadresse</text>
-        <text x={620} y={590} textAnchor="middle" style={{ fill: farge("WB").c, fontSize: 13, fontWeight: 600 }}>Skriv tilbake til registrene</text>
+        <text x={44} y={34} style={{ fill: farge("MEM").side, fontSize: 13, fontWeight: 600 }}>PCSrc</text>
+        <text x={14} y={520} style={{ fill: farge("MEM").side, fontSize: 13, fontWeight: 600 }}>Hoppadresse</text>
+        <text x={620} y={590} textAnchor="middle" style={{ fill: farge("WB").side, fontSize: 13, fontWeight: 600 }}>Skriv tilbake til registrene</text>
         <text x={330} y={106} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>PC+4</text>
       </svg>
     </div>

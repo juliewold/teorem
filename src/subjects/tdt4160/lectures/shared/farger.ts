@@ -1,8 +1,8 @@
 // Algdat-paletten i TDT4160-forelesningene. Definisjonene ligger i forelesning-03/lec3-farger.ts og brukes uendret her.
 // Importen setter også CSS-variablene (--f3-<rolle>-bg, -tekst, -c og -side), så figurer og brikker følger lys og mørk modus.
-import { brikkeStil, rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
+import { PASTELL_DEMPET, PASTELL_TEKST, brikkeStil, rolleStil, type Rolle } from "../forelesning-03/lec3-farger";
 
-export { brikkeStil, rolleStil, type Rolle };
+export { PASTELL_DEMPET, PASTELL_TEKST, brikkeStil, rolleStil, type Rolle };
 
 // Hva fargene betyr i F1, F2 og E1. Det er de samme rollene som i F3 og F4, slik at leseren kjenner dem igjen.
 export const ROLLE_FOR = {

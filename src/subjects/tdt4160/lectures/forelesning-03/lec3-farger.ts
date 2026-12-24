@@ -52,6 +52,10 @@ export function rolleStil(r: Rolle | string) {
   return { bg: `var(--f3-${k}-bg)`, tekst: `var(--f3-${k}-tekst)`, c: `var(--f3-${k}-c)`, side: `var(--f3-${k}-side)` };
 }
 
+// Nøytral tekst på pastell. Bakgrunnen er lys i begge moduser, så teksten er mørk i begge.
+export const PASTELL_TEKST = "var(--explanation-text)";
+export const PASTELL_DEMPET = "var(--f3-minne-c)";
+
 // Brikke med pastellbakgrunn, mørk tekst og kant i rollefargen. Brukes i HTML.
 export function brikkeStil(r: Rolle | string) {
   const s = rolleStil(r);

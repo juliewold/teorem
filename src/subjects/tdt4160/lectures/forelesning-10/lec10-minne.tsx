@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ROLLE_FOR, rolleStil } from "../shared/farger";
+import { PASTELL_DEMPET, PASTELL_TEKST, ROLLE_FOR, rolleStil } from "../shared/farger";
 
 // Minneteknologiene i T6.2. Tallene er typiske verdier for 2020, fra læreboken (tabell over minneteknologiene).
 const MINNETEKNOLOGIER = [
@@ -28,26 +28,26 @@ export function FigurHierarki() {
     <div className="t4160-f10-bred">
       <svg viewBox="0 0 640 160" width={640} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-f10-svg" aria-label="CPU spør først cachen (SRAM, 0,5 til 2,5 ns). Ved bom hentes dataen fra hovedminnet (DRAM, 50 til 70 ns), og sendes tilbake via cachen til CPU.">
         <rect x={10} y={30} width={160} height={80} rx={10} fill={cpu.bg} stroke={cpu.c} strokeWidth={2} />
-        <text x={90} y={62} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 16, fontWeight: 600 }}>CPU</text>
-        <text x={90} y={86} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>1 ns per syklus</text>
+        <text x={90} y={62} textAnchor="middle" style={{ fill: PASTELL_TEKST, fontSize: 16, fontWeight: 600 }}>CPU</text>
+        <text x={90} y={86} textAnchor="middle" style={{ fill: PASTELL_DEMPET, fontSize: 12 }}>1 ns per syklus</text>
 
         <line x1={170} y1={60} x2={236} y2={60} stroke="var(--fg)" strokeWidth={2.5} />
         <polygon points="238,60 228,54 228,66" fill="var(--fg)" />
         <text x={203} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>spør først</text>
 
         <rect x={240} y={30} width={170} height={80} rx={10} fill={sram.bg} stroke={sram.c} strokeWidth={2} />
-        <text x={325} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 15, fontWeight: 600 }}>Cache (SRAM)</text>
-        <text x={325} y={80} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>0,5–2,5 ns, lite</text>
-        <text x={325} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>og raskt</text>
+        <text x={325} y={58} textAnchor="middle" style={{ fill: PASTELL_TEKST, fontSize: 15, fontWeight: 600 }}>Cache (SRAM)</text>
+        <text x={325} y={80} textAnchor="middle" style={{ fill: PASTELL_DEMPET, fontSize: 12 }}>0,5–2,5 ns, lite</text>
+        <text x={325} y={98} textAnchor="middle" style={{ fill: PASTELL_DEMPET, fontSize: 12 }}>og raskt</text>
 
         <line x1={410} y1={60} x2={476} y2={60} stroke="var(--fg)" strokeWidth={2.5} />
         <polygon points="478,60 468,54 468,66" fill="var(--fg)" />
         <text x={443} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>bom: hent</text>
 
         <rect x={480} y={30} width={150} height={80} rx={10} fill={dram.bg} stroke={dram.c} strokeWidth={2} />
-        <text x={555} y={58} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>Hovedminne</text>
-        <text x={555} y={76} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>(DRAM)</text>
-        <text x={555} y={98} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>50–70 ns, stort</text>
+        <text x={555} y={58} textAnchor="middle" style={{ fill: PASTELL_TEKST, fontSize: 14, fontWeight: 600 }}>Hovedminne</text>
+        <text x={555} y={76} textAnchor="middle" style={{ fill: PASTELL_TEKST, fontSize: 13, fontWeight: 600 }}>(DRAM)</text>
+        <text x={555} y={98} textAnchor="middle" style={{ fill: PASTELL_DEMPET, fontSize: 12 }}>50–70 ns, stort</text>
 
         <path d="M555 112 V132 H325 V116" fill="none" stroke="var(--muted)" strokeWidth={2} strokeDasharray="5 4" />
         <polygon points="325,114 319,124 331,124" fill="var(--muted)" />
@@ -107,7 +107,7 @@ export function FigurTeknologi() {
           const s = rolleStil(m.rolle);
           return (
             <tr key={m.navn}>
-              <td><strong style={{ color: s.c }}>{m.navn}</strong></td>
+              <td><strong style={{ color: s.side }}>{m.navn}</strong></td>
               <td>{m.tid}</td>
               <td>{m.kost}</td>
               <td>{m.volatil ? "ja" : "nei"}</td>
@@ -130,8 +130,8 @@ export function SammenlignMinne() {
           <line x1={12} y1={55} x2={60} y2={55} stroke="var(--muted)" strokeWidth={2} />
           <text x={36} y={46} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>strøm</text>
           <rect x={60} y={25} width={110} height={60} rx={8} fill={s.bg} stroke={s.c} strokeWidth={2.5} />
-          <text x={115} y={48} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>latch</text>
-          <text x={115} y={72} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 20, fontWeight: 600 }}>1</text>
+          <text x={115} y={48} textAnchor="middle" style={{ fill: PASTELL_TEKST, fontSize: 12, fontWeight: 600 }}>latch</text>
+          <text x={115} y={72} textAnchor="middle" style={{ fill: PASTELL_TEKST, fontSize: 20, fontWeight: 600 }}>1</text>
           <line x1={170} y1={55} x2={208} y2={55} stroke="var(--muted)" strokeWidth={2} />
           <text x={189} y={46} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>ut</text>
           <text x={110} y={102} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>holder verdien med strøm på</text>
@@ -149,7 +149,7 @@ export function SammenlignMinne() {
           <line x1={120} y1={55} x2={176} y2={55} stroke="var(--muted)" strokeWidth={2} />
           <line x1={176} y1={55} x2={176} y2={82} stroke="var(--muted)" strokeWidth={2} />
           <line x1={164} y1={82} x2={188} y2={82} stroke="var(--muted)" strokeWidth={2} />
-          <text x={110} y={24} textAnchor="middle" style={{ fill: d.c, fontSize: 11, fontWeight: 600 }}>ladning</text>
+          <text x={110} y={24} textAnchor="middle" style={{ fill: d.side, fontSize: 11, fontWeight: 600 }}>ladning</text>
           <text x={110} y={92} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 10 }}>kondensator</text>
           <text x={110} y={108} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>ladningen lekker ut</text>
         </svg>
@@ -334,7 +334,7 @@ export function SimDram() {
             <text x={360} y={60} style={{ fill: "var(--fg)", fontSize: 13 }}>Lagret verdi tolkes som</text>
             <text x={360} y={90} style={{ fill: "var(--fg)", fontSize: 26, fontWeight: 600 }}>{verdi(ladning)}</text>
             <text x={360} y={116} style={{ fill: "var(--muted)", fontSize: 12 }}>grense: {DRAM_TERSKEL} av 100</text>
-            {lest !== null && <text x={460} y={90} style={{ fill: rolleStil(ROLLE_FOR.mål).c, fontSize: 16, fontWeight: 600 }}>Les: {lest}</text>}
+            {lest !== null && <text x={460} y={90} style={{ fill: rolleStil(ROLLE_FOR.mål).side, fontSize: 16, fontWeight: 600 }}>Les: {lest}</text>}
           </svg>
         </div>
       </div>
