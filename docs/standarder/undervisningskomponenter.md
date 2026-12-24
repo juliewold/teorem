@@ -3,7 +3,7 @@
 Felles standard for vanlig undervisningsinnhold i alle fag. Alle typene er godkjent. Gamle former finnes fortsatt i
 forelesningene. De erstattes når et tema flyttes til den felles komponenten, og den gamle koden slettes når ingen bruker den.
 
-Disse er bygget i `src/components/lesson/`, og er tatt i bruk i Algdat, forelesning 1, 2a, 2b og 10 til 14:
+Disse er bygget i `src/components/lesson/`, og er tatt i bruk i Algdat, forelesning 1, 2a, 2b og 8 til 14:
 
 | Komponent | Bruk |
 |---|---|
@@ -11,11 +11,12 @@ Disse er bygget i `src/components/lesson/`, og er tatt i bruk i Algdat, forelesn
 | `LessonTable` | Alle tabeller. `rowNames` når første kolonne er navn, `activeRow` når tabellen følger en simulering. |
 | `LessonFormula`, `LessonFormulas` | Én formel, eller flere ved siden av hverandre. LaTeX uten dollartegn, og `caption` for når den gjelder. |
 | `LessonDefinitions` | Formelle definisjoner i én ramme. Hver har `term` og `text`. |
+| `LessonTheorem` | En setning i samme ramme, med `name` og `text`. |
 | `LessonCalculation` | Stegvis utregning. Hver linje har `result` og `reason`. |
 | `ExamTask`, `ExamTaskText`, `ExamTaskSolution` | Rammen, teksten med opphav, og løsningen. |
 | `LectureFold` (`components/lecture/LectureContent`) | Fordypning og annen folding. |
 
-Tekst i komponentene kan ha `$LaTeX$`. Setning, Prøv selv og kunnskapsmerker bygges sammen med det første temaet som
+Tekst i komponentene kan ha `$LaTeX$`. Prøv selv og kunnskapsmerker bygges sammen med det første temaet som
 trenger dem. `tests/teaching-components.test.mjs` sjekker at flyttede temaer ikke bruker gamle bokser, tabeller eller folder.
 
 Denne siden gjelder foran fagenes egne standarder når det handler om navn, form og utseende. Fagstandardene bestemmer innhold,

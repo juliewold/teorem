@@ -17,3 +17,13 @@ export function LessonDefinitions({ definitions }: { definitions: readonly Defin
     </div>
   );
 }
+
+/** A theorem the student must be able to use, in the same frame as the definitions. Proofs go below the frame. */
+export function LessonTheorem({ name, text }: { name: ReactNode; text: ReactNode }) {
+  return (
+    <div className="teaching-definition">
+      <p className="teaching-definition-heading">Setning</p>
+      <dl><div><dt>{rt(name)}</dt><dd>{rt(text)}</dd></div></dl>
+    </div>
+  );
+}

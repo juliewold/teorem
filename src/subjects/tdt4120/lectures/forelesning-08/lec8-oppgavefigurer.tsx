@@ -1,15 +1,9 @@
-// @ts-nocheck
 // Oppgavefigurer for øvingskort og eksamenskort i forelesning 8. Figurene er gjenskapt fra de originale oppgavene
 // (INGInious-arkivet og eksamensoppgavene), med de samme nodene og kantene. Retningen på kantene er den samme som i originalen.
-import * as React from "react";
 import { Graph } from "./lec8-slide-sim";
 
-function Noder(list) {
-  return list.map(([id, x, y]) => ({ id, x, y, label: id, state: "w" }));
-}
-function Kanter(list, directed = true) {
-  return list.map(([u, v]) => ({ u, v, kind: "plain" }));
-}
+const Noder = (list: [id: string, x: number, y: number][]) => list.map(([id, x, y]) => ({ id, x, y }));
+const Kanter = (list: [u: string, v: string][]) => list.map(([u, v]) => ({ u, v }));
 
 // Øving 8, spørsmål 4: rettet graf med 6 noder (topologisk sortering).
 export function OppgDAG() {
@@ -42,7 +36,7 @@ export function OppgUrettet() {
 }
 
 // Øving 8, spørsmål 12: 3 × 3-spillet, startstilling og måltilstand.
-function Brett({ tittel, rader }) {
+function Brett({ tittel, rader }: { tittel: string; rader: string[][] }) {
   return (
     <div style={{ textAlign: "center" }}>
       <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4 }}>{tittel}</div>
