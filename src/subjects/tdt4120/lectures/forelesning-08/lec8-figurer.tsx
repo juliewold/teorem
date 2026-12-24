@@ -57,7 +57,7 @@ function KantEksempel({ kind, vState, navn, children }: { kind: Exclude<EdgeKind
   ];
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 10px", background: "var(--surface)" }}>
-      <div style={{ fontWeight: 600, fontSize: 15, color: txt8(kind) }}>{navn}</div>
+      <div style={{ fontWeight: 600, fontSize: 15, color: `color-mix(in srgb, ${txt8(kind)} 70%, var(--fg))` }}>{navn}</div>
       <Graph nodes={nodes} edges={[{ u: "u", v: "v", kind }]} W={200} H={100} directed radius={18} />
       <div style={{ fontSize: 14, marginTop: 4 }}>{rt8(children)}</div>
     </div>

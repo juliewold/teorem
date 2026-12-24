@@ -323,7 +323,6 @@ export const EXAM_CARDS_PART_6 = [
       "Du skal implementere encode(data, encoding). Her er data en tekststreng, og encoding er en ordbok med tegn som nøkler og binære strenger som verdier. Funksjonen returnerer den kodede strengen.",
       "Eksempel: data = \"nabn\" og encoding = {\"n\": \"1\", \"a\": \"00\", \"b\": \"01\"} gir \"100011\"."
     ],
-    code: ["def encode(data, encoding):", "    return \"\".join(encoding[i] for i in data)"],
     ownOptions: true,
     options: [
       { t: "Gå gjennom data tegn for tegn, slå opp koden i encoding, og sett kodene sammen i rekkefølge." },
@@ -338,14 +337,6 @@ export const EXAM_CARDS_PART_6 = [
     text: [
       "Du får roten i et Huffman-tre. Hver node har left_child og right_child. Bare løvnodene har tegnet i character. Skriv encoding(node), som returnerer en ordbok med tegn som nøkler og kodestrenger som verdier. Kanten til venstre barn er 0, og kanten til høyre barn er 1.",
       "Eksempel: et tre som gir {\"n\": \"00\", \"b\": \"01\", \"a\": \"1\"}."
-    ],
-    code: [
-      "def encoding(node, code=\"\"):",
-      "    if node.left_child is None:",
-      "        return {node.character: code}",
-      "    result = encoding(node.left_child, code + \"0\")",
-      "    result.update(encoding(node.right_child, code + \"1\"))",
-      "    return result"
     ],
     ownOptions: true,
     options: [

@@ -62,7 +62,7 @@ const NOYTRAL = { color: "#1c1917", border: "#78716c", background: "#ffffff" };
 export function chip7(name: string) {
   const c = CHIP7[name];
   if (!c) return NOYTRAL;
-  return { color: c, border: c, background: mixWhite(c, 0.14) };
+  return { color: c, border: c, background: mixWhite(c, 0.06) };
 }
 
 // Tekstfarge for ord direkte på sidens bakgrunn. Bruker CSS-variablene i lec7.css, som er lysere i mørk modus.

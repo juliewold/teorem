@@ -125,7 +125,7 @@ function Nivaa({ tegn, dybde, col }: { tegn: string; dybde: number; col: string 
     </span>
   );
 }
-const RIKTIG = "var(--theme-v-ok, #16a34a)", BYTTET = "var(--theme-v-bad, #dc2626)";
+const RIKTIG = "var(--theme-v-ok, #15803d)", BYTTET = "var(--theme-v-bad, #dc2626)";
 export function HuffBytteFig() {
   return (
     <div style={frame} role="img" aria-label="Den vanlige bokstaven skal stå grunt, og den sjeldne dypt">

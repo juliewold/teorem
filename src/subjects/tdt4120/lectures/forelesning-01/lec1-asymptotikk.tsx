@@ -123,7 +123,7 @@ export function MengdeFigur() {
       <div className="viz-head"><b className="viz-title">En notasjon er en mengde av funksjoner</b></div>
       <div className="row" style={{ gap: 6, flexWrap: "wrap", margin: "8px 0" }}>
         {Object.keys(SET_LABEL).map(k => (
-          <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} style={{ minHeight: 34, background: kind === k ? "var(--accent)" : undefined, color: kind === k ? "#fff" : undefined }}>{SET_LABEL[k].sym}</button>
+          <button key={k} onClick={() => setKind(k)} aria-pressed={kind === k} style={{ minHeight: 34, background: kind === k ? "var(--accent)" : undefined, color: kind === k ? "var(--surface)" : undefined }}>{SET_LABEL[k].sym}</button>
         ))}
       </div>
       <p style={{ margin: "4px 0 8px", fontWeight: 600 }}>{SET_LABEL[kind].sym} = alle funksjoner som er <b>{SET_LABEL[kind].text}</b>.</p>

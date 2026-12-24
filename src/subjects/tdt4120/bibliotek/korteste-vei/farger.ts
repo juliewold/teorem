@@ -53,7 +53,7 @@ export const PATH_CODE_VARS = {
 
 // Kantfarger. Aktiv kant (den som relakseres nå) er fri for variabelfarge, og er tegnet i tekstfarge med tykk strek.
 // Forelderkanter (π) har π-fargen. Negative vekter er røde, og er tydelig forskjellige fra variablene.
-export const EDGE_COLORS = { cur: "var(--fg)", tree: "var(--c10-pi)", plain: "#94a3b8", neg: "#dc2626", rej: "#64748b" };
+export const EDGE_COLORS = { cur: "var(--fg)", tree: "var(--c10-pi)", plain: "#94a3b8", neg: "var(--theme-v-bad, #dc2626)", rej: "#64748b" };
 
 // Tilstand til noden: hvit = ikke nådd (d = ∞), grå = har et estimat, svart = ferdig (Dijkstra og DAG-SP).
 export const NODE_COLORS = {
