@@ -112,3 +112,55 @@ behovene med innstillinger, ikke med egne tabeller for hvert fag.
 
 Kontroller nye og endrede tabeller i begge temaer på mobil (375 px), iPad (768 px) og PC (1280 px). Forslaget er prøvd på tabeller
 med 7–9 kolonner fra Algdat og Datamaskiner i disse breddene.
+
+## Eksempler, Prøv selv og eksamensoppgaver
+
+Godkjent 24. desember 2026. Bygger på ITGK for Prøv selv og på Algdat for eksamensoppgaver.
+
+### Tre ulike roller
+
+Studenten skal alltid se om vi viser noe, om de skal øve, eller om de prøver seg på eksamensnivå.
+
+| | Eksempel | Prøv selv | Eksamensoppgave |
+|---|---|---|---|
+| Formål | Vi viser hvordan det gjøres | Studenten øver på det temaet nettopp har forklart | Studenten prøver en oppgave på eksamensnivå |
+| Overskrift | «Eksempel: …» | «Prøv selv» | «Eksamensoppgaver til dette temaet» |
+| Løsning | Synlig. Den er selve forklaringen | Skjult bak «Vis svar» | Skjult bak «Vis løsning», eller til svaret er sjekket |
+| Plassering | Der metoden forklares | Etter forklaringen | Til slutt i temaet |
+
+### Felles
+
+- Ingen ramme, bakgrunn eller strek til venstre rundt oppgaven, svaret eller løsningen.
+- Svar og løsninger er lukket fra start. De åpnes bare når studenten selv velger det eller sjekker svaret sitt.
+- Spørsmålet kan leses i sin helhet før svaret åpnes.
+
+### Eksempel
+
+- Hovedeksempelet er synlig. Ekstra eksempler kan ligge i en folding med «Eksempel:» i tittelen.
+- Er meningen at studenten skal løse oppgaven selv først, er det «Prøv selv» og ikke et eksempel.
+
+### Prøv selv
+
+- Én overskrift per gruppe. Flere spørsmål får nummer.
+- Et spørsmål med kode, figur eller flere setninger står synlig, med «Vis svar» rett under.
+- Er alle spørsmålene på én linje, kan selve spørsmålet være raden som åpnes.
+
+### Eksamensoppgave
+
+- Oppgaven ligger i en folding som er lukket fra start. Kilde og tittel er synlige.
+- Kilden skrives helt ut, som «Kontinuasjonseksamen 2024, oppgave 1.3». Koder som «K24» brukes ikke.
+- Rekkefølgen er oppgavetekst, opphav og kilde, eventuelle svaralternativer, og så løsning.
+- Løsningen kan avsluttes med «Dette kan du skrive på eksamen:» når det hjelper studenten å formulere svaret.
+
+### Opphav
+
+| Merking | Brukes når |
+|---|---|
+| Original eksamensoppgave | Oppgaveteksten er gjengitt uten endringer i innhold, tall eller spørsmål |
+| Bearbeidet eksamensoppgave | Oppgaven bygger på en eksamen, men tekst, tall eller spørsmål er endret |
+| Laget av Teorem | Oppgaven kommer ikke fra en eksamen |
+
+- Merkingen står i dempet tekst under oppgaveteksten, og sier kort hva som er endret når det ikke er opplagt.
+- En oppgave som er laget av Teorem, får aldri eksamensdato eller oppgavenummer som kilde.
+- Har en original oppgave svaralternativer som er laget av Teorem, står det for seg.
+- Opphavet kontrolleres mot kilden før merket settes. Er det ukjent, skal det avklares og ikke antas.
