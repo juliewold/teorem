@@ -65,10 +65,9 @@ export const EXAM_CARDS_PART_8 = [
     ]
   },
   {
-    id: "e25d-20", lecture: 13, theme: 3, year: 2025, term: "15. desember 2025", oppg: 20,
+    id: "e25d-20", origin: { kind: "adapted", detail: "Definisjonen av grafhomomorfi er skrevet kortere enn i eksamenen." }, lecture: 13, theme: 3, year: 2025, term: "15. desember 2025", oppg: 20,
     title: "Grafhomomorfi til K3,3", source: SRC_25D, figure: <N13K33Fig />,
     text: ["For to grafer G og H er en grafhomomorfi f: G → H en funksjon fra G.V til H.V som bevarer naboskap: hvis (u, v) er en kant i G, så er (f(u), f(v)) en kant i H. Det er NP-komplett generelt å avgøre om en homomorfi finnes.", "Anta at H alltid er K3,3. Input er nå bare G, og vi skal avgjøre om det finnes en homomorfi f: G → K3,3. Enten vis at denne begrensede versjonen fortsatt er NP-komplett, eller vis hvordan problemet kan løses i polynomisk tid. Kan du trekke generelle konklusjoner? Forklar."],
-    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Problemet er polynomisk: en homomorfi finnes hvis og bare hvis G er bipartitt, og det kan sjekkes med traversering." },
@@ -424,10 +423,9 @@ export const EXAM_CARDS_PART_8 = [
     ]
   },
   {
-    id: "e24a-8", lecture: 14, theme: 6, year: 2024, term: "5. august 2024", oppg: 8,
+    id: "e24a-8", origin: { kind: "original" }, lecture: 14, theme: 6, year: 2024, term: "5. august 2024", oppg: 8,
     title: "Lengste enkle vei", source: SRC_24A,
     text: ["Du ønsker å finne lengste enkle vei fra node s til node t i en vektet graf. Hvordan kan du gjøre det? Er det tilfeller der metoden ikke vil fungere? Forklar kort."],
-    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Gang alle vektene med −1 og kjør Bellman-Ford. Metoden feiler hvis en vei fra s til t kan gå gjennom en positiv sykel." },
@@ -437,10 +435,9 @@ export const EXAM_CARDS_PART_8 = [
     ]
   },
   {
-    id: "e24a-11", lecture: 14, theme: 5, year: 2024, term: "5. august 2024", oppg: 11,
+    id: "e24a-11", origin: { kind: "original" }, lecture: 14, theme: 5, year: 2024, term: "5. august 2024", oppg: 11,
     title: "Hva er et nodedekke?", source: SRC_24A,
     text: ["Hva er et nodedekke (vertex cover)?"],
-    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "En delmengde av nodene der minst ett av endepunktene til hver kant er med i delmengden." },
@@ -450,10 +447,9 @@ export const EXAM_CARDS_PART_8 = [
     ]
   },
   {
-    id: "e26a-20", lecture: 14, theme: 6, year: 2026, term: "3. august 2026", oppg: 20,
+    id: "e26a-20", origin: { kind: "original" }, lecture: 14, theme: 6, year: 2026, term: "3. august 2026", oppg: 20,
     title: "Spenntre med få løvnoder", source: SRC_26A,
     text: ["Du får oppgitt en sammenhengende, urettet graf G, og vil finne et spenntre for G med så få løvnoder som mulig. Forklar enten hvordan dette kan gjøres effektivt, eller hvorfor det trolig ikke kan gjøres effektivt."],
-    note: "Alternativene er skrevet for denne repetisjonen.",
     ownOptions: true,
     options: [
       { t: "Trolig ikke effektivt. Det er NP-hardt, siden en hamiltonsti kan reduseres fra HAM-CYCLE ved å duplisere en node." },

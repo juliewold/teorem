@@ -41,12 +41,11 @@ const EXAM_CARDS_PART_7_KILDE = [
     ]
   },
   {
-    id: "e24d-13", lecture: 13, theme: 1, year: 2024, term: "9. desember 2024", oppg: 13,
+    id: "e24d-13", origin: { kind: "original" }, lecture: 13, theme: 1, year: 2024, term: "9. desember 2024", oppg: 13,
     title: "Lurvik og reduksjonen til SUBSET-SUM", source: SRC_24D,
     text: [
       "Din venn Lurvik har støtt på et problem han er usikker på om kan løses i polynomisk tid. Han har tidligere vist at problemet er i NP, men har nå nettopp klart å redusere det til SUBSET-SUM i polynomisk tid, og spør deg om råd. Hva er din vurdering av situasjonen? Svar kort."
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Vi vet ingenting nytt. Alle NP-problemer reduserer til SUBSET-SUM, så reduksjonen sier ikke om problemet er NP-komplett eller lett." },

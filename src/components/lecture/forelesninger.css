@@ -474,10 +474,6 @@
 .fl-root .vb.r-y { background: color-mix(in srgb, var(--v-y) 16%, var(--surface)); border-color: var(--v-y); color: var(--v-y); }
 .fl-root .c-vy { color: var(--v-y); font-weight: var(--weight-semibold); }
 .fl-root .c-vz { color: var(--v-z); font-weight: var(--weight-semibold); }
-.fl-root .n13 table.tab {display:table;overflow:visible}
-.fl-root .n13 table.tab th, .fl-root .n13 table.tab td {white-space:normal}
-.fl-root .n14 table.tab {display:table;overflow:visible;width:100%}
-.fl-root .n14 table.tab th, .fl-root .n14 table.tab td {white-space:normal;word-break:break-word;font-size:13px;padding:4px 6px}
 /* Teller for m i nøstede løkker: samme farge som variabelen m (tekst uten boks). */
 .fl-root .c-mcol { color: var(--v-m); font-weight: var(--weight-semibold); }
 /* Forelesning 8: variabelfarger i tekst og i variabelpanelet (nye klasser, påvirker ingen andre forelesninger). */

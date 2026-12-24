@@ -15,13 +15,22 @@ kostnad under $3n$ og et snitt under 3. Konklusjonen, amortisert $\Theta(1)$, er
 `f2b/2` sier at kista aldri kan være lettere å åpne enn låsen. En reduksjon fra kista til låsen viser det motsatte: kista kan ikke være
 vanskeligere enn låsen. Resten av temaet har riktig retning.
 
+## Forelesning 13 og 14 om NP-kompletthet
+
+- `f13/1`: Teksten sier $k = |V| - 1$ i reduksjonen fra HAM-CYCLE til LONG-PATH. Det stemmer bare når $V$ er nodene i den nye grafen.
+  Med nodene i den opprinnelige grafen er $k = |V|$, slik `f14/6` sier.
+- `f13/3`: Bildeteksten sier at steg 2 og 3 viser at $B$ er NP-hard. Figuren over sier steg 2 til 4, og det er riktig.
+- `f14/6`: Fordypningen sier at konstruksjonen fra VERTEX-COVER er lineær i størrelsen på $G$. Selektorene har kanter til alle nodelistene,
+  så antall kanter er $16|E| + (2k - 1)|V|$. Det er polynomisk, men ikke lineært (CLRS 34.5.3).
+- `f14/6`: Simuleringen sier at sykelen starter i selektor 1 og slutter i selektor 2. En sykel går gjennom begge selektorene og tilbake.
+
 ## Svake farger i forelesningene i mørkt tema
 
 Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt med, og bare de tydeligste stedene per forelesning.
 
 | Tema | Hva som er svakt | Laveste kontrast |
 |---|---|---|
-| `f1/2`, `f13/1` | Hvite tall i runde nummermerker | 1,4 |
+| `f1/2` | Hvite tall i runde nummermerker | 1,4 |
 | `f1/5` | Valgt knapp i mengdefiguren, og `n₀` i figuren | 2,0 |
 | `f3/5`, `f3/8` | «Beste», «Gjennomsnittlig» og «Verste» i teksten | 2,4 |
 | `f5/1` til `f5/3` | Navnene på delene av et tre, og heap-eksemplene | 1,6 |
@@ -29,8 +38,6 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 | `f7/3` | Røde tall i figuren | 2,5 |
 | `f8/2`, `f8/3` | Nodenavn i teksten, «start» og `d=∞` i figuren | 2,4 |
 | `f10/1`, `f10/3`, `f10/4` | Negative kantvekter i figurene | 3,0 |
-| `f13/2`, `f13/3` | Tall på pastell, og «NP» og «co-NP» i figuren | 1,3 |
-| `f14/2`, `f14/6` | Fortegn og bildetekster under figurene | 2,2 |
 
 **Årsak.** Teksten har en fast farge for lys bakgrunn, eller hvit tekst på en farge som blir lys i mørkt tema.
 

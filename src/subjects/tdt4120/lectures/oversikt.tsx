@@ -17,7 +17,7 @@ import { SpenntreFig } from "./forelesning-09/lec9-sim";
 import { RaskesteVeiFig } from "./forelesning-10/lec10-figurer";
 import { GrafMatrisFig } from "./forelesning-11/lec11-figurer";
 import { N13KlasseFig } from "./forelesning-13/lec13-figurer";
-import { N14ChainFig } from "./forelesning-14/lec14";
+import { N14ChainFig } from "./forelesning-14/lec14-figurer";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
