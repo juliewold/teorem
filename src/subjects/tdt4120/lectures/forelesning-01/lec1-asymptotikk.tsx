@@ -144,7 +144,7 @@ export function MengdeFigur() {
 const DEFINITIONS = [
   { term: "$O(g)$", text: "$f(n) \\in O(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le f(n) \\le c\\,g(n)$ for alle $n \\ge n_0$.", means: "øvre grense, opp til en konstant" },
   { term: "$\\Omega(g)$", text: "$f(n) \\in \\Omega(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le c\\,g(n) \\le f(n)$ for alle $n \\ge n_0$.", means: "nedre grense, opp til en konstant" },
-  { term: "$\\Theta(g)$", text: "$f(n) \\in \\Theta(g(n))$ hvis det finnes $c_1, c_2 > 0$ og $n_0$ slik at $c_1 g(n) \\le f(n) \\le c_2 g(n)$ for alle $n \\ge n_0$.", means: "både øvre og nedre grense" },
+  { term: "$\\Theta(g)$", text: "$f(n) \\in \\Theta(g(n))$ hvis det finnes $c_1, c_2 > 0$ og $n_0$ slik at $0 \\le c_1 g(n) \\le f(n) \\le c_2 g(n)$ for alle $n \\ge n_0$.", means: "både øvre og nedre grense" },
   { term: "$o(g)$", text: "$f(n) \\in o(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le f(n) < c\\,g(n)$ for alle $n \\ge n_0$.", means: "øvre grense som ikke er stram" },
   { term: "$\\omega(g)$", text: "$f(n) \\in \\omega(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le c\\,g(n) < f(n)$ for alle $n \\ge n_0$.", means: "nedre grense som ikke er stram" },
 ];
