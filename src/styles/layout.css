@@ -1,7 +1,7 @@
 /* The page frame. This file is the only place that defines .site-container, .page-container, .page-label, .page-description
    and .back-link. It loads before the page stylesheets, so a page can still set its own max-width from the tokens below. */
 :root {
-  --site-max-width: 1280px;
+  --site-max-width: 1440px;
   --site-gutter: 24px;
   /* Overview pages use the full width. Work pages with one column use the reading width, and running text the text width. */
   --page-width-reading: 880px;

@@ -1,6 +1,6 @@
-/* The lecture panel. On wide screens it is a full-height column flush to the left edge, from under the top bar down to the
-   bottom of the page. The top bar is the same on every page, and the lecture follows it: same surface, same line, the panel
-   text starts under the logo and the content ends inside the right end of the bar. Phones stack the panel above the content. */
+/* The lecture panel. On wide screens it is a full-height column at the left end of the page frame, from under the top bar down
+   to the bottom of the page. The top bar is the same on every page, and the lecture follows it: same surface, same line, the
+   panel text starts under the logo and the content ends inside the right end of the bar. Phones stack the panel above the content. */
 
 /* Lecture pages use the full width and no bottom padding, so the panel runs down to the bottom of the page. */
 .page-container:has(.lec-layout) {
@@ -15,10 +15,9 @@
 /* The lecture view is a work surface: the large site footer is left out here and kept on every other page. */
 body:has(.lec-layout) .footer { display: none; }
 .fl-root .lec-layout {
-  /* The panel text and the space after it. The panel surface also covers the space before it, out to the window edge. */
-  --lec-sidebar-w: 256px;
-  /* Where the page frame (.site-container) starts, and with it the logo. The percentage is the width of the page. */
-  --lec-edge: max(var(--site-gutter), calc((100% - var(--site-max-width)) / 2));
+  --lec-sidebar-w: 280px;
+  /* The space outside the page frame on very wide screens. The percentage is the width of the page. */
+  --lec-outside: max(0px, calc((100% - var(--site-max-width)) / 2 - var(--site-gutter)));
   /* The rows of the panel reach a little outside its text, so their icons line up with it. */
   --lec-row-x: var(--space-10);
   /* One column for every subject: headings, cards, code, tables and simulations share both edges, and running text keeps
@@ -26,6 +25,10 @@ body:has(.lec-layout) .footer { display: none; }
   --lec-column-w: 60rem;
   --lec-read-w: 46rem;
   --lec-gutter: clamp(20px, 3vw, 40px);
+  /* How wide a simulation may be (see LectureContent.css). Beside the panel this is the space the frame has left, less the
+     scrollbar, which 100vw includes. */
+  --lec-frame-w: min(100vw, calc(var(--site-max-width) + 2 * var(--site-gutter)));
+  --lec-wide-w: min(70rem, calc(var(--lec-frame-w) - 2 * var(--lec-gutter) - 20px));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* Without the site footer, a short page must still fill the window, so the panel column reaches the bottom. */
@@ -39,7 +42,7 @@ body:has(.lec-layout) .footer { display: none; }
   flex-direction: column;
   gap: var(--space-16);
   min-width: 0;
-  padding: var(--space-16) var(--site-gutter) var(--space-24) var(--lec-edge);
+  padding: var(--space-16) var(--site-gutter) var(--space-24);
   /* No scroll anchoring: the page or the theme list must not jump when content above it changes size. */
   overflow-anchor: none;
   overscroll-behavior: contain;
@@ -126,17 +129,21 @@ body:has(.lec-layout) .footer { display: none; }
 .fl-root .lec-toggle:hover { border-color: var(--app-accent); }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail { background: var(--app-surface); }
 @media (min-width: 900px){.fl-root .lec-layout.is-sidebar-open {
-    grid-template-columns: calc(var(--lec-edge) + var(--lec-sidebar-w)) minmax(0, 1fr) calc(var(--lec-edge) - var(--site-gutter));
+    --lec-wide-w: min(70rem, calc(var(--lec-frame-w) - var(--lec-sidebar-w) - 2 * var(--lec-gutter) - 20px));
+    grid-template-columns: var(--lec-sidebar-w) minmax(0, 1fr);
+    padding-inline: var(--lec-outside);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail {
     border-right: 1px solid var(--app-border);
+    /* The left line shows only when the frame does not reach the window edge. */
+    box-shadow: -1px 0 0 var(--app-border);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
     position: fixed;
     top: var(--lec-top);
-    left: 0;
+    left: var(--lec-outside);
     z-index: 10;
-    width: calc(var(--lec-edge) + var(--lec-sidebar-w));
+    width: var(--lec-sidebar-w);
     /* Set by LectureLayout: the space between the top bar and the end of the rail. Only the theme list gives up space
        when the page end comes into view. The header and the overview stay where they are. */
     height: var(--lec-panel-h, calc(100vh - var(--lec-top)));

@@ -1,6 +1,7 @@
 /* Shared design standard for the teaching on a topic page (.lec-body), in every subject.
    - Everything starts at the left edge of the lecture column (--lec-column-w). Running text and lists stop at the reading
      width (--lec-read-w). Headings, figures, tables, code and simulations use the whole column.
+   - A simulation that stands on its own in the topic may be wider than the column (--lec-wide-w), equally on both sides.
    - Headings and dividers are quiet: thin lines, no coloured frames.
    - Collapsible sections (.lec-fold) look like the sections on the lecture overview.
    Colours come from the lecture stylesheet (--fg, --muted, --line, --accent), so light and dark mode follow. */
@@ -9,8 +10,17 @@
   max-width: var(--lec-read-w);
 }
 .fl-root .lec-body p { max-width: var(--lec-read-w); line-height: 1.6; }
+.fl-root .lec-body > div > :is([data-sim], .viz-wrap, div[class*="-sim"], section[class*="-sim"]) {
+  position: relative;
+  left: min(0px, calc((100% - var(--lec-wide-w)) / 2));
+  width: max(100%, var(--lec-wide-w));
+}
 /* A wide table scrolls sideways inside the block that holds it, so the lesson page itself does not. */
 .fl-root div:has(> table) { overflow-x: auto; }
+/* Not the topic itself when it has a wide simulation, which would be cut off at the column. */
+@media (min-width: 900px) {
+  .fl-root .lec-body > div:has(> :is([data-sim], .viz-wrap, div[class*="-sim"], section[class*="-sim"])) { overflow-x: visible; }
+}
 /* Flex and grid children may shrink, so a wide block inside them scrolls instead of widening the column. */
 .fl-root .lec-body :is(div,section){ min-width: 0; }
 /* Figures never wider than the column;
