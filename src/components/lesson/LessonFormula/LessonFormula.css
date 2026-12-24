@@ -1,0 +1,7 @@
+.teaching-formula { min-width: 0; max-width: 100%; margin: 20px 0; text-align: center; }
+.teaching-formula-math { overflow-x: auto; overflow-y: hidden; }
+.teaching-formula .katex { font-size: 1.2em; }
+.teaching-formula .katex-display { margin: 0; padding: 4px 0; }
+.teaching-formula > p { max-width: 60ch; margin: 4px auto 0; color: var(--app-muted); font-size: 0.9rem; }
+.teaching-formulas { display: flex; flex-wrap: wrap; justify-content: space-around; gap: 16px 32px; margin: 20px 0; }
+.teaching-formulas > .teaching-formula { margin: 0; }

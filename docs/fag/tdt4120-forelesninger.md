@@ -39,6 +39,7 @@ Forelesning 1 er referansen for struktur og utseende. Følg [den pedagogiske sta
    i `forelesning-14/lec14.tsx`). Temaene ligger i feltet `themes`. Hvert tema har `id`, `title` og en komponent `C`.
 2. Simuleringene ligger i samme mappe eller i `shared/`. Det som brukes flere steder, skal ligge i [fagbiblioteket](../standarder/fagbibliotek.md) når det bygges om.
 3. Eksamenskortene for forelesningen finnes i `src/subjects/tdt4120/exams/`. Søk etter `lecture: NN` i filen.
+   Sett `origin` på et kort når teksten er sammenlignet med eksamenssettet. Når alle kortene i en `ExamSection` har `origin`, vises de i den felles formen.
 4. Algoritmebanken kan vise simuleringer fra forelesningene. Importer dem fra mappen for forelesningen.
 5. Kjør `npm run dev` og åpne `/#/fag/tdt4120/forelesninger/fNN` for å kontrollere endringen.
 
@@ -48,7 +49,8 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
 
 - **Typer.** De felles hjelpekomponentene (`lectures/shared/felles-*` og `exams/felles-eksamen.tsx`) er typesjekket.
   Typene for steg, figurer og kodelinjer ligger i `felles-typer.ts`. Bruk dem i nye simuleringer.
-  Selve forelesningsfilene har fortsatt `// @ts-nocheck`. Fjern det fil for fil når en forelesning typesettes.
+  Selve forelesningsfilene har fortsatt `// @ts-nocheck`. Et tema som flyttes til de felles undervisningskomponentene, får sin egen
+  typesjekkede fil i mappen til forelesningen, slik `lec1-insertion-sort.tsx` og `lec10-dijkstra.tsx` har.
 - **Store filer.** `shared/felles-simuleringer-clrs.tsx` og flere forelesninger er over 1000 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.

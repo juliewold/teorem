@@ -10,7 +10,7 @@
 import type { CSSProperties } from "react";
 
 // Lys og mørk variant for hver variabel. Verdiene er kontrollert for kontrast mot hvit og mørk bakgrunn.
-const SHADES = {
+export const SHADES = {
   u:   { light: "#2563eb", dark: "#7fb0ff" },   // blå: noden vi behandler
   v:   { light: "#7c3aed", dark: "#c4b5fd" },   // fiolett: den andre noden i kanten
   s:   { light: "#475569", dark: "#cbd5e1" },   // skifer: startnoden

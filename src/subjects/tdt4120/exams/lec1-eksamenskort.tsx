@@ -39,7 +39,7 @@ export const EXAM_CARDS_PART_1 = [
     ]
   },
   {
-    id: "e25d-4", lecture: 1, theme: 4, year: 2025, term: "15. desember 2025", oppg: 4,
+    id: "e25d-4", origin: { kind: "adapted", detail: "En presisering til slutt i oppgaven er utelatt. Alternativene er algoritmer fra pensum." }, lecture: 1, theme: 4, year: 2025, term: "15. desember 2025", oppg: 4,
     title: "Eksempel: gjennomsnitt lik verste tilfelle", source: SRC_25D,
     text: ["Lurvik og Smartnes har en heftig diskusjon. Smartnes mener man kan ha en algoritme med ulik asymptotisk kjøretid i beste og verste tilfelle, der den gjennomsnittlige kjøretiden likevel er lik én av de to. Lurvik mener dette er umulig, siden gjennomsnittet y av x og z alltid vil ligge imellom dem, altså x < y < z.", "Bruk et eksempel fra pensum for å vise at Smartnes har rett. Forklar kort hvorfor det er mulig."],
     note: "Svaralternativene er laget for denne siden, ikke hentet fra eksamen. Spørsmålet ber om en algoritme fra pensum.",
@@ -47,7 +47,7 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "Insertion-Sort" }, { t: "Merge-Sort" }, { t: "Build-Max-Heap" }, { t: "Counting-Sort" }]
   },
   {
-    id: "e26a-2", lecture: 1, theme: 4, year: 2026, term: "3. august 2026", oppg: 2,
+    id: "e26a-2", origin: { kind: "original" }, lecture: 1, theme: 4, year: 2026, term: "3. august 2026", oppg: 2,
     title: "Kjøretiden til Insertion-Sort", source: SRC_26A,
     text: ["Hva er kjøretiden til Insertion-Sort?", "Oppgi både øvre og nedre grense, om mulig kombinert vha. Θ-notasjon."],
     note: "Oppgaveteksten er gjengitt fra løsningsforslaget.",
@@ -71,7 +71,7 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "$\\Theta(n)$" }, { t: "$\\Theta(n^2)$" }, { t: "$\\Theta(2^n)$" }, { t: "$\\Theta(n^n)$" }]
   },
   {
-    id: "e25a-5", lecture: 1, theme: 4, year: 2025, term: "5. august 2025", oppg: 5,
+    id: "e25a-5", origin: { kind: "original", detail: "Svaralternativene gjelder verste tilfelle." }, lecture: 1, theme: 4, year: 2025, term: "5. august 2025", oppg: 5,
     title: "Prosedyren Too-Tired-For-This", source: SRC_25A,
     text: ["Se prosedyren i algoritme 1. Hva er kjøretiden i beste og verste tilfelle? Hva kan prosedyren brukes til? Forklar."],
     code: ["Too-Tired-For-This(X, n, k)", "1  for i = 2 to n", "2    y = X[i]", "3    j = i − 1", "4    while j > 0 and X[j] > y and j ≥ i − k", "5      X[j + 1] = X[j]", "6      j = j − 1", "7    X[j + 1] = y", "8  if j > 0 and X[j] > y", "9    return false", "10 return true"],
@@ -87,13 +87,13 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "$\\mathcal{O}(n)$" }, { t: "$\\Theta(n)$" }, { t: "$\\Omega(n)$" }, { t: "$\\Theta(n^2)$" }]
   },
   {
-    id: "e24a-4", lecture: 1, theme: 4, year: 2024, term: "5. august 2024", oppg: 4,
+    id: "e24a-4", origin: { kind: "adapted", detail: "Eksamen spør om $O$, $\\Omega$ eller $\\Theta$, og ordlyden er litt annerledes." }, lecture: 1, theme: 4, year: 2024, term: "5. august 2024", oppg: 4,
     title: "Best-case og asymptotisk notasjon", source: SRC_24A,
     text: ["Hvis du skal beskrive best-case-kjøretiden til en algoritme, hvilken asymptotisk notasjon (av O, o eller Θ) er best å bruke, om mulig?"],
     options: [{ t: "O" }, { t: "o" }, { t: "Θ" }]
   },
   {
-    id: "e23d-1a", lecture: 1, theme: 4, year: 2023, term: "12. desember 2023", oppg: 1,
+    id: "e23d-1a", origin: { kind: "original" }, lecture: 1, theme: 4, year: 2023, term: "12. desember 2023", oppg: 1,
     title: "Insertion-Sort i beste tilfelle", source: SRC_23D,
     text: ["Hva er kjøretiden til Insertion-Sort i beste tilfelle?"],
     ownOptions: true,

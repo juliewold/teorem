@@ -1,0 +1,14 @@
+ol.teaching-calculation.teaching-calculation { max-width: none; margin: 14px 0 22px; padding: 0; list-style: none; }
+.teaching-calculation > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 4px 24px;
+  align-items: baseline;
+  padding: 5px 0;
+}
+.teaching-calculation > li:last-child { font-weight: var(--weight-semibold); }
+.teaching-calculation-reason { color: var(--app-muted); font-size: 0.9rem; font-weight: var(--weight-regular); }
+
+@media (max-width: 600px) {
+  .teaching-calculation > li { grid-template-columns: minmax(0, 1fr); padding: 7px 0; }
+}

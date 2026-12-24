@@ -8,7 +8,7 @@ export const DIJKSTRA_FACTS = {
     { case: "Binær haug", time: "$O((V+E)\\lg V)$", why: "Med nabolister og alle noder i køen: $V$ uttak og høyst $E$ reduksjoner i $O(\\lg V)$ hver. Hvis alle noder nås, forenkles grensen til $O(E\\lg V)$." },
     { case: "Fibonacci-haug", time: "$O(E+V\\lg V)$", why: "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ reduksjoner i amortisert $O(1)$." },
     { case: "Lineært valg", time: "$O(V^2)$", why: "Køen er en vanlig tabell: hvert av $V$ uttak søker gjennom den, og de $E$ kantene undersøkes én gang. $O(V^2+E)=O(V^2)$." },
-  ],
+  ] as const,
   variables: "$V$ = antall noder, $E$ = antall kanter",
   correctness: {
     claim: "Invarianten er at hver node $v$ i $S$ har $v.d = \\delta(s, v)$.",
