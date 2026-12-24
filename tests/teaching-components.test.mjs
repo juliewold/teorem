@@ -6,8 +6,11 @@ import { test } from "node:test";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = name => readFileSync(join(root, name), "utf8");
-const shared = ["LessonNote", "LessonTable", "LessonFormula", "LessonCalculation", "ExamTask"];
-const topics = ["src/subjects/tdt4120/lectures/forelesning-01/lec1-insertion-sort.tsx", "src/subjects/tdt4120/lectures/forelesning-10/lec10-dijkstra.tsx"];
+const shared = ["LessonNote", "LessonTable", "LessonFormula", "LessonCalculation", "LessonDefinition", "ExamTask"];
+const topics = [
+  "forelesning-01/lec1-temaer.tsx", "forelesning-01/lec1-insertion-sort.tsx", "forelesning-01/lec1-ov1-steg.tsx",
+  "forelesning-10/lec10.tsx", "forelesning-10/lec10-dijkstra.tsx",
+].map(name => `src/subjects/tdt4120/lectures/${name}`);
 
 test("the shared teaching components take their colours from tokens", () => {
   for (const name of shared) assert.doesNotMatch(read(`src/components/lesson/${name}/${name}.css`), /#[0-9a-f]{3,8}\b|!important/i, name);
@@ -34,12 +37,12 @@ test("a converted topic is type checked and uses no older box, table or fold", (
   }
 });
 
-test("every exam task in a converted topic has an origin that is checked against the paper", () => {
+test("every task in a converted topic has an origin", () => {
   const cards = readdirSync(join(root, "src/subjects/tdt4120/exams")).map(name => read(`src/subjects/tdt4120/exams/${name}`)).join("\n");
-  const ids = topics.flatMap(file => [...read(file).matchAll(/<ExamSection ids=\{\[([^\]]+)\]/g)].flatMap(match => match[1].match(/e\d\d[a-z]-\w+/g)));
-  assert.equal(ids.length, 11);
+  const ids = topics.flatMap(file => [...read(file).matchAll(/<ExamSection ids=\{\[([^\]]+)\]/g)].flatMap(match => match[1].match(/"[^"]+"/g)));
+  assert.equal(ids.length, 66);
   for (const id of ids) {
-    const origin = cards.match(new RegExp(`id: "${id}", origin: \\{ kind: "(original|adapted|own)"(, detail: ")?`));
+    const origin = cards.match(new RegExp(`id: ${id}, origin: \\{ kind: "(original|adapted|exercise|own)"(, detail: ")?`));
     assert.ok(origin, `${id} has no origin`);
     if (origin[1] === "adapted") assert.ok(origin[2], `${id} does not say what is changed`);
   }

@@ -6,10 +6,11 @@ import "./ExamTask.css";
 const ORIGIN = {
   original: "Original eksamensoppgave",
   adapted: "Bearbeidet eksamensoppgave",
+  exercise: "Øvingsoppgave, ikke eksamen",
   own: "Laget av Teorem",
 } as const;
 
-/** Where the task comes from. Set it only after the text has been compared with the exam paper. */
+/** Where the task comes from. Set «original» or «adapted» only after the text has been compared with the exam paper. */
 export type ExamOrigin = {
   kind: keyof typeof ORIGIN;
   /** What the student should know about the origin, for example what has been changed. */

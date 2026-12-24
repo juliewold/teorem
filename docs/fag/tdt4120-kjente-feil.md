@@ -11,12 +11,13 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 | Tema | Hva som er svakt | Laveste kontrast |
 |---|---|---|
 | `f1/2`, `f13/1` | Hvite tall i runde nummermerker | 1,4 |
-| `f1/5` | Vekstklassene i tabellen, og `n₀` i figuren | 2,0 |
+| `f1/5` | Valgt knapp i mengdefiguren, og `n₀` i figuren | 2,0 |
 | `f3/5`, `f3/8` | «Beste», «Gjennomsnittlig» og «Verste» i teksten | 2,4 |
 | `f5/1` til `f5/3` | Navnene på delene av et tre, og heap-eksemplene | 1,6 |
 | `f6/1`, `f6/2`, `f6/4`, `f6/5` | Lyse tall på hvite celler, og hvit tekst på oransje | 1,5 |
 | `f7/3` | Røde tall i figuren | 2,5 |
 | `f8/2`, `f8/3` | Nodenavn i teksten, «start» og `d=∞` i figuren | 2,4 |
+| `f10/1`, `f10/3`, `f10/4` | Negative kantvekter i figurene | 3,0 |
 | `f13/2`, `f13/3` | Tall på pastell, og «NP» og «co-NP» i figuren | 1,3 |
 | `f14/2`, `f14/6` | Fortegn og bildetekster under figurene | 2,2 |
 
@@ -24,13 +25,17 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 
 **Forslag til retting.** Bruk standarden for farger i undervisningen når forelesningen bygges om. Det lyse temaet skal være uendret.
 
-## Symbolfarger i forelesning 10
+## Variabelfarger i pseudokode i lyst tema
 
-Formlene i forelesning 10 bruker faste mellomtoner fra `src/subjects/tdt4120/lectures/forelesning-10/lec10-farger.tsx`. Kontrasten i
-mørkt tema er 2,8 til 4,5:1. I lyst tema er `d` (2,8:1), `w` (2,3:1) og `u` (3,7:1) også under kravet. Tema 5 er rettet med `pathText` i
-`bibliotek/korteste-vei/formler.ts`. Bruk den i de andre temaene. Da endres også det lyse temaet litt, så fargene må godkjennes.
+`colorPseudo` i `lectures/shared/felles-komponenter.tsx` gir `m`, `y`, `j` og `n` en kontrast på 2,8 til 4,3:1 i lyst tema. Det gjelder
+både kodeblokker og kode i tabeller, for eksempel i `f1/2`, `f1/4` og `f1/6`. Mørkt tema er i orden. Fargene brukes i alle
+forelesningene, så de rettes samlet.
+
+## Definisjonen av Θ
+
+Definisjonen i `f1/5` har ikke med `0 ≤` foran `c₁ g(n)`. De fire andre definisjonene har det, og det har CLRS 3.2 også.
 
 ## Eksamenskort som avviker fra eksamen
 
-`e24a-4` (F1, tema 4) spør om O, o eller Θ. Eksamen 5. august 2024, oppgave 4, spør om O, Ω eller Θ. Svaret er det samme. Kortet er
-merket som bearbeidet. Rettes det, må svaralternativene og løsningen i databasen endres samtidig.
+`e24a-4` (F1, tema 4) spør om O, o eller Θ. Eksamen 5. august 2024, oppgave 4, spør om O, Ω eller Θ. Det offisielle løsningsforslaget
+svarer Θ, så svaret er det samme. Kortet er merket som bearbeidet. Rettes det, må svaralternativene og løsningen i databasen endres samtidig.

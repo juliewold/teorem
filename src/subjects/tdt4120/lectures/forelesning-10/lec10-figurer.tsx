@@ -7,7 +7,7 @@ import { runDijkstra } from "../../bibliotek/algoritmer/dijkstra/kjoring";
 import { PATH_COLORS } from "../../bibliotek/korteste-vei/farger";
 import { GraphFigure, ShortestPathFigure } from "../../bibliotek/korteste-vei/GrafFigur";
 import { markedText, showNumber } from "../../bibliotek/korteste-vei/tekst";
-import { rtc } from "./lec10-farger";
+import { pathText } from "../../bibliotek/korteste-vei/formler";
 import { EX_V, EX_POS, EX_E, EX_W, EX_ADJ } from "../forelesning-09/lec9-felles";
 import { traceBF, GRAPH_NEG, BF_ORDER_NEG } from "./lec10-algoritmer";
 import { rt } from "../shared/felles-komponenter";
@@ -37,7 +37,7 @@ export function RaskesteVeiFig() {
   return (
     <Box title="Raskeste vei fra s til t. Den tykke veien har lavest total vekt, 2 + 1 + 5 = 8.">
       <GraphFigure nodes={nodes} edges={edges} W={340} H={270} showD={false} showPi={false} />
-      <div className="small" style={{ textAlign: "center", marginTop: 4 }}>{rtc("s → a → t: 4 + 5 = 9 · s → b → a → t: 2 + 1 + 5 = 8")}</div>
+      <div className="small" style={{ textAlign: "center", marginTop: 4 }}>{pathText("s → a → t: 4 + 5 = 9 · s → b → a → t: 2 + 1 + 5 = 8")}</div>
     </Box>
   );
 }
@@ -56,11 +56,11 @@ export function NegSyklerFig() {
     <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
       <Box title="Nåbar: s → a → b → a gir en sykel med vekt 3 − 4 = −1" maxW={300}>
         <GraphFigure nodes={nodesA} edges={edgesA} W={300} H={230} showD={false} showPi={false} />
-        <div className="small" style={{ textAlign: "center" }}>{rtc("Korteste vei til a og b er −∞. Bellman-Ford svarer FALSE.")}</div>
+        <div className="small" style={{ textAlign: "center" }}>{pathText("Korteste vei til a og b er −∞. Bellman-Ford svarer FALSE.")}</div>
       </Box>
       <Box title="Ikke nåbar: sykelen c ↔ d kan ikke nås fra s" maxW={300}>
         <GraphFigure nodes={nodesB} edges={edgesB} W={300} H={230} showD={false} showPi={false} />
-        <div className="small" style={{ textAlign: "center" }}>{rtc("Sykelen skaper ingen problemer. Bellman-Ford svarer TRUE.")}</div>
+        <div className="small" style={{ textAlign: "center" }}>{pathText("Sykelen skaper ingen problemer. Bellman-Ford svarer TRUE.")}</div>
       </Box>
     </div>
   );
@@ -125,32 +125,6 @@ export function BfRundeFig() {
           </g>
         ))}
       </svg>
-    </Box>
-  );
-}
-
-// ---------- 6. Prim og Dijkstra: key og d er ulike ting ----------
-// Graf A–E etter at A og B er ferdige. Prim: key er den letteste kanten inn til treet. Dijkstra: d er hele veien fra A.
-export function PrimDijkstraFig() {
-  const ids = ["C", "D", "E"];
-  const rows = [
-    { label: "key (Prim)", col: PATH_COLORS.key, vals: { C: 3, D: 5, E: "∞" } },
-    { label: "d (Dijkstra)", col: PATH_COLORS.d, vals: { C: 5, D: 7, E: "∞" } }
-  ];
-  const cell = { border: "2px solid", borderRadius: 8, minHeight: 30, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 15, background: "var(--surface)", fontVariantNumeric: "tabular-nums" };
-  return (
-    <Box title="Etter at A og B er ferdige (A er startnoden)." maxW={380}>
-      <div style={{ display: "grid", gridTemplateColumns: "auto repeat(3, minmax(44px, 1fr))", gap: 6, alignItems: "center", maxWidth: 380 }}>
-        <span />
-        {ids.map(v => <span key={"h" + v} style={{ textAlign: "center", fontWeight: 600, fontSize: 14, borderRadius: 999, background: "var(--line)", padding: "2px 6px" }}>{v}</span>)}
-        {rows.map(r => (
-          <React.Fragment key={r.label}>
-            <span style={{ fontWeight: 600, fontSize: 14, color: r.col, paddingRight: 4 }}>{r.label}</span>
-            {ids.map(v => <span key={r.label + v} style={{ ...cell, borderColor: r.col, color: r.col }}>{r.vals[v]}</span>)}
-          </React.Fragment>
-        ))}
-      </div>
-      <div className="small" style={{ marginTop: 6 }}>{rtc("key(C) = 3 er den letteste kanten fra treet til C (B–C). d(C) = 5 er hele veien A → B → C.")}</div>
     </Box>
   );
 }
@@ -259,7 +233,7 @@ export function TopoFig() {
             : <line key={"f" + k} x1={xs[i] + 19} y1={40} x2={xs[j] - 19} y2={40} style={{ stroke: "var(--muted)" }} strokeWidth="2" markerEnd="url(#topo10)" />
         ))}
         {xs.map((x, i) => node(x, 40, names[i]))}
-        <text x="155" y="80" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--fg)" }}>{rtc("topologisk rekkefølge: a, s, b, c, d")}</text>
+        <text x="155" y="80" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--fg)" }}>{pathText("topologisk rekkefølge: a, s, b, c, d")}</text>
         <line x1={xs[4]} y1={120} x2={xs[1]} y2={120} style={{ stroke: "#dc2626" }} strokeWidth="2.5" strokeDasharray="6 4" markerEnd="url(#topo10r)" />
         <text x="155" y="140" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "#dc2626" }}>{"bakoverpil: sykel"}</text>
       </svg>
@@ -308,7 +282,7 @@ export function BensinFig() {
   return (
     <Box title="Bensinpriser: prisen i en stasjon pluss transportkostnaden. Billigst til Dinoco er via Octan: 30 + 10 = 40." maxW={380}>
       <GraphFigure nodes={nodes} edges={edges} W={340} H={270} showD />
-      <div className="small" style={{ textAlign: "center", marginTop: 4 }}>{rtc("Den stiplete veien er dyrere. Hver ny bedre pris er en RELAX.")}</div>
+      <div className="small" style={{ textAlign: "center", marginTop: 4 }}>{pathText("Den stiplete veien er dyrere. Hver ny bedre pris er en RELAX.")}</div>
     </Box>
   );
 }

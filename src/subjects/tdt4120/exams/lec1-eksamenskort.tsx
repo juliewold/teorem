@@ -13,7 +13,7 @@ export const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", losn: "2018.des.t
 
 export const EXAM_CARDS_PART_1 = [
   {
-    id: "e23a-1", lecture: 1, theme: 2, year: 2023, term: "10. august 2023", oppg: 1,
+    id: "e23a-1", origin: { kind: "original" }, lecture: 1, theme: 2, year: 2023, term: "10. august 2023", oppg: 1,
     title: "Kjøretiden til Fung-Sort", source: SRC_23A,
     text: ["Algoritme 1 sorterer tabellen A[1: n]. Hva er kjøretiden, som funksjon av n?", "Oppgi svaret i asymptotisk notasjon."],
     code: ["Fung-Sort(A, n)", "1  for i = 1 to n", "2    for j = 1 to n", "3      if A[i] < A[j]", "4        swap A[i] and A[j]"],
@@ -21,17 +21,16 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "$\\Theta(n)$" }, { t: "$\\Theta(n \\lg n)$" }, { t: "$\\Theta(n^2)$" }, { t: "$\\Theta(2^n)$" }]
   },
   {
-    id: "e23a-9", lecture: 1, theme: 5, year: 2023, term: "10. august 2023", oppg: 9,
+    id: "e23a-9", origin: { kind: "original" }, lecture: 1, theme: 5, year: 2023, term: "10. august 2023", oppg: 9,
     title: "Brute force-passord", source: SRC_23A,
     text: ["Du skal finne et passord som består av n tegn fra et alfabet av størrelse k. Du prøver ett og ett passord (brute force). Hvor mange passord må du prøve før du finner det rette? Oppgi svaret i asymptotisk notasjon.", "Du kan anta at du kjenner både n og k."],
     ownOptions: true,
     options: [{ t: "$\\mathcal{O}(n \\cdot  k)$" }, { t: "$\\mathcal{O}(n^2)$" }, { t: "$\\mathcal{O}(k^n)$" }, { t: "$\\mathcal{O}(\\lg n)$" }]
   },
   {
-    id: "e25d-2", lecture: 1, theme: 5, year: 2025, term: "15. desember 2025", oppg: 2,
+    id: "e25d-2", origin: { kind: "original", detail: "Svaralternativene er de tre beskrivelsene i oppgaven." }, lecture: 1, theme: 5, year: 2025, term: "15. desember 2025", oppg: 2,
     title: "Lurvik velger O, Ω eller Θ", source: SRC_25D,
     text: ["Din venn Lurvik har klart å vise at to av følgende beskrivelser av kjøretiden til en algoritme er korrekte, men han husker ikke hvilke to:", "1. T(n) = O(n³)   2. T(n) = Ω(n³)   3. T(n) = Θ(n³)", "Sjefen hans har bedt ham velge ut én av beskrivelsene, og nå har Lurvik bedt deg om hjelp. Hvilken av de tre velger du (nummer 1, 2 eller 3)? Forklar kort hvorfor dette er et godt valg."],
-    note: "Svaralternativene er de originale fra oppgaven.",
     options: [
       { t: "Nummer 1: T(n) = $\\mathcal{O}(n^3)$" },
       { t: "Nummer 2: T(n) = $\\Omega(n^3)$" },
@@ -55,7 +54,7 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "$\\Theta(n^2)$" }, { t: "$\\mathcal{O}(n^2)$ og $\\Omega(n)$" }, { t: "$\\Omega(n^2)$ og $\\mathcal{O}(n)$" }, { t: "$\\Theta(n)$" }]
   },
   {
-    id: "e25d-12", lecture: 1, theme: 2, year: 2025, term: "15. desember 2025", oppg: 12,
+    id: "e25d-12", origin: { kind: "original" }, lecture: 1, theme: 2, year: 2025, term: "15. desember 2025", oppg: 12,
     title: "Tre nøstede løkker", source: SRC_25D,
     text: ["Hvor mye øker m om du utfører følgende prosedyre?", "Oppgi svaret i Θ-notasjon, som funksjon av n. Forklar kort."],
     code: ["1  for i = 1 to n", "2    m = m + 1", "3    for j = 1 to n", "4      m = m + 1", "5      for k = 1 to n", "6        m = m + 1"],
@@ -63,7 +62,7 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "$\\Theta(n)$" }, { t: "$\\Theta(n^2)$" }, { t: "$\\Theta(n^3)$" }, { t: "$\\Theta(n⁴)$" }]
   },
   {
-    id: "e25d-13", lecture: 1, theme: 2, year: 2025, term: "15. desember 2025", oppg: 13,
+    id: "e25d-13", origin: { kind: "original" }, lecture: 1, theme: 2, year: 2025, term: "15. desember 2025", oppg: 13,
     title: "Løkke der k dobles", source: SRC_25D,
     text: ["Hvor mye øker m om du utfører følgende prosedyre?", "Oppgi svaret i Θ-notasjon, som funksjon av n. Forklar kort."],
     code: ["1  k = 1", "2  for i = 1 to n", "3    m = m + k", "4    k = k + k"],
@@ -80,7 +79,7 @@ export const EXAM_CARDS_PART_1 = [
     note: "Svaralternativene er laget for denne siden, ikke hentet fra eksamen. Spørsmålet her er verste tilfelle."
   },
   {
-    id: "e24d-9", lecture: 1, theme: 2, year: 2024, term: "9. desember 2024", oppg: 9,
+    id: "e24d-9", origin: { kind: "original" }, lecture: 1, theme: 2, year: 2024, term: "9. desember 2024", oppg: 9,
     title: "To løkker med Ω og O", source: SRC_24D,
     text: ["Hva er kjøretiden til følgende prosedyre, som funksjon av n?", "1 for i = 1 to Ω(n)", "2   for j = 1 to O(n)", "3     print \"Hello, world!\"", "De asymptotiske operatorene representerer her ukjente men reelle funksjoner, på samme måte som når de f.eks. brukes i aritmetiske uttrykk."],
     ownOptions: true,
@@ -100,21 +99,21 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "$\\Theta(n)$" }, { t: "$\\Theta(n^2)$" }, { t: "$\\Theta(\\lg n)$" }, { t: "$\\Theta(n \\lg n)$" }]
   },
   {
-    id: "e22d-5", lecture: 1, theme: 2, year: 2022, term: "19. desember 2022", oppg: 5,
+    id: "e22d-5", origin: { kind: "original" }, lecture: 1, theme: 2, year: 2022, term: "19. desember 2022", oppg: 5,
     title: "Nedre og øvre grense for et sammensatt uttrykk", source: SRC_22D,
     text: ["Gi nedre og øvre asymptotiske grenser for uttrykket n + Θ(n²) + O(n³)."],
     ownOptions: true,
     options: [{ t: "$\\Omega(n)$ og $\\mathcal{O}(n)$" }, { t: "$\\Omega(n^2)$ og $\\mathcal{O}(n^2)$" }, { t: "$\\Omega(n^2)$ og $\\mathcal{O}(n^3)$" }, { t: "$\\Omega(n^3)$ og $\\mathcal{O}(n^3)$" }]
   },
   {
-    id: "e22d-6", lecture: 1, theme: 2, year: 2022, term: "19. desember 2022", oppg: 6,
+    id: "e22d-6", origin: { kind: "original" }, lecture: 1, theme: 2, year: 2022, term: "19. desember 2022", oppg: 6,
     title: "Forenkle Ω-uttrykket", source: SRC_22D,
     text: ["Forenkle uttrykket Ω(n + Θ(n²) + O(n³))."],
     ownOptions: true,
     options: [{ t: "$\\mathcal{O}(n^2)$" }, { t: "$\\Omega(n^2)$" }, { t: "$\\Omega(n^3)$" }, { t: "$\\Theta(n^2)$" }]
   },
   {
-    id: "e26a-5", lecture: 1, theme: 5, year: 2026, term: "3. august 2026", oppg: 5,
+    id: "e26a-5", origin: { kind: "original" }, lecture: 1, theme: 5, year: 2026, term: "3. august 2026", oppg: 5,
     title: "Er 2ⁿ⁺¹ = O(2ⁿ)?", source: SRC_26A,
     text: ["Stemmer følgende påstand?", "2ⁿ⁺¹ = O(2ⁿ)", "Forklar kort."],
     note: "Oppgaven er skrevet som 2ⁿ⁺¹, og løsningsforslaget bruker 2ⁿ⁺¹ = 2 · 2ⁿ.",
@@ -122,7 +121,7 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "Ja" }, { t: "Nei" }]
   },
   {
-    id: "e26a-6", lecture: 1, theme: 5, year: 2026, term: "3. august 2026", oppg: 6,
+    id: "e26a-6", origin: { kind: "original" }, lecture: 1, theme: 5, year: 2026, term: "3. august 2026", oppg: 6,
     title: "Er 4ⁿ = O(2ⁿ)?", source: SRC_26A,
     text: ["Stemmer følgende påstand?", "4ⁿ = O(2ⁿ)", "Forklar kort."],
     ownOptions: true,
