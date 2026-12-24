@@ -41,7 +41,7 @@ function MoveArrow({ from, to, width }: { from: number; to: number; width: numbe
 
 /** The array on one row. Values are squares and positions are pills. A value keeps its element between steps, so it slides. */
 export function InsertionSortFigure({ step }: { step: InsertionSortStep }) {
-  const { cells, key, i, j, sorted, move } = step;
+  const { cells, ids, key, i, j, sorted, move } = step;
   const width = left(cells.length) + CELL + 16;
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -66,7 +66,7 @@ export function InsertionSortFigure({ step }: { step: InsertionSortStep }) {
         {j !== null && j > 0 && <Pointer name="j" position={j} />}
         {cells.map((value, index) => value === null
           ? <ValueBox key="hole" role={i === index + 1 ? "i" : "muted"} dashed={i !== index + 1} size={CELL} style={inRow(left(index + 1))} aria-label="tomt hull" />
-          : <ValueBox key={`value-${value}`} role={roleAt(step, index + 1)} size={CELL} style={inRow(left(index + 1))}>{value}</ValueBox>)}
+          : <ValueBox key={`element-${ids[index]}`} role={roleAt(step, index + 1)} size={CELL} style={inRow(left(index + 1))}>{value}</ValueBox>)}
         {move && <MoveArrow {...move} width={width} />}
         {cells.map((_, index) => <div key={index} className="insertion-sort-index" style={{ top: ROW_TOP + CELL + 10, left: left(index + 1), width: CELL }}>{index + 1}</div>)}
       </div>

@@ -7,6 +7,8 @@ export type InsertionSortStep = {
   line: string | null;
   /** The array as it is drawn. The hole that key leaves behind is null. */
   cells: (number | null)[];
+  /** Which element each cell holds, by its position in the input. Equal values stay apart, so each one can be followed. */
+  ids: (number | null)[];
   key: number | null;
   i: number | null;
   j: number | null;
@@ -32,11 +34,12 @@ export const INSERTION_SORT_EXAMPLE = [3, 1, 4, 2];
 export function runInsertionSort(values: readonly number[]): InsertionSortStep[] {
   const n = values.length;
   const cells: (number | null)[] = [...values];
+  const ids: (number | null)[] = values.map((_, index) => index);
   const steps: InsertionSortStep[] = [];
   const state = { key: null as number | null, i: null as number | null, j: null as number | null, sorted: 1,
     move: null as InsertionSortStep["move"], comparisons: 0, whileTests: 0, moves: 0 };
   const record = (action: InsertionSortAction, line: string | null, extra?: Partial<InsertionSortStep>) =>
-    steps.push({ action, line, active: null, inserted: null, isTrue: null, ...state, cells: [...cells], ...extra });
+    steps.push({ action, line, active: null, inserted: null, isTrue: null, ...state, cells: [...cells], ids: [...ids], ...extra });
 
   record("start", null);
   for (let i = 2; i <= n; i++) {
@@ -44,7 +47,8 @@ export function runInsertionSort(values: readonly number[]): InsertionSortStep[]
     record("next-i", "1");
 
     const key = cells[i - 1] as number;
-    cells[i - 1] = null;
+    const keyId = ids[i - 1];
+    cells[i - 1] = ids[i - 1] = null;
     Object.assign(state, { key, move: null });
     record("lift-key", "2");
 
@@ -60,7 +64,8 @@ export function runInsertionSort(values: readonly number[]): InsertionSortStep[]
       if (!isTrue) break;
 
       cells[j] = cells[j - 1];
-      cells[j - 1] = null;
+      ids[j] = ids[j - 1];
+      cells[j - 1] = ids[j - 1] = null;
       state.moves++;
       state.move = { from: j, to: j + 1 };
       record("shift", "5", { active: j + 1 });
@@ -70,6 +75,7 @@ export function runInsertionSort(values: readonly number[]): InsertionSortStep[]
     }
 
     cells[j] = key;
+    ids[j] = keyId;
     Object.assign(state, { key: null, sorted: i, move: null });
     record("insert-key", "7", { inserted: j + 1 });
   }
