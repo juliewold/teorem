@@ -300,7 +300,7 @@ export function N13BevisFig() {
         <text x="180" y="300" textAnchor="middle" style={{ fill: "var(--blue)", fontSize: 12, fontWeight: 600 }}>Steg 1: B er i NP.</text>
         <text x="180" y="318" textAnchor="middle" style={{ fill: "var(--amber)", fontSize: 12, fontWeight: 600 }}>Steg 2–4: B er NP-hard.</text>
       </svg>
-      <figcaption className="small muted">{rt("Rekkefølgen er viktig. Steg 2 og 3 viser at $B$ er NP-hard. Steg 1 viser at $B$ er i NP.")}</figcaption>
+      <figcaption className="small muted">{rt("Steg 1 viser at $B$ er i NP. Steg 2 til 4 viser at $B$ er NP-hard. Begge deler må med for at $B$ skal være NP-komplett.")}</figcaption>
     </figure>
   );
 }

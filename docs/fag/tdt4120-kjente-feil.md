@@ -4,16 +4,6 @@ Feil som er funnet, men ikke rettet. Fjern feilen herfra i samme PR som retter d
 Kravet til vanlig tekst er 4,5:1 i begge temaer. Standarden for farger i undervisningen står i
 [design-tokens.md](../standarder/design-tokens.md).
 
-## Forelesning 13 og 14 om NP-kompletthet
-
-- `f13/1`: Teksten sier $k = |V| - 1$ i reduksjonen fra HAM-CYCLE til LONG-PATH. Det stemmer bare når $V$ er nodene i den nye grafen.
-  Med nodene i den opprinnelige grafen er $k = |V|$, slik `f14/6` sier.
-- `f13/3`: Bildeteksten sier at steg 2 og 3 viser at $B$ er NP-hard. Figuren over sier steg 2 til 4, og det er riktig.
-- `f14/6`: Fordypningen sier at konstruksjonen fra VERTEX-COVER er lineær i størrelsen på $G$. Selektorene har kanter til alle nodelistene,
-  så antall kanter er $16|E| + (2k - 1)|V|$. Det er polynomisk, men ikke lineært (CLRS 34.5.3).
-- `f14/6`: Simuleringen sier at sykelen starter i selektor 1 og slutter i selektor 2. En sykel går gjennom begge selektorene og tilbake.
-- Reduksjonskartet i `f14` sier at LONG-PATH ikke er vist NP-komplett i forelesningene. `f13/3` og `f14/6` viser at den er det.
-
 ## Eksamenskortet om restkapasitet fra desember 2025
 
 I `e25d-8` er uttrykkene i de to første tilfellene skjult i eksamenssettet, og det er dem oppgaven spør etter. Kortet viser
