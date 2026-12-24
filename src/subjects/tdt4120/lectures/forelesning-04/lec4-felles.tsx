@@ -4,12 +4,12 @@
 // Høyre: knapper, mørkt Mac-kodevindu med original pseudokode, variabelpanel, gul forklaringsboks og tellere.
 // Variabelfargene er faste i hele forelesningen (V4), og de brukes i figur, variabelpanel, utregninger og forklaring.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
-import { MacKode } from "../forelesning-01/lec1-mac-kode";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 import { mixWhite } from "../shared/felles-farger";
 
@@ -258,7 +258,7 @@ export function Sim4({ steps, code, title, renderFigure, figW = 700, figH = 360,
           {showCode && !noCode && (
             <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
               <div style={{ marginTop: 6 }}>
-                <MacKode lines={code} active={a} next={s.nxt} title={title} maxH={codeMaxH} varColors={varColors} winVars={winVars} codeFont="clamp(11px, 3vw, 15px)" />
+                <PseudocodeWindow lines={code} active={a} next={s.nxt} title={title} maxHeight={codeMaxH} colors={varColors} colorVars={winVars} fontSize="clamp(11px, 3vw, 15px)" />
               </div>
             )} />
           )}

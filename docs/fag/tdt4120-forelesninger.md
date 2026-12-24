@@ -11,7 +11,7 @@ og ingen Babel-kompilering i nettleseren.
 | Sti | Innhold |
 |---|---|
 | `forelesning-01/` … `forelesning-14/` | Temaer, forklaringer, pseudokode og simuleringer for én forelesning. |
-| `shared/felles-tallboks.tsx` | Felles tallbokser (`ValueBox`, `IndexLabel`, `TB_ROLE`) for alle forelesninger. |
+| `../bibliotek/` | [Fagbiblioteket](../standarder/fagbibliotek.md): algoritmer og tegninger som brukes flere steder. Insertion-Sort ligger her. |
 | `forelesning-02a/`, `forelesning-02b/` | Forelesning 2a og 2b. Begge har støttestoff, se `lec2a.tsx` og `lec2b.tsx`. |
 | `shared/` | Felles komponenter og simulatorer. Brukes av flere forelesninger. |
 | `../exams/` | Eksamenskort (`EXAM_CARDS_PART_*`). Kortene er delt etter kildefil, ikke etter forelesning. Feltet `lecture` sier hvilken forelesning kortet hører til. |
@@ -37,7 +37,7 @@ Forelesning 1 er referansen for struktur og utseende. Følg [den pedagogiske sta
 
 1. Åpne `forelesning-NN/` for forelesningen. Forelesningen er objektet `LECTURE<NN>` (for eksempel `LECTURE14`
    i `forelesning-14/lec14.tsx`). Temaene ligger i feltet `themes`. Hvert tema har `id`, `title` og en komponent `C`.
-2. Simuleringene ligger i samme mappe eller i `shared/`. Gjenbrukte simuleringer skal ligge i `shared/`.
+2. Simuleringene ligger i samme mappe eller i `shared/`. Det som brukes flere steder, skal ligge i [fagbiblioteket](../standarder/fagbibliotek.md) når det bygges om.
 3. Eksamenskortene for forelesningen finnes i `src/subjects/tdt4120/exams/`. Søk etter `lecture: NN` i filen.
 4. Algoritmebanken kan vise simuleringer fra forelesningene. Importer dem fra mappen for forelesningen.
 5. Kjør `npm run dev` og åpne `/#/fag/tdt4120/forelesninger/fNN` for å kontrollere endringen.

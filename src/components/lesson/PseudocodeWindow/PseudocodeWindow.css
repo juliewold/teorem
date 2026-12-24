@@ -1,0 +1,26 @@
+/* Pseudocode in lectures. Dark in both themes, so the variable colours get light values inside the window. */
+.pseudocode-window {
+  --blue: var(--pseudocode-blue); --orange: var(--pseudocode-orange); --purple: var(--pseudocode-purple); --teal: var(--pseudocode-teal); --amber: var(--pseudocode-amber);
+  --pink: var(--pseudocode-pink); --green: var(--pseudocode-green); --red: var(--pseudocode-red); --fg: var(--pseudocode-text); --muted: var(--pseudocode-muted);
+  overflow: hidden; border: 1px solid var(--pseudocode-border); border-radius: 14px; background: var(--pseudocode-surface); color: var(--pseudocode-text);
+}
+.pseudocode-window-bar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--pseudocode-bar-border); background: var(--pseudocode-bar); }
+.pseudocode-window-dots { display: flex; gap: 8px; }
+.pseudocode-window-dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--pseudocode-dot-close); }
+.pseudocode-window-dots i:nth-child(2) { background: var(--pseudocode-dot-minimise); }
+.pseudocode-window-dots i:nth-child(3) { background: var(--pseudocode-dot-zoom); }
+/* The same space on the right as the dots take on the left, so the title is centred. */
+.pseudocode-window-title { flex: 1; margin-right: 44px; color: var(--pseudocode-title); font-size: 13px; font-weight: var(--weight-semibold); text-align: center; }
+.pseudocode-window-lines { position: relative; padding: 6px 0; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; line-height: 1.6; }
+.pseudocode-window-heading { padding: 3px 12px 5px; line-height: 1.7; color: var(--pseudocode-muted); font-weight: var(--weight-semibold); }
+.pseudocode-window-line { display: grid; grid-template-columns: 34px minmax(0, 1fr); border-left: 4px solid transparent; }
+.pseudocode-window-line.is-true { border-color: var(--pseudocode-true-edge); background: var(--pseudocode-true-surface); }
+.pseudocode-window-line.is-false { border-color: var(--pseudocode-false-edge); background: var(--pseudocode-false-surface); }
+.pseudocode-window-line.is-active { border-color: var(--pseudocode-active-edge); background: var(--pseudocode-active-surface); font-weight: var(--weight-semibold); }
+.pseudocode-window-number { padding-right: 12px; color: var(--pseudocode-muted); text-align: right; user-select: none; }
+.is-active > .pseudocode-window-number { color: var(--pseudocode-text); }
+/* The negative indent keeps the first row in place, so only the rows after a wrap move in. */
+.pseudocode-window-text { padding: 0 4px 0 var(--wrap-indent); text-indent: calc(-1 * var(--wrap-indent)); white-space: pre-wrap; overflow-wrap: anywhere; }
+.pseudocode-window-text * { text-indent: 0; }
+.pseudocode-window-jump { grid-column: 1 / -1; padding-left: 46px; color: var(--pseudocode-true-text); font-size: 13px; }
+.pseudocode-window-jump.is-false { color: var(--pseudocode-false-text); }

@@ -1,8 +1,9 @@
 import type { ComponentType } from "react";
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
 import { ALG_BANK, pseudoOf, simOf } from "../lectures/algoritmebank/algoritmebanken";
-import { InsertionCode, SimInsertion } from "../lectures/forelesning-01/lec1-insertion-sim";
-import { MacKode } from "../lectures/forelesning-01/lec1-mac-kode";
+import { InsertionSortCode } from "../bibliotek/algoritmer/insertion-sort/Kodevindu";
+import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
+import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { IS_SORTED_LINES, SORTS_LINES } from "../lectures/forelesning-02b/lec2b";
 import { SimBinary } from "../lectures/forelesning-03/lec3-bsok";
 import { SimMergeNew } from "../lectures/forelesning-03/lec3-msort";
@@ -17,7 +18,7 @@ import { SimHeapsort, SimMaxHeapify } from "../lectures/forelesning-05/lec5-simu
 import { SimRodMemo, SimRodRecursion } from "../lectures/forelesning-06/lec6-rod";
 import { SimDisjoint } from "../lectures/forelesning-09/lec9-sim";
 import { N13VerifySim, N13_VERIFY_LONG } from "../lectures/forelesning-13/lec13";
-import { SimulationPresentation } from "../lectures/shared/simulationPresentation";
+import { SimulationPresentation } from "../../../components/lesson/StepPlayer/simulationPresentation";
 
 type Line = { t: string; n?: string | number; ln?: number; hdr?: boolean };
 type Aids = Omit<FlashcardLearningAids, "explanation"> & { analysisLabel?: string };
@@ -28,8 +29,7 @@ const bank = ALG_BANK.flatMap<{ n: string }>(({ items }) => items);
 
 function codeWindow(lines: readonly Line[], title = lines[0].t) {
   return function RuntimeCode({ active }: { active: string[] }) {
-    return <MacKode lines={lines} active={active} next={[]} title={title} maxH={340}
-      varColors={undefined} winVars={undefined} codeFont={13} lineH={1.5} />;
+    return <PseudocodeWindow lines={lines} active={active} title={title} maxHeight={340} fontSize={13} lineHeight={1.5} />;
   };
 }
 
@@ -91,8 +91,8 @@ function fromBank(slugs: string, name: string, options: {
   });
 }
 
-function insertion(order?: "ascending" | "descending"): Simulation {
-  return embedded(({ showCode }) => <SimInsertion order={order} showCode={showCode} showExplanation={false} />);
+function insertion(values?: readonly number[]): Simulation {
+  return simulation(() => <InsertionSortSimulation values={values} />);
 }
 
 function quick(example: Parameters<typeof SimQuickExample>[0]["example"]): Simulation {
@@ -100,9 +100,9 @@ function quick(example: Parameters<typeof SimQuickExample>[0]["example"]): Simul
 }
 
 // 1 · Analysere algoritmer
-set("insertion-best", { Pseudocode: InsertionCode, Simulation: insertion("ascending"), analysisLines: ["1", "4"] });
-set("insertion-average", { Pseudocode: InsertionCode, Simulation: insertion(), analysisLines: ["4", "5", "6"] });
-set("insertion-worst", { Pseudocode: InsertionCode, Simulation: insertion("descending"), analysisLines: ["4", "5", "6"] });
+set("insertion-best", { Pseudocode: InsertionSortCode, Simulation: insertion([1, 2, 3, 4]), analysisLines: ["1", "4"] });
+set("insertion-average", { Pseudocode: InsertionSortCode, Simulation: insertion(), analysisLines: ["4", "5", "6"] });
+set("insertion-worst", { Pseudocode: InsertionSortCode, Simulation: insertion([4, 3, 2, 1]), analysisLines: ["4", "5", "6"] });
 
 // 2a og 2b · Datastrukturer og reduksjoner
 const stack = "Stakk: PUSH og POP";

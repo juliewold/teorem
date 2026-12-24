@@ -3,14 +3,14 @@
 // Én horisontal rad med tallboksene. Søkeområdet [p..r] er tydelig, og elementene utenfor dimmes.
 // Farger: p brun, q turkis, r grønn, v indigo, A[q] turkis (samme i figur, pseudokode, variabelpanel og gul boks).
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
-import { MacKode } from "../forelesning-01/lec1-mac-kode";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { VAR3 } from "./lec3-layout";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // Farger for variablene. I kodevinduet brukes lysere varianter, siden vinduet alltid er mørkt.
@@ -273,7 +273,7 @@ export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
           {showCode && (
             <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
               <div style={{ marginTop: 8 }}>
-                <MacKode lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxH={300} varColors={BS_VARC} winVars={BS_WIN} codeFont="clamp(11px, 3.1vw, 15px)" />
+                <PseudocodeWindow lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxHeight={300} colors={BS_VARC} colorVars={BS_WIN} fontSize="clamp(11px, 3.1vw, 15px)" />
               </div>
             )} />
           )}

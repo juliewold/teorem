@@ -10,9 +10,9 @@
 import * as React from "react";
 import { PART_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
-import { MacKode } from "../forelesning-01/lec1-mac-kode";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 const A0 = [5, 2, 4, 3];
@@ -506,7 +506,7 @@ const QS_MAC_COL = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(
 const QS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-n": "#f9a8d4", "--v-A": "#5ee0d2" };
 
 function QuickCode({ code, title, active = [] }) {
-  return <MacKode lines={code} active={active} next={[]} title={title} maxH={440} varColors={QS_MAC_COL} winVars={QS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />;
+  return <PseudocodeWindow lines={code} active={active} title={title} maxHeight={440} colors={QS_MAC_COL} colorVars={QS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.4} />;
 }
 
 export function PartitionCode({ active = [] }: { active?: string[] }) {

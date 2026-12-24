@@ -3,14 +3,14 @@
 // figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
 // Under 820 px skjermbredde legges delene under hverandre.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
-import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { medNotasjon } from "../../../../components/lesson/notation";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel11, YellowBox11, VCODE11, WIN11, VCOL11, EDGE11, CELL11, fmt, rtc11 } from "./lec11-farger";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Nodeplasseringer (stabile i hele forelesningen) ----------
@@ -114,8 +114,7 @@ export function SimIntro11({ problem, input, resultat }) {
   );
 }
 
-// Kodevindu for forelesning 11. Samme utseende som Mac5, men variabler i koden får variabelfarge (også med indeks,
-// som d_ij og π_ij). Den gule linjen er den aktive linjen.
+// Variablene i kodevinduet får variabelfarge (også med indeks, som d_ij og π_ij).
 const CODE_KEYWORDS = new Set(["if", "else", "elseif", "for", "to", "return", "print", "initialize", "then", "or", "and"]);
 export function colorCode11(text, map) {
   const farge = (navn) => (map[navn] ? { color: map[navn], fontWeight: 600 } : undefined);
@@ -127,34 +126,6 @@ export function colorCode11(text, map) {
   ), farge);
 }
 const CODE_MAP = { i: "var(--c11-i)", j: "var(--c11-j)", k: "var(--c11-k)", d: "var(--c11-d)", w: "var(--c11-w)", π: "var(--c11-pi)", t: "var(--c11-t)" };
-const dot = (color) => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });
-export function Mac11({ lines, active: activeIn = [], title = "Pseudokode", codeFont = 15 }) {
-  const active = activeIn.map(String);
-  return (
-    <div style={{ ...WIN_VARS, ...WIN11, borderRadius: 14, overflow: "hidden", background: "#1b1f2c", border: "1px solid #2c3245", color: "#e2e8f0" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#2a3044", borderBottom: "1px solid #343b52" }}>
-        <span style={dot("#ff5f57")} aria-hidden="true" />
-        <span style={dot("#febc2e")} aria-hidden="true" />
-        <span style={dot("#28c840")} aria-hidden="true" />
-        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 600, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
-      </div>
-      <div style={{ padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: codeFont }}>
-        {lines.map((l, k) => {
-          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 600, color: "#c9cfdd" }}>{l.t}</div>;
-          const on = active.includes(String(l.n));
-          return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: on ? "rgba(250, 204, 21, 0.22)" : "transparent", borderLeft: "4px solid " + (on ? "#facc15" : "transparent"), fontWeight: on ? 600 : 400, lineHeight: 1.6 }}>
-              <div style={{ display: "flex", alignItems: "flex-start" }}>
-                <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "#8b93a7", userSelect: "none" }}>{l.n}</span>
-                <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorCode11(l.t, CODE_MAP)}</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 // Felles ramme for simuleringene i forelesning 11.
 // steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st, cur) gir SVG.
@@ -196,7 +167,7 @@ export function Sim11({ steps, code, title, macTitle, figure, figW = 560, figH =
             </div>
           )}
           {showCode && code && <div style={{ marginTop: 6 }}>
-            <Mac11 lines={code} active={active} title={macTitle || "Pseudokode"} codeFont="clamp(12px, 2.4vw, 15px)" />
+            <PseudocodeWindow lines={code} active={active} title={macTitle || "Pseudokode"} colorVars={WIN11} colorLine={t => colorCode11(t, CODE_MAP)} fontSize="clamp(12px, 2.4vw, 15px)" />
           </div>}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel11 vars={s.vars} />} />
           {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox11 eq={s.banner} txt={s.what} minH={minYellow} final={steps.indexOf(s) === steps.length - 1} />} />}

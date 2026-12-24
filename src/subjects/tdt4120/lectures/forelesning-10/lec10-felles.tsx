@@ -2,12 +2,12 @@
 // Forelesning 10: felles ramme og grafkomponent. Samme oppbygging som Sim9 i forelesning 9:
 // figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
-import { Mac5 } from "../forelesning-05/lec5-mac";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { VarsPanel10, YellowBox10, VCODE10, WIN10, EDGE10, STATE10, lt10, VCOL10 } from "./lec10-farger";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 
 import { dd } from "./lec10-graf";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
@@ -78,7 +78,7 @@ export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, li
             </div>
           )}
           {showCode && code && <div style={{ marginTop: 6 }}>
-            <Mac5 lines={code} active={active} next={[]} title={macTitle || "Pseudokode"} varColors={VCODE10} winVars={WIN10} codeFont="clamp(12px, 2.4vw, 15px)" />
+            <PseudocodeWindow lines={code} active={active} title={macTitle || "Pseudokode"} colors={VCODE10} colorVars={WIN10} fontSize="clamp(12px, 2.4vw, 15px)" />
           </div>}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel10 vars={s.vars} />} />
           {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} final={steps.indexOf(s) === steps.length - 1} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(s.why)}</div> : null} />} />}

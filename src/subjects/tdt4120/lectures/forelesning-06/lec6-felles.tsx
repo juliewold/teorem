@@ -3,13 +3,13 @@
 // Figuren til venstre. Til høyre: knapper, pseudokode (bare den som kjøres), variabelpanel og gul forklaringsboks.
 // Under 820 px skjermbredde legges delene under hverandre. Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
-import { Mac5 } from "../forelesning-05/lec5-mac";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel6, YellowBox6, VCODE6, WIN6 } from "./lec6-farger";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420, maxScale = 1.2, minYellow = 80, desc = null, noCode = false, footer = null }) {
@@ -37,7 +37,7 @@ export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420,
             <span className="counter" style={{ marginLeft: "auto", fontSize: 13 }}>Steg {cur + 1}/{steps.length}</span>
           </div>
           {showCode && !noCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
-            <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={VCODE6} winVars={WIN6} codeFont="13px" lineHeight={1.35} />
+            <PseudocodeWindow lines={code} active={a} next={s.nxt} title={title} colors={VCODE6} colorVars={WIN6} fontSize="13px" lineHeight={1.35} />
           )} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel6 vars={s.vars} desc={desc} />} />
           {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox6 st={s} minH={minYellow} />} />}

@@ -3,9 +3,9 @@
 // Venstre kolonne: figuren. Høyre kolonne, ovenfra og ned: knapper, pseudokode, variabelpanel, ja/nei-markering og gul boks.
 // Alle simuleringer bruker samme komponent, slik at knapper, høyder og plassering er like.
 import * as React from "react";
-import { MacKode } from "../forelesning-01/lec1-mac-kode";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { ROLLE13, VCOL13_DARK, VarsPanel13, YellowBox13, JaNei13, pageCol } from "./lec13-farger";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
@@ -42,7 +42,7 @@ export function Sim13({ title, steps, render, codeLines, codeTitle, minExpl = 12
           </div>
           {codeLines && (
             <div style={{ marginTop: 8, height: CODE_H }}>
-              <MacKode lines={codeLines} active={active} title={codeTitle} maxH={CODE_H - 44} varColors={VCOL13_DARK} />
+              <PseudocodeWindow lines={codeLines} active={active} title={codeTitle} maxHeight={CODE_H - 44} colors={VCOL13_DARK} />
             </div>
           )}
           {harVars && <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel13 items={s.vars || []} />} />}

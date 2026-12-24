@@ -7,8 +7,8 @@ import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 import { CodePanel } from "../shared/felles-simuleringer-clrs";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // Elementboksene: svart er standard. Oransje og grønn brukes bare når elementet aktivt behandles eller er ferdig.

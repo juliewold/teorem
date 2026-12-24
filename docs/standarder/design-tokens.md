@@ -158,7 +158,8 @@ posisjon som beregnes i nettleseren. Statisk layout i React skrives som klasser 
 | Flashcards og læringsnotater | `components/common/RichText/RichText` | som `MathText`, pluss `**fet**`, `*kursiv*` og lister. `code` slår på `` `kode` `` |
 | Forelesninger og eksamenskort i TDT4120 | `rt` i `components/lesson/teachingText` | `[[farge:tekst]]`, `{{rolle:verdi}}`, `$…$`, `w_i`, `G^T` |
 | Verdiboks og formel i JSX | `components/lesson/ValueBox` og `TeX` | rollen bestemmer fargen |
-| Pseudokode | `colorPseudo` i `components/lesson/pseudocode` | variabler, nøkkelord og kommentarer får egne klasser |
+| Pseudokode i kodevindu | `PseudocodeWindow` i `components/lesson/PseudocodeWindow` | `--pseudocode-*`, mørkt i begge temaer |
+| Pseudokode i tekst | `colorPseudo` i `components/lesson/pseudocode` | variabler, nøkkelord og kommentarer får egne klasser |
 
 All LaTeX går gjennom `components/common/MathText/texToHtml`. Ikke kall `katex` direkte andre steder, bortsett fra i
 formeldialogen, som trenger feilmeldingen. `tests/text-rendering.test.mjs` låser formatene og HTML-en de gir.

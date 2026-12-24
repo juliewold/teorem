@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { RuntimeDerivation, rt, Maa, Fordyp } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { Mac5 } from "../forelesning-05/lec5-mac";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { SimFraksjonell } from "./lec7-simuleringer";
 import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
 import { SimDecode } from "./lec7-decode";
@@ -132,7 +132,7 @@ export const LECTURE7 = {
             <ExchangeFig />
             <Fordyp tittel="Den rekursive versjonen (lysark 90–99)">
               <p>{rt("Rec-Act-Sel velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Ved start kan $a_k$ være en fiktiv aktivitet som slutter før alle andre starter. Den iterative versjonen tar de samme valgene. I simuleringen velger begge $a_1$, $a_4$, $a_8$ og $a_{11}$.")}</p>
-              <Mac5 lines={REC_ACT_CODE} active={[]} title="Rec-Act-Sel(s, f, k, n)" varColors={VCODE7} winVars={WIN7} codeFont="clamp(12px, 2.4vw, 15px)" />
+              <PseudocodeWindow lines={REC_ACT_CODE} title="Rec-Act-Sel(s, f, k, n)" colors={VCODE7} colorVars={WIN7} fontSize="clamp(12px, 2.4vw, 15px)" />
             </Fordyp>
             <h3>Kjøretid</h3>
             <div style={{ overflowX: "auto" }}><table className="tab">

@@ -7,13 +7,13 @@
 // Farger: x og nøkler er lilla, elementer som flyttes eller tas ut er oransje, pekere er himmelblå,
 // størrelser er gule. Variabelfargene er de samme som i pseudokoden (PSEUDO_TOK og PSEUDO_COL).
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
 import { CodePanel, SimBare } from "../shared/felles-simuleringer-clrs";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 const C = { ptr: "var(--v-ptr)", key: "var(--v-key)", k: "var(--v-k)", m: "var(--v-m)", A: "var(--v-A)" };
