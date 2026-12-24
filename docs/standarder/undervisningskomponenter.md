@@ -32,3 +32,39 @@ Dette er ikke «Husk»: kjøretid, input og output, definisjoner, begrunnelser o
 Dette er ikke «Vanlig feil»: avgrensning av pensum, som «Ikke pensum» og «Ikke med her».
 
 Navnene «Huskeregel», «Snubletråd» og «Felle» erstattes når et tema flyttes til den felles komponenten.
+
+## Begreper, definisjoner, setninger og formler
+
+Godkjent 24. desember 2026. Bygger på Statistikk for definisjoner og setninger, på Algdat for formler og på ITGK for nye ord.
+
+### Begrep eller definisjon?
+
+| | Begrep i løpende tekst | Formell definisjon |
+|---|---|---|
+| Brukes når | Et nytt ord forklares der det trengs | Studenten må kunne gjengi eller bruke den nøyaktige ordlyden |
+| Form | Halvfet skrift første gang ordet forklares | Egen ramme med navn |
+| Eksempel | «Spørsmålet kalles en **betingelse**.» | Polynomisk reduksjon, aksiomene for sannsynlighet |
+
+Er du i tvil, bruk løpende tekst. En ramme rundt hvert nytt ord gjør det vanskeligere å finne de formelle definisjonene.
+
+### Definisjon og setning
+
+- Tynn, nøytral ramme. Ingen bakgrunn, ikon eller farget strek.
+- Overskriften er «Definisjon» eller «Setning» i dempet tekst, og så navnet i halvfet skrift. Navnet er begrepet, for eksempel «Polynomisk reduksjon».
+- Flere definisjoner som hører sammen, står i én ramme med overskriften «Definisjoner» og ett begrep per punkt.
+- Rammen inneholder bare selve påstanden, med forutsetningene. Eksempler, forklaringer og bruksråd står under rammen.
+- Setningen er som hovedregel synlig. Lengre bevis, utledninger og fordypning kan ligge i en folding rett under.
+
+### Formel
+
+- Settes som matematikk på egen linje, midtstilt og uten boks. Skriv ikke formler som vanlig tekst eller kode.
+- Under kan det stå en kort, dempet forklaring, for eksempel hva symbolene betyr, eller om formelen står i formelboka.
+- Korte formler som hører sammen, kan stå ved siden av hverandre når det er plass. Ellers står de under hverandre.
+- Farge brukes bare når den knytter et symbol til en figur, tabell eller forklaring.
+
+### Mobil og lesbarhet
+
+- Siden blir aldri bredere enn skjermen, og ingen del av en formel blir borte.
+- En lang formel deles først ved naturlige brudd, som mellom to formler eller ved et likhetstegn. En formel som ikke kan deles, ruller sidelengs på sin egen linje. Skriften gjøres ikke mindre.
+- Matematikk, symbolfarger og dempet tekst har minst 4,5:1 i kontrast i begge temaer. Fargene må følge temaet. En fast farge i formelen gjør ikke det.
+- Kontroller den lengste formelen på 375 px bredde, og fargene i lyst og mørkt tema.
