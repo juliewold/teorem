@@ -3,6 +3,8 @@
 import { Svg } from "../../../components/lesson/figureKit";
 import { bellmanFordEdges, bellmanFordNodes, dagEdges, dagOrder, dagPositions as dagPos } from "../../../data/exampleGraphs";
 import { shortestPathEdges, shortestPathNodes, shortestPathPositions } from "../../../data/exampleGraphs";
+import { NEGATIVE_EDGE_EXAMPLE } from "../bibliotek/algoritmer/dijkstra/eksempler";
+import { runDijkstra } from "../bibliotek/algoritmer/dijkstra/kjoring";
 
 type Point = { x: number; y: number };
 type Edge = [string, string, number];
@@ -44,20 +46,10 @@ function Lines({ x, y, lines, step = 19 }: { x: number; y: number; lines: [strin
 /** Initial estimates: 0 for the source, infinity for every other node. */
 const initial = (nodes: string[], s: string): Record<string, number> => Object.fromEntries(nodes.map(v => [v, v === s ? 0 : INF]));
 
-/** Dijkstra with a plain array as the queue. Each step records the extracted node and all estimates after its relaxations. */
-function dijkstra(nodes: string[], edges: Edge[], s: string) {
-  const d = initial(nodes, s);
-  const done = new Set<string>();
-  const steps: { u: string; d: Record<string, number> }[] = [];
-  while (done.size < nodes.length) {
-    const open = nodes.filter(v => !done.has(v) && d[v] < INF);
-    if (open.length === 0) break;
-    const u = open.reduce((a, b) => (d[b] < d[a] ? b : a));
-    done.add(u);
-    for (const [a, b, w] of edges) if (a === u && d[u] + w < d[b]) d[b] = d[u] + w;
-    steps.push({ u, d: { ...d } });
-  }
-  return { steps, d };
+/** One row per extracted node: the estimates after the edges out of it are relaxed. */
+function dijkstraRounds(V: readonly string[], E: readonly Edge[], source: string) {
+  const steps = runDijkstra({ V, E }, source);
+  return steps.filter((step, index) => step.u !== null && steps[index + 1].u !== step.u).map(({ u, d }) => ({ u: u!, d }));
 }
 
 /** Bellman-Ford's passes: every edge is relaxed in list order, once per pass. */
@@ -192,7 +184,7 @@ export function DijkstraTraceFigure() {
   const nodes = shortestPathNodes;
   const edges = shortestPathEdges;
   const at = shortestPathPositions;
-  const { steps } = dijkstra(nodes, edges, "s");
+  const steps = dijkstraRounds(nodes, edges, "s");
   const start = initial(nodes, "s");
   const rows = [{ label: "Start", u: "", d: start }, ...steps.map((step, k) => ({ label: `${k + 1}.`, u: step.u, d: step.d }))];
   const col = (k: number) => 420 + k * 52;
@@ -219,10 +211,10 @@ export function DijkstraTraceFigure() {
 
 export function DijkstraNegativeFigure() {
   // Samme moteksempel som i simuleringen og teksten i forelesning 10: s → a (3), s → b (2), a → b (−2), b → c (1).
-  const nodes = ["s", "a", "b", "c"];
-  const edges: Edge[] = [["s", "a", 3], ["s", "b", 2], ["a", "b", -2], ["b", "c", 1]];
+  const { graph: { V: nodes, E: edges }, source } = NEGATIVE_EDGE_EXAMPLE;
   const at: Record<string, Point> = { s: { x: 50, y: 130 }, a: { x: 190, y: 60 }, b: { x: 190, y: 200 }, c: { x: 330, y: 130 } };
-  const { steps, d } = dijkstra(nodes, edges, "s");
+  const steps = dijkstraRounds(nodes, edges, source);
+  const { d } = steps[steps.length - 1];
   const order = steps.map(step => step.u).join(", ");
   return <Svg label="Dijkstra med en negativ kant: c får 3, men riktig verdi er 2" width={700} height={262}>
     {edges.map(([a, b, w]) => <Arrow key={`${a}${b}`} from={at[a]} to={at[b]}

@@ -22,8 +22,9 @@ import { SimActivitySelector, SimHuffman } from "./forelesning-07/lec7-slide-sim
 import { SimBFS, SimDFS, SimH9, SimSCC, SimTopo } from "./forelesning-08/lec8-slide-sim";
 import { SimDisjoint, SimGeneric, SimKruskal, SimPrim, SpenntreFig } from "./forelesning-09/lec9-sim";
 import { DpKoblingFig, KorresTreFig, NegSyklerFig, RaskesteVeiFig } from "./forelesning-10/lec10-figurer";
+import { DijkstraSimulation } from "../bibliotek/algoritmer/dijkstra/Simulering";
 import { SimRelax } from "./forelesning-10/lec10-relax-sim";
-import { SimBellmanFord, SimDag, SimDijkstra } from "./forelesning-10/lec10-sim";
+import { SimBellmanFord, SimDag } from "./forelesning-10/lec10-sim";
 import { SimFloyd, SimFwPath, SimTransClosure } from "./forelesning-11/lec11-sim";
 import { SimBipMatch, SimEdmondsKarp, SimFF, SimFlowBasics, SimMinCut, SimResidual } from "./forelesning-12/lec12-sim";
 import { N13BevisFig, N13BitsFig, N13CertFig, N13CircuitFig, N13EncodingFig, N13RetningFig, N13TypesFig, N13KlasseFig } from "./forelesning-13/lec13-figurer";
@@ -77,7 +78,7 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "J8": SimBellmanFord,
   "J9": SimDag,
   "J10": DpKoblingFig,
-  "J11": SimDijkstra,
+  "J11": DijkstraSimulation,
   "K1": SimFwPath,
   "K2": SimFloyd,
   "K3": SimTransClosure,

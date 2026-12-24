@@ -1,20 +1,24 @@
+// Lecture 10 and Dijkstra in the TDT4120 library: the runs, and how the simulation is played.
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
-import { test } from "node:test";
-import vm from "node:vm";
-import ts from "typescript";
+import { after, test } from "node:test";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createServer } from "vite";
 
-const source = await readFile(new URL("../src/subjects/tdt4120/lectures/forelesning-10/lec10-algoritmer.ts", import.meta.url), "utf8");
-const { outputText } = ts.transpileModule(source, {
-  compilerOptions: { module: ts.ModuleKind.ES2022, target: ts.ScriptTarget.ES2022 },
+const server = await createServer({
+  configFile: false, appType: "custom", logLevel: "error",
+  server: { middlewareMode: true, watch: null, hmr: false, ws: false },
+  optimizeDeps: { noDiscovery: true },
 });
-const trace = new vm.SourceTextModule(outputText);
-await trace.link(() => {});
-await trace.evaluate();
+after(() => server.close());
+const load = path => server.ssrLoadModule("/src/subjects/tdt4120/" + path);
+
 const {
-  GRAPH_A, BF_ORDER_A, GRAPH_NEG, BF_ORDER_NEG, GRAPH_DAG, GRAPH_DJ,
-  GRAPH_FAIL, GRAPH_R, RELAX_ORDER, traceBF, traceDAG, traceDijkstra, traceRelax,
-} = trace.namespace;
+  GRAPH_A, BF_ORDER_A, GRAPH_NEG, BF_ORDER_NEG, GRAPH_DAG, GRAPH_R, RELAX_ORDER, traceBF, traceDAG, traceRelax,
+} = await load("lectures/forelesning-10/lec10-algoritmer.ts");
+const dijkstra = Object.assign({}, ...await Promise.all(
+  ["kjoring.ts", "forklaring.ts", "eksempler.ts", "pseudokode.ts", "Simulering.tsx"].map(file => load("bibliotek/algoritmer/dijkstra/" + file))));
+const { DIJKSTRA_CODE, DIJKSTRA_EXAMPLE, NEGATIVE_EDGE_EXAMPLE, DijkstraSimulation, explainStep, runDijkstra } = dijkstra;
 
 function checkRelaxations(steps) {
   for (const [index, step] of steps.entries()) {
@@ -76,23 +80,64 @@ test("DAG shortest paths sort before initialization and relax each outgoing edge
 });
 
 test("Dijkstra extracts the minimum and highlights a key decrease only for elements still in Q", () => {
-  for (const graph of [GRAPH_DJ, GRAPH_FAIL]) {
-    const steps = traceDijkstra(graph, "s");
-    checkRelaxations(steps);
+  for (const { graph, source } of [DIJKSTRA_EXAMPLE, NEGATIVE_EDGE_EXAMPLE]) {
+    const steps = runDijkstra(graph, source);
+    checkRelaxations(steps.map(({ d, pi, relaxed }) => ({ d, pi, ...relaxed })));
     for (const [index, step] of steps.entries()) {
-      if (step.extract) {
+      if (step.action === "extract-min") {
         const { Q, d } = steps[index - 1];
         assert.equal(step.d[step.u], Math.min(...Q.map(node => d[node])));
         assert.equal(step.Q.includes(step.u), false);
         assert.ok(step.S.includes(step.u));
       }
-      if (step.v !== undefined) {
-        assert.ok(step.line.includes(11));
-        assert.equal(step.line.includes(12), step.updated && step.Q.includes(step.v));
+      if (step.action === "relax") {
+        assert.ok(step.lines.includes("11"));
+        assert.equal(step.lines.includes("12"), step.relaxed.updated && step.Q.includes(step.relaxed.v));
       }
     }
     assert.equal(steps.at(-1).Q.length, 0);
   }
-  assert.deepEqual(Object.values(traceDijkstra(GRAPH_DJ, "s").at(-1).d), [0, 8, 9, 5, 7]);
-  assert.equal(traceDijkstra(GRAPH_FAIL, "s").at(-1).d.c, 3);
+  assert.deepEqual(Object.values(runDijkstra(DIJKSTRA_EXAMPLE.graph, "s").at(-1).d), [0, 8, 9, 5, 7]);
+  assert.equal(runDijkstra(NEGATIVE_EDGE_EXAMPLE.graph, "s").at(-1).d.c, 3);
+});
+
+// Another source, equal distances, and a node that cannot be reached.
+const OTHER_EXAMPLE = {
+  title: "Test", source: "a",
+  graph: {
+    V: ["a", "b", "c", "x"], E: [["a", "b", 2], ["a", "c", 2], ["b", "c", 0], ["x", "a", 1]],
+    pos: { a: [40, 40], b: [160, 40], c: [160, 160], x: [40, 160] },
+  },
+};
+
+test("Dijkstra runs on any graph, also with nodes that cannot be reached", () => {
+  const last = runDijkstra(OTHER_EXAMPLE.graph, "a").at(-1);
+  assert.deepEqual(last.d, { a: 0, b: 2, c: 2, x: Infinity });
+  assert.deepEqual(last.S, ["a", "b", "c", "x"]);
+  assert.equal(last.pi.c, "a");
+});
+
+test("every step of Dijkstra points at lines in the pseudocode and has an explanation", () => {
+  const lines = new Set(DIJKSTRA_CODE.map(line => line.n));
+  for (const example of [DIJKSTRA_EXAMPLE, NEGATIVE_EDGE_EXAMPLE, OTHER_EXAMPLE]) {
+    for (const step of runDijkstra(example.graph, example.source)) {
+      assert.ok(step.lines.every(line => lines.has(line)));
+      const { heading, text } = explainStep(step, example);
+      assert.ok(heading && text);
+      assert.doesNotMatch(heading + text, /null|undefined|NaN|Infinity/);
+    }
+  }
+  const extracted = example => explainStep(runDijkstra(example.graph, example.source).find(step => step.action === "extract-min"), example).text;
+  assert.match(extracted(DIJKSTRA_EXAMPLE), /riktig nå/);
+  assert.doesNotMatch(extracted(NEGATIVE_EDGE_EXAMPLE), /riktig nå/);
+});
+
+test("the simulation of Dijkstra shows its phase and Q, and follows the presentation of the page", async () => {
+  const { SimulationPresentation } = await server.ssrLoadModule("/src/components/lesson/StepPlayer/simulationPresentation.ts");
+  const html = (props, presentation = { showCode: true, showExplanation: true }) => renderToStaticMarkup(
+    createElement(SimulationPresentation.Provider, { value: presentation }, createElement(DijkstraSimulation, props)));
+  assert.match(html(), /Steg 1\/19.*step-player-phase">Initialisering.*Q \(minst d først\).*S \(ferdige\)/s);
+  assert.match(html({ example: NEGATIVE_EDGE_EXAMPLE }), /S \(tatt ut\)/);
+  assert.match(html({ example: OTHER_EXAMPLE }), /Steg 1\/\d+/);
+  assert.doesNotMatch(html({}, { showCode: false, showExplanation: false }), /pseudocode-window|step-player-explanation/);
 });

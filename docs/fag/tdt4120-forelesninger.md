@@ -11,7 +11,7 @@ og ingen Babel-kompilering i nettleseren.
 | Sti | Innhold |
 |---|---|
 | `forelesning-01/` … `forelesning-14/` | Temaer, forklaringer, pseudokode og simuleringer for én forelesning. |
-| `../bibliotek/` | [Fagbiblioteket](../standarder/fagbibliotek.md): algoritmer og tegninger som brukes flere steder. Insertion-Sort ligger her. |
+| `../bibliotek/` | [Fagbiblioteket](../standarder/fagbibliotek.md): algoritmer og tegninger som brukes flere steder. Insertion-Sort og Dijkstra ligger her. |
 | `forelesning-02a/`, `forelesning-02b/` | Forelesning 2a og 2b. Begge har støttestoff, se `lec2a.tsx` og `lec2b.tsx`. |
 | `shared/` | Felles komponenter og simulatorer. Brukes av flere forelesninger. |
 | `../exams/` | Eksamenskort (`EXAM_CARDS_PART_*`). Kortene er delt etter kildefil, ikke etter forelesning. Feltet `lecture` sier hvilken forelesning kortet hører til. |

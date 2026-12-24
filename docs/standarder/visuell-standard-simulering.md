@@ -208,12 +208,12 @@ Det er ikke nok at variablene har forskjellige tokens. Man skal kunne skille dem
 - **Kontrast mot bakgrunnen** skal være minst 4,5:1 for tekst, både i lys modus (hvit bakgrunn), mørk modus og i det mørke Mac-kodevinduet. Fargene i tabellen under er målt mot hvit og mørk bakgrunn.
 - **Matematikk (KaTeX) kan ikke bruke CSS-variabler**, og mellomtonene der har lav kontrast mot hvit (d 2,8:1, w 2,3:1, u 3,7:1). Det er et kjent avvik i forelesning 10. Fra forelesning 11 skal KaTeX-farger vurderes mot kontrastkravet før bruk.
 - **Fra forelesning 11** brukes tydelig forskjellige variabelfarger fra starten av. Blå og turkis brukes ikke samtidig i samme simulering.
-- **Den gule forklaringsboksen** har lys bakgrunn i begge moduser, så fargene der er mørke varianter av samme tokens (`YBOX10` i forelesning 10).
+- **Den gule forklaringsboksen** har lys bakgrunn i begge moduser, så fargene der er mørke varianter av samme tokens (`EXPLANATION_COLORS` i `bibliotek/korteste-vei/farger.ts`).
 - **Matematikk (KaTeX)** kan ikke bruke CSS-variabler. Der brukes mellomtoner som er lesbare på både lys og mørk bakgrunn.
 - **Farger skal være konsekvente** i graf, pseudokode, variabelpanel, tabeller, datastrukturer, matematikk og forklaringer.
 - **Tilstander i grafen** er ikke variabelfarger. Hvit, grå og svart er nodestatus. Aktiv kant er tekstfarge og tykk strek. Forelderkanter (π) har π-fargen.
 
-**Palett for forelesning 10** (`lec10-farger.tsx`, lys / mørk)
+**Palett for forelesning 10** (`bibliotek/korteste-vei/farger.ts`, lys / mørk)
 
 | Variabel | Familie | Lys | Mørk |
 |---|---|---|---|

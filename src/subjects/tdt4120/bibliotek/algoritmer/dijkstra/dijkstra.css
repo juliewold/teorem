@@ -1,0 +1,6 @@
+/* The table stands beside the graph when there is room, and below it otherwise. */
+.dijkstra-figure { container-type: inline-size; width: 100%; }
+.dijkstra-figure > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+@container (min-width: 490px) { .dijkstra-figure > div { grid-template-columns: minmax(0, 1fr) auto; } }
+.dijkstra-queue-note { margin-top: -2px; }
+.dijkstra-finished { margin-right: 8px; }

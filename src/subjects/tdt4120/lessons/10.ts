@@ -1,4 +1,6 @@
+import { lessonLines } from "../../../components/lesson/PseudocodeWindow/codeLines";
 import type { Lesson } from "../../../components/lesson/types";
+import { DIJKSTRA_CODE } from "../bibliotek/algoritmer/dijkstra/pseudokode";
 import { BellmanFordPassFigure, DagFigure, DijkstraNegativeFigure, DijkstraTraceFigure, NegativeCycleFigure, RelaxFigure } from "./figures10";
 
 const drive = (label: string, id: string) => ({ label, url: `https://drive.google.com/file/d/${id}/view`, kind: "drive" as const });
@@ -199,20 +201,7 @@ export const lesson: Lesson = {
       title: "Dijkstras algoritme",
       blocks: [
         { type: "text", text: "Dijkstra antar at alle kanter er ikke-negative. Ideen er at noden med lavest estimat er ferdig: den kan ikke bli kortere senere via en node som ikke er behandlet ennå, fordi kantene ikke er negative. Vi holder en mengde $S$ av ferdige noder, og en min-prioritetskø $Q$ med nøkkel $v.d$ for de gjenværende. Det er samme struktur som Prim, men nøkkelen er avstanden fra $s$, og ikke vekten på en enkelt kant." },
-        { type: "pseudocode", title: "Dijkstra(G, w, s)", lines: [
-          "Initialize-Single-Source(G, s)",
-          "S = ∅",
-          "Q = ∅",
-          "for each vertex u ∈ G.V",
-          "    Insert(Q, u)",
-          "while Q ≠ ∅",
-          "    u = Extract-Min(Q)",
-          "    S = S ∪ {u}",
-          "    for each vertex v ∈ G.Adj[u]",
-          "        Relax(u, v, w)",
-          "        if Relax decreased v.d",
-          "            Decrease-Key(Q, v, v.d)",
-        ], caption: "Linje 5–6: alle nodene settes inn i køen, og alle har nøkkel $\\infty$ bortsett fra $s$. Linje 7–8: noden med lavest estimat tas ut, og legges i $S$. Linje 9–12: ut-kantene slakkes, og naboene får ny nøkkel når estimatet synker. Lysarkene farger noden svart når den er ferdig behandlet, og ikke når den legges i $S$." },
+        { type: "pseudocode", title: "Dijkstra(G, w, s)", lines: lessonLines(DIJKSTRA_CODE), caption: "Linje 5–6: alle nodene settes inn i køen, og alle har nøkkel $\\infty$ bortsett fra $s$. Linje 7–8: noden med lavest estimat tas ut, og legges i $S$. Linje 9–12: ut-kantene slakkes, og naboene får ny nøkkel når estimatet synker. Lysarkene farger noden svart når den er ferdig behandlet, og ikke når den legges i $S$." },
         { type: "figure", component: DijkstraTraceFigure, caption: "Dijkstra på fem noder med positive kanter. Hver rad er et steg: noden med lavest estimat tas ut, og utkantene slakkes. Kolonnene er estimatene etter steget. Den siste raden er det endelige resultatet." },
         { type: "box", variant: "theorem", title: "Korrekthet (CLRS 22.6)", blocks: [
           { type: "text", text: "**Påstand:** ved hver start av løkken er $v.d = \\delta(s, v)$ for alle $v \\in S$. Når løkken er ferdig, er $S = V$, og da er alle estimatene riktige. **Initialisering:** $S$ er tom. **Vedlikehold:** la $u$ være noden med lavest $v.d$ i $Q$, og anta at $u.d \\ne \\delta(s, u)$. Ta en korteste vei fra $s$ til $u$, og la $y$ være den første noden på veien som ikke er i $S$, med forgjenger $x \\in S$. Da er $x.d = \\delta(s, x)$, så kanten $(x, y)$ ble slakket da $x$ ble behandlet, og $y.d = \\delta(s, y)$. Siden kantvektene er ikke-negative, er $\\delta(s, y) \\le \\delta(s, u)$. Da er $y.d = \\delta(s, y) \\le \\delta(s, u) \\le u.d \\le y.d$, og alt er likt. Det gir $u.d = \\delta(s, u)$, en motsigelse." },

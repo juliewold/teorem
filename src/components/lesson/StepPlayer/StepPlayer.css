@@ -3,9 +3,17 @@
 .step-player-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .step-player-header b { font-size: 16px; }
 .step-player-body { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-top: 6px; }
-.step-player-figure { display: flex; flex: 1 1 360px; align-items: center; justify-content: center; min-width: 0; padding: 8px 0; overflow: hidden; }
+.step-player-phase { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 10px; background: var(--line); font-size: 14px; font-weight: var(--weight-semibold); }
+.step-player-main { display: flex; flex: 1 1 360px; flex-direction: column; min-width: 0; }
+.step-player-figure { display: flex; flex: 1 0 auto; align-items: center; justify-content: center; min-width: 0; padding: 8px 0; overflow: hidden; }
+/* What stands below the figure follows it, so the figure does not fill the column. */
+.step-player-figure:not(:last-child) { flex: none; }
 .step-player-side { flex: 0 1 340px; min-width: min(100%, 280px); }
+.is-even .step-player-main { flex-grow: 1.4; }
+.is-even .step-player-side { flex-grow: 1; }
 .step-player-controls { display: flex; flex-wrap: wrap; gap: 5px; }
 .fl-root .step-player-controls button { min-height: 30px; padding: 4px 9px; font-size: 14px; }
 .step-player-side .pseudocode-window { margin-top: 8px; }
 .step-player-explanation { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--explanation-border); border-radius: 10px; background: var(--explanation-surface); color: var(--explanation-text); }
+.step-player-heading { font-size: 17px; font-weight: var(--weight-semibold); }
+.step-player-text { margin-top: 2px; font-size: 15px; line-height: 1.4; }

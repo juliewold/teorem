@@ -6,13 +6,20 @@ import { useSteps } from "./useSteps";
 import "./StepPlayer.css";
 
 type Slot<S> = (step: S) => ReactNode;
+type Explanation = { heading: ReactNode; text: ReactNode; extra?: ReactNode };
 type Props<S extends object> = {
   title: ReactNode;
   steps: readonly S[];
+  /** "figure" gives the figure all the extra width. "even" shares it, for a compact figure with longer explanations. */
+  columns?: "figure" | "even";
+  /** The part of the run a step belongs to, for algorithms that repeat the same steps for each node or round. */
+  phase?: Slot<S>;
   figure: Slot<S>;
+  /** What the algorithm keeps next to the figure, for example a queue. */
+  belowFigure?: Slot<S>;
   code?: Slot<S>;
   variables?: Slot<S>;
-  explanation?: Slot<S>;
+  explanation?: (step: S) => Explanation;
   footer?: Slot<S>;
 };
 
@@ -20,7 +27,7 @@ type Props<S extends object> = {
  * Plays any list of steps. The player owns the controls and the layout, and the caller draws each part of a step.
  * It knows nothing about algorithms: put what is special to one of them in its slots.
  */
-export function StepPlayer<S extends object>({ title, steps, figure, code, variables, explanation, footer }: Props<S>) {
+export function StepPlayer<S extends object>({ title, steps, columns = "figure", phase, figure, belowFigure, code, variables, explanation, footer }: Props<S>) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
   const player = useSteps(steps.length);
   const last = steps.length - 1;
@@ -30,13 +37,17 @@ export function StepPlayer<S extends object>({ title, steps, figure, code, varia
   const reserved = (slot: Slot<S>) => <ReservertHoyde steg={steps} st={step} vis={slot} />;
 
   return (
-    <section data-sim="1" className="step-player">
+    <section data-sim="1" className={`step-player${columns === "even" ? " is-even" : ""}`}>
       <header className="step-player-header">
         <b>{title}</b>
         <span className="counter">Steg {current + 1}/{steps.length}</span>
       </header>
+      {phase && <div className="step-player-phase">{phase(step)}</div>}
       <div className="step-player-body">
-        <div className="step-player-figure">{figure(step)}</div>
+        <div className="step-player-main">
+          <div className="step-player-figure">{figure(step)}</div>
+          {belowFigure && reserved(belowFigure)}
+        </div>
         <div className="step-player-side">
           <div className="step-player-controls">
             <button type="button" onClick={player.reset}>⏮ Start</button>
@@ -47,7 +58,16 @@ export function StepPlayer<S extends object>({ title, steps, figure, code, varia
           </div>
           {showCode && code && reserved(code)}
           {variables && reserved(variables)}
-          {showExplanation && explanation && reserved(item => <div className="step-player-explanation" aria-live="polite">{explanation(item)}</div>)}
+          {showExplanation && explanation && reserved(item => {
+            const { heading, text, extra } = explanation(item);
+            return (
+              <div className="step-player-explanation" aria-live="polite">
+                <div className="step-player-heading">{heading}</div>
+                <div className="step-player-text">{text}</div>
+                {extra}
+              </div>
+            );
+          })}
           {footer?.(step)}
         </div>
       </div>

@@ -1,4 +1,5 @@
 import type { AlgorithmFacts } from "../../bibliotek/algoritmer/fakta";
+import { DIJKSTRA_FACTS } from "../../bibliotek/algoritmer/dijkstra/fakta";
 import { INSERTION_SORT_FACTS } from "../../bibliotek/algoritmer/insertion-sort/fakta";
 import { HV } from "./hvordan";
 import { KT, VARIABLER } from "./kjoretid";
@@ -6,6 +7,7 @@ import { KT, VARIABLER } from "./kjoretid";
 /** The algorithms that have moved to the subject library, by their name in the bank. */
 export const FROM_LIBRARY: Record<string, AlgorithmFacts> = {
   "Insertion-Sort": INSERTION_SORT_FACTS,
+  "Dijkstra": DIJKSTRA_FACTS,
 };
 
 type Explanation = { p?: string; h?: string; k?: string; s?: string[]; f?: string[] };

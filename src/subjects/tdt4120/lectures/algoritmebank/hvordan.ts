@@ -230,12 +230,6 @@ export const HV = {
     f: ["Kantvektene trenger ikke være forskjellige eller positive. Roten har forelder NIL, så den legger ikke en kant til treet."],
     s: ["Vokser ett tre om gangen uten å sortere alle kanter. Kjøretiden avhenger av prioritetskøen. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
   },
-  "Dijkstra": {
-    p: "Gitt en vektet graf, en kilde $s$ og ikke-negative kantvekter, finn avstandene fra $s$ og forgjengerne i et korteste-vei-tre.",
-    h: "Initialiser avstandene. Ta ut minste $d$ fra køen, og kjør Relax på alle utkanter. Hvis en nøkkel synker, oppdater køen. Gjenta til køen er tom.",
-    k: "Tenk at $u$ er første uttak med feil avstand. På en korteste sti til $u$ er første node utenfor den ferdige mengden $y$. Forgjengeren til $y$ er ferdig og har allerede gitt $y$ rett avstand. Fordi resten av stien har ikke-negativ vekt, er $d[y]\\le\\delta(s,u)<d[u]$. Da skulle køen tatt $y$ først.",
-    s: ["Negative kanter bryter argumentet. Med $s\\to b$ på 2, $s\\to a$ på 3, $a\\to b$ på −2 og $b\\to c$ på 1 blir $b$ behandlet for tidlig. $c$ får 3, men riktig avstand er 2. En DAG kan bruke topologisk rekkefølge i stedet for kø."]
-  },
   "Bellman-Ford": {
     p: "Gitt en rettet, vektet graf og kilde $s$, returner FALSE ved en nåbar negativ sykel. Ellers returner TRUE med avstander og forgjengere.",
     h: "Initialiser og relakser alle kanter i $V-1$ runder. Test deretter alle kanter for en mulig forbedring. En runde uten endringer kan brukes til tidlig stopp i en implementasjon.",

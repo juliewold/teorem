@@ -2,9 +2,9 @@
 // Forelesning 10: grafene og rene algoritmeskritt for korteste vei fra én node.
 // Hvert steg i tidslinjen genereres fra algoritmen selv (prinsipp 10 i pedagogisk standard), ikke skrives for hånd.
 // Pseudokodene følger lysarkene for forelesning 10 (forelesn10_kort): Initialize-Single-Source, Relax,
-// Dag-Shortest-Paths, Bellman-Ford og Dijkstra. Hvert steg har et felt line med de aktive linjene i pseudokoden.
+// Dag-Shortest-Paths og Bellman-Ford. Dijkstra ligger i fagbiblioteket. Hvert steg har et felt line med de aktive linjene i pseudokoden.
 
-export const INF = Infinity;
+import { initializeSingleSource, relax } from "../../bibliotek/korteste-vei/relax";
 
 // Graf A: Bellman-Ford-eksemplet i CLRS, figur 22.4.
 // Den har tre negative kanter: t → z (−4), x → t (−2) og y → x (−3), og en sykel mellom t, x og y, men ingen negativ sykel.
@@ -28,15 +28,6 @@ export const GRAPH_DAG = {
   W: 340, H: 300
 };
 
-// Dijkstra med negativ kant (lysark 142): fire noder. Kanten a → b (−2) kommer etter at b er ferdig.
-// Riktig avstand til c er 2 (s → a → b → c = 3 − 2 + 1), men Dijkstra gir 3.
-export const GRAPH_FAIL = {
-  V: ["s", "a", "b", "c"],
-  E: [["s", "a", 3], ["s", "b", 2], ["a", "b", -2], ["b", "c", 1]],
-  pos: { s: [50, 135], a: [170, 50], b: [170, 220], c: [290, 135] },
-  W: 340, H: 270
-};
-
 // Graf B: en nåbar negativ sykel mellom a og b (sum −1). Brukes til å vise at Bellman-Ford oppdager den.
 export const GRAPH_NEG = {
   V: ["s", "a", "b"],
@@ -44,13 +35,6 @@ export const GRAPH_NEG = {
   pos: { s: [50, 135], a: [175, 60], b: [300, 135] }
 };
 export const BF_ORDER_NEG = [["s", "a"], ["a", "b"], ["b", "a"]];
-
-// Graf C: ikke-negative vekter (CLRS 22.6). Brukes til Dijkstra der algoritmen virker.
-export const GRAPH_DJ = {
-  V: ["s", "t", "x", "y", "z"],
-  E: [["s", "t", 10], ["s", "y", 5], ["t", "x", 1], ["t", "y", 2], ["x", "z", 4], ["y", "t", 3], ["y", "x", 9], ["y", "z", 2], ["z", "s", 7], ["z", "x", 6]],
-  pos: { s: [45, 145], t: [165, 52], x: [285, 52], y: [165, 235], z: [285, 235] }, W: 370, H: 290
-};
 
 // Graf R: den lille grafen for RELAX. Kantene relakseres i den rekkefølgen som står her.
 export const GRAPH_R = {
@@ -66,29 +50,14 @@ export function wOf(G, u, v) {
   return e[2];
 }
 
-function initState(G, s) {
-  const d = {}, pi = {};
-  G.V.forEach(v => { d[v] = INF; pi[v] = null; });
-  d[s] = 0;
-  return { d, pi };
-}
-
 // Ett steg: kopierer tilstanden, slik at hvert steg kan vises alene.
 function frame(st, f) {
   return { ...f, d: { ...st.d }, pi: { ...st.pi } };
 }
 
-// RELAX(u, v, w): sammenligner v.d med u.d + w(u, v), og oppdaterer v.d og v.π hvis den nye veien er kortere.
-function relax(st, u, v, w) {
-  const du = st.d[u], dv = st.d[v], sum = du + w;
-  const updated = dv > sum;
-  if (updated) { st.d[v] = sum; st.pi[v] = u; }
-  return { du, dv, sum, updated };
-}
-
 // ---------- Relax: én kant om gangen ----------
 export function traceRelax(G, order, s) {
-  const st = initState(G, s);
+  const st = initializeSingleSource(G.V, s);
   const F = [frame(st, { line: [], banner: "Start", what: "", phase: "Start" })];
   order.forEach(([u, v]) => {
     const w = wOf(G, u, v);
@@ -102,7 +71,7 @@ export function traceRelax(G, order, s) {
 // Linjer i lysarkene: 1 Initialize, 2 for i = 1 to |V| − 1, 3 for each edge, 4 Relax, 5 for each edge,
 // 6 if v.d > u.d + w(u, v), 7 return false, 8 return true.
 export function traceBF(G, order, s) {
-  const st = initState(G, s);
+  const st = initializeSingleSource(G.V, s);
   const n = G.V.length;
   const F = [frame(st, { line: [1], phase: "Initialisering", banner: "Initialize-Single-Source" })];
   let i = 1;
@@ -143,7 +112,7 @@ export function topoSort(G) {
 export function traceDAG(G, s) {
   const order = topoSort(G);
   const F = [frame({ d: {}, pi: {} }, { line: [1], phase: "Topologisk sortering", topo: order, banner: "Topologisk sortering" })];
-  const st = initState(G, s);
+  const st = initializeSingleSource(G.V, s);
   F.push(frame(st, { line: [2], phase: "Initialisering", topo: order, banner: "Initialize-Single-Source", done: [] }));
   const done = [];
   order.forEach(u => {
@@ -157,46 +126,4 @@ export function traceDAG(G, s) {
   });
   F.push(frame(st, { line: [], phase: "Ferdig", topo: order, done: [...done], banner: "Ferdig" }));
   return F;
-}
-
-// ---------- Dijkstra ----------
-// Linjer: 1 Initialize, 2 S = ∅, 3 Q = ∅, 4–5 Insert alle noder, 6 while Q ≠ ∅, 7 u = Extract-Min(Q),
-// 8 S = S ∪ {u}, 9 for each v ∈ Adj[u], 10 Relax(u, v, w), 11 if Relax decreased v.d, 12 Decr-Key(Q, v, v.d).
-export function traceDijkstra(G, s) {
-  const st = initState(G, s);
-  const Q = [];
-  const S = [];
-  const F = [frame(st, { line: [1], phase: "Initialisering", Q: [...Q], S: [], banner: "Initialize-Single-Source" })];
-  F.push(frame(st, { line: [2, 3], phase: "Initialisering", Q: [...Q], S: [], banner: "S = ∅ og Q = ∅" }));
-  Q.push(...G.V);
-  F.push(frame(st, { line: [4, 5], phase: "Initialisering", Q: [...Q], S: [], banner: "Insert(Q, u) for alle noder" }));
-  while (Q.length) {
-    // Extract-Min: lavest d i Q. Ved lik d vinner noden som står først i listen.
-    let best = 0;
-    Q.forEach((x, k) => { if (st.d[x] < st.d[Q[best]]) best = k; });
-    const u = Q.splice(best, 1)[0];
-    S.push(u);
-    F.push(frame(st, { line: [6, 7, 8], u, phase: "Ta ut " + u, Q: [...Q], S: [...S], extract: true }));
-    G.E.filter(([a]) => a === u).forEach(([, v]) => {
-      const w = wOf(G, u, v);
-      const inQ = Q.includes(v);
-      const r = relax(st, u, v, w);
-      F.push(frame(st, { line: r.updated && inQ ? [9, 10, 11, 12] : [9, 10, 11], u, v, w, ...r, inQ, phase: "Ta ut " + u, Q: [...Q], S: [...S] }));
-    });
-  }
-  F.push(frame(st, { line: [], phase: "Ferdig", Q: [], S: [...S], banner: "Ferdig" }));
-  return F;
-}
-
-// ---------- Hjelpere for figurer ----------
-// Den endelige π-kanten fra forelderen til hver node. Brukes til korteste-vei-treet.
-export function treeEdges(pi) {
-  return Object.keys(pi).filter(v => pi[v] !== null).map(v => [pi[v], v]);
-}
-
-// Kjør algoritmen og returner sluttilstanden (for kontroll og figurer).
-export function finalState(G, s, algo) {
-  const F = algo(G, s);
-  const last = F[F.length - 1];
-  return { d: last.d, pi: last.pi };
 }

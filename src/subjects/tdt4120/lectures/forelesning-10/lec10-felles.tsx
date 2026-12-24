@@ -6,26 +6,39 @@ import { SimulationPresentation } from "../../../../components/lesson/StepPlayer
 import * as React from "react";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { VarsPanel10, YellowBox10, VCODE10, WIN10, EDGE10, STATE10, lt10, VCOL10 } from "./lec10-farger";
+import { EXPLANATION_COLORS, PATH_CODE_VARS, PATH_COLORS } from "../../bibliotek/korteste-vei/farger";
+import { EstimateTable, VariablePanel } from "../../bibliotek/korteste-vei/Paneler";
+import { markedText } from "../../bibliotek/korteste-vei/tekst";
+import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 
-import { dd } from "./lec10-graf";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
-export { G10, R10, dd, wt } from "./lec10-graf";
 
 // Kort algoritmeintroduksjon før simuleringen: problem, input og resultat (én eller to linjer hver).
 export function SimIntro10({ problem, input, resultat }) {
   return (
     <div className="rule" style={{ fontSize: 15 }}>
-      <div><b>Problem:</b> {lt10(problem)}</div>
-      {input && <div><b>Input:</b> {lt10(input)}</div>}
-      {resultat && <div><b>Resultat:</b> {lt10(resultat)}</div>}
+      <div><b>Problem:</b> {markedText(problem)}</div>
+      {input && <div><b>Input:</b> {markedText(input)}</div>}
+      {resultat && <div><b>Resultat:</b> {markedText(resultat)}</div>}
     </div>
   );
 }
 
-// Felles ramme for simuleringene i forelesning 10.
+// Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Farger fra EXPLANATION_COLORS for kontrast.
+// final: siste steg. Overskriften starter med «Ferdig!» i grønt (avsnitt 31).
+function YellowBox10({ eq, txt, minH = 96, extra = null, final = false }) {
+  return (
+    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
+      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: EXPLANATION_COLORS.ok, fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{markedText(eq, EXPLANATION_COLORS)}</div>}
+      {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{markedText(txt, EXPLANATION_COLORS)}</div>}
+      {extra}
+    </div>
+  );
+}
+
+// Felles ramme for RELAX, Bellman-Ford, DAG-Shortest-Paths og PRINT-PATH. Dijkstra bruker StepPlayer.
 // steps: [{ line, phase, banner, what, vars: [[navn, verdi]] }]. figure(st) returnerer SVG for steget.
 export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, lineFor = null, extra = null, nodeIds = null }) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
@@ -41,7 +54,7 @@ export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, li
   const prevRound = [...roundIdx].reverse().find(k => k < cur) ?? 0;
   return (
     <section data-sim="1" style={{ containerType: "inline-size", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <style>{`.sim10-grid,.sim10-figure-values{display:grid;gap:12px;align-items:start;grid-template-columns:minmax(0,1fr)}.sim10-values{margin:auto;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;text-align:center}.sim10-values th,.sim10-values td{padding:3px 7px;border-bottom:1px solid var(--line)}@container (min-width:720px){.sim10-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}@container (min-width:940px){.sim10-figure-values{grid-template-columns:minmax(0,1fr) auto}}`}</style>
+      <style>{`.sim10-grid,.sim10-figure-values{display:grid;gap:12px;align-items:start;grid-template-columns:minmax(0,1fr)}@container (min-width:720px){.sim10-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}@container (min-width:940px){.sim10-figure-values{grid-template-columns:minmax(0,1fr) auto}}`}</style>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
         <b style={{ fontSize: 16 }}>{title}</b>
         <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
@@ -51,14 +64,7 @@ export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, li
         <div style={{ minWidth: 0 }}>
           <div className="sim10-figure-values">
             <div style={{ minWidth: 0 }}>{figure(st, cur)}</div>
-            {nodeIds && <table className="sim10-values" aria-label="Avstander og forgjengere">
-              <thead><tr><th scope="col">Node</th><th scope="col">d</th><th scope="col">π</th></tr></thead>
-              <tbody>{nodeIds.map(id => <tr key={id} style={{ background: id === st.f.v || id === st.f.u ? "var(--line)" : undefined }}>
-                <th scope="row">{id}</th>
-                <td>{st.f.d[id] === undefined ? "–" : dd(st.f.d[id])}</td>
-                <td>{st.f.pi[id] === undefined ? "–" : st.f.pi[id] ?? "NIL"}</td>
-              </tr>)}</tbody>
-            </table>}
+            {nodeIds && <EstimateTable nodes={nodeIds} d={st.f.d} pi={st.f.pi} marked={[st.f.u, st.f.v]} />}
           </div>
           {extra && <ReservertHoyde steg={steps} st={st} vis={s => <div style={{ marginTop: 6 }}>{extra(s, steps.indexOf(s))}</div>} />}
         </div>
@@ -78,10 +84,10 @@ export function Sim10({ steps, code, title, macTitle, figure, minYellow = 90, li
             </div>
           )}
           {showCode && code && <div style={{ marginTop: 6 }}>
-            <PseudocodeWindow lines={code} active={active} title={macTitle || "Pseudokode"} colors={VCODE10} colorVars={WIN10} fontSize="clamp(12px, 2.4vw, 15px)" />
+            <PseudocodeWindow lines={code} active={active} title={macTitle || "Pseudokode"} colors={PATH_COLORS} colorVars={PATH_CODE_VARS} fontSize="clamp(12px, 2.4vw, 15px)" />
           </div>}
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel10 vars={s.vars} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} final={steps.indexOf(s) === steps.length - 1} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt10(s.why)}</div> : null} />} />}
+          <ReservertHoyde steg={steps} st={st} vis={s => <VariablePanel vars={s.vars} />} />
+          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox10 eq={s.banner} txt={s.what} minH={minYellow} final={steps.indexOf(s) === steps.length - 1} extra={s.why ? <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{markedText(s.why)}</div> : null} />} />}
         </div>
       </div>
     </section>

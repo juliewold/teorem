@@ -32,15 +32,13 @@ function Variables({ step }: { step: InsertionSortStep }) {
   );
 }
 
-function Explanation({ step }: { step: InsertionSortStep }) {
+function explanation(step: InsertionSortStep) {
   const { heading, text } = explainStep(step);
-  return (
-    <>
-      <div className="insertion-sort-heading">{withBoxes(heading)}</div>
-      <div className="insertion-sort-text">{withBoxes(text)}</div>
-      {step.isTrue !== null && <div className="insertion-sort-answer">Svar: {step.isTrue ? "Ja" : "Nei"}</div>}
-    </>
-  );
+  return {
+    heading: withBoxes(heading),
+    text: withBoxes(text),
+    extra: step.isTrue !== null && <div className="insertion-sort-answer">Svar: {step.isTrue ? "Ja" : "Nei"}</div>,
+  };
 }
 
 function Counters({ step }: { step: InsertionSortStep }) {
@@ -66,7 +64,7 @@ export function InsertionSortSimulation({ values = INSERTION_SORT_EXAMPLE }: { v
       figure={step => <InsertionSortFigure step={step} />}
       code={step => <InsertionSortCode active={step.line ? [step.line] : []} next={nextLine(step)} />}
       variables={step => <Variables step={step} />}
-      explanation={step => <Explanation step={step} />}
+      explanation={explanation}
       footer={step => <Counters step={step} />}
     />
   );

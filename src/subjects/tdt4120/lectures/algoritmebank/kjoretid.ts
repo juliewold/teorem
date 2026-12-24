@@ -154,11 +154,6 @@ export const KT: Record<string, string[][]> = {
   "MST-Prim": [
     ["Binær haug", "$O(E \\lg V)$", "Nabolister, konstant tid for medlemskap i $Q$ og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$."],
     ["Fibonacci-haug", "$O(E + V \\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."]],
-  "Dijkstra": [
-    ["Binær haug", "$O((V+E)\\lg V)$", "Med nabolister og alle noder i køen: $V$ uttak og høyst $E$ reduksjoner i $O(\\lg V)$ hver. Hvis alle noder nås, forenkles grensen til $O(E\\lg V)$."],
-    ["Fibonacci-haug", "$O(E+V\\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ reduksjoner i amortisert $O(1)$."],
-    ["Lineært valg", "$O(V^2)$", "Køen er en vanlig tabell: hvert av $V$ uttak søker gjennom den, og de $E$ kantene undersøkes én gang. $O(V^2+E)=O(V^2)$."],
-  ],
   "Bellman-Ford": [
     ["Kantliste (som i pseudokoden)", "$\\Theta(VE)$", "Lysarkene oppgir $\\Theta(VE)$: $V-1$ runder gjennom alle $E$ kantene. Initialisering tar $\\Theta(V)$ og kontrollrunden $\\Theta(E)$."],
     ["Nabolister", "$O(V^2+VE)$", "CLRS oppgir denne grensen for nabolister: hver runde besøker også alle $V$ listene. Den er $O(VE)$ når $E\\ge V$."]],
@@ -297,7 +292,6 @@ export const VARIABLER: Record<string, string> = {
   "Strongly-Connected-Components": "$V$ = antall noder, $E$ = antall kanter",
   "MST-Kruskal": "$E$ = antall kanter, $V$ = antall noder",
   "MST-Prim": "$V$ = antall noder, $E$ = antall kanter",
-  "Dijkstra": "$V$ = antall noder, $E$ = antall kanter",
   "Bellman-Ford": "$V$ = antall noder, $E$ = antall kanter",
   "DAG-Shortest-Paths": "$V$ = antall noder, $E$ = antall kanter",
   "Initialize-Single-Source": "$V$ = antall noder",

@@ -69,3 +69,13 @@ test("the flashcards and the lesson give the runtimes in the library", async () 
   assert.deepEqual(["best", "average", "worst"].map(name => runtimeCards.find(card => card.slug === "runtime-insertion-" + name).answer), times);
   assert.deepEqual(table.map(row => row[2]), times);
 });
+
+test("the flashcards about Dijkstra give the runtimes in the library", async () => {
+  const { runtimeCards } = await load("flashcards/tdt4120RuntimeCards.ts");
+  const answer = slug => runtimeCards.find(card => card.slug === "runtime-dijkstra-" + slug).answer;
+  const time = name => factsOf({ n: "Dijkstra" }).runtimes.find(row => row.case === name).time;
+  assert.equal(answer("binary"), time("Binær haug"));
+  assert.equal(answer("fibonacci"), time("Fibonacci-haug"));
+  // The card asks for the worst case, where the bound is tight.
+  assert.equal(answer("array"), time("Lineært valg").replace("O", "\\Theta"));
+});
