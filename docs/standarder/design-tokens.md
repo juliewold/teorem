@@ -107,6 +107,7 @@ komponenter legges inn i `theme.css`.
 - Tre bredder: oversikter bruker full bredde (1280 px), arbeidssider i én spalte `--page-width-reading` (880 px), og
   løpende tekst `--page-width-text` (760 px). Undervisningen har egen
   kolonne og lesebredde, satt ett sted for alle fag i `LectureLayout.css`.
+- Navbaren er lik på alle sider. En side tilpasser seg navbarens ramme (`--site-max-width`, `--site-gutter`), aldri omvendt.
 
 ## Hjørner, skygger og lag
 

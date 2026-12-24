@@ -9,6 +9,8 @@
   --page-space-top: var(--space-32);
   --page-space-bottom: var(--space-48);
 }
+/* Every page keeps room for the scrollbar, so the top bar stays in place between short and long pages. */
+html { scrollbar-gutter: stable; }
 .site-container,
 .page-container {
   width: min(var(--site-max-width), calc(100% - 2 * var(--site-gutter)));
