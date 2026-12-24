@@ -13,6 +13,8 @@ type SubjectCardProps = {
   icon?: string;
   to?: string;
   isEmpty?: boolean;
+  /** Shows the card muted without locking it. Empty subjects are always muted. */
+  muted?: boolean;
   emptyText?: string;
   footer?: ReactNode;
   selection?: { selected: boolean; onToggle: () => void; disabled: boolean };
@@ -27,6 +29,7 @@ export const SubjectCard = ({
   icon,
   to,
   isEmpty = false,
+  muted = false,
   emptyText,
   footer,
   selection,
@@ -56,7 +59,7 @@ export const SubjectCard = ({
   // Empty subjects are shown muted and are not links, so they cannot be opened.
   if (isEmpty) {
     return (
-      <div className={`ui-card subject-card subject-card-${color} subject-card-unavailable`}>
+      <div className={`ui-card subject-card subject-card-${color} subject-card-muted subject-card-unavailable`}>
         <Lock className="subject-card-lock" size={16} aria-hidden="true" />
 
         {content}
@@ -78,7 +81,7 @@ export const SubjectCard = ({
   return (
     <Link
       to={to ?? `/fag/${id}`}
-      className={`ui-card subject-card subject-card-${color}`}
+      className={`ui-card subject-card subject-card-${color}${muted ? " subject-card-muted" : ""}`}
     >
       {content}
     </Link>

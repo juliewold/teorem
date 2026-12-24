@@ -22,23 +22,11 @@
   .recent-learning .ui-button { grid-column: 1 / -1; }
 }
 
-/* Compact subject cards: icon and code on one row, the full title, then the progress. */
-.personal-subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--space-16); }
+/* The subject cards have a neutral frame here, since the progress shows the subject colour. */
 .personal-subject-card { position: relative; display: flex; min-width: 0; }
 .personal-subject-card > .subject-card,
-[data-theme="dark"] .personal-subject-card > .subject-card { width: 100%; min-height: 0; border-left: 1px solid var(--app-border); }
+[data-theme="dark"] .personal-subject-card > .subject-card { width: 100%; border-left: 1px solid var(--app-border); }
 .personal-subject-card > .subject-card:has(> .subject-card-link:hover) { border-left-color: var(--app-control-border); }
-.personal-subject-card :is(.subject-card-link, .subject-card-unavailable) {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: start; align-items: center; gap: var(--space-10) var(--space-12);
-}
-.personal-subject-card :is(h3, .subject-card-empty-text) { grid-column: 1 / -1; }
-.personal-subject-card h3 { font-size: var(--text-16); overflow-wrap: anywhere; }
-.personal-subject-card .subject-card-empty-text { margin: 0; color: var(--app-muted); font-size: var(--text-14); }
-.personal-subject-card .subject-card-icon { width: 36px; height: 36px; margin: 0; border-radius: var(--radius-10); }
-.personal-subject-card .subject-card-icon svg { width: 20px; height: 20px; }
-/* The lock sits on this row. */
-.personal-subject-card .subject-code { margin: 0; padding-right: var(--space-32); }
-.personal-subject-card .subject-card-unavailable > .subject-card-lock { top: 26px; }
 /* The link covers the card, also over the progress. */
 .personal-subject-card .subject-card-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius-16); }
 .personal-subject-card .subject-card-link:focus-visible { outline: none; }

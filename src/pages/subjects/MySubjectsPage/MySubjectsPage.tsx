@@ -65,7 +65,7 @@ export const MySubjectsPage = () => {
         <p>Legg til fagene du ønsker å jobbe med, så får du dem samlet her.</p>
         {pickerLink}
       </div>}
-      {semesterSubjects.length > 0 && <div className="personal-subject-grid">
+      {semesterSubjects.length > 0 && <div className="subject-card-grid">
         {semesterSubjects.map(saved => {
           const known = subjectIds.includes(saved.subjectId);
           const published = publications?.get(saved.subjectId);
