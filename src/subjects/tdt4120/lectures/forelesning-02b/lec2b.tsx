@@ -197,7 +197,7 @@ function Reductions() {
       <h3>Reduksjoner og vanskegrad</h3>
       <PseudoBlock title="LØS-ENKELT-PROBLEM" lines={["enkel reduksjon", "// TODO: Fritt valg"]} />
       <PseudoBlock title="LØS-VANSKELIG-PROBLEM" lines={["enkel reduksjon", "// TODO: Alltid vanskelig!"]} />
-      <p><b>Lås og kiste:</b> Å åpne kista reduseres til å åpne låsen. Hvis låsen er lett å åpne, er kista lett. Kista kan aldri være lettere å åpne enn låsen.</p>
+      <p><b>Lås og kiste:</b> Å åpne kista reduseres til å åpne låsen. Hvis låsen er lett å åpne, er kista lett. Kista kan ikke være vanskeligere å åpne enn låsen, for låsen er én vei inn. Den kan være lettere, hvis det finnes en annen vei.</p>
     </div>
   );
 }

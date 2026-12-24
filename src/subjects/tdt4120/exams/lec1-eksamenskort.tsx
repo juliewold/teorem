@@ -356,7 +356,7 @@ export const EXAM_CARDS_PART_1 = [
   {
     id: "e24a-18", origin: { kind: "original" }, lecture: "2b", theme: 4, support: true, year: 2024, term: "5. august 2024", oppg: 18,
     title: "Reduksjoner mellom A og B", source: SRC_24A,
-    text: ["Din venn Lurvik studerer to beslutningsproblemer, A og B, der han har en eksponentiell algoritme for A og en polynomisk algoritme for B. Han har vist at A ikke kan løses raskere enn eksponentielt. Lurvik har også funnet reduksjoner fra A til B og fra B til A. Hva kan du si om kjøretiden til hver av disse reduksjonene? Forklar kort.", "Om vi ser på A og B som formelle språk, har Lurvik altså funnet to reduksjonsfunksjoner f og g, der $x \\in A$ hvis og bare hvis $f(x) \\in B$, og $x \\in B$ hvis og bare hvis $g(x) \\in A$."],
+    text: ["Din venn Lurvik studerer to beslutningsproblemer, A og B, der han har en eksponentiell algoritme for A og en polynomisk algoritme for B. Han har vist at A ikke kan løses raskere enn eksponentielt. Lurvik har også funnet reduksjoner fra A til B og fra B til A. Hva kan du si om kjøretiden til hver av disse reduksjonene? Forklar kort.", "Om vi ser på A og B som formelle språk, har Lurvik altså funnet to reduksjonsfunksjoner f og g, der $x \\in A$ hvis og bare hvis $f(x) \\in B$, og $x \\in B$ hvis og bare hvis $g(x) \\in A$.", "Spørsmålet er hva du kan si om kjøretiden som kreves for å beregne reduksjonsfunksjonene f og g.", "I pensum antas en reduksjon generelt å ha polynomisk kjøretid, men her kan du se bort fra det."],
     ownOptions: true,
     options: [
       { t: "Reduksjonen fra A til B må være minst eksponentiell, ellers kunne A løses raskere enn eksponentielt." },
