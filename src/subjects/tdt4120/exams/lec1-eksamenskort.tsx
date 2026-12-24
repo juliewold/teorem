@@ -86,10 +86,10 @@ export const EXAM_CARDS_PART_1 = [
     options: [{ t: "$\\mathcal{O}(n)$" }, { t: "$\\Theta(n)$" }, { t: "$\\Omega(n)$" }, { t: "$\\Theta(n^2)$" }]
   },
   {
-    id: "e24a-4", origin: { kind: "adapted", detail: "Eksamen spør om $O$, $\\Omega$ eller $\\Theta$, og ordlyden er litt annerledes." }, lecture: 1, theme: 4, year: 2024, term: "5. august 2024", oppg: 4,
+    id: "e24a-4", origin: { kind: "original", detail: "Svaralternativene er de tre notasjonene i oppgaven." }, lecture: 1, theme: 4, year: 2024, term: "5. august 2024", oppg: 4,
     title: "Best-case og asymptotisk notasjon", source: SRC_24A,
-    text: ["Hvis du skal beskrive best-case-kjøretiden til en algoritme, hvilken asymptotisk notasjon (av O, o eller Θ) er best å bruke, om mulig?"],
-    options: [{ t: "O" }, { t: "o" }, { t: "Θ" }]
+    text: ["Hvis du skal beskrive den beste kjøretiden til en algoritme (best-case), hvilken asymptotisk notasjon (av O, Ω eller Θ) er det best å bruke, om mulig?"],
+    options: [{ t: "O" }, { t: "Ω" }, { t: "Θ" }]
   },
   {
     id: "e23d-1a", origin: { kind: "original" }, lecture: 1, theme: 4, year: 2023, term: "12. desember 2023", oppg: 1,
