@@ -88,10 +88,9 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e26a-12", lecture: 13, theme: 3, year: 2026, term: "3. august 2026", oppg: 12,
+    id: "e26a-12", origin: { kind: "original" }, lecture: 13, theme: 3, year: 2026, term: "3. august 2026", oppg: 12,
     title: "NP-hard og NP-komplett", source: SRC_26A,
-    text: ["Hva er forskjellen mellom NP-hardhet og NP-kompletthet? Forklar kort. Du kan anta at det her bare er snakk om beslutningsproblemer."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: ["Hva er forskjellen mellom NP-hardhet og NP-kompletthet? Forklar kort. Du kan anta at det her kun er snakk om beslutningsproblemer."],
     ownOptions: true,
     options: [
       { t: "NP-komplette problemer er også i NP. NP-harde problemer trenger ikke å være det." },
@@ -101,10 +100,9 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e24a-9", lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 9,
+    id: "e24a-9", origin: { kind: "original" }, lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 9,
     title: "Binær ryggsekk er ikke polynomisk", source: SRC_24A,
     text: ["Løsningen på det binære ryggsekkproblemet (0-1 knapsack) har kjøretid Θ(nW), der n er antall gjenstander og W er kapasiteten til ryggsekken. Er dette en polynomisk algoritme? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Nei: W kan være eksponentielt stor i forhold til antall bits i input." },

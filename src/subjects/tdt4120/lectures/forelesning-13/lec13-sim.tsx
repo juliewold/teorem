@@ -1,25 +1,21 @@
-// @ts-nocheck
 // Forelesning 13: felles oppsett for simuleringene, etter Insertion-Sort (forelesning 1, visuell standard avsnitt 2 og 33).
-// Venstre kolonne: figuren. Høyre kolonne, ovenfra og ned: knapper, pseudokode, variabelpanel, ja/nei-markering og gul boks.
+// Venstre kolonne: figuren. Høyre kolonne, ovenfra og ned: knapper, variabelpanel, ja/nei-markering og gul boks.
 // Alle simuleringer bruker samme komponent, slik at knapper, høyder og plassering er like.
-import * as React from "react";
-import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import type { ReactNode } from "react";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { ROLLE13, VCOL13_DARK, VarsPanel13, YellowBox13, JaNei13, pageCol } from "./lec13-farger";
+import { ROLLE13, VarsPanel13, YellowBox13, JaNei13, pageCol, type Rolle13, type Var13 } from "./lec13-farger";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
-// Høyden på pseudokodepanelet er fast, slik at knappene og boksene ikke hopper.
-const CODE_H = 280;
-
 // Steg:
-//   line: aktiv kodelinje (eller flere), eq: én linje med beregning, txt: én linje med hva som skjer,
+//   line: kodelinjen steget hører til (eller flere), eq: én linje med beregning, txt: én linje med hva som skjer,
 //   vars: variabelpanelet, q og cond: ja/nei-spørsmål («Ja» eller «Nei»), final: siste steg («Ferdig!»), render-felt etter behov.
-export function Sim13({ title, steps, render, codeLines, codeTitle, minExpl = 120 }) {
+export type Steg13 = { line?: string | string[]; eq?: string; txt?: string; vars?: Var13[]; q?: string; cond?: string; final?: boolean };
+
+export function Sim13<S extends Steg13>({ title, steps, render, minExpl = 120 }: { title: string; steps: readonly S[]; render: (step: S) => ReactNode; minExpl?: number }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
-  const active = st.line == null ? [] : Array.isArray(st.line) ? st.line : [st.line];
   const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
   const harVars = steps.some(s => s.vars);
   return (
@@ -40,11 +36,6 @@ export function Sim13({ title, steps, render, codeLines, codeTitle, minExpl = 12
             <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
             <button onClick={S.end} style={btn}>⏭ Siste</button>
           </div>
-          {codeLines && (
-            <div style={{ marginTop: 8, height: CODE_H }}>
-              <PseudocodeWindow lines={codeLines} active={active} title={codeTitle} maxHeight={CODE_H - 44} colors={VCOL13_DARK} />
-            </div>
-          )}
           {harVars && <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel13 items={s.vars || []} />} />}
           <ReservertHoyde steg={steps} st={st} vis={s => (
             <div>
@@ -60,7 +51,7 @@ export function Sim13({ title, steps, render, codeLines, codeTitle, minExpl = 12
 
 // ---------- Graf med roller ----------
 // Kanter: base (grå), cert (orange sti), ok (grønn, sjekket), cur (blå, sjekkes nå), bad (rød, feil), add (lime, ny), cycle (grønn sykel).
-const KANT = {
+const KANT: Record<string, { stroke: string; w: number; dash?: string; op: number }> = {
   base:  { stroke: "var(--muted)", w: 1.5, dash: undefined, op: 0.8 },
   cert:  { stroke: pageCol("p"), w: 3, dash: undefined, op: 1 },
   ok:    { stroke: pageCol("ok"), w: 3.5, dash: undefined, op: 1 },
@@ -71,13 +62,15 @@ const KANT = {
 };
 
 // nodes: {navn: [x, y]}. edges: [a, b, stil]. nodeRole: {navn: rolle}. Nodene er sirkler, og rollenoder har rollens tint.
-export function Graf13({ nodes, edges, nodeRole = {}, aria = "" }) {
+export type Noder13 = Record<string, [number, number]>;
+export type Kant13 = [a: string | number, b: string | number, stil: string];
+export function Graf13({ nodes, edges, nodeRole = {}, aria = "" }: { nodes: Noder13; edges: readonly Kant13[]; nodeRole?: Partial<Record<string, Rolle13>>; aria?: string }) {
   return (
     <svg viewBox="0 0 360 250" width="100%" style={{ display: "block", maxWidth: 520, margin: "0 auto" }} role="img" aria-label={aria}>
       {edges.map(([a, b, s], k) => {
         const [x1, y1] = nodes[a];
         const [x2, y2] = nodes[b];
-        const st = KANT[s || "base"];
+        const st = KANT[s];
         // En feil kant (ikke i G) buer utenom nodene, så den ikke ser ut som en kant som går gjennom en node.
         if (s === "bad") {
           const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
@@ -93,7 +86,7 @@ export function Graf13({ nodes, edges, nodeRole = {}, aria = "" }) {
         return (
           <g key={n}>
             <circle cx={x} cy={y} r={14} style={{ fill: r ? ROLLE13[r].bg : "var(--surface)", stroke: r ? pageCol(r) : "var(--fg)", strokeWidth: 2 }} />
-            <text x={x} y={y + 5} textAnchor="middle" style={{ fill: r ? pageCol(r) : "var(--fg)", fontSize: 14, fontWeight: 600 }}>{n}</text>
+            <text x={x} y={y + 5} textAnchor="middle" style={{ fill: r ? ROLLE13[r].c : "var(--fg)", fontSize: 14, fontWeight: 600 }}>{n}</text>
           </g>
         );
       })}
@@ -103,8 +96,8 @@ export function Graf13({ nodes, edges, nodeRole = {}, aria = "" }) {
 
 // ---------- Tallinje for binærsøk ----------
 // Verdiene 0 til 20 ligger på en tallinje. lo, hi og k har hver sin rolle og sitt tegn, og ja/nei vises ved k.
-export function TallLinje13({ lo, hi, k, p, svar, ferdig = false, aria = "" }) {
-  const X = v => 40 + v * 14;
+export function TallLinje13({ lo, hi, k, p, svar, ferdig = false, aria = "" }: { lo: number; hi: number; k: number | null; p: number | null; svar: string | null; ferdig?: boolean; aria?: string }) {
+  const X = (v: number) => 40 + v * 14;
   const yAks = 104;
   return (
     <svg viewBox="0 0 360 200" width="100%" style={{ display: "block", maxWidth: 520, margin: "0 auto" }} role="img" aria-label={aria}>
@@ -125,7 +118,7 @@ export function TallLinje13({ lo, hi, k, p, svar, ferdig = false, aria = "" }) {
       {/* k: stiplet linje og ja/nei-merke */}
       {k !== null && <line x1={X(k)} y1={62} x2={X(k)} y2={yAks} style={{ stroke: pageCol("k"), strokeWidth: 2, strokeDasharray: "5 4" }} />}
       {k !== null && <text x={X(k)} y={56} textAnchor="middle" style={{ fill: pageCol("k"), fontSize: 14, fontWeight: 600 }}>{"k"}</text>}
-      {svar && (
+      {svar && k !== null && (
         <g>
           <rect x={X(k) + 8} y={38} width={44} height={20} rx={8} style={{ fill: svar === "Ja" ? ROLLE13.ok.c : ROLLE13.bad.c }} />
           <text x={X(k) + 30} y={52} textAnchor="middle" style={{ fill: "#fff", fontSize: 13, fontWeight: 600 }}>{svar}</text>

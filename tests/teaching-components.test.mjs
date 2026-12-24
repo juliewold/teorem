@@ -11,6 +11,7 @@ const topics = [
   "forelesning-01/lec1-temaer.tsx", "forelesning-01/lec1-insertion-sort.tsx", "forelesning-01/lec1-ov1-steg.tsx",
   "forelesning-02a/lec2a.tsx", "forelesning-02b/lec2b.tsx",
   "forelesning-10/lec10.tsx", "forelesning-10/lec10-dijkstra.tsx",
+  "forelesning-13/lec13.tsx", "forelesning-14/lec14.tsx",
 ].map(name => `src/subjects/tdt4120/lectures/${name}`);
 
 test("the shared teaching components take their colours from tokens", () => {
@@ -40,9 +41,13 @@ test("a converted topic is type checked and uses no older box, table or fold", (
 
 test("every task in a converted topic has an origin", () => {
   const cards = readdirSync(join(root, "src/subjects/tdt4120/exams")).map(name => read(`src/subjects/tdt4120/exams/${name}`)).join("\n");
+  // The cards for exercise 13 are made by one function, which sets the origin and the number.
+  const generated = /id: "ov13-" \+ oppg, origin: \{ kind: "exercise" \}/.test(cards);
   const ids = topics.flatMap(file => [...read(file).matchAll(/<ExamSection ids=\{\[([^\]]+)\]/g)].flatMap(match => match[1].match(/"[^"]+"/g)));
-  assert.equal(ids.length, 99);
+  assert.equal(ids.length, 140);
   for (const id of ids) {
+    const number = id.match(/^"ov13-(\d+)"$/)?.[1];
+    if (generated && number && cards.includes(`  ov(${number}, `)) continue;
     const origin = cards.match(new RegExp(`id: ${id}, origin: \\{ kind: "(original|adapted|exercise|own)"(, detail: ")?`));
     assert.ok(origin, `${id} has no origin`);
     if (origin[1] === "adapted") assert.ok(origin[2], `${id} does not say what is changed`);
