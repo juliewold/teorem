@@ -55,6 +55,14 @@ export const VT9 = {
   rank: "var(--v-n)", p: "var(--v-ptr)", "x.p": "var(--v-ptr)", fs: "var(--v-d)"
 };
 
+// Rollefarge for tekst direkte på siden. Lys modus bruker CHIP9. Mørk modus bruker tokenet fra VT9, gjennom broen
+// --theme-v-* i forelesninger.css. I den gule boksen (lys-flate) er broen slått av, så der brukes alltid CHIP9.
+const BRO9 = {
+  u: "i", v: "L", A: "A", S: "B", Q: "C", key: "key", pi: "p", w: "m", wA: "m", r: "r", x: "R", y: "y", rank: "n",
+  p: "ptr", "x.p": "ptr", fs: "d", ok: "ok", bad: "bad"
+};
+const tekst9 = key => (BRO9[key] ? `var(--theme-v-${BRO9[key]}, ${VCOL9[key]})` : `var(--theme-text, ${CHIP9.t})`);
+
 // Lys tint av en rollefarge: 14 % hvit, som i forelesning 5 (CHIP5). Brikken er lys i begge moduser.
 export function tint9(hex) {
   const n = parseInt(hex.slice(1), 16);
@@ -109,7 +117,7 @@ function plain(s, prefix, full, off) {
     if (/\d/.test(m[0])) {
       const at = off + m.index;
       const role = numRole(full.slice(0, at), full.slice(at + m[0].length, at + m[0].length + 14));
-      out.push(<span key={prefix + "n" + k++} style={{ color: VCOL9[role] || CHIP9.t, fontWeight: 600 }}>{m[0]}</span>);
+      out.push(<span key={prefix + "n" + k++} style={{ color: tekst9(role), fontWeight: 600 }}>{m[0]}</span>);
     } else out.push(<span key={prefix + "n" + k++} data-chip="t" style={{ display: "inline-block", minWidth: 20, textAlign: "center", padding: "0 4px", margin: "0 2px", borderRadius: 6, border: "1px solid #78716c", background: "#ffffff", color: CHIP9.t, fontWeight: 600 }}>{m[0]}</span>);
     last = m.index + m[0].length;
   }
@@ -123,7 +131,7 @@ function auto(s, prefix, full, off) {
   while ((m = AUTO9.exec(s))) {
     if (m.index > last) out.push(...plain(s.slice(last, m.index), prefix + "p" + k, full, off + last));
     const key = keyOf(m[0]);
-    out.push(<span key={prefix + "a" + k++} style={{ color: VCOL9[key] || CHIP9.t, fontWeight: 600 }}>{m[0]}</span>);
+    out.push(<span key={prefix + "a" + k++} style={{ color: tekst9(key), fontWeight: 600 }}>{m[0]}</span>);
     last = m.index + m[0].length;
   }
   if (last < s.length) out.push(...plain(s.slice(last), prefix + "e", full, off + last));
@@ -138,7 +146,7 @@ export function lt9(s) {
   while ((m = MARK9.exec(s))) {
     if (m.index > last) out.push(...auto(s.slice(last, m.index), "p" + idx, s, last));
     const key = keyOf(m[1]);
-    out.push(<span key={"c" + idx++} style={{ color: VCOL9[key] || CHIP9.t, fontWeight: 600 }}>{m[2]}</span>);
+    out.push(<span key={"c" + idx++} style={{ color: tekst9(key), fontWeight: 600 }}>{m[2]}</span>);
     last = m.index + m[0].length;
   }
   if (last < s.length) out.push(...auto(s.slice(last), "t" + idx, s, last));
@@ -172,7 +180,7 @@ export function VarsPanel9({ vars }) {
 // final: siste steg. Overskriften starter med «Ferdig!» i grønt (avsnitt 31).
 export function YellowBox9({ eq, txt, minH = 96, extra = null, final = false }) {
   return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: CHIP9.t }}>
+    <div aria-live="polite" className="lys-flate" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: CHIP9.t }}>
       {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: CHIP9.ok, fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt9(eq)}</div>}
       {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt9(txt)}</div>}
       {extra}

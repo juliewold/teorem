@@ -92,6 +92,24 @@ komponenter legges inn i `theme.css`.
   stilark bruker tall eller tyngre vekter.
 - Leksjoner, notatinnhold og eksamensnotater har egne størrelser. De endres ikke som del av grensesnittet.
 
+## Farger i undervisningen
+
+Rollefargene hører til undervisningen og er atskilt fra produktets farger, men de bruker de samme temavariablene. Et fag får ikke et
+eget fargesystem. Velg farge etter flaten teksten står på:
+
+| Flate | Farge |
+|---|---|
+| Siden, et kort eller en tabell (følger temaet) | En variabel som følger temaet: `--fg` og `--muted`, `--v-*`, `--c10-*` til `--c13-*` i TDT4120 og `side` fra `rolleStil` i TDT4160 |
+| Pastellbrikke, gul boks eller hvit brikke (lys i begge temaer) | Fast, mørk farge: `tekst` fra `rolleStil`, `PASTELL_TEKST` for nøytral tekst, eller den lyse varianten av rollefargen |
+| Kodevindu (mørkt i begge temaer) | Den mørke varianten av rollefargen |
+
+- Kravet er 4,5:1 for vanlig tekst og 3:1 for stor tekst, i begge temaer.
+- Har en rolle en egen lys verdi som skal bevares, brukes broen `var(--theme-v-x, <lys farge>)`. Variablene er bare satt i mørkt tema,
+  i `forelesninger.css`. Klassen `lys-flate` slår broen av inne i den gule boksen.
+- Farger i formler lages med `formulaColour(variabel, lys farge)` fra `components/common/MathText/texToHtml`. Formelen følger da temaet
+  uten å tegnes på nytt. Ikke skriv hex rett inn i LaTeX i ny kode.
+- Sett tekstfargen i SVG med `style={{ fill: … }}`. Attributtet `fill` på tekst blir overstyrt av `forelesninger.css`.
+
 ## Avstander
 
 - `margin`, `padding` og `gap` bruker `--space-4`, `-8`, `-12`, `-16`, `-24`, `-32` eller `-48`. Tallet er størrelsen i px.

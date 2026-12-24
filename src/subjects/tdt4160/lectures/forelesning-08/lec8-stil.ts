@@ -8,7 +8,7 @@ import type { FargeKart } from "../shared/farger";
 // bruke dem uten å blande eksporter.
 
 // Egen farge for feil vei og tømte plasser (flush). Den er ikke brukt av noen rolle, så den kan ikke forveksles med MEM.
-export const FEIL_FARGE = "#b91c1c";
+export const FEIL_FARGE = "var(--theme-danger-text, #b91c1c)";
 
 export const TOMT_STIL: CSSProperties = { border: `1px dashed ${FEIL_FARGE}`, color: FEIL_FARGE, background: "transparent", textDecoration: "line-through" };
 

@@ -1,4 +1,4 @@
-import { INAKTIV_STIL, ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
+import { INAKTIV_STIL, PASTELL_TEKST, ROLLE_FOR, brikkeStil, rolleStil } from "../shared/farger";
 import {
   KONTROLLORD, REGISTER, SIGNAL_STEG, STEG, STEGNAVN, STEG_LATENS_PS, signalerIRegister,
   type Instr, type Register, type Signal, type Steg, type Type,
@@ -78,7 +78,7 @@ export function FigurTidSammenligning() {
         return (
           <g key={`e${n}`}>
             <rect x={x} y={34} width={latens * SKALA - 4} height={34} rx={6} style={{ fill: rolleStil(ROLLE_FOR.tilstand).bg, stroke: rolleStil(ROLLE_FOR.tilstand).c, strokeWidth: 1.5 }} />
-            <text x={x + (latens * SKALA) / 2 - 2} y={56} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{navn}</text>
+            <text x={x + (latens * SKALA) / 2 - 2} y={56} textAnchor="middle" style={{ fill: PASTELL_TEKST, fontSize: 13, fontWeight: 600 }}>{navn}</text>
           </g>
         );
       })}
@@ -155,8 +155,8 @@ export function FigurFarer() {
       <text x={115} y={113} textAnchor="middle" style={{ fill: rolleStil(ROLLE_FOR.minne).tekst, fontSize: 13, fontWeight: 600 }}>Minne</text>
       <line x1={20} y1={58} x2={110} y2={80} style={{ stroke: rolleStil(STEG_ROLLE.IF).c, strokeWidth: 2.5 }} />
       <line x1={210} y1={58} x2={150} y2={80} style={{ stroke: rolleStil(STEG_ROLLE.MEM).c, strokeWidth: 2.5 }} />
-      <text x={12} y={50} style={{ fill: rolleStil(STEG_ROLLE.IF).c, fontSize: 12, fontWeight: 600 }}>IF vil hente</text>
-      <text x={196} y={50} textAnchor="end" style={{ fill: rolleStil(STEG_ROLLE.MEM).c, fontSize: 12, fontWeight: 600 }}>MEM vil lese</text>
+      <text x={12} y={50} style={{ fill: rolleStil(STEG_ROLLE.IF).side, fontSize: 12, fontWeight: 600 }}>IF vil hente</text>
+      <text x={196} y={50} textAnchor="end" style={{ fill: rolleStil(STEG_ROLLE.MEM).side, fontSize: 12, fontWeight: 600 }}>MEM vil lese</text>
       <text x={115} y={160} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 12 }}>Ett minne, to behov</text>
 
       {/* Datafare: verdien er ikke skrevet før den leses. */}
@@ -273,13 +273,13 @@ export function FigurDatastiEnkel({ program, sykel }: { program: Instr[]; sykel:
               <rect x={r.x} y={60} width={12} height={240} rx={2} style={{ fill: on ? s.bg : "var(--surface)", stroke: on ? s.c : "var(--muted)", strokeWidth: on ? 2 : 1 }} />
               <text x={r.x + 6} y={50} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13, fontWeight: 600 }}>{r.navn}</text>
               {tittel(r.steg) && (
-                <text x={r.x + 6} y={34} textAnchor="middle" style={{ fill: on ? s.c : "var(--muted)", fontSize: 13, fontWeight: 600 }}>{tittel(r.steg)}</text>
+                <text x={r.x + 6} y={34} textAnchor="middle" style={{ fill: on ? s.side : "var(--muted)", fontSize: 13, fontWeight: 600 }}>{tittel(r.steg)}</text>
               )}
             </g>
           );
         })}
         {STEG.map(steg => (
-          <text key={steg} x={({ IF: 150, ID: 325, EX: 520, MEM: 670, WB: 800 } as Record<Steg, number>)[steg]} y={338} textAnchor="middle" style={{ fill: aktivt(steg) ? farge(steg).c : "var(--muted)", fontSize: 15, fontWeight: 600 }}>
+          <text key={steg} x={({ IF: 150, ID: 325, EX: 520, MEM: 670, WB: 800 } as Record<Steg, number>)[steg]} y={338} textAnchor="middle" style={{ fill: aktivt(steg) ? farge(steg).side : "var(--muted)", fontSize: 15, fontWeight: 600 }}>
             {steg}
           </text>
         ))}

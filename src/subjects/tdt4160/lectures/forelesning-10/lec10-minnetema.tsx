@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ROLLE_FOR, rolleStil } from "../shared/farger";
+import { PASTELL_DEMPET, ROLLE_FOR, rolleStil } from "../shared/farger";
 import { ProvSelv } from "../shared/provselv";
 import { FigurDramBrikke, FigurHierarki, FigurSramCelle, SimSram } from "./lec10-minne";
 import { EksamenOrd21Hierarki } from "./lec10-eksamen";
@@ -34,7 +34,7 @@ function Venting() {
           </button>
         ))}
       </div>
-      <div className="t4160-m10-tall" style={{ color: rolleStil(t.rolle).c }}>
+      <div className="t4160-m10-tall" style={{ color: rolleStil(t.rolle).side }}>
         {fmt(t.lav)}–{fmt(t.hoy)} sykler
       </div>
       <p className="t4160-m10-tekst-liten">{t.navn} svarer på {t.tid}. Hver rute under er én syklus.</p>
@@ -111,8 +111,8 @@ function Latch() {
       <div className="t4160-m10-to-kol">
         <svg viewBox="0 0 240 150" width={240} xmlns="http://www.w3.org/2000/svg" role="img" className="t4160-m10-svg" aria-label={`SRAM-bit: verdi ${vis}, strøm ${strom ? "på" : "av"}`}>
           <rect x={60} y={20} width={120} height={100} rx={12} fill={s.bg} stroke={s.c} strokeWidth={3} />
-          <text x={120} y={44} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 13 }}>latch</text>
-          <text x={120} y={100} textAnchor="middle" style={{ fill: strom ? s.tekst : "var(--muted)", fontSize: 48, fontWeight: 600 }}>{vis}</text>
+          <text x={120} y={44} textAnchor="middle" style={{ fill: PASTELL_DEMPET, fontSize: 13 }}>latch</text>
+          <text x={120} y={100} textAnchor="middle" style={{ fill: strom ? s.tekst : PASTELL_DEMPET, fontSize: 48, fontWeight: 600 }}>{vis}</text>
           <circle cx={120} cy={138} r={6} fill={strom ? "#16a34a" : "#dc2626"} />
           <text x={132} y={142} style={{ fill: "var(--muted)", fontSize: 12 }}>{strom ? "strøm på" : "strøm av"}</text>
         </svg>
@@ -222,7 +222,7 @@ function DramCelle() {
           <text x={6} y={162} style={{ fill: "var(--muted)", fontSize: 11 }}>Grense: {GRENSE}</text>
         </svg>
         <div>
-          <div className="t4160-m10-tall" style={{ color: lesbar ? s.c : "var(--muted)" }}>
+          <div className="t4160-m10-tall" style={{ color: lesbar ? s.side : "var(--muted)" }}>
             {tapt ? "?" : "1"}
           </div>
           <p className="t4160-m10-tekst-liten">Verdien som kan leses: {tapt ? "ingen" : "1"}. Ladning nå: {lad}.</p>

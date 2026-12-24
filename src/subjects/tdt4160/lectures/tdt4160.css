@@ -248,6 +248,7 @@
 .fl-root .t4160-datasti-intro-linje { margin: 0; font-size: 0.9rem; line-height: 1.45; }
 .fl-root .t4160-datasti-intro-verdier { display: flex; flex-wrap: wrap; gap: 6px; }
 .fl-root .t4160-datasti-intro-fra { color: var(--muted); font-size: 0.85rem; }
+.fl-root .t4160-chip .t4160-datasti-intro-fra { color: var(--f3-minne-c); }
 .fl-root .t4160-datasti-intro-beqfigur { width: 100%; max-width: 360px; height: auto; display: block; }
 .fl-root .t4160-datasti-intro-beqfigur text { font-family: var(--font-sans); }
 .fl-root .t4160-datasti-intro-bits { display: flex; gap: 2px; width: 100%; }
@@ -914,7 +915,7 @@
 .fl-root .t4160-m10-tittel { font-weight: var(--weight-semibold); font-size: 1.1rem; }
 .fl-root .t4160-m10-tall { font-size: 2.1rem; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; margin: 6px 0; }
 .fl-root .t4160-m10-tekst-liten { font-size: 0.88rem; color: var(--muted); }
-.fl-root .t4160-m10-advarsel { font-size: 0.95rem; font-weight: var(--weight-semibold); color: #b91c1c; }
+.fl-root .t4160-m10-advarsel { font-size: 0.95rem; font-weight: var(--weight-semibold); color: var(--theme-danger-text, #b91c1c); }
 .fl-root .t4160-m10-valg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .fl-root .t4160-m10-valg button[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; font-weight: var(--weight-semibold); }
 .fl-root .t4160-m10-valg button:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -1063,8 +1064,8 @@
   white-space: normal;
 }
 /* Farger for registre som skaper avhengigheter, og for instruksjonene I1–I5 i samlebåndseksempler.
-   De er lyse nok på mørk bakgrunn i mørk modus. */
-:root {
+   De er lyse nok på mørk bakgrunn i mørk modus. Register- og avhengighetsbrikkene er lyse i begge moduser og beholder de mørke fargene. */
+:root, .t4160-f8-reg {
   --f8-r1: #1d4ed8;
   --f8-r2: #0e7490;
   --f8-r3: #7e22ce;

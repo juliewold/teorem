@@ -1,7 +1,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { SRC_23A, SRC_26A } from "./lec1-eksamenskort";
-import { MK } from "../lectures/forelesning-03/lec3-splitt-og-hersk-farger";
+import { mc } from "../lectures/forelesning-03/lec3-splitt-og-hersk-farger";
 import { SRC_22D, SRC_23D, SRC_24D, SRC_25D, SRC_O3 } from "./eksamenKilder";
 
 // 2017 desember: oppgavetekst og løsning er lest fra PDF-ene. Lenken til oppgaven mangler, fordi den ikke er i Drive-listen.
@@ -16,8 +16,8 @@ const SRC_21A = { oppg: "2021.aug.tdt4120.oppg.no.pdf", losn: "2021.aug.tdt4120.
 // ovNo: øvingsnummer for øvingskort (practice: true).
 
 // Farger i matematikken i løsningene: samme skjema som masterteoremet i forelesning 3
-export const XC_HEX = { ...MK, t3: MK.tot };  // samme farger som figurene (lec3-splitt-og-hersk-farger)
-export const xc = (k, s) => "\\textcolor[rgb]{" + [1, 3, 5].map(i => (parseInt(XC_HEX[k].slice(i, i + 2), 16) / 255).toFixed(3)).join(",") + "}{" + s + "}";
+// Samme farger som figurene. Tilfelle 3 har fargen for summer.
+export const xc = (k, s) => mc(k === "t3" ? "tot" : k, s);
 
 export const EXAM_CARDS_PART_2 = [
   {

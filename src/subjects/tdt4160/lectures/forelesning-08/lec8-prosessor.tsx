@@ -100,7 +100,7 @@ function Bar({ navn, x, aktiv, steg, tekst, tekstFarge, hold = false }: { navn: 
       <rect x={x} y={TOPP} width={14} height={BUNN - TOPP} rx={3}
         style={{ ...HALO, fill: "var(--surface)", stroke: aktiv ? (tekstFarge ?? s.c) : "var(--muted)", strokeWidth: aktiv ? 2.4 : 1.2 }} />
       {hold && <rect x={x - 4} y={TOPP - 4} width={22} height={BUNN - TOPP + 8} rx={6} fill="none" stroke={rolleStil(ROLLE_FOR.tilstand).c} strokeWidth={2.4} strokeDasharray="5 3" />}
-      <text x={x + 7} y={BUNN + 16} textAnchor="middle" style={{ ...HALO, fill: aktiv ? s.c : "var(--fg)", opacity: aktiv ? 1 : 0.6, fontSize: 11, fontWeight: 600 }}>{navn}</text>
+      <text x={x + 7} y={BUNN + 16} textAnchor="middle" style={{ ...HALO, fill: aktiv ? s.side : "var(--fg)", opacity: aktiv ? 1 : 0.6, fontSize: 11, fontWeight: 600 }}>{navn}</text>
       {tekst && (
         <text transform={`rotate(-90 ${x + 7} ${TOPP + 90})`} x={x + 7} y={TOPP + 90} textAnchor="middle"
           style={{ ...HALO, fill: tekstFarge ?? s.tekst, fontSize: 12, fontWeight: 600 }}>{tekst}</text>
@@ -281,7 +281,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
 
   const verdi = (x: number, y: number, t: string | undefined, farge: string, anker: "start" | "middle" | "end" = "start") =>
     t === undefined ? null : <text x={x} y={y} textAnchor={anker} style={{ ...HALO, fill: farge, fontSize: 12, fontWeight: 600 }}>{t}</text>;
-  const regEllerRolle = (reg: number | undefined, rolle: string) => regFarge(reg) ?? farge(rolle as Stadium).tekst;
+  const regEllerRolle = (reg: number | undefined, rolle: string) => regFarge(reg) ?? farge(rolle as Stadium).side;
 
   return (
     <div className="t4160-f8-prosessor">
@@ -289,7 +289,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         {/* Stegoverskrifter */}
         {(["IF", "ID", "EX", "MEM", "WB"] as Stadium[]).map((s, n) => {
           const x = [120, 330, 600, 800, 940][n];
-          return <text key={s} x={x} y={22} textAnchor="middle" style={{ ...HALO, fill: aktiv(s) ? farge(s).c : "var(--muted)", fontSize: 14, fontWeight: 600 }}>{s}</text>;
+          return <text key={s} x={x} y={22} textAnchor="middle" style={{ ...HALO, fill: aktiv(s) ? farge(s).side : "var(--muted)", fontSize: 14, fontWeight: 600 }}>{s}</text>;
         })}
 
         {/* Ledningene. Aktive ledninger får farge etter operanden eller registeret de bærer. */}
@@ -335,7 +335,7 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         {/* Branch-komparatoren sjekker om de to operandene er like. PCSrc = branch og lik. */}
         <Boks f={{ x: 600, y: 404, w: 60, h: 34 }} linjer={[{ t: "=", fy: 0.66, fet: true }]} aktiv={beqEX} rolle={ROLLE_FOR.valg} storrelse={16} />
         <Boks f={{ x: 620, y: 458, w: 40, h: 30 }} linjer={[{ t: "&", fy: 0.7, fet: true }]} aktiv={flush("IF")} rolle={ROLLE_FOR.tilstand} storrelse={16} />
-        <text x={672} y={478} style={{ ...HALO, fill: flush("IF") ? rolleStil(ROLLE_FOR.tilstand).c : "var(--muted)", fontSize: 11, fontWeight: 600 }}>PCSrc</text>
+        <text x={672} y={478} style={{ ...HALO, fill: flush("IF") ? rolleStil(ROLLE_FOR.tilstand).side : "var(--muted)", fontSize: 11, fontWeight: 600 }}>PCSrc</text>
         {/* EX-flush: nuller kontrollsignalene i ID/EX når PCSrc flusher. */}
         <Mux f={{ x: 440, y: 140, w: 22, h: 40 }} aktiv={flush("ID")} rolle={ROLLE_FOR.tilstand} bunn="0" />
         <Trapes f={{ x: 612, y: 226, w: 66, h: 110 }} tekst="ALU" aktiv={aktiv("EX")} rolle={ROLLE_FOR.valg} />
@@ -371,14 +371,14 @@ export function FigurSamlebandsprosessor({ sim, spor, c = 1, unntak = false, ari
         {/* Verdier og videresendingskoder. Verdiene får registerfargen når de er en avhengighet, ellers rollefargen for steget. */}
         {verdi(414, 228, idD?.rs1 !== undefined ? `x${idD.rs1}` : undefined, regEllerRolle(idD?.rs1, "ID"))}
         {verdi(414, 266, idD?.rs2 !== undefined ? `x${idD.rs2}` : undefined, regEllerRolle(idD?.rs2, "ID"))}
-        {verdi(486, 214, exD ? `ForwardA ${fwdA}` : undefined, fwdA !== "00" ? regEllerRolle(exD?.rs1, "EX") : farge("EX").tekst, "start")}
-        {verdi(486, 360, exD ? `ForwardB ${fwdB}` : undefined, fwdB !== "00" ? regEllerRolle(exD?.rs2, "EX") : farge("EX").tekst, "start")}
+        {verdi(486, 214, exD ? `ForwardA ${fwdA}` : undefined, fwdA !== "00" ? regEllerRolle(exD?.rs1, "EX") : farge("EX").side, "start")}
+        {verdi(486, 360, exD ? `ForwardB ${fwdB}` : undefined, fwdB !== "00" ? regEllerRolle(exD?.rs2, "EX") : farge("EX").side, "start")}
         {verdi(552, 238, aluA !== undefined ? String(aluA) : undefined, regEllerRolle(exD?.rs1, "EX"))}
-        {verdi(600, 378, aluB !== undefined ? String(aluB) : undefined, bruker ? farge("EX").tekst : regEllerRolle(exD?.rs2, "EX"))}
-        {verdi(684, 272, aluUt !== undefined && aluUt !== null ? String(aluUt) : undefined, farge("EX").tekst)}
-        {verdi(768, 376, memData !== undefined ? `Skriv ${memData}` : memLes !== undefined && memLes !== null ? `Les ${memLes}` : undefined, farge("MEM").c)}
-        {verdi(945, 250, wbVerdi !== undefined && wbVerdi !== null && wbD?.rd !== undefined ? `x${wbD.rd} = ${wbVerdi}` : undefined, regFarge(wbD?.rd) ?? farge("WB").c, "middle")}
-        {stall && verdi(424, 30, "stans", rolleStil(ROLLE_FOR.tilstand).c)}
+        {verdi(600, 378, aluB !== undefined ? String(aluB) : undefined, bruker ? farge("EX").side : regEllerRolle(exD?.rs2, "EX"))}
+        {verdi(684, 272, aluUt !== undefined && aluUt !== null ? String(aluUt) : undefined, farge("EX").side)}
+        {verdi(768, 376, memData !== undefined ? `Skriv ${memData}` : memLes !== undefined && memLes !== null ? `Les ${memLes}` : undefined, farge("MEM").side)}
+        {verdi(945, 250, wbVerdi !== undefined && wbVerdi !== null && wbD?.rd !== undefined ? `x${wbD.rd} = ${wbVerdi}` : undefined, regFarge(wbD?.rd) ?? farge("WB").side, "middle")}
+        {stall && verdi(424, 30, "stans", rolleStil(ROLLE_FOR.tilstand).side)}
 
         {/* Forklaring av hva som er aktivt i sykelen */}
         {sim && <text x={12} y={612} style={{ ...HALO, fill: "var(--muted)", fontSize: 12 }}>{`Sykel ${c}`}</text>}

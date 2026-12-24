@@ -41,7 +41,9 @@ const ROLLE_FOR_STEG: Record<KlokkeSteg, string> = {
   S: ROLLE_FOR.tilstand,
   F: ROLLE_FOR.tilstand,
 };
+// Rød for feil og tømte steg. FEIL står på pastell, som er lys i begge moduser. FEIL_SIDE står på siden og følger temaet.
 const FEIL = "#b91c1c";
+const FEIL_SIDE = "var(--theme-danger-text, #b91c1c)";
 
 const LABEL_B = 214;
 const KOL_B = 44;
@@ -71,7 +73,7 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
 
   // Pilene får en markør i sin egen farge, så hver farge trenger en egen pilspiss.
   const markorId = (farge: string) => `${id}-${farge.replace(/[^a-zA-Z0-9]/g, "")}`;
-  const markorer = new Set<string>([FEIL]);
+  const markorer = new Set<string>([FEIL_SIDE]);
   const piler: ReactElement[] = [];
 
   // Videresendingspiler: fra EX/MEM eller MEM/WB i samme sykel som EX i den som bruker verdien.
@@ -116,7 +118,7 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
         const y1 = cy(j) + CELLE_H / 2;
         const x2 = cx(de.c);
         const y2 = cy(i) - CELLE_H / 2;
-        const farge = kd.feil ? FEIL : regFarge(kd.reg, rolleStil(ROLLE_FOR.kilde2).c);
+        const farge = kd.feil ? FEIL_SIDE : regFarge(kd.reg, rolleStil(ROLLE_FOR.kilde2).c);
         markorer.add(farge);
         piler.push(
           <path key={`a${i}-${kd.reg}-${j}-${piler.length}`} d={`M ${x1} ${y1} C ${x1} ${(y1 + y2) / 2}, ${x2} ${(y1 + y2) / 2}, ${x2} ${y2}`}
@@ -143,7 +145,8 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
           )}
 
           {Array.from({ length: sykler }, (_, i) => i + 1).map(c => (
-            <text key={`h${c}`} x={cx(c)} y={HODE_H - 9} textAnchor="middle" fontSize={12} fontWeight={aktiv === c ? 600 : 400} fill="var(--muted)">{c}</text>
+            <text key={`h${c}`} x={cx(c)} y={HODE_H - 9} textAnchor="middle" fontSize={12} fontWeight={aktiv === c ? 600 : 400}
+              style={{ fill: aktiv === c ? rolleStil(ROLLE_FOR.tilstand).tekst : undefined }}>{c}</text>
           ))}
           <text x={6} y={HODE_H - 9} fontSize={11} fill="var(--muted)">Instruksjon / sykel</text>
 
@@ -167,13 +170,15 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
                   const rs = rolleStil(ROLLE_FOR_STEG[k.s]);
                   const feilLesing = visning.feil && k.s === "D" && !!r.kilder?.some(kd => kd.feil);
                   const tomt = k.s === "F";
-                  const stil = tomt ? { fill: "transparent", stroke: FEIL } : { fill: rs.bg, stroke: rs.c };
+                  // Den aktive kolonnen har lys bakgrunn, så der brukes en mørk rødfarge.
+                  const tomFarge = k.c === aktiv ? "#991b1b" : FEIL_SIDE;
+                  const stil = tomt ? { fill: "transparent", stroke: tomFarge } : { fill: rs.bg, stroke: rs.c };
                   return (
                     <g key={`c${i}-${k.c}`}>
                       <rect x={x(k.c) + 3} y={cy(i) - CELLE_H / 2} width={KOL_B - 6} height={CELLE_H} rx={6}
                         style={{ fill: stil.fill, stroke: feilLesing ? FEIL : stil.stroke, strokeWidth: feilLesing ? 2.5 : 1.6, strokeDasharray: tomt || k.s === "S" ? "4 3" : undefined }} />
                       <text x={cx(k.c)} y={cy(i) + 4} textAnchor="middle" fontSize={k.s === "M" || k.s === "S" || k.s === "F" ? 9 : 10} fontWeight={600}
-                        fill={tomt ? FEIL : feilLesing ? FEIL : rs.tekst}>
+                        style={{ fill: tomt ? tomFarge : feilLesing ? FEIL : rs.tekst }}>
                         {feilLesing ? "ID!" : STEG_TEKST[k.s]}
                       </text>
                     </g>
@@ -194,8 +199,8 @@ export function Klokkeoversikt({ rader, sykler, visning = {}, aktiv, tittel, for
           <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.minne)}>MEM: minne</span>
           <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.mål)}>WB: skrives</span>
           <span className="t4160-chip" style={brikkeStil(ROLLE_FOR.tilstand)}>stans</span>
-          <span className="t4160-chip" style={{ color: FEIL, border: `1px dashed ${FEIL}` }}>tømt (flush)</span>
-          <span className="t4160-chip" style={{ color: FEIL, border: `1px solid ${FEIL}` }}>feil verdi</span>
+          <span className="t4160-chip" style={{ color: FEIL_SIDE, border: `1px dashed ${FEIL_SIDE}` }}>tømt (flush)</span>
+          <span className="t4160-chip" style={{ color: FEIL_SIDE, border: `1px solid ${FEIL_SIDE}` }}>feil verdi</span>
           {visning.videresending && <span className="t4160-chip">heltrukken pil: videresending</span>}
           {visning.avhengighet && <span className="t4160-chip">stiplet pil: avhengighet</span>}
           {farger && <span className="t4160-chip">pilens og registerets farge hører sammen</span>}

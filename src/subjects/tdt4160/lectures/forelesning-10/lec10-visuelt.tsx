@@ -1,10 +1,10 @@
 import { type ReactNode } from "react";
-import { ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
+import { PASTELL_DEMPET, PASTELL_TEKST, ROLLE_FOR, rolleStil, type Rolle } from "../shared/farger";
 import { amat, beregn, splitt, tomCache, type Format, type Linje, type Resultat, type Steg } from "./lec10-logikk";
 import { BOM_BG, BOM_FARGE, DEL_ROLLE, HENDELSE_ROLLE, TREFF_FARGE } from "./lec10-farger";
 
 // Farger for begreper i tekst og figurer. Tag, indeks og offset har sine adresse-roller. Treff og bom er grønne og røde.
-type Farge = { bg: string; tekst: string; c: string };
+type Farge = { bg: string; tekst: string; c: string; side?: string };
 const FARGE = {
   treff: { bg: rolleStil(ROLLE_FOR.kilde).bg, tekst: rolleStil(ROLLE_FOR.kilde).tekst, c: TREFF_FARGE } as Farge,
   bom: { bg: BOM_BG, tekst: BOM_FARGE, c: BOM_FARGE } as Farge,
@@ -96,7 +96,7 @@ export function FigurAdresse({ f, adr, visBits = true }: { f: Format; adr?: numb
           <text x={W / 2} y={142} textAnchor="middle" style={{ fontFamily: "ui-monospace, monospace", fontSize: 15, fontWeight: 600 }}>
             {deler.map((d, k) => (
               <tspan key={d.navn}>
-                <tspan style={{ fill: FARGE[d.farge].c }}>{delTekst(d)}</tspan>
+                <tspan style={{ fill: FARGE[d.farge].side ?? FARGE[d.farge].c }}>{delTekst(d)}</tspan>
                 {k < deler.length - 1 && <tspan style={{ fill: "var(--muted)" }}>{"  ·  "}</tspan>}
               </tspan>
             ))}
@@ -291,7 +291,7 @@ export function Hurtigbufferbilde({ f, r, n, visMinne = true }: { f: Format; r: 
                       {c.tekst}
                     </text>
                     {harFoer && (
-                      <text x={cx} y={y + 29} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>før: {c.foer}</text>
+                      <text x={cx} y={y + 29} textAnchor="middle" style={{ fill: stil ? PASTELL_DEMPET : "var(--muted)", fontSize: 11 }}>før: {c.foer}</text>
                     )}
                   </g>
                 );
@@ -327,7 +327,7 @@ export function FigurBegreper() {
           return (
             <g key={k}>
               <rect x={20 + k * 37} y={36} width={33} height={32} rx={4} fill={k < 4 ? s.bg : "var(--surface)"} stroke={s.c} strokeWidth={1.5} />
-              <text x={20 + k * 37 + 16.5} y={57} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12 }}>{k}</text>
+              <text x={20 + k * 37 + 16.5} y={57} textAnchor="middle" style={{ fill: k < 4 ? PASTELL_TEKST : "var(--fg)", fontSize: 12 }}>{k}</text>
             </g>
           );
         })}
@@ -407,7 +407,7 @@ export function FigurAssosiativ() {
               {/* Sammenligning av tag */}
               <path d={`M${c} 182 V185`} stroke="var(--muted)" strokeWidth={1.5} fill="none" />
               <circle cx={c} cy={194} r={9} fill="var(--surface)" stroke={rolleStil(DEL_ROLLE.tag).c} strokeWidth={2} />
-              <text x={c} y={198} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).tekst, fontSize: 12, fontWeight: 600 }}>=</text>
+              <text x={c} y={198} textAnchor="middle" style={{ fill: rolleStil(DEL_ROLLE.tag).side, fontSize: 12, fontWeight: 600 }}>=</text>
               {/* Treff fra denne veien går til Hit, og data går til multiplekseren */}
               <path d={`M${c} 203 V236`} stroke="var(--muted)" strokeWidth={1.5} fill="none" />
               <path d={`M${c + 25} 182 V250`} stroke={rolleStil(DEL_ROLLE.offset).c} strokeWidth={1.6} fill="none" />
