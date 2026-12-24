@@ -6,11 +6,11 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 801,
-  nonStandardBreakpoints: 96,
+  hexColours: 791,
+  nonStandardBreakpoints: 95,
   importantRules: 44,
   textSizesOutsideScale: 78,
-  spacesOutsideScale: 169,
+  spacesOutsideScale: 168,
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
   ownCardFrames: 4,

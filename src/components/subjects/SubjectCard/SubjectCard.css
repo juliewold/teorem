@@ -176,35 +176,13 @@
   --subject-soft: #f3f4f6;
   border-left-color: var(--subject-accent);
 }
-/* Unavailable subjects: muted like unavailable feature cards, lock icon, no hover effect. */
 :is(.subject-card-unavailable,.subject-feature-card-empty){ cursor: not-allowed; }
-.subject-card.subject-card-unavailable {
-  background: color-mix(in srgb, var(--app-surface) 93%, #000000);
-  border-left-color: var(--app-border);
-  border-style: dashed;
-}
-[data-theme="dark"] .subject-card.subject-card-unavailable {
-  background: color-mix(in srgb, var(--app-surface) 72%, #000000);
-}
-
-.subject-card.subject-card-unavailable .subject-card-icon {
-  background: color-mix(in srgb, var(--app-muted) 12%, transparent);
-  color: var(--app-muted);
-}
-.subject-card.subject-card-unavailable .subject-code,
-.subject-card.subject-card-unavailable .subject-year {
-  color: var(--app-muted);
-}
-.subject-card.subject-card-unavailable h3 {
-  color: var(--app-muted);
-}
-.subject-card.subject-card-unavailable > .subject-card-lock {
+.subject-card-unavailable > .subject-card-lock {
   position: absolute;
   top: 18px;
   right: 18px;
 
   color: var(--app-muted);
-  opacity: 0.7;
 }
 
 /* Dark theme: values that differ from the token used in the light theme. */
@@ -213,3 +191,38 @@
   --subject-soft: color-mix(in srgb, var(--subject-accent) 13%, var(--app-surface));
   border-left-color: var(--subject-accent);
 }
+
+/* Subjects under development: a quiet lilac card without the subject colour. After the dark theme, so it wins in both. */
+.subject-card.subject-card-muted {
+  --subject-text: var(--app-muted);
+  --subject-soft: color-mix(in srgb, var(--app-accent) 10%, transparent);
+  --subject-surface: var(--app-soft);
+  border-left: 1px solid var(--app-border);
+  background: var(--subject-surface);
+}
+[data-theme="dark"] .subject-card-muted { --subject-surface: var(--app-background); }
+.subject-card.subject-card-muted h3 { color: var(--app-muted); }
+a.subject-card.subject-card-muted:hover { border-color: var(--app-control-border); background: var(--app-surface-hover); }
+
+/* A grid of compact cards: icon and code on one row, then the full title. */
+.subject-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-16);
+}
+.subject-card-grid .subject-card { min-height: 0; }
+.subject-card-grid :is(.subject-card-link, a.subject-card, .subject-card-unavailable) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: var(--space-10) var(--space-12);
+}
+.subject-card-grid :is(h3, .subject-card-empty-text) { grid-column: 1 / -1; }
+.subject-card-grid h3 { font-size: var(--text-16); overflow-wrap: anywhere; }
+.subject-card-grid .subject-card-empty-text { margin: 0; color: var(--app-muted); font-size: var(--text-14); }
+.subject-card-grid .subject-card-icon { width: 36px; height: 36px; margin: 0; border-radius: var(--radius-10); }
+.subject-card-grid .subject-card-icon svg { width: 20px; height: 20px; }
+/* The lock sits on this row. */
+.subject-card-grid .subject-code { margin: 0; padding-right: var(--space-32); }
+.subject-card-grid .subject-card-lock { top: 26px; }

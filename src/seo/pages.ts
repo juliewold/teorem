@@ -3,7 +3,7 @@ import { subjects } from "../subjects/registry.ts";
 export const siteUrl = "https://teorem.no";
 export const siteName = "Teorem";
 export const homeDescription = "Forstå pensum i sivilingeniørfag ved NTNU med visuelle forklaringer, interaktive illustrasjoner og eksamensrettede oppgaver.";
-export const catalogDescription = "Finn NTNU-fag på Teorem etter fagkode eller fagnavn, og se tilgjengelig studiemateriale og eksamensøving.";
+export const catalogDescription = "Velg et NTNU-fag for å finne studiemateriale og eksamensøving.";
 
 type Subject = (typeof subjects)[number];
 
