@@ -1,5 +1,6 @@
 /* The lecture panel. On wide screens it is a full-height column flush to the left edge, from under the top bar down to the
-   bottom of the page, on the page background with a thin divider. Phones stack it above the content. */
+   bottom of the page. It continues the top bar: same surface, same line and same left margin, so the two read as one
+   frame around the content. Phones stack it above the content. */
 
 /* Lecture pages use the full width and no bottom padding, so the panel runs down to the bottom of the page. */
 .page-container:has(.lec-layout) {
@@ -13,9 +14,13 @@
 .fl-root:has(.lec-layout) { padding-bottom: 0; }
 /* The lecture view is a work surface: the large site footer is left out here and kept on every other page. */
 body:has(.lec-layout) .footer { display: none; }
+/* The panel starts at the window edge, so the top bar uses the full width here and the logo stays above the panel. */
+body:has(.lec-layout) .app-topbar { --site-max-width: 100%; }
 .fl-root .lec-layout {
   --lec-sidebar-w: 280px;
-  --lec-panel-x: 20px;
+  /* The panel has the margin of the top bar. Its rows reach a little outside the text, so their icons line up with it. */
+  --lec-panel-x: var(--site-gutter);
+  --lec-row-x: var(--space-10);
   /* One column for every subject: headings, cards, code, tables and simulations share both edges, and running text keeps
      the reading width from the left edge (see LectureContent.css). */
   --lec-column-w: 60rem;
@@ -65,6 +70,8 @@ body:has(.lec-layout) .footer { display: none; }
   flex-shrink: 0;
   width: 32px;
   height: 32px;
+  /* The icon, not its hover surface, ends where the text column ends. */
+  margin-right: calc(-1 * var(--space-6));
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -117,11 +124,12 @@ body:has(.lec-layout) .footer { display: none; }
   cursor: pointer;
 }
 .fl-root .lec-toggle:hover { border-color: var(--app-accent); }
+.fl-root .lec-layout.is-sidebar-open > .lec-rail { background: var(--app-surface); }
 @media (min-width: 900px){.fl-root .lec-layout.is-sidebar-open {
     grid-template-columns: var(--lec-sidebar-w) minmax(0, 1fr);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail {
-    border-right: 1px solid var(--line);
+    border-right: 1px solid var(--app-border);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
     position: fixed;
@@ -152,7 +160,7 @@ body:has(.lec-layout) .footer { display: none; }
 }
 }
 @media (max-width: 899px){.fl-root .lec-layout.is-sidebar-open > .lec-rail {
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--app-border);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
     max-height: min(65vh, 580px);
@@ -160,5 +168,7 @@ body:has(.lec-layout) .footer { display: none; }
     overscroll-behavior: contain;
     padding-bottom: 16px;
   }
+/* Stacked, the content has the same margin as the top bar and the panel. */
+.fl-root .lec-layout { --lec-gutter: var(--site-gutter); }
 .fl-root .lec-main { padding-top: 24px; }
 }
