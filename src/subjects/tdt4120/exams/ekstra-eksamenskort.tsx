@@ -36,15 +36,19 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e25d-8", origin: { kind: "adapted", detail: "I originalen er uttrykkene i de to første tilfellene skjult. Her er de vist, og spørsmålet gjelder forklaringen av dem." }, lecture: 12, theme: 2, year: 2025, term: "15. desember 2025", oppg: 8,
+    id: "e25d-8", origin: { kind: "original" }, lecture: 12, theme: 2, year: 2025, term: "15. desember 2025", oppg: 8,
     title: "Restkapasitet: hva mangler i definisjonen?", source: SRC_25D,
-    text: ["Dette er definisjonen av restkapasiteten cf(u, v) i et flytnett med flyt f: cf(u, v) = c(u, v) − f(u, v) hvis (u, v) ∈ E, f(v, u) hvis (v, u) ∈ E, og 0 ellers.", "Hva er det som mangler? Forklar kort."],
+    text: [
+      "Dette er definisjonen av restkapasiteten (residual capacity) $c_f(u, v)$ i et flytnett (flow network) med flyt $f$:",
+      "$c_f(u, v) = \\begin{cases} \\boxed{\\;?\\;} & \\text{if } (u, v) \\in E, \\\\ \\boxed{\\;?\\;} & \\text{if } (v, u) \\in E, \\\\ 0 & \\text{otherwise.} \\end{cases}$",
+      "Hva er det som mangler? Forklar kort."
+    ],
     ownOptions: true,
     options: [
-      { t: "En forklaring av de to tilfellene: vi kan øke flyten på (u, v) opp til c(u, v), eller oppheve flyten f(v, u) ved å sende den tilbake." },
-      { t: "Grunntilfellet, der cf(u, v) = ∞ når det ikke finnes noen kant." },
-      { t: "At restkapasiteten alltid må være større enn null." },
-      { t: "En tredje case der cf(u, v) = c(u, v)." }
+      { t: "$c(u, v) - f(u, v)$ i det første tilfellet og $f(v, u)$ i det andre." },
+      { t: "$c(u, v)$ i det første tilfellet og $c(v, u)$ i det andre." },
+      { t: "$c(u, v) - f(u, v)$ i det første tilfellet og $c(v, u) - f(v, u)$ i det andre." },
+      { t: "$f(u, v)$ i det første tilfellet og $c(v, u) - f(v, u)$ i det andre." }
     ]
   },
   {
