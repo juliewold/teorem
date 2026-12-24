@@ -3,9 +3,8 @@
 // (forelesn06_kort.pdf, side 4): 1 Mer om dekomponering, 2 Stavkapping, 3 Dyn. prog.: hva er det?, 4 LCS, 5 Ryggsekk.
 // Temaene 6 og 7 er øving 6 og eksamensrepetisjon. Standarden: docs/standarder/tdt4120-pedagogisk-standard.md.
 // Læringsmål F1–F9 og Z1–Z10 (pensumheftet s. 8).
-import { rt } from "../shared/felles-komponenter";
+import { PseudoBlock, rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { PseudoBlock } from "../forelesning-02a/lec2a";
 import { Eks } from "../shared/felles-losning";
 import { TrappFire } from "./lec6-intro";
 import { TreOgDag, TopDownBottomUpT3 } from "./lec6-tema3";

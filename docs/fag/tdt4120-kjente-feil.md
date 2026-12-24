@@ -4,6 +4,17 @@ Feil som er funnet, men ikke rettet. Fjern feilen herfra i samme PR som retter d
 Kravet til vanlig tekst er 4,5:1 i begge temaer. Standarden for farger i undervisningen står i
 [design-tokens.md](../standarder/design-tokens.md).
 
+## Kostnaden ved tabelldobling
+
+`f2a/5` sier at $n$ innsettinger kopierer høyst $n - 1$ elementer, og at snittet er under 2. Det stemmer bare når $n$ er en toerpotens.
+Eksempelet i samme tema har 9 innsettinger, 15 kopieringer og et snitt på 2,7. Den generelle grensen er under $2n$ kopieringer, altså en
+kostnad under $3n$ og et snitt under 3. Konklusjonen, amortisert $\Theta(1)$, er riktig.
+
+## Lås og kiste i forklaringen av reduksjoner
+
+`f2b/2` sier at kista aldri kan være lettere å åpne enn låsen. En reduksjon fra kista til låsen viser det motsatte: kista kan ikke være
+vanskeligere enn låsen. Resten av temaet har riktig retning.
+
 ## Svake farger i forelesningene i mørkt tema
 
 Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt med, og bare de tydeligste stedene per forelesning.
