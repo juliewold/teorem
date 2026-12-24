@@ -23,3 +23,12 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 `--accent`, som blir lys i mørkt tema.
 
 **Forslag til retting.** Bruk `side` fra `rolleStil` for tekst på siden, og `--on-accent` for tall på `--accent`.
+
+## Boksen for ALU-kontroll mangler i datastien
+
+**Hva studenten ser.** I `/fag/tdt4160/forelesninger/f6/5` ender ledningene til og fra ALU-kontroll i løse luften, nederst til høyre
+i figuren. Det gjelder begge temaer.
+
+**Årsak.** `aluctrl` er definert som komponent i `src/subjects/tdt4160/lectures/forelesning-06/lec6-datasti.tsx`, men boksen tegnes ikke.
+
+**Forslag til retting.** Kontroller figuren mot læreboken før boksen legges til.
