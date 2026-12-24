@@ -224,7 +224,7 @@ export function TopoFig() {
             <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--muted)" }} />
           </marker>
           <marker id="topo10r" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
-            <path d="M0,0 L10,5 L0,10 z" style={{ fill: "#dc2626" }} />
+            <path d="M0,0 L10,5 L0,10 z" style={{ fill: "var(--theme-v-bad, #dc2626)" }} />
           </marker>
         </defs>
         {[[0, 1], [1, 2], [1, 3], [2, 3], [2, 4], [3, 4], [0, 2]].map(([i, j], k) => (
@@ -234,8 +234,8 @@ export function TopoFig() {
         ))}
         {xs.map((x, i) => node(x, 40, names[i]))}
         <text x="155" y="80" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--fg)" }}>{pathText("topologisk rekkefølge: a, s, b, c, d")}</text>
-        <line x1={xs[4]} y1={120} x2={xs[1]} y2={120} style={{ stroke: "#dc2626" }} strokeWidth="2.5" strokeDasharray="6 4" markerEnd="url(#topo10r)" />
-        <text x="155" y="140" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "#dc2626" }}>{"bakoverpil: sykel"}</text>
+        <line x1={xs[4]} y1={120} x2={xs[1]} y2={120} style={{ stroke: "var(--theme-v-bad, #dc2626)" }} strokeWidth="2.5" strokeDasharray="6 4" markerEnd="url(#topo10r)" />
+        <text x="155" y="140" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--theme-v-bad, #dc2626)" }}>{"bakoverpil: sykel"}</text>
       </svg>
     </Box>
   );

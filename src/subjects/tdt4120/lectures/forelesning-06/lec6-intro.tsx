@@ -158,7 +158,7 @@ export function FTre({ nodes, height = 300, hitIds = [], dimIds = [], showOrder 
         return (
           <g key={nd.id}>
             <circle cx={nd.x} cy={nd.y} r={R} style={{ fill: hit ? "transparent" : SURF, stroke: col, strokeWidth: 3, strokeDasharray: hit || off ? "4 3" : undefined }} />
-            <text x={nd.x} y={nd.y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: col }}>{nd.n}</text>
+            <text x={nd.x} y={nd.y + 7} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: off ? "var(--muted)" : col }}>{nd.n}</text>
             {showOrder && !off && <g>
               <circle cx={nd.x - R + 2} cy={nd.y - R + 2} r={9} style={{ fill: FG, stroke: SURF, strokeWidth: 1.4 }} />
               <text x={nd.x - R + 2} y={nd.y - R + 6} textAnchor="middle" style={{ fontSize: 11, fontWeight: 600, fill: SURF }}>{nd.id + 1}</text>

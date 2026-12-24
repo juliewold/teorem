@@ -4,7 +4,7 @@
 // Figuren viser hele prefiksene X[1..i] og Y[1..j]. Pilene går fra den aktive cellen til cellene den bruker.
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { kopi6, merk6, Sim6, tomTabell6, type Pil6, type Pos6, type Step6, type Tabell6 } from "./lec6-felles";
-import { VCOL6 } from "./lec6-farger";
+import { VCOL6, paaTone } from "./lec6-farger";
 import { ArrowDefs, mk } from "./lec6-figurer";
 
 const X = "ABCB".split("");
@@ -101,7 +101,7 @@ function Tabell({ st }: { st: LcsSteg }) {
           return (
             <g key={"y" + k}>
               <rect x={kolX(k + 1)} y={66} width={SK} height={30} rx={6} style={{ fill: on ? tint(VCOL6.Y, 18) : "transparent", stroke: akt ? VCOL6.j : on ? VCOL6.Y : "#94a3b8", strokeWidth: akt ? 3 : 2 }} />
-              <text x={kolX(k + 1) + SK / 2} y={87} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: on ? VCOL6.Y : MUTED }}>{y}</text>
+              <text x={kolX(k + 1) + SK / 2} y={87} textAnchor="middle" style={{ fontSize: 19, fontWeight: 600, fill: on ? paaTone(VCOL6.Y) : MUTED }}>{y}</text>
             </g>
           );
         })}
@@ -111,7 +111,7 @@ function Tabell({ st }: { st: LcsSteg }) {
           return (
             <g key={"x" + k}>
               <rect x={82} y={radY(k + 1)} width={SK} height={SK} rx={6} style={{ fill: on ? tint(VCOL6.X, 18) : "transparent", stroke: akt ? VCOL6.j : on ? VCOL6.X : "#94a3b8", strokeWidth: akt ? 3 : 2 }} />
-              <text x={82 + SK / 2} y={radY(k + 1) + SK / 2 + 7} textAnchor="middle" style={{ fontSize: 20, fontWeight: 600, fill: on ? VCOL6.X : MUTED }}>{x}</text>
+              <text x={82 + SK / 2} y={radY(k + 1) + SK / 2 + 7} textAnchor="middle" style={{ fontSize: 20, fontWeight: 600, fill: on ? paaTone(VCOL6.X) : MUTED }}>{x}</text>
             </g>
           );
         })}
@@ -126,8 +126,8 @@ function Tabell({ st }: { st: LcsSteg }) {
           return (
             <g key={"c" + r + "-" + k}>
               <rect x={x} y={y} width={SK} height={SK} rx={8} style={{ fill, stroke, strokeWidth: akt || src ? 3.4 : 2.2, strokeDasharray: todo ? "5 4" : undefined }} />
-              <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: todo ? "#94a3b8" : akt ? VCOL6.j : src ? c.color : FG }}>{todo ? "" : String(c.val)}</text>
-              {b && <text x={x + SK - 4} y={y + 12} textAnchor="end" style={{ fontSize: 13, fontWeight: 600, fill: VCOL6.b }}>{b}</text>}
+              <text x={x + SK / 2} y={y + SK / 2 + 8} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: todo ? "#94a3b8" : akt ? paaTone(VCOL6.j) : src ? paaTone(c.color) : FG }}>{todo ? "" : String(c.val)}</text>
+              {b && <text x={x + SK - 4} y={y + 12} textAnchor="end" style={{ fontSize: 13, fontWeight: 600, fill: paaTone(VCOL6.b) }}>{b}</text>}
             </g>
           );
         }))}
@@ -141,10 +141,10 @@ function Tabell({ st }: { st: LcsSteg }) {
         {cur && (
           <g>
             <line x1={kolX(cur.j) + SK / 2} y1={cur.j > 0 ? 114 : 138} x2={kolX(cur.j) + SK / 2} y2={cur.j > 0 ? 98 : 148} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
-            <rect x={kolX(cur.j) + SK / 2 - 30} y={114} width={60} height={22} rx={11} style={{ fill: VCOL6.j }} />
+            <rect x={kolX(cur.j) + SK / 2 - 30} y={114} width={60} height={22} rx={11} style={{ fill: paaTone(VCOL6.j) }} />
             <text x={kolX(cur.j) + SK / 2} y={129} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "var(--surface)" }}>{`j = ${cur.j}`}</text>
             <line x1={kolX(NN) + SK + 20} y1={radY(cur.i) + SK / 2} x2={kolX(NN) + SK + 4} y2={radY(cur.i) + SK / 2} style={{ stroke: VCOL6.j, strokeWidth: 2.4 }} markerEnd={mk("j")} />
-            <rect x={kolX(NN) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={60} height={22} rx={11} style={{ fill: VCOL6.j }} />
+            <rect x={kolX(NN) + SK + 20} y={radY(cur.i) + SK / 2 - 11} width={60} height={22} rx={11} style={{ fill: paaTone(VCOL6.j) }} />
             <text x={kolX(NN) + SK + 50} y={radY(cur.i) + SK / 2 + 5} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: "var(--surface)" }}>{`i = ${cur.i}`}</text>
           </g>
         )}
@@ -225,7 +225,7 @@ export function DelsekvensFig() {
         return (
           <g key={navn + k}>
             <rect x={150 + k * 62} y={y} width={50} height={50} rx={8} style={{ fill: on ? "color-mix(in srgb, var(--v-j) 18%, transparent)" : SURF, stroke: on ? VCOL6.j : "#94a3b8", strokeWidth: on ? 3 : 2 }} />
-            <text x={150 + k * 62 + 25} y={y + 34} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: on ? VCOL6.j : MUTED }}>{b}</text>
+            <text x={150 + k * 62 + 25} y={y + 34} textAnchor="middle" style={{ fontSize: 22, fontWeight: 600, fill: on ? paaTone(VCOL6.j) : MUTED }}>{b}</text>
           </g>
         );
       })}

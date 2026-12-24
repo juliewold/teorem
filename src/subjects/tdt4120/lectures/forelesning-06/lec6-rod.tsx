@@ -8,7 +8,7 @@
 import { useState } from "react";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { Sim6, type Step6 } from "./lec6-felles";
-import { VCOL6 } from "./lec6-farger";
+import { VCOL6, paaTone } from "./lec6-farger";
 import { ArrowDefs } from "./lec6-figurer";
 
 const P = [0, 1, 5, 8, 9];
@@ -283,7 +283,7 @@ function TreFig({ st }: { st: TreSteg }) {
         return (
           <g key={nd.id} style={{ opacity: off ? 0.35 : 1 }}>
             <circle cx={nd.x} cy={nd.y} r={RR} style={{ fill: isAct ? tint(VCOL6.j, 24) : hit ? "transparent" : SURF, stroke: col, strokeWidth: isAct || hit ? 3.2 : 2, strokeDasharray: hit || off ? "4 3" : undefined }} />
-            <text x={nd.x} y={nd.y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: col }}>{nd.n}</text>
+            <text x={nd.x} y={nd.y + 6} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: isAct ? paaTone(col) : col }}>{nd.n}</text>
             {v !== undefined && <text x={nd.x + RR + 3} y={nd.y + 5} style={{ fontSize: 13, fontWeight: 600, fill: LCOL[nd.n] }}>{v}</text>}
             {hit && <text x={nd.x} y={nd.y + RR + 13} textAnchor="middle" style={{ fontSize: 12, fontWeight: 600, fill: VCOL6.b }}>slå opp</text>}
           </g>
@@ -397,7 +397,7 @@ function BuFig({ st }: { st: BuSteg }) {
         return (
           <g key={"r" + k}>
             <rect x={xOf(k)} y={rTop} width={sz} height={sz} rx={10} style={{ fill: cur ? tint(VCOL6.j, 24) : src ? tint(c, 24) : known ? SURF : "transparent", stroke: cur ? VCOL6.j : known || src ? c : "#94a3b8", strokeWidth: cur || src ? 3.4 : 2.2, strokeDasharray: known || cur || src ? undefined : "5 4" }} />
-            <text x={xOf(k) + sz / 2} y={rTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: cur ? VCOL6.j : known || src ? c : MUTED }}>{known ? v : (cur ? "?" : "")}</text>
+            <text x={xOf(k) + sz / 2} y={rTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: cur ? paaTone(VCOL6.j) : src ? paaTone(c) : known ? c : MUTED }}>{known ? v : (cur ? "?" : "")}</text>
             <circle cx={xOf(k) + sz / 2} cy={rTop + sz + 20} r={12} style={{ fill: SURF, stroke: FG, strokeWidth: 2 }} />
             <text x={xOf(k) + sz / 2} y={rTop + sz + 25} textAnchor="middle" style={{ fontSize: 14, fontWeight: 600, fill: FG }}>{k}</text>
           </g>
@@ -411,7 +411,7 @@ function BuFig({ st }: { st: BuSteg }) {
         return (
           <g key={"s" + k}>
             <rect x={xOf(k)} y={sTop} width={sz} height={sz} rx={10} style={{ fill: cur ? tint(VCOL6.j, 24) : known ? tint(c, 22) : "transparent", stroke: cur ? VCOL6.j : c, strokeWidth: cur ? 3.4 : 2.2, strokeDasharray: known || cur ? undefined : "5 4" }} />
-            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: cur ? VCOL6.j : known ? c : MUTED }}>{known ? sv : ""}</text>
+            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: cur ? paaTone(VCOL6.j) : known ? paaTone(c) : MUTED }}>{known ? sv : ""}</text>
           </g>
         );
       })}
@@ -423,7 +423,7 @@ function BuFig({ st }: { st: BuSteg }) {
         return (
           <g key={"p" + k}>
             <rect x={xOf(k)} y={sTop} width={sz} height={sz} rx={10} style={{ fill: kandidat ? tint(c, 24) : known ? SURF : "transparent", stroke: known ? c : "#94a3b8", strokeWidth: kandidat ? 3.4 : 2.2, strokeDasharray: known ? undefined : "5 4" }} />
-            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: known ? c : MUTED }}>{known ? P[k] : "–"}</text>
+            <text x={xOf(k) + sz / 2} y={sTop + sz / 2 + 8} textAnchor="middle" style={{ fontSize: 24, fontWeight: 600, fill: kandidat ? paaTone(c) : known ? c : MUTED }}>{known ? P[k] : "–"}</text>
           </g>
         );
       })}

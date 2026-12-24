@@ -1,7 +1,7 @@
 // Forelesning 6, tema 2: stavkapping. Simuleringen «alle første kutt» og delinstansgrafen for n = 4.
 // Farger: én farge per stavlengde (LCOL i lec6-rod.tsx). Første bit får fargen til sin lengde, resten fargen til sin lengde.
 import { Sim6, type Step6 } from "./lec6-felles";
-import { VCOL6 } from "./lec6-farger";
+import { VCOL6, paaTone } from "./lec6-farger";
 import { LCOL, LenMarkers } from "./lec6-rod";
 
 const FG = "var(--fg)";
@@ -52,8 +52,8 @@ function StavFig({ st }: { st: StavSteg }) {
       {i !== null && i < 4 && <line x1={x0 + i * u} y1={y - 14} x2={x0 + i * u} y2={y + h + 6} style={{ stroke: FG, strokeWidth: 3, strokeDasharray: "6 4" }} />}
       {i !== null && i < 4 && <text x={x0 + i * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: LCOL[i] }}>kutt etter {i} cm</text>}
       {i === 4 && <text x={x0 + 2 * u} y={y - 22} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: LCOL[4] }}>ingen kutt</text>}
-      {i !== null && <text x={x0 + (i * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[i] }}>{i} cm</text>}
-      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[4 - i] }}>{4 - i} cm</text>}
+      {i !== null && <text x={x0 + (i * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: paaTone(LCOL[i]) }}>{i} cm</text>}
+      {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + 32} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: paaTone(LCOL[4 - i]) }}>{4 - i} cm</text>}
       {i !== null && <text x={x0 + (i * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[i] }}>p[{i}] = {SP[i]} kr</text>}
       {i !== null && i < 4 && <text x={x0 + i * u + ((4 - i) * u) / 2} y={y + h + 40} textAnchor="middle" style={{ fontSize: 16, fontWeight: 600, fill: LCOL[4 - i] }}>r[{4 - i}] = {RS[4 - i]} kr</text>}
       {i === 4 && <text x={x0 + 3 * u} y={y + h + 40} textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: MUTED }}>ingen rest</text>}
