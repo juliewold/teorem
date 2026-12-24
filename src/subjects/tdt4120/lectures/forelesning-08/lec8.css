@@ -1,4 +1,4 @@
-/* Forelesning 8: sammenleggbare fordypninger, og fargede ord på sidens bakgrunn.
+/* Forelesning 8: figurene, simuleringene og fargede ord på sidens bakgrunn.
    Variabelfargene ligger ikke her: de er rollene i lec8-farger.tsx (chip8), slik at figur, kode, panel og gul boks samsvarer.
    Verdiene under må holdes i synk med CHIP8 og WIN8 i lec8-farger.tsx. */
 
@@ -49,3 +49,11 @@
 }
 @container (min-width: 495px) and (max-width: 699px){.lec8-figure-values { grid-template-columns: minmax(0, 1fr) auto; }
 }
+/* Grafen ved siden av nabolistene og nabomatrisen. På smale skjermer står de under hverandre. */
+.lec8-graph-lists { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.lec8-queue-row {
+  display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center;
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px;
+}
+.lec8-queue-row > :first-child { flex: 1 1 160px; }
+@media (min-width: 600px) { .lec8-graph-lists { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }

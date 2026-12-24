@@ -15,7 +15,7 @@ for (const name of ["lec9-farger", "lec9-felles", "lec9-sim"]) {
 }
 
 const renderOnlyImports = {
-  react: ["useContext"],
+  react: ["useContext", "useId"],
   "../../../../components/lesson/StepPlayer/simulationPresentation": ["SimulationPresentation"],
   "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow": ["PseudocodeWindow"],
   "../../../../components/lesson/StepPlayer/useSteps": ["useSteps"],

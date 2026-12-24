@@ -26,7 +26,6 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 | `f5/1` til `f5/3` | Navnene på delene av et tre, og heap-eksemplene | 1,6 |
 | `f6/1`, `f6/2`, `f6/4`, `f6/5` | Lyse tall på hvite celler, og hvit tekst på oransje | 1,5 |
 | `f7/3` | Røde tall i figuren | 2,5 |
-| `f8/2`, `f8/3` | Nodenavn i teksten, «start» og `d=∞` i figuren | 2,4 |
 | `f10/1`, `f10/3`, `f10/4` | Negative kantvekter i figurene | 3,0 |
 
 **Årsak.** Teksten har en fast farge for lys bakgrunn, eller hvit tekst på en farge som blir lys i mørkt tema.

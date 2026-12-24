@@ -18,27 +18,7 @@ import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTab
 import { DIJKSTRA_FACTS } from "../../bibliotek/algoritmer/dijkstra/fakta";
 import { pathText } from "../../bibliotek/korteste-vei/formler";
 import { markedText } from "../../bibliotek/korteste-vei/tekst";
-
-/** What the student must be able to do in the topic, and why. */
-function TopicGoal({ goal, why }: { goal: string; why: string }) {
-  return (
-    <>
-      <p><b>Må kunne:</b> {pathText(goal)}</p>
-      <p><b>Hvorfor:</b> {pathText(why)}</p>
-    </>
-  );
-}
-
-/** Short introduction before a simulation. */
-function Problem({ problem, input, result }: { problem: string; input: string; result: string }) {
-  return (
-    <>
-      <p><b>Problem:</b> {markedText(problem)}</p>
-      <p><b>Input:</b> {markedText(input)}</p>
-      <p><b>Resultat:</b> {markedText(result)}</p>
-    </>
-  );
-}
+import { Problem, TopicGoal } from "../shared/TopicIntro";
 
 const DIJKSTRA_TIME = `${DIJKSTRA_FACTS.runtimes[0].time} med binærhaug. ${DIJKSTRA_FACTS.runtimes[1].time} med Fibonacci-haug`;
 
@@ -48,8 +28,8 @@ export const LECTURE10 = {
       id: 1, title: "Problemet og korteste-vei-tre", C: function T10t1() {
         return (
           <div>
-            <TopicGoal goal={"forklare korteste vei, avstanden $\\delta(s, v)$ og de fire variantene av problemet (J1, J2). Forklare korteste-vei-tre (J5), og når negative kanter eller sykler gjør problemet vanskelig (J3, J4)."} why={"Algoritmene i forelesningen løser samme problem. På eksamen avgjøres valget av algoritme ofte av forutsetningene."} />
-            <Problem problem="Finn korteste vei fra én startnode s til alle andre noder i en rettet graf med vekter." input="En rettet graf G = (V, E), vekter w og startnoden s. Eksemplet er raskeste vei fra hjem (s) til skolen (t)." result="For hver node v: avstanden δ(s, v) og forgjengeren v.π. Forgjengerne danner et korteste-vei-tre." />
+            <TopicGoal goal={pathText("forklare korteste vei, avstanden $\\delta(s, v)$ og de fire variantene av problemet (J1, J2). Forklare korteste-vei-tre (J5), og når negative kanter eller sykler gjør problemet vanskelig (J3, J4).")} why={pathText("Algoritmene i forelesningen løser samme problem. På eksamen avgjøres valget av algoritme ofte av forutsetningene.")} />
+            <Problem problem={markedText("Finn korteste vei fra én startnode s til alle andre noder i en rettet graf med vekter.")} input={markedText("En rettet graf G = (V, E), vekter w og startnoden s. Eksemplet er raskeste vei fra hjem (s) til skolen (t).")} result={markedText("For hver node v: avstanden δ(s, v) og forgjengeren v.π. Forgjengerne danner et korteste-vei-tre.")} />
             <RaskesteVeiFig />
             <p><b>Avstand:</b> {pathText("$\\delta(s, v)$ er summen av kantvektene på den letteste veien fra $s$ til $v$. Det er vekt som teller, ikke antall kanter.")}</p>
             <h3>Varianter av problemet (J1)</h3>
@@ -79,7 +59,7 @@ export const LECTURE10 = {
       id: 2, title: "RELAX", C: function T10t2() {
         return (
           <div>
-            <TopicGoal goal={"forklare RELAX$(u, v, w)$: sammenligningen, og hva som endres av $v.d$ og $v.\\pi$ (J6). Kjenne egenskapene ved korteste veier og relaksering (J7)."} why={"Alle tre algoritmene består av RELAX. Forstår du RELAX, forstår du mye av forelesningen."} />
+            <TopicGoal goal={pathText("forklare RELAX$(u, v, w)$: sammenligningen, og hva som endres av $v.d$ og $v.\\pi$ (J6). Kjenne egenskapene ved korteste veier og relaksering (J7).")} why={pathText("Alle tre algoritmene består av RELAX. Forstår du RELAX, forstår du mye av forelesningen.")} />
             <p><b>Bensinpriser:</b> {pathText("$d$ er billigste pris vi kjenner så langt, og $w$ er transportkostnaden langs en kant. Kan vi komme billigere til $v$ via $u$, bytter vi.")}</p>
             <BensinFig />
             <p><b>Initialize-Single-Source:</b> {pathText("Sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL, og sett så $s.d = 0$.")}</p>
@@ -111,12 +91,12 @@ export const LECTURE10 = {
       id: 3, progressId: 4, title: "DAG-Shortest-Paths", C: function T10t4() {
         return (
           <div>
-            <TopicGoal goal={"forklare hvordan topologisk rekkefølge gjør at hver kant relakseres én gang, etter at $u.d$ er riktig (J9). Koble algoritmen til dynamisk programmering (J10)."} why={"Når rekkefølgen er kjent, trenger vi ingen kø og ingen gjentak. Det er dynamisk programmering der delproblemene er nodene."} />
+            <TopicGoal goal={pathText("forklare hvordan topologisk rekkefølge gjør at hver kant relakseres én gang, etter at $u.d$ er riktig (J9). Koble algoritmen til dynamisk programmering (J10).")} why={pathText("Når rekkefølgen er kjent, trenger vi ingen kø og ingen gjentak. Det er dynamisk programmering der delproblemene er nodene.")} />
             <TopoFig />
             <p><b>Topologisk sortering</b> (forelesning 8): {pathText("Alle kanter peker framover i rekkefølgen. Da er alle inn-kanter til en node behandlet før noden selv.")}</p>
             <DpKoblingFig />
             <p><b>DP-koblingen (J10):</b> {pathText("For $v \\ne s$ er $\\delta(s, v) = \\min\\{\\delta(s, u) + w(u, v)\\}$ over inn-naboene $u$. Topologisk rekkefølge sørger for at alle $\\delta(s, u)$ er kjent når $v$ behandles.")}</p>
-            <Problem problem="Finn korteste vei fra s når grafen er en DAG (ingen sykler)." input="En DAG med seks noder i topologisk rekkefølge. Kantene c → d (−1) og d → e (−2) er negative. Noden a kan ikke nås fra s." result="d = δ(s, v) for alle v, og π-pilene viser veiene. Nodene som ikke kan nås, har d = ∞." />
+            <Problem problem={markedText("Finn korteste vei fra s når grafen er en DAG (ingen sykler).")} input={markedText("En DAG med seks noder i topologisk rekkefølge. Kantene c → d (−1) og d → e (−2) er negative. Noden a kan ikke nås fra s.")} result={markedText("d = δ(s, v) for alle v, og π-pilene viser veiene. Nodene som ikke kan nås, har d = ∞.")} />
             <SimDag />
             <CommonMistake>{pathText("Å relaksere ut-kantene fra $u$ før $u.d$ er riktig. Vent til alle inn-kantene til $u$ er behandlet. Topologisk rekkefølge sikrer det.")}</CommonMistake>
             <p><b>Negative kanter går bra her:</b> {pathText("Hver node behandles én gang, og en DAG har ingen sykler. En negativ kant kan derfor ikke gjøre en ferdig node kortere.")}</p>
@@ -140,8 +120,8 @@ export const LECTURE10 = {
       id: 4, progressId: 3, title: "Bellman-Ford", C: function T10t3() {
         return (
           <div>
-            <TopicGoal goal={"forklare Bellman-Ford: initialisering, $|V| - 1$ runder over alle kanter, kontrollrunden og hva FALSE betyr (J8). Kunne begge kjøretidene: med kantliste og med nabolister."} why={"Den tåler negative kanter, og den oppdager negative sykler som kan nås fra s. Den gir korrekte avstander når ingen nåbar negativ sykel finnes."} />
-            <Problem problem="Finn korteste vei fra s når kantene kan være negative." input="En rettet graf G med vekter, og startnoden s. Eksemplet i CLRS figur 22.4 har tre negative kanter og ingen negativ sykel." result="d = δ(s, v) for alle v, eller svaret FALSE hvis en negativ sykel kan nås fra s." />
+            <TopicGoal goal={pathText("forklare Bellman-Ford: initialisering, $|V| - 1$ runder over alle kanter, kontrollrunden og hva FALSE betyr (J8). Kunne begge kjøretidene: med kantliste og med nabolister.")} why={pathText("Den tåler negative kanter, og den oppdager negative sykler som kan nås fra s. Den gir korrekte avstander når ingen nåbar negativ sykel finnes.")} />
+            <Problem problem={markedText("Finn korteste vei fra s når kantene kan være negative.")} input={markedText("En rettet graf G med vekter, og startnoden s. Eksemplet i CLRS figur 22.4 har tre negative kanter og ingen negativ sykel.")} result={markedText("d = δ(s, v) for alle v, eller svaret FALSE hvis en negativ sykel kan nås fra s.")} />
             <p><b>Idé:</b> {pathText("Runde $i$ relakserer alle kanter. Etter runde $i$ er alle noder med en korteste sti på høyst $i$ kanter riktige.")}</p>
             <BfRundeFig />
             <SimBellmanFord />
@@ -181,7 +161,7 @@ export const LECTURE10 = {
       id: 6, title: "Sammenligning", C: function T10t6() {
         return (
           <div>
-            <TopicGoal goal={"velge riktig algoritme ut fra forutsetningene: negative kanter, sykler og krav (J9, J11). Skille BFS, Dijkstra og Prim, og minimalt spenntre fra korteste-vei-tre (Z5)."} why={"På eksamen velges ofte feil algoritme, eller to algoritmer blandes sammen fordi pseudokodene ligner."} />
+            <TopicGoal goal={pathText("velge riktig algoritme ut fra forutsetningene: negative kanter, sykler og krav (J9, J11). Skille BFS, Dijkstra og Prim, og minimalt spenntre fra korteste-vei-tre (Z5).")} why={pathText("På eksamen velges ofte feil algoritme, eller to algoritmer blandes sammen fordi pseudokodene ligner.")} />
             <h3>Hvilken algoritme?</h3>
             <DecisionFig />
             <h3>Forutsetninger og kjøretider</h3>

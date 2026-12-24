@@ -22,7 +22,7 @@ import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim"
 import { CC_CODE, SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
 import { GEN_CODE, DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
-import { GrafNabo } from "../forelesning-08/lec8";
+import { GrafNabo } from "../forelesning-08/lec8-figurer";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
 import { colorCode } from "../../../../components/lesson/PseudocodeWindow/colorCode";
 import { INIT_CODE, BF_CODE, DAG_CODE, PATH_CODE, SimBellmanFord, SimDag, SimPathRebuild } from "../forelesning-10/lec10-sim";

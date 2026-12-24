@@ -11,8 +11,8 @@ const { outputText } = ts.transpileModule(source, {
 const module = new vm.SourceTextModule(outputText);
 await module.link(specifier => {
   const exports = specifier === "./lec8-farger"
-    ? { CHIP8: {}, WIN8: {}, NodeVerdier: null, Rekke8: null, chip8: null, txt8: null, lt8: null }
-    : specifier === "react" ? {} : { Sim8: null };
+    ? { CHIP8: {}, WIN8: {}, NodeVerdier: null, Rekke8: null, chip8: null, txt8: null }
+    : specifier === "react" ? { useId: null, useState: null } : { Sim8: null };
   return new vm.SyntheticModule(Object.keys(exports), function () {
     for (const [key, value] of Object.entries(exports)) this.setExport(key, value);
   });
