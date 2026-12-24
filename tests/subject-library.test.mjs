@@ -17,6 +17,10 @@ test("a subject library only uses itself and shared code", () => {
   assert.deepEqual(leaks(library, (target, name) => target.startsWith("src/components/") || target.startsWith(name.match(library)[0])), []);
 });
 
+test("pages take teaching content from the library, not from a lecture", () => {
+  assert.deepEqual(leaks(/^src\/pages\//, target => !/^src\/subjects\/[^/]+\/lectures\//.test(target)), []);
+});
+
 test("shared lesson components know nothing about a subject", () => {
   assert.deepEqual(leaks(/^src\/components\/lesson\//, target => !target.startsWith("src/subjects/")), []);
 });

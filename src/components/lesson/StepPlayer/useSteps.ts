@@ -17,7 +17,7 @@ export function useSteps(total: number) {
   return {
     i, total, play, setPlay, speed, setSpeed, go: setI,
     next: () => setI(x => Math.min(last, x + 1)),
-    prev: () => setI(x => Math.max(0, x - 1)),
+    prev: () => setI(x => Math.max(0, Math.min(last, x) - 1)),
     reset: () => { setPlay(false); setI(0); },
     end: () => { setPlay(false); setI(last); },
   };
