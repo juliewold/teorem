@@ -71,7 +71,7 @@ uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står 
   Biblioteket og fargene er de samme som på programmeringssidene.
 - **Ingen kort, rammer eller fargede bokser.** Overskrifter, luft og tynne linjer skiller delene.
 - **Felles kolonne for alle fag** (`LectureLayout.css`): løpende tekst stopper ved lesebredden (46rem), mens overskrifter, kode, figurer, tabeller og bunnlinje bruker hele kolonnen (60rem).
-- **`Husk` og `VanligFeil`** er korte avsnitt med en smal strek. Bruk høyst ett av hver i et tema.
+- **`Husk` og `VanligFeil`** er korte avsnitt med en smal strek. Se den [felles standarden](undervisningskomponenter.md) for når de brukes. Det er ingen fast grense for antall.
 - **Fargene betyr det samme i og utenfor kodevinduet:** tekst er grønn, tall og sannhetsverdier er oransje, feil er røde.
   Typen står alltid med ord, fordi int og float har samme farge.
 
