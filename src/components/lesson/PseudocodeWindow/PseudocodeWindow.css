@@ -18,7 +18,7 @@
 .pseudocode-window-line.is-false { border-color: var(--pseudocode-false-edge); background: var(--pseudocode-false-surface); }
 .pseudocode-window-line.is-active { border-color: var(--pseudocode-active-edge); background: var(--pseudocode-active-surface); font-weight: var(--weight-semibold); }
 .pseudocode-window-number { padding-right: 12px; color: var(--pseudocode-muted); text-align: right; user-select: none; }
-.is-active > .pseudocode-window-number { color: var(--pseudocode-title); }
-.pseudocode-window-text { padding-right: 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.is-active > .pseudocode-window-number { color: var(--pseudocode-text); }
+.pseudocode-window-text { padding-right: 4px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .pseudocode-window-jump { grid-column: 1 / -1; padding-left: 46px; color: var(--pseudocode-true-text); font-size: 13px; }
 .pseudocode-window-jump.is-false { color: var(--pseudocode-false-text); }

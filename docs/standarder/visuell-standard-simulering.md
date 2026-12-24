@@ -3,7 +3,7 @@
 Den visuelle standarden for alle simuleringer i TDT4120. Pedagogiske regler står i
 [den pedagogiske standarden](tdt4120-pedagogisk-standard.md).
 
-**Referansen** er Insertion-Sort i forelesning 1, tema 4 (`forelesning-01/lec1-insertion-sim.tsx`). Åpne den på nettsiden før arbeidet
+**Referansen** er Insertion-Sort i forelesning 1, tema 4 (`bibliotek/algoritmer/insertion-sort/`, se [fagbibliotek](fagbibliotek.md)). Åpne den på nettsiden før arbeidet
 starter. Hver algoritme får likevel en visualisering som passer den. `Sim6` i `forelesning-06/lec6-felles.tsx` er mønsteret for rammen,
 og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 
@@ -40,8 +40,7 @@ og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 - **Mac-kodevindu**: mørkt i begge moduser, tre prikker, linjenumre. Tittelen er algoritmens navn, for eksempel
   `COUNTING-SORT(A, n, k)` (F1, F3).
 - **Den gule linjen er steget som vises.** Linjer som hører sammen, vises i samme steg, med flere aktive linjer (F5).
-- **Komponent:** `Mac5` fra `forelesning-05/lec5-mac.tsx` (F5, F6). Forelesning 1 og 3 bruker `MacKode` fra `lec1-mac-kode.tsx`.
-  Samme prinsipp, begge er mørke.
+- **Komponent:** `PseudocodeWindow` fra `src/components/lesson/PseudocodeWindow/`, i alle forelesninger.
 - **Variabelfarger i koden** følger fargefilen for forelesningen (`VCODE`, `VCODE6`), slik at samme variabel har samme farge
   som i variabelpanelet.
 - **Flere faser** (for eksempel fylling og utskrift) vises med alle linjer, og den gule linjen peker på riktig fase (F6).
@@ -106,7 +105,7 @@ farger: trekant grønn, bakoverkant rød, forover-kant cyan, kryss-kant lime, og
 
 ## 5. Figur: tallbokser, piler og trær
 
-**Tallbokser og indekser** (`shared/felles-tallboks.tsx`): `ValueBox`, `IndexLabel`, `TB_ROLE`. Brukes overalt: figur,
+**Tallbokser og indekser** (`bibliotek/visninger/`): `ValueBox` og `VALUE_ROLES`. Brukes overalt: figur,
 variabelpanel, utregning og gul boks.
 
 - **Verdier er firkanter** (borderRadius 8, ca. 52–56 px). **Indekser er avrundede piller** under cellen.
@@ -258,7 +257,7 @@ løses med farge, ikke med bakgrunn. Ingen mellomtone i KaTeX kan nå 4,5:1 mot 
 - **Relevante veier** er stiplede overlegg oppå vanlige kanter, og de har aldri tall. Verdiene står i matrisen og variabelpanelet.
 - **Virtuelle veier** (som i→k, der det ikke finnes kant) bøyes automatisk, med `routeBend`. Buen skal ikke gå gjennom noder, ringer, markører eller vektetiketter.
 - **Vektetiketter** plasseres per kant (`labelOpts`), og ligger ikke på en kant eller en bue. Statiske figurer kan ha egne sider.
-- **Kodevinduet** fargeleg variabler også med indeks (d_ij, π_ij), med `Mac11`-komponenten. `colorWin` gjenkjenner ikke `d_ij`.
+- **Kodevinduet** fargeleg variabler også med indeks (d_ij, π_ij), med `colorCode11` som `colorLine`.
 
 **Overlappkontroll som standard** (kjøres i nettleseren på alle steg, lys og mørk modus, og på alle statiske grafer):
 
@@ -312,7 +311,7 @@ modus. Løsningen er delt styling, ikke spesialløsninger per simulering.
 **Aktiv kodelinje og neste steg.** `CodePanel` i `shared/felles-simuleringer-clrs.tsx` setter teksten til `#1c1917` når en linje
 er aktiv (`#fde68a`) eller er et neste steg (grønn `#dcfce7` eller rød `#fee2e2`). Forklaringen under linjen bruker `#14532d` og `#7f1d1d`.
 
-**Kodevinduet** (`MacKode`) har mørk bakgrunn i begge moduser, og aktiv linje er gul med lys tekst. Det er riktig og skal ikke endres.
+**Kodevinduet** (`PseudocodeWindow`) har mørk bakgrunn i begge moduser, og aktiv linje er gul med lys tekst. Det er riktig og skal ikke endres.
 
 **Kontroll.** For hver ny simulering: åpne den i mørk og lys modus, og kontroller at teksten i gul boks og i aktiv
 kodelinje er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet er lys på mørk bakgrunn.
@@ -322,7 +321,7 @@ kodelinje er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet e
 Gjelder alle simuleringer, også i Algoritmebanken og pensumoppsummeringen. Layouten skal ikke hoppe når man trykker «Neste»
 eller spiller av. Løsningen er felles, og skal brukes i stedet for å justere hver simulering for seg.
 
-- **Felles komponent:** `ReservertHoyde` i `shared/felles-stabil-hoyde.tsx`. Den tar `steg` (alle stegene), `st` (steget som
+- **Felles komponent:** `ReservertHoyde` i `src/components/lesson/StepPlayer/`. `StepPlayer` bruker den for alle feltene sine. Den tar `steg` (alle stegene), `st` (steget som
   vises nå) og `vis(s, aktiv)` (tegner feltet for ett steg). Komponenten måler feltet for alle stegene i en skjult kopi med samme
   bredde, og gir feltet den høyeste høyden. Målingen gjøres på nytt ved hvert steg, ved endret skjermbredde og når skriftene er lastet.
 - **Hva som reserveres:** figuren, variabelpanelet, den gule forklaringsboksen, kodevinduet (kun linjer med `next`-annotasjon påvirker
