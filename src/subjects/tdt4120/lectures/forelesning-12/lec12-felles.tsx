@@ -6,15 +6,15 @@
 // Kanter: hver kant er én sti med fast strekbredde og fast pilhode. Når en kant blir aktiv, endres bare fargen
 // (visuell standard, avsnitt 20). Pilhodene har fast størrelse i brukerenheter, slik at de ikke vokser med strek.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
-import { WIN_VARS } from "../forelesning-01/lec1-mac-kode";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { medNotasjon } from "../../../../components/lesson/notation";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel12, YellowBox12, VCOL12, ROLLE12, rtc12, vt, pageCol, isValTok } from "./lec12-farger";
 import { rt } from "../shared/felles-komponenter";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Nodeplasseringer (fast i hver simulering) ----------
@@ -240,34 +240,6 @@ export function colorCode12(text) {
     ? <span key={k} style={codeChip("D")}>{medNotasjon(del)}</span>
     : <React.Fragment key={k}>{medNotasjon(del, ord, farge)}</React.Fragment>));
 }
-const dot = (color) => ({ width: 12, height: 12, borderRadius: "50%", background: color, display: "inline-block", flex: "0 0 auto" });
-export function Mac12({ lines, active: activeIn = [], title = "Pseudokode", codeFont = 15 }) {
-  const active = activeIn.map(String);
-  return (
-    <div style={{ ...WIN_VARS, borderRadius: 14, overflow: "hidden", background: "#1b1f2c", border: "1px solid #2c3245", color: "#e2e8f0" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 12px", background: "#2a3044", borderBottom: "1px solid #343b52" }}>
-        <span style={dot("#ff5f57")} aria-hidden="true" />
-        <span style={dot("#febc2e")} aria-hidden="true" />
-        <span style={dot("#28c840")} aria-hidden="true" />
-        <span style={{ flex: 1, textAlign: "center", fontSize: 13, fontWeight: 600, color: "#c9cfdd", marginRight: 44 }}>{title}</span>
-      </div>
-      <div style={{ padding: "6px 0", fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: codeFont }}>
-        {lines.map((l, k) => {
-          if (l.hdr) return <div key={k} style={{ padding: "3px 12px 5px", fontWeight: 600, color: "#c9cfdd" }}>{l.t}</div>;
-          const on = active.includes(String(l.n));
-          return (
-            <div key={k} data-active={on ? "1" : undefined} style={{ background: on ? "rgba(250, 204, 21, 0.22)" : "transparent", borderLeft: "4px solid " + (on ? "#facc15" : "transparent"), fontWeight: on ? 600 : 400, lineHeight: 1.6 }}>
-              <div style={{ display: "flex", alignItems: "flex-start" }}>
-                <span style={{ width: 34, flex: "0 0 34px", textAlign: "right", paddingRight: 12, color: "#8b93a7", userSelect: "none" }}>{l.n}</span>
-                <span style={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", paddingRight: 10 }}>{colorCode12(l.t)}</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
 
 // Kort introduksjon før simuleringen: problem, input og resultat (én eller to setninger hver).
 export function SimIntro12({ problem, input, resultat }) {
@@ -310,7 +282,7 @@ export function Sim12({ steps, code, title, macTitle, figure, figW = 700, figH =
       )}
     </div>
   );
-  const mac = showCode && code ? <Mac12 lines={code} active={active} title={macTitle || "Pseudokode"} codeFont="clamp(12px, 2.2vw, 14px)" /> : null;
+  const mac = showCode && code ? <PseudocodeWindow lines={code} active={active} title={macTitle || "Pseudokode"} colorLine={colorCode12} fontSize="clamp(12px, 2.2vw, 14px)" /> : null;
   return (
     <section data-sim="1" className="sim12-box" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
       <style>{`.sim12-box{container-type:inline-size}.sim12-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:14px;align-items:start}.sim12-side{display:flex;flex-direction:column;gap:8px;min-width:0}.sim12-ctl,.sim12-code,.sim12-info{min-width:0}@container (max-width:1000px){.sim12-main{grid-template-columns:minmax(0,1fr)}.sim12-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ctl code" "info code";gap:14px}.sim12-nocode{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctl" "info"}.sim12-ctl{grid-area:ctl}.sim12-info{grid-area:info}.sim12-code{grid-area:code}}@container (max-width:640px){.sim12-side{display:flex;flex-direction:column}}`}</style>

@@ -2,9 +2,9 @@
 // Tema 2: Å telle steg. Ny fil.
 // Figurene viser hva n er, hva en operasjon er, og hvordan én løkke gir lineær og to nøstede løkker gir kvadratisk arbeid.
 import * as React from "react";
-import { MacKode } from "./lec1-mac-kode";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { rt } from "../shared/felles-komponenter";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 const box = (extra = {}) => ({
@@ -75,7 +75,7 @@ export function TellSteg() {
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 8 }}>
         <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-          <MacKode lines={TELL_CODE} active={[e.line]} title="Summer tallene i A" maxH={260} />
+          <PseudocodeWindow lines={TELL_CODE} active={[e.line]} title="Summer tallene i A" maxHeight={260} />
         </div>
         <div style={{ flex: "1 1 300px", minWidth: 0 }}>
           <div style={{ display: "flex", gap: 6, marginBottom: 6 }}>

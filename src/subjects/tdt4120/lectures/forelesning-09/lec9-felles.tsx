@@ -2,13 +2,13 @@
 // Forelesning 9: felles ramme og grafkomponent. Samme oppbygning som Sim8 i forelesning 8:
 // figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
-import { Mac5 } from "../forelesning-05/lec5-mac";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel9, YellowBox9, VCODE9, WIN9, EDGE9, COMP9, CHIP9, Pill9, tint9, lt9 } from "./lec9-farger";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // Den lille vektede grafen som brukes gjennom hele forelesningen (Kruskal, Prim, snitt og sammenligning).
@@ -164,7 +164,7 @@ export function Sim9({ steps, code, title, macTitle, renderFigure, figW = 380, f
           </div>
           {showCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <div style={{ marginTop: 6 }}>
-              <Mac5 lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} varColors={VCODE9} winVars={WIN9} codeFont="clamp(12px, 2.4vw, 15px)" />
+              <PseudocodeWindow lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} colors={VCODE9} colorVars={WIN9} fontSize="clamp(12px, 2.4vw, 15px)" />
             </div>
           )} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel9 vars={s.vars} />} />

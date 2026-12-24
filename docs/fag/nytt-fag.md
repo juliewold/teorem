@@ -2,6 +2,7 @@
 
 Teorem har tre nivåer av fagspesifikt innhold. Et fag tar bare de nivåene det trenger.
 Strukturen og kravene til pensumgjennomganger står i [standarden for pensumgjennomganger](../standarder/pensumgjennomgang-standard.md).
+Innhold som brukes flere steder i faget, følger [fagbibliotek](../standarder/fagbibliotek.md).
 Farger, tekststørrelser, avstander og felles komponenter står i [designtokens og stiler](../standarder/design-tokens.md).
 
 | Nivå | Innhold | Hva må gjøres i koden |

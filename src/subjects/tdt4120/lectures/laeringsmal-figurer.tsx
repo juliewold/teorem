@@ -2,7 +2,7 @@
 // fra forelesningene (ingen nye figurer). Hvert figur vises bare én gang, under det målet der det hører hjemme.
 // Figuren lastes først når læringsmålet åpnes. Mål uten egen figur har formler, tabeller eller eksempler i forklaringen.
 import * as React from "react";
-import { SimInsertion } from "./forelesning-01/lec1-insertion-sim";
+import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
 import { SimDynV, SimHashV, SimListV, SimStackV } from "./forelesning-02a/lec2a-sim";
 import { SimReduction } from "./forelesning-02b/lec2b-reduksjon-sim";
 import { SimMergeNew } from "./forelesning-03/lec3-msort";
@@ -30,7 +30,7 @@ import { N13BevisFig, N13BitsFig, N13CertFig, N13CircuitFig, N13EncodingFig, N13
 import { N14ChainFig, N14CycleCompareFig, N14DomFig, N14SubsetTable, N14ThreeCnfFig } from "./forelesning-14/lec14";
 
 export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
-  "A8": SimInsertion,
+  "A8": InsertionSortSimulation,
   "B1": SimStackV,
   "B2": SimListV,
   "B3": SimHashV,

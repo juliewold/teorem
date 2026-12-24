@@ -10,10 +10,10 @@ import { SRC_23A, SRC_26A } from "../../exams/lec1-eksamenskort";
 import { rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { N13CookFig } from "../forelesning-13/lec13-figurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { ROLLE13, pageCol, JaNei13 } from "../forelesning-13/lec13-farger";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 import { SRC_23D, SRC_25A } from "../../exams/eksamenKilder";
 

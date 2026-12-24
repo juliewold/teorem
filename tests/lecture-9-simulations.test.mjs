@@ -16,11 +16,11 @@ for (const name of ["lec9-farger", "lec9-felles", "lec9-sim"]) {
 
 const renderOnlyImports = {
   react: ["useContext"],
-  "../shared/simulationPresentation": ["SimulationPresentation"],
-  "../forelesning-05/lec5-mac": ["Mac5"],
-  "../shared/felles-algoritmefigurer": ["useSteps"],
+  "../../../../components/lesson/StepPlayer/simulationPresentation": ["SimulationPresentation"],
+  "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow": ["PseudocodeWindow"],
+  "../../../../components/lesson/StepPlayer/useSteps": ["useSteps"],
   "../forelesning-04/lec4-felles": ["FitFig"],
-  "../shared/felles-stabil-hoyde": ["ReservertHoyde"],
+  "../../../../components/lesson/StepPlayer/ReservertHoyde": ["ReservertHoyde"],
   "../shared/felles-gul-boks": ["GUL_BOKS"],
   "../../../../components/lecture/LectureContent/LectureContent": ["SimPlayLabel"],
 };

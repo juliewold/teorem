@@ -3,13 +3,13 @@
 // og den gule forklaringsboksen er til høyre. Algoritmeintroduksjonen står på temasiden, ikke i simuleringen.
 // Pseudokodevinduet viser hele koden uten intern scrolling. Ett steg kan markere flere linjer samtidig.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
-import { Mac5 } from "./lec5-mac";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel5, YellowBox5, VCODE, WIN5 } from "./lec5-farger";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400, maxScale = 1.25, minYellow = 96, desc = null, varColors = VCODE, winVars = WIN5, noCode = false }) {
@@ -41,7 +41,7 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
           </div>
           {showCode && !noCode && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <div style={{ marginTop: 6 }}>
-              <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={varColors} winVars={winVars} codeFont={13} lineHeight={1.35} />
+              <PseudocodeWindow lines={code} active={a} next={s.nxt} title={title} colors={varColors} colorVars={winVars} fontSize={13} lineHeight={1.35} />
             </div>
           )} />}
           {/* Variabelpanelet og den gule boksen står i samme reserverte felt, så det ikke blir tomrom mellom dem. */}

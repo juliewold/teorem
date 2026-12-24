@@ -12,8 +12,8 @@ import type { AlgoStep, BoardItem, LegendItem, VarItem } from "./felles-typer";
 export { CL };
 export const LEG_STD: LegendItem[] = [[CL.cur, "Aktivt område"], [CL.cmp, "Venstre"], [CL.mov, "Høyre / flyttes"], [CL.out, "Skrevet nå"], [CL.ok, "Ferdig"]];
 
-import { colX, spanX, useSteps, AlgoBoard } from "./felles-algoritmeboard";
-export { colX, spanX, useSteps, AlgoBoard };
+import { colX, spanX, AlgoBoard } from "./felles-algoritmeboard";
+export { colX, spanX, AlgoBoard };
 
 // ---------- Rekursjonstre (for rekurrenser i forelesning 3) ----------
 // tree: { rows: [{boxes:[{t,c}], cost, cc}], texts: [{what, why}] }

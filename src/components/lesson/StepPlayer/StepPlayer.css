@@ -1,0 +1,11 @@
+/* The figure on the left, with the controls, code, variables and explanation on the right. They stack when there is no room. */
+.fl-root .step-player { margin: 12px 0; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.step-player-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.step-player-header b { font-size: 16px; }
+.step-player-body { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-top: 6px; }
+.step-player-figure { display: flex; flex: 1 1 360px; align-items: center; justify-content: center; min-width: 0; padding: 8px 0; overflow: hidden; }
+.step-player-side { flex: 0 1 340px; min-width: min(100%, 280px); }
+.step-player-controls { display: flex; flex-wrap: wrap; gap: 5px; }
+.fl-root .step-player-controls button { min-height: 30px; padding: 4px 9px; font-size: 14px; }
+.step-player-side .pseudocode-window { margin-top: 8px; }
+.step-player-explanation { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--explanation-border); border-radius: 10px; background: var(--explanation-surface); color: var(--explanation-text); }
