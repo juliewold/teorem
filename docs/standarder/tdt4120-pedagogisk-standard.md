@@ -4,6 +4,8 @@ Forelesningsmodulen dekker læringsmålene i Algoritmer og datastrukturer. Hvert
 skal kunne brukes til å lære metoden, forstå forutsetningene og etterprøve et
 eksempel.
 Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
+Navn, form og utseende på undervisningskomponentene står i [undervisningskomponenter](undervisningskomponenter.md), som gjelder foran
+denne siden. Grønne forklaringsbokser og «Snubletråd» finnes fortsatt i eldre temaer. De rettes når temaet flyttes.
 
 ## Kilder og dekning
 
@@ -11,14 +13,14 @@ Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](
    for læringsmål, inkludert de felles kravene til algoritmer og datastrukturer.
 2. Bruk [forelesningslysarkene](https://algdat.idi.ntnu.no/forelesn.html) for
    temainndeling, faglig rekkefølge, notasjon og algoritmevarianter.
-3. Kontroller øvings- og eksamenskort mot NTNU-oppgaven og løsningsforslaget.
-   Angi eksamen, oppgavenummer og faglig begrunnelse i kortet.
+3. Kontroller øvings- og eksamensoppgaver mot NTNU-oppgaven og løsningsforslaget.
+   Angi eksamen, oppgavenummer, opphav og faglig begrunnelse i oppgaven.
 4. Bruk Cormen, Leiserson, Rivest og Stein, *Introduction to Algorithms* (CLRS),
    4. utgave, når kursmaterialet trenger et supplement. Oppgi kapittel eller
    figur og marker eventuelle avvik fra varianten i forelesningen.
 
 Avstem hvert læringsmål mot en temaside. Merk støttestoff, fordypning og materiale
-som ikke er kontrollert. Kontroller formler, indekser og figurer visuelt mot
+som ikke er kontrollert. Fordypning eller folding betyr ikke at stoffet er utenfor pensum. Kontroller formler, indekser og figurer visuelt mot
 originalkilden. Tekstuttrekk fra PDF kan miste eksponenter og symboler.
 
 ## Struktur og forklaring

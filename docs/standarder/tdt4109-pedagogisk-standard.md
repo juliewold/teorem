@@ -3,6 +3,8 @@
 Forelesningsmodulen lærer bort programmering i Python til studenter som aldri har programmert.
 Målet er at leseren kan følge og skrive kode for hånd, slik eksamen krever.
 Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
+Navn, form og utseende på undervisningskomponentene står i [undervisningskomponenter](undervisningskomponenter.md), som gjelder foran
+denne siden. Mange av de felles formene bygger på dette faget. Undervisningen endres ikke før etter eksamen 9. januar 2027.
 
 ## Slik bygges et tema
 
@@ -100,4 +102,5 @@ uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står 
 - Emnet har ingen nummerert målliste. Målene i `laeringsmal.ts` er formulert ut fra emnematerialet, og hvert mål har kilde og tema.
 - Tidligere eksamener brukes til å finne oppgavetyper og fallgruver. Verdier, kode og formuleringer lages på nytt.
 - Kildemateriale kopieres ikke inn i repoet.
-- Stoff faglærer har tatt ut av pensum, merkes «Ikke pensum» og står i et sammenleggbart felt.
+- Stoff faglærer har tatt ut av pensum, merkes «Ikke pensum» og står i en folding. Det er merket som sier
+  at det er utenfor pensum, ikke foldingen. «Kan slå opp» viser til Python-dokumentasjonen og arket med funksjoner.
