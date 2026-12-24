@@ -5,6 +5,7 @@ formatene som finnes i dag, hva de må inneholde, og hvordan nytt innhold legges
 pedagogiske standard, for eksempel [TDT4120](tdt4120-pedagogisk-standard.md), [TDT4160](tdt4160-pedagogisk-standard.md) og [TDT4109](tdt4109-pedagogisk-standard.md).
 
 Standarden setter krav til form, kilder og struktur. Den setter ikke krav til faglig innhold.
+Navn, form og utseende på undervisningskomponentene er felles, og står i [undervisningskomponenter](undervisningskomponenter.md).
 Tester i `tests/pensumgjennomgang-structure.test.mjs` sjekker de delene som kan kontrolleres automatisk.
 
 ## Begreper
@@ -36,8 +37,8 @@ Et fag kan ha begge formatene. Velg format per pensumområde.
    introduseres.
 5. **Eksempler med konkrete verdier, deretter begrunnelse.** Gjennomregninger bruker samme navn, indekser og
    forutsetninger som pseudokoden.
-6. **Kunnskapstyper.** Der det hjelper eksamen, merkes stoffet som «Må kunne selv», «Kan slå opp» eller
-   «Grunnforståelse». Definisjonene står i `src/subjects/tdt4160/lectures/shared/innhold.tsx`.
+6. **Kunnskapsmerker.** Der det hjelper studenten, merkes stoffet «Må kunne selv», «Kan slå opp», «Grunnforståelse» eller
+   «Ikke pensum». Merkene følger eksamensformen og hjelpemidlene i faget, se [undervisningskomponenter](undervisningskomponenter.md).
 7. **Figurer og formler kontrolleres mot kilden.** Figurer er SVG som følger lys og mørk modus. Tekst kopiert fra PDF
    kan miste eksponenter og symboler, så formler kontrolleres visuelt.
 8. **Gjennomgangsdato.** Feltet `reviewed` settes når innholdet er kontrollert mot kildene.
