@@ -1,0 +1,16 @@
+.insertion-sort-figure { display: flex; justify-content: center; width: 100%; overflow: hidden; }
+.insertion-sort-figure > div { position: relative; flex: none; transform-origin: top center; }
+.insertion-sort-key { position: absolute; top: 10px; left: 0; font-size: 18px; font-weight: var(--weight-semibold); text-align: center; }
+.insertion-sort-pointer { position: absolute; top: 8px; display: flex; justify-content: center; transition: left .45s ease; }
+.insertion-sort-sorted { position: absolute; box-sizing: border-box; border: 4px solid var(--green); border-radius: 18px; transition: all .45s ease; }
+.insertion-sort-current { position: absolute; box-sizing: border-box; border: 3px dashed var(--blue); border-radius: 16px; transition: left .45s ease; }
+.insertion-sort-arrow { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
+.insertion-sort-index { position: absolute; color: var(--muted); font-size: 20px; font-weight: var(--weight-semibold); text-align: center; }
+
+.insertion-sort-variables { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.insertion-sort-variables > span { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: var(--weight-semibold); }
+.insertion-sort-heading { font-size: 17px; font-weight: var(--weight-semibold); }
+.insertion-sort-text { margin-top: 2px; font-size: 15px; line-height: 1.4; }
+.insertion-sort-answer { margin-top: 2px; font-size: 0.9rem; font-weight: var(--weight-semibold); }
+.fl-root .insertion-sort-counters { margin-top: 6px; gap: 0 24px; font-size: 13px; }
+.fl-root .insertion-sort-note { margin: 2px 0 0; }

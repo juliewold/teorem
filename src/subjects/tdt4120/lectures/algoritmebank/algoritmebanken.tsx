@@ -11,7 +11,8 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { SimBisect, SimMerge } from "../forelesning-03/lec3-sim";
 import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
-import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
+import { INSERTION_SORT_CODE } from "../../bibliotek/algoritmer/insertion-sort/pseudokode";
+import { InsertionSortSimulation } from "../../bibliotek/algoritmer/insertion-sort/Simulering";
 import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { SELECT_LINES } from "../forelesning-04/lec4";
@@ -116,7 +117,7 @@ export const TD_CODE = [
 
 export const ALG_BANK = [
   { cat: "Sortering", items: [
-    { n: "Insertion-Sort", l: "1", d: "Sorterer en tabell ved å sette inn ett og ett tall på riktig plass.", sim: SimInsertion, pseudo: IN_CODE, },
+    { n: "Insertion-Sort", l: "1", d: "Sorterer en tabell ved å sette inn ett og ett tall på riktig plass.", sim: InsertionSortSimulation, pseudo: INSERTION_SORT_CODE, },
     { n: "Merge-Sort", l: "3", d: "Deler tabellen i to, sorterer hver halvdel og flettes sammen.", sim: SimMerge, pseudo: MS_CODE, },
     { n: "Quicksort", l: "3", d: "Sorterer en tabell ved å dele den rundt en pivot, og sortere de to delene hver for seg.", sim: QsTreeSim, pseudo: QS_CODE, },
     { n: "Randomized-Quicksort", l: "3", d: "Samme som Quicksort, men pivoten velges tilfeldig.", sim: QsRandSim, pseudo: RQ_CODE, },

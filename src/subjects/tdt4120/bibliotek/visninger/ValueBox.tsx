@@ -1,36 +1,27 @@
-// Felles tallbokser for alle forelesninger. Ny fil.
+// Tallboksene i figurer, variabelpanel og forklaringer.
 // Samme utseende i simuleringen, variabelpanelet, sammenligninger, utregninger og forklaringsbokser.
 //
 // Rolle (farge) og form skiller mellom to ting:
 //   - verdi i arrayet: firkant med tykk ramme (neutral, sorted, key, j)
 //   - indeks (i, j, n): pille (avrundet), slik at indeks og verdi ikke forveksles
-import * as React from "react";
-
-// Fargene følger forelesningens variabelfarger. --blue, --orange, --purple og --green er justert for mørk modus.
-export const TB_ROLE: Record<string, { fg: string; bg: string; bd: string }> = {
-  key: { fg: "var(--purple)", bg: "var(--purple-soft)", bd: "var(--purple)" },   // key
-  i: { fg: "var(--blue)", bg: "var(--blue-soft)", bd: "var(--blue)" },           // i (indeks)
-  j: { fg: "var(--orange)", bg: "var(--orange-soft)", bd: "var(--orange)" },     // j (indeks), og elementet som sammenlignes
-  sorted: { fg: "var(--green)", bg: "var(--green-soft)", bd: "var(--green)" },  // ferdigsortert del
-  neutral: { fg: "var(--fg)", bg: "var(--surface)", bd: "var(--fg)" },           // element som ikke er relevant nå
-  muted: { fg: "var(--muted)", bg: "transparent", bd: "var(--line)" }            // ikke-markert, eller en tom plass
-};
+import type { ComponentProps, CSSProperties } from "react";
+import { VALUE_ROLES, type ValueRole } from "./valueRoles";
 
 // size er bredden og høyden i px for verdier. Indeks-piller er litt lavere.
 export function ValueBox({ role = "neutral", shape = "square", size = 44, dashed = false, inline = false, style, children, ...rest }: {
-  role?: string;
+  role?: ValueRole;
   shape?: "square" | "index";
   size?: number;
   dashed?: boolean;
   inline?: boolean;
-} & React.ComponentProps<"span">) {
-  const r = TB_ROLE[role] || TB_ROLE.neutral;
+} & Omit<ComponentProps<"span">, "role">) {
+  const r = VALUE_ROLES[role];
   const font = Math.round(size * 0.46);
   const border = size >= 80 ? 4 : size >= 36 ? 3 : 2;
   const isIndex = shape === "index";
   const h = isIndex ? Math.round(size * 0.72) : size;
   const w = isIndex ? Math.max(Math.round(size * 0.9), Math.round(h * 1.1)) : size;
-  const base: React.CSSProperties = {
+  const base: CSSProperties = {
     display: inline ? "inline-flex" : "flex",
     alignItems: "center", justifyContent: "center", boxSizing: "border-box",
     width: w, height: h, minWidth: w,
@@ -45,14 +36,4 @@ export function ValueBox({ role = "neutral", shape = "square", size = 44, dashed
     margin: inline ? "0 2px" : undefined
   };
   return <span style={{ ...base, ...style }} {...rest}>{children}</span>;
-}
-
-// Tallet i indeks-form, med en kort etikett foran (for eksempel «i» eller «j»).
-export function IndexLabel({ role = "i", label, value, size = 30 }: { role?: string; label: React.ReactNode; value: React.ReactNode; size?: number }) {
-  return (
-    <span style={{ display: "inline-flex", alignItems: "center", gap: 4, verticalAlign: "middle" }}>
-      <span style={{ fontWeight: 600, color: TB_ROLE[role].fg, fontSize: Math.round(size * 0.5) }}>{label}</span>
-      <ValueBox role={role} shape="index" size={size}>{value}</ValueBox>
-    </span>
-  );
 }

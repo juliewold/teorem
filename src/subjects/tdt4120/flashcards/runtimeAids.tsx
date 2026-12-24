@@ -1,7 +1,8 @@
 import type { ComponentType } from "react";
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
 import { ALG_BANK, pseudoOf, simOf } from "../lectures/algoritmebank/algoritmebanken";
-import { InsertionCode, SimInsertion } from "../lectures/forelesning-01/lec1-insertion-sim";
+import { InsertionSortCode } from "../bibliotek/algoritmer/insertion-sort/Kodevindu";
+import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
 import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { IS_SORTED_LINES, SORTS_LINES } from "../lectures/forelesning-02b/lec2b";
 import { SimBinary } from "../lectures/forelesning-03/lec3-bsok";
@@ -90,8 +91,8 @@ function fromBank(slugs: string, name: string, options: {
   });
 }
 
-function insertion(order?: "ascending" | "descending"): Simulation {
-  return embedded(({ showCode }) => <SimInsertion order={order} showCode={showCode} showExplanation={false} />);
+function insertion(values?: readonly number[]): Simulation {
+  return simulation(() => <InsertionSortSimulation values={values} />);
 }
 
 function quick(example: Parameters<typeof SimQuickExample>[0]["example"]): Simulation {
@@ -99,9 +100,9 @@ function quick(example: Parameters<typeof SimQuickExample>[0]["example"]): Simul
 }
 
 // 1 · Analysere algoritmer
-set("insertion-best", { Pseudocode: InsertionCode, Simulation: insertion("ascending"), analysisLines: ["1", "4"] });
-set("insertion-average", { Pseudocode: InsertionCode, Simulation: insertion(), analysisLines: ["4", "5", "6"] });
-set("insertion-worst", { Pseudocode: InsertionCode, Simulation: insertion("descending"), analysisLines: ["4", "5", "6"] });
+set("insertion-best", { Pseudocode: InsertionSortCode, Simulation: insertion([1, 2, 3, 4]), analysisLines: ["1", "4"] });
+set("insertion-average", { Pseudocode: InsertionSortCode, Simulation: insertion(), analysisLines: ["4", "5", "6"] });
+set("insertion-worst", { Pseudocode: InsertionSortCode, Simulation: insertion([4, 3, 2, 1]), analysisLines: ["4", "5", "6"] });
 
 // 2a og 2b · Datastrukturer og reduksjoner
 const stack = "Stakk: PUSH og POP";

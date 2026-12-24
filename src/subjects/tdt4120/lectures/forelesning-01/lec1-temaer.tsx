@@ -5,8 +5,9 @@ import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { RuntimeDerivation, TemaPlan, Why, rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { StaticArr, VizLegend, insertionSteps } from "../shared/felles-algoritmevisualisering";
-import { SimInsertion } from "./lec1-insertion-sim";
+import { StaticArr, VizLegend } from "../shared/felles-algoritmevisualisering";
+import { runInsertionSort } from "../../bibliotek/algoritmer/insertion-sort/kjoring";
+import { InsertionSortSimulation } from "../../bibliotek/algoritmer/insertion-sort/Simulering";
 import { FL_BASE } from "../routes";
 import { OvT11 } from "./lec1-ov1-steg";
 import { NFigur, TellSteg, EnLokkeFigur, ToLokkerFigur, KonstantFigur } from "./lec1-kjoretid";
@@ -67,27 +68,15 @@ export function fmtNum(v) {
 }
 
 // ---------- Hjelpere for steg-for-steg-figurene ----------
-// Steg-for-steg-figur for Insertion-Sort: viser raden etter hvert steg, med antall flytt og while-tester.
+// Kortversjonen av Insertion-Sort: bare flytt og innsettinger, med antall flytt og while-tester så langt.
+// Etter et flytt står verdien to steder i tabellen, fordi plassen den kom fra ikke er skrevet over ennå.
 export function kortSteg(start) {
-  const arr = start.slice();
-  let flytt = 0, sjekk = 0;
-  const steps = [{ arr: arr.slice(), flytt, sjekk, sorted: 1, tekst: "Start" }];
-  for (let j = 1; j < arr.length; j++) {
-    const key = arr[j];
-    let i = j - 1;
-    while (true) {
-      sjekk++;
-      if (i >= 0 && arr[i] > key) {
-        arr[i + 1] = arr[i];
-        flytt++;
-        i--;
-        steps.push({ arr: arr.slice(), flytt, sjekk, sorted: j, tekst: "Flytt " + arr[i + 2] });
-      } else break;
-    }
-    arr[i + 1] = key;
-    steps.push({ arr: arr.slice(), flytt, sjekk, sorted: j + 1, tekst: "Kort " + key + " står på riktig plass" });
-  }
-  return steps;
+  return runInsertionSort(start).flatMap(({ action, cells, active, inserted, sorted, moves, whileTests }) => {
+    const tekst = action === "start" ? "Start"
+      : action === "shift" ? "Flytt " + cells[active - 1]
+      : action === "insert-key" ? "Kort " + cells[inserted - 1] + " står på riktig plass" : null;
+    return tekst === null ? [] : [{ arr: cells.map(v => v ?? cells[active - 1]), flytt: moves, sjekk: whileTests, sorted, tekst }];
+  });
 }
 
 // Rad med elementer: svarte kvadratiske bokser, og én grønn ramme rundt den sorterte delen.
@@ -318,7 +307,7 @@ export function Tema4() {
       <TemaPlan hva="se hvordan Insertion-Sort arbeider, og hvor mange steg det tar." />
       <T2 />
       <h3>Simulering</h3>
-      <SimInsertion />
+      <InsertionSortSimulation />
       <h3>Verste tilfelle: snudd</h3>
       <KortVisning start={[4, 3, 2, 1]} label="Verste: helt snudd" svar="Flytt 6 og 9 while-tester, altså Θ(n²)." />
       <h3>Beste, verste og gjennomsnitt</h3>
@@ -353,12 +342,12 @@ export function T9({ P = true } = {}) {
       {P && <TemaPlan hva="se at samme størrelse n kan gi ulik kjøretid." />}
       <div className="grid2">
         {cases.map((c, k) => {
-          const last = insertionSteps(c.a).slice(-1)[0];
+          const last = runInsertionSort(c.a).at(-1);
           return (
             <div key={k} className="card" style={{ borderTop: "6px solid var(--line)" }}>
               <b>{c.name}</b>
               <ArrRow values={c.a} />
-              <p className="small">Sammenligninger A[j] &gt; key <b>{last.cmp}</b> · While-tester <b>{last.wt}</b> · Flytt <b>{last.mov}</b></p>
+              <p className="small">Sammenligninger A[j] &gt; key <b>{last.comparisons}</b> · While-tester <b>{last.whileTests}</b> · Flytt <b>{last.moves}</b></p>
             </div>
           );
         })}
