@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Eksamenskort og øvingskort for forelesning 12 (maksimal flyt). Kortene er kontrollert mot løsningsforslagene (losn)
 // og lf-12. Eldre kort fra forelesning 12 ligger fortsatt i ekstra-eksamenskort.tsx og lec11-13-eksamenskort.tsx.
 // Figurene er gjenskapt med samme noder og tall som i oppgaven (se forelesning-12/lec12-oppgavefigurer.tsx).
@@ -13,10 +12,9 @@ const SRC_17D = { oppg: "2017.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 // Svaralternativene er laget for kortene.
 export const EXAM_CARDS_LEC12_NEW = [
   {
-    id: "e19a-11", lecture: 12, theme: 2, year: 2019, term: "15. august 2019", oppg: 11,
+    id: "e19a-11", origin: { kind: "original" }, lecture: 12, theme: 2, year: 2019, term: "7. august 2019", oppg: 11,
     title: "Restnett: framover og bakover", source: SRC_19A,
     text: ["Hvis kanten (u, v) i et flytnettverk har flyt 4 og kapasitet 11, hvilke kanter vil finnes mellom u og v i restnettet, og hvilke kapasiteter vil de ha?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Framover (u, v) med kapasitet 7, og bakover (v, u) med kapasitet 4." },
@@ -26,10 +24,9 @@ export const EXAM_CARDS_LEC12_NEW = [
     ]
   },
   {
-    id: "e19n-13", lecture: 12, theme: 2, year: 2019, term: "18. november 2019", oppg: 13,
+    id: "e19n-13", origin: { kind: "original" }, lecture: 12, theme: 2, year: 2019, term: "28. november 2019", oppg: 13,
     title: "Fra restkapasitet til flyt og kapasitet", source: SRC_19N,
     text: ["I et flytnett, hvis du har restkapasiteter cf(u, v) = 9 og cf(v, u) = 3, og f(u, v) > 0, hva er flyten f(u, v) og kapasiteten c(u, v)? Oppgi verdiene som to tall med skråstrek imellom, for eksempel 1/2 hvis f(u, v) = 1 og c(u, v) = 2."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "3/12" },
@@ -39,10 +36,11 @@ export const EXAM_CARDS_LEC12_NEW = [
     ]
   },
   {
-    id: "e17d-5b", lecture: 12, theme: 5, year: 2017, term: "4. desember 2017", oppg: 5,
+    id: "e17d-5b", origin: { kind: "original" }, lecture: 12, theme: 5, year: 2017, term: "4. desember 2017", oppg: 5,
     title: "Partall i kapasitet gir partall i maks-flyt", source: SRC_17D,
-    text: ["I et flytnettverk der kapasitetene er partall, vil maksimal flytverdi være et partall. Hvorfor?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "I et flytnettverk der kapasitetene er partall vil maksimal flytverdi være et partall. Hvorfor?"
+    ],
     ownOptions: true,
     options: [
       { t: "Maks-flyt er lik min-snitt, og kapasiteten til et snitt er en sum av kapasiteter. En sum av partall er et partall." },
@@ -52,10 +50,13 @@ export const EXAM_CARDS_LEC12_NEW = [
     ]
   },
   {
-    id: "e20n-8", lecture: 12, theme: 7, year: 2020, term: "24. november 2020", oppg: 8,
+    id: "e20n-8", origin: { kind: "original" }, lecture: 12, theme: 7, year: 2020, term: "24. november 2020", oppg: 8,
     title: "Ford-Fulkerson er pseudopolynomisk, ikke NP-hard", source: SRC_20N,
-    text: ["Din venn Lurvik har lest at Ford-Fulkerson har pseudopolynomisk kjøretid, og mener det er fordi maks-flyt egentlig er NP-hardt. Han argumenterer med at maks-flyt er et spesialtilfelle av vektet hyperflyt, og viser til at Beckenbach begrunner NP-hardhet for heltallig vektet hyperflyt ved å redusere til 3D-Matching. Diskuter begge argumentene."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Din venn Lurvik har lest at Ford-Fulkerson har pseudopolynomisk kjøretid, og mener det er fordi maks-flyt egentlig er NP-hardt. Han argumenterer som følger: Maks-flyt er et spesialtilfelle av såkalt vektet hyperflyt (min-cost hyperflow), der kantene har vekter og hver kant kan være koblet til flere noder – og i artikkelen A Hypergraph Network Simplex Algorithm skriver Beckenbach (2018, oversatt): «Spesifikt så er det NP-hardt å finne en heltallig vektet hyperflyt (f.eks. ved å redusere til 3D-Matching) […].»",
+      "Diskuter påstandene til Lurvik og utsagnet fra Beckenbach.",
+      "Forklar og utdyp. Knytt til relevant teori, gjerne i ulike deler av pensum."
+    ],
     ownOptions: true,
     options: [
       { t: "Ford-Fulkerson er pseudopolynomisk fordi kjøretiden avhenger av verdien [[f12:$|f^*|$]]. Lurviks argument er feil, og reduksjonen går den gale veien." },
@@ -66,12 +67,13 @@ export const EXAM_CARDS_LEC12_NEW = [
   }
 ];
 
-const ov = (id, oppg, title, text, options, extra = {}) => ({
-  id, lecture: 12, theme: 8, practice: true, multi: false, ovNo: "12", oppg, year: 2026, term: "øving 12", support: false,
+const ov = (id: string, oppg: number, title: string, text: string[], options: { t: string }[], extra: object = {}) => ({
+  id, origin: { kind: "exercise" }, lecture: 12, theme: 8, practice: true, multi: false, ovNo: "12", oppg, year: 2026, term: "øving 12", support: false,
   title, source: SRC_O12, text, note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.", options, ...extra
 });
-const ovFri = (id, oppg, title, text, options, extra = {}) => ({
+const ovFri = (id: string, oppg: number, title: string, text: string[], options: { t: string }[], extra: object = {}) => ({
   ...ov(id, oppg, title, text, options, extra),
+  origin: { kind: "exercise", detail: "Svaralternativene er laget for kortet." },
   note: "Øvingen har fritekst eller tall. Svaralternativene er laget for kortet, og fasit er fra løsningsforslaget."
 });
 
@@ -174,7 +176,7 @@ export const OVING_KORT_FOR_F12 = [
     { t: "Ford-Fulkerson har polynomisk kjøretid som funksjon av [[f12:$|f^*|$]]." },
     { t: "Lurespørsmål! Ford-Fulkerson er ikke en algoritme, og kan derfor ikke ha en kjøretid." },
     { t: "Ford-Fulkerson får dårlig kjøretid siden den finner den korteste forøkende stien, som gir bare én flytenhet per runde." }
-  ], { multi: true, note: "Svaralternativene er presisert for dette kortet. Originalen er lenket i kilden." }),
+  ], { multi: true, origin: { kind: "exercise", detail: "Svaralternativene er presisert for dette kortet." } }),
 
   ovFri("o12-16", 16, "Bevis for Edmonds-Karp", ["Hvorfor gir BFS-valget en garanti for kjøretiden? Skisser et bevis for kjøretiden til Edmonds-Karp. Øvingen rettes ikke automatisk, så svaret er trening."], [
     { t: "Avstanden fra s til hver node i restnettet synker aldri. En kant kan være flaskehals O(V) ganger, så det er O(VE) runder. Hver runde koster O(E), og totalt O(VE²)." },
@@ -197,10 +199,13 @@ const SRC_21D = { oppg: "2021.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 
 export const EXAM_CARDS_LEC12_MISSING = [
   {
-    id: "e16d-15", lecture: 12, theme: 3, year: 2016, term: "17. desember 2016", oppg: 15,
+    id: "e16d-15", origin: { kind: "original" }, lecture: 12, theme: 3, year: 2016, term: "17. desember 2016", oppg: 15,
     title: "Er flyten maksimal? Én forøkende sti", source: SRC_16D2, figure: <FigEksamen2016 />,
-    text: ["Figur 2 viser flytnettverket G, med kilde s, sluk t og flyt f. Er flyten maksimal? Svar ja eller nei.", "Hvis ja, oppgi også mengden av noder som kan nås fra s i G_f. Hvis nei, oppgi også nodene i en flytforøkende sti (augmenting path), i rekkefølge."],
-    note: "Figuren er gjenskapt med samme noder og tall som i oppgaven. Svaralternativene er laget for kortet.",
+    text: [
+      "Figur 2 viser flytnettverket G, med kilde s, sluk t og flyt f. Er flyten maksimal? Svar ja eller nei.",
+      "Hvis ja, oppgi også mengden av noder som kan nås (dvs., som det finnes stier til) fra s i G_f. Hvis nei, oppgi også nodene i en flytforøkende sti (augmenting path), i rekkefølge."
+    ],
+    note: "Figuren er gjenskapt med samme noder og tall som i oppgaven.",
     ownOptions: true,
     options: [
       { t: "Nei. Den flytforøkende stien er ⟨s, x, y, q, v, w, t⟩, med flaskehals 3 på kanten (v, w)." },
@@ -210,10 +215,10 @@ export const EXAM_CARDS_LEC12_MISSING = [
     ]
   },
   {
-    id: "e17a-9", lecture: 12, theme: 5, year: 2017, term: "9. august 2017", oppg: 9,
+    id: "e17a-9", origin: { kind: "original" }, lecture: 12, theme: 5, year: 2017, term: "9. august 2017", oppg: 9,
     title: "Restnettet bestemmer minimalt snitt", source: SRC_17A2, figure: <FigEksamen2017 />,
     text: ["Figur 2 viser flytnettverket G, med kilde s, sluk t og flyt f. Er flyten maksimal? Svar ja eller nei.", "Hvis ja, oppgi også mengden av noder som kan nås (dvs. som det finnes stier til) fra s i G_f. Hvis nei, oppgi også nodene i en flytforøkende sti (augmenting path), i rekkefølge."],
-    note: "Oppgave 9 i oppgavesettet 2017 aug. (Rettet fra 10: oppgave 10 er «P ⊆ co-NP», som er kort e17a-10 i forelesning 13.) Figuren er gjenskapt med samme tall. Svaralternativene er laget for kortet.",
+    note: "Figuren er gjenskapt med samme noder og tall som i oppgaven.",
     ownOptions: true,
     options: [
       { t: "Ja. Mengden av noder som kan nås fra s i G_f er {s, u, v, w, q, x, y}." },
@@ -223,10 +228,14 @@ export const EXAM_CARDS_LEC12_MISSING = [
     ]
   },
   {
-    id: "e21d-8", lecture: 12, theme: 3, year: 2021, term: "15. desember 2021", oppg: 8,
+    id: "e21d-8", origin: { kind: "original" }, lecture: 12, theme: 3, year: 2021, term: "14. desember 2021", oppg: 8,
     title: "Hvilke noder traverserer Ford-Fulkerson sist?", source: SRC_21D, figure: <FigEksamen2021 />,
-    text: ["Hvilke noder vil Ford-Fulkerson traversere i siste iterasjon, i dette flytnettet? Oppgi svaret ved å liste opp nodene i sortert rekkefølge. Forklar kort.", "Hint: den maksimale flytverdien er 5."],
-    note: "Figuren viser kapasiteten på hver kant. Flyten er ikke tegnet, så den er regnet ut steg for steg. Svaralternativene er laget for kortet.",
+    text: [
+      "Hvilke noder vil Ford-Fulkerson traversere i siste iterasjon, i dette flytnettet?",
+      "Oppgi svaret ved å liste opp nodene i sortert rekkefølge. Forklar kort.",
+      "Hint: Den maksimale flytverdien er 5."
+    ],
+    note: "Figuren er gjenskapt, og viser kapasiteten på hver kant.",
     ownOptions: true,
     options: [
       { t: "1 og 2" },
@@ -236,10 +245,13 @@ export const EXAM_CARDS_LEC12_MISSING = [
     ]
   },
   {
-    id: "e24d-7", lecture: 12, theme: 2, year: 2024, term: "9. desember 2024", oppg: 7,
+    id: "e24d-7", origin: { kind: "original" }, lecture: 12, theme: 2, year: 2024, term: "9. desember 2024", oppg: 7,
     title: "Restkapasitet på en baklengs kant", source: SRC_24D2, figure: <FigEksamen2024 />,
-    text: ["Hva er restkapasiteten (residual capacity) fra u til v her? Figuren viser en kant med flyt 3 og kapasitet 5, med retning fra v til u."],
-    note: "Svaralternativene er laget for kortet.",
+    text: [
+      "Hva er restkapasiteten (residual capacity) fra u til v her?",
+      "Det er altså snakk om kapasiteten i restnettet, c_f(u, v)."
+    ],
+    note: "Figuren er gjenskapt.",
     ownOptions: true,
     options: [
       { t: "3" },
@@ -249,10 +261,16 @@ export const EXAM_CARDS_LEC12_MISSING = [
     ]
   },
   {
-    id: "e17d-5c", lecture: 12, theme: 6, year: 2017, term: "4. desember 2017", oppg: 5,
+    id: "e17d-5c", origin: { kind: "original" }, lecture: 12, theme: 6, year: 2017, term: "4. desember 2017", oppg: 5,
     title: "Forskere, oppgaver og prosjekter som flyt", source: SRC_17D2,
-    text: ["Et team med forskere skal gjennomføre et sett med prosjekter. Hvert prosjekt består av flere oppgaver, og et visst antall av dem må gjøres. Hver oppgave skal utføres av én forsker. Hver forsker har en viss kapasitet, og er kompetent til noen av oppgavene. Du skal avgjøre hvem som gjør hvilke oppgaver, eller finne ut at det ikke går. Beskriv hvordan du kan løse dette som et maks-flyt-problem."],
-    note: "Svaralternativene er laget for kortet. Oppgaven er beskrivende, og den er ikke oppgitt med figur i oppgavesettet.",
+    text: [
+      "Et team med forskere skal gjennomføre et sett med prosjekter.",
+      "Hvert prosjekt består av flere oppgaver, og et visst antall av prosjektets oppgaver (f.eks. 7 av 12) må gjøres. Ulike prosjekt kan ha ulike antall.",
+      "Hver oppgave skal utføres av én forsker.",
+      "Hver forsker har en viss kapasitet, dvs., et antall oppgaver hun rekker å gjøre.",
+      "Hver forsker er kompetent til å gjøre noen av oppgavene, men ikke nødvendigvis alle.",
+      "Du skal avgjøre hvem som skal gjøre hvilke oppgaver, eller finne ut at det ikke går. Beskriv hvordan du kan løse dette som et maks-flyt-problem. Tegn gjerne et flytnettverk."
+    ],
     ownOptions: true,
     options: [
       { t: "Kilde til hver forsker med kapasitet lik forskerens kapasitet. Forsker til oppgave med kapasitet 1 når hun er kompetent. Oppgave til prosjekt med kapasitet 1. Prosjekt til sluk med kapasitet lik antall oppgaver som må gjøres. Hvis alle kanter til sluket blir fulle, kan problemet løses." },
@@ -262,10 +280,13 @@ export const EXAM_CARDS_LEC12_MISSING = [
     ]
   },
   {
-    id: "e18a-18", lecture: 12, theme: 6, year: 2018, term: "15. august 2018", oppg: 18,
+    id: "e18a-18", origin: { kind: "adapted", detail: "Bare siste del av oppgaven er med, og definisjonen av en orientering er forkortet. Figuren viser flytnettet for én kant." }, lecture: 12, theme: 6, year: 2018, term: "15. august 2018", oppg: 18,
     title: "k-orientering med maks-flyt", source: SRC_18A, figure: <FigKOrient />,
-    text: ["En k-orientering har enhver node v maksimalt k(v) inn-kanter, for en funksjon k: V → N. Hvordan kan du effektivt finne k-orienteringer ved hjelp av maks-flyt?"],
-    note: "Kortet gjelder siste del av oppgave 18. Figuren viser flytnettet for én kant, slik løsningsforslaget gjør.",
+    text: [
+      "En orientering av en urettet graf er en tilordning av retning til hver kant. I en k-orientering har enhver node v maksimalt k(v) inn-kanter, for en funksjon k: V → N.",
+      "Hvordan kan du effektivt finne k-orienteringer ved hjelp av maks-flyt?"
+    ],
+    note: "Figuren viser flytnettet for én kant, slik løsningsforslaget gjør.",
     ownOptions: true,
     options: [
       { t: "Hver kant e = {u, v} får en node e med en enhet fra s. Fra e går det en kant til u og en til v, begge med kapasitet 1. Fra u og v går det kanter til t med kapasitet k(u) og k(v). En k-orientering finnes hvis og bare hvis maks-flyten er m." },
@@ -278,7 +299,7 @@ export const EXAM_CARDS_LEC12_MISSING = [
 
 export const OVING_KORT_FOR_F12_EXTRA = [
   {
-    id: "o12-19", lecture: 12, theme: 8, practice: true, multi: false, ovNo: "12", oppg: 19, year: 2026, term: "øving 12", support: false,
+    id: "o12-19", origin: { kind: "exercise", detail: "Øvingen retter ikke denne oppgaven automatisk." }, lecture: 12, theme: 8, practice: true, multi: false, ovNo: "12", oppg: 19, year: 2026, term: "øving 12", support: false,
     title: "Ikke-overlappende filnavn", source: SRC_O12,
     text: ["Du skal flytte over en mengde filer til en disk med FAT16-filsystem, der filnavn maksimalt har åtte tegn. Hvordan kan du finne meningsfulle forkortede filnavn, samtidig som filnavnene ikke overlapper?"],
     note: "Oppgaven er trening, og den rettes ikke automatisk. Svaralternativene er laget for kortet, og fasit er fra løsningsforslaget.",
@@ -291,7 +312,7 @@ export const OVING_KORT_FOR_F12_EXTRA = [
     ]
   },
   {
-    id: "o12-20", lecture: 12, theme: 8, practice: true, multi: false, ovNo: "12", oppg: 20, year: 2026, term: "øving 12", support: false,
+    id: "o12-20", origin: { kind: "exercise", detail: "Tallene er fra løsningsforslaget, og svaralternativene er laget for kortet." }, lecture: 12, theme: 8, practice: true, multi: false, ovNo: "12", oppg: 20, year: 2026, term: "øving 12", support: false,
     title: "Proporsjonal fordeling med flyt", source: SRC_O12, figure: <FigOving20 />,
     text: ["Figuren viser flytnettet for en instans med to personer (a1 og a2), tre gjenstander (i1, i2, i3) og to kategorier. Hva er kapasiteten fra a1 til sluket t?"],
     note: "Figuren er gjenskapt etter løsningsforslaget til øving 12, med samme noder og tall. Svaralternativene er laget for kortet.",
