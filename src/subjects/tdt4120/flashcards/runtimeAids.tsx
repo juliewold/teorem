@@ -5,11 +5,10 @@ import { InsertionSortCode } from "../bibliotek/algoritmer/insertion-sort/Kodevi
 import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
 import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { IS_SORTED_LINES, SORTS_LINES } from "../lectures/forelesning-02b/lec2b";
-import { SimBinary } from "../lectures/forelesning-03/lec3-bsok";
+import { BISECT_ITERATIVE_CODE, SimBinary } from "../lectures/forelesning-03/lec3-bsok";
 import { SimMergeNew } from "../lectures/forelesning-03/lec3-msort";
 import { PartitionCode, RANDOM_PART_CODE, SimPartition, SimQuickExample } from "../lectures/forelesning-03/lec3-qsort";
-import { BISECT_ITERATIVE_LINES } from "../lectures/forelesning-03/lec3-splitt-og-hersk";
-import { SELECT_LINES } from "../lectures/forelesning-04/lec4";
+import { SELECT_CODE } from "../lectures/forelesning-04/lec4-steg";
 import { SimBucket, SimRandSelect } from "../lectures/forelesning-04/lec4-simuleringer";
 import { REC_ACT_CODE } from "../lectures/forelesning-07/lec7";
 import { FirstChildNextSibling } from "../lectures/forelesning-05/lec5-trebegreper";
@@ -134,7 +133,7 @@ set("sorts", { Pseudocode: codeWindow(slideCode("SORTS(A, π, n)", SORTS_LINES))
 const bisect = "Binærsøk (Bisect)";
 fromBank("bisect", bisect, { example: () => <SimBinary example="last" />, active: ["3", "6", "7"] });
 fromBank("bisect-best", bisect, { example: () => <SimBinary example="first" />, active: ["3", "4", "5"] });
-set("bisect-prime bisect-prime-best", { Pseudocode: codeWindow(slideCode(BISECT_ITERATIVE_LINES[0], BISECT_ITERATIVE_LINES.slice(1))), analysisLines: ["1", "2", "3"] });
+set("bisect-prime bisect-prime-best", { Pseudocode: codeWindow([{ hdr: true, t: "BISECT′(A, p, r, v)" }, ...BISECT_ITERATIVE_CODE]), analysisLines: ["1", "2", "3"] });
 fromBank("merge", "Merge-Sort", { procedure: "MERGE", active: ["M1", "M2"] });
 fromBank("merge-sort", "Merge-Sort", { example: SimMergeNew, active: ["4", "5", "6", "M2"] });
 set("partition", { Pseudocode: PartitionCode, Simulation: embedded(({ showCode }) => <SimPartition showCode={showCode} showExplanation={false} />), analysisLines: ["P3", "P4", "P7"] });
@@ -157,7 +156,7 @@ fromBank("bucket-sort-average", "Bucket-Sort", { showSimulation: true });
 fromBank("bucket-sort-worst", "Bucket-Sort", { example: () => <SimBucket worst /> });
 fromBank("randomized-select-expected", "Randomized-Select", { showSimulation: true });
 fromBank("randomized-select-worst", "Randomized-Select", { example: () => <SimRandSelect worst /> });
-set("select", { Pseudocode: codeWindow(slideCode("Select(A, p, r, i)", SELECT_LINES)), analysisLines: ["10", "12", "13", "18", "19"] });
+set("select", { Pseudocode: codeWindow([{ hdr: true, t: "Select(A, p, r, i)" }, ...SELECT_CODE]), analysisLines: ["10", "12", "13", "18", "19"] });
 
 set("select-smallest", {
   Pseudocode: codeWindow(slideCode("K-SMALLEST(A, n, k)", [

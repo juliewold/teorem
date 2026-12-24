@@ -1,14 +1,15 @@
-// @ts-nocheck
 // Forelesning 5: steg for heap-simuleringene. Rene funksjoner uten React, så de kan kjøres og kontrolleres.
 // Pseudokoden er lysarkets (forelesn05_kort.pdf, s. 118–213). Navn og linjenumre er de samme som på lysarkene.
 // Hvert steg har: line (aktiv linje), nxt (neste hopp), eq (formel i gul boks), txt, cond, vars, counters og fig.
 // Verdier og indekser i teksten får samme rolle som plassen har i figuren (cellRole og pillRole i lec5-farger.tsx),
 // så en verdi har samme farge i figur, variabelpanel og gul boks.
-import { cellRole, pillRole } from "./lec5-farger";
+import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
+import { cellRole, pillRole, type CellState } from "./lec5-farger";
+import { step5, type Step5, type StepInput } from "./lec5-steg";
 
 // ============ Kodelinjer ============
 
-export const HEAPIFY_CODE = [
+export const HEAPIFY_CODE: CodeLine[] = [
   { hdr: true, t: "MAX-HEAPIFY(A, i)" },
   { n: "1", ln: 1, t: "l = LEFT(i)", m: "Venstre barn av i ligger på plass 2i." },
   { n: "2", ln: 2, t: "r = RIGHT(i)", m: "Høyre barn av i ligger på plass 2i + 1." },
@@ -22,14 +23,14 @@ export const HEAPIFY_CODE = [
   { n: "10", ln: 10, t: "  MAX-HEAPIFY(A, m)", m: "Forelderen er nå på riktig plass. Det bytte barnet kan ha brutt heapen lenger ned, så vi fortsetter der." }
 ];
 
-export const BUILD_CODE = [
+export const BUILD_CODE: CodeLine[] = [
   { hdr: true, t: "BUILD-MAX-HEAP(A, n)" },
   { n: "B1", ln: 1, t: "A.size = n", m: "Hele tabellen er med i heapen." },
   { n: "B2", ln: 2, t: "for i = ⌊n/2⌋ downto 1", m: "Gå baklengs fra den siste forelderen til roten. Bladene er allerede heaper." },
   { n: "B3", ln: 3, t: "  MAX-HEAPIFY(A, i)", m: "Gjør delen under i til en heap. Delene under i er allerede heaper." }
 ];
 
-export const HEAPSORT_CODE = [
+export const HEAPSORT_CODE: CodeLine[] = [
   { hdr: true, t: "HEAPSORT(A, n)" },
   { n: "H1", ln: 1, t: "BUILD-MAX-HEAP(A, n)", m: "Gjør hele tabellen om til en maks-heap." },
   { n: "H2", ln: 2, t: "for i = n downto 2", m: "Hent ut det største elementet én gang for hver plass, bakfra." },
@@ -38,7 +39,7 @@ export const HEAPSORT_CODE = [
   { n: "H5", ln: 5, t: "  MAX-HEAPIFY(A, 1)", m: "Det nye elementet på toppen kan være for lite. Heapify fra roten." }
 ];
 
-export const PQ_CODE = [
+export const PQ_CODE: CodeLine[] = [
   { hdr: true, t: "MAX-HEAP-INSERT(A, x, n)" },
   { n: "I1", ln: 1, t: "if A.size == n", m: "Er heapen full?" },
   { n: "I2", ln: 2, t: "  error \"heap overflow\"", m: "Bare hvis heapen er full." },
@@ -65,41 +66,46 @@ export const PQ_CODE = [
 
 // ============ Tilstand og steg ============
 
-export function mkState(values, capacity) {
+/** ids er elementet på hver plass, og val er verdien til hvert element. Heapen er plass 1 til size, og sorted er starten på det sorterte. */
+type HeapState = { ids: number[]; val: number[]; size: number; n: number; sorted: number | null };
+/** at er plassene variablene peker på, fill er rollen til enkelte plasser, swap er et bytte, og ret er verdien som er returnert. */
+export type HeapView = HeapState & { at: Record<string, number>; fill: Record<number, string>; swap?: readonly [number, number]; ret?: number };
+type HeapStep = Omit<StepInput<HeapView>, "fig"> & Partial<Pick<HeapView, "at" | "fill" | "swap" | "ret">>;
+type Marks = Pick<CellState, "at" | "fill" | "sorted">;
+
+function mkState(values: readonly number[], capacity?: number): HeapState {
   return { ids: values.map((_, k) => k), val: values.slice(), size: values.length, n: capacity || values.length, sorted: null };
 }
 
-function push(out, S, o) {
-  const { at, fill, swap, vars, ...rest } = o;
-  out.push(Object.assign({ line: null, nxt: [], eq: "", txt: "", cond: "", counters: [] }, rest, {
-    vars: vars || [],
-    fig: { ids: S.ids.slice(), val: S.val.slice(), size: S.size, n: S.n, sorted: S.sorted, at: at || {}, fill: fill || {}, swap: swap || null }
-  }));
+function push(out: Step5<HeapView>[], S: HeapState, { at = {}, fill = {}, swap, ret, ...rest }: HeapStep) {
+  out.push(step5({ ...rest, fig: { ...S, ids: S.ids.slice(), val: S.val.slice(), at, fill, swap, ret } }));
 }
+/** Telleren viser det samlede antallet bytter i hele simuleringen. */
+const withSwaps = (steps: Step5<HeapView>[], swaps: number) => steps.map(s => ({ ...s, counters: [["Bytt", swaps] as const] }));
 
 // Alle plassene i heapen er grønne i sluttilstanden (resultatet).
-function okAll(S) {
-  const f = {};
+function okAll(S: HeapState) {
+  const f: Record<number, string> = {};
   for (let p = 1; p <= S.size; p++) f[p] = "ok";
   return f;
 }
 
 // Rollen til plassene i et steg. Samme regler som figuren (cellRole og pillRole).
-const cc = (S, o = {}) => ({ fill: o.fill || {}, at: o.at || {}, sorted: o.sorted !== undefined ? o.sorted : S.sorted, size: S.size });
+const cc = (S: HeapState, o: Marks = {}): CellState => ({ fill: o.fill || {}, at: o.at || {}, sorted: o.sorted !== undefined ? o.sorted : S.sorted, size: S.size });
 // Verdi i plass p: firkant i rollens farge.
-const V = (S, p, o, val) => `{{${cellRole(p, cc(S, o))}:${val}}}`;
+const V = (S: HeapState, p: number, o: Marks | undefined, val: string | number) => `{{${cellRole(p, cc(S, o))}:${val}}}`;
 // Indeks p: pille i rollens farge.
-const P = (S, p, o) => `{{p${pillRole(p, cc(S, o))}:${p}}}`;
+const P = (S: HeapState, p: number, o: Marks) => `{{p${pillRole(p, cc(S, o))}:${p}}}`;
 // Hele arrayet som verdibokser, med samme rolle som figuren.
-const AR = (S, o = {}) => {
-  const items = [];
+const AR = (S: HeapState, o: Marks = {}) => {
+  const items: string[] = [];
   for (let p = 1; p <= S.size; p++) items.push(V(S, p, o, S.val[S.ids[p - 1]]));
   return `⟨${items.join(", ")}⟩`;
 };
 
 // MAX-HEAPIFY(A, i) på tilstand S. Linjer som hører sammen vises i ett steg.
-export function heapifyRun(S, i, out, ctx) {
-  const vAt = p => S.val[S.ids[p - 1]];
+function heapifyRun(S: HeapState, i: number, out: Step5<HeapView>[], ctx: { swaps: number }) {
+  const vAt = (p: number) => S.val[S.ids[p - 1]];
   const l = 2 * i, r = 2 * i + 1;
   const hasL = l <= S.size, hasR = r <= S.size;
   const vi = vAt(i);
@@ -166,7 +172,7 @@ export function heapifyRun(S, i, out, ctx) {
 // ---- MAX-HEAPIFY: A = ⟨2, 9, 3, 6, 5⟩, kall MAX-HEAPIFY(A, 1). Bare plass 1 bryter heapegenskapen. ----
 export const MH_VALUES = [2, 9, 3, 6, 5];
 export function heapifyExample(values = MH_VALUES) {
-  const S = mkState(values), out = [], ctx = { swaps: 0 };
+  const S = mkState(values), out: Step5<HeapView>[] = [], ctx = { swaps: 0 };
   const o = { at: { i: 1, l: 2, r: 3 } };
   push(out, S, { line: null, at: o.at, eq: `A = ${AR(S, o)}`,
     txt: values === MH_VALUES ? `[[i:i]] = 1 har ${V(S, 1, o, 2)}, som er mindre enn barna ${V(S, 2, o, 9)} og ${V(S, 3, o, 3)}. Resten er allerede heaper.` : "Sjekk roten og barna.",
@@ -175,15 +181,14 @@ export function heapifyExample(values = MH_VALUES) {
   const okS = okAll(S);
   push(out, S, { line: null, final: true, fill: okS, eq: `A = ${AR(S, { fill: okS })}`,
     txt: `Heapegenskapen gjelder nå overalt. Det største, ${V(S, 1, { fill: okS }, S.val[S.ids[0]])}, står på toppen.`, vars: [["A.size", S.size]] });
-  out.forEach(s => { s.counters = [["Bytt", ctx.swaps]]; });
-  return out;
+  return withSwaps(out, ctx.swaps);
 }
 export const MH_STEPS = heapifyExample();
 
 // ---- BUILD-MAX-HEAP: A = ⟨4, 1, 3, 14, 7⟩ ----
 export const HB_VALUES = [4, 1, 3, 14, 7];
 export const HB_STEPS = (() => {
-  const S = mkState(HB_VALUES), out = [], ctx = { swaps: 0 };
+  const S = mkState(HB_VALUES), out: Step5<HeapView>[] = [], ctx = { swaps: 0 };
   push(out, S, { line: "B1", eq: `A = ${AR(S)}`, txt: `Tabellen er ikke en heap ennå. Vi gjør om delene fra bunnen og opp.`, vars: [["n", S.n], ["A.size", S.size]] });
   for (let i = Math.floor(S.n / 2); i >= 1; i--) {
     const o = { at: { i } };
@@ -195,14 +200,13 @@ export const HB_STEPS = (() => {
   const okS = okAll(S);
   push(out, S, { line: null, final: true, fill: okS, eq: `A = ${AR(S, { fill: okS })}`,
     txt: `Tabellen er nå en maks-heap. Hver forelder er minst like stor som barna sine.`, vars: [["A.size", S.size]] });
-  out.forEach(s => { s.counters = [["Bytt", ctx.swaps]]; });
-  return out;
+  return withSwaps(out, ctx.swaps);
 })();
 
 // ---- HEAPSORT: starter fra maks-heapen ⟨14, 7, 3, 1, 4⟩ som BUILD-MAX-HEAP ga over ----
 export const HS_VALUES = [14, 7, 3, 1, 4];
 export function heapsortExample(values = HS_VALUES) {
-  const S = mkState(values), out = [], ctx = { swaps: 0 };
+  const S = mkState(values), out: Step5<HeapView>[] = [], ctx = { swaps: 0 };
   const o0 = { at: { max: 1 } };
   push(out, S, { line: "H1", at: o0.at, eq: `A = ${AR(S, o0)}`, txt: `Tabellen er en maks-heap, slik BUILD-MAX-HEAP lagde den. Det største, ${V(S, 1, o0, values[0])}, står på toppen.`, vars: [["A.size", S.size]] });
   for (let i = S.n; i >= 2; i--) {
@@ -224,7 +228,6 @@ export function heapsortExample(values = HS_VALUES) {
   const oF = { sorted: 1 };
   push(out, S, { line: null, final: true, eq: `A = ${AR(S, oF)}`,
     txt: `Hele tabellen er sortert stigende. Det største, ${V(S, S.n, oF, S.val[S.ids[S.n - 1]])}, står bakerst.`, vars: [["A.size", S.size]] });
-  out.forEach(s => { s.counters = s.counters && s.counters.length ? s.counters : []; });
   return out;
 }
 export const HS_STEPS = heapsortExample();
@@ -232,8 +235,8 @@ export const HS_STEPS = heapsortExample();
 // ---- MAX-HEAP-INSERT og HEAP-EXTRACT-MAX: heapen ⟨9, 4, 7, 2, 1⟩, vi setter inn 8 og henter ut det største ----
 export const PQ_START = [9, 4, 7, 2, 1];
 export const PQ_KEY = 8;
-export const PQ_PARTS = (() => {
-  let S = mkState(PQ_START, PQ_START.length + 1), out = [], ctx = { swaps: 0 };
+const PQ_PARTS = (() => {
+  let S = mkState(PQ_START, PQ_START.length + 1), out: Step5<HeapView>[] = [], ctx = { swaps: 0 };
   const o0 = { at: { max: 1 } };
   push(out, S, { line: null, at: o0.at, eq: `A = ${AR(S, o0)}`, txt: `Prioritetskøen er en maks-heap. Toppen, ${V(S, 1, o0, 9)}, er det største elementet.`, vars: [["A.size", S.size], ["n", S.n]] });
   push(out, S, { line: "I1", eq: `A.size == n?   ${S.size} == ${S.n}`, cond: "Nei", txt: `Det er plass til ett element til.`, vars: [["A.size", S.size], ["n", S.n]] });
@@ -278,8 +281,7 @@ export const PQ_PARTS = (() => {
   const fo = { at: { x: i }, fill: { [i]: "ok" } };
   push(out, S, { line: null, final: true, at: fo.at, fill: fo.fill, eq: `A = ${AR(S, fo)}`,
     txt: `Heapen er ferdig etter innsettingen: ${V(S, i, fo, PQ_KEY)} står på plass ${P(S, i, fo)}, og heapegenskapen gjelder.`, vars: [["A.size", S.size], ["n", S.n]] });
-  const outIns = out;
-  outIns.forEach(s => { s.counters = [["Bytt", ctx.swaps]]; });
+  const ins = withSwaps(out, ctx.swaps);
 
   // Uttaket starter fra heapen etter innsettingen, i en egen simulering.
   out = []; ctx = { swaps: 0 };
@@ -297,13 +299,10 @@ export const PQ_PARTS = (() => {
   push(out, S, { line: "X3", at: x3.at, eq: `A.size = ${S.size}`, txt: `Heapen blir ett element mindre. Det hentede ${V(S, S.size + 1, x3, mx)} er ikke lenger i heapen.`, vars: [["max", mx], ["A.size", S.size]] });
   push(out, S, { line: "X4", eq: "MAX-HEAPIFY(A, 1)", txt: `Det nye elementet på toppen kan være for lite. Vi lar det synke ned.`, vars: [["max", mx]] });
   heapifyRun(S, 1, out, ctx);
-  push(out, S, { line: "X5", final: true, eq: `return {{ok:${mx}}}`, txt: `{{ok:${mx}}} er hentet ut og returnert. Heapen har nå ${S.size} elementer.`, vars: [["max", mx, "ok"]] });
-  out[out.length - 1].fig.ret = mx;
-  out.forEach(s => { s.counters = [["Bytt", ctx.swaps]]; });
-  return { ins: outIns, ext: out };
+  push(out, S, { line: "X5", final: true, ret: mx, eq: `return {{ok:${mx}}}`, txt: `{{ok:${mx}}} er hentet ut og returnert. Heapen har nå ${S.size} elementer.`, vars: [["max", mx, "ok"]] });
+  return { ins, ext: withSwaps(out, ctx.swaps) };
 })();
 export const PQ_INS_STEPS = PQ_PARTS.ins;
 export const PQ_EXT_STEPS = PQ_PARTS.ext;
-export const PQ_STEPS = [...PQ_PARTS.ins, ...PQ_PARTS.ext];
 export const PQ_INS_CODE = PQ_CODE.slice(0, 16);
 export const PQ_EXT_CODE = [...PQ_CODE.slice(16), ...HEAPIFY_CODE];

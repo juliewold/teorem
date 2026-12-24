@@ -1,7 +1,7 @@
 // Statiske figurer for forelesning 7. Begreper uten prosess, så de er ikke simuleringer (standarden, punkt 6).
 // Tallene følger lærebokens og lysarkenes eksempler, eller er valgt av Teorem for å vise én idé (mynter, tidslinjer).
 import type { CSSProperties } from "react";
-import { CL } from "../shared/felles-algoritmefigurer";
+import { CL } from "../shared/felles-farger";
 import { chip7, txt7 } from "./lec7-farger";
 import { Sekk as Sekk6, sekkH, type SekkDel } from "../forelesning-06/lec6-ryggsekk";
 

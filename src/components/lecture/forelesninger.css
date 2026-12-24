@@ -112,10 +112,6 @@
 .fl-root .lecture-step-next { justify-self: end; }
 .fl-root .lecture-step:hover:not(:disabled) { border-color: var(--accent); }
 .fl-root .tex-block { display: block; max-width: 100%; overflow-x: auto; }
-@media (max-width: 1100px){.fl-root .algofit { height: auto !important; min-height: 0 !important; overflow: visible !important; }
-.fl-root .algofit-body { flex-wrap: wrap !important; }
-.fl-root .algofit-body > div { flex: 1 1 100% !important; overflow: visible !important; }
-}
 .fl-root .nav-bottom { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .fl-root .nav-top { margin: 10px 0 14px; }
 .fl-root .navbtn { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-decoration: none; color: var(--fg); background: var(--surface); min-height: 42px; display: inline-flex; align-items: center; }
@@ -646,20 +642,6 @@
 .fl-root .pens-tema-lenke { display: inline-block; margin-top: 4px; font-weight: var(--weight-semibold); font-size: 0.9rem; color: var(--c); text-decoration: none; }
 .fl-root .pens-tema-lenke:hover { text-decoration: underline; }
 .fl-root .pens-stotte-hode { margin: 14px 0 4px; }
-/* Tabeller i forelesning 3 (tema 2 og 6): cellene brytes over flere linjer, slik at tabellen får plass på Mac og iPad. */
-.fl-root table.tab.rek3 { display: table; overflow: visible; width: 100%; }
-.fl-root table.tab.rek3 th, .fl-root table.tab.rek3 td { white-space: normal; vertical-align: top; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(37, 99, 235)"] { color: #7fb0ff !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(220, 38, 38)"] { color: #fca5a5 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(15, 118, 110)"] { color: #5eead4 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(124, 58, 237)"] { color: #c4b5fd !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(161, 98, 7)"] { color: #fbbf24 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(146, 64, 14)"] { color: #f0b27a !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(100, 116, 139)"] { color: #cbd5e1 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(14, 116, 144)"] { color: #67e8f9 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(21, 128, 61)"] { color: #86efac !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(180, 83, 9)"] { color: #fdba74 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(190, 18, 60)"] { color: #fda4af !important; }
 .fl-root .alg-nav-top,
 .fl-root .alg-nav-bottom {
   display: grid;

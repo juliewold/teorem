@@ -7,9 +7,8 @@ import { SimDynV, SimHashV, SimListV, SimStackV } from "./forelesning-02a/lec2a-
 import { SimReduction } from "./forelesning-02b/lec2b-reduksjon-sim";
 import { SimMergeNew } from "./forelesning-03/lec3-msort";
 import { SimQuick } from "./forelesning-03/lec3-qsort";
-import { SimBisect } from "./forelesning-03/lec3-sim";
-import { StabilFig } from "./forelesning-04/lec4";
-import { SelectFig } from "./forelesning-04/lec4-figurer";
+import { SimBinary } from "./forelesning-03/lec3-bsok";
+import { SelectFig, StabilFig } from "./forelesning-04/lec4-figurer";
 import { SimBucket, SimCounting, SimRadix, SimRandSelect } from "./forelesning-04/lec4-simuleringer";
 import { SimBSTInsert, SimHeapsort, SimHeight, SimMaxHeapify } from "./forelesning-05/lec5-simuleringer";
 import { TreeConcepts } from "./forelesning-05/lec5-trebegreper";
@@ -37,7 +36,7 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "B3": SimHashV,
   "B5": SimDynV,
   "B7": SimReduction,
-  "C3": SimBisect,
+  "C3": SimBinary,
   "C4": SimMergeNew,
   "C5": SimQuick,
   "D2": StabilFig,

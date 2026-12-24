@@ -1,9 +1,8 @@
-// @ts-nocheck
 // Forelesning 5: statiske figurer for trebegreper (E3, E4) og representasjon med pekere.
 // Dette er illustrasjoner, ikke simuleringer. Tregrafikken er laget for bred skjerm: tre og minneoppsett står
 // ved siden av hverandre, og smale skjermer legger dem under hverandre (flex-wrap).
 // Ingen piler: pekerne vises med samme farge som noden de peker på, slik at ingen etiketter overlapper.
-import * as React from "react";
+import type { ReactNode } from "react";
 
 const LINE = "#94a3b8";
 const C = {
@@ -17,19 +16,22 @@ const C = {
   hoyre: "#ea580c",
 };
 const RING = {
-  rot: { bg: "rgba(192, 38, 211, 0.16)", bd: C.rot, col: "#a21caf" },
-  forelder: { bg: "rgba(146, 64, 14, 0.14)", bd: C.forelder, col: "#78350f" },
-  barn: { bg: "rgba(8, 145, 178, 0.16)", bd: C.barn, col: "#0e7490" },
-  lov: { bg: "rgba(22, 163, 74, 0.18)", bd: C.lov, col: "#15803d" },
-  intern: { bg: "rgba(37, 99, 235, 0.16)", bd: C.intern, col: "#1d4ed8" },
-  dybde: { bg: "rgba(234, 88, 12, 0.18)", bd: C.dybde, col: "#c2410c" },
+  rot: { bg: "rgba(192, 38, 211, 0.16)", bd: C.rot, col: "var(--v-k)" },
+  forelder: { bg: "rgba(146, 64, 14, 0.14)", bd: C.forelder, col: "var(--v-p)" },
+  barn: { bg: "rgba(8, 145, 178, 0.16)", bd: C.barn, col: "var(--v-q)" },
+  lov: { bg: "rgba(22, 163, 74, 0.18)", bd: C.lov, col: "var(--v-r)" },
+  intern: { bg: "rgba(37, 99, 235, 0.16)", bd: C.intern, col: "var(--v-i)" },
+  dybde: { bg: "rgba(234, 88, 12, 0.18)", bd: C.dybde, col: "var(--l5-bytt, #b43c0a)" },
 };
 
 // Ett lite tre, med ulike markeringer. hl: node -> farge. edgeHl: kanter som er uthevet.
-const NODES = { A: [130, 34], B: [70, 110], C: [190, 110], D: [36, 186], E: [104, 186], F: [190, 186] };
-const EDGES = [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"], ["C", "F"]];
+type Point = readonly [x: number, y: number];
+type Ring = { bg: string; bd: string; col: string };
+type Pair = readonly [string, string];
+const NODES: Record<string, Point> = { A: [130, 34], B: [70, 110], C: [190, 110], D: [36, 186], E: [104, 186], F: [190, 186] };
+const EDGES: Pair[] = [["A", "B"], ["A", "C"], ["B", "D"], ["B", "E"], ["C", "F"]];
 
-function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {} }) {
+function SmallTree({ hl = {}, edgeHl = [], labels = {} }: { hl?: Record<string, Ring>; edgeHl?: readonly Pair[]; labels?: Record<string, string> }) {
   return (
     <svg viewBox="0 0 260 220" width="100%" style={{ maxWidth: 190, display: "block", margin: "0 auto" }} role="img">
       {EDGES.map(([a, b]) => {
@@ -39,21 +41,21 @@ function SmallTree({ hl = {}, edgeHl = [], dim = false, labels = {} }) {
       {Object.entries(NODES).map(([k, [x, y]]) => {
         const r = hl[k];
         return (
-          <g key={k} opacity={dim && !r ? 0.45 : 1}>
+          <g key={k} opacity={r ? 1 : 0.45}>
             <circle cx={x} cy={y} r={22} fill={r ? r.bg : "var(--surface)"} stroke={r ? r.bd : LINE} strokeWidth={3} />
             <text x={x} y={y + 7} textAnchor="middle" fontSize="18" fontWeight="600" fill={r ? r.col : "var(--fg)"}>{k}</text>
           </g>
         );
       })}
       {Object.entries(labels).map(([k, t]) => (
-        <text key={"l" + k} x={NODES[k][0] + 30} y={NODES[k][1] + 6} fontSize="16" fontWeight="600" fill="#c2410c">{t}</text>
+        <text key={"l" + k} x={NODES[k][0] + 30} y={NODES[k][1] + 6} fontSize="16" fontWeight="600" fill={RING.dybde.col}>{t}</text>
       ))}
     </svg>
   );
 }
 
 // Kompakt begrepskort: tittel, en mini-figur, og én setning.
-function Kort({ tittel, farge, children, tekst }) {
+function Kort({ tittel, farge, children, tekst }: { tittel: string; farge: string; children: ReactNode; tekst: string }) {
   return (
     <figure style={{ margin: 0, border: "1px solid var(--line)", borderRadius: 10, padding: "8px 8px 10px", background: "var(--surface)", display: "flex", flexDirection: "column", gap: 4 }} className="trebegrep-kort">
       <figcaption style={{ fontWeight: 600, color: farge }}>{tittel}</figcaption>
@@ -67,34 +69,35 @@ export function TreeConcepts() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 10, margin: "10px 0" }}>
       <Kort tittel="Rot" farge={RING.rot.col} tekst="Noden uten forelder.">
-        <SmallTree hl={{ A: RING.rot }} dim />
+        <SmallTree hl={{ A: RING.rot }} />
       </Kort>
       <Kort tittel="Forelder og barn" farge={RING.forelder.col} tekst="B er forelder til D og E.">
-        <SmallTree hl={{ B: RING.forelder, D: RING.barn, E: RING.barn }} edgeHl={[["B", "D"], ["B", "E"]]} dim />
+        <SmallTree hl={{ B: RING.forelder, D: RING.barn, E: RING.barn }} edgeHl={[["B", "D"], ["B", "E"]]} />
       </Kort>
       <Kort tittel="Løv" farge={RING.lov.col} tekst="Noder uten barn.">
-        <SmallTree hl={{ D: RING.lov, E: RING.lov, F: RING.lov }} dim />
+        <SmallTree hl={{ D: RING.lov, E: RING.lov, F: RING.lov }} />
       </Kort>
       <Kort tittel="Intern node" farge={RING.intern.col} tekst="Noder med minst ett barn.">
-        <SmallTree hl={{ A: RING.intern, B: RING.intern, C: RING.intern }} dim />
+        <SmallTree hl={{ A: RING.intern, B: RING.intern, C: RING.intern }} />
       </Kort>
       <Kort tittel="Deltre" farge={RING.intern.col} tekst="En node og alt under den.">
-        <SmallTree hl={{ B: RING.intern, D: RING.intern, E: RING.intern }} edgeHl={[["B", "D"], ["B", "E"]]} dim />
+        <SmallTree hl={{ B: RING.intern, D: RING.intern, E: RING.intern }} edgeHl={[["B", "D"], ["B", "E"]]} />
       </Kort>
       <Kort tittel="Dybde" farge={RING.dybde.col} tekst="Antall kanter fra roten.">
-        <SmallTree hl={{ F: RING.dybde }} labels={{ A: "0", B: "1", C: "1", D: "2", E: "2", F: "2" }} dim />
+        <SmallTree hl={{ F: RING.dybde }} labels={{ A: "0", B: "1", C: "1", D: "2", E: "2", F: "2" }} />
       </Kort>
       <Kort tittel="Høyde" farge={RING.barn.col} tekst="Største dybde i treet.">
-        <SmallTree hl={{ A: RING.barn, B: RING.barn, D: RING.barn }} edgeHl={[["A", "B"], ["B", "D"]]} dim />
+        <SmallTree hl={{ A: RING.barn, B: RING.barn, D: RING.barn }} edgeHl={[["A", "B"], ["B", "D"]]} />
       </Kort>
     </div>
   );
 }
 
 // Ett tre med nummererte noder, for binærtre mot komplett binærtre.
-function Tre({ noder, kanter, merke = {}, w = 240, h = 180 }) {
+type Tree = { noder: Record<number, Point>; kanter: readonly (readonly [number, number])[]; merke: Record<string, { bg: string; bd: string }> };
+function Tre({ noder, kanter, merke }: Tree) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} width="100%" style={{ maxWidth: 260, display: "block" }} role="img">
+    <svg viewBox="0 0 240 180" width="100%" style={{ maxWidth: 260, display: "block" }} role="img">
       {kanter.map(([a, b], k) => (
         <line key={k} x1={noder[a][0]} y1={noder[a][1] + 18} x2={noder[b][0]} y2={noder[b][1] - 18} stroke={LINE} strokeWidth={2} />
       ))}
@@ -109,12 +112,12 @@ function Tre({ noder, kanter, merke = {}, w = 240, h = 180 }) {
 }
 
 export function BinaryCompare() {
-  const ikke = {
+  const ikke: Tree = {
     noder: { 1: [120, 26], 2: [60, 90], 3: [180, 90], 4: [30, 156], 5: [90, 156], 6: [180, 156] },
     kanter: [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6]],
     merke: { 3: { bg: "rgba(234, 88, 12, 0.18)", bd: C.dybde } }
   };
-  const komp = {
+  const komp: Tree = {
     noder: { 1: [120, 26], 2: [60, 90], 3: [180, 90], 4: [30, 156], 5: [90, 156], 6: [150, 156] },
     kanter: [[1, 2], [1, 3], [2, 4], [2, 5], [3, 6]],
     merke: { 6: { bg: "rgba(22, 163, 74, 0.18)", bd: C.lov } }
@@ -134,21 +137,21 @@ export function BinaryCompare() {
 }
 
 // Pekerrecords i HTML: én boks per node. Pekere har samme farge som noden de peker på.
-function Post({ navn, farge, felt }) {
+function Post({ navn, farge, felt }: { navn: string; farge: string; felt: readonly (readonly [label: string, value: string | number, color?: string])[] }) {
   return (
     <div style={{ border: `2px solid ${farge}`, borderRadius: 8, background: "var(--surface)", minWidth: 130, flex: "0 0 auto", overflow: "hidden" }}>
       <div style={{ padding: "4px 8px", fontWeight: 600, color: farge, borderBottom: `1px solid ${farge}` }}>{navn}</div>
       {felt.map(([lab, val, hi], j) => (
         <div key={j} style={{ display: "flex", justifyContent: "space-between", gap: 10, padding: "3px 8px", fontSize: 15, borderBottom: j < felt.length - 1 ? "1px solid var(--line)" : "none" }}>
           <span style={{ color: "var(--muted)" }}>{lab}</span>
-          <b style={{ color: hi ? hi : "var(--fg)" }}>{val}</b>
+          <b style={{ color: hi ?? "var(--fg)" }}>{val}</b>
         </div>
       ))}
     </div>
   );
 }
 
-const RC = { 5: "#c026d3", 3: "#0891b2", 8: "#db2777" };
+const RC = { 5: "var(--v-k)", 3: "var(--v-q)", 8: "var(--l5-x, #be185d)" };
 
 export function PointerRepresentation() {
   return (
@@ -183,7 +186,7 @@ export function PointerRepresentation() {
 
 // Første barn og neste søsken (E3). Treet har en node med tre barn, og pekerne gjør det mulig å gå gjennom dem.
 export function FirstChildNextSibling() {
-  const RCF = { A: "#c026d3", B: "#0891b2", C: "#db2777", D: "#16a34a" };
+  const RCF = { A: "var(--v-k)", B: "var(--v-q)", C: "var(--l5-x, #be185d)", D: "var(--v-r)" };
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 18, alignItems: "flex-start", margin: "10px 0" }}>
       <div style={{ flex: "1 1 240px", maxWidth: 300 }}>
@@ -214,8 +217,8 @@ export function FirstChildNextSibling() {
 
 // Binær-søketre-egenskapen: venstre deltre er blått, høyre deltre er oransje. Nøklene er ⟨5, 3, 8, 1, 4⟩.
 export function BstProperty() {
-  const N = { 5: [150, 30], 3: [90, 110], 8: [230, 110], 1: [50, 190], 4: [130, 190] };
-  const E = [[5, 3], [5, 8], [3, 1], [3, 4]];
+  const N: Record<number, Point> = { 5: [150, 30], 3: [90, 110], 8: [230, 110], 1: [50, 190], 4: [130, 190] };
+  const E: readonly (readonly [number, number])[] = [[5, 3], [5, 8], [3, 1], [3, 4]];
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center", margin: "10px 0" }}>
       <svg viewBox="0 0 280 220" width="100%" style={{ maxWidth: 300, display: "block", flex: "0 0 auto" }} role="img">

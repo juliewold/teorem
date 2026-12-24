@@ -17,8 +17,6 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 |---|---|---|
 | `f1/2` | Hvite tall i runde nummermerker | 1,4 |
 | `f1/5` | Valgt knapp i mengdefiguren, og `n₀` i figuren | 2,0 |
-| `f3/5`, `f3/8` | «Beste», «Gjennomsnittlig» og «Verste» i teksten | 2,4 |
-| `f5/1` til `f5/3` | Navnene på delene av et tre, og heap-eksemplene | 1,6 |
 | `f10/1`, `f10/3`, `f10/4` | Negative kantvekter i figurene | 3,0 |
 
 **Årsak.** Teksten har en fast farge for lys bakgrunn, eller hvit tekst på en farge som blir lys i mørkt tema.
@@ -40,3 +38,10 @@ beregningsrekkefølgen er riktig, men begrepet må presiseres.
 ## Koden til øvingsoppgave 11 og 12 i forelesning 7
 
 `o7-11` og `o7-12` viser en ferdig løsning i kodefeltet over svaralternativene. Løsningen bør vises først etter at studenten har svart.
+
+## Figurer i forelesning 3
+
+- **Forventet kjøretid i Quicksort (`f3/5`).** Figuren viser gode og dårlige pivoter annenhver gang. Teksten sier at pivoten er god når
+  den havner i den midterste halvdelen av den sorterte rekkefølgen. Figuren bør vise det samme.
+- **Binærsøk (`f3/3`).** Figuren viser alltid 38 som verdien det søkes etter, også i eksemplene i algoritmebanken som søker etter et
+  annet tall.

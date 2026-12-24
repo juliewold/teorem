@@ -19,7 +19,7 @@ import { EXAM_CARDS_PART_LEC9 } from "../exams/lec9-kort";
 import { EXAM_CARDS_PART_LEC10, OVING_KORT_FOR_F10 } from "../exams/lec10-kort";
 import { EXAM_CARDS_PART_LEC11, OVING_KORT_FOR_F11 } from "../exams/lec11-kort";
 import { LECTURE_ENTRY_2B } from "./forelesning-02b/lec2b";
-import { LECTURE3 } from "./forelesning-03/lec3-splitt-og-hersk";
+import { LECTURE_ENTRY_3 } from "./forelesning-03/lec3";
 import { LECTURE_ENTRY_4 } from "./forelesning-04/lec4";
 import { LECTURE_ENTRY_5 } from "./forelesning-05/lec5";
 import { LECTURE_ENTRY_6 } from "./forelesning-06/lec6";
@@ -42,7 +42,7 @@ export function getLectures(): Record<string, unknown> {
   return {
     ...LECTURES_BLOCK_26,
     "2b": LECTURE_ENTRY_2B,
-    "3": LECTURE3,
+    "3": LECTURE_ENTRY_3,
     "4": LECTURE_ENTRY_4,
     "5": LECTURE_ENTRY_5,
     "6": LECTURE_ENTRY_6,
