@@ -3,7 +3,7 @@
 // Ramme: lec5-felles.tsx (Sim5). Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
 // Filen eksporterer navnene algoritmebanken bruker (BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, TI_CODE, TS_CODE).
 import * as React from "react";
-import { PseudoBlock } from "../forelesning-02a/lec2a";
+import { PseudoBlock } from "../shared/felles-komponenter";
 import { Sim5 } from "./lec5-felles";
 import {
   HEAPIFY_CODE, BUILD_CODE, HEAPSORT_CODE, PQ_CODE, PQ_INS_CODE, PQ_EXT_CODE, heapifyExample, heapsortExample, MH_STEPS, HB_STEPS, HS_STEPS, PQ_INS_STEPS, PQ_EXT_STEPS

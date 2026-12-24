@@ -12,6 +12,7 @@ export function C(props: { c: string; children?: React.ReactNode }) { return <sp
 import { VB } from "../../../../components/lesson/ValueBox";
 import { TeX } from "../../../../components/lesson/TeX";
 import { rt } from "../../../../components/lesson/teachingText";
+import { medNotasjon } from "../../../../components/lesson/notation";
 import { mathifyRoot } from "../../../../components/lesson/mathify";
 import { colorPseudo } from "../../../../components/lesson/pseudocode";
 import { VAR_CLS, VARC } from "./felles-farger";
@@ -249,6 +250,18 @@ export function MstPseudo({ lines }: { lines: string[] }) {
   return (
     <div className="pseudo" style={{ margin: "8px 0", fontSize: 15 }}>
       {lines.map((l, k) => <div key={k} style={{ whiteSpace: "pre" }}>{colorPseudo(l)}</div>)}
+    </div>
+  );
+}
+
+// Pseudokode som i forelesningsslidene: navn, linjenummer og betingelser som på lysarket.
+export function PseudoBlock({ title, lines }: { title: string; lines: readonly string[] }) {
+  return (
+    <div className="pseudo" style={{ marginBottom: 10 }} aria-label={title}>
+      <div style={{ fontWeight: 600, marginBottom: 4 }}>{title}</div>
+      {lines.map((line, k) => (
+        <span key={k} className="ln"><span className="num">{k + 1}</span>{medNotasjon(line)}</span>
+      ))}
     </div>
   );
 }
