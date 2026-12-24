@@ -8,7 +8,8 @@
 import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
 import { NET_A, NET_B, NET_BIP, zeroFlow, key, runFlow, residualArcs, reachable, cutOf, netFlowAcross, bipartiteToFlow, matchingFrom } from "./lec12-algoritmer";
-import { POS_A, POS_B, POS_ONE, POS_BIP, POS_BIPFLOW, PW, PH, PairSvg12, SingleSvg12, NetGroup12, Sim12, Mac12 } from "./lec12-felles";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { POS_A, POS_B, POS_ONE, POS_BIP, POS_BIPFLOW, PW, PH, PairSvg12, SingleSvg12, NetGroup12, Sim12, colorCode12 } from "./lec12-felles";
 import { VCOL12 } from "./lec12-farger";
 import { rt } from "../shared/felles-komponenter";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
@@ -257,7 +258,7 @@ export function SimFF() {
 
 // Metoden som en egen kodeboks (lysark 159–163), uten simulering.
 export function FFMethodCode() {
-  return <Mac12 lines={FF_METHOD_CODE} active={[]} title="Pseudokode, lysark 159–163" codeFont={15} />;
+  return <PseudocodeWindow lines={FF_METHOD_CODE} title="Pseudokode, lysark 159–163" colorLine={colorCode12} />;
 }
 
 // ---------- Tema 4: Edmonds-Karp (BFS) ----------

@@ -17,7 +17,7 @@ for (const name of ["lec9-farger", "lec9-felles", "lec9-sim"]) {
 const renderOnlyImports = {
   react: ["useContext"],
   "../shared/simulationPresentation": ["SimulationPresentation"],
-  "../forelesning-05/lec5-mac": ["Mac5"],
+  "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow": ["PseudocodeWindow"],
   "../shared/felles-algoritmefigurer": ["useSteps"],
   "../forelesning-04/lec4-felles": ["FitFig"],
   "../shared/felles-stabil-hoyde": ["ReservertHoyde"],

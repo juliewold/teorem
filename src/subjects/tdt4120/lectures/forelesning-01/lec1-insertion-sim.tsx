@@ -6,7 +6,7 @@ import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { Vars, rt } from "../shared/felles-komponenter";
 import { SimBare } from "../shared/felles-simuleringer-clrs";
-import { MacKode } from "./lec1-mac-kode";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { ValueBox, TB_ROLE } from "../shared/felles-tallboks";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
@@ -243,7 +243,7 @@ const MIN_EXPL = 134;
 const CODE_H = 264;
 
 export function InsertionCode({ active = [], next = [], maxH = 300 }: { active?: string[]; next?: unknown[]; maxH?: number }) {
-  return <MacKode lines={IN_CODE} active={active} next={next} title="Insertion-Sort" maxH={maxH} />;
+  return <PseudocodeWindow lines={IN_CODE} active={active} next={next} title="Insertion-Sort" maxHeight={maxH} />;
 }
 
 export function SimInsertion({ order, showCode = true, showExplanation = true }: {

@@ -2,7 +2,7 @@
 // Forelesning 5: simuleringer for gjennomgang av binære søketrær.
 // INORDER-TREE-WALK følger lysark 46–52 (treet 4, 2, 1, 3, 6, 5, 7 og pseudokoden linje for linje).
 // TREE-MINIMUM og TREE-SUCCESSOR (CLRS 12.2) bruker samme tre, så formen er den samme over alt.
-// Samme ramme og markering som de øvrige simuleringene i forelesning 5 (Sim5 med Mac5).
+// Samme ramme og markering som de øvrige simuleringene i forelesning 5 (Sim5).
 import * as React from "react";
 import { Sim5 } from "./lec5-felles";
 import { Circ } from "./lec5-figurer";

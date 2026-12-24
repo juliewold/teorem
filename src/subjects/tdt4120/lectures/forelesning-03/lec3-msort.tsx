@@ -13,7 +13,7 @@ import { SimulationPresentation } from "../shared/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { MS_A, MS_CODE } from "../shared/felles-simuleringer-clrs";
-import { MacKode } from "../forelesning-01/lec1-mac-kode";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
@@ -424,7 +424,7 @@ export function SimMergeNew() {
           <span className="counter" style={{ display: "block", textAlign: "right", fontSize: 13, marginTop: 2 }}>Steg {cur + 1}/{MS_STEPS_NEW.length}</span>
           {showCode && (
             <div style={{ marginTop: 6 }}>
-              <MacKode lines={MS_CODE} active={active} next={[]} title="MERGE-SORT og MERGE" maxH={420} varColors={MS_CODE_COL} winVars={MS_WIN} codeFont="clamp(11px, 2.4vw, 13px)" lineH={1.4} />
+              <PseudocodeWindow lines={MS_CODE} active={active} title="MERGE-SORT og MERGE" maxHeight={420} colors={MS_CODE_COL} colorVars={MS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.4} />
             </div>
           )}
           <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsVars vars={s.vars} />} />

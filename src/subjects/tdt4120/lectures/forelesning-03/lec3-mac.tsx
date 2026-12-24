@@ -4,7 +4,7 @@
 // Høyre: knapper, mørkt Mac-kodevindu med aktiv linje, kompakt variabelpanel med farget tekst, gul forklaringsboks, tellere.
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
-import { MacKode } from "../forelesning-01/lec1-mac-kode";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { rich3, VAR3 } from "./lec3-layout";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
@@ -70,7 +70,7 @@ export function MacFrame({ steps, codeLines, renderFigure, title = "Pseudokode",
           <span className="counter" style={{ display: "block", textAlign: "right", fontSize: 14, marginTop: 4 }}>Steg {cur + 1}/{steps.length}</span>
           <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <div style={{ marginTop: 6 }}>
-              <MacKode lines={codeLines} active={a} next={s.nxt} title={title} maxH={codeMaxH} />
+              <PseudocodeWindow lines={codeLines} active={a} next={s.nxt} title={title} maxHeight={codeMaxH} />
             </div>
           )} />
           <ReservertHoyde steg={steps} st={st} vis={s => <CompactVars vars={s.vars} />} />

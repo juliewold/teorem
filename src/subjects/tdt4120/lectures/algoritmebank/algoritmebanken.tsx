@@ -23,7 +23,7 @@ import { GEN_CODE, DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKrusk
 import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
 import { GrafNabo } from "../forelesning-08/lec8";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
-import { colorWin } from "../forelesning-01/lec1-mac-kode";
+import { colorCode } from "../../../../components/lesson/PseudocodeWindow/colorCode";
 import { INIT_CODE, BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild } from "../forelesning-10/lec10-sim";
 import { RELAX_CODE, SimRelax } from "../forelesning-10/lec10-relax-sim";
 import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
@@ -315,7 +315,7 @@ export function AlgPseudo({ it }) {
         return (
           <div key={k} className="alg-pseudo-linje">
             <span className="alg-pseudo-nr">{l.ln || n}</span>
-            <span>{it.pal ? colorWin(l.t, it.pal) : colorPseudo(l.t)}</span>
+            <span>{it.pal ? colorCode(l.t, it.pal) : colorPseudo(l.t)}</span>
           </div>
         );
       })}

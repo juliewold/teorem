@@ -5,7 +5,7 @@
 import { useContext } from "react";
 import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
-import { Mac5 } from "./lec5-mac";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel5, YellowBox5, VCODE, WIN5 } from "./lec5-farger";
@@ -41,7 +41,7 @@ export function Sim5({ steps, code, title, renderFigure, figW = 700, figH = 400,
           </div>
           {showCode && !noCode && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
             <div style={{ marginTop: 6 }}>
-              <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={varColors} winVars={winVars} codeFont={13} lineHeight={1.35} />
+              <PseudocodeWindow lines={code} active={a} next={s.nxt} title={title} colors={varColors} colorVars={winVars} fontSize={13} lineHeight={1.35} />
             </div>
           )} />}
           {/* Variabelpanelet og den gule boksen står i samme reserverte felt, så det ikke blir tomrom mellom dem. */}

@@ -13,7 +13,7 @@ import { ExamSection } from "../../exams/felles-eksamen";
 import { INIT_CODE, SimBellmanFord, SimBFNeg, SimDag, SimDijkFail, SimDijkstra } from "./lec10-sim";
 import { SimRelax } from "./lec10-relax-sim";
 import { RaskesteVeiFig, NegKantFig, NegSyklerFig, KorresTreFig, DpKoblingFig, BfRundeFig, PrimDijkstraFig, PrimDijkstraGrafFig, MstSpFig, BfsDjFig, DecisionFig, TopoFig, BensinFig } from "./lec10-figurer";
-import { Mac5 } from "../forelesning-05/lec5-mac";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { SimIntro10 } from "./lec10-felles";
 
 // Sammenleggbar boks for bevis og detaljer. Innholdet er lukket til leseren åpner den.
@@ -87,7 +87,7 @@ export const LECTURE10 = {
             <div className="rule"><b>Bensinpriser:</b> {rtc("$d$ er billigste pris vi kjenner så langt, og $w$ er transportkostnaden langs en kant. Kan vi komme billigere til $v$ via $u$, bytter vi.")}</div>
             <BensinFig />
             <div className="rule"><b>Initialize-Single-Source:</b> {rtc("sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL, og sett så $s.d = 0$.")}</div>
-            <Mac5 lines={INIT_CODE} active={[]} next={[]} title="Initialize-Single-Source (CLRS, kap. 22 innledning)" />
+            <PseudocodeWindow lines={INIT_CODE} title="Initialize-Single-Source (CLRS, kap. 22 innledning)" />
             <p className="small muted">Initialisering tar Θ(V). Ett RELAX-kall tar konstant tid.</p>
             <p>{rtc("Tallet i noden er $d$. Tallet ved pilen er kantvekten. $\\pi$ er forelderen.")}</p>
             <div className="rule"><b>Regnestykke:</b> {rtc("$u.d = 3$, $w(u, v) = 3$ og $v.d = 7$. Den nye veien gir $3 + 3 = 6$. Siden $6 < 7$, blir $v.d = 6$ og $v.\\pi = u$. Hadde $v.d$ vært 5, ville ingenting endret seg.")}</div>

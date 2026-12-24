@@ -2,7 +2,7 @@ import type { ComponentType } from "react";
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
 import { ALG_BANK, pseudoOf, simOf } from "../lectures/algoritmebank/algoritmebanken";
 import { InsertionCode, SimInsertion } from "../lectures/forelesning-01/lec1-insertion-sim";
-import { MacKode } from "../lectures/forelesning-01/lec1-mac-kode";
+import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { IS_SORTED_LINES, SORTS_LINES } from "../lectures/forelesning-02b/lec2b";
 import { SimBinary } from "../lectures/forelesning-03/lec3-bsok";
 import { SimMergeNew } from "../lectures/forelesning-03/lec3-msort";
@@ -28,8 +28,7 @@ const bank = ALG_BANK.flatMap<{ n: string }>(({ items }) => items);
 
 function codeWindow(lines: readonly Line[], title = lines[0].t) {
   return function RuntimeCode({ active }: { active: string[] }) {
-    return <MacKode lines={lines} active={active} next={[]} title={title} maxH={340}
-      varColors={undefined} winVars={undefined} codeFont={13} lineH={1.5} />;
+    return <PseudocodeWindow lines={lines} active={active} title={title} maxHeight={340} fontSize={13} lineHeight={1.5} />;
   };
 }
 

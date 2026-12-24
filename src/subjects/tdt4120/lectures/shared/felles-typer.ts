@@ -1,10 +1,12 @@
 // Typer for stegene og figurene i simuleringene. Forelesningsfilene som bruker dem, er ikke typesjekket ennå.
 import type { ReactNode } from "react";
+import type { CodeLine, LineNo, NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
+
+export type { CodeLine, LineNo, NextLine };
 
 // [navn, verdi, klasse, rolle, klasse som går foran VAR_CLS]
 export type VarItem = readonly [name: string, value: ReactNode, cls?: string | null, role?: string | null, override?: string | null];
 export type LegendItem = readonly [color: string, label: ReactNode];
-export type LineNo = string | number;
 
 export type BoardItem = {
   id: string;
@@ -35,9 +37,6 @@ export type BoardArrow = {
 export type BoardBracket = { a: number; b: number; y: number; c: string; t?: ReactNode };
 export type BoardRing = { ids: string[]; c: string };
 export type BoardGroup = { a: number; b: number; y1: number; y2: number; c: string };
-
-export type CodeLine = { hdr?: boolean; n?: LineNo; ln?: number; t: string; m?: string };
-export type NextLine = { n: LineNo; c: string; tag?: string };
 
 // Ett steg i AlgoPlayer. Hver simulering kan ha egne felt i tillegg.
 export type AlgoStep = {

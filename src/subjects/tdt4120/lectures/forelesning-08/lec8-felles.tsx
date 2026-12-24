@@ -6,7 +6,7 @@
 import { useContext } from "react";
 import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
-import { Mac5 } from "../forelesning-05/lec5-mac";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel8, YellowBox8, VCODE8, WIN8 } from "./lec8-farger";
@@ -48,7 +48,7 @@ export function Sim8({ steps, code, title, macTitle, renderFigure, figW = 520, f
             <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
               <div style={{ marginTop: 6 }}>
                 {aside ? aside(s) : (
-                  <Mac5 lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} varColors={VCODE8} winVars={WIN8} codeFont="clamp(12px, 2.4vw, 15px)" />
+                  <PseudocodeWindow lines={code} active={a} next={s.nxt} title={macTitle || "Pseudokode"} colors={VCODE8} colorVars={WIN8} fontSize="clamp(12px, 2.4vw, 15px)" />
                 )}
               </div>
             )} />

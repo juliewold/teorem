@@ -7,7 +7,7 @@ import { SimulationPresentation } from "../shared/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
-import { MacKode } from "../forelesning-01/lec1-mac-kode";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { VAR3 } from "./lec3-layout";
 import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
@@ -273,7 +273,7 @@ export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
           {showCode && (
             <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
               <div style={{ marginTop: 8 }}>
-                <MacKode lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxH={300} varColors={BS_VARC} winVars={BS_WIN} codeFont="clamp(11px, 3.1vw, 15px)" />
+                <PseudocodeWindow lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxHeight={300} colors={BS_VARC} colorVars={BS_WIN} fontSize="clamp(11px, 3.1vw, 15px)" />
               </div>
             )} />
           )}

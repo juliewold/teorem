@@ -6,7 +6,7 @@
 import { useContext } from "react";
 import { SimulationPresentation } from "../shared/simulationPresentation";
 import * as React from "react";
-import { Mac5 } from "../forelesning-05/lec5-mac";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../shared/felles-algoritmefigurer";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel7, YellowBox7, VCODE7, WIN7 } from "./lec7-farger";
@@ -48,7 +48,7 @@ export function Sim7({ steps, code, title, renderFigure, figW = 520, figH = 300,
         </div>
         <div className="sim7-right">
           {showCode && !noCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
-            <Mac5 lines={code} active={a} next={s.nxt} title={title} varColors={VCODE7} winVars={WIN7} codeFont="13px" lineHeight={1.35} />
+            <PseudocodeWindow lines={code} active={a} next={s.nxt} title={title} colors={VCODE7} colorVars={WIN7} fontSize="13px" lineHeight={1.35} />
           )} />}
           {side && sideH > 0 && <ReservertHoyde steg={steps} st={st} vis={s => <div style={{ minHeight: sideH }}>{side(s)}</div>} />}
           <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel7 vars={s.vars} desc={desc} />} />
