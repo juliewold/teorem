@@ -4,14 +4,14 @@
 // Simuleringer uten pseudokode har samme høyre kolonne, med variabelpanel og gul boks, og eventuelt en liten tabell.
 // Under 820 px skjermbredde legges delene under hverandre.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel7, YellowBox7, VCODE7, WIN7 } from "./lec7-farger";
 import "./lec7.css";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { rt } from "../shared/felles-komponenter";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 

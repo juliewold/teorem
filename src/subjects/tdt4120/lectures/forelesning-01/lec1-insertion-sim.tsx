@@ -8,8 +8,8 @@ import { Vars, rt } from "../shared/felles-komponenter";
 import { SimBare } from "../shared/felles-simuleringer-clrs";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { ValueBox, TB_ROLE } from "../shared/felles-tallboks";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 export const IN_A = [3, 1, 4, 2];

@@ -5,14 +5,14 @@
 // Fargeregler (visuell standard, avsnitt 20, 21 og 38): en kant er alltid én sti med samme strek og pilhode. Den endrer
 // bare farge når den blir aktiv. Valgt sti er oransje. Matchede kanter er fiolette (flyt 1). Snittkanter har tekstfarge.
 // Tekst i gul boks bruker samme roller som variabelpanelet, via markup {rolle:tekst}. Nodenavn uten rolle er {nd:a}.
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
 import { NET_A, NET_B, NET_BIP, zeroFlow, key, runFlow, residualArcs, reachable, cutOf, netFlowAcross, bipartiteToFlow, matchingFrom } from "./lec12-algoritmer";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { POS_A, POS_B, POS_ONE, POS_BIP, POS_BIPFLOW, PW, PH, PairSvg12, SingleSvg12, NetGroup12, Sim12, colorCode12 } from "./lec12-felles";
 import { VCOL12 } from "./lec12-farger";
 import { rt } from "../shared/felles-komponenter";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 
 const NET_ONE = { name: "rør", nodes: ["u", "v"], edges: [["u", "v", 5]] };
 

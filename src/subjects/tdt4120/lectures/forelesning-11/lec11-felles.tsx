@@ -3,14 +3,14 @@
 // figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
 // Under 820 px skjermbredde legges delene under hverandre.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { medNotasjon } from "../../../../components/lesson/notation";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel11, YellowBox11, VCODE11, WIN11, VCOL11, EDGE11, CELL11, fmt, rtc11 } from "./lec11-farger";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // ---------- Nodeplasseringer (stabile i hele forelesningen) ----------

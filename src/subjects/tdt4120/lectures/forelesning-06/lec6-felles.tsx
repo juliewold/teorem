@@ -3,13 +3,13 @@
 // Figuren til venstre. Til høyre: knapper, pseudokode (bare den som kjøres), variabelpanel og gul forklaringsboks.
 // Under 820 px skjermbredde legges delene under hverandre. Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
 import { useContext } from "react";
-import { SimulationPresentation } from "../shared/simulationPresentation";
+import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import * as React from "react";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../forelesning-04/lec4-felles";
 import { VarsPanel6, YellowBox6, VCODE6, WIN6 } from "./lec6-farger";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 export function Sim6({ steps, code, title, renderFigure, figW = 700, figH = 420, maxScale = 1.2, minYellow = 80, desc = null, noCode = false, footer = null }) {

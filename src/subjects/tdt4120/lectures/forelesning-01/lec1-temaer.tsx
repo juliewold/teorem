@@ -13,7 +13,7 @@ import { NFigur, TellSteg, EnLokkeFigur, ToLokkerFigur, KonstantFigur } from "./
 import { OgrensFigur, MengdeFigur, DefinisjonerTabell } from "./lec1-asymptotikk";
 import { BruteFigur, StigeFigur } from "./lec1-intro";
 import { AsymFig, AsymGrid } from "../shared/felles-asymptotisk-figur";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 
 // ---------- Diagram og graf ----------
 // series: [{name, color, ys}] ; vlines: [{x, color, label}] ; band: {from, color}

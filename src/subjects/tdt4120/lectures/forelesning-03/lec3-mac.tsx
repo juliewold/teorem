@@ -5,9 +5,9 @@
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../shared/felles-algoritmefigurer";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { rich3, VAR3 } from "./lec3-layout";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // Indekser (p, q, r, i, j, k) vises som avrundede piller. Verdier vises som firkanter.

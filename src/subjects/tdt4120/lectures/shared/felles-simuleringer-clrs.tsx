@@ -1,10 +1,10 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 import * as React from "react";
 import { Vars, colorPseudo, rt } from "./felles-komponenter";
-import { useSteps } from "./felles-algoritmeboard";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { CL } from "./felles-farger";
 import { VizLegend } from "./felles-algoritmevisualisering";
-import { ReservertHoyde } from "./felles-stabil-hoyde";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import type { PseudoPalette } from "../../../../components/lesson/pseudocode";
 import type { AlgoStep, CodeLine, LegendItem, NextLine, LineNo } from "./felles-typer";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";

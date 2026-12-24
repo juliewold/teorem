@@ -4,8 +4,8 @@
 // Alle simuleringer bruker samme komponent, slik at knapper, høyder og plassering er like.
 import * as React from "react";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { ROLLE13, VCOL13_DARK, VarsPanel13, YellowBox13, JaNei13, pageCol } from "./lec13-farger";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 

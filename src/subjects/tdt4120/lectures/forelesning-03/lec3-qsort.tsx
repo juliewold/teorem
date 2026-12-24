@@ -11,8 +11,8 @@ import * as React from "react";
 import { PART_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../shared/felles-algoritmefigurer";
-import { ReservertHoyde } from "../shared/felles-stabil-hoyde";
+import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 const A0 = [5, 2, 4, 3];

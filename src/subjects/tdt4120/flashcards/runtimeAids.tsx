@@ -17,7 +17,7 @@ import { SimHeapsort, SimMaxHeapify } from "../lectures/forelesning-05/lec5-simu
 import { SimRodMemo, SimRodRecursion } from "../lectures/forelesning-06/lec6-rod";
 import { SimDisjoint } from "../lectures/forelesning-09/lec9-sim";
 import { N13VerifySim, N13_VERIFY_LONG } from "../lectures/forelesning-13/lec13";
-import { SimulationPresentation } from "../lectures/shared/simulationPresentation";
+import { SimulationPresentation } from "../../../components/lesson/StepPlayer/simulationPresentation";
 
 type Line = { t: string; n?: string | number; ln?: number; hdr?: boolean };
 type Aids = Omit<FlashcardLearningAids, "explanation"> & { analysisLabel?: string };
