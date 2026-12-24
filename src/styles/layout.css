@@ -2,7 +2,8 @@
    and .back-link. It loads before the page stylesheets, so a page can still set its own max-width from the tokens below. */
 :root {
   --site-max-width: 1440px;
-  --site-gutter: 24px;
+  /* The space between the page and the screen edge: 40px on desktop, 24px on smaller screens and 16px on phones. */
+  --site-gutter: 40px;
   /* Overview pages use the full width. Work pages with one column use the reading width, and running text the text width. */
   --page-width-reading: 880px;
   --page-width-text: 760px;
@@ -22,10 +23,10 @@ html { scrollbar-gutter: stable; }
 .page-container {
   padding-block: var(--page-space-top) var(--page-space-bottom);
 }
-@media (max-width: 1100px){:root { --site-gutter: 16px; }
+@media (max-width: 1100px){:root { --site-gutter: 24px; }
 }
 @media (max-width: 700px){:root {
-    --site-gutter: 12px;
+    --site-gutter: 16px;
     --page-space-top: var(--space-16);
     --page-space-bottom: var(--space-32);
   }
@@ -33,7 +34,7 @@ html { scrollbar-gutter: stable; }
 /* Workspaces take their outer gutters once. Their grid gap separates columns,
    and inner reading widths can still be narrower than the workspace. */
 .site-workspace {
-  column-gap: var(--site-gutter);
+  column-gap: var(--space-24);
 }
 .site-workspace-content > :is(.site-container,.page-container){
   width: 100%;

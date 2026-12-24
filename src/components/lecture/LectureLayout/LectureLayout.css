@@ -24,7 +24,8 @@ body:has(.lec-layout) .footer { display: none; }
      the reading width from the left edge (see LectureContent.css). */
   --lec-column-w: 60rem;
   --lec-read-w: 46rem;
-  --lec-gutter: clamp(20px, 3vw, 40px);
+  /* The same margin as the top bar, so the content can end where the bar ends. */
+  --lec-gutter: var(--site-gutter);
   /* How wide a simulation may be (see LectureContent.css). Beside the panel this is the space the frame has left, less the
      scrollbar, which 100vw includes. */
   --lec-frame-w: min(100vw, calc(var(--site-max-width) + 2 * var(--site-gutter)));
@@ -42,7 +43,7 @@ body:has(.lec-layout) .footer { display: none; }
   flex-direction: column;
   gap: var(--space-16);
   min-width: 0;
-  padding: var(--space-16) var(--site-gutter) var(--space-24);
+  padding: var(--space-16) min(var(--site-gutter), var(--space-24)) var(--space-24) var(--site-gutter);
   /* No scroll anchoring: the page or the theme list must not jump when content above it changes size. */
   overflow-anchor: none;
   overscroll-behavior: contain;
@@ -175,7 +176,5 @@ body:has(.lec-layout) .footer { display: none; }
     overscroll-behavior: contain;
     padding-bottom: 16px;
   }
-/* Stacked, the content has the same margin as the top bar and the panel. */
-.fl-root .lec-layout { --lec-gutter: var(--site-gutter); }
 .fl-root .lec-main { padding-top: 24px; }
 }
