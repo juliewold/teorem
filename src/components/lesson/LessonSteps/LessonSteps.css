@@ -1,0 +1,14 @@
+ol.teaching-steps.teaching-steps { max-width: none; margin: 14px 0 22px; padding: 0; list-style: none; }
+.teaching-steps > li + li { margin-top: 20px; }
+.teaching-steps .teaching-steps-title { margin: 0 0 6px; font-weight: var(--weight-semibold); }
+/* The reason stands to the right, as in LessonCalculation. It moves below when the formula needs the room. */
+.teaching-steps-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 24px; margin: 0 0 8px; }
+.teaching-steps-math { flex: 0 1 auto; min-width: 57%; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.teaching-steps-math .katex-display { margin: 4px 0; }
+.teaching-steps-math .katex-display, .teaching-steps-math .katex-display > .katex { text-align: left; }
+.teaching-steps .teaching-steps-reason { flex: 1 1 200px; margin: 0; color: var(--app-muted); font-size: 0.9rem; }
+
+@media (max-width: 600px) {
+  .teaching-steps-math, .teaching-steps .teaching-steps-reason { flex-basis: 100%; }
+  .teaching-steps-line { margin-bottom: 14px; }
+}

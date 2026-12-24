@@ -10,7 +10,7 @@ import {
 } from "../../../components/lecture/LectureOverview/LectureOverview";
 import { BruteFigur } from "./forelesning-01/lec1-intro";
 import { DirectFig } from "./forelesning-02a/lec2a-sim";
-import { StabilFig } from "./forelesning-04/lec4";
+import { StabilFig } from "./forelesning-04/lec4-figurer";
 import { DelinstansFig } from "./forelesning-06/lec6-figurer";
 import { CoinFig } from "./forelesning-07/lec7-figurer";
 import { SpenntreFig } from "./forelesning-09/lec9-sim";

@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Merge-Sort (forelesning 3), etter Insertion-Sort-standarden. Trestrukturen beholdes.
 // Oppdeling går nedover, og flettingen går oppover mot roten. Ett steg per element i flettingen.
 // Farger (samme i pseudokode, treet, variabelpanelet og den gule boksen):
@@ -8,11 +7,11 @@
 //   sammenlignede elementer får fargen til pekeren som peker på dem
 //   ferdig skrevne elementer får grønt fyll, og ferdige delarrayer også
 // Indekser vises som runde piller over elementene. Verdier vises som firkanter.
-import { useContext } from "react";
+import { Fragment, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
-import * as React from "react";
 import { MS_A, MS_CODE } from "../shared/felles-simuleringer-clrs";
+import type { NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
@@ -30,33 +29,49 @@ const WS_SP = 70;     // avstand mellom tallboksene i L og R
 const WS_X = { L: 20, R: 230 };
 
 // Farger for variablene. Lys og mørk modus bruker de samme variablene (--v-*).
-const COL = {
+type Fill = "idle" | "L" | "R" | "cmpI" | "cmpJ" | "placed" | "done" | "used" | "e";
+type Side = "L" | "R";
+type Kind = "s" | "m";
+/** One subarray in the tree: `s` when it is split, `m` when it is merged. */
+type TreeNode = { id: string; kind: Kind; d: number; b: number; row: number; cx: number; start: number; len: number; started: boolean; done: boolean; cells: { v: number | null; fill: Fill }[] };
+type Edge = { from: string; to: string; kind: "split" | "merge" };
+type Half = { vals: number[]; ptr: number };
+type WorkArea = { L: Half; R: Half; fillL?: Fill[]; fillR?: Fill[] };
+type Mark = { node: string; idx: number; key: string; tag?: string };
+type Arrow = { side: Side; idx: number; to: number; node: string; color: string };
+type Variable = [name: string, value: number | string, colour: string, tag?: string];
+type Step = {
+  nodes: Record<string, TreeNode>; focus: string | null; kids: string[]; ws: WorkArea | null; arrow: Arrow | null; marks: Mark[]; vars: Variable[];
+  lines: string[]; eq: string; txt: string; note: string; cond: string; nxt: NextLine[]; counters: [string, number][];
+};
+
+const COL: Record<string, string> = {
   p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)",
   i: "var(--v-i)", j: "var(--v-j)", k: "var(--v-k)",
   L: "var(--v-L)", R: "var(--v-R)"
 };
-const SOFT = {
+const SOFT: Record<string, string> = {
   p: "rgba(146,64,14,0.16)", q: "rgba(14,116,144,0.16)", r: "rgba(22,163,74,0.16)",
   i: "rgba(37,99,235,0.18)", j: "rgba(234,88,12,0.18)", k: "rgba(162,28,175,0.16)",
   L: "rgba(8,145,178,0.18)", R: "rgba(190,18,60,0.15)"
 };
 
-const sid = (d, b) => "s" + d + "_" + b;   // oppdelingsnode (nivå d, posisjon b)
-const mid = (d, b) => "m" + d + "_" + b;   // flettingsnode
-const segOf = (p, r) => { const size = r - p + 1; return { d: Math.round(Math.log2(N / size)), b: (p - 1) / size, size }; };
-const rowOf = (kind, d) => (kind === "s" ? d : 2 * D - d);
-const cxOf = (d, b) => (W * (b + 0.5)) / Math.pow(2, d);
-const yOf = row => TOP + row * ROWH;
+const sid = (d: number, b: number) => "s" + d + "_" + b;   // oppdelingsnode (nivå d, posisjon b)
+const mid = (d: number, b: number) => "m" + d + "_" + b;   // flettingsnode
+const segOf = (p: number, r: number) => { const size = r - p + 1; return { d: Math.round(Math.log2(N / size)), b: (p - 1) / size, size }; };
+const rowOf = (kind: Kind, d: number) => (kind === "s" ? d : 2 * D - d);
+const cxOf = (d: number, b: number) => (W * (b + 0.5)) / Math.pow(2, d);
+const yOf = (row: number) => TOP + row * ROWH;
 
 // Alle noder og piler, laget én gang.
 function buildStatic() {
-  const nodes = {};
-  const edges = [];
-  const mk = (id, kind, d, b, start, len) => {
+  const nodes: Record<string, TreeNode> = {};
+  const edges: Edge[] = [];
+  const mk = (id: string, kind: Kind, d: number, b: number, start: number, len: number) => {
     nodes[id] = { id, kind, d, b, row: rowOf(kind, d), cx: cxOf(d, b), start, len, started: false, done: false, cells: [] };
     for (let t = 0; t < len; t++) nodes[id].cells.push({ v: kind === "s" ? A0[start - 1 + t] : null, fill: "idle" });
   };
-  const rec = (p, r) => {
+  const rec = (p: number, r: number) => {
     const s = segOf(p, r);
     mk(sid(s.d, s.b), "s", s.d, s.b, p, s.size);
     if (s.size === 1) return;
@@ -67,7 +82,7 @@ function buildStatic() {
     edges.push({ from: sid(s.d, s.b), to: sid(s.d + 1, 2 * s.b), kind: "split" });
     edges.push({ from: sid(s.d, s.b), to: sid(s.d + 1, 2 * s.b + 1), kind: "split" });
     const ls = segOf(p, q), rs = segOf(q + 1, r);
-    const src = cc => (cc.size === 1 ? sid(cc.d, cc.b) : mid(cc.d, cc.b));
+    const src = (cc: ReturnType<typeof segOf>) => (cc.size === 1 ? sid(cc.d, cc.b) : mid(cc.d, cc.b));
     edges.push({ from: src(ls), to: mid(s.d, s.b), kind: "merge" });
     edges.push({ from: src(rs), to: mid(s.d, s.b), kind: "merge" });
   };
@@ -77,11 +92,10 @@ function buildStatic() {
 const STATIC = buildStatic();
 
 // Tekst i den gule boksen. Indekser er piller, verdier er firkanter. Samme farger som i treet.
-export function msRich(s) {
-  if (typeof s !== "string") return s;
+function msRich(s: string): ReactNode {
   return s.split(/(\[\[[a-zA-Z]+:[^\]]*\]\])/g).map((t, k) => {
     const m = t.match(/^\[\[([a-zA-Z]+):([^\]]*)\]\]$/);
-    if (!m) return <React.Fragment key={k}>{t}</React.Fragment>;
+    if (!m) return <Fragment key={k}>{t}</Fragment>;
     const kind = m[1], val = m[2];
     if (kind[0] === "i" && COL[kind.slice(1)]) {
       const key = kind.slice(1);
@@ -102,36 +116,35 @@ export function msRich(s) {
 }
 
 // Steg for steg. Hvert steg har en tilstand som er lik i kode, treet, variabelpanelet og forklaringen.
-export function msStepsNew() {
-  const out = [];
-  const nodes = JSON.parse(JSON.stringify(STATIC.nodes));
+function mergeSortSteps(): Step[] {
+  const out: Step[] = [];
+  const nodes = structuredClone(STATIC.nodes);
   const arr = A0.slice();
   let cmp = 0, mov = 0;
-  let focus = null, kids = [], ws = null, arrow = null, marks = [], vars = [];
-  const clone = x => JSON.parse(JSON.stringify(x));
+  let focus: string | null = null, kids: string[] = [], ws: WorkArea | null = null, arrow: Arrow | null = null, marks: Mark[] = [], vars: Variable[] = [];
   // Farger styrer oppmerksomheten: bare det aktive steget får sterke halvdelsfarger. Andre delarrayer blir grå.
   const shownNodes = () => {
-    const allowed = new Set([focus].concat(kids));
-    const res = {};
+    const allowed = new Set([focus, ...kids]);
+    const res: Record<string, TreeNode> = {};
     Object.keys(nodes).forEach(id => {
-      const n = clone(nodes[id]);
+      const n = structuredClone(nodes[id]);
       if (!allowed.has(id)) n.cells.forEach(c => { if (c.fill === "L" || c.fill === "R" || c.fill === "cmpI" || c.fill === "cmpJ") c.fill = "idle"; });
       res[id] = n;
     });
     return res;
   };
-  const snap = o => out.push(Object.assign({
-    nodes: shownNodes(), focus, kids: kids.slice(), ws: ws ? clone(ws) : null,
-    arrow: arrow ? Object.assign({}, arrow) : null, marks: marks.slice(), vars: vars.slice(),
-    lines: [], eq: "", txt: "", note: "", cond: "", nxt: [], counters: [["Sammenligninger", cmp], ["Flytt", mov]]
-  }, o));
+  const snap = (o: Partial<Step>) => out.push({
+    nodes: shownNodes(), focus, kids: kids.slice(), ws: structuredClone(ws),
+    arrow: arrow && { ...arrow }, marks: marks.slice(), vars: vars.slice(),
+    lines: [], eq: "", txt: "", note: "", cond: "", nxt: [], counters: [["Sammenligninger", cmp], ["Flytt", mov]], ...o,
+  });
   // Markørene settes eksplisitt, slik at de alltid samsvarer med variabelpanelet.
-  const mark = (node, idx, key, tag) => marks.push({ node, idx, key, tag });
-  const setFill = (nodeId, fills) => fills.forEach((f, t) => { if (f !== undefined) nodes[nodeId].cells[t].fill = f; });
-  const resetFill = nodeId => nodes[nodeId].cells.forEach(c => { c.fill = "idle"; });
+  const mark = (node: string, idx: number, key: string, tag?: string) => marks.push({ node, idx, key, tag });
+  const setFill = (nodeId: string, fills: Fill[]) => fills.forEach((f, t) => { nodes[nodeId].cells[t].fill = f; });
+  const resetFill = (nodeId: string) => nodes[nodeId].cells.forEach(c => { c.fill = "idle"; });
 
   // Ett merge-steg per element: sammenlign, skriv til A[k], og marker det som ble brukt.
-  function mergeNode(p, q, r) {
+  function mergeNode(p: number, q: number, r: number) {
     const s = segOf(p, r);
     const mp = mid(s.d, s.b);
     const ls = segOf(p, q), rs = segOf(q + 1, r);
@@ -143,8 +156,8 @@ export function msStepsNew() {
     focus = mp;
     // Kopiering: halvdelene og målplassen markeres med p, q og r.
     kids = [leftId, rightId];
-    setFill(leftId, nodes[leftId].cells.map(() => "L"));
-    setFill(rightId, nodes[rightId].cells.map(() => "R"));
+    setFill(leftId, nodes[leftId].cells.map((): Fill => "L"));
+    setFill(rightId, nodes[rightId].cells.map((): Fill => "R"));
     marks = []; mark(mp, 0, "p"); mark(mp, q - p, "q"); mark(mp, r - p, "r");
     vars = [["p", p, COL.p], ["q", q, COL.q], ["r", r, COL.r]];
     snap({
@@ -164,8 +177,8 @@ export function msStepsNew() {
       cmp++;
       const kpos = k - p;
       // Fyll: L og R, med de to som sammenlignes markert og de som er brukt dempet.
-      const lf = Lv.map((_, t) => (t < i ? "used" : t === i ? "cmpI" : "L"));
-      const rf = Rv.map((_, t) => (t < j ? "used" : t === j ? "cmpJ" : "R"));
+      const lf = Lv.map((_, t): Fill => (t < i ? "used" : t === i ? "cmpI" : "L"));
+      const rf = Rv.map((_, t): Fill => (t < j ? "used" : t === j ? "cmpJ" : "R"));
       ws.L.ptr = i; ws.R.ptr = j;
       ws.fillL = lf; ws.fillR = rf;
       marks = [];
@@ -197,7 +210,7 @@ export function msStepsNew() {
     ws = null; focus = null; marks = []; vars = [];
   }
 
-  function sortCall(p, r) {
+  function sortCall(p: number, r: number) {
     const s = segOf(p, r);
     const sp = sid(s.d, s.b);
     if (s.size === 1) return;
@@ -205,7 +218,7 @@ export function msStepsNew() {
     focus = sp;
     kids = [sid(s.d + 1, 2 * s.b), sid(s.d + 1, 2 * s.b + 1)];
     // Halvdelene av delarrayet får sine farger, og p, q og r markeres på de rette plassene.
-    setFill(sp, nodes[sp].cells.map((_, t) => (t < q - p + 1 ? "L" : "R")));
+    setFill(sp, nodes[sp].cells.map((_, t): Fill => (t < q - p + 1 ? "L" : "R")));
     marks = []; mark(sp, 0, "p"); mark(sp, q - p, "q"); mark(sp, r - p, "r");
     vars = [["p", p, COL.p], ["q", q, COL.q], ["r", r, COL.r]];
     snap({
@@ -254,11 +267,11 @@ export function msStepsNew() {
   snap({ lines: [], eq: "Ferdig", txt: `A = [[bg:${arr.join("]] [[bg:")}]]`, note: "Hvert grønne element står på sin endelige plass.", cond: "" });
   return out;
 }
-export const MS_STEPS_NEW = msStepsNew();
+const MS_STEPS_NEW = mergeSortSteps();
 
 // Fyll for en celle, med bakgrunn og ramme.
-function cellStyle(fill) {
-  const base = { position: "absolute", width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 20, transition: "all .3s ease" };
+function cellStyle(fill: Fill): CSSProperties {
+  const base: CSSProperties = { position: "absolute", width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 10, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 20, transition: "all .3s ease" };
   switch (fill) {
     case "L": return { ...base, border: "3px solid " + COL.L, background: SOFT.L, color: "var(--fg)" };
     case "R": return { ...base, border: "3px solid " + COL.R, background: SOFT.R, color: "var(--fg)" };
@@ -273,23 +286,23 @@ function cellStyle(fill) {
 }
 
 // Tegningen: treet, flettingen under, og indeksmarkører som piller med en stilk ned til tallboksen.
-export function MsTree({ st }) {
+function MsTree({ st }: { st: Step }) {
   const H = yOf(2 * D) + CELL + 46 + CELL + 40;
   const wsTop = yOf(2 * D) + CELL + 46;   // L og R ligger rett under det øverste flettede nivået
-  const ref = React.useRef(null);
-  const [S, setS] = React.useState(1);
-  React.useLayoutEffect(() => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [S, setS] = useState(1);
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return undefined;
     const ro = new ResizeObserver(() => setS(Math.min(1.25, Math.max(0.4, el.clientWidth / W))));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
-  const nodes = st.nodes;
-  const cellX = (node, idx) => node.cx + (idx - (node.len - 1) / 2) * CSP;
-  const cellY = node => yOf(node.row);
+  const { nodes, ws } = st;
+  const cellX = (node: TreeNode, idx: number) => node.cx + (idx - (node.len - 1) / 2) * CSP;
+  const cellY = (node: TreeNode) => yOf(node.row);
 
-  const edgePaths = [];
+  const edgePaths: ReactNode[] = [];
   STATIC.edges.forEach((e, k) => {
     const a = nodes[e.from], b = nodes[e.to];
     if (!a || !b) return;
@@ -301,9 +314,9 @@ export function MsTree({ st }) {
   });
 
   // Arbeidsområdet: L og R vises bare mens de brukes.
-  const wsCellX = (side, t) => WS_X[side] + t * WS_SP;
+  const wsCellX = (side: Side, t: number) => WS_X[side] + t * WS_SP;
   const wsCellY = wsTop;
-  let arrowEl = null;
+  let arrowEl: ReactNode = null;
   if (st.arrow && st.ws) {
     const tn = nodes[st.arrow.node];
     if (tn) {
@@ -315,18 +328,18 @@ export function MsTree({ st }) {
   }
 
   // Markører: en pille over elementet, med stilk ned til tallboksen.
-  const markerEls = [];
-  const cellAt = (ref2, idx) => {
-    if (typeof ref2 === "string" && ref2.startsWith("ws:")) {
-      const side = ref2.slice(3);
+  const markerEls: ReactNode[] = [];
+  const cellAt = (ref2: string, idx: number) => {
+    if (ref2.startsWith("ws:")) {
+      const side = ref2.slice(3) as Side;
       return { x: wsCellX(side, idx) + CELL / 2, top: wsCellY };
     }
     const node = nodes[ref2];
     return { x: cellX(node, idx), top: cellY(node) };
   };
-  const byCell = {};
+  const byCell: Record<string, Mark[]> = {};
   st.marks.forEach(m => {
-    const key = (typeof m.node === "string" ? m.node : "") + "#" + m.idx;
+    const key = m.node + "#" + m.idx;
     (byCell[key] = byCell[key] || []).push(m);
   });
   Object.keys(byCell).forEach(key => {
@@ -337,10 +350,10 @@ export function MsTree({ st }) {
       const dx = (n - (list.length - 1) / 2) * 30;
       const col = COL[m.key];
       markerEls.push(
-        <React.Fragment key={key + "-" + n}>
+        <Fragment key={key + "-" + n}>
           <div style={{ position: "absolute", left: pos.x + dx - 15, top: pos.top - 42, width: 30, height: 24, boxSizing: "border-box", borderRadius: 999, border: "2px solid " + col, background: SOFT[m.key] || "var(--surface)", color: col, fontWeight: 600, fontSize: 15, display: "flex", alignItems: "center", justifyContent: "center" }}>{m.key}</div>
           <div style={{ position: "absolute", left: pos.x + dx - 1, top: pos.top - 18, width: 2, height: 14, background: col }} />
-        </React.Fragment>
+        </Fragment>
       );
     });
   });
@@ -365,7 +378,7 @@ export function MsTree({ st }) {
           const top = cellY(node);
           const isKid = st.kids.indexOf(node.id) >= 0;
           return (
-            <React.Fragment key={node.id}>
+            <Fragment key={node.id}>
               {isKid && <div style={{ position: "absolute", left: node.cx - (node.len * CSP) / 2 - 6, top: top - 6, width: node.len * CSP + 4, height: CELL + 12, boxSizing: "border-box", border: "2px dotted var(--muted)", borderRadius: 14, pointerEvents: "none" }} />}
               {node.cells.map((cell, t) => (
                 <div key={t} style={{ ...cellStyle(cell.v === null ? "e" : cell.fill), left: cellX(node, t) - CELL / 2, top }}>{cell.v === null ? "" : cell.v}</div>
@@ -373,24 +386,24 @@ export function MsTree({ st }) {
               {node.id === sid(0, 0) && node.cells.map((_, t) => (
                 <div key={"ix" + t} style={{ position: "absolute", left: cellX(node, t) - 10, top: top + CELL + 4, width: 20, textAlign: "center", fontSize: 13, fontWeight: 600, color: "var(--muted)" }}>{node.start + t}</div>
               ))}
-            </React.Fragment>
+            </Fragment>
           );
         })}
         {/* L og R under treet, bare når de brukes */}
-        {st.ws && ["L", "R"].map(side => {
-          const data = st.ws[side];
-          const fills = st.ws[side === "L" ? "fillL" : "fillR"] || [];
+        {ws && (["L", "R"] as const).map(side => {
+          const data = ws[side];
+          const fills = ws[side === "L" ? "fillL" : "fillR"] ?? [];
           return (
-            <React.Fragment key={side}>
+            <Fragment key={side}>
               <div style={{ position: "absolute", left: WS_X[side], top: wsTop - 30, fontWeight: 600, fontSize: 18, color: COL[side] }}>{side}</div>
               {data.vals.map((v, t) => (
-                <React.Fragment key={t}>
+                <Fragment key={t}>
                   <div style={{ ...cellStyle(fills[t] || side), left: wsCellX(side, t), top: wsTop }}>{v}</div>
                   <div style={{ position: "absolute", left: wsCellX(side, t) + CELL / 2 - 10, top: wsTop + CELL + 4, width: 20, textAlign: "center", fontSize: 12, fontWeight: 600, color: "var(--muted)" }}>{t + 1}</div>
-                </React.Fragment>
+                </Fragment>
               ))}
               <div style={{ ...cellStyle("e"), left: wsCellX(side, data.vals.length), top: wsTop, opacity: 0.5, fontSize: 18 }}>∞</div>
-            </React.Fragment>
+            </Fragment>
           );
         })}
         {markerEls}
@@ -405,7 +418,6 @@ export function SimMergeNew() {
   const S = useSteps(MS_STEPS_NEW.length);
   const cur = Math.min(S.i, MS_STEPS_NEW.length - 1);
   const st = MS_STEPS_NEW[cur];
-  const active = st.lines || [];
   const btn = { minHeight: 30, padding: "4px 7px", fontSize: 13 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
@@ -424,7 +436,7 @@ export function SimMergeNew() {
           <span className="counter" style={{ display: "block", textAlign: "right", fontSize: 13, marginTop: 2 }}>Steg {cur + 1}/{MS_STEPS_NEW.length}</span>
           {showCode && (
             <div style={{ marginTop: 6 }}>
-              <PseudocodeWindow lines={MS_CODE} active={active} title="MERGE-SORT og MERGE" maxHeight={420} colors={MS_CODE_COL} colorVars={MS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.4} />
+              <PseudocodeWindow lines={MS_CODE} active={st.lines} title="MERGE-SORT og MERGE" maxHeight={420} colors={MS_CODE_COL} colorVars={MS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.4} />
             </div>
           )}
           <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsVars vars={s.vars} />} />
@@ -447,8 +459,8 @@ export function SimMergeNew() {
   );
 }
 
-function MsVars({ vars }) {
-  if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 40 }} />;
+function MsVars({ vars }: { vars: Variable[] }) {
+  if (!vars.length) return <div style={{ marginTop: 8, minHeight: 40 }} />;
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 12px", alignItems: "center" }}>
       {vars.map(([name, val, col, tag], k) => {
@@ -457,7 +469,7 @@ function MsVars({ vars }) {
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
             <span style={{ fontWeight: 600, fontSize: 16, color: col }}>{name}{tag ? <span style={{ fontSize: 10, fontWeight: 600, marginLeft: 2 }}>({tag})</span> : null}</span>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 30 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: soft, fontWeight: 600, fontSize: 15 }}>{val === null || val === undefined ? "–" : String(val)}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 30 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: soft, fontWeight: 600, fontSize: 15 }}>{val}</span>
           </span>
         );
       })}
@@ -466,6 +478,6 @@ function MsVars({ vars }) {
 }
 
 const MS_CODE_COL = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)", k: "var(--v-k)", L: "var(--v-L)", R: "var(--v-R)", A: "var(--v-A)" };
-const MS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-k": "#e879f9", "--v-L": "#67d4f7", "--v-R": "#ff9fb8", "--v-A": "#5ee0d2" };
+const MS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-k": "#e879f9", "--v-L": "#67d4f7", "--v-R": "#ff9fb8", "--v-A": "#5ee0d2" } as CSSProperties;
 // Lys variant av variablene for den gule boksen, så de er lesbare på lys bakgrunn i begge moduser.
-const MS_YELLOW = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--green": "#15803d", "--green-soft": "#dcfce7", "--v-p": "#92400e", "--v-q": "#0e7490", "--v-r": "#15803d", "--v-i": "#1d4ed8", "--v-j": "#c2410c", "--v-k": "#a21caf", "--v-L": "#0e7490", "--v-R": "#be123c", "--v-A": "#0f766e" };
+const MS_YELLOW = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--green": "#15803d", "--green-soft": "#dcfce7", "--v-p": "#92400e", "--v-q": "#0e7490", "--v-r": "#15803d", "--v-i": "#1d4ed8", "--v-j": "#c2410c", "--v-k": "#a21caf", "--v-L": "#0e7490", "--v-R": "#be123c", "--v-A": "#0f766e" } as CSSProperties;

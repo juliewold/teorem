@@ -24,7 +24,11 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     label: "Binærsøk: simulering",
     description: "Steg for steg-simulering av Bisect med tallboksene og pseudokoden",
     editableInput: true,
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-sim").then(module => ({ default: module.SimBisect }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-bsok").then(module => ({
+      default: function BinarySearch() {
+        return <module.SimBinary />;
+      },
+    }))),
   },
   {
     id: "tdt4120-rekursjon-og-iterasjon",
@@ -38,7 +42,7 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "Merge sort: simulering",
     description: "Steg for steg-simulering av Merge-Sort med tallene og pseudokoden",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-sim").then(module => ({ default: module.SimMerge }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-msort").then(module => ({ default: module.SimMergeNew }))),
   },
   {
     id: "tdt4120-partition",
@@ -56,14 +60,14 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "Quicksort: simulering",
     description: "Steg for steg-simulering av Quicksort med trestrukturen",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsTreeSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-qsort").then(module => ({ default: module.SimQuick }))),
   },
   {
     id: "tdt4120-randomized-quicksort",
     subjectId: "tdt4120",
     label: "Randomized-Quicksort: simulering",
     description: "Steg for steg-simulering av Randomized-Quicksort",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsRandSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-qsort").then(module => ({ default: module.SimRandQuick }))),
   },
   {
     id: "tdt4120-eksamensoppgaver",

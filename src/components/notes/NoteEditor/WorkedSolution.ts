@@ -2,7 +2,7 @@ import { mergeAttributes, Node } from "@tiptap/core";
 import "./WorkedSolution.css";
 
 // En utregning som kan skjules, med vanlig innhold inni: overskrifter, avsnitt, formler og kode.
-// Første overskrift er tittelen. Hver senere overskrift er ett steg. Forelesningen tegner den med MSol og Eks.
+// Første overskrift er tittelen. Hver senere overskrift er ett steg. Forelesningene bruker LessonSteps i en LectureFold.
 declare module "@tiptap/core" {
   interface Commands<ReturnType> {
     workedSolution: {

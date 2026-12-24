@@ -6,10 +6,12 @@ import { test } from "node:test";
 
 const root = new URL("..", import.meta.url).pathname;
 const read = name => readFileSync(join(root, name), "utf8");
-const shared = ["LessonNote", "LessonTable", "LessonFormula", "LessonCalculation", "LessonDefinition", "ExamTask"];
+const shared = ["LessonNote", "LessonTable", "LessonFormula", "LessonCalculation", "LessonSteps", "LessonDefinition", "ExamTask"];
 const topics = [
   "forelesning-01/lec1-temaer.tsx", "forelesning-01/lec1-insertion-sort.tsx", "forelesning-01/lec1-ov1-steg.tsx",
   "forelesning-02a/lec2a.tsx", "forelesning-02b/lec2b.tsx",
+  "forelesning-03/lec3.tsx", "forelesning-03/lec3-rekurrenser.tsx", "forelesning-03/lec3-masterteoremet.tsx",
+  "forelesning-04/lec4.tsx", "forelesning-05/lec5.tsx",
   "forelesning-06/lec6.tsx", "forelesning-06/lec6-intro.tsx", "forelesning-06/lec6-tema1.tsx", "forelesning-06/lec6-tema2.tsx",
   "forelesning-06/lec6-tema3.tsx", "forelesning-06/lec6-tema4.tsx",
   "forelesning-07/lec7.tsx", "forelesning-07/lec7-figurer.tsx",
@@ -50,7 +52,7 @@ test("every task in a converted topic has an origin", () => {
   assert.match(cards, /id: "ov13-" \+ oppg, origin: \{ kind: "exercise" \}/);
   for (const lecture of [11, 12]) assert.match(cards, new RegExp(`id, origin: \\{ kind: "exercise" \\}, lecture: ${lecture},`));
   const ids = topics.flatMap(file => [...read(file).matchAll(/<ExamSection ids=\{\[([^\]]+)\]/g)].flatMap(match => match[1].match(/"[^"]+"/g)));
-  assert.equal(ids.length, 391);
+  assert.equal(ids.length, 477);
   for (const id of ids) {
     const number = id.match(/^"ov13-(\d+)"$/)?.[1];
     if (number && cards.includes(`  ov(${number}, `)) continue;

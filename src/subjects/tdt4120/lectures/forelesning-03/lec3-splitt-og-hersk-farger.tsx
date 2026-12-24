@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Farger og matematikk-hjelpere for rekurrenser og masterteoremet. Egen fil for å unngå importsyklus.
 // Fargene følger lysark 204 (forelesning 3): a blå, b rød, f(n) teal. Vannskillen n^(log_b a) er fiolett.
 // Samme farge brukes i figurer, formler og utregninger. Hver rolle har en CSS-variabel og verdien i lys modus:
@@ -18,10 +17,11 @@ const ROLLE3 = {
   t1: ["--v-q", "#0e7490"],          // tilfelle 1: bunnen dominerer
   t2: ["--amber", "#b45309"],        // tilfelle 2: like mye på hvert nivå
   t3: ["--v-R", "#be123c"]           // tilfelle 3: toppen dominerer
-};
+} satisfies Record<string, [variable: `--${string}`, light: `#${string}`]>;
+type Role = keyof typeof ROLLE3;
 // Farger for tekst, kanter og søyler.
-export const MK = Object.fromEntries(Object.entries(ROLLE3).map(([k, [v, lys]]) => [k, `var(${v}, ${lys})`]));
+export const MK = Object.fromEntries(Object.entries(ROLLE3).map(([k, [v, lys]]) => [k, `var(${v}, ${lys})`])) as Record<Role, string>;
 // Farger i formler.
-export const mc = (key, s) => "\\textcolor{" + formulaColour(...ROLLE3[key]) + "}{" + s + "}";
-export const Ta = s => mc("a", s), Tb = s => mc("b", s), Tf = s => mc("f", s), Tc = s => mc("c", s);
-export const Td = s => mc("d", s), Tk = s => mc("k", s), Te = s => mc("e", s), Tg = s => mc("g", s);
+export const mc = (key: Role, s: string) => "\\textcolor{" + formulaColour(ROLLE3[key][0], ROLLE3[key][1]) + "}{" + s + "}";
+const of = (role: Role) => (s: string) => mc(role, s);
+export const Ta = of("a"), Tb = of("b"), Tf = of("f"), Tc = of("c"), Td = of("d"), Tk = of("k"), Te = of("e"), Tg = of("g");

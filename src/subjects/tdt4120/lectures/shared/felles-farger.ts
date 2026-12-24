@@ -5,7 +5,7 @@ export const VARC = { i: "var(--v-i)", j: "var(--v-j)", k: "var(--v-k)", n: "var
 // Hjelpefarger for simuleringer (brukes også ved modul-oppstart, derfor her uten importer).
 export const CL2 = { val: "#334155", ptr: "#0284c7", k: "#b45309" };
 
-// Fargene betyr det samme i alle algoritmene (flyttet hit fra felles-algoritmefigurer.tsx, forelesning 8).
+// Fargene betyr det samme i alle algoritmene.
 export const CL = {
   blu: "#2563eb",  // deling: piler og bokser som ikke er flettet ennå (læreboka)
   grn: "#16a34a",  // fletting: piler opp til det flettede segmentet

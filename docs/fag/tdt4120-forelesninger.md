@@ -49,9 +49,8 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
 
 - **Typer.** De felles hjelpekomponentene (`lectures/shared/felles-*` og `exams/felles-eksamen.tsx`) er typesjekket.
   Typene for steg, figurer og kodelinjer ligger i `felles-typer.ts`. Bruk dem i nye simuleringer.
-  Selve forelesningsfilene har fortsatt `// @ts-nocheck`. Et tema som flyttes til de felles undervisningskomponentene, får sin egen
-  typesjekkede fil i mappen til forelesningen, slik `lec1-insertion-sort.tsx` og `lec10-dijkstra.tsx` har. Alle temaene i forelesning 1, 2a, 2b og 6 til 14 er flyttet.
-  Figurene og simuleringene i 6 til 9 og 11 til 14 er også typesjekket. I de andre har de fortsatt `// @ts-nocheck`.
+  Alle temaene er flyttet til de felles undervisningskomponentene, og er typesjekket. Figurene og simuleringene i forelesning 3 til 9
+  og 11 til 14 er også typesjekket. I de andre har de fortsatt `// @ts-nocheck`.
 - **Store filer.** `shared/felles-simuleringer-clrs.tsx` og flere forelesninger er over 1000 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.

@@ -10,12 +10,6 @@ import type { LegendItem } from "./felles-typer";
 
 export const VZ_P = 88;   // avstand mellom plasser
 export const VZ_S = 72;   // størrelse på et element
-export const VZ_TOP = 84; // y-posisjon for arrayen
-
-export const fmtList = (a: readonly unknown[]) => "[" + a.join(", ") + "]";
-
-// Fargeforklaringer: vises bare for det som faktisk brukes i den aktuelle algoritmen
-export const LEG_MAX: LegendItem[] = [["var(--green)", "Største hittil (m)"], ["var(--amber)", "Undersøkes nå"], ["var(--blue)", "Allerede undersøkt"], ["var(--muted)", "Ikke undersøkt ennå"], ["var(--purple)", "i"]];
 
 export function VizLegend({ items }: { items: readonly LegendItem[] }) {
   return (

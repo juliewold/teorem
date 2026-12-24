@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Quicksort og Randomized-Quicksort (forelesning 3).
 // Pseudokoden er den offisielle fra lysarkene (forelesn03_kort.pdf, s. 164–170 og 196–197) og CLRS 4. utg.
 // (QUICKSORT og PARTITION s. 183–184, RANDOMIZED-PARTITION og RANDOMIZED-QUICKSORT s. 192).
@@ -7,9 +6,10 @@
 // Resultatraden står nederst. Tidligere rader dempes når de ikke er aktive.
 // Fargeregel: én rolle, én farge. i blå, j oransje, x rosa (pivot), > x fiolett, ferdig grønn,
 // ikke undersøkt grå stiplet. Samme farge brukes i tallboksene, buepilene, variabelpanelet og forklaringen.
-import * as React from "react";
+import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PART_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
+import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
@@ -27,18 +27,31 @@ const CSP = 76;
 const RANDOM_PICKS = [3, 1];
 
 // Én farge per rolle. Samme verdi i figur, forklaring og variabelpanel.
-const ROLE = {
+type Role = "i" | "j" | "x" | "big" | "done" | "n";
+type Band = "small" | "big" | "unex";
+type Bands = Partial<Record<Band, [from: number, to: number] | null>>;
+/** One row in the tree: the input, a subarray that is partitioned, or the result. */
+type TreeNode = { id: string; kind: "in" | "part" | "res"; parent: string | null; row: number; cx: number; start: number; len: number; cells: { v: number; role: Role | null }[]; bands: Bands };
+type Mark = { node: string; idx: number; key: string };
+type Arc = { node: string; a: number; b: number; label: string; key: string; lvl: number };
+type Variable = [name: string, value: number | string, colour: string, tag?: string];
+type Step = {
+  nodes: Record<string, TreeNode>; focus: string | null; active: string[]; kids: string[]; marks: Mark[]; vars: Variable[]; arcs: Arc[];
+  lines: string[]; eq: string; txt: string; counters: [string, number][];
+};
+
+const ROLE: Record<string, string> = {
   i: "var(--v-i)",
   j: "var(--v-j)",
   x: "var(--v-n)",
   p: "var(--v-p)",
   q: "var(--v-q)",
   r: "var(--v-r)",
-  big: "#7c3aed",
+  big: "var(--v-key)",
   done: "var(--green)",
   n: "var(--muted)"
 };
-const SOFT = {
+const SOFT: Record<string, string> = {
   i: "rgba(37,99,235,0.16)",
   j: "rgba(234,88,12,0.18)",
   x: "rgba(219,39,119,0.16)",
@@ -46,38 +59,37 @@ const SOFT = {
   done: "rgba(22,163,74,0.20)",
   n: "transparent"
 };
-const BAND = {
+const BAND: Record<Band, { bg: string; border: string; label: string; dash: boolean }> = {
   small: { bg: "rgba(37,99,235,0.07)", border: ROLE.i, label: "≤ x", dash: false },
   big: { bg: "rgba(124,58,237,0.07)", border: ROLE.big, label: "> x", dash: false },
   unex: { bg: "transparent", border: ROLE.n, label: "ikke sett", dash: true }
 };
 
 // Generatoren. mode = "qs" eller "rq".
-export function qsSteps(mode, input = A0, picks = RANDOM_PICKS) {
+function qsSteps(mode: "qs" | "rq" | "partition" | "randomized-partition", input = A0, picks = RANDOM_PICKS): Step[] {
   const N = input.length;
   const rq = mode === "rq";
-  const out = [];
-  const nodes = {};
+  const out: Step[] = [];
+  const nodes: Record<string, TreeNode> = {};
   const arr = input.slice();
   let cmp = 0, swaps = 0, pickNo = 0;
-  let focus = null, kids = [], marks = [], vars = [], arcs = [];
-  const clone = o => JSON.parse(JSON.stringify(o));
+  let focus: string | null = null, kids: string[] = [], marks: Mark[] = [], vars: Variable[] = [], arcs: Arc[] = [];
 
-  const snap = o => {
-    const active = focus ? [focus, nodes[focus] ? nodes[focus].parent : null].concat(kids).filter(Boolean) : [];
-    out.push(Object.assign({
-      nodes: clone(nodes), focus, active, kids: kids.slice(), marks: marks.slice(), vars: vars.slice(),
-      arcs: clone(arcs), lines: [], eq: "", txt: "",
-      counters: [["Sammenligninger", cmp], ["Bytt", swaps]]
-    }, o));
+  const snap = (o: Partial<Step>) => {
+    const active = focus ? [focus, nodes[focus]?.parent, ...kids].filter(id => id != null) : [];
+    out.push({
+      nodes: structuredClone(nodes), focus, active, kids: kids.slice(), marks: marks.slice(), vars: vars.slice(),
+      arcs: structuredClone(arcs), lines: [], eq: "", txt: "",
+      counters: [["Sammenligninger", cmp], ["Bytt", swaps]], ...o,
+    });
   };
 
   // Inputraden for hele arrayet (kind "in") og partisjonsrader for delarrayene (kind "part").
-  const addInput = (id, start, len) => {
+  const addInput = (id: string, start: number, len: number) => {
     nodes[id] = { id, kind: "in", parent: null, row: 0, cx: W / 2, start, len,
       cells: arr.slice(start - 1, start - 1 + len).map(v => ({ v, role: null })), bands: {} };
   };
-  const addPart = (id, parentId, start, len, side) => {
+  const addPart = (id: string, parentId: string, start: number, len: number, side: "L" | "R" | null) => {
     const parent = nodes[parentId];
     const row = parent.row + 1;
     // Rotens partisjon ligger rett under inputen. Delarrayene ligger til venstre og høyre under forelderen.
@@ -86,17 +98,17 @@ export function qsSteps(mode, input = A0, picks = RANDOM_PICKS) {
       cells: arr.slice(start - 1, start - 1 + len).map(v => ({ v, role: null })), bands: {} };
   };
 
-  const rel = (id, abs) => abs - nodes[id].start;
+  const rel = (id: string, abs: number) => abs - nodes[id].start;
   // Roller settes per absolutt indeks. Verdiene hentes alltid fra det gjeldende arrayet.
-  const paint = (id, roles) => {
+  const paint = (id: string, roles: Record<number, Role>) => {
     const nd = nodes[id];
     nd.cells.forEach((c, t) => { c.v = arr[nd.start - 1 + t]; c.role = roles[nd.start + t] || null; });
   };
-  const setMarks = (id, list) => { marks = list.map(([key, abs]) => ({ node: id, idx: rel(id, abs), key })); };
+  const setMarks = (id: string, list: [key: string, abs: number][]) => { marks = list.map(([key, abs]) => ({ node: id, idx: rel(id, abs), key })); };
   // En bytte-pil: verdien fra a går til b. lvl er høyden under cellene.
-  const mkArc = (node, a, b, label, key) => ({ node, a, b, label: String(label), key, lvl: a < b ? 8 : 25 });
+  const mkArc = (node: string, a: number, b: number, label: number, key: string): Arc => ({ node, a, b, label: String(label), key, lvl: a < b ? 8 : 25 });
 
-  function partition(pid, p, r, firstLines) {
+  function partition(pid: string, p: number, r: number, firstLines: string[]) {
     const nd = nodes[pid];
     const x = arr[r - 1];
     let i = p - 1;
@@ -218,7 +230,7 @@ export function qsSteps(mode, input = A0, picks = RANDOM_PICKS) {
   }
 
   // Randomized: en tilfeldig indeks velges, og elementet byttes med A[r] før PARTITION.
-  function randomPivot(pid, p, r) {
+  function randomPivot(pid: string, p: number, r: number) {
     const pick = picks[pickNo++];
     const nd = nodes[pid];
     focus = pid; kids = []; arcs = [];
@@ -258,7 +270,7 @@ export function qsSteps(mode, input = A0, picks = RANDOM_PICKS) {
   }
 
   // pid er partisjonsraden for delarrayet p..r. Den er allerede lagt til med uendrede verdier.
-  function sortCall(pid, p, r) {
+  function sortCall(pid: string, p: number, r: number) {
     const len = r - p + 1;
     if (len <= 1) return;
     focus = pid; kids = []; arcs = []; marks = [];
@@ -326,11 +338,11 @@ export function qsSteps(mode, input = A0, picks = RANDOM_PICKS) {
   return out;
 }
 
-export const QS_STEPS = qsSteps("qs");
-export const RQ_STEPS = qsSteps("rq");
+const QS_STEPS = qsSteps("qs");
+const RQ_STEPS = qsSteps("rq");
 
-function cellStyle(role) {
-  const base = {
+function cellStyle(role: Role | null): CSSProperties {
+  const base: CSSProperties = {
     position: "absolute", width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 8,
     display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 20,
     background: "var(--surface)", border: "2px solid var(--line)", color: "var(--fg)"
@@ -342,19 +354,18 @@ function cellStyle(role) {
   return base;
 }
 
-const BOXTOK = { bi: ROLE.i, bj: ROLE.j, bx: ROLE.x, bb: ROLE.big, bg: ROLE.done, bn: ROLE.n };
-const BOXBG = { bi: SOFT.i, bj: SOFT.j, bx: SOFT.x, bb: SOFT.big, bg: SOFT.done, bn: "transparent" };
+const BOXTOK: Record<string, string> = { bi: ROLE.i, bj: ROLE.j, bx: ROLE.x, bb: ROLE.big, bg: ROLE.done, bn: ROLE.n };
+const BOXBG: Record<string, string> = { bi: SOFT.i, bj: SOFT.j, bx: SOFT.x, bb: SOFT.big, bg: SOFT.done, bn: "transparent" };
 // Den gule boksen har lys bakgrunn i begge moduser. Variablene får mørke varianter her, slik at kontrasten er minst 4,5:1.
-const QS_YELLOW = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-i": "#1d4ed8", "--v-j": "#c2410c", "--v-n": "#be185d", "--v-p": "#92400e", "--v-q": "#0e7490", "--v-r": "#15803d", "--green": "#15803d", "--green-soft": "#dcfce7" };
+const QS_YELLOW = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-i": "#1d4ed8", "--v-j": "#c2410c", "--v-n": "#be185d", "--v-p": "#92400e", "--v-q": "#0e7490", "--v-r": "#15803d", "--v-key": "#7c3aed", "--green": "#15803d", "--green-soft": "#dcfce7" } as CSSProperties;
 // Variabelnavn i teksten får samme farge som rollen i figuren, for eksempel [[x:x]] eller [[j:j]].
-const VAR_TXT = { p: ROLE.p, q: ROLE.q, r: ROLE.r, i: ROLE.i, j: ROLE.j, x: ROLE.x };
+const VAR_TXT: Record<string, string> = { p: ROLE.p, q: ROLE.q, r: ROLE.r, i: ROLE.i, j: ROLE.j, x: ROLE.x };
 
 // Rik tekst for den gule boksen. Samme tallboks og samme farge som i figuren.
-export function qsRich(s) {
-  if (typeof s !== "string") return s;
+function qsRich(s: string): ReactNode {
   return s.split(/(\[\[[a-zA-Z]+:[^\]]*\]\])/g).map((t, k) => {
     const m = t.match(/^\[\[([a-zA-Z]+):([^\]]*)\]\]$/);
-    if (!m) return <React.Fragment key={k}>{t}</React.Fragment>;
+    if (!m) return <Fragment key={k}>{t}</Fragment>;
     const kind = m[1], val = m[2];
     if (/^i[a-z]$/.test(kind)) {
       const L = kind[1];
@@ -371,10 +382,10 @@ export function qsRich(s) {
 }
 
 // Tegningen. data-chk merker elementer som testes for overlapp og kutting.
-export function QsTree({ st }) {
-  const ref = React.useRef(null);
-  const [S, setS] = React.useState(1);
-  React.useLayoutEffect(() => {
+function QsTree({ st }: { st: Step }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [S, setS] = useState(1);
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return undefined;
     const ro = new ResizeObserver(() => setS(Math.min(1, Math.max(0.4, el.clientWidth / W))));
@@ -385,10 +396,10 @@ export function QsTree({ st }) {
   const list = Object.values(nodes);
   const maxRow = list.length ? Math.max(...list.map(n => n.row)) : 0;
   const H = TOP + maxRow * ROWH + CELL + 84;
-  const cellX = (node, idx) => node.cx + (idx - (node.len - 1) / 2) * CSP;
-  const cellY = node => TOP + node.row * ROWH;
+  const cellX = (node: TreeNode, idx: number) => node.cx + (idx - (node.len - 1) / 2) * CSP;
+  const cellY = (node: TreeNode) => TOP + node.row * ROWH;
   // Aktive rader er sterke. Tidligere rader dempes. Når ingen rad er aktiv, står resultatet sterkt og resten dempet.
-  const opOf = node => {
+  const opOf = (node: TreeNode) => {
     if (st.active.length === 0) return node.kind === "res" || list.length === 1 ? 1 : 0.55;
     return st.active.indexOf(node.id) >= 0 ? 1 : 0.42;
   };
@@ -429,17 +440,18 @@ export function QsTree({ st }) {
         {list.map(node => {
           const op = opOf(node);
           const top = cellY(node);
-          const bands = node.bands || {};
-          const frames = ["small", "big", "unex"].filter(k => bands[k]).map(k => {
-            const [a, b] = bands[k];
+          const frames = (["small", "big", "unex"] as const).map(k => {
+            const band = node.bands[k];
+            if (!band) return null;
+            const [a, b] = band;
             const L = cellX(node, a - node.start) - CELL / 2 - 6;
             const R = cellX(node, b - node.start) + CELL / 2 + 6;
             const meta = BAND[k];
             return (
-              <React.Fragment key={node.id + k}>
+              <Fragment key={node.id + k}>
                 <div data-chk="frame" style={{ position: "absolute", left: L, top: top - 14, width: R - L, height: CELL + 52, boxSizing: "border-box", borderRadius: 12, background: meta.bg, border: `2px ${meta.dash ? "dashed" : "solid"} ${meta.border}` }} />
                 <div data-chk="tag" style={{ position: "absolute", top: top + CELL + 18, lineHeight: "16px", ...(k === "unex" ? { left: R - 66, width: 58, textAlign: "right" } : { left: L + 8 }), fontSize: 10.5, fontWeight: 600, color: meta.border, whiteSpace: "nowrap" }}>{meta.label}</div>
-              </React.Fragment>
+              </Fragment>
             );
           });
           const badges = node.cells.map((_, t) => (
@@ -449,7 +461,7 @@ export function QsTree({ st }) {
             <div data-chk="cell" key={"c" + t} style={{ ...cellStyle(c.role), left: cellX(node, t) - CELL / 2, top }}>{c.v}</div>
           ));
           const mk = st.marks.filter(m => m.node === node.id);
-          const groups = {};
+          const groups: Record<string, Mark[]> = {};
           mk.forEach(m => { (groups[m.idx] = groups[m.idx] || []).push(m); });
           const markerEls = Object.keys(groups).flatMap(idxKey => {
             const group = groups[idxKey];
@@ -485,8 +497,8 @@ export function QsTree({ st }) {
   );
 }
 
-function QsVars({ vars }) {
-  if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 40 }} />;
+function QsVars({ vars }: { vars: Variable[] }) {
+  if (!vars.length) return <div style={{ marginTop: 8, minHeight: 40 }} />;
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 12px", alignItems: "center" }}>
       {vars.map(([name, val, col, tag], k) => {
@@ -503,9 +515,9 @@ function QsVars({ vars }) {
 }
 
 const QS_MAC_COL = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)", x: "var(--v-n)", A: "var(--v-A)" };
-const QS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-n": "#f9a8d4", "--v-A": "#5ee0d2" };
+const QS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-n": "#f9a8d4", "--v-A": "#5ee0d2" } as CSSProperties;
 
-function QuickCode({ code, title, active = [] }) {
+function QuickCode({ code, title, active }: { code: CodeLine[]; title: string; active: string[] }) {
   return <PseudocodeWindow lines={code} active={active} title={title} maxHeight={440} colors={QS_MAC_COL} colorVars={QS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.4} />;
 }
 
@@ -522,11 +534,10 @@ export function SimPartition({ showCode = true, showExplanation = true }: {
   return <QsSim steps={PARTITION_STEPS} code={PART_CODE} title="PARTITION" showCode={showCode} showExplanation={showExplanation} />;
 }
 
-function QsSim({ steps, code, title, showCode = true, showExplanation = true }) {
+function QsSim({ steps, code, title, showCode = true, showExplanation = true }: { steps: Step[]; code: CodeLine[]; title: string; showCode?: boolean; showExplanation?: boolean }) {
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
-  const active = st.lines || [];
   const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
@@ -548,7 +559,7 @@ function QsSim({ steps, code, title, showCode = true, showExplanation = true }) 
           </div>
           {showCode && (
             <div style={{ marginTop: 6 }}>
-              <QuickCode code={code} active={active} title={title} />
+              <QuickCode code={code} active={st.lines} title={title} />
             </div>
           )}
           <ReservertHoyde steg={steps} st={st} vis={s => <QsVars vars={s.vars} />} />

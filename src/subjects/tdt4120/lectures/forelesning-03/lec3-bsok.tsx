@@ -1,38 +1,49 @@
-// @ts-nocheck
 // Binærsøk (forelesning 3), etter Insertion-Sort-standarden.
 // Én horisontal rad med tallboksene. Søkeområdet [p..r] er tydelig, og elementene utenfor dimmes.
 // Farger: p brun, q turkis, r grønn, v indigo, A[q] turkis (samme i figur, pseudokode, variabelpanel og gul boks).
-import { useContext } from "react";
+import { Fragment, useContext, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
-import * as React from "react";
 import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
+import type { CodeLine, NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { VAR3 } from "./lec3-layout";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // Farger for variablene. I kodevinduet brukes lysere varianter, siden vinduet alltid er mørkt.
-export const BS_VARC = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", v: "var(--v-B)", A: "var(--v-A)" };
+const BS_VARC: Record<string, string> = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", v: "var(--v-B)", A: "var(--v-A)" };
 // Lys fyllfarge for hver variabel, brukt i tallbokser, piller og variabelpanelet.
-export const BS_SOFT = { p: "rgba(146, 64, 14, 0.16)", q: "rgba(14, 116, 144, 0.16)", r: "rgba(22, 163, 74, 0.16)", v: "rgba(79, 70, 229, 0.16)", A: "rgba(15, 148, 136, 0.16)" };
-const BS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-B": "#a5b4fc", "--v-A": "#5ee0d2" };
+const BS_SOFT: Record<string, string> = { p: "rgba(146, 64, 14, 0.16)", q: "rgba(14, 116, 144, 0.16)", r: "rgba(22, 163, 74, 0.16)", v: "rgba(79, 70, 229, 0.16)", A: "rgba(15, 148, 136, 0.16)" };
+const BS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-B": "#a5b4fc", "--v-A": "#5ee0d2" } as CSSProperties;
+
+/** Name, value and colour in the variable panel. */
+type Variable = [name: string, value: number, colour: string];
+type Step = {
+  p: number; r: number; q: number | null; found: number | null;
+  line: string | null; nxt: NextLine[]; eq: string; txt: string; cond: string;
+  vars: Variable[]; counters: [string, number][];
+};
+
+/** The iterative version (Bisect′). */
+export const BISECT_ITERATIVE_CODE: CodeLine[] = [
+  "while p ≤ r", "  q = ⌊(p + r)/2⌋", "  if v == A[q]", "    return q", "  else if v < A[q]", "    r = q − 1", "  else p = q + 1", "return nil",
+].map((t, k) => ({ n: String(k + 1), ln: k + 1, t }));
 
 // Steg for steg. Hvert steg har p, r, q, found, og tekst som bruker de samme fargene som figuren.
-export function bsStepsB(A, v) {
-  const n = A.length, out = [];
-  let p = 1, r = n, q = null, cmp = 0, found = null;
+function searchSteps(A: number[], v: number): Step[] {
+  const n = A.length, out: Step[] = [];
+  let p = 1, r = n, q: number | null = null, cmp = 0, found: number | null = null;
   const varsNow = () => {
-    const l = [["p", p, VAR3.p], ["r", r, VAR3.r]];
-    if (q !== null) { l.push(["q", q, VAR3.q]); l.push(["A[q]", A[q - 1], VAR3.A]); }
-    l.push(["v", v, VAR3.v]);
+    const l: Variable[] = [["p", p, BS_VARC.p], ["r", r, BS_VARC.r]];
+    if (q !== null) { l.push(["q", q, BS_VARC.q]); l.push(["A[q]", A[q - 1], BS_VARC.A]); }
+    l.push(["v", v, BS_VARC.v]);
     return l;
   };
-  const push = o => out.push(Object.assign({
+  const push = (o: Partial<Step>) => out.push({
     p, r, q, found, line: null, nxt: [], eq: "", txt: "", cond: "", vars: varsNow(),
-    counters: [["Sammenligninger", cmp]]
-  }, o));
+    counters: [["Sammenligninger", cmp]], ...o,
+  });
 
   push({ eq: `Vi leter etter [[v:v]] = [[vv:${v}]] i den sorterte tabellen.`, txt: `Hele tabellen er søkeområdet til å begynne med: plass [[ip:1]] til [[ir:${n}]].` });
 
@@ -93,7 +104,7 @@ export function bsStepsB(A, v) {
   }
 }
 
-export const BS_STEPS = bsStepsB(BS_A, BS_V);
+const BS_STEPS = searchSteps(BS_A, BS_V);
 
 // Plassene i figuren
 const CELL = 84;   // størrelse på tallboksen
@@ -101,12 +112,11 @@ const GAP = 14;    // luft mellom boksene
 const FIG_W = BS_A.length * CELL + (BS_A.length - 1) * GAP;   // 680
 
 // Tekst i forklaringen: [[p:…]] er farget variabeltekst, [[ip:…]] er indeks i variabelens farge, [[vv:…]] er verdi.
-function rb(s) {
-  if (typeof s !== "string") return s;
+function rb(s: string): ReactNode {
   const parts = s.split(/(\[\[[a-z]+:[^\]]*\]\])/g);
   return parts.map((t, k) => {
     const m = t.match(/^\[\[([a-z]+):([^\]]*)\]\]$/);
-    if (!m) return <React.Fragment key={k}>{t}</React.Fragment>;
+    if (!m) return <Fragment key={k}>{t}</Fragment>;
     const kind = m[1], val = m[2];
     if (kind === "p" || kind === "q" || kind === "r" || kind === "v") return <span key={k} style={{ color: BS_VARC[kind], fontWeight: 600 }}>{val}</span>;
     if (kind === "ip" || kind === "iq" || kind === "ir") {
@@ -123,11 +133,10 @@ function rb(s) {
 }
 
 // Figuren: én rad. Søkeområdet er tydelig, og elementene utenfor dimmes. Pilen peker fra v til midten.
-export function BsFigure({ st, cur, A }) {
-  const n = A.length;
-  const ref = React.useRef(null);
-  const [S, setS] = React.useState(1);
-  React.useLayoutEffect(() => {
+function BsFigure({ st, A }: { st: Step; A: number[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [S, setS] = useState(1);
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
     // Skalaen settes med én gang etter første layout, så figuren ikke endrer høyde etter at den er vist.
@@ -139,14 +148,12 @@ export function BsFigure({ st, cur, A }) {
   }, []);
   const H = 240;
   const CT = 84;   // y-posisjon til tallboksene
-  const x = k => k * (CELL + GAP);
-  const inRange = idx => st.p !== undefined && idx >= st.p && idx <= st.r && st.p <= st.r;
-  const showV = true;
-  const qIdx = st.q !== null && st.q !== undefined ? st.q : null;
-  const found = st.found !== null && st.found !== undefined ? st.found : null;
-  const pieces = [];
+  const x = (k: number) => k * (CELL + GAP);
+  const inRange = (idx: number) => idx >= st.p && idx <= st.r && st.p <= st.r;
+  const { q: qIdx, found } = st;
+  const pieces: ReactNode[] = [];
   // Pil fra v til midten, når vi sammenligner
-  if (qIdx !== null && st.line === "3" || (qIdx !== null && st.line === "5")) {
+  if (qIdx !== null && (st.line === "3" || st.line === "5")) {
     const x1 = 62, y1 = 52, x2 = x(qIdx - 1) + CELL / 2, y2 = CT - 6;
     pieces.push(<path key="arr" d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 10} ${x2} ${y2}`} fill="none" stroke="var(--v-B)" strokeWidth="3" markerEnd="url(#bs-arr)" />);
   }
@@ -162,13 +169,11 @@ export function BsFigure({ st, cur, A }) {
           {pieces}
         </svg>
         {/* Søkeverdien v som en farget tallboks */}
-        {showV && (
           <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ fontWeight: 600, fontSize: 22, color: "var(--v-B)" }}>v</span>
             <span style={{ width: 62, height: 50, boxSizing: "border-box", border: "3px solid var(--v-B)", borderRadius: 10, background: BS_SOFT.v, color: "var(--v-B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 24 }}>{BS_V}</span>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>søkeverdi</span>
           </div>
-        )}
         {/* Søkeområdet: en tynn bøyle over de aktive elementene */}
         {st.p <= st.r && (
           <div style={{ position: "absolute", left: x(st.p - 1) - 4, top: CT + CELL + 72, width: x(st.r - 1) + CELL - x(st.p - 1) + 8, height: 14, boxSizing: "border-box", borderLeft: "3px solid var(--muted)", borderRight: "3px solid var(--muted)", borderBottom: "3px solid var(--muted)", borderRadius: "0 0 10px 10px" }} />
@@ -178,8 +183,8 @@ export function BsFigure({ st, cur, A }) {
           const inR = inRange(idx);
           const isQ = qIdx === idx && found === null;
           const isF = found === idx;
-          const base = { position: "absolute", left: x(k), top: CT, width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 30, transition: "all .35s ease" };
-          let style;
+          const base: CSSProperties = { position: "absolute", left: x(k), top: CT, width: CELL, height: CELL, boxSizing: "border-box", borderRadius: 12, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 30, transition: "all .35s ease" };
+          let style: CSSProperties;
           if (isF) style = { ...base, border: "4px solid var(--green)", background: "var(--green-soft)", color: "var(--green)" };
           else if (isQ) style = { ...base, border: "4px solid var(--v-q)", background: "rgba(14,116,144,0.16)", color: "var(--v-q)" };
           else if (inR) style = { ...base, border: "3px solid var(--fg)", background: "var(--surface)", color: "var(--fg)" };
@@ -193,10 +198,10 @@ export function BsFigure({ st, cur, A }) {
         {/* p, q og r under indeksene, i sine egne farger */}
         {A.map((_, k) => {
           const idx = k + 1;
-          const tags = [];
-          if (st.p === idx && st.p <= st.r) tags.push(["p", VAR3.p]);
-          if (qIdx === idx) tags.push(["q", VAR3.q]);
-          if (st.r === idx && st.p <= st.r) tags.push(["r", VAR3.r]);
+          const tags: [string, string][] = [];
+          if (st.p === idx && st.p <= st.r) tags.push(["p", BS_VARC.p]);
+          if (qIdx === idx) tags.push(["q", BS_VARC.q]);
+          if (st.r === idx && st.p <= st.r) tags.push(["r", BS_VARC.r]);
           if (!tags.length) return null;
           return (
             <div key={"tg" + k} style={{ position: "absolute", left: Math.max(0, Math.min(FIG_W - 124, x(k) + CELL / 2 - 62)), width: 124, top: CT + CELL + 38, display: "flex", justifyContent: "center", gap: 4 }}>
@@ -212,8 +217,8 @@ export function BsFigure({ st, cur, A }) {
 }
 
 // Den gule forklaringsboksen, med fargede tall (rb). Den har alltid lys bakgrunn, så tekst og farger er mørke i begge moduser.
-const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-B": "#4338ca", "--v-q": "#0e7490", "--v-p": "#92400e", "--v-r": "#15803d", "--v-A": "#0f766e", "--green": "#15803d", "--green-soft": "#dcfce7" };
-function ExplB({ st }) {
+const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-B": "#4338ca", "--v-q": "#0e7490", "--v-p": "#92400e", "--v-r": "#15803d", "--v-A": "#0f766e", "--green": "#15803d", "--green-soft": "#dcfce7" } as CSSProperties;
+function ExplB({ st }: { st: Step }) {
   return (
     <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 120, boxSizing: "border-box", color: "#1c1917", ...YELLOW_VARS }} aria-live="polite">
       {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.45 }}>{rb(st.eq)}</div>}
@@ -224,16 +229,15 @@ function ExplB({ st }) {
 }
 
 // Variabelpanelet: samme farger som i figuren.
-function VarsB({ vars }) {
+function VarsB({ vars }: { vars: Variable[] }) {
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
       {vars.map(([name, val, col], k) => {
         const isIdx = name === "p" || name === "q" || name === "r";
-        const shown = val === null || val === undefined ? "–" : String(val);
         return (
           <span key={k} style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
             <span style={{ fontWeight: 600, fontSize: 16, color: col }}>{name}</span>
-            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 32 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: BS_SOFT[name === "A[q]" ? "A" : name], fontWeight: 600, fontSize: 16 }}>{shown}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: isIdx ? 32 : 40, height: isIdx ? 28 : 36, padding: "0 8px", borderRadius: isIdx ? 999 : 8, border: "2px solid " + col, color: col, background: BS_SOFT[name === "A[q]" ? "A" : name], fontWeight: 600, fontSize: 16 }}>{val}</span>
           </span>
         );
       })}
@@ -242,22 +246,22 @@ function VarsB({ vars }) {
 }
 
 export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
-  const steps = React.useMemo(() => {
+  const steps = useMemo(() => {
     if (!example) return BS_STEPS;
-    const target = example === "first" ? BS_A[Math.floor((BS_A.length - 1) / 2)] : BS_A.at(-1);
-    return bsStepsB(BS_A, target);
+    const target = example === "first" ? BS_A[Math.floor((BS_A.length - 1) / 2)] : BS_A[BS_A.length - 1];
+    return searchSteps(BS_A, target);
   }, [example]);
   const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
-  const active = st.line != null && st.line !== "" ? [String(st.line)] : [];
+  const active = st.line ? [st.line] : [];
   const btn = { minHeight: 32, padding: "4px 10px", fontSize: 14 };
   return (
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
       <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 4px" }}>
         <div style={{ width: "100%", maxWidth: FIG_W + 40 }}>
-          <ReservertHoyde steg={steps} st={st} vis={x => <BsFigure st={x} cur={steps.indexOf(x)} A={BS_A} />} />
+          <ReservertHoyde steg={steps} st={st} vis={x => <BsFigure st={x} A={BS_A} />} />
         </div>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
