@@ -4,7 +4,7 @@ Undervisningsinnholdet i Teorem har tre lag. Avhengighetene går bare én vei: f
 
 | Lag | Mappe | Innhold |
 |---|---|---|
-| Felles grunnmur | `src/components/lesson/` | Det alle fag kan bruke, for eksempel stegavspilleren og kodevinduet. Kjenner ingen fag eller algoritmer. |
+| Felles grunnmur | `src/components/lesson/` | Det alle fag kan bruke, for eksempel stegavspilleren, kodevinduet og [undervisningskomponentene](undervisningskomponenter.md). Kjenner ingen fag eller algoritmer. |
 | Fagbibliotek | `src/subjects/<id>/bibliotek/` | Én kilde for hver algoritme eller hvert begrep i faget. |
 | Forelesning | `src/subjects/<id>/lectures/` | Rekkefølge, introduksjon, overganger og valgte eksempler. |
 

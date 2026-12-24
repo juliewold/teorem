@@ -11,7 +11,6 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 | Tema | Hva som er svakt | Laveste kontrast |
 |---|---|---|
 | `f1/2`, `f13/1` | Hvite tall i runde nummermerker | 1,4 |
-| `f1/4` | «While-tester» og «Flytt» i den gule boksen | 1,4 |
 | `f1/5` | Vekstklassene i tabellen, og `n₀` i figuren | 2,0 |
 | `f3/5`, `f3/8` | «Beste», «Gjennomsnittlig» og «Verste» i teksten | 2,4 |
 | `f5/1` til `f5/3` | Navnene på delene av et tre, og heap-eksemplene | 1,6 |
@@ -28,5 +27,10 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 ## Symbolfarger i forelesning 10
 
 Formlene i forelesning 10 bruker faste mellomtoner fra `src/subjects/tdt4120/lectures/forelesning-10/lec10-farger.tsx`. Kontrasten i
-mørkt tema er 2,8 til 4,5:1. I lyst tema er `d` (2,8:1), `w` (2,3:1) og `u` (3,7:1) også under kravet. Bruk `formulaColour` med
-`--c10-*`. Da endres også det lyse temaet litt, så fargene må godkjennes.
+mørkt tema er 2,8 til 4,5:1. I lyst tema er `d` (2,8:1), `w` (2,3:1) og `u` (3,7:1) også under kravet. Tema 5 er rettet med `pathText` i
+`bibliotek/korteste-vei/formler.ts`. Bruk den i de andre temaene. Da endres også det lyse temaet litt, så fargene må godkjennes.
+
+## Eksamenskort som avviker fra eksamen
+
+`e24a-4` (F1, tema 4) spør om O, o eller Θ. Eksamen 5. august 2024, oppgave 4, spør om O, Ω eller Θ. Svaret er det samme. Kortet er
+merket som bearbeidet. Rettes det, må svaralternativene og løsningen i databasen endres samtidig.

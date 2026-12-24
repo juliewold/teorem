@@ -30,7 +30,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     ]
   },
   {
-    id: "e25d-11", lecture: 10, theme: 5, year: 2025, term: "15. desember 2025", oppg: 11,
+    id: "e25d-11", origin: { kind: "adapted", detail: "Teksten er litt forkortet." }, lecture: 10, theme: 5, year: 2025, term: "15. desember 2025", oppg: 11,
     title: "Dijkstra med negative kanter", source: SRC_25D,
     text: [
       "Hvorfor gir ikke Dijkstra nødvendigvis riktig svar dersom grafen inneholder kanter med negativ vekt? Forklar kort.",
@@ -94,9 +94,10 @@ export const EXAM_CARDS_PART_LEC10 = [
     ]
   },
   {
-    id: "e19n-1", lecture: 10, theme: 5, year: 2019, term: "november 2019", oppg: 1,
+    id: "e19n-1", origin: { kind: "original" }, lecture: 10, theme: 5, year: 2019, term: "november 2019", oppg: 1,
     title: "Utsagn om negative kanter i Dijkstra", source: SRC_19N,
     text: ["Vurder følgende utsagn om Dijkstra: Kantvektene kan være negative, i motsetning til i Bellman-Ford. Stemmer dette? Svar ja eller nei og forklar kort."],
+    ownOptions: true,
     options: [
       { t: "Nei. Det er Bellman-Ford som tillater negative kantvekter." },
       { t: "Ja. Dijkstra tåler negative kanter, men ikke negative sykler." },
@@ -118,7 +119,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     ]
   },
   {
-    id: "e22d-1", lecture: 10, theme: 5, year: 2022, term: "19. desember 2022", oppg: 1,
+    id: "e22d-1", origin: { kind: "original" }, lecture: 10, theme: 5, year: 2022, term: "19. desember 2022", oppg: 1,
     title: "Kjøretiden til Dijkstra med binærhaug", source: SRC_22D,
     text: ["Hva er kjøretiden til Dijkstra med en binærhaug som prioritetskø? Oppgi svaret i O-notasjon. Du kan anta at |E| = Ω(V)."],
     note: "Svaralternativene er laget for kortet.",
@@ -131,9 +132,10 @@ export const EXAM_CARDS_PART_LEC10 = [
     ]
   },
   {
-    id: "e23a-4", lecture: 10, theme: 5, year: 2023, term: "10. august 2023", oppg: 4,
+    id: "e23a-4", origin: { kind: "original" }, lecture: 10, theme: 5, year: 2023, term: "10. august 2023", oppg: 4,
     title: "Hvilken node Dijkstra velger", source: SRC_23A,
     text: ["Dijkstra velger en node i hver iterasjon. Hvilken?"],
+    ownOptions: true,
     options: [
       { t: "Den med lavest avstandsestimat v.d blant de gjenværende nodene i Q." },
       { t: "Den noden som har flest naboer." },
@@ -155,7 +157,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     ]
   },
   {
-    id: "e17a-7", lecture: 10, theme: 5, year: 2017, term: "9. august 2017", oppg: 7,
+    id: "e17a-7", origin: { kind: "original", detail: "Figuren er tegnet på nytt med samme noder, kanter og vekter. Løsningsforslaget godtar begge svarene nedenfor." }, lecture: 10, theme: 5, year: 2017, term: "9. august 2017", oppg: 7,
     title: "Dijkstra med negative kanter (figur 3)", source: SRC_17A, figure: <OppgDijkstra17 />,
     text: ["Din venn Smartnes vil finne korteste vei fra node 1 til node 4 i grafen i figur 3, og har bestemt seg for å bruke Dijkstra, med 1 som startnode. Oppgi avstandene han finner til nodene 2, 3 og 4, i rekkefølge."],
     note: "Oppgaven er nummer 7 i eksamenssettet. Figuren er gjenskapt med samme noder, kanter og vekter. Løsningsforslaget godtar begge svarene nedenfor. Svaralternativene er laget for kortet.",
@@ -181,7 +183,7 @@ export const EXAM_CARDS_PART_LEC10 = [
     ]
   },
   {
-    id: "e26a-8", lecture: 10, theme: 5, year: 2026, term: "3. august 2026", oppg: 8,
+    id: "e26a-8", origin: { kind: "adapted", detail: "En presisering til slutt i oppgaven er utelatt. Svaret skal ha alle verdiene i rekkefølge, fra startverdien." }, lecture: 10, theme: 5, year: 2026, term: "3. august 2026", oppg: 8,
     title: "Verdiene til c.d under Dijkstra (figur 1)", source: SRC_26A, figure: <OppgDijkstra26 />,
     text: ["Om du utfører Dijkstra på grafen i figur 1, med startnode s, hvilke ulike verdier får c.d under utførelsen?"],
     note: "Løsningsforslaget gir samme svar. Svaralternativene er laget for kortet.",

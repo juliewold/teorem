@@ -1,0 +1,46 @@
+// The shared teaching components (docs/standarder/undervisningskomponenter.md) and the origin of the exam tasks that use them.
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { test } from "node:test";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = name => readFileSync(join(root, name), "utf8");
+const shared = ["LessonNote", "LessonTable", "LessonFormula", "LessonCalculation", "ExamTask"];
+const topics = ["src/subjects/tdt4120/lectures/forelesning-01/lec1-insertion-sort.tsx", "src/subjects/tdt4120/lectures/forelesning-10/lec10-dijkstra.tsx"];
+
+test("the shared teaching components take their colours from tokens", () => {
+  for (const name of shared) assert.doesNotMatch(read(`src/components/lesson/${name}/${name}.css`), /#[0-9a-f]{3,8}\b|!important/i, name);
+});
+
+test("their class names are not used by another stylesheet", () => {
+  const css = readdirSync(join(root, "src"), { recursive: true }).filter(name => name.endsWith(".css")).map(name => join("src", name));
+  for (const name of shared) {
+    const own = `src/components/lesson/${name}/${name}.css`;
+    const classes = new Set([...read(own).matchAll(/\.((?:teaching|exam-task)-[a-z-]+)/g)].map(match => match[1]));
+    assert.ok(classes.size > 0, name);
+    for (const other of css.filter(file => file !== own)) {
+      const taken = [...classes].filter(part => new RegExp(`\\.${part}(?![\\w-])`).test(read(other)));
+      assert.deepEqual(taken, [], `${other} also styles a class from ${name}`);
+    }
+  }
+});
+
+test("a converted topic is type checked and uses no older box, table or fold", () => {
+  for (const file of topics) {
+    const source = read(file);
+    assert.doesNotMatch(source, /@ts-nocheck|<table|<details|className="(rule|warn|why|card|tab)"/, file);
+    assert.doesNotMatch(source, /Huskeregel|Snubletråd/, file);
+  }
+});
+
+test("every exam task in a converted topic has an origin that is checked against the paper", () => {
+  const cards = readdirSync(join(root, "src/subjects/tdt4120/exams")).map(name => read(`src/subjects/tdt4120/exams/${name}`)).join("\n");
+  const ids = topics.flatMap(file => [...read(file).matchAll(/<ExamSection ids=\{\[([^\]]+)\]/g)].flatMap(match => match[1].match(/e\d\d[a-z]-\w+/g)));
+  assert.equal(ids.length, 11);
+  for (const id of ids) {
+    const origin = cards.match(new RegExp(`id: "${id}", origin: \\{ kind: "(original|adapted|own)"(, detail: ")?`));
+    assert.ok(origin, `${id} has no origin`);
+    if (origin[1] === "adapted") assert.ok(origin[2], `${id} does not say what is changed`);
+  }
+});

@@ -1,0 +1,7 @@
+.exam-task-text { margin: 0 0 14px; }
+.exam-task-text .exam-task-origin { margin: 4px 0; color: var(--app-muted); font-size: 0.875rem; }
+.exam-task-solution { max-width: var(--lec-read-w, 46rem); }
+.exam-task-step { margin: 10px 0; }
+.exam-task-solution ul { margin: 6px 0; padding-left: 1.2em; }
+.exam-task-written { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--app-border); }
+.exam-task-written > strong { display: block; margin-bottom: 4px; }

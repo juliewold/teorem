@@ -1,7 +1,21 @@
 # Undervisningskomponenter
 
-Felles standard for vanlig undervisningsinnhold i alle fag. Alle typene er godkjent. Ingen av dem er bygget som felles komponent
-ennå, så gamle former finnes fortsatt i forelesningene. De erstattes når et tema flyttes til den felles komponenten.
+Felles standard for vanlig undervisningsinnhold i alle fag. Alle typene er godkjent. Gamle former finnes fortsatt i
+forelesningene. De erstattes når et tema flyttes til den felles komponenten, og den gamle koden slettes når ingen bruker den.
+
+Disse er bygget i `src/components/lesson/`, og er tatt i bruk i Insertion-Sort (F1, tema 4) og Dijkstra (F10, tema 5):
+
+| Komponent | Bruk |
+|---|---|
+| `Reminder`, `CommonMistake` (`LessonNote`) | Husk og Vanlig feil. `several` når punktene er flere. |
+| `LessonTable` | Alle tabeller. `rowNames` når første kolonne er navn, `activeRow` når tabellen følger en simulering. |
+| `LessonFormula`, `LessonFormulas` | Én formel, eller flere ved siden av hverandre. LaTeX uten dollartegn, og `caption` for når den gjelder. |
+| `LessonCalculation` | Stegvis utregning. Hver linje har `result` og `reason`. |
+| `ExamTask`, `ExamTaskText`, `ExamTaskSolution` | Rammen, teksten med opphav, og løsningen. |
+| `LectureFold` (`components/lecture/LectureContent`) | Fordypning og annen folding. |
+
+Tekst i komponentene kan ha `$LaTeX$`. Definisjon, setning, Prøv selv og kunnskapsmerker bygges sammen med det første temaet som
+trenger dem. `tests/teaching-components.test.mjs` sjekker at flyttede temaer ikke bruker gamle bokser, tabeller eller folder.
 
 Denne siden gjelder foran fagenes egne standarder når det handler om navn, form og utseende. Fagstandardene bestemmer innhold,
 rekkefølge, kilder og det som er spesielt for faget. Farger og kontrast står i [designtokens og stiler](design-tokens.md).

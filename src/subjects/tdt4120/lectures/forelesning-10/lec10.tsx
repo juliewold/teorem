@@ -9,9 +9,7 @@ import { rtc } from "./lec10-farger";
 // Samme moteksempel for negative kanter i Dijkstra gjennom hele forelesningen: s → a (3), s → b (2), a → b (−2), b → c (1).
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
-import { NEGATIVE_EDGE_EXAMPLE } from "../../bibliotek/algoritmer/dijkstra/eksempler";
-import { DIJKSTRA_FACTS } from "../../bibliotek/algoritmer/dijkstra/fakta";
-import { DijkstraSimulation } from "../../bibliotek/algoritmer/dijkstra/Simulering";
+import { DijkstraTopic } from "./lec10-dijkstra";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { INIT_CODE, SimBellmanFord, SimBFNeg, SimDag } from "./lec10-sim";
 import { SimRelax } from "./lec10-relax-sim";
@@ -173,30 +171,7 @@ export const LECTURE10 = {
       }
     },
     {
-      id: 5, title: "Dijkstras algoritme", C: function T10t5() {
-        return (
-          <div>
-            <Maa kunne="forklare Dijkstra: $S$ og $Q$, Extract-Min, RELAX med Decr-Key (J11). Bruke operasjonene Insert, Extract-Min og Decr-Key i en prioritetskø (Z7). Kjøretiden med binærhaug og Fibonacci-haug." hvorfor="Med ikke-negative kanter trenger vi ikke gå gjennom kantene flere ganger, slik Bellman-Ford gjør. Dijkstra er raskere når kantene er ikke-negative." />
-            <SimIntro10 problem="Finn korteste vei fra s når alle kantene er ikke-negative." input="En rettet graf med ikke-negative vekter, og startnoden s. Eksemplet er graf C (CLRS 22.6)." resultat="d = δ(s, v) for alle v, og π-pilene danner korteste-vei-treet." />
-            <DijkstraSimulation />
-            <div className="rule"><b>Hvorfor velger Dijkstra neste node?</b> {rtc("$Q$ er en prioritetskø med lavest $d$ først. Noden med lavest $d$ kan ikke få lavere $d$ senere: De andre nodene i $Q$ har minst like høy $d$, og kantene er ikke negative, så en vei via dem blir ikke kortere. Derfor er $d$ riktig for den noden nå. De andre nodene i $Q$ kan fortsatt få lavere $d$.")}</div>
-            <h3>Negative kanter ødelegger det</h3>
-            <p>{rtc("Her er moteksemplet som brukes i hele forelesningen: $s \\to a$ (3), $s \\to b$ (2), $a \\to b$ (−2) og $b \\to c$ (1). Riktig avstand til $c$ er 2, via $a$ og $b$.")}</p>
-            <p>{rtc("Dijkstra tar ut $b$ med $d = 2$ før $a$. Så gir $a \\to b$ verdien $3 - 2 = 1$, men $b$ er allerede i $S$. $c$ har fått 3 fra $b$ og blir stående. Det endelige estimatet $c.d = 3$ er feil.")}</p>
-            <DijkstraSimulation example={NEGATIVE_EDGE_EXAMPLE} />
-            <div className="warn"><b>Snubletråd:</b> {rtc("Dijkstra forutsetter ikke-negative kanter. Med en negativ kant kan en node i $S$ få lavere $d$ senere, og da kan svaret bli feil. Bruk Bellman-Ford.")}</div>
-            <Resultat>{"$O((V+E)\\lg V)$ med binærhaug og nabolister. Med Fibonacci-haug $O(V\\lg V + E)$, og med en enkel tabell som kø $O(V^2)$. Mekanikken i Fibonacci-hauger trenger du ikke kunne."}</Resultat>
-            <ExamSection ids={["e25d-11", "e19n-1", "e22d-1", "e23a-4", "e17a-7", "e26a-8"]} />
-            <Fordyp tittel="Fordyp: korrekthet for Dijkstra (Z4)">
-              <p>{rtc(DIJKSTRA_FACTS.correctness.claim)}</p>
-              <ol>
-                {DIJKSTRA_FACTS.correctness.steps.map(({ text }) => <li key={text}>{rtc(text)}</li>)}
-              </ol>
-              <p>{rtc("Steg 4 bruker at kantene er ikke-negative. Med negative kanter svikter argumentet.")}</p>
-            </Fordyp>
-          </div>
-        );
-      }
+      id: 5, title: "Dijkstras algoritme", C: DijkstraTopic
     },
     {
       id: 6, title: "Sammenligning", C: function T10t6() {

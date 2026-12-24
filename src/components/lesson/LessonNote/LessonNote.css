@@ -1,0 +1,9 @@
+.teaching-note {
+  max-width: var(--lec-read-w, 46rem);
+  margin: 20px 0;
+  padding: 1px 0 1px 16px;
+  border-left: 2px solid var(--app-accent);
+}
+.teaching-note.is-mistake { border-left-color: var(--app-danger-text); }
+.teaching-note.is-mistake > strong { color: var(--app-danger-text); }
+.teaching-note > :is(p, ul, ol) { margin-block: 4px 0; }

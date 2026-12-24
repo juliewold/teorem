@@ -1,21 +1,18 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 // Temaene følger lysarkene: problem, telle steg, induksjon, Insertion-Sort, asymptotisk notasjon, øving og repetisjon.
 // @ts-nocheck: Fjernes når modulen er typesatt.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import * as React from "react";
 import { RuntimeDerivation, TemaPlan, Why, rt } from "../shared/felles-komponenter";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { StaticArr, VizLegend } from "../shared/felles-algoritmevisualisering";
 import { INSERTION_SORT_FACTS } from "../../bibliotek/algoritmer/insertion-sort/fakta";
-import { runInsertionSort } from "../../bibliotek/algoritmer/insertion-sort/kjoring";
-import { InsertionSortSimulation } from "../../bibliotek/algoritmer/insertion-sort/Simulering";
+import { Tema4 } from "./lec1-insertion-sort";
 import { FL_BASE } from "../routes";
 import { OvT11 } from "./lec1-ov1-steg";
 import { NFigur, TellSteg, EnLokkeFigur, ToLokkerFigur, KonstantFigur } from "./lec1-kjoretid";
 import { OgrensFigur, MengdeFigur, DefinisjonerTabell } from "./lec1-asymptotikk";
 import { BruteFigur, StigeFigur } from "./lec1-intro";
 import { AsymFig, AsymGrid } from "../shared/felles-asymptotisk-figur";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 
 // ---------- Diagram og graf ----------
 // series: [{name, color, ys}] ; vlines: [{x, color, label}] ; band: {from, color}
@@ -66,85 +63,6 @@ export function fmtNum(v) {
   if (!isFinite(v)) return "∞";
   if (v >= 1e6) return v.toExponential(2).replace("e+", " · 10^");
   return (Math.round(v * 100) / 100).toString();
-}
-
-// ---------- Hjelpere for steg-for-steg-figurene ----------
-// Kortversjonen av Insertion-Sort: bare flytt og innsettinger, med antall flytt og while-tester så langt.
-// Etter et flytt står verdien to steder i tabellen, fordi plassen den kom fra ikke er skrevet over ennå.
-export function kortSteg(start) {
-  return runInsertionSort(start).flatMap(({ action, cells, active, inserted, sorted, moves, whileTests }) => {
-    const tekst = action === "start" ? "Start"
-      : action === "shift" ? "Flytt " + cells[active - 1]
-      : action === "insert-key" ? "Kort " + cells[inserted - 1] + " står på riktig plass" : null;
-    return tekst === null ? [] : [{ arr: cells.map(v => v ?? cells[active - 1]), flytt: moves, sjekk: whileTests, sorted, tekst }];
-  });
-}
-
-// Rad med elementer: svarte kvadratiske bokser, og én grønn ramme rundt den sorterte delen.
-export function ArrRow({ values, sortedTo = 0 }) {
-  const cell = { width: 40, height: 40, boxSizing: "border-box", border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)", fontWeight: 600, fontSize: 18, display: "flex", alignItems: "center", justifyContent: "center" };
-  return (
-    <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", margin: "8px 0" }}>
-      <div style={{ display: "flex", gap: 12, border: sortedTo > 0 ? "3px solid var(--green)" : "3px solid transparent", borderRadius: 14, padding: "6px 8px" }}>
-        {values.slice(0, sortedTo).map((v, k) => <div key={"s" + k} style={cell}>{v}</div>)}
-      </div>
-      {values.slice(sortedTo).map((v, k) => <div key={"u" + k} style={cell}>{v}</div>)}
-    </div>
-  );
-}
-
-export function KortVisning({ start, label, svar }) {
-  const startKey = start.join(",");
-  // start er en innlinjert liste fra forelderen og får ny identitet ved hver render. Nøkkelen er innholdet, og det styrer når stegene beregnes.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const steps = React.useMemo(() => kortSteg(start), [startKey]);
-  const [k, setK] = React.useState(0);
-  const s = steps[k];
-  return (
-    <div className="viz-wrap">
-      <div className="viz-head">
-        <b className="viz-title">{label}</b>
-        <span className="counter">Steg {k}/{steps.length - 1}</span>
-      </div>
-      <ArrRow values={s.arr} sortedTo={s.sorted} />
-      <ReservertHoyde steg={steps} st={s} vis={x => (
-        <div style={{ padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, boxSizing: "border-box" }}>
-          <div style={{ fontWeight: 600 }}>{x.tekst}</div>
-          <div style={{ marginTop: 2 }}><span className="c-orange">Flytt: {x.flytt}</span> &nbsp; <span className="c-teal">While-tester: {x.sjekk}</span></div>
-          {steps.indexOf(x) === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}
-        </div>
-      )} />
-      <div className="row">
-        <button onClick={() => setK(Math.max(0, k - 1))} disabled={k === 0}>◀ Forrige</button>
-        <button onClick={() => setK(0)}>Start på nytt</button>
-        <button onClick={() => setK(Math.min(steps.length - 1, k + 1))} disabled={k >= steps.length - 1}>Neste ▶</button>
-      </div>
-    </div>
-  );
-}
-
-// Figur for verste tilfelle: de n/3 største først, og de må forbi den midterste tredelen (CLRS 3.1, figur 3.1).
-export function N3Figur() {
-  const box = { flex: 1, border: "2px solid var(--line)", padding: "12px 0", textAlign: "center", background: "var(--surface)", fontWeight: 600 };
-  return (
-    <div className="viz-wrap" style={{ padding: 12 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 600, marginBottom: 6 }}>
-        <span>de n/3 største</span>
-        <span>for å komme hit</span>
-      </div>
-      <div style={{ display: "flex" }}>
-        <div style={box}>n/3</div>
-        <div style={box}>n/3</div>
-        <div style={box}>n/3</div>
-      </div>
-      <div style={{ display: "flex", marginTop: 6 }}>
-        <span style={{ flex: 1 }} />
-        <span style={{ flex: 1, textAlign: "center", fontWeight: 600 }}>må forbi disse</span>
-        <span style={{ flex: 1 }} />
-      </div>
-      <p className="small" style={{ marginTop: 8 }}>{rt("Hvert av de $n/3$ største må flyttes minst $n/3$ plasser: $\\frac{n}{3} \\cdot \\frac{n}{3} = \\Omega(n^2)$.")}</p>
-    </div>
-  );
 }
 
 // Invariantfigur: viser tilstanden før runden med i. Ren illustrasjon, som i simuleringen:
@@ -268,103 +186,6 @@ export function Tema3() {
         ))}
       </ol>
       <p className="small"><b>Sterk induksjon:</b> {rt("anta at $P(k)$ er sann for alle $k < n$, og vis $P(n)$. Samme metode, bare med mer å anta.")}</p>
-    </div>
-  );
-}
-
-// ---------- Tema 4: Insertion-sort ----------
-const NOTASJON = [
-  ["A[1 : i − 1]", "plassene 1 til i − 1, altså den sorterte delen", "var(--green)"],
-  ["i", "plassen til kortet vi tar nå", "var(--blue)"],
-  ["j", "går mot venstre, og sjekker kortene i den sorterte delen", "var(--orange)"],
-  ["key", "kortet som løftes ut og settes inn", "var(--purple)"]
-];
-
-export function T2() {
-  return (
-    <div>
-      <h3>Les pseudokoden</h3>
-      <p className="small muted" style={{ margin: "0 0 6px" }}>Pseudokoden er den samme som i lysarkene. Innrykk viser blokkene.</p>
-      <table className="tab">
-        <thead><tr><th>Symbol</th><th>Betyr</th></tr></thead>
-        <tbody>
-          {NOTASJON.map((r, k) => <tr key={k}><td style={{ color: r[2], fontWeight: 600 }}>{r[0]}</td><td>{r[1]}</td></tr>)}
-        </tbody>
-      </table>
-      <ul className="plain small">
-        <li>Innrykk viser blokkene. Det finnes ingen <b>end</b>.</li>
-        <li>{rt("Et prosedyrekall kopierer parameterverdiene. For en tabell eller et objekt kopieres pekeren, så prosedyren kan endre innholdet som kalleren ser. Å tilordne en ny peker til den lokale parameteren endrer bare den lokale variabelen.")}</li>
-        <li>{rt("Tabeller starter på indeks 1. $A[i : j]$ tar med begge ender, og er tom hvis $i > j$.")}</li>
-        <li>{rt("Løkketelleren lever videre etter løkka: etter «for i = 2 to n» er $i = n + 1$.")}</li>
-        <li>{rt("«and» kortslutter: $A[j]$ leses bare hvis $j > 0$, så $A[0]$ aldri leses.")}</li>
-      </ul>
-    </div>
-  );
-}
-
-export function Tema4() {
-  return (
-    <div>
-      <TemaPlan hva="se hvordan Insertion-Sort arbeider, og hvor mange steg det tar." />
-      <T2 />
-      <h3>Simulering</h3>
-      <InsertionSortSimulation />
-      <h3>Verste tilfelle: snudd</h3>
-      <KortVisning start={[4, 3, 2, 1]} label="Verste: helt snudd" svar="Flytt 6 og 9 while-tester, altså Θ(n²)." />
-      <h3>Beste, verste og gjennomsnitt</h3>
-      <T9 P={false} />
-      <h3>Hvorfor er verste tilfelle Ω(n²)?</h3>
-      <N3Figur />
-      <h3>Tell arbeidet linje for linje</h3>
-      <RuntimeDerivation title="Insertion-Sort" code={[]} cols={["Beste (sortert)", "Verste (snudd)"]} rows={[{ line: "1", code: "for i = 2 to n", counts: ["$n$", "$n$"], why: "i = 2, 3, …, n, pluss én gang til når løkken stopper" }, { line: "2", code: "key = A[i]", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "3", code: "j = i − 1", counts: ["$n - 1$", "$n - 1$"], why: "én gang for hvert kort" }, { line: "4", code: "while j > 0 and A[j] > key", counts: ["$n - 1$", "$\\frac{n(n+1)}{2} - 1$"], why: "beste: én while-test per kort. Verste: én per flytt, pluss én til som stopper løkka (9 for n = 4)" }, { line: "5", code: "A[j + 1] = A[j]", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "beste: ingen flytt. Verste: kort nr. i flyttes i − 1 ganger" }, { line: "6", code: "j = j − 1", counts: ["$0$", "$\\frac{n(n-1)}{2}$"], why: "én gang per flytt" }, { line: "7", code: "A[j + 1] = key", counts: ["$n - 1$", "$n - 1$"], why: "én gang per kort" }]} lineColors={{ "1": "blue", "2": "purple", "3": "orange", "4": "teal", "5": "pink", "6": "green", "7": "amber" }} sums={["Beste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(n - 1)$]] + [[amber:$(n - 1)$]] $= 5n - 4$. Største ledd: $n$. Svar: [[green:$\\Theta(n)$]]", "Verste: [[blue:$n$]] + [[purple:$(n - 1)$]] + [[orange:$(n - 1)$]] + [[teal:$(\\frac{n(n+1)}{2} - 1)$]] + [[pink:$\\frac{n(n-1)}{2}$]] + [[green:$\\frac{n(n-1)}{2}$]] + [[amber:$(n - 1)$]] $= \\frac{3n^2 + 7n - 8}{2}$. Største ledd: $n^2$. Svar: [[green:$\\Theta(n^2)$]]"]} result="Vi tar det største leddet og dropper resten. Beste: $\Theta(n)$. Verste: $\Theta(n^2)$." />
-      <h3>Egenskaper (Z2 og Z5)</h3>
-      <ul className="plain">
-        <li><b>Krav:</b> {rt(INSERTION_SORT_FACTS.requirements[0])}</li>
-        {INSERTION_SORT_FACTS.properties.map(({ label, text }) => (
-          <li key={label}><b>{label}:</b> {rt(text)}{label === "Svakhet" && " Se forelesning 3."}</li>
-        ))}
-      </ul>
-
-      <div className="rule"><b>Huskeregel:</b> <span className="c-blue">i</span> peker på kortet du tar. <span className="c-orange">j</span> går mot venstre. Når <span className="c-orange">j</span> stopper, settes <span className="c-purple">key</span> inn rett til høyre for <span className="c-orange">j</span>.</div>
-    </div>
-  );
-}
-
-// Beste, verste og gjennomsnitt: samme størrelse n, men ulik rekkefølge gir ulikt arbeid.
-export function T9({ P = true } = {}) {
-  const cases = [
-    { name: "Beste: sortert", a: [1, 2, 3, 4, 5, 6], c: "var(--green)" },
-    { name: "Verste: snudd", a: [6, 5, 4, 3, 2, 1], c: "var(--red)" },
-    { name: "Gjennomsnitt: tilfeldig", a: [3, 1, 5, 2, 6, 4], c: "var(--purple)" }
-  ];
-  return (
-    <div>
-      {P && <TemaPlan hva="se at samme størrelse n kan gi ulik kjøretid." />}
-      <div className="grid2">
-        {cases.map((c, k) => {
-          const last = runInsertionSort(c.a).at(-1);
-          return (
-            <div key={k} className="card" style={{ borderTop: "6px solid var(--line)" }}>
-              <b>{c.name}</b>
-              <ArrRow values={c.a} />
-              <p className="small">Sammenligninger A[j] &gt; key <b>{last.comparisons}</b> · While-tester <b>{last.whileTests}</b> · Flytt <b>{last.moves}</b></p>
-            </div>
-          );
-        })}
-      </div>
-      <p className="small">Sammenligningene teller bare når j &gt; 0. While-testene teller også testen som stopper når j = 0, og da leses ikke A[j]. I verste tilfelle blir derfor while-testene flere enn sammenligningene.</p>
-      <table className="tab">
-        <thead><tr><th>Tilfelle</th><th>Antall flytt</th><th>Kjøretid</th></tr></thead>
-        <tbody>
-          <tr><td className="c-green">Beste</td><td>0</td><td className="c-green">{rt("$\\Theta(n)$")}</td></tr>
-          <tr><td className="c-red">Verste</td><td>{rt("$\\frac{n(n-1)}{2}$")}</td><td className="c-red">{rt("$\\Theta(n^2)$")}</td></tr>
-          <tr><td className="c-purple">Gjennomsnitt</td><td>{rt("$\\frac{n(n-1)}{4}$")}</td><td className="c-purple">{rt("$\\Theta(n^2)$")}</td></tr>
-        </tbody>
-      </table>
-      <p className="small">{rt("Beste og verste: $\\min$ og $\\max$ av $T(I)$ over alle input $I$ av størrelse $n$. Gjennomsnitt: $E[T(I)]$ over en gitt fordeling av input.")}</p>
-      <div className="rule"><b>Husk:</b> O og Ω kan settes på alle tre tilfellene. Beste og verste tilfelle er minimum og maksimum over inndata av en gitt størrelse. Gjennomsnittet krever en sannsynlighetsfordeling over disse inndataene.</div>
-      <p><b>Vanligvis bruker vi worst-case.</b> Den gir en garanti: algoritmen blir aldri verre enn dette. Average-case krever en antagelse om hvordan input er fordelt.</p>
-      <ExamSection ids={["e25a-5", "e23d-1a", "e24a-4", "e25d-4", "e26a-2"]} />
     </div>
   );
 }
