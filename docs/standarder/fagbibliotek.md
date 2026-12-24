@@ -9,30 +9,38 @@ Undervisningsinnholdet i Teorem har tre lag. Avhengighetene går bare én vei: f
 | Forelesning | `src/subjects/<id>/lectures/` | Rekkefølge, introduksjon, overganger og valgte eksempler. |
 
 Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbiblioteket, ikke fra en forelesning.
-`tests/subject-library.test.mjs` sjekker retningen. Modellen prøves ut i TDT4120, og Insertion-Sort er det første eksempelet.
+`tests/subject-library.test.mjs` sjekker retningen. Modellen prøves ut i TDT4120 med Insertion-Sort og Dijkstra.
 
 ## En algoritme i biblioteket
 
-`src/subjects/tdt4120/bibliotek/algoritmer/insertion-sort/`:
+`src/subjects/tdt4120/bibliotek/algoritmer/<algoritme>/`, for eksempel `insertion-sort/` og `dijkstra/`:
 
 | Fil | Ansvar |
 |---|---|
 | `fakta.ts` | Det som er sant om algoritmen: hva den gjør, problem, idé, krav, kjøretider, korrekthet og egenskaper. Formen er `AlgorithmFacts` i `algoritmer/fakta.ts`. |
 | `pseudokode.ts` | Linjene, likt lysarkene. |
-| `kjoring.ts` | Kjører algoritmen på en vilkårlig tabell og gir én tilstand per steg. Bare fakta, ingen tekst eller farger. |
+| `kjoring.ts` | Kjører algoritmen på vilkårlig input (en tabell eller en graf) og gir én tilstand per steg. Bare fakta, ingen tekst eller farger. |
 | `forklaring.ts` | Forklaringen til et steg, og hvilken linje en test hopper til. |
 | `Figur.tsx` | Tegner ett steg. |
 | `Kodevindu.tsx` | Pseudokoden i det felles kodevinduet. |
-| `Simulering.tsx` | Setter delene inn i `StepPlayer`. `values` velger tabellen. |
+| `eksempler.ts` | Navngitte eksempler, når inputen er mer enn en enkel tabell. Dijkstra har én graf der algoritmen virker, og ett moteksempel. |
+| `Simulering.tsx` | Setter delene inn i `StepPlayer`. En prop velger input (`values` eller `example`). |
 
 Trenger en forelesning bare antall operasjoner, eller en kortere versjon, leser den det fra kjøringen. Ikke skriv algoritmen på nytt.
 Tegninger som flere algoritmer deler, ligger i `bibliotek/visninger/` (`ValueBox`).
 
+Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. `bibliotek/korteste-vei/` har Relax, fargene, tekstene, panelene
+og grafen som er felles for RELAX, Bellman-Ford, DAG-Shortest-Paths og Dijkstra. De tre første har fortsatt sine egne
+kjøringer og den eldre rammen `Sim10` i forelesning 10. De henter resten herfra.
+
 ## Felles byggeklosser
 
 - **`StepPlayer`** eier knappene, plasseringen, telleren og den stabile høyden. Den som bruker den, tegner hver del av steget:
-  `figure`, `code`, `variables`, `explanation` og `footer`. Den skal ikke ha valg som bare gjelder én algoritme.
-  Grensesnittet er foreløpig til Dijkstra også bruker det.
+  `phase`, `figure`, `belowFigure`, `code`, `variables`, `explanation` og `footer`. Den skal ikke ha valg som bare gjelder én algoritme.
+  - `columns="even"` deler bredden jevnere, når figuren er kompakt og forklaringene er lange. Ellers får figuren all ekstra plass.
+  - `phase` er delen av kjøringen steget hører til, for algoritmer som gjentar de samme stegene for hver node eller runde.
+  - `belowFigure` er det algoritmen holder på ved siden av figuren, for eksempel en kø. Høyden er reservert.
+  - `explanation` gir overskrift og tekst. Avspilleren eier utseendet, så forklaringene er like i alle algoritmer.
 - **`PseudocodeWindow`** viser pseudokode i alle forelesningene i TDT4120. `colors` gir variabelfargene, og `colorLine` erstatter
   fargeleggingen når notasjonen krever det (F11 og F12). Lange linjer brytes, og fortsettelsen
   står to tegn lenger inn enn linjen den hører til.

@@ -14,7 +14,7 @@ const LIMITS = {
   radiiOutsideScale: 2,
   layersOutsideScale: 1,
   ownCardFrames: 4,
-  uncheckedFiles: 118,
+  uncheckedFiles: 117,
   pageStylesUsedElsewhere: 0,
   componentsImportingPages: 0,
 };
