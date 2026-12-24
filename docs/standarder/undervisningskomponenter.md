@@ -1,7 +1,10 @@
 # Undervisningskomponenter
 
-Felles standard for vanlig undervisningsinnhold i alle fag. Komponentene godkjennes én type om gangen.
-Her står bare det som er godkjent. Ingen av dem er bygget som felles komponent ennå.
+Felles standard for vanlig undervisningsinnhold i alle fag. Alle typene er godkjent. Ingen av dem er bygget som felles komponent
+ennå, så gamle former finnes fortsatt i forelesningene. De erstattes når et tema flyttes til den felles komponenten.
+
+Denne siden gjelder foran fagenes egne standarder når det handler om navn, form og utseende. Fagstandardene bestemmer innhold,
+rekkefølge, kilder og det som er spesielt for faget. Farger og kontrast står i [designtokens og stiler](design-tokens.md).
 
 ## Felles prinsipper
 
@@ -164,3 +167,93 @@ Studenten skal alltid se om vi viser noe, om de skal øve, eller om de prøver s
 - En oppgave som er laget av Teorem, får aldri eksamensdato eller oppgavenummer som kilde.
 - Har en original oppgave svaralternativer som er laget av Teorem, står det for seg.
 - Opphavet kontrolleres mot kilden før merket settes. Er det ukjent, skal det avklares og ikke antas.
+
+## Stegvis utregning
+
+Godkjent 24. desember 2026. Det finnes to former, fordi de har ulike oppgaver.
+
+| | Regnestykke | Resonnement i flere steg |
+|---|---|---|
+| Brukes når | Et uttrykk regnes ut, én operasjon om gangen | Hvert steg krever en egen forklaring eller et eget delsvar |
+| Form | Én operasjon per linje, med kort begrunnelse i dempet tekst til høyre | «Steg 1: …» som overskrift, så resultatet, og begrunnelsen i dempet tekst under |
+| Forbilde | `Utregning` i ITGK | Løsningene i Algdat |
+
+- Ingen ramme, bakgrunn eller strek rundt stegene eller svaret.
+- Delen som regnes ut, kan understrekes når det hjelper studenten å se hva som skjer.
+- Matematikk settes som matematikk. Forutsetninger står i en setning før første linje.
+- Svaret er siste linje eller siste steg, med enhet der det trengs.
+- På mobil står begrunnelsen under linjen den hører til.
+
+## Kunnskapsmerker
+
+Godkjent 24. desember 2026. Bygger på ITGK. Merkene sier hva studenten må kunne på eksamen i dette faget.
+
+| Merke | Betyr |
+|---|---|
+| Må kunne selv | Studenten må kunne gjengi eller bruke det uten å slå det opp |
+| Kan slå opp | Står i et tillatt hjelpemiddel eller oppgis i oppgaven. Studenten må vite hvor |
+| Grunnforståelse | Trengs for å forstå stoffet, men testes sjelden direkte |
+| Ikke pensum | Er ikke en del av pensum i faget. Kilden for avgrensningen er kontrollert |
+
+### Merkene følger faget
+
+Navnene er de samme i alle fag, men hvilket merke noe får, avhenger av eksamensformen og de tillatte hjelpemidlene i faget. Samme
+formel kan være «Må kunne selv» i ett fag og «Kan slå opp» i et annet.
+
+| Fag | Hjelpemiddel innholdet bygger på i dag | «Kan slå opp» betyr |
+|---|---|---|
+| TDT4109 | Python-dokumentasjonen og arket med funksjoner | Det står der |
+| TDT4120 | Ikke avklart i repoet | Merket brukes ikke før hjelpemidlene er kontrollert |
+| TDT4160 | Referansekortet | Det står på kortet eller oppgis i oppgaven, se [fagstandarden](tdt4160-pedagogisk-standard.md) |
+| TMA4240 | Formelboka | Hele formelen står der, med sidetall. Mangler en del, står det hva studenten må kunne selv |
+
+- Kontroller eksamensform og hjelpemidler mot emnets gjeldende eksamensinformasjon før merkene settes, og når de endres.
+- Et nytt fag fører opp hjelpemidlene sine i tabellen før det bruker «Kan slå opp».
+- Vet vi ikke, settes ikke merket.
+
+### Form
+
+- Navnet står i halvfet skrift, uten pille, ramme eller farge.
+- Har flere punkter samme merke, står navnet én gang med punktene samlet under.
+- Merket sier noe om kravet til studenten. Det er ikke en vurdering av hvor vanskelig stoffet er.
+
+## Forklaringer, metode, tips og kort oppsummert
+
+Godkjent 24. desember 2026.
+
+- Kjøretid, input og output, idé, begrunnelser og andre forklaringer er vanlige avsnitt. De kan starte med et halvfet stikkord.
+- Er teksten en huskeregel, en vanlig feil eller en definisjon, brukes formene over.
+- «Metode: …» er en vanlig overskrift med nummererte steg.
+- «Tips:» er halvfet skrift i vanlig tekst.
+- «Kort oppsummert» er en vanlig overskrift med en kort punktliste.
+- Deler av et tema skilles med overskrifter og luft, ikke med nummererte kort eller rammer.
+
+## Folding og fordypning
+
+Godkjent 24. desember 2026. Alle foldinger har samme form, uten ekstra ramme inni og uten å gjenta tittelen.
+
+**En folding sier ingenting om pensum.** Den sier bare at innholdet kan åpnes ved behov. Svar, ekstra eksempler, bevis og
+utledninger kan være pensum selv om de ligger i en folding.
+
+- Tittelen sier hva studenten finner, for eksempel «Slik finner du kjøretiden».
+- «Fordypning: …» brukes når stoffet går dypere enn hovedforklaringen. Er fordypningen pensum, eller ikke pensum, står det med et
+  kunnskapsmerke. Merket utledes aldri av at stoffet er foldet eller kalles fordypning.
+- Stoff studenten må ha for å følge hovedforklaringen, står synlig.
+
+## Oppsummeringstema
+
+Godkjent 24. desember 2026. Bygger på Datamaskiner.
+
+- Rekkefølgen er begreper, formler og figurer. Deler som ikke trengs, utelates.
+- Oppsummeringen innfører ikke noe nytt.
+- Formler og huskeregler har samme form som ellers.
+
+## Figurer, kodevinduer og simuleringer
+
+De beholder dagens visuelle uttrykk. De er likevel en del av den felles innholdsarkitekturen, og flyttes over tid til modellen i
+[fagbiblioteket](fagbibliotek.md): forelesning → fagbibliotek → felles grunnmur.
+
+- En flytting endrer hvor koden og fakta ligger, ikke hvordan figuren, vinduet eller simuleringen ser ut.
+- Simuleringer følger [den visuelle standarden](visuell-standard-simulering.md).
+- Bildetekst brukes når figuren trenger en forklaring som ikke står i figuren. Den er kort og dempet, og står under.
+- Rettes en feil, for eksempel for svak kontrast, beholdes fargens betydning og resten av uttrykket.

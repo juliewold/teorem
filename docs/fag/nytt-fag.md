@@ -2,6 +2,8 @@
 
 Teorem har tre nivåer av fagspesifikt innhold. Et fag tar bare de nivåene det trenger.
 Strukturen og kravene til pensumgjennomganger står i [standarden for pensumgjennomganger](../standarder/pensumgjennomgang-standard.md).
+Undervisningskomponentene er felles for alle fag, se [undervisningskomponenter](../standarder/undervisningskomponenter.md). Før opp fagets
+eksamensform og tillatte hjelpemidler der før kunnskapsmerkene brukes.
 Innhold som brukes flere steder i faget, følger [fagbibliotek](../standarder/fagbibliotek.md).
 Farger, tekststørrelser, avstander og felles komponenter står i [designtokens og stiler](../standarder/design-tokens.md).
 

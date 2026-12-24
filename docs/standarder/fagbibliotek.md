@@ -9,6 +9,7 @@ Undervisningsinnholdet i Teorem har tre lag. Avhengighetene går bare én vei: f
 | Forelesning | `src/subjects/<id>/lectures/` | Rekkefølge, introduksjon, overganger og valgte eksempler. |
 
 Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbiblioteket, ikke fra en forelesning.
+Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hit.
 `tests/subject-library.test.mjs` sjekker retningen. Modellen prøves ut i TDT4120 med Insertion-Sort og Dijkstra.
 
 ## En algoritme i biblioteket
