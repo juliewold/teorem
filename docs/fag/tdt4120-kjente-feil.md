@@ -41,12 +41,3 @@ Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt m
 `colorPseudo` i `lectures/shared/felles-komponenter.tsx` gir `m`, `y`, `j` og `n` en kontrast på 2,8 til 4,3:1 i lyst tema. Det gjelder
 både kodeblokker og kode i tabeller, for eksempel i `f1/2`, `f1/4` og `f1/6`. Mørkt tema er i orden. Fargene brukes i alle
 forelesningene, så de rettes samlet.
-
-## Definisjonen av Θ
-
-Definisjonen i `f1/5` har ikke med `0 ≤` foran `c₁ g(n)`. De fire andre definisjonene har det, og det har CLRS 3.2 også.
-
-## Eksamenskort som avviker fra eksamen
-
-`e24a-4` (F1, tema 4) spør om O, o eller Θ. Eksamen 5. august 2024, oppgave 4, spør om O, Ω eller Θ. Det offisielle løsningsforslaget
-svarer Θ, så svaret er det samme. Kortet er merket som bearbeidet. Rettes det, må svaralternativene og løsningen i databasen endres samtidig.
