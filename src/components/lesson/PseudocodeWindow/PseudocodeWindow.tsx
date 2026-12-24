@@ -21,7 +21,10 @@ type Props = {
   lineHeight?: number;
 };
 
-/** Pseudocode in a window that is dark in both themes. Long lines wrap. */
+/** Where a wrapped line continues: two characters further in than the line itself. */
+const wrapIndent = (text: string) => ({ "--wrap-indent": `${text.search(/\S|$/) + 2}ch` }) as CSSProperties;
+
+/** Pseudocode in a window that is dark in both themes. Long lines wrap and keep their indentation. */
 export function PseudocodeWindow({ title = "Pseudokode", lines, active, next, colors, colorVars, colorLine, maxHeight, fontSize, lineHeight }: Props) {
   const linesRef = useRef<HTMLDivElement>(null);
   const activeLines = active?.map(String) ?? [];
@@ -49,7 +52,7 @@ export function PseudocodeWindow({ title = "Pseudokode", lines, active, next, co
           return (
             <div key={index} className={`pseudocode-window-line${state}`} data-active={isActive || undefined}>
               <span className="pseudocode-window-number">{line.ln ?? line.n}</span>
-              <span className="pseudocode-window-text">{colorLine ? colorLine(line.t) : colorCode(line.t, colors)}</span>
+              <span className="pseudocode-window-text" style={wrapIndent(line.t)}>{colorLine ? colorLine(line.t) : colorCode(line.t, colors)}</span>
               {jump && <span className={`pseudocode-window-jump ${isTrue ? "is-true" : "is-false"}`}>→ {jump.tag || (isTrue ? "sant" : "usant")}</span>}
             </div>
           );

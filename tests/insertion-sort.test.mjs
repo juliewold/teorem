@@ -72,3 +72,10 @@ test("the pseudocode window marks the active line and the next jump, and leaves 
   assert.match(markup, /is-true"><span class="pseudocode-window-number">7<.*→ sant/);
   assert.match(markup, /<span>&quot;key i&quot;<\/span>/);
 });
+
+test("a wrapped line of pseudocode continues inside its own indentation", () => {
+  const lines = [{ n: "1", t: "for i = 2 to n" }, { n: "2", t: "    A[j + 1] = A[j]" }];
+  const markup = renderToStaticMarkup(createElement(lib.PseudocodeWindow, { lines, active: ["2"] }));
+  assert.deepEqual([...markup.matchAll(/--wrap-indent:(\d+)ch/g)].map(match => match[1]), ["2", "6"]);
+  assert.match(markup, /is-active" data-active="true"><span class="pseudocode-window-number">2</);
+});

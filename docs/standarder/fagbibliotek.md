@@ -33,7 +33,8 @@ Tegninger som flere algoritmer deler, ligger i `bibliotek/visninger/` (`ValueBox
   `figure`, `code`, `variables`, `explanation` og `footer`. Den skal ikke ha valg som bare gjelder én algoritme.
   Grensesnittet er foreløpig til Dijkstra også bruker det.
 - **`PseudocodeWindow`** viser pseudokode i alle forelesningene i TDT4120. `colors` gir variabelfargene, og `colorLine` erstatter
-  fargeleggingen når notasjonen krever det (F11 og F12). Lange linjer brytes.
+  fargeleggingen når notasjonen krever det (F11 og F12). Lange linjer brytes, og fortsettelsen
+  står to tegn lenger inn enn linjen den hører til.
 - **`SimulationPresentation`** lar siden rundt skjule kode eller forklaring, for eksempel på flashcards.
 
 Kortene med kjøretid, forutsetninger og korrekthet ligger fortsatt i `lectures/algoritmebank/`.
