@@ -33,12 +33,12 @@ import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } f
 import { FF_CODE, SimBipMatch, SimEdmondsKarp, SimFF, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, MEMO_CODE as ROD_MEMO_CODE, PRINT_CODE as ROD_PRINT_CODE, REC_CODE as ROD_RC_CODE, SimRodBottomUp, SimRodMemo, SimRodPrint, SimRodRecursion } from "../forelesning-06/lec6-rod";
 import { LCS_CODE, LCS_PRINT_CODE, SimLCSLength, SimPrintLCS } from "../forelesning-06/lec6-lcs";
-import { KN_CODE, KN_RECURSIVE_LINES, KN_TRACE_CODE, SimKnapsackFill, SimKnapsackTrace } from "../forelesning-06/lec6-ryggsekk";
+import { KN_CODE, KN_REC_CODE, KN_TRACE_CODE, SimKnapsackFill, SimKnapsackTrace } from "../forelesning-06/lec6-ryggsekk";
 import { REC_ACT_CODE } from "../forelesning-07/lec7";
 import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
 import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
-import { SimDecode } from "../forelesning-07/lec7-decode";
+import { DECODE_CODE, SimDecode } from "../forelesning-07/lec7-decode";
 import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAS_SHORT, N13_VERIFY_LONG, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { colorPseudo, rt } from "../shared/felles-komponenter";
 import { ExamCard } from "../../exams/felles-eksamen";
@@ -79,8 +79,6 @@ export const TREE_MIN_CODE = [
 export const GENMST_CODE = [{ hdr: true, t: "Generic-MST(G, w)" }, ...GEN_CODE];
 // Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
 const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
-// Decode-PFC fra forelesning 7 (lysark 149–157). Samme linjer som PseudoBlock i temaet.
-const DECODE_PFC_LINES = ["x = T.root", "for i = 1 to n", "  if C[i] == 0", "    x = x.left", "  else x = x.right", "  if x is a leaf", "    print x.key", "    x = T.root"];
 // Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
 const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
 const DIRECT_CODE = multiCode([["DIRECT-ADDRESS-SEARCH(T, k)", ["return T[k]"]], ["DIRECT-ADDRESS-INSERT(T, x)", ["T[x.key] = x"]], ["DIRECT-ADDRESS-DELETE(T, x)", ["T[x.key] = NIL"]]]);
@@ -197,7 +195,7 @@ export const ALG_BANK = [
     { n: "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", l: "6", d: "Følger s fra n til 0, og finner den første biten i hvert steg.", sim: SimRodPrint, pseudo: ROD_PRINT_CODE, },
     { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og lagrer pilene som trengs for å hente ut løsningen.", sim: SimLCSLength, pseudo: LCS_CODE, },
     { n: "PRINT-LCS", l: "6", d: "Henter ut selve den lengste felles delsekvensen fra pilene b, startende nederst til høyre.", sim: SimPrintLCS, pseudo: LCS_PRINT_CODE, },
-    { n: "Knapsack(n, W), rekursiv", l: "6", d: "Prøver med og uten den siste gjenstanden.", pseudo: slideCode("Knapsack(n, W)", KN_RECURSIVE_LINES), },
+    { n: "Knapsack(n, W), rekursiv", l: "6", d: "Prøver med og uten den siste gjenstanden.", pseudo: KN_REC_CODE },
     { n: "0-1 ryggsekk (Knapsack′)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsackFill, pseudo: KN_CODE, },
     { n: "Hent ut gjenstandene (HENT-UT)", l: "6", d: "Følger verditabellen tilbake for å finne én optimal delmengde.", sim: SimKnapsackTrace, pseudo: KN_TRACE_CODE, }
   ] },
@@ -206,7 +204,7 @@ export const ALG_BANK = [
     { n: "Rec-Act-Sel", l: "7", d: "Finner tidligste lovlige aktivitet og løser resten rekursivt.", pseudo: REC_ACT_CODE },
     { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", sim: SimFraksjonell, },
     { n: "Huffman-koding", l: "7", d: "Bygger et optimalt binært prefikskodetre ved å slå sammen de to letteste trærne.", sim: SimHuffman, pseudo: HUFF_CODE, },
-    { n: "Decode-PFC", l: "7", d: "Leser den kodede teksten bit for bit fra roten: venstre ved 0, høyre ved 1. Når vi når et blad, skriver vi ut tegnet og starter på nytt fra roten.", sim: SimDecode, pseudo: slideCode("Decode-PFC(T, C, n)", DECODE_PFC_LINES), },
+    { n: "Decode-PFC", l: "7", d: "Leser den kodede teksten bit for bit fra roten: venstre ved 0, høyre ved 1. Når vi når et blad, skriver vi ut tegnet og starter på nytt fra roten.", sim: SimDecode, pseudo: DECODE_CODE },
   ] },
   { cat: "NP-kompletthet og reduksjoner", items: [
     { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b", d: "Oversetter en instans av ett problem til et annet, slik at svaret blir det samme. Viser retningen av vanskelighet.", sim: SimReduction, },

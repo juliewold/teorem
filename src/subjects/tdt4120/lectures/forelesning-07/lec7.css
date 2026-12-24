@@ -1,8 +1,4 @@
-/* Forelesning 7: sammenleggbare fordypninger (bevis, kjøretid og mellomsteg). Lukket som standard, så temasiden er kort.
-   Variabelfargene ligger ikke her: de er rollene i lec7-farger.tsx (chip7), slik at figur, kode, panel og gul boks samsvarer. */
-
-
-/* Fargede ord på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene, drinkpriser). Lys modus bruker brikkefargen,
+/* Forelesning 7: fargede ord på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene, drinkpriser). Lys modus bruker brikkefargen,
    mørk modus en lysere variant, slik at teksten har god kontrast. Den gule boksen og brikkene har egen lys bakgrunn, og bruker
    chip7 (lec7-farger.tsx). Verdiene her må holdes i synk med CHIP7 og WIN7. */
 :root {

@@ -70,10 +70,11 @@ test("lecture 9 uses theme colours on the page and turns them off in the yellow 
   const css = await readFile(new URL("../src/components/lecture/forelesninger.css", import.meta.url), "utf8");
   const page = renderToStaticMarkup(createElement("p", null, lec9.lt9("Grafen: 5 noder. key og rank")));
   assert.ok(page.includes("var(--theme-text, #1c1917)"), "neutral numbers follow the theme");
-  const light = css.match(/\.fl-root \.lys-flate \{([^}]*)\}/)[1];
+  const light = [...css.matchAll(/\.fl-root \.lys-flate \{([^}]*)\}/g)].map(match => match[1]).join("");
   for (const [, name] of page.matchAll(/var\((--theme-[\w-]+), #/g)) assert.ok(light.includes(`${name}: initial;`), name);
   const dark = css.match(/:root\[data-theme="dark"\] \.fl-root \{\s*--v-i[^}]*\}/)[0];
   for (const [, name] of dark.matchAll(/(--theme-v-[\w]+):/g)) assert.ok(light.includes(`${name}: initial;`), name);
+  for (const [, name] of dark.matchAll(/(--v-[\w]+):/g)) assert.match(light, new RegExp(`${name}: #`), `${name} has its light value in the box`);
   assert.ok(html(lec9.YellowBox9, { eq: "u", txt: "v" }).includes('class="lys-flate"'));
 });
 

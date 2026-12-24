@@ -10,6 +10,9 @@ const shared = ["LessonNote", "LessonTable", "LessonFormula", "LessonCalculation
 const topics = [
   "forelesning-01/lec1-temaer.tsx", "forelesning-01/lec1-insertion-sort.tsx", "forelesning-01/lec1-ov1-steg.tsx",
   "forelesning-02a/lec2a.tsx", "forelesning-02b/lec2b.tsx",
+  "forelesning-06/lec6.tsx", "forelesning-06/lec6-intro.tsx", "forelesning-06/lec6-tema1.tsx", "forelesning-06/lec6-tema2.tsx",
+  "forelesning-06/lec6-tema3.tsx", "forelesning-06/lec6-tema4.tsx",
+  "forelesning-07/lec7.tsx", "forelesning-07/lec7-figurer.tsx",
   "forelesning-08/lec8.tsx", "forelesning-08/lec8-figurer.tsx", "forelesning-09/lec9.tsx",
   "forelesning-10/lec10.tsx", "forelesning-10/lec10-dijkstra.tsx",
   "forelesning-11/lec11.tsx", "forelesning-12/lec12.tsx",
@@ -47,7 +50,7 @@ test("every task in a converted topic has an origin", () => {
   assert.match(cards, /id: "ov13-" \+ oppg, origin: \{ kind: "exercise" \}/);
   for (const lecture of [11, 12]) assert.match(cards, new RegExp(`id, origin: \\{ kind: "exercise" \\}, lecture: ${lecture},`));
   const ids = topics.flatMap(file => [...read(file).matchAll(/<ExamSection ids=\{\[([^\]]+)\]/g)].flatMap(match => match[1].match(/"[^"]+"/g)));
-  assert.equal(ids.length, 318);
+  assert.equal(ids.length, 391);
   for (const id of ids) {
     const number = id.match(/^"ov13-(\d+)"$/)?.[1];
     if (number && cards.includes(`  ov(${number}, `)) continue;

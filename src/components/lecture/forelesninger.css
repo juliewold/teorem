@@ -351,7 +351,7 @@
 .fl-root .vb.r-nb { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
 .fl-root .vb.r-no { background: #ffedd5; border-color: #ea580c; color: #c2410c; }
 .fl-root .vb.r-na { background: #fef9c3; border-color: #ca8a04; color: #a16207; }
-.fl-root {
+.fl-root, .fl-root .lys-flate {
   --v-i: #2563eb;   
   --v-j: #ea580c;   
   --v-k: #a21caf;   
@@ -649,9 +649,6 @@
 /* Tabeller i forelesning 3 (tema 2 og 6): cellene brytes over flere linjer, slik at tabellen får plass på Mac og iPad. */
 .fl-root table.tab.rek3 { display: table; overflow: visible; width: 100%; }
 .fl-root table.tab.rek3 th, .fl-root table.tab.rek3 td { white-space: normal; vertical-align: top; }
-/* Forelesning 6, eksamensrepetisjon: tabellene bryter tekst i cellene, og står innenfor sidebredden. */
-.fl-root table.tab.repet { display: table; overflow: visible; width: 100%; }
-.fl-root table.tab.repet th, .fl-root table.tab.repet td { white-space: normal; vertical-align: top; }
 :root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(37, 99, 235)"] { color: #7fb0ff !important; }
 :root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(220, 38, 38)"] { color: #fca5a5 !important; }
 :root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(15, 118, 110)"] { color: #5eead4 !important; }
@@ -700,6 +697,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.fl-root .alg-nav-top .alg-step { max-width: 100%; }
 .fl-root .alg-nav-top .alg-step:first-child { justify-self: start; }
 .fl-root .alg-nav-top .alg-step:last-child { justify-self: end; }
 .fl-root .alg-picker { min-width: 0; text-align: center; }
