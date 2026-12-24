@@ -14,6 +14,16 @@ Kravet til vanlig tekst er 4,5:1 i begge temaer. Standarden for farger i undervi
 - `f14/6`: Simuleringen sier at sykelen starter i selektor 1 og slutter i selektor 2. En sykel går gjennom begge selektorene og tilbake.
 - Reduksjonskartet i `f14` sier at LONG-PATH ikke er vist NP-komplett i forelesningene. `f13/3` og `f14/6` viser at den er det.
 
+## Eksamenskortet om restkapasitet fra desember 2025
+
+I `e25d-8` er uttrykkene i de to første tilfellene skjult i eksamenssettet, og det er dem oppgaven spør etter. Kortet viser
+uttrykkene og spør etter en forklaring i stedet. Det er merket som bearbeidet. Kortet og løsningen i databasen må rettes samtidig.
+
+## Svake farger i forelesning 11
+
+Noen indekser og verdier i `f11/1` til `f11/5` har en kontrast på 3,5 til 4,3:1 mot en farget bakgrunn, blant annet `j` i rosa og
+aktiv linje i pseudokoden. Fargene er de samme som før ombyggingen.
+
 ## Svake farger i forelesningene i mørkt tema
 
 Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt med, og bare de tydeligste stedene per forelesning.

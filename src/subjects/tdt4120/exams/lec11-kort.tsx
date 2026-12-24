@@ -1,4 +1,3 @@
-// @ts-nocheck
 // Eksamenskort og øvingskort for forelesning 11 (korteste vei fra alle til alle).
 // Oppgavetekstene er originale fra eksamen og øvingen. Fasiten er kontrollert mot løsningsforslagene (losn).
 // Svaralternativene er laget for kortene der oppgaven er fritekst eller bare har en celle som spørsmål,
@@ -19,18 +18,17 @@ const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 const SRC_O11 ={ oppg: "Øving 11, INGInious (arkiv)", oppgUrl: "https://algdat.idi.ntnu.no/inginious/course/TDT4120-2026/11", losn: "lf-11 (løsningsforslag til øving 11)" };
 
 // Visningsnummeret for temaene i forelesning 11 (ID → nummer i rekkefølgen). Kortene viser nummeret, ikke ID-en.
-export const TEMA_NUMMER_11 = { 3: 4, 4: 5, 5: 3 };
-export const medTemaNummer11 = card => (card.lecture === 11 ? { ...card, temaNummer: TEMA_NUMMER_11[card.theme] ?? card.theme } : card);
+export const TEMA_NUMMER_11: Record<number, number> = { 3: 4, 4: 5, 5: 3 };
+export const medTemaNummer11 = <T extends { lecture: number; theme: number }>(card: T) => (card.lecture === 11 ? { ...card, temaNummer: TEMA_NUMMER_11[card.theme] ?? card.theme } : card);
 
 const EXAM_CARDS_PART_LEC11_KILDE = [
-  // ---- Flyttet hit fra andre filer ----
-  // (e24a-15 står her først. Teksten og svaralternativene er uendret fra ekstra-eksamenskort.tsx.)
-
   {
-    id: "e16d-16", lecture: 11, theme: 3, year: 2016, term: "17. desember 2016", oppg: 16,
+    id: "e16d-16", origin: { kind: "adapted", detail: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (4, 1)." }, lecture: 11, theme: 3, year: 2016, term: "17. desember 2016", oppg: 16,
     title: "Floyd-Warshall: D(3) og Π(3) fra figur 3", source: SRC_16D, figure: <OppgFigD2Pi16 />,
-    text: ["Under en kjøring av Floyd-Warshall er D(2) og Π(2) som angitt i figur 3. Hva blir D(3) og Π(3)?", "Fyll ut tabellene. Vi antar en implementasjon som i læreboka, der hver iterasjon k lager nye tabeller D(k) og Π(k)."],
-    note: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (4, 1), og svaralternativene er laget for kortet. Hele fasiten står under.",
+    text: [
+      "Under en kjøring av Floyd-Warshall er D(2) og Π(2) som angitt i figur 3. Hva blir D(3) og Π(3)? Svar for cellen (4, 1).",
+      "Merk: Vi antar her en implementasjon som i læreboka, det vil si at vi i hver iterasjon k lager nye tabeller D(k) og Π(k), heller enn en mer plass-effektiv variant som overskriver tabellene."
+    ],
     ownOptions: true,
     options: [
       { t: "D(3) på (4, 1) = 0, og Π(3) på (4, 1) = 3" },
@@ -41,10 +39,12 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e17a-8", lecture: 11, theme: 3, year: 2017, term: "9. august 2017", oppg: 8,
+    id: "e17a-8", origin: { kind: "adapted", detail: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (1, 2). Oppgaven ble tatt ut av sensur der det ga flere poeng, fordi svartabellene i settet var merket feil." }, lecture: 11, theme: 3, year: 2017, term: "9. august 2017", oppg: 8,
     title: "Floyd-Warshall: D(4) og Π(4) fra figur 4", source: SRC_17A, figure: <OppgFigD3Pi17 />,
-    text: ["Lurvik og Smartnes har slått seg sammen, for å finne de korteste veiene mellom alle noder i en rettet, vektet graf. De har valgt å bruke Floyd-Warshall, men etter å ha utført den manuelt i et par iterasjoner har de begynt å lure på om det er noe galt med grafen deres. Du har sagt du skal hjelpe dem med neste iterasjon.", "D(3) og Π(3) er som angitt i figur 4 på neste side. Hva blir D(4) og Π(4)?"],
-    note: "Originalen ber om hele tabellene. Her er spørsmålet begrenset til cellen (1, 2), og svaralternativene er laget for kortet. Løsningsforslaget sier at oppgaven er tatt ut av sensur der det gir økt poengsum, fordi svartabellene i eksamenssettet feilaktig var merket D(3) og Π(3).",
+    text: [
+      "Lurvik og Smartnes har slått seg sammen, for å finne de korteste veiene mellom alle noder i en rettet, vektet graf. De har valgt å bruke Floyd-Warshall, men etter å ha utført den manuelt i et par iterasjoner har de begynt å lure på om det er noe galt med grafen deres. Du har sagt du skal hjelpe dem med neste iterasjon.",
+      "D(3) og Π(3) er som angitt i figur 4. Hva blir D(4) og Π(4)? Svar for cellen (1, 2)."
+    ],
     ownOptions: true,
     options: [
       { t: "D(4) på (1, 2) = −6, og Π(4) på (1, 2) = 3" },
@@ -55,10 +55,12 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e17d-4", lecture: 11, theme: 5, year: 2017, term: "4. desember 2017", oppg: 4,
+    id: "e17d-4", origin: { kind: "adapted", detail: "Originalen ber deg tegne kantene som mangler i en tom figur." }, lecture: 11, theme: 5, year: 2017, term: "4. desember 2017", oppg: 4,
     title: "Transitiv lukning: T(4) fra figur 1", source: SRC_17D, figure: <OppgFigT3 />,
-    text: ["Du skal simulere én iterasjon av Transitive-Closure. I figur 1 ser du den rettede grafen som tilsvarer T(3). Du skal beregne T(4) og tegne den tilhørende rettede grafen.", "Fyll inn kantene som mangler i figur 2. Angi retning tydelig. (Hver T(k) er en helt ny tabell.)"],
-    note: "Originalen ber om tegning av kantene. Her er svaret valgt blant alternativer som er laget for kortet. Figur 2 i oppgaven er tom.",
+    text: [
+      "Du skal simulere én iterasjon av Transitive-Closure. I figur 1 ser du den rettede grafen som tilsvarer T(3). Du skal beregne T(4) og tegne den tilhørende rettede grafen. Hvilke kanter er nye?",
+      "(Merk: Hver T(k) er en helt ny tabell. Dvs., vi gjenbruker ikke den samme i hver iterasjon.)"
+    ],
     ownOptions: true,
     options: [
       { t: "5 → 1, 5 → 2 og 5 → 3 er de nye kantene" },
@@ -69,10 +71,12 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e19a-3", lecture: 11, theme: 3, year: 2019, term: "august 2019", oppg: 3,
+    id: "e19a-3", origin: { kind: "original" }, lecture: 11, theme: 3, year: 2019, term: "7. august 2019", oppg: 3,
     title: "Linje 7 i Floyd-Warshall", source: SRC_19A,
-    text: ["Klokland roter frem en sensurert beskrivelse av deler av enda en algoritme, som du gjenkjenner som Floyd-Warshall. Hvordan skal linje 7 egentlig se ut, uten sensurering? (Her holder det med en kort forklaring av hva linjen skal gjøre, om du ikke husker eksakt notasjon fra pensum.)", "Fragmentet: 5 for i = 1 to n; 6 for j = 1 to n; 7 d(k)_ij = [sensurert]."],
-    note: "Svaralternativene er laget for kortet. Originalen er en fri forklaring.",
+    text: [
+      "Klokland roter frem en sensurert beskrivelse av deler av enda en algoritme, som du gjenkjenner som Floyd-Warshall (se nedenfor). Hvordan skal linje 7 egentlig se ut, uten sensurering? (Her holder det med en kort forklaring av hva linjen skal gjøre, om du ikke husker eksakt notasjon fra pensum.)",
+      "Linje 5: for i = 1 to n. Linje 6: for j = 1 to n. Linje 7: d(k)_ij = [sensurert]."
+    ],
     ownOptions: true,
     options: [
       { t: "d(k)_ij = min(d(k−1)_ij, d(k−1)_ik + d(k−1)_kj)" },
@@ -83,10 +87,9 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e19n-14", lecture: 11, theme: 4, year: 2019, term: "november 2019", oppg: 14,
+    id: "e19n-14", origin: { kind: "original" }, lecture: 11, theme: 4, year: 2019, term: "28. november 2019", oppg: 14,
     title: "Forgjengeren π i Floyd-Warshall", source: SRC_19N,
     text: ["Vurder følgende utsagn om Floyd-Warshall: Hvis d(k)_ij settes til d(k−1)_ik + d(k−1)_kj, så settes π(k)_ij til π(k−1)_ik.", "Stemmer dette? Svar ja eller nei og forklar kort."],
-    note: "Svaralternativene er laget for kortet. Originalen krever en kort forklaring.",
     ownOptions: true,
     options: [
       { t: "Nei. π(k)_ij skal settes til π(k−1)_kj, fordi forgjengeren til j på den nye stien kommer fra stien fra k til j." },
@@ -97,10 +100,9 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e21a-7", lecture: 11, theme: 4, year: 2021, term: "august 2021", oppg: 7,
+    id: "e21a-7", origin: { kind: "original" }, lecture: 11, theme: 4, year: 2021, term: "11. august 2021", oppg: 7,
     title: "Hvordan Π konstrueres i Floyd-Warshall", source: SRC_21A,
     text: ["Forklar med egne ord hvordan forgjengermatrisen Π konstrueres i Floyd-Warshall, og hvorfor det gir rett svar."],
-    note: "Svaralternativene er laget for kortet. Originalen er en fritekstoppgave, og løsningsforslaget står i svaret.",
     ownOptions: true,
     options: [
       { t: "Startverdien er π_ij = i der det går en kant fra i til j. Hver gang veien via k er kortere, setter vi π_ij = π_kj." },
@@ -111,10 +113,9 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e23a-3", lecture: 11, theme: 1, year: 2023, term: "august 2023", oppg: 3,
+    id: "e23a-3", origin: { kind: "original" }, lecture: 11, theme: 1, year: 2023, term: "10. august 2023", oppg: 3,
     title: "Hvilket problem løser Floyd-Warshall?", source: SRC_23A,
     text: ["Hvilket problem løser Floyd-Warshall? Her er vi ikke ute etter bare navnet på problemet, men en svært kort beskrivelse av hva problemet er."],
-    note: "Svaralternativene er laget for kortet. Løsningsforslaget krever at vi nevner vektet og rettet, og at det gjelder alle par.",
     ownOptions: true,
     options: [
       { t: "Korteste veier fra alle noder til alle andre, i en vektet, rettet graf." },
@@ -125,10 +126,9 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e26a-3", lecture: 11, theme: 6, year: 2026, term: "august 2026", oppg: 3,
+    id: "e26a-3", origin: { kind: "original" }, lecture: 11, theme: 6, year: 2026, term: "3. august 2026", oppg: 3,
     title: "Når gir Floyd-Warshall riktig svar med negative kanter?", source: SRC_26A,
     text: ["Hva kreves for at Floyd-Warshall skal gi riktig svar, hvis noen av kantvektene er negative?"],
-    note: "Svaralternativene er laget for kortet.",
     ownOptions: true,
     options: [
       { t: "Grafen må ikke ha negative sykler." },
@@ -139,10 +139,12 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
   },
 
   {
-    id: "e24a-15", lecture: 11, theme: 5, year: 2024, term: "5. august 2024", oppg: 15,
+    id: "e24a-15", origin: { kind: "original" }, lecture: 11, theme: 5, year: 2024, term: "5. august 2024", oppg: 15,
     title: "Transitiv lukking som teller stier", source: SRC_24A,
-    text: ["I Transitive-Closure angir tij om det finnes en sti fra i til j. Anta nå at den rettede grafen er asyklisk. Hvordan kan du endre algoritmen slik at tij blir antall stier fra i til j? Du kan eventuelt beskrive løsningen som en endring av Floyd-Warshall."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "I Transitive-Closure angir t_ij om det finnes en sti fra i til j. Anta nå at den rettede grafen du får som input er asyklisk. Hvordan kan du endre algoritmen så t_ij blir antall stier fra i til j?",
+      "Du kan ev. beskrive løsningen din som en endring av Floyd-Warshall."
+    ],
     ownOptions: true,
     options: [
       { t: "Start med 1 for hver direkte kant og 0 ellers. I iterasjon k: t[i][j] = t[i][j] + t[i][k] · t[k][j]." },
@@ -152,7 +154,7 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
     ]
   },
   {
-    id: "e18d-5", lecture: 11, theme: 4, year: 2018, term: "10. desember 2018", oppg: 5,
+    id: "e18d-5", origin: { kind: "original" }, lecture: 11, theme: 4, year: 2018, term: "10. desember 2018", oppg: 5,
     title: "Hva π_ij betyr", source: SRC_18D,
     text: ["Anta at Π er en forgjengermatrise for alle-til-alle-varianten av korteste vei-problemet. Hva representerer π_ij, om du antar π_ij ≠ nil?"],
     ownOptions: true,
@@ -164,9 +166,11 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
     ]
   },
   {
-    id: "e18a-12", lecture: 11, theme: 5, year: 2018, term: "15. august 2018", oppg: 12,
+    id: "e18a-12", origin: { kind: "original" }, lecture: 11, theme: 5, year: 2018, term: "15. august 2018", oppg: 12,
     title: "Oppdatere transitiv lukning etter en ny kant", source: SRC_18A,
-    text: ["Anta at du har funnet den transitive lukningen G* = (V, E*) av grafen G = (V, E), i form av en boolsk matrise. Vis hvordan G* kan oppdateres effektivt dersom en kant {u, v} legges til i G. Hva blir kjøretiden?"],
+    text: [
+      "Anta at du har funnet den transitive lukningen (transitive closure) G* = (V, E*) av grafen G = (V, E), i form av en boolsk matrise. Vis hvordan G* kan oppdateres effektivt dersom en kant {u, v} legges til i G. Hva blir kjøretiden?"
+    ],
     ownOptions: true,
     options: [
       { t: "For alle s som kan nå u, og alle t som kan nås fra v, sett s → t i matrisen. Kjøretid O(V²)." },
@@ -180,8 +184,8 @@ const EXAM_CARDS_PART_LEC11_KILDE = [
 export const EXAM_CARDS_PART_LEC11 = EXAM_CARDS_PART_LEC11_KILDE.map(medTemaNummer11);
 
 // Øvingsoppgavene fra øving 11 med løsningsforslag. Kodeoppgavene 9 og 14, refleksjon (1) og korteste-vei-tre (13) er ikke med.
-const ov = (id, oppg, title, text, options, extra = {}) => ({
-  id, lecture: 11, theme: 7, practice: true, multi: false, ovNo: "11", oppg, year: 2026, term: "øving 11", support: false,
+const ov = (id: string, oppg: number, title: string, text: string[], options: { t: string }[], extra: object = {}) => ({
+  id, origin: { kind: "exercise" }, lecture: 11, theme: 7, practice: true, multi: false, ovNo: "11", oppg, year: 2026, term: "øving 11", support: false,
   title, source: SRC_O11, text, note: "Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.", options, ...extra
 });
 

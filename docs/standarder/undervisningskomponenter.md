@@ -3,7 +3,7 @@
 Felles standard for vanlig undervisningsinnhold i alle fag. Alle typene er godkjent. Gamle former finnes fortsatt i
 forelesningene. De erstattes når et tema flyttes til den felles komponenten, og den gamle koden slettes når ingen bruker den.
 
-Disse er bygget i `src/components/lesson/`, og er tatt i bruk i Algdat, forelesning 1, 2a, 2b, 10, 13 og 14:
+Disse er bygget i `src/components/lesson/`, og er tatt i bruk i Algdat, forelesning 1, 2a, 2b og 10 til 14:
 
 | Komponent | Bruk |
 |---|---|

@@ -1,8 +1,6 @@
-// @ts-nocheck
 // Forelesning 11: figurene i eksamensoppgavene, gjenskapt med samme tall og kanter som i oppgaven.
 // Tallene er lest av figurene i oppgavene (2016 des. figur 3, 2017 aug. figur 4, 2017 des. figur 1).
-import * as React from "react";
-import { MatrixSvg11, GraphSvg11 } from "./lec11-felles";
+import { MatrixSvg11, GraphSvg11, type Layout } from "./lec11-felles";
 
 const N = null;
 const INF = Infinity;
@@ -34,14 +32,14 @@ export function OppgFigD3Pi17() {
 }
 
 // 2017 des., figur 1: T(3), den rettede grafen med kantene 6→1, 6→2, 1→2, 5→4, 4→1, 4→2 og 4→3.
-const T3_POS = { 1: [260, 40], 6: [60, 90], 2: [460, 90], 5: [60, 220], 4: [260, 220], 3: [460, 220] };
+const T3_POS: Layout = { 1: [260, 40], 6: [60, 90], 2: [460, 90], 5: [60, 220], 4: [260, 220], 3: [460, 220] };
 const T3_EDGES = [[6, 1], [6, 2], [1, 2], [5, 4], [4, 1], [4, 2], [4, 3]];
 
 export function OppgFigT3() {
-  const arcs = T3_EDGES.map(([u, v]) => ({ from: u, to: v, color: "var(--fg)", bend: 0, dash: false, marker: "plain" }));
+  const arcs = T3_EDGES.map(([u, v]) => ({ from: u, to: v, color: "var(--fg)" }));
   return (
     <svg viewBox="0 0 520 260" style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label="Figur 1 fra 2017 des.: T(3)">
-      <GraphSvg11 id="t3" W={520} H={260} nodes={T3_POS} hideEdges arcs={arcs} roles={{}} />
+      <GraphSvg11 id="t3" W={520} H={260} nodes={T3_POS} arcs={arcs} />
     </svg>
   );
 }
