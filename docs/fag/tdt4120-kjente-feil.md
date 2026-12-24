@@ -1,39 +1,32 @@
 # Kjente feil i TDT4120
 
 Feil som er funnet, men ikke rettet. Fjern feilen herfra i samme PR som retter den. Målt 24. desember 2026.
-Kravet til vanlig tekst er 4,5:1 i begge temaer.
+Kravet til vanlig tekst er 4,5:1 i begge temaer. Standarden for farger i undervisningen står i
+[design-tokens.md](../standarder/design-tokens.md).
 
-## Usynlige tall i «Spenntre og minimalt spenntre» i mørkt tema
+## Svake farger i forelesningene i mørkt tema
 
-**Hva studenten ser.** I `/fag/tdt4120/forelesninger/f9/1` mangler tallene i setningen «Grafen: 5 noder og 7 kanter», i
-«Et spenntre: 4 kanter» og i beskrivelsen av input. Kontrasten er omtrent 1,1:1. Vektene i de samme bildetekstene har 2,4:1.
+Målt i alle temaene i startvisningen. Bare tekst med kontrast under 3 er tatt med, og bare de tydeligste stedene per forelesning.
 
-**Årsak.** Tallene får faste, mørke farger fra `src/subjects/tdt4120/lectures/forelesning-09/lec9-farger.tsx`, blant annet den
-nøytrale tekstfargen `#1c1917`. Fargene er laget for lyse brikker, men brukes også i løpende tekst på sidens egen bakgrunn.
+| Tema | Hva som er svakt | Laveste kontrast |
+|---|---|---|
+| `f1/2`, `f13/1` | Hvite tall i runde nummermerker | 1,4 |
+| `f1/4` | «While-tester» og «Flytt» i den gule boksen | 1,4 |
+| `f1/5` | Vekstklassene i tabellen, og `n₀` i figuren | 2,0 |
+| `f3/5`, `f3/8` | «Beste», «Gjennomsnittlig» og «Verste» i teksten | 2,4 |
+| `f5/1` til `f5/3` | Navnene på delene av et tre, og heap-eksemplene | 1,6 |
+| `f6/1`, `f6/2`, `f6/4`, `f6/5` | Lyse tall på hvite celler, og hvit tekst på oransje | 1,5 |
+| `f7/3` | Røde tall i figuren | 2,5 |
+| `f8/2`, `f8/3` | Nodenavn i teksten, «start» og `d=∞` i figuren | 2,4 |
+| `f13/2`, `f13/3` | Tall på pastell, og «NP» og «co-NP» i figuren | 1,3 |
+| `f14/2`, `f14/6` | Fortegn og bildetekster under figurene | 2,2 |
 
-**Forslag til retting.** Bruk farger som følger temaet når teksten står rett på siden. Behold de mørke fargene på lyse brikker.
-Kontroller resten av forelesning 9, siden fargene er felles.
+**Årsak.** Teksten har en fast farge for lys bakgrunn, eller hvit tekst på en farge som blir lys i mørkt tema.
 
-## For mørke symbolfarger i «Masterteoremet» i mørkt tema
+**Forslag til retting.** Bruk standarden for farger i undervisningen når forelesningen bygges om. Det lyse temaet skal være uendret.
 
-**Hva studenten ser.** I `/fag/tdt4120/forelesninger/f3/6` er symbolene i formlene, symboltabellen og navnene på de tre tilfellene
-vanskelige å lese. Kontrasten er mellom 2,3 og 3,5:1. Svakest er `k` og «Tilfelle 3».
+## Symbolfarger i forelesning 10
 
-**Årsak.** `MK` i `src/subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk-farger.tsx` har én fast farge per symbol, og
-fargen skrives rett inn i formelen. Den kan derfor ikke følge temaet.
-
-**Forslag til retting.** La symbolfargene følge temaet. Betydningen av hver farge og det lyse temaet skal være uendret.
-Bruk den samme løsningen begge steder.
-
-## For mørke symbolfarger i forelesning 11 i mørkt tema
-
-**Hva studenten ser.** I `/fag/tdt4120/forelesninger/f11/2` er `i`, `j`, `k` og `d` i teksten, formlene og tabellen vanskelige å
-lese. Kontrasten er 2,5:1 for `i`, 2,9:1 for `k`, 3,3:1 for `d` og 3,6:1 for `j`.
-
-**Årsak og forslag til retting.** Fargene kommer fra `src/subjects/tdt4120/lectures/forelesning-11/lec11-farger.tsx` og er laget for
-lys bakgrunn. Bruk den samme løsningen som for forelesning 3 og 9.
-
-## Feil fargenavn i «Masterteoremet»
-
-Eksempelet under standardformen sier «to kall (turkis)», men kallene er blå. Turkis er arbeidet utenfor kallene, `f(n)`.
-Teksten står i `src/subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk.tsx`. Rettes i en egen commit.
+Formlene i forelesning 10 bruker faste mellomtoner fra `src/subjects/tdt4120/lectures/forelesning-10/lec10-farger.tsx`. Kontrasten i
+mørkt tema er 2,8 til 4,5:1. I lyst tema er `d` (2,8:1), `w` (2,3:1) og `u` (3,7:1) også under kravet. Bruk `formulaColour` med
+`--c10-*`. Da endres også det lyse temaet litt, så fargene må godkjennes.

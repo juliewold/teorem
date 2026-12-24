@@ -53,7 +53,7 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.
 - **Matematikk.** Forelesningsmodulen bruker KaTeX. `\textcolor[rgb]{…}` er
-  gjort om til hex-farger i `shared/felles-komponenter.tsx`.
+  gjort om til hex-farger i `components/lesson/TeX.tsx`. Farger som skal følge temaet, lages med `formulaColour`.
 - **Overlapp med temasidene.** TDT4120 har også temasider i `src/subjects/tdt4120/lessons/`. Innholdet
   overlapper delvis. Det er ikke samordnet. Temasidene er skjult for studentene, se
   [pensumtekstene](tdt4120-pensumtekster.md).

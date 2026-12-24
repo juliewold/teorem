@@ -206,10 +206,9 @@ Det er ikke nok at variablene har forskjellige tokens. Man skal kunne skille dem
 - **Oransje og brun ligner på hverandre.** Brun brukes bare for en variabel som ikke er i samme simulering som oransje, eller for en variabel som er mørkere enn den oransje.
 - **Gull og gul ligner på hverandre.** Gul brukes som aktiv kodelinje og aktiv node. Aktiv kant er tekstfarge og tykk strek, ikke gul, slik at den ikke forveksles med π-kanter (gull).
 - **Kontrast mot bakgrunnen** skal være minst 4,5:1 for tekst, både i lys modus (hvit bakgrunn), mørk modus og i det mørke Mac-kodevinduet. Fargene i tabellen under er målt mot hvit og mørk bakgrunn.
-- **Matematikk (KaTeX) kan ikke bruke CSS-variabler**, og mellomtonene der har lav kontrast mot hvit (d 2,8:1, w 2,3:1, u 3,7:1). Det er et kjent avvik i forelesning 10. Fra forelesning 11 skal KaTeX-farger vurderes mot kontrastkravet før bruk.
+- **Matematikk (KaTeX)** får farge med `formulaColour`, som følger temaet (se [design-tokens.md](design-tokens.md)). Forelesning 10 bruker fortsatt faste mellomtoner med lav kontrast. Det er registrert i [kjente feil](../fag/tdt4120-kjente-feil.md).
 - **Fra forelesning 11** brukes tydelig forskjellige variabelfarger fra starten av. Blå og turkis brukes ikke samtidig i samme simulering.
 - **Den gule forklaringsboksen** har lys bakgrunn i begge moduser, så fargene der er mørke varianter av samme tokens (`EXPLANATION_COLORS` i `bibliotek/korteste-vei/farger.ts`).
-- **Matematikk (KaTeX)** kan ikke bruke CSS-variabler. Der brukes mellomtoner som er lesbare på både lys og mørk bakgrunn.
 - **Farger skal være konsekvente** i graf, pseudokode, variabelpanel, tabeller, datastrukturer, matematikk og forklaringer.
 - **Tilstander i grafen** er ikke variabelfarger. Hvit, grå og svart er nodestatus. Aktiv kant er tekstfarge og tykk strek. Forelderkanter (π) har π-fargen.
 
@@ -241,12 +240,11 @@ Ved lys bakgrunn (den gule boksen) brukes mørke varianter for kontrast, for eks
 **Matematik i fagteksten har transparent bakgrunn.** Ingen lyse eller mørke bokser rundt formler, tall eller variabler. Kontrasten
 løses med farge, ikke med bakgrunn. Ingen mellomtone i KaTeX kan nå 4,5:1 mot både hvit og mørk bakgrunn, så fargen må byttes med tema.
 
-**Tematilpassede KaTeX-farger, slik det er gjort i forelesning 11:**
+**Tematilpassede KaTeX-farger, slik det er gjort i forelesning 3 og 11:**
 
 1. Lag en fargefil (`lecN-farger.tsx`) med lys og mørk variant for hver variabel, og CSS-tokens (`--cN-*`) for de to modusene.
-2. Bruk en fast mellomtone i KaTeX for hver variabel, for eksempel `\color{#15803d}{d}`. Mellomtonene er definert i `MATHN` i fargefila.
-3. KaTeX skriver fargen som `style="color: rgb(…)"`. Legg en CSS-regel i `forelesninger.css` for hver farge, med attributtvelger og `!important`:
-   `.cN-math .katex [style*="rgb(21, 128, 61)"] { color: var(--cN-d) !important; }`. Gjør `.katex` transparent.
+2. Lag formelfargen med `formulaColour("--cN-d", "#15803d")`, og bruk navnet i `\color{…}{d}`. Hex-verdien er fargen i lys modus.
+3. Ikke legg CSS-regler i `forelesninger.css` for å oversette KaTeX-farger.
 4. Pakk fagteksten i `<span className="cN-math">`. Ingen `\colorbox`: KaTeX feiler på det i matematikkmodus i denne versjonen.
 5. Kontroller i begge moduser at formelen er lesbar, og at KaTeX-feil er null (`.katex-error`).
 
@@ -486,7 +484,7 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
   er mønsteret). Hver rolle har en lys variant (lys flate: gul boks, brikker, KaTeX) og en mørk variant (mørk flate: figur og matrise i
   mørk modus). Figur, matrise, variabelpanel, pseudokode, brikker, gul boks og KaTeX skal lese fra den listen, og ingen steder skal ha
   egne hex-verdier for en rolle.
-- **KaTeX får fargen som fast hex-verdi** fra samme liste. Ingen CSS-regler skal oversette KaTeX-farger ved å matche på `rgb(…)`-verdier.
+- **KaTeX får fargen fra samme liste** med `formulaColour`. Ingen CSS-regler skal oversette KaTeX-farger ved å matche på `rgb(…)`-verdier.
   En slik regel blir stående med gamle verdier når paletten endres, og det ga gul j i formler i forelesning 11.
 - **Ulike roller skal være tydelig forskjellige.** Sjekk minst i, j, k, d og π i både lys og mørk modus. Rød er forbeholdt negative
   tall, og den må ikke ligne på en annen rolle. Oransje ligner for mye på rød, og er ikke brukt for roller i forelesning 11.
