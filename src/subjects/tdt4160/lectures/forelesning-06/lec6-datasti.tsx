@@ -225,11 +225,12 @@ const ROLLE: Record<KompId, Rolle> = {
 const OP_TEKST: Record<InstruksjonsType, string> = { R: "R-type", lw: "lw", sw: "sw", beq: "beq" };
 
 // Tekstelement med standard størrelse og farge. Fargene er inline, så fl-root-regelen for SVG-tekst ikke overstyrer dem.
-function T({ x, y, children, size = 26, bold = false, anchor = "middle", farge = "var(--fg)", mono = false }: {
-  x: number; y: number; children: ReactNode; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; farge?: string; mono?: boolean;
+function T({ x, y, children, size = 26, bold = false, anchor = "middle", farge = "var(--fg)", mono = false, kant }: {
+  x: number; y: number; children: ReactNode; size?: number; bold?: boolean; anchor?: "start" | "middle" | "end"; farge?: string; mono?: boolean; kant?: string;
 }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} style={{ fill: farge, fontSize: size, fontWeight: bold ? 600 : 400, fontFamily: mono ? "ui-monospace, monospace" : undefined }}>
+    <text x={x} y={y} textAnchor={anchor} style={{ fill: farge, fontSize: size, fontWeight: bold ? 600 : 400, fontFamily: mono ? "ui-monospace, monospace" : undefined,
+      ...(kant ? { stroke: kant, strokeWidth: 6, strokeLinejoin: "round", paintOrder: "stroke" } : {}) }}>
       {children}
     </text>
   );
@@ -247,6 +248,8 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
   // Tekst inni en komponent. En aktiv komponent er pastell i begge moduser, og trenger mørk tekst. Ellers følger teksten temaet.
   const navn = (id: KompId) => (komp.has(id) ? PASTELL_TEKST : "var(--fg)");
   const verdi = (id: KompId, r: Rolle) => (komp.has(id) ? rolleStil(r).c : rolleFarge(r));
+  // Tekst som stikker utenfor en aktiv komponent, får en kant i komponentens bakgrunn, så den er lesbar også utenfor.
+  const kant = (id: KompId) => (komp.has(id) ? rolleStil(ROLLE[id]).bg : undefined);
   const vst = (id: VeiId) => {
     const l = VEI[id];
     if (!veier.has(id)) return { stroke: "var(--muted)", op: 0.45, sw: 2.6 };
@@ -265,8 +268,8 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
     const f = vst(id);
     return <path key={id} d={VEI[id].d} fill="none" stroke={f.stroke} strokeWidth={f.sw} strokeLinejoin="round" strokeLinecap="round" opacity={f.op} markerEnd={marker(id)} />;
   };
-  const vt = (x: number, y: number, t: string, farge = "var(--fg)", bold = false, size = 26, anchor: "start" | "middle" | "end" = "middle") => (
-    <T key={`${x}-${y}-${t}`} x={x} y={y} size={size} bold={bold} farge={farge} anchor={anchor}>{t}</T>
+  const vt = (x: number, y: number, t: string, farge = "var(--fg)", bold = false, size = 26, anchor: "start" | "middle" | "end" = "middle", kant?: string) => (
+    <T key={`${x}-${y}-${t}`} x={x} y={y} size={size} bold={bold} farge={farge} anchor={anchor} kant={kant}>{t}</T>
   );
 
   return (
@@ -327,7 +330,7 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
 
       {/* Minnedata, vist under minnet når den er i bruk */}
       {vis && vis.minneData !== undefined && (vis.tilstand === 0 || vis.tilstand === 3) && (
-        vt(283, 760, vis.tilstand === 0 ? `instr. ${vis.ir}` : `les ${vis.minneData}`, verdi("mem", "minne"), true, vis.tilstand === 0 ? 20 : 26)
+        vt(283, 760, vis.tilstand === 0 ? `instr. ${vis.ir}` : `les ${vis.minneData}`, verdi("mem", "minne"), true, vis.tilstand === 0 ? 20 : 26, "middle", kant("mem"))
       )}
 
       {/* Instruksjonsregisteret med feltene */}
@@ -418,8 +421,8 @@ export function FlersyklusDatasti({ vis }: { vis?: Vis }) {
         {vt(1305, 712, "ALU", navn("alu"), true, 28)}
         {vis && komp.has("alu") && vt(1305, 770, vis.aluRes, verdi("alu", "funct3"), true, 30)}
         {vis && komp.has("alu") && vt(1305, 600, `${vis.aluA} ${vis.aluB}`, "var(--muted)", false, 20)}
-        {vt(1348, 672, "Zero", navn("alu"), false, 20)}
-        {vt(1340, 738, "ALU result", navn("alu"), false, 20, "middle")}
+        {vt(1348, 672, "Zero", navn("alu"), false, 20, "middle", kant("alu"))}
+        {vt(1340, 738, "ALU result", navn("alu"), false, 20, "middle", kant("alu"))}
       </g>
       <g>
         <rect x={1462} y={700} width={110} height={78} rx={4} fill={kst("aluOut").fill} stroke={kst("aluOut").stroke} strokeWidth={kst("aluOut").sw} opacity={kst("aluOut").op} />
