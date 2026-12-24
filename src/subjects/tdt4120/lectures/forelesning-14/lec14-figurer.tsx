@@ -366,7 +366,7 @@ export const N14_VCHAM_STEPS: Steg14[] = [
   { eq: "Nabolisten for $w$: $wx$, $wz$, $wy$", txt: "Sykelen kan bare gå gjennom listen for $w$ hvis $w$ er valgt til dekket. Da må den besøke alle widgetene i listen." },
   { eq: "Velg $w$: sykelen går gjennom hele listen for $w$", txt: "Da dekkes $wx$, $wz$ og $wy$ av $w$. Kanten $xy$ er ikke dekket ennå." },
   { eq: "Velg $y$: sykelen går gjennom listen for $y$, som er $wy$ og $xy$", txt: "Nå er $xy$ dekket av $y$. Alle kantene er dekket av $\\{w, y\\}$, som er to noder." },
-  { eq: "Selektorene $1$ og $2$ gir nøyaktig $k$ valgte noder", txt: "Sykelen starter i selektor $1$ og slutter i selektor $2$. Selektorene sørger for at sykelen velger akkurat $k$ nodelister, og ikke flere." },
+  { eq: "Selektorene $1$ og $2$ gir nøyaktig $k$ valgte noder", txt: "Sykelen går fra selektor $1$ gjennom listen for $w$ til selektor $2$, og så gjennom listen for $y$ tilbake til selektor $1$. Hver selektor besøkes én gang, så sykelen velger akkurat $k$ nodelister." },
   { eq: "Ja ⇔ ja: $\\{w, y\\}$ er et nodedekke med $k = 2$ noder", txt: "Ja ⇒: et nodedekke med $k$ noder gir en hamiltonsykel. Ja ⇐: en hamiltonsykel velger $k$ nodelister, og de valgte nodene er et nodedekke.", final: true, eqRules: R14_VCHAM_OK, q: "Har [[A:$G$]] et nodedekke med [[n:$k = 2$]] noder?", cond: "Ja" }
 ];
 
@@ -392,7 +392,7 @@ export function N14WidgetFig({ step }: StepProps) {
 }
 
 // Eksempelet fra lysark 112–119: G har noder w, x, y, z og kanter wx, wz, wy, xy. Med k = 2 er {w, y} et nodedekke.
-// Figuren er et forenklet bilde av lysark 115–119: widgetene står i én kolonne, og selektorene 1 og 2 er endene av sykelen.
+// Figuren er et forenklet bilde av lysark 115–119: widgetene står i én kolonne. Sykelen går 1, listen for w, 2, listen for y, og tilbake til 1. Widgeten wy besøkes fra begge sidene.
 function N14VcHamFig({ step }: StepProps) {
   const P: Record<string, Point> = { w: [30, 40], x: [130, 40], z: [30, 180], y: [130, 180] };
   const KANTER = [["w", "x"], ["w", "z"], ["w", "y"], ["x", "y"]];
@@ -429,8 +429,10 @@ function N14VcHamFig({ step }: StepProps) {
         </g>
       ))}
       {sel && <line data-role="line" x1="286" y1="37" x2="240" y2="37" style={ferdig ? grønn : grå} />}
-      {sel && <line data-role="line" x1="286" y1="202" x2="240" y2="202" style={ferdig ? grønn : grå} />}
-      {sel && [{ t: "1", y: 37 }, { t: "2", y: 202 }].map(({ t, y }) => (
+      {sel && <line data-role="line" x1="240" y1="140" x2="287" y2="140" style={ferdig ? grønn : grå} />}
+      {sel && <line data-role="line" x1="287" y1="154" x2="240" y2="154" style={ferdig ? grønn : grå} />}
+      {sel && <path data-role="line" d="M240,202 H342 V37 H314" style={ferdig ? grønn : grå} />}
+      {sel && [{ t: "1", y: 37 }, { t: "2", y: 147 }].map(({ t, y }) => (
         <g key={"s" + t}>
           <circle cx="300" cy={y} r="14" style={{ fill: "var(--surface)", stroke: pageCol("m3"), strokeWidth: 2.5 }} />
           <text data-role="label" x="300" y={y + 5} textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 14, fontWeight: 600 }}>{t}</text>
@@ -779,8 +781,8 @@ export function N14ChainFig() {
         {arrow(257, 266, 229, 266, "lys. 124–128", 243, 240)}
         {arrow(306, 285, 306, 303, "F13", 332, 298)}
       </svg>
-      <figcaption className="small muted" style={{ textAlign: "center" }}>{rt("Pilene går fra det kjente problemet til det nye. F13 er forelesning 13.")}</figcaption>
-      <VizLegend items={[[K.npc, "NP-komplett"], [K.nph, "NP-hard, og ikke vist NP-komplett her (N4, N5)"]]} />
+      <figcaption className="small muted" style={{ textAlign: "center" }}>{rt("Pilene går fra det kjente problemet til det nye. F13 er forelesning 13. Ryggsekk og LONG-PATH er også NP-komplette når de stilles som ja/nei-spørsmål.")}</figcaption>
+      <VizLegend items={[[K.npc, "NP-komplett"], [K.nph, "pensum krever bare NP-hard (N4, N5)"]]} />
     </figure>
   );
 }

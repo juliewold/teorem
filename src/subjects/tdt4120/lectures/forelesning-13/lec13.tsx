@@ -215,7 +215,7 @@ function ReductionDirection() {
       </LectureFold>
 
       <h3>Eksempel: HAM-CYCLE til LONG-PATH</h3>
-      <p>{rt("LONG-PATH spør om det finnes en enkel sti fra $u$ til $v$ med minst $k$ kanter. Vi reduserer HAM-CYCLE til LONG-PATH ved å kopiere node 1 til en ny node $1'$ med samme naboer, og spør om det finnes en sti fra $1$ til $1'$ med $k = |V| - 1$ kanter.")}</p>
+      <p>{rt("LONG-PATH spør om det finnes en enkel sti fra $u$ til $v$ med minst $k$ kanter. Vi reduserer HAM-CYCLE til LONG-PATH ved å kopiere node 1 til en ny node $1'$ med samme naboer, og spør om det finnes en enkel sti fra $1$ til $1'$ med minst $k = |V|$ kanter, der $V$ er nodene i den opprinnelige grafen.")}</p>
       <LectureFold title="Fordypning: Reduksjonen fra HAM-CYCLE til LONG-PATH steg for steg">
         <N13HamSim />
       </LectureFold>
