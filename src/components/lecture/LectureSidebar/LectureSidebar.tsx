@@ -16,7 +16,7 @@ type Props = {
   activeThemeId: number | null;
 };
 
-// Body of the lecture sidebar: lecture switcher, theme list and progress. The back link and hide button are in LectureLayout.
+// Body of the lecture sidebar: lecture switcher, overview, progress and theme list. The back link and hide button are in LectureLayout.
 export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overviewHref, themes, activeThemeId }: Props) {
   const current = lectures.find(lecture => lecture.key === currentLectureKey);
   const done = themes.filter(theme => theme.progress?.completed).length;
@@ -28,13 +28,18 @@ export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overv
   return (
     <>
       <LectureMenu subjectCode={subjectCode} lectures={lectures} current={current} />
-      <a href={overviewHref} className={activeThemeId === null ? "lec-overview is-current" : "lec-overview"}
+      <a href={overviewHref} className={`lec-item lec-overview${activeThemeId === null ? " is-current" : ""}`}
         aria-current={activeThemeId === null ? "page" : undefined}>
         <BookOpen size={16} aria-hidden="true" />
         <span>Oversikt og læringsmål</span>
       </a>
-      <p className="lec-section-label" aria-hidden="true">Temaer</p>
-      {/* The theme list and the progress scroll together, so the progress stays reachable on short windows. */}
+      <div className="lec-progress">
+        <p className="lec-progress-row"><span aria-hidden="true">Temaer</span> <span>{done} av {total} lest</span></p>
+        <div className="lec-progress-bar" role="progressbar" aria-label="Lest i forelesningen"
+          aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
+          <span style={{ width: `${percent}%` }} />
+        </div>
+      </div>
       <div className="lec-scroll">
         <nav ref={navRef} aria-label="Temaer i forelesningen">
           <ol className="lec-list">
@@ -47,13 +52,6 @@ export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overv
             ))}
           </ol>
         </nav>
-        <div className="lec-progress">
-          <div className="lec-progress-bar" role="progressbar" aria-label="Lest i forelesningen"
-            aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
-            <span style={{ width: `${percent}%` }} />
-          </div>
-          <p className="lec-progress-text">{done} av {total} temaer lest</p>
-        </div>
       </div>
     </>
   );
@@ -67,7 +65,7 @@ function useRevealActiveTheme(navRef: RefObject<HTMLElement | null>, deps: unkno
     const panel = nav?.closest<HTMLElement>(".lec-sidebar");
     const scrollArea = nav?.closest<HTMLElement>(".lec-scroll");
     if (!nav || !panel || !scrollArea) return;
-    // On wide screens the theme list and progress scroll together. On phones the whole panel scrolls.
+    // On wide screens the theme list scrolls. On phones the whole panel scrolls.
     const container = getComputedStyle(scrollArea).overflowY === "visible" ? panel : scrollArea;
     // Only scrolls when the current theme is not fully visible. A theme that is already in view is left alone.
     const reveal = () => {

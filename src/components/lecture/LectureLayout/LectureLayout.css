@@ -1,5 +1,6 @@
-/* The lecture panel. On wide screens it is a full-height column flush to the left edge, from under the top bar down to the
-   bottom of the page, with its own surface and a thin divider. Phones stack it above the content. */
+/* The lecture panel. On wide screens it is a full-height column at the left end of the page frame, from under the top bar down
+   to the bottom of the page. The top bar is the same on every page, and the lecture follows it: same surface, same line, the
+   panel text starts under the logo and the content ends inside the right end of the bar. Phones stack the panel above the content. */
 
 /* Lecture pages use the full width and no bottom padding, so the panel runs down to the bottom of the page. */
 .page-container:has(.lec-layout) {
@@ -14,7 +15,21 @@
 /* The lecture view is a work surface: the large site footer is left out here and kept on every other page. */
 body:has(.lec-layout) .footer { display: none; }
 .fl-root .lec-layout {
-  --lec-sidebar-w: 268px;
+  --lec-sidebar-w: 280px;
+  /* The space outside the page frame on very wide screens. The percentage is the width of the page. */
+  --lec-outside: max(0px, calc((100% - var(--site-max-width)) / 2 - var(--site-gutter)));
+  /* The rows of the panel reach a little outside its text, so their icons line up with it. */
+  --lec-row-x: var(--space-10);
+  /* One column for every subject: headings, cards, code, tables and simulations share both edges, and running text keeps
+     the reading width from the left edge (see LectureContent.css). */
+  --lec-column-w: 60rem;
+  --lec-read-w: 46rem;
+  /* The same margin as the top bar, so the content can end where the bar ends. */
+  --lec-gutter: var(--site-gutter);
+  /* How wide a simulation may be (see LectureContent.css). Beside the panel this is the space the frame has left, less the
+     scrollbar, which 100vw includes. */
+  --lec-frame-w: min(100vw, calc(var(--site-max-width) + 2 * var(--site-gutter)));
+  --lec-wide-w: min(70rem, calc(var(--lec-frame-w) - 2 * var(--lec-gutter) - 20px));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   /* Without the site footer, a short page must still fill the window, so the panel column reaches the bottom. */
@@ -26,9 +41,9 @@ body:has(.lec-layout) .footer { display: none; }
 .fl-root .lec-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--space-16);
   min-width: 0;
-  padding: 16px 20px 24px;
+  padding: var(--space-16) min(var(--site-gutter), var(--space-24)) var(--space-24) var(--site-gutter);
   /* No scroll anchoring: the page or the theme list must not jump when content above it changes size. */
   overflow-anchor: none;
   overscroll-behavior: contain;
@@ -50,7 +65,7 @@ body:has(.lec-layout) .footer { display: none; }
   min-height: 36px;
   margin-bottom: 0;
   color: var(--app-accent);
-  font-size: 0.92rem;
+  font-size: var(--text-14);
 }
 
 .fl-root .lec-icon-btn {
@@ -59,6 +74,8 @@ body:has(.lec-layout) .footer { display: none; }
   flex-shrink: 0;
   width: 32px;
   height: 32px;
+  /* The icon, not its hover surface, ends where the text column ends. */
+  margin-right: calc(-1 * var(--space-6));
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -78,14 +95,14 @@ body:has(.lec-layout) .footer { display: none; }
   outline: 2px solid var(--app-accent);
   outline-offset: 2px;
 }
-/* The content column. The lecture footer ends the page, with some room below it. */
+/* The content column, in the middle of the space beside the panel. The lecture footer ends the page, with some room below it. */
 .fl-root .lec-main {
   min-width: 0;
   width: 100%;
-  max-width: 1120px;
+  max-width: calc(var(--lec-column-w) + 2 * var(--lec-gutter));
   box-sizing: border-box;
   margin-inline: auto;
-  padding: 32px clamp(20px, 3vw, 40px) 40px;
+  padding: 32px var(--lec-gutter) 40px;
 }
 .fl-root .lec-toolbar {
   display: flex;
@@ -111,17 +128,21 @@ body:has(.lec-layout) .footer { display: none; }
   cursor: pointer;
 }
 .fl-root .lec-toggle:hover { border-color: var(--app-accent); }
+.fl-root .lec-layout.is-sidebar-open > .lec-rail { background: var(--app-surface); }
 @media (min-width: 900px){.fl-root .lec-layout.is-sidebar-open {
+    --lec-wide-w: min(70rem, calc(var(--lec-frame-w) - var(--lec-sidebar-w) - 2 * var(--lec-gutter) - 20px));
     grid-template-columns: var(--lec-sidebar-w) minmax(0, 1fr);
+    padding-inline: var(--lec-outside);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail {
-    background: var(--surface);
-    border-right: 1px solid var(--line);
+    border-right: 1px solid var(--app-border);
+    /* The left line shows only when the frame does not reach the window edge. */
+    box-shadow: -1px 0 0 var(--app-border);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
     position: fixed;
     top: var(--lec-top);
-    left: 0;
+    left: var(--lec-outside);
     z-index: 10;
     width: var(--lec-sidebar-w);
     /* Set by LectureLayout: the space between the top bar and the end of the rail. Only the theme list gives up space
@@ -130,7 +151,7 @@ body:has(.lec-layout) .footer { display: none; }
     overflow: hidden;
     background: none;
   }
-/* Only the theme list and the progress scroll, together. Back link, lecture switcher and overview stay in place. */
+/* Only the theme list scrolls. Back link, lecture switcher, overview and progress stay in place. */
   .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar > .lec-scroll {
     flex: 0 1 auto;
     min-height: 0;
@@ -144,12 +165,10 @@ body:has(.lec-layout) .footer { display: none; }
       gap: 10px;
       padding-top: 12px;
     }
-.fl-root .lec-layout.is-sidebar-open .lec-menu-summary { padding-bottom: 8px; }
 }
 }
 @media (max-width: 899px){.fl-root .lec-layout.is-sidebar-open > .lec-rail {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
+    border-bottom: 1px solid var(--app-border);
   }
 .fl-root .lec-layout.is-sidebar-open > .lec-rail > .lec-sidebar {
     max-height: min(65vh, 580px);
@@ -157,5 +176,5 @@ body:has(.lec-layout) .footer { display: none; }
     overscroll-behavior: contain;
     padding-bottom: 16px;
   }
-.fl-root .lec-main { padding-top: 24px; padding-inline: 20px; }
+.fl-root .lec-main { padding-top: 24px; }
 }

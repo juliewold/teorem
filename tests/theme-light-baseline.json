@@ -10,7 +10,7 @@
   "src/components/lesson/LessonOutput/LessonOutput.css": "14b0ce641eae3c88e110392bd81a8729b89806ebc44ec4cad187e720bd1f2fef",
   "src/components/media/PdfSummaryModal/PdfSummaryModal.css": "883c6844b0fe6a11afd28c953a2b840eb34c661afd2d4853daf0824e6101205a",
   "src/components/notes/EditableNote/EditableNote.css": "cdad5007f1f4dc1e126049e789e21c7c7c30193c75495d9f160a6eee7f55d840",
-  "src/components/notes/FolderCard/FolderCard.css": "f2b337c695e55439f0ae2228fee3862fa631563c362cb57be254d009f14ea1c9",
+  "src/components/notes/FolderCard/FolderCard.css": "3dcadf0ea5db518c45cfea789af58f5d3a4f09816a111e700f24d0662ef2076f",
   "src/components/notes/FolderNoteCard/FolderNoteCard.css": "8b2d12df3325cdb7a87f6b7594d792a204f7f72aa98eca025d9caa72c769277d",
   "src/components/notes/NoteMenu/NoteMenu.css": "5f160648ede4d3643fbd9bd1ff68a02dc4434c6b82f437bbf827f2dea6eeff98",
   "src/components/progress/ResourceProgress/ResourceProgress.css": "ee78d2694a985771db96c9fbfb96989a8a152d377a75604ce4b329bad7eb8ee1",
@@ -49,7 +49,7 @@
   "src/pages/study/StudyPlanPage/StudyPlanPage.css": "765723e625c6f3f6a0e3a116cb39cfa5f0beeab0f71475ffb25630e002a35fda",
   "src/pages/subjects/SemesterPlanPage/SemesterPlanPage.css": "c4a7ea8ac6520bf09671c9e8a073070cf86aefcbeb20fc9aee109360a142a27c",
   "src/pages/subjects/SemesterStartPage/SemesterStartPage.css": "7928e9bfab4d9801017d62f308b65df01a4c9150d8d20d07c3d3460fd1b2aa0c",
-  "src/pages/subjects/SubjectPage/SubjectPage.css": "8f18e04ff5d082fa50eaf2db879352943915de50038f76d19213dac28dd90eea",
+  "src/pages/subjects/SubjectPage/SubjectPage.css": "e4fca2e6fe75e55cdd1f39d2bc7d8b0ee4cbec184cd3c80044d485877098094f",
   "src/pages/subjects/YearsPage/YearsPage.css": "690cb6881c7190f709f3e78f78305e072df470297cc0c2fda2cc8c0b00bb731c",
   "src/pages/videos/AllVideosPage/AllVideosPage.css": "63f7855c29916ab17db764f4791585cf2bd15cac6d863e0154072f892f572ada",
   "src/pages/videos/VideosPage/VideosPage.css": "86cf2ef75d86e3a5afb64a7766e026bb3a5df868c650b35597bb91733670cbf2"

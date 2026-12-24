@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 const LIMITS = {
-  hexColours: 791,
+  hexColours: 790,
   nonStandardBreakpoints: 95,
   importantRules: 44,
   textSizesOutsideScale: 78,
@@ -69,6 +69,16 @@ test("only src/styles defines the shared page frame", () => {
     .flatMap(match => match[1].split(",")).map(selector => selector.replace(/\/\*[\s\S]*?\*\//g, "").trim())
     .filter(selector => shared.test(selector)).map(selector => `${name}: ${selector}`));
   assert.deepEqual(redefined, [], "Page stylesheets load on every page. Scope the rule to a class of the page itself.");
+});
+
+test("the top bar has one layout on every page", () => {
+  // Hiding it on paper is fine. Another place, width or margin on some pages is not.
+  const variants = stylesheets.filter(name => !name.endsWith("/Navbar.css")).flatMap(name => [...css(name).matchAll(/([^{};]+)\{([^{}]*)\}/g)]
+    .filter(([, selector, rules]) => /\.(app-topbar|topbar-nav)(?!-height)/.test(selector) && !/^\s*display:\s*none[^;]*;?\s*$/.test(rules))
+    .map(([, selector]) => `${name}: ${selector.trim()}`));
+  assert.deepEqual(variants, [], "Fit the page to the top bar (--site-max-width, --site-gutter), not the top bar to the page.");
+  const frames = stylesheets.filter(name => name !== "src/styles/layout.css" && /--site-(max-width|gutter)\s*:/.test(css(name)));
+  assert.deepEqual(frames, [], "Only src/styles/layout.css sets the width and margin of the page frame.");
 });
 
 test("cards get their frame from src/styles/card.css", () => {

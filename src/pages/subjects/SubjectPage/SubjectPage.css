@@ -300,9 +300,6 @@
   }
 }
 
-/* Reserve the scrollbar on both subject tabs, including the shorter tab. */
-html:has(.subject-page-tabs) { scrollbar-gutter: stable; }
-
 .subject-page-tabs .subject-description { margin-block: var(--space-8) 0; }
 .subject-page-tabs .subject-save { margin-top: var(--space-12); }
 

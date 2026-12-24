@@ -20,6 +20,8 @@ process.env.VITE_SUPABASE_ANON_KEY ||= "placeholder";
 
 const server = await createServer({
   root,
+  // Its own cache: the shared one belongs to the dev server, and replacing it stops a running dev server from loading packages.
+  cacheDir: "node_modules/.vite-outlines",
   logLevel: "error",
   appType: "custom",
   server: { middlewareMode: true, hmr: false },

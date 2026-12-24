@@ -49,7 +49,6 @@
 .fl-root .small { font-size: 0.9rem; }
 /* Bredden følger innholdsområdet i Teorem (som endrer seg når sidepanelet er åpent), ikke vinduet. */
 .fl-root .wrap { width: 100%; max-width: 100%; margin: 0 auto; }
-.fl-root .text-col { max-width: 920px; }
 .fl-root .c-blue { color: var(--blue); font-weight: var(--weight-semibold); }
 .fl-root .c-purple { color: var(--purple); font-weight: var(--weight-semibold); }
 .fl-root .c-teal { color: var(--teal); font-weight: var(--weight-semibold); }

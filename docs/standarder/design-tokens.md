@@ -104,8 +104,13 @@ komponenter legges inn i `theme.css`.
 - `src/styles/layout.css` eier `.page-container`, `.page-label`, `.page-description` og `.back-link`. Alle sidestilark er
   globale, så en side avgrenser egne regler med sin egen klasse.
 - Siden er en `<main className="page-container">`. Rammen gir marg og luft over og under. Siden setter ikke dette selv.
-- Tre bredder: oversikter bruker full bredde (1280 px), arbeidssider i én spalte `--page-width-reading` (880 px), og
-  løpende tekst `--page-width-text` (760 px). Undervisningen har egen lesebredde.
+- Sidemargen (`--site-gutter`) er 40 px på desktop, 24 px fra 1100 px og ned, og 16 px på mobil. Navbar, footer og sider deler den.
+- Tre bredder: oversikter bruker full bredde (`--site-max-width`, 1440 px), arbeidssider i én spalte
+  `--page-width-reading` (880 px), og løpende tekst `--page-width-text` (760 px).
+- Fagkort (`.subject-card-grid`) ligger i høyst fire kolonner, også når rammen er bredere.
+- Undervisningen har én layout for alle fag, i `LectureLayout.css`: sidemeny på 280 px, kolonne på 60rem og brødtekst på
+  46rem. En simulering som står alene i temaet, kan bli opptil 70rem. Fagene overstyrer ikke dette.
+- Navbaren er lik på alle sider. En side tilpasser seg navbarens ramme (`--site-max-width`, `--site-gutter`), aldri omvendt.
 
 ## Hjørner, skygger og lag
 
