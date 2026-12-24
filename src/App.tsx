@@ -73,12 +73,8 @@ import { AdminBooksPage } from "./pages/admin/AdminBooksPage/AdminBooksPage";
 import { ConceptPage } from "./pages/concepts/ConceptPage/ConceptPage";
 import { TopicPage } from "./pages/subjects/TopicPage/TopicPage";
 import { SubtopicPage } from "./pages/subjects/SubtopicPage/SubtopicPage";
+import { LazyForelesningerPage } from "./pages/subjects/ForelesningerPage/LazyForelesningerPage";
 import { AdminConceptsPage } from "./pages/admin/AdminConceptsPage/AdminConceptsPage";
-
-// The lecture material is large, so its code is loaded only when a lecture page is opened.
-const ForelesningerPage = lazy(() =>
-  import("./pages/subjects/ForelesningerPage/ForelesningerPage").then(module => ({ default: module.ForelesningerPage }))
-);
 
 // Eksamenssidene bruker eksamensbanken, som bygges av innholdet i alle forelesningene. Koden lastes
 // derfor først når en eksamensside åpnes, slik at forsiden og fagsidene ikke laster alt på forhånd.
@@ -212,7 +208,7 @@ function App() {
           element={
             <ProtectedRoute>
               <Suspense fallback={<LoadingPlaceholder label="Laster forelesninger…" />}>
-                <ForelesningerPage />
+                <LazyForelesningerPage />
               </Suspense>
             </ProtectedRoute>
           }
