@@ -1,14 +1,17 @@
 /* The page frame. This file is the only place that defines .site-container, .page-container, .page-label, .page-description
    and .back-link. It loads before the page stylesheets, so a page can still set its own max-width from the tokens below. */
 :root {
-  --site-max-width: 1280px;
-  --site-gutter: 24px;
+  --site-max-width: 1440px;
+  /* The space between the page and the screen edge: 40px on desktop, 24px on smaller screens and 16px on phones. */
+  --site-gutter: 40px;
   /* Overview pages use the full width. Work pages with one column use the reading width, and running text the text width. */
   --page-width-reading: 880px;
   --page-width-text: 760px;
   --page-space-top: var(--space-32);
   --page-space-bottom: var(--space-48);
 }
+/* Every page keeps room for the scrollbar, so the top bar stays in place between short and long pages. */
+html { scrollbar-gutter: stable; }
 .site-container,
 .page-container {
   width: min(var(--site-max-width), calc(100% - 2 * var(--site-gutter)));
@@ -20,10 +23,10 @@
 .page-container {
   padding-block: var(--page-space-top) var(--page-space-bottom);
 }
-@media (max-width: 1100px){:root { --site-gutter: 16px; }
+@media (max-width: 1100px){:root { --site-gutter: 24px; }
 }
 @media (max-width: 700px){:root {
-    --site-gutter: 12px;
+    --site-gutter: 16px;
     --page-space-top: var(--space-16);
     --page-space-bottom: var(--space-32);
   }
@@ -31,7 +34,7 @@
 /* Workspaces take their outer gutters once. Their grid gap separates columns,
    and inner reading widths can still be narrower than the workspace. */
 .site-workspace {
-  column-gap: var(--site-gutter);
+  column-gap: var(--space-24);
 }
 .site-workspace-content > :is(.site-container,.page-container){
   width: 100%;

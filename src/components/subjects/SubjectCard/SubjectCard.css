@@ -204,10 +204,10 @@
 .subject-card.subject-card-muted h3 { color: var(--app-muted); }
 a.subject-card.subject-card-muted:hover { border-color: var(--app-control-border); background: var(--app-surface-hover); }
 
-/* A grid of compact cards: icon and code on one row, then the full title. */
+/* A grid of compact cards: icon and code on one row, then the full title. At most four columns, however wide the page is. */
 .subject-card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(max(min(100%, 16rem), calc((100% - 3 * var(--space-16)) / 4)), 1fr));
   gap: var(--space-16);
 }
 .subject-card-grid .subject-card { min-height: 0; }
