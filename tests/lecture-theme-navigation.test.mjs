@@ -123,7 +123,7 @@ test("forelesning 10: exam cards for Bellman-Ford point to the Bellman-Ford them
   const titleOf = id => themes.find(t => t.id === id)?.title;
   const cardsSource = await readSource("../exams/lec10-kort.tsx");
   const cards = {};
-  for (const match of cardsSource.matchAll(/id: "([^"]+)", lecture: 10, theme: (\d+)/g)) {
+  for (const match of cardsSource.matchAll(/id: "([^"]+)", (?:origin: \{[^}]*\}, )?lecture: 10, theme: (\d+)/g)) {
     cards[match[1]] = Number(match[2]);
   }
   for (const id of ["e22d-10", "e17d-1e", "e25d-16"]) {

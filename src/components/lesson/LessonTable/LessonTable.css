@@ -18,7 +18,8 @@
 .teaching-table :is(th, td):last-child { padding-right: 0; }
 .teaching-table thead th { color: var(--app-muted); font-size: 0.85rem; font-weight: var(--weight-semibold); }
 .teaching-table tbody th { font-weight: var(--weight-semibold); }
-.teaching-table :is(.katex, code) { white-space: nowrap; }
+.teaching-table .katex { white-space: nowrap; }
+.teaching-table code { white-space: pre; }
 .teaching-table .is-text { min-width: 15em; }
 .teaching-table .is-active > * { background: var(--app-accent-soft); }
 .teaching-table.is-dense :is(th, td):not(:last-child) { padding-right: 14px; }

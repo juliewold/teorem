@@ -14,18 +14,6 @@ import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/Reserve
 
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
-
-// Kort algoritmeintroduksjon før simuleringen: problem, input og resultat (én eller to linjer hver).
-export function SimIntro10({ problem, input, resultat }) {
-  return (
-    <div className="rule" style={{ fontSize: 15 }}>
-      <div><b>Problem:</b> {markedText(problem)}</div>
-      {input && <div><b>Input:</b> {markedText(input)}</div>}
-      {resultat && <div><b>Resultat:</b> {markedText(resultat)}</div>}
-    </div>
-  );
-}
-
 // Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Farger fra EXPLANATION_COLORS for kontrast.
 // final: siste steg. Overskriften starter med «Ferdig!» i grønt (avsnitt 31).
 function YellowBox10({ eq, txt, minH = 96, extra = null, final = false }) {

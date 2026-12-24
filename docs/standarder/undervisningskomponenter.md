@@ -10,11 +10,12 @@ Disse er bygget i `src/components/lesson/`, og er tatt i bruk i Insertion-Sort (
 | `Reminder`, `CommonMistake` (`LessonNote`) | Husk og Vanlig feil. `several` når punktene er flere. |
 | `LessonTable` | Alle tabeller. `rowNames` når første kolonne er navn, `activeRow` når tabellen følger en simulering. |
 | `LessonFormula`, `LessonFormulas` | Én formel, eller flere ved siden av hverandre. LaTeX uten dollartegn, og `caption` for når den gjelder. |
+| `LessonDefinitions` | Formelle definisjoner i én ramme. Hver har `term` og `text`. |
 | `LessonCalculation` | Stegvis utregning. Hver linje har `result` og `reason`. |
 | `ExamTask`, `ExamTaskText`, `ExamTaskSolution` | Rammen, teksten med opphav, og løsningen. |
 | `LectureFold` (`components/lecture/LectureContent`) | Fordypning og annen folding. |
 
-Tekst i komponentene kan ha `$LaTeX$`. Definisjon, setning, Prøv selv og kunnskapsmerker bygges sammen med det første temaet som
+Tekst i komponentene kan ha `$LaTeX$`. Setning, Prøv selv og kunnskapsmerker bygges sammen med det første temaet som
 trenger dem. `tests/teaching-components.test.mjs` sjekker at flyttede temaer ikke bruker gamle bokser, tabeller eller folder.
 
 Denne siden gjelder foran fagenes egne standarder når det handler om navn, form og utseende. Fagstandardene bestemmer innhold,
@@ -175,7 +176,8 @@ Studenten skal alltid se om vi viser noe, om de skal øve, eller om de prøver s
 |---|---|
 | Original eksamensoppgave | Oppgaveteksten er gjengitt uten endringer i innhold, tall eller spørsmål |
 | Bearbeidet eksamensoppgave | Oppgaven bygger på en eksamen, men tekst, tall eller spørsmål er endret |
-| Laget av Teorem | Oppgaven kommer ikke fra en eksamen |
+| Øvingsoppgave, ikke eksamen | Oppgaven kommer fra en øving i emnet |
+| Laget av Teorem | Oppgaven kommer ikke fra en eksamen eller en øving |
 
 - Merkingen står i dempet tekst under oppgaveteksten, og sier kort hva som er endret når det ikke er opplagt.
 - En oppgave som er laget av Teorem, får aldri eksamensdato eller oppgavenummer som kilde.

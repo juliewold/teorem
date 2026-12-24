@@ -3,6 +3,7 @@
 // Fargene er faste i hele forelesningen: f(n) blå, g(n) lilla, konstanten c oransje, n₀ gul,
 // en ulikhet som holder grønn, en ulikhet som bryter rød.
 import * as React from "react";
+import { LessonDefinitions } from "../../../../components/lesson/LessonDefinition/LessonDefinition";
 import { rt } from "../shared/felles-komponenter";
 
 export const ASYM_COL = {
@@ -139,34 +140,22 @@ export function MengdeFigur() {
   );
 }
 
-// ---------- Formelle definisjoner (CLRS 3.2), med samme farger som figurene ----------
-export function DefinisjonerTabell() {
-  const rows = [
-    { sym: "O(g)", def: "$f(n) \\in O(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le f(n) \\le c\\,g(n)$ for alle $n \\ge n_0$.", say: "øvre grense, opp til en konstant" },
-    { sym: "\\Omega(g)", def: "$f(n) \\in \\Omega(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le c\\,g(n) \\le f(n)$ for alle $n \\ge n_0$.", say: "nedre grense, opp til en konstant" },
-    { sym: "\\Theta(g)", def: "$f(n) \\in \\Theta(g(n))$ hvis det finnes $c_1, c_2 > 0$ og $n_0$ slik at $c_1 g(n) \\le f(n) \\le c_2 g(n)$ for alle $n \\ge n_0$.", say: "både øvre og nedre grense" },
-    { sym: "o(g)", def: "$f(n) \\in o(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le f(n) < c\\,g(n)$ for alle $n \\ge n_0$.", say: "øvre grense som ikke er stram" },
-    { sym: "\\omega(g)", def: "$f(n) \\in \\omega(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le c\\,g(n) < f(n)$ for alle $n \\ge n_0$.", say: "nedre grense som ikke er stram" }
-  ];
+// ---------- Formelle definisjoner (CLRS 3.2) ----------
+const DEFINITIONS = [
+  { term: "$O(g)$", text: "$f(n) \\in O(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le f(n) \\le c\\,g(n)$ for alle $n \\ge n_0$.", means: "øvre grense, opp til en konstant" },
+  { term: "$\\Omega(g)$", text: "$f(n) \\in \\Omega(g(n))$ hvis det finnes $c > 0$ og $n_0$ slik at $0 \\le c\\,g(n) \\le f(n)$ for alle $n \\ge n_0$.", means: "nedre grense, opp til en konstant" },
+  { term: "$\\Theta(g)$", text: "$f(n) \\in \\Theta(g(n))$ hvis det finnes $c_1, c_2 > 0$ og $n_0$ slik at $c_1 g(n) \\le f(n) \\le c_2 g(n)$ for alle $n \\ge n_0$.", means: "både øvre og nedre grense" },
+  { term: "$o(g)$", text: "$f(n) \\in o(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le f(n) < c\\,g(n)$ for alle $n \\ge n_0$.", means: "øvre grense som ikke er stram" },
+  { term: "$\\omega(g)$", text: "$f(n) \\in \\omega(g(n))$ hvis det for alle $c > 0$ finnes $n_0$ slik at $0 \\le c\\,g(n) < f(n)$ for alle $n \\ge n_0$.", means: "nedre grense som ikke er stram" },
+];
+
+export function AsymptoticDefinitions() {
   return (
-    <div>
-      <p className="small muted" style={{ margin: "0 0 6px" }}>{rt("Likhetstegnet i $f(n) = O(g(n))$ betyr «er med i mengden». Slik skriver CLRS også.")}</p>
-      <table className="tab">
-        <thead><tr><th>Notasjon</th><th>Definisjon</th><th>Hva betyr det?</th></tr></thead>
-        <tbody>
-          {rows.map((r, k) => (
-            <tr key={k}>
-              <td style={{ fontWeight: 600, whiteSpace: "nowrap" }}>{rt("$" + r.sym + "$")}</td>
-              <td>{rt(r.def)}</td>
-              <td>{r.say}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="small" style={{ margin: "8px 0 0" }}>
-        Farger som i figurene: <span style={{ color: ASYM_COL.f, fontWeight: 600 }}>f(n)</span>, <span style={{ color: ASYM_COL.g, fontWeight: 600 }}>g(n)</span>,
-        <span style={{ color: ASYM_COL.c, fontWeight: 600 }}> c</span>, <span style={{ color: ASYM_COL.n0, fontWeight: 600 }}>n₀</span>.
-      </p>
-    </div>
+    <>
+      <LessonDefinitions definitions={DEFINITIONS} />
+      <p>{rt("Likhetstegnet i $f(n) = O(g(n))$ betyr «er med i mengden». Slik skriver CLRS også.")}</p>
+      <h4>Hva betyr det?</h4>
+      <ul className="plain">{DEFINITIONS.map(({ term, means }) => <li key={term}>{rt(term)}: {means}</li>)}</ul>
+    </>
   );
 }
