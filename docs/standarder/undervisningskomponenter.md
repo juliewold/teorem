@@ -68,3 +68,47 @@ Er du i tvil, bruk løpende tekst. En ramme rundt hvert nytt ord gjør det vansk
 - En lang formel deles først ved naturlige brudd, som mellom to formler eller ved et likhetstegn. En formel som ikke kan deles, ruller sidelengs på sin egen linje. Skriften gjøres ikke mindre.
 - Matematikk, symbolfarger og dempet tekst har minst 4,5:1 i kontrast i begge temaer. Fargene må følge temaet. En fast farge i formelen gjør ikke det.
 - Kontroller den lengste formelen på 375 px bredde, og fargene i lyst og mørkt tema.
+
+## Tabeller
+
+Godkjent 24. desember 2026. Bygger på tabellen i ITGK. Alle fag skal bruke én felles tabellkomponent. Den skal støtte de ulike
+behovene med innstillinger, ikke med egne tabeller for hvert fag.
+
+### Utseende
+
+- Tynne linjer mellom radene og god luft. Ingen ytre ramme, loddrette linjer eller fylt overskriftsrad.
+- Overskriftene er korte og står i dempet skrift.
+- Tabellen er ikke bredere enn innholdet trenger. Med sju eller flere kolonner er det mindre luft mellom kolonnene.
+- Første kolonne er halvfet bare når den navngir raden, som «Dijkstra» eller «AND».
+- Farge brukes bare når den har en funksjon, for eksempel for å vise aktiv rad i en simulering eller knytte et symbol til en figur.
+
+### Ulike behov, samme tabell
+
+| Behov | Eksempel | Det som skiller |
+|---|---|---|
+| Sammenligning | Algoritmer og kjøretid | Første kolonne navngir raden |
+| Oppslag | Symboler og betydning | To eller tre kolonner |
+| Steg for steg | Sporing av kode | Radene leses i rekkefølge, og aktiv rad kan markeres |
+| Verdier | Sannhetstabell, sidetabell | Korte tall i mange kolonner |
+
+### Når tabellen er for bred
+
+- Teksten brytes først, men bare mellom ord. Ord deles ikke, og skriften gjøres ikke mindre.
+- En figur eller tekst ved siden av tabellen flyttes under før tabellen må rulle.
+- Må tabellen fortsatt rulle, ruller den inne i sitt eget felt. Siden blir aldri bredere enn skjermen.
+- Rullingen skal være tydelig: Høyre kant toner ut til man har kommet til slutten, og under tabellen står «Rull sidelengs for å se
+  hele tabellen». Teksten vises bare når det trengs. Feltet kan også rulles med tastaturet.
+- Første kolonne låses bare når den gjør raden lettere å lese: Den navngir raden, tabellen må rulle, og kolonnen tar høyst 40 % av
+  bredden. Stegnumre og verdier låses ikke.
+
+### Matematikk, symboler og kode
+
+- En kort formel eller kodebit deles aldri over to linjer. `O((V + E) lg V)` skal stå samlet.
+- Betingelser og vanlig tekst skrives utenfor formelen, slik at linjen kan brytes mellom delene. «ε > 0» er én del, og
+  «og regulariteten holder» er vanlig tekst.
+- Innrykk og mellomrom i kode beholdes.
+
+### Kontroll
+
+Kontroller nye og endrede tabeller i begge temaer på mobil (375 px), iPad (768 px) og PC (1280 px). Forslaget er prøvd på tabeller
+med 7–9 kolonner fra Algdat og Datamaskiner i disse breddene.

@@ -25,6 +25,14 @@ fargen skrives rett inn i formelen. Den kan derfor ikke følge temaet.
 **Forslag til retting.** La symbolfargene følge temaet. Betydningen av hver farge og det lyse temaet skal være uendret.
 Bruk den samme løsningen begge steder.
 
+## For mørke symbolfarger i forelesning 11 i mørkt tema
+
+**Hva studenten ser.** I `/fag/tdt4120/forelesninger/f11/2` er `i`, `j`, `k` og `d` i teksten, formlene og tabellen vanskelige å
+lese. Kontrasten er 2,5:1 for `i`, 2,9:1 for `k`, 3,3:1 for `d` og 3,6:1 for `j`.
+
+**Årsak og forslag til retting.** Fargene kommer fra `src/subjects/tdt4120/lectures/forelesning-11/lec11-farger.tsx` og er laget for
+lys bakgrunn. Bruk den samme løsningen som for forelesning 3 og 9.
+
 ## Feil fargenavn i «Masterteoremet»
 
 Eksempelet under standardformen sier «to kall (turkis)», men kallene er blå. Turkis er arbeidet utenfor kallene, `f(n)`.
