@@ -736,7 +736,7 @@ export const LECTURE3 = {
                   <div style={{ border: "3px solid " + MK.a, borderRadius: 8, padding: "4px 10px", fontWeight: 600, color: MK.a }}>n/2</div>
                   <div style={{ border: "3px solid " + MK.a, borderRadius: 8, padding: "4px 10px", fontWeight: 600, color: MK.a }}>n/2</div>
                 </div>
-                <div className="small">{rt("Eksempel $T(n) = " + Ta("2") + "\\,T(n/" + Tb("2") + ") + " + Tf("n") + "$: to kall (turkis) med halv størrelse, og $" + Tf("f(n)") + "$ utenfor kallene.")}</div>
+                <div className="small">{rt("Eksempel $T(n) = " + Ta("2") + "\\,T(n/" + Tb("2") + ") + " + Tf("n") + "$: to kall (blå) med halv størrelse, og $" + Tf("f(n)") + "$ utenfor kallene.")}</div>
               </div>
             </div>
 
