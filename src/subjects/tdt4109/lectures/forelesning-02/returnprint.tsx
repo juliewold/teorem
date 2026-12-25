@@ -24,7 +24,7 @@ export function TemaReturnPrint() {
           ["Avslutter funksjonen?", "ja, med en gang", "nei"],
         ]}
       />
-      <Husk>Står det «returner» i oppgaven, skal du bruke <code>return</code>. En funksjon som bare skriver ut svaret, gir <code>None</code>.</Husk>
+      <Husk>Skal funksjonen gi en verdi tilbake til koden som kaller, bruker du <code>return</code>. En funksjon som bare skriver ut svaret, gir <code>None</code>.</Husk>
 
       <h3>Den som kaller, bestemmer hva som skal vises</h3>
       <KodeMedUtskrift kode={PROGRAM.svarBorte} />
@@ -44,8 +44,8 @@ export function TemaReturnPrint() {
         <p>Hvor mange linjer skrives ut, og i hvilken rekkefølge?</p>
         <Kode kode={PROGRAM.prov7} />
       </ProvSelv>
-      <LectureFold title="Forklar funksjonen med en dokstreng" tag="Kan slå opp" ownTag>
-        <p>En tekst med tre anførselstegn på første linje i en funksjon kalles en <b>dokstreng</b>. Den forklarer hva funksjonen gjør, og endrer ikke hvordan den kjører. I eksamensoppgaver står ofte kravene til funksjonen der.</p>
+      <LectureFold title="Forklar funksjonen med en dokstreng" tag="Grunnforståelse" ownTag>
+        <p>En tekst med tre anførselstegn på første linje i en funksjon kalles en <b>dokstreng</b>. Den forklarer hva funksjonen gjør, og endrer ikke hvordan den kjører.</p>
       </LectureFold>
     </div>
   );

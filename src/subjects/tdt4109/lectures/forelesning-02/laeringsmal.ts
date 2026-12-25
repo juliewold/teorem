@@ -9,7 +9,7 @@ export const LAERINGSMAL_F2: Laeringsmal[] = [
   { kode: "2.2", tekst: "Dele et program i innlesing, utregning og utskrift.", temaer: [2], kilder: ["Øving 1", "ØF1"], kunnskap: "maa" },
   { kode: "2.3", tekst: "Sette variabler og uttrykk inn i tekst med f-strenger.", temaer: [3], kilder: ["I-11", "ØF2", "Øving 1"], kunnskap: "maa" },
   { kode: "2.4", tekst: "Vise tall med et bestemt antall desimaler, og forklare hvorfor verdien ikke endres.", temaer: [4], kilder: ["I-11", "ØF2", "Øving 1"], kunnskap: "maa" },
-  { kode: "2.4", tekst: "Forstå formatkoder for bredde, justering, prosent og tusenskille.", temaer: [4], kilder: ["I-11", "ØF2"], kunnskap: "slaa", merknad: "Kodene kan slås opp på eksamen." },
+  { kode: "2.4", tekst: "Forstå formatkoder for bredde, justering, prosent og tusenskille.", temaer: [4], kilder: ["I-11", "ØF2"], kunnskap: "slaa" },
   { kode: "2.5", tekst: "Kalle ferdige funksjoner med riktige argumenter, og bruke returverdien videre.", temaer: [5], kilder: ["H-4", "ØF1"], kunnskap: "maa" },
   { kode: "2.5", tekst: "Importere en modul og bruke funksjoner og verdier fra den.", temaer: [5], kilder: ["H-4", "ØF2"], kunnskap: "maa" },
   { kode: "2.6", tekst: "Lage egne funksjoner med parametre og return.", temaer: [6], kilder: ["H-4", "H-5"], kunnskap: "maa" },
