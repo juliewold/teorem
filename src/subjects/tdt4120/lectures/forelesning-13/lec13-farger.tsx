@@ -2,7 +2,6 @@
 // Hver rolle har ÉN farge (c). Den brukes i figur, variabelpanel, pseudokode, gul boks og tekst.
 // Brikker (verdier og indekser) er lyse i begge moduser, med rollens tekst og kant. SVG-tekst bruker --c13-*,
 // som er lysere i mørk modus. Grønn betyr ja, sann og ferdig. Rød betyr nei, falsk og feil.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { rt } from "../shared/felles-komponenter";
 
@@ -114,25 +113,9 @@ export function JaNei13({ q, ans }: { q: string; ans: string }) {
   const col = ja ? ROLLE13.ok.c : ROLLE13.bad.c;
   const bg = ja ? ROLLE13.ok.bg : ROLLE13.bad.bg;
   return (
-    <div role="status" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", padding: "6px 10px", borderRadius: 10, border: "2px solid " + col, background: bg, marginBottom: 6, boxSizing: "border-box" }}>
+    <div role="status" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, flexWrap: "wrap", padding: "6px 10px", borderRadius: 10, border: "2px solid " + col, background: bg, marginTop: 8, boxSizing: "border-box" }}>
       <span style={{ fontWeight: 600, fontSize: 15, color: "#1c1917" }}>{rich13(q)}</span>
       <span style={{ padding: "3px 14px", borderRadius: 999, background: col, color: "#fff", fontWeight: 600, fontSize: 15, whiteSpace: "nowrap" }}>{ja ? "Ja, sant" : "Nei, falsk"}</span>
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen: eq er én linje med beregning eller sammenligning, txt er én linje med hva som skjer.
-// final: siste steg. «Ferdig!» står først, i grønt.
-export function YellowBox13({ eq, txt, final = false, minH = 110 }: { eq?: string; txt?: string; final?: boolean; minH?: number }) {
-  return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box" }}>
-      {eq && (
-        <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>
-          {final && <span style={{ color: ROLLE13.ok.c, fontWeight: 600, marginRight: 8 }}>✓ Ferdig!</span>}
-          {rich13(final ? eq.replace(/^Ferdig!\s*/, "") : eq)}
-        </div>
-      )}
-      {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{rich13(txt)}</div>}
     </div>
   );
 }

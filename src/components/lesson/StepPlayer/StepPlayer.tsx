@@ -19,21 +19,34 @@ type Props<S extends object> = {
   belowFigure?: Slot<S>;
   code?: Slot<S>;
   variables?: Slot<S>;
+  /** A question the step answers. It stands right above the explanation. */
+  question?: Slot<S>;
   explanation?: (step: S) => Explanation;
   footer?: Slot<S>;
 };
+
+function ExplanationBox({ heading, text, extra }: Explanation) {
+  return (
+    <div className="step-player-explanation" aria-live="polite">
+      <div className="step-player-heading">{heading}</div>
+      <div className="step-player-text">{text}</div>
+      {extra}
+    </div>
+  );
+}
 
 /**
  * Plays any list of steps. The player owns the controls and the layout, and the caller draws each part of a step.
  * It knows nothing about algorithms: put what is special to one of them in its slots.
  */
-export function StepPlayer<S extends object>({ title, steps, columns = "figure", phase, figure, belowFigure, code, variables, explanation, footer }: Props<S>) {
+export function StepPlayer<S extends object>({ title, steps, columns = "figure", phase, figure, belowFigure, code, variables, question, explanation, footer }: Props<S>) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
   const player = useSteps(steps.length);
   const last = steps.length - 1;
   const current = Math.min(player.i, last);
   const step = steps[current];
   // The height of the tallest step is reserved, so nothing below moves between steps.
+  const explain = showExplanation ? explanation : undefined;
   const reserved = (slot: Slot<S>) => <ReservertHoyde steg={steps} st={step} vis={slot} />;
 
   return (
@@ -58,17 +71,13 @@ export function StepPlayer<S extends object>({ title, steps, columns = "figure",
           </div>
           {showCode && code && reserved(code)}
           {variables && reserved(variables)}
-          {showExplanation && explanation && reserved(item => {
-            const { heading, text, extra } = explanation(item);
-            return (
-              <div className="step-player-explanation" aria-live="polite">
-                <div className="step-player-heading">{heading}</div>
-                <div className="step-player-text">{text}</div>
-                {extra}
-              </div>
-            );
-          })}
-          {footer?.(step)}
+          {(question || explain) && reserved(item => (
+            <>
+              {question?.(item)}
+              {explain && <ExplanationBox {...explain(item)} />}
+            </>
+          ))}
+          {footer && reserved(footer)}
         </div>
       </div>
     </section>

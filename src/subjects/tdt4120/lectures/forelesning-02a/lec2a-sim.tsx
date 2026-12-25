@@ -1,20 +1,14 @@
 // @ts-nocheck
 // Forelesning 2a: simuleringer for stakk, kø, lenket liste, hashtabell og tabelldobling.
-// Layout og markering følger Insertion-Sort (forelesning-01/lec1-insertion-sim.tsx):
-// illustrasjon til venstre, knapper, pseudokode, variabelpanel og gul forklaringsboks til høyre.
 // Pseudokoden er identisk med lysarkene (forelesn02a_kort.pdf): stakk s. 28–55, kø s. 68–95,
 // lister s. 110–173, hashtabell s. 233–235 og tabelldobling s. 273–282 (trykte sidetall).
 // Farger: x og nøkler er lilla, elementer som flyttes eller tas ut er oransje, pekere er himmelblå,
-// størrelser er gule. Variabelfargene er de samme som i pseudokoden (PSEUDO_TOK og PSEUDO_COL).
-import { useContext } from "react";
-import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
-import { GUL_BOKS } from "../shared/felles-gul-boks";
+// størrelser er gule.
 import * as React from "react";
 import { rt } from "../shared/felles-komponenter";
-import { CodePanel, SimBare } from "../shared/felles-simuleringer-clrs";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 
 const C = { ptr: "var(--v-ptr)", key: "var(--v-key)", k: "var(--v-k)", m: "var(--v-m)", A: "var(--v-A)" };
 const BOX = 40;
@@ -72,67 +66,32 @@ function rich(s) {
 }
 
 // Variabelpanelet: navn og verdi i variabelens farge, uten bokser. Samme navn og rekkefølge i alle steg.
-function VarsPanel({ items }) {
+function Values({ items }) {
   return (
-    <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10 }}>
-      {items.map((it, k) => (
-        <div key={k} style={{ fontSize: 16, fontWeight: 600, color: it[2] }}>{it[0]} = {it[1] === null || it[1] === undefined ? "–" : String(it[1])}</div>
-      ))}
+    <div className="step-player-values">
+      {items.map(([name, value, color]) => <div key={name} style={{ color }}>{name} = {value ?? "–"}</div>)}
     </div>
   );
 }
 
-// Spilleren: samme struktur som Insertion-Sort. Figuren har fast høyde og ligger til venstre.
-function DsPlayer({ title, steps, code, figH, figW, figure, minExpl, uid }) {
-  const bare = React.useContext(SimBare);
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const active = st.line ? [st.line] : [];
-  const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
-  const codeH = code.length * 26 + 60;
+// Fargene i kodevinduet: pekere er blå, størrelser er gule og nøkler er lilla, som i figuren og panelet.
+const CODE_COLORS = {
+  top: "var(--blue)", head: "var(--blue)", tail: "var(--blue)", prev: "var(--blue)", next: "var(--blue)",
+  size: "var(--amber)", num: "var(--amber)", x: "var(--purple)", y: "var(--blue)", k: "var(--pink)", A: "var(--teal)",
+};
+
+// Alle simuleringene i forelesningen bruker den felles avspilleren. Figuren er tegnet i faste piksler.
+function DsPlayer({ title, steps, code, codeTitle, figH, figW, figure }) {
   return (
-    <section data-sim="1" data-uid={uid} style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
-        <b style={{ fontSize: 16 }}>{title}</b>
-        <span className="counter">Steg {cur + 1}/{steps.length}</span>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
-        {/* Venstre kolonne: kun illustrasjonen, helt øverst. Fast høyde, så knappene ikke hopper. */}
-        <div style={{ flex: "1 1 320px", minWidth: 0, overflowX: "auto" }}>
-          <div style={{ width: figW, height: figH, position: "relative", maxWidth: "100%" }}>{figure(st)}</div>
-        </div>
-        {/* Høyre kolonne, ovenfra og ned: knapper, pseudokode, variabelpanel, gul forklaringsboks, tellere */}
-        <div style={{ flex: "0 1 340px", minWidth: "min(100%, 280px)" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-            <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-          </div>
-          {showCode && (
-            <div className="lec2a-code" style={{ marginTop: 8, height: codeH }}>
-              <CodePanel lines={code} active={active} next={st.nxt} maxH={codeH} />
-            </div>
-          )}
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel items={s.vars} />} />
-          {showExplanation && (
-            <ReservertHoyde steg={steps} st={st} vis={s => (
-              <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: minExpl, boxSizing: "border-box" }} aria-live="polite">
-                <div style={{ fontSize: 17, fontWeight: 600 }}>{rich(s.eq)}</div>
-                {!bare && s.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{rich(s.txt)}</div>}
-                {s.cond && <div className="small" style={{ marginTop: 2, fontWeight: 600 }}>Svar: {s.cond}</div>}
-              </div>
-            )} />
-          )}
-          <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-            {st.counters.map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b>{c[1]}</b></span>)}
-          </div>
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      figure={step => <div className="step-player-fixed-figure"><div style={{ width: figW, height: figH }}>{figure(step)}</div></div>}
+      code={step => <PseudocodeWindow title={codeTitle} lines={code} active={step.line ? [step.line] : []} next={step.nxt} colors={CODE_COLORS} fontSize={14} />}
+      variables={step => <Values items={step.vars} />}
+      explanation={step => ({ heading: rich(step.eq), text: rich(step.txt), extra: step.cond && <div className="small"><b>Svar: {step.cond}</b></div> })}
+      footer={step => <StepCounters counters={step.counters} />}
+    />
   );
 }
 
@@ -235,7 +194,7 @@ function stackRun() {
 }
 export const ST_STEPS_V = stackRun();
 export function SimStackV() {
-  return <DsPlayer uid="stakk" title="Stakk: PUSH og POP (LIFO)" steps={ST_STEPS_V} code={ST_CODE_V} figW={SF.W} figH={SF.H} minExpl={96}
+  return <DsPlayer codeTitle="Stakk" title="Stakk: PUSH og POP (LIFO)" steps={ST_STEPS_V} code={ST_CODE_V} figW={SF.W} figH={SF.H}
     figure={st => <StackFig st={st} />} />;
 }
 
@@ -349,7 +308,7 @@ function queueRun() {
 }
 export const QU_STEPS_V = queueRun();
 export function SimQueueV() {
-  return <DsPlayer uid="kø" title="Sirkulær kø: ENQUEUE og DEQUEUE" steps={QU_STEPS_V} code={QU_CODE_V} figW={QF.W} figH={QF.RY0 + QROWS * QF.RH + 18} minExpl={96}
+  return <DsPlayer codeTitle="Sirkulær kø" title="Sirkulær kø: ENQUEUE og DEQUEUE" steps={QU_STEPS_V} code={QU_CODE_V} figW={QF.W} figH={QF.RY0 + QROWS * QF.RH + 18}
     figure={st => <QueueFig st={st} />} />;
 }
 
@@ -490,7 +449,7 @@ function listInsRun() {
 export const LI_INS_STEPS_V = listInsRun();
 export function SimListInsV() {
   const maxRows = Math.max(...LI_INS_STEPS_V.map(s => s.rows.length));
-  return <DsPlayer uid="liste-ins" title="Dobbeltlenket liste: LIST-PREPEND og LIST-INSERT" steps={LI_INS_STEPS_V} code={LI_INS_CODE_V} figW={LF.W} figH={LF.RY0 + maxRows * LF.RH + 10} minExpl={110}
+  return <DsPlayer codeTitle="Dobbeltlenket liste" title="Dobbeltlenket liste: LIST-PREPEND og LIST-INSERT" steps={LI_INS_STEPS_V} code={LI_INS_CODE_V} figW={LF.W} figH={LF.RY0 + maxRows * LF.RH + 10}
     figure={st => <ListFig st={st} />} />;
 }
 
@@ -561,16 +520,16 @@ function listSdRun() {
 export const LI_SD_STEPS_V = listSdRun();
 export function SimListV() {
   const maxRows = Math.max(...LI_SD_STEPS_V.map(s => s.rows.length));
-  return <DsPlayer uid="liste" title="Dobbeltlenket liste: LIST-SEARCH og LIST-DELETE" steps={LI_SD_STEPS_V} code={LI_SD_CODE_V} figW={LF.W} figH={LF.RY0 + maxRows * LF.RH + 10} minExpl={110}
+  return <DsPlayer codeTitle="Dobbeltlenket liste" title="Dobbeltlenket liste: LIST-SEARCH og LIST-DELETE" steps={LI_SD_STEPS_V} code={LI_SD_CODE_V} figW={LF.W} figH={LF.RY0 + maxRows * LF.RH + 10}
     figure={st => <ListFig st={st} />} />;
 }
 
 // ---------- 4. Hashtabell med kjeding (lysark 233–235) ----------
 export const HA_CODE_V = [
   { hdr: true, t: "CHAINED-HASH-SEARCH(T, k)" },
-  { n: "S1", t: "return LIST-SEARCH(T[h(k)], k)" },
+  { n: "S1", ln: 1, t: "return LIST-SEARCH(T[h(k)], k)" },
   { hdr: true, t: "CHAINED-HASH-INSERT(T, x)" },
-  { n: "I1", t: "LIST-PREPEND(T[h(x.key)], x)" },
+  { n: "I1", ln: 1, t: "LIST-PREPEND(T[h(x.key)], x)" },
   { hdr: true, t: "CHAINED-HASH-DELETE(T, x)" },
   { t: "LIST-DELETE(T[h(x.key)], x)" }
 ];
@@ -651,7 +610,7 @@ function hashRun() {
 }
 export const HA_STEPS_V = hashRun();
 export function SimHashV() {
-  return <DsPlayer uid="hash" title={`Hashtabell med kjeding: m = ${HM}, h(k) = k mod ${HM}`} steps={HA_STEPS_V} code={HA_CODE_V} figW={HF.W} figH={HF.RY0 + HM * HF.RH} minExpl={110}
+  return <DsPlayer codeTitle="Hashtabell med kjeding" title={`Hashtabell med kjeding: m = ${HM}, h(k) = k mod ${HM}`} steps={HA_STEPS_V} code={HA_CODE_V} figW={HF.W} figH={HF.RY0 + HM * HF.RH}
     figure={st => <HashFig st={st} />} />;
 }
 
@@ -765,6 +724,6 @@ function dynRun() {
 }
 export const DY_STEPS_V = dynRun();
 export function SimDynV() {
-  return <DsPlayer uid="dobling" title="Tabelldobling: 9 innsettinger" steps={DY_STEPS_V} code={DY_CODE_V} figW={DF.W} figH={DF.H} minExpl={110}
+  return <DsPlayer codeTitle="TABLE-INSERT" title="Tabelldobling: 9 innsettinger" steps={DY_STEPS_V} code={DY_CODE_V} figW={DF.W} figH={DF.H}
     figure={st => <DynFig st={st} />} />;
 }

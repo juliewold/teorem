@@ -37,11 +37,14 @@ kjøringer og den eldre rammen `Sim10` i forelesning 10. De henter resten herfra
 ## Felles byggeklosser
 
 - **`StepPlayer`** eier knappene, plasseringen, telleren og den stabile høyden. Den som bruker den, tegner hver del av steget:
-  `phase`, `figure`, `belowFigure`, `code`, `variables`, `explanation` og `footer`. Den skal ikke ha valg som bare gjelder én algoritme.
+  `phase`, `figure`, `belowFigure`, `code`, `variables`, `question`, `explanation` og `footer`. Den skal ikke ha valg som bare gjelder én algoritme.
   - `columns="even"` deler bredden jevnere, når figuren er kompakt og forklaringene er lange. Ellers får figuren all ekstra plass.
   - `phase` er delen av kjøringen steget hører til, for algoritmer som gjentar de samme stegene for hver node eller runde.
   - `belowFigure` er det algoritmen holder på ved siden av figuren, for eksempel en kø. Høyden er reservert.
+  - `question` er et spørsmål steget svarer på. Det står rett over forklaringen, i samme felt.
   - `explanation` gir overskrift og tekst. Avspilleren eier utseendet, så forklaringene er like i alle algoritmer.
+- **`StepCounters`** viser det algoritmen har telt, i `footer`. Klassen `step-player-values` gir et enkelt variabelpanel («navn = verdi»),
+  og `step-player-fixed-figure` er for figurer tegnet i faste piksler. De rulles sidelengs når skjermen er smalere.
 - **`PseudocodeWindow`** viser pseudokode i alle forelesningene i TDT4120. `colors` gir variabelfargene, og `colorLine` erstatter
   fargeleggingen når notasjonen krever det (F11 og F12). Lange linjer brytes, og fortsettelsen
   står to tegn lenger inn enn linjen den hører til.

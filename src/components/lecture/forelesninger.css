@@ -494,11 +494,6 @@
 .c-d12 { color: var(--c12-d) !important; font-weight: var(--weight-semibold); }
 .c-Q12 { color: var(--c12-Q) !important; font-weight: var(--weight-semibold); }
 .c-back12 { color: var(--c12-back) !important; font-weight: var(--weight-semibold); }
-/* Forelesning 2a: aktiv kodelinje i mørk modus. Den lyse gule markeringen gir lys tekst på lys bakgrunn,
-   så linjen får en mørk gul bakgrunn og lys tekst. Lys modus er uendret. */
-:root[data-theme="dark"] .lec2a-code [data-active="1"] { background: rgba(253, 230, 138, 0.22) !important; box-shadow: inset 4px 0 0 #f59e0b; }
-:root[data-theme="dark"] .lec2a-code [data-active="1"],
-:root[data-theme="dark"] .lec2a-code [data-active="1"] * { color: #fef9c3 !important; }
 /* Algoritmebanken: kompakt forside med sammenleggbare kategorier, faste kort og detaljside. */
 .fl-root .alg-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
 .fl-root .alg-sok { flex: 1 1 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }

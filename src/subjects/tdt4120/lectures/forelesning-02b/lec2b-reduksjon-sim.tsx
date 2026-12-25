@@ -1,18 +1,12 @@
 // @ts-nocheck
 // Forelesning 2b: reduksjonen INDEPENDENT-SET → CLIQUE via komplementgrafen.
-// Layout og markering følger Insertion-Sort (forelesning-01/lec1-insertion-sim.tsx):
-// figur til venstre, knapper, variabler og gul forklaringsboks til høyre. Ingen legende.
 // Samme graf og k som i øving 2b, spørsmål 9. Farger:
 //   lilla = mengden S vi prøver (INDEPENDENT-SET-kandidat),
 //   oransje = ikke brukt i denne figuren,
 //   grønn = klikk i G′ (svaret ja fra CLIQUE),
 //   stiplet svart = par uten kant i G.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
-import * as React from "react";
-import { SimBare } from "../shared/felles-simuleringer-clrs";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 
 export const RED_N = 5;
 // Nabomatrise for G. Det er 7 kanter.
@@ -106,52 +100,24 @@ function RedFigur({ st }) {
   );
 }
 
-export function SimReduction() {
-  const bare = React.useContext(SimBare);
-  const S = useSteps(RED_STEPS.length);
-  const cur = Math.min(S.i, RED_STEPS.length - 1);
-  const st = RED_STEPS[cur];
-  const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
-  const setTxt = st.S && st.S.length ? "{" + st.S.join(", ") + "}" : "–";
+function Values({ step }) {
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
-        <b style={{ fontSize: 16 }}>Reduksjon: INDEPENDENT-SET → CLIQUE</b>
-        <span className="counter">Steg {cur + 1}/{RED_STEPS.length}</span>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
-        {/* Venstre kolonne: kun figuren, helt øverst */}
-        <div style={{ flex: "1 1 480px", minWidth: 0 }}>
-          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => <RedFigur st={x} />} />
-        </div>
-        {/* Høyre kolonne, ovenfra og ned: knapper, variabler, gul forklaringsboks, tellere */}
-        <div style={{ flex: "0 1 340px", minWidth: 280 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-            <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= RED_STEPS.length - 1} style={btn}>Neste steg ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-          </div>
-          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => (
-            <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 10, fontSize: 15 }}>
-              <div><b style={{ color: "var(--v-k)" }}>k</b> = <b>{RED_K}</b></div>
-              <div><b style={{ color: "var(--v-key)" }}>S</b> = <b>{x.S && x.S.length ? "{" + x.S.join(", ") + "}" : "–"}</b></div>
-            </div>
-          )} />
-          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => (
-            <div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, minHeight: 104, boxSizing: "border-box" }} aria-live="polite">
-            <div style={{ fontSize: 17, fontWeight: 600 }}>{x.eq}</div>
-            {!bare && x.txt && <div style={{ fontSize: 15, marginTop: 2, lineHeight: 1.4 }}>{x.txt}</div>}
-            </div>
-          )} />
-          <ReservertHoyde steg={RED_STEPS} st={st} vis={x => (
-            <div className="counters" style={{ marginTop: 6, fontSize: 13, minHeight: 20 }}>
-              {(x.counters || []).map((c, k) => <span key={k} style={{ marginRight: 10 }}>{c[0]} <b style={{ color: c[2] || "var(--fg)" }}>{c[1]}</b></span>)}
-            </div>
-          )} />
-        </div>
-      </div>
-    </section>
+    <div className="step-player-values">
+      <div><span style={{ color: "var(--v-k)" }}>k</span> = {RED_K}</div>
+      <div><span style={{ color: "var(--v-key)" }}>S</span> = {step.S.length ? `{${step.S.join(", ")}}` : "–"}</div>
+    </div>
+  );
+}
+
+export function SimReduction() {
+  return (
+    <StepPlayer
+      title="Reduksjon: INDEPENDENT-SET → CLIQUE"
+      steps={RED_STEPS}
+      figure={step => <RedFigur st={step} />}
+      variables={step => <Values step={step} />}
+      explanation={step => ({ heading: step.eq, text: step.txt })}
+      footer={step => <StepCounters counters={step.counters} />}
+    />
   );
 }

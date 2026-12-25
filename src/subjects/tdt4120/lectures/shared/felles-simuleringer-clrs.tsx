@@ -1,56 +1,5 @@
 // Se docs/fag/tdt4120-forelesninger.md.
-import * as React from "react";
-import { colorPseudo } from "./felles-komponenter";
-import type { PseudoPalette } from "../../../../components/lesson/pseudocode";
-import type { CodeLine, NextLine, LineNo } from "./felles-typer";
-
-// ---------- Algoritmesimuleringer med original pseudokode (CLRS / pensum) ----------
-// Hver simulering følger pseudokoden linje for linje. Den aktive linjen markeres,
-// og de norske forklaringene står i egen kolonne ved siden av koden.
-
-// Kodepanel: viser bare blokken som er aktiv nå (og hovedprosedyren). "Vis hele" åpner resten.
-// Pseudokodepanelet er kompakt og rullbart: hele pseudokoden er med, og den aktive linjen rulles inn i synsfeltet.
-// wrap: lange kodelinjer brytes i stedet for å klippes (opt-in, standard er uendret).
-export function CodePanel({ lines, active, next, maxH = 380, dense = false, wrap = false, pal }: {
-  lines: CodeLine[];
-  active: LineNo[];
-  next?: NextLine[];
-  maxH?: number | string;
-  dense?: boolean;
-  wrap?: boolean;
-  pal?: PseudoPalette;
-}) {
-  const boxRef = React.useRef<HTMLDivElement>(null);
-  const actKey = active.map(String).join(",") + "|" + (next || []).map(x => String(x.n)).join(",");
-  React.useEffect(() => {
-    const box = boxRef.current;
-    if (!box) return;
-    const el = box.querySelector<HTMLElement>("[data-active='1']");
-    if (!el) return;
-    box.scrollTop = Math.max(0, el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2);
-  }, [actKey]);
-  return (
-    <div ref={boxRef} style={{ position: "relative", border: "1px solid var(--line)", borderRadius: 10, background: "var(--surface)", fontSize: 15, overflow: "auto", maxHeight: maxH, overflowX: "auto" }}>
-      <div style={{ position: "sticky", top: 0, zIndex: 1, padding: "4px 10px", background: "var(--line)", fontWeight: 600 }}>Pseudokode</div>
-      {lines.map((l, k) => {
-        if (l.hdr) return <div key={k} style={{ padding: dense ? "2px 10px" : "4px 10px", fontWeight: 600, color: "var(--muted)", borderTop: "1px solid var(--line)" }}>{l.t}</div>;
-        const on = active.some(a => String(a) === String(l.n));
-        const nx = (next || []).find(x => String(x.n) === String(l.n));
-        const nxBg = nx ? (nx.c === "ja" ? "#dcfce7" : "#fee2e2") : "transparent";
-        const nxTag = nx ? (nx.tag || (nx.c === "ja" ? "sant → denne" : "usant → denne")) : "";
-        return (
-          <div key={k} data-active={on ? "1" : undefined} style={{ padding: "1px 10px", whiteSpace: wrap ? "pre-wrap" : "pre", fontFamily: "ui-monospace, Menlo, monospace", background: on ? "#fde68a" : nxBg, fontWeight: on || nx ? 600 : 400, color: on || nx ? "#1c1917" : "var(--fg)", lineHeight: dense ? 1.3 : 1.5, borderLeft: nx ? "4px solid " + (nx.c === "ja" ? "var(--green)" : "var(--red)") : "4px solid transparent" }}>
-            <span style={{ display: "inline-block", width: 26, color: "var(--muted)" }}>{l.ln || ""}</span>{colorPseudo(l.t, pal)}
-            {nx && <span style={{ display: "block", fontSize: 13, paddingLeft: 26, color: nx.c === "ja" ? "#14532d" : "#7f1d1d" }}>→ {nxTag}</span>}
-          </div>
-        );
-      })}
-    </div>
-  );
-}
-
-// Algoritmebanken viser bare kode, simulering og kjøretid. Forklaringstekst skjules der.
-export const SimBare = React.createContext(false);
+import type { CodeLine } from "./felles-typer";
 
 // ---------- Binærsøk: BISECT (pensum, appendiks D) ----------
 export const BS_A = [2, 5, 8, 12, 16, 23, 38];

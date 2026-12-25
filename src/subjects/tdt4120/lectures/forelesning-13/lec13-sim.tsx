@@ -1,51 +1,29 @@
-// Forelesning 13: felles oppsett for simuleringene, etter Insertion-Sort (forelesning 1, visuell standard avsnitt 2 og 33).
-// Venstre kolonne: figuren. Høyre kolonne, ovenfra og ned: knapper, variabelpanel, ja/nei-markering og gul boks.
-// Alle simuleringer bruker samme komponent, slik at knapper, høyder og plassering er like.
+// Forelesning 13: stegene, ja/nei-markeringen og grafen. Alle simuleringene bruker den felles avspilleren.
 import type { ReactNode } from "react";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { ROLLE13, VarsPanel13, YellowBox13, JaNei13, pageCol, type Rolle13, type Var13 } from "./lec13-farger";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
+import { ROLLE13, VarsPanel13, JaNei13, rich13, pageCol, type Rolle13, type Var13 } from "./lec13-farger";
 
 // Steg:
 //   line: kodelinjen steget hører til (eller flere), eq: én linje med beregning, txt: én linje med hva som skjer,
 //   vars: variabelpanelet, q og cond: ja/nei-spørsmål («Ja» eller «Nei»), final: siste steg («Ferdig!»), render-felt etter behov.
 export type Steg13 = { line?: string | string[]; eq?: string; txt?: string; vars?: Var13[]; q?: string; cond?: string; final?: boolean };
 
-export function Sim13<S extends Steg13>({ title, steps, render, minExpl = 120 }: { title: string; steps: readonly S[]; render: (step: S) => ReactNode; minExpl?: number }) {
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const btn = { minHeight: 30, padding: "4px 9px", fontSize: 14 };
-  const harVars = steps.some(s => s.vars);
+/** «✓ Ferdig!» står først i siste steg, i grønt. */
+function heading({ eq = "", final }: Steg13) {
+  return <>{final && <span style={{ color: ROLLE13.ok.c }}>✓ Ferdig! </span>}{rich13(final ? eq.replace(/^Ferdig!\s*/, "") : eq)}</>;
+}
+
+export function Sim13<S extends Steg13>({ title, steps, render }: { title: string; steps: readonly S[]; render: (step: S) => ReactNode }) {
+  const hasVariables = steps.some(step => step.vars);
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "12px 0" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "center" }}>
-        <b style={{ fontSize: 16 }}>{title}</b>
-        <span className="counter">Steg {cur + 1}/{steps.length}</span>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "stretch", marginTop: 6 }}>
-        <div style={{ flex: "1 1 360px", minWidth: 0, display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", padding: "8px 0" }}>
-          <div style={{ width: "100%" }}>{render(st)}</div>
-        </div>
-        <div style={{ flex: "0 1 340px", minWidth: "min(100%, 280px)" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
-            <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-          </div>
-          {harVars && <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel13 items={s.vars || []} />} />}
-          <ReservertHoyde steg={steps} st={st} vis={s => (
-            <div>
-              {s.q && s.cond && <JaNei13 q={s.q} ans={s.cond} />}
-              <YellowBox13 eq={s.eq} txt={s.txt} final={!!s.final} minH={minExpl} />
-            </div>
-          )} />
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      figure={step => <div style={{ width: "100%" }}>{render(step)}</div>}
+      variables={hasVariables ? step => <VarsPanel13 items={step.vars ?? []} /> : undefined}
+      question={step => step.q && step.cond && <JaNei13 q={step.q} ans={step.cond} />}
+      explanation={step => ({ heading: heading(step), text: rich13(step.txt ?? "") })}
+    />
   );
 }
 
