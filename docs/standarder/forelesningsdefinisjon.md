@@ -26,10 +26,10 @@ En liten forelesning kan være én `content.tsx`-fil med alt innholdet. Store fo
 1. Opprett mappen `src/subjects/<fag>/lectures/forelesning-NN/`.
 2. Skriv `index.ts` med `defineLecture({ key, heading, title, status: "ready", topics, loadContent })`.
 3. Skriv `content.tsx` med `content: LectureContent`.
-4. Legg definisjonen til i `DEFINED_LECTURES` i `course.ts` for faget.
+4. Legg definisjonen til i `LECTURES` i `lectures/lectureList.ts` for faget.
 5. Kjør `npm run outlines`, og deretter `npm test`.
 
-Pensum og innholdsfortegnelse oppdateres automatisk.
+Pensum og innholdsfortegnelse oppdateres automatisk. Fagets forside og forelesningssiden trenger ingen endring.
 
 ## Fagbibliotek
 

@@ -1,13 +1,13 @@
 import type { SubjectModule } from "../types";
+import { lectureCourse } from "../../services/subjects/lectureCourse.ts";
+import { LECTURES, PAGES } from "./lectures/lectureList.ts";
+import { SUBJECT_ID } from "./lectures/routes.ts";
 
-// TDT4109 Informasjonsteknologi, grunnkurs. Read by src/subjects/modules.ts. Only dynamic imports here, so the course
-// code is downloaded only when a page needs it.
+// TDT4109 Informasjonsteknologi, grunnkurs. Read by src/subjects/modules.ts. Only dynamic imports of the course code
+// here, so the course code is downloaded only when a page needs it. The lectures are listed in lectureList.ts.
 export const tdt4109: SubjectModule = {
   settings: {
     lectureModule: true,
   },
-  lectures: {
-    app: () => import("./lectures/lectureApp").then(module => module.lectureApp),
-    pensum: () => import("./lectures/pensum.ts").then(module => module.lecturePensum()),
-  },
+  lectures: lectureCourse({ subjectId: SUBJECT_ID, rootClass: "itgk", lectures: LECTURES, pages: PAGES }),
 };

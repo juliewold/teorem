@@ -551,6 +551,7 @@
 .fl-root .fl-group h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .fl-root .fl-support-note { margin: -2px 0 8px; font-size: 0.86rem; color: var(--muted); }
 /* align-items: start gjør at kortene ikke strekkes når ett kort åpnes. */
+.fl-root .fl-merk { color: var(--muted); font-size: 0.9rem; }
 .fl-root .fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; align-items: start; }
 .fl-root .fl-lec { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; }
 .fl-root .fl-group.is-support .fl-lec { border-left-style: dashed; }
