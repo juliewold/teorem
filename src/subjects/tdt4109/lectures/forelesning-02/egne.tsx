@@ -49,7 +49,7 @@ export function TemaEgne() {
       <KodeMedUtskrift kode={PROGRAM.forDef} />
       <p>Uten innrykk forstår ikke Python at linjen hører til funksjonen:</p>
       <KodeMedUtskrift kode={PROGRAM.innrykk} />
-      <VanligFeil>Skriv ikke <code>input()</code> for å få tak i en parameter. Verdien kommer allerede fra kallet. Spør oppgaven etter en funksjon med to parametre, skal funksjonen bruke dem direkte.</VanligFeil>
+      <VanligFeil>Skriv ikke <code>input()</code> inne i funksjonen for å få tak i en parameter. Verdien kommer allerede fra kallet, og funksjonen bruker navnet til parameteren.</VanligFeil>
 
       <ProvSelv svar={<>
         <Sporing kode={PROGRAM.prov6} />

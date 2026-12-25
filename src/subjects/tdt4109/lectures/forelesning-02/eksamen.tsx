@@ -4,13 +4,27 @@ import { Kodesporing, Sporing } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { EKSAMEN, PROGRAM, SVAR } from "./eksempler";
 
+// Oppgaven viser funksjonene og linjen for b. De tre linjene som mangler, er kommentarer til de skal fylles inn.
+const GJETT_OPPGAVE = `import math
+
+def hypotenus(a, b):
+    return math.sqrt(a ** 2 + b ** 2)
+
+def lag_svar(navn, tall):
+    return f"{navn}: {tall:.1f}"
+
+# Linjen for a mangler
+b = float(input("b: "))
+# Linjen for c mangler
+# Linjen med utskrift mangler`;
+
 const alternativer = (...kode: string[]) => kode.map((k, i) => <span key={k} className="itgk-variabel">{"ABC"[i]} <code>{k}</code></span>);
 
-// Tema 2.9: oppgaver på eksamensnivå.
+// Tema 2.9: oppgaver med funksjoner.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Funksjoner er med i mange av eksamensoppgavene. Noen ganger skal du følge kallene, andre ganger velge riktig kall eller skrive funksjonen selv. Oppgavene her går fra det ene til det andre.</p>
+      <p>Noen ganger skal du følge kallene, andre ganger velge riktig kall eller skrive funksjonen selv. Oppgavene her går fra det ene til det andre.</p>
 
       <h3>Oppgave 1: Hva gir kallet?</h3>
       <p>Velg verdien til hvert uttrykk. Velg Error hvis det gir feil.</p>
@@ -29,8 +43,8 @@ export function TemaEksamen() {
 
       <h3>Oppgave 3: Bruke funksjoner</h3>
       <p>Programmet skal lese inn to tall, regne ut hypotenusen og skrive ut svaret med én desimal. Funksjonene er ferdige:</p>
-      <Kode kode={PROGRAM.gjettSvar.split("\n").slice(0, 7).join("\n")} />
-      <p>Hvilke fire linjer mangler? Velg ett alternativ for hver.</p>
+      <Kode kode={GJETT_OPPGAVE} />
+      <p>Hvilke tre linjer mangler? Linjen for <code>b</code> er gitt. Velg ett alternativ for hver av de tre andre.</p>
       <Tabell
         kolonner={["Linjen skal", "Alternativer"]}
         rader={[
@@ -51,7 +65,7 @@ export function TemaEksamen() {
       </>}>
         <p>Forklar også hva som skjer hvis du velger de andre alternativene.</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «Bruke funksjoner» høsten 2025 og august 2026, som ga 4 %. Programmet er vårt eget.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 4: Sekvensen</h3>
       <p>Sett hendelsene i den rekkefølgen de skjer:</p>
@@ -73,7 +87,7 @@ export function TemaEksamen() {
       </>}>
         <p>Skriv bokstavene i riktig rekkefølge.</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «Sekvensen» høsten 2025 og august 2026, som ga 2,4 %. Programmet er vårt eget.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 5: Finn de tre feilene</h3>
       <p>Bilen bruker 0,07 liter per kilometer, og bensinen koster 22 kroner literen. Brukeren skriver 100, og programmet skal vise prisen med to desimaler. Det gjør det ikke:</p>

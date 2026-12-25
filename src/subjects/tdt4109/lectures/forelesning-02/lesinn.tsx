@@ -54,7 +54,7 @@ export function TemaLeseInn() {
           ["Skriv ut", "print med en forklarende tekst", "Skriver ut feil variabel"],
         ]}
       />
-      <VanligFeil><code>print</code> tar mange argumenter, men <code>input</code> tar bare ett. <code>input("Du er", alder)</code> gir TypeError. Sett sammen ledeteksten til én tekst først.</VanligFeil>
+      <VanligFeil><code>print</code> tar mange argumenter, men <code>input</code> tar bare ett. <code>input("Du er", alder)</code> gir TypeError: input expected at most 1 argument, got 2. Sett sammen ledeteksten til én tekst først.</VanligFeil>
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov2} svar={SVAR.prov2} />
@@ -62,7 +62,7 @@ export function TemaLeseInn() {
         <Utregning uttrykk="a + b" med="a = '12'; b = '30'" />
         <p>Rettelsen er å gjøre om hvert svar når det leses inn:</p>
         <KodeMedUtskrift kode={PROGRAM.prov2Riktig} svar={SVAR.prov2Riktig} />
-        <p><code>int(a + b)</code> på siste linje hjelper ikke. Da er tekstene allerede skjøtet, og du får tallet 1230.</p>
+        <p><code>int(a + b)</code> på siste linje gir 1230, ikke 42. Tekstene er allerede skjøtet før <code>int</code> får dem. Svaret blir riktig først når hvert svar gjøres om til tall når det leses inn.</p>
       </>}>
         <p>Brukeren skriver 12 og 30. Hva skrives ut, og hvordan retter du programmet?</p>
         <Kode kode={PROGRAM.prov2} />
