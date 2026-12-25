@@ -2,104 +2,13 @@
 // Forelesning 10: statiske figurer. Begreper uten prosess vises som figurer, ikke simuleringer (prinsipp 9).
 // Graf A–E er den samme grafen som i forelesning 9, slik at minimalt spenntre og korteste-vei-tre kan sammenlignes.
 import * as React from "react";
-import { DIJKSTRA_EXAMPLE } from "../../bibliotek/algoritmer/dijkstra/eksempler";
-import { runDijkstra } from "../../bibliotek/algoritmer/dijkstra/kjoring";
 import { PATH_COLORS } from "../../bibliotek/korteste-vei/farger";
-import { GraphFigure, ShortestPathFigure } from "../../bibliotek/korteste-vei/GrafFigur";
+import { FigureBox } from "../../bibliotek/korteste-vei/Begrepsfigurer";
+import { GraphFigure } from "../../bibliotek/korteste-vei/GrafFigur";
 import { markedText, showNumber } from "../../bibliotek/korteste-vei/tekst";
 import { pathText } from "../../bibliotek/korteste-vei/formler";
 import { EX_V, EX_POS, EX_E, EX_W, EX_ADJ } from "../forelesning-09/lec9-felles";
-import { traceBF, GRAPH_NEG, BF_ORDER_NEG } from "./lec10-algoritmer";
 import { rt } from "../shared/felles-komponenter";
-
-// Statiske figurer: fyller opptil 600 px, så de utnytter bredden. Grafens egen maxWidth overstyres i denne containeren.
-function Box({ children, title }) {
-  return (
-    <figure className="g10-wrap" style={{ margin: "10px auto", maxWidth: 600, minWidth: 0, width: "100%" }}>
-      <style>{".g10-wrap svg{height:auto}"}</style>
-      {title && <figcaption style={{ fontWeight: 600, fontSize: 15, marginBottom: 4 }}>{markedText(title)}</figcaption>}
-      {children}
-    </figure>
-  );
-}
-
-// ---------- 1. Raskeste vei: kantvekter og avstander ----------
-// s → b → a → t gir 2 + 1 + 5 = 8, mens s → a → t gir 4 + 5 = 9. Den raskeste veien er ikke den med færrest kanter.
-const RV = {
-  V: ["s", "a", "b", "t"],
-  E: [["s", "a", 4], ["s", "b", 2], ["b", "a", 1], ["a", "t", 5], ["b", "t", 9]],
-  pos: { s: [50, 135], a: [175, 45], b: [175, 225], t: [300, 135] }
-};
-export function RaskesteVeiFig() {
-  const best = new Set(["s>b", "b>a", "a>t"]);
-  const nodes = RV.V.map(n => ({ id: n, x: RV.pos[n][0], y: RV.pos[n][1], st: n === "s" ? "b" : "w" }));
-  const edges = RV.E.map(([a, b, w]) => ({ u: a, v: b, w, kind: best.has(a + ">" + b) ? "cur" : "plain" }));
-  return (
-    <Box title="Raskeste vei fra s til t. Den tykke veien har lavest total vekt, 2 + 1 + 5 = 8.">
-      <GraphFigure nodes={nodes} edges={edges} W={340} H={270} showD={false} showPi={false} />
-      <div className="small" style={{ textAlign: "center", marginTop: 4 }}>{pathText("s → a → t: 4 + 5 = 9 · s → b → a → t: 2 + 1 + 5 = 8")}</div>
-    </Box>
-  );
-}
-
-// ---------- 2. Negative sykler: nåbar og ikke nåbar ----------
-export function NegSyklerFig() {
-  const nodesA = [
-    { id: "s", x: 50, y: 110, st: "b" }, { id: "a", x: 150, y: 50, st: "w" }, { id: "b", x: 150, y: 170, st: "w" }
-  ];
-  const edgesA = [{ u: "s", v: "a", w: 2, kind: "plain" }, { u: "a", v: "b", w: 3, kind: "plain" }, { u: "b", v: "a", w: -4, kind: "plain" }];
-  const nodesB = [
-    { id: "s", x: 50, y: 110, st: "b" }, { id: "a", x: 150, y: 60, st: "w" }, { id: "c", x: 60, y: 200, st: "w" }, { id: "d", x: 170, y: 200, st: "w" }
-  ];
-  const edgesB = [{ u: "s", v: "a", w: 2, kind: "plain" }, { u: "c", v: "d", w: 3, kind: "plain" }, { u: "d", v: "c", w: -4, kind: "plain" }];
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 14, justifyContent: "center" }}>
-      <Box title="Nåbar: s → a → b → a gir en sykel med vekt 3 − 4 = −1" maxW={300}>
-        <GraphFigure nodes={nodesA} edges={edgesA} W={300} H={230} showD={false} showPi={false} />
-        <div className="small" style={{ textAlign: "center" }}>{pathText("Korteste vei til a og b er −∞. Bellman-Ford svarer FALSE.")}</div>
-      </Box>
-      <Box title="Ikke nåbar: sykelen c ↔ d kan ikke nås fra s" maxW={300}>
-        <GraphFigure nodes={nodesB} edges={edgesB} W={300} H={230} showD={false} showPi={false} />
-        <div className="small" style={{ textAlign: "center" }}>{pathText("Sykelen skaper ingen problemer. Bellman-Ford svarer TRUE.")}</div>
-      </Box>
-    </div>
-  );
-}
-
-// ---------- 3. Korteste-vei-tre (π-pilene) ----------
-export function KorresTreFig() {
-  const { graph, source } = DIJKSTRA_EXAMPLE;
-  const { d, pi } = runDijkstra(graph, source).at(-1);
-  return (
-    <Box title="Korteste-vei-tre fra s på graf C. De brune kantene viser forgjengerne. Tallet er d, avstanden fra s.">
-      <ShortestPathFigure graph={graph} d={d} pi={pi} finished={graph.V} showPi={false} />
-    </Box>
-  );
-}
-
-// ---------- 4. DP-koblingen: v.d er minimum over inn-naboene ----------
-export function DpKoblingFig() {
-  const nodes = [
-    { id: "u1", x: 50, y: 45, st: "g", d: 2 }, { id: "u2", x: 50, y: 135, st: "g", d: 4 }, { id: "u3", x: 50, y: 225, st: "g", d: 3 },
-    { id: "v", x: 260, y: 135, st: "w", d: "∞" }
-  ];
-  const edges = [
-    { u: "u1", v: "v", w: 5, kind: "plain" }, { u: "u2", v: "v", w: 1, kind: "cur" }, { u: "u3", v: "v", w: 4, kind: "plain" }
-  ];
-  return (
-    <Box title="Den tykke kanten gir minimum.">
-      <GraphFigure nodes={nodes} edges={edges} W={340} H={270} showD={true} showPi={false} />
-      <table className="tab" style={{ marginTop: 4 }}>
-        <thead><tr><th>Kant</th><th>u.d + w(u,v)</th><th></th></tr></thead>
-        <tbody>
-          <tr><td>u1 → v</td><td>2 + 5 = 7</td><td></td></tr>
-          <tr><td><b>u2 → v</b></td><td><b>4 + 1 = 5</b></td><td><b>minst</b></td></tr>
-          <tr><td>u3 → v</td><td>3 + 4 = 7</td><td></td></tr>
-        </tbody>
-      </table>
-    </Box>
-  );
-}
 
 // ---------- 5. Bellman-Ford: én kant lenger per runde ----------
 // En sti med fire kanter fra s gjør at den siste noden først er riktig etter runde 4.
@@ -107,7 +16,7 @@ export function BfRundeFig() {
   const names = ["s", "a", "b", "c", "d"];
   const W = 340, H = 116, xs = [40, 100, 160, 220, 280];
   return (
-    <Box title="Med kantene lest fra høyre mot venstre når estimatet én node lenger per runde." maxW={380}>
+    <FigureBox title="Med kantene lest fra høyre mot venstre når estimatet én node lenger per runde.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: "100%", maxWidth: 420, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Kjede av fem noder">
         <defs>
           <marker id="bfr10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
@@ -125,7 +34,7 @@ export function BfRundeFig() {
           </g>
         ))}
       </svg>
-    </Box>
+    </FigureBox>
   );
 }
 
@@ -145,8 +54,8 @@ export function MstSpFig() {
   const onMst = (a, b) => (MST_EDGES.has(a + ">" + b) || MST_EDGES.has(b + ">" + a) ? "tree" : "plain");
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
-      <Box title="Minimalt spenntre: total vekt 2 + 3 + 4 + 7 = 16" maxW={330}>{ex9(onMst)}</Box>
-      <Box title="Korteste-vei-tre fra A: total vekt 2 + 3 + 5 + 8 = 18, men avstanden til E er 13" maxW={330}>{ex9(onSp)}</Box>
+      <FigureBox title="Minimalt spenntre: total vekt 2 + 3 + 4 + 7 = 16">{ex9(onMst)}</FigureBox>
+      <FigureBox title="Korteste-vei-tre fra A: total vekt 2 + 3 + 5 + 8 = 18, men avstanden til E er 13">{ex9(onSp)}</FigureBox>
     </div>
   );
 }
@@ -158,8 +67,8 @@ export function BfsDjFig() {
   const bfsOn = (a, b) => (BFS_EDGES.has(a + ">" + b) || BFS_EDGES.has(b + ">" + a) ? "tree" : "plain");
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
-      <Box title="BFS fra A: færrest kanter. Til E: A → C → E, 2 kanter og vekt 6 + 8 = 14." maxW={330}>{ex9(bfsOn)}</Box>
-      <Box title="Dijkstra fra A: lavest vekt. Til E: A → B → C → E, 3 kanter og vekt 2 + 3 + 8 = 13." maxW={330}>{ex9((a, b) => (DJ_EDGES.has(a + ">" + b) || DJ_EDGES.has(b + ">" + a) ? "tree" : "plain"))}</Box>
+      <FigureBox title="BFS fra A: færrest kanter. Til E: A → C → E, 2 kanter og vekt 6 + 8 = 14.">{ex9(bfsOn)}</FigureBox>
+      <FigureBox title="Dijkstra fra A: lavest vekt. Til E: A → B → C → E, 3 kanter og vekt 2 + 3 + 8 = 13.">{ex9((a, b) => (DJ_EDGES.has(a + ">" + b) || DJ_EDGES.has(b + ">" + a) ? "tree" : "plain"))}</FigureBox>
     </div>
   );
 }
@@ -172,9 +81,9 @@ export function NegKantFig() {
   ];
   const edges = [{ u: "s", v: "a", w: 4, kind: "plain" }, { u: "a", v: "b", w: -3, kind: "cur" }];
   return (
-    <Box title="En negativ kant alene er ikke et problem: b får d = 4 − 3 = 1, og det er en endelig, riktig avstand." maxW={360}>
+    <FigureBox title="En negativ kant alene er ikke et problem: b får d = 4 − 3 = 1, og det er en endelig, riktig avstand.">
       <GraphFigure nodes={nodes} edges={edges} W={340} H={230} showD />
-    </Box>
+    </FigureBox>
   );
 }
 
@@ -217,7 +126,7 @@ export function TopoFig() {
     </g>
   );
   return (
-    <Box title="Alle piler peker til høyre. En pil bakover gir sykel." maxW={380}>
+    <FigureBox title="Alle piler peker til høyre. En pil bakover gir sykel.">
       <svg viewBox="0 0 310 150" style={{ width: "100%", maxWidth: 420, height: "auto", display: "block", margin: "0 auto" }} role="img" aria-label="Topologisk rekkefølge">
         <defs>
           <marker id="topo10" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto">
@@ -237,7 +146,7 @@ export function TopoFig() {
         <line x1={xs[4]} y1={120} x2={xs[1]} y2={120} style={{ stroke: "var(--theme-v-bad, #dc2626)" }} strokeWidth="2.5" strokeDasharray="6 4" markerEnd="url(#topo10r)" />
         <text x="155" y="140" textAnchor="middle" fontSize="13" fontWeight="600" style={{ fill: "var(--theme-v-bad, #dc2626)" }}>{"bakoverpil: sykel"}</text>
       </svg>
-    </Box>
+    </FigureBox>
   );
 }
 
@@ -260,8 +169,8 @@ export function PrimDijkstraGrafFig() {
   });
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
-      <Box title="Prim: key(C) = 3. Den letteste kanten fra treet A–B til C er B–C (vekt 3)." maxW={330}>{left}</Box>
-      <Box title="Dijkstra: d(C) = 5. Hele veien fra A er A → B → C = 2 + 3." maxW={330}>{right}</Box>
+      <FigureBox title="Prim: key(C) = 3. Den letteste kanten fra treet A–B til C er B–C (vekt 3).">{left}</FigureBox>
+      <FigureBox title="Dijkstra: d(C) = 5. Hele veien fra A er A → B → C = 2 + 3.">{right}</FigureBox>
     </div>
   );
 }
@@ -280,9 +189,9 @@ export function BensinFig() {
     { u: "Octan", v: "Xero", w: 40, kind: "rej" }
   ];
   return (
-    <Box title="Bensinpriser: prisen i en stasjon pluss transportkostnaden. Billigst til Dinoco er via Octan: 30 + 10 = 40." maxW={380}>
+    <FigureBox title="Bensinpriser: prisen i en stasjon pluss transportkostnaden. Billigst til Dinoco er via Octan: 30 + 10 = 40.">
       <GraphFigure nodes={nodes} edges={edges} W={340} H={270} showD />
       <div className="small" style={{ textAlign: "center", marginTop: 4 }}>{pathText("Den stiplete veien er dyrere. Hver ny bedre pris er en RELAX.")}</div>
-    </Box>
+    </FigureBox>
   );
 }

@@ -6,7 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 
-let server, tex, mathText, lec3, lec9, lec11, lec12, clock, roles, player;
+let server, tex, mathText, lec3, lec9, allPairs, lec12, clock, roles, player;
 before(async () => {
   server = await createServer({
     configFile: false, appType: "custom", logLevel: "error",
@@ -14,12 +14,12 @@ before(async () => {
     optimizeDeps: { noDiscovery: true },
   });
   const load = path => server.ssrLoadModule(`/src/${path}`);
-  [tex, mathText, lec3, lec9, lec11, lec12, clock, roles, player] = await Promise.all([
+  [tex, mathText, lec3, lec9, allPairs, lec12, clock, roles, player] = await Promise.all([
     "components/lesson/TeX.tsx",
     "components/common/MathText/texToHtml.ts",
     "subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk-farger.tsx",
     "subjects/tdt4120/lectures/forelesning-09/lec9-farger.tsx",
-    "subjects/tdt4120/lectures/forelesning-11/lec11-farger.tsx",
+    "subjects/tdt4120/bibliotek/korteste-vei-alle-par/farger.ts",
     "subjects/tdt4120/lectures/forelesning-12/lec12-farger.tsx",
     "subjects/tdt4160/lectures/shared/klokkesyklus.tsx",
     "subjects/tdt4160/lectures/forelesning-03/lec3-farger.ts",
@@ -60,7 +60,7 @@ test("many formula colours keep separate values", () => {
 
 test("the symbols in the master theorem and in lectures 11 and 12 follow the theme", () => {
   assert.ok(html(tex.TeX, { s: lec3.mc("k", "k") }).includes("color:var(--v-p, #92400e)"));
-  const markup = mathText.texToHtml(lec11.colourFormula11("d_{ij} + \\pi"));
+  const markup = mathText.texToHtml(allPairs.colourFormula("d_{ij} + \\pi"));
   for (const role of ["d", "i", "j", "pi"]) assert.ok(markup.includes(`color:var(--c11-${role}, `), role);
   const flow = mathText.texToHtml(lec12.colourFormula12("c_f(u, v) = c(u, v) - f(u, v)"));
   for (const role of ["cf", "c", "f"]) assert.ok(flow.includes(`color:var(--c12-${role}, `), role);

@@ -18,7 +18,8 @@ const bankSource = await readFile(new URL("algoritmebanken.tsx", dir), "utf8");
 const bankNames = [...bankSource.matchAll(/\{ n: "([^"]+)", (?:pal: \w+, )?l: "/g)].map(match => match[1]);
 const { KT, kjoretidRader: rowsOf, VARIABLER } = await load("lectures/algoritmebank/kjoretid.ts");
 const { HV } = await load("lectures/algoritmebank/hvordan.ts");
-const { factsOf, FROM_LIBRARY } = await load("lectures/algoritmebank/fakta.ts");
+const { factsOf } = await load("lectures/algoritmebank/fakta.ts");
+const { ALGORITHMS } = await load("bibliotek/algoritmer/register.ts");
 const kjoretidRader = name => rowsOf(factsOf({ n: name }).runtimes);
 
 test("the algorithm bank has unique entry names", () => {
@@ -53,10 +54,11 @@ test("Heapsort keeps its best case and separates equal keys from distinct keys",
 });
 
 test("an algorithm in the library is not described in the bank as well", () => {
-  for (const name of Object.keys(FROM_LIBRARY)) {
+  for (const name of Object.keys(ALGORITHMS)) {
     assert.ok(bankNames.includes(name), `ukjent oppføring «${name}»`);
     for (const table of [KT, VARIABLER, HV]) assert.ok(!(name in table), `${name} står også i algoritmebanken`);
-    assert.doesNotMatch(bankSource, new RegExp(`\\{ n: "${name}",[^\\n]* d: "`));
+    // Only the name, the lecture and the search words belong to the bank.
+    assert.doesNotMatch(bankSource, new RegExp(`\\{ n: "${name.replace(/[()]/g, "\\$&")}",[^\\n]* (?:d|sim|code): `));
   }
 });
 

@@ -13,9 +13,9 @@ function varKey(name: string) {
   return name;
 }
 
+export type PathVariable = readonly [name: string, value: unknown];
 // Variabelpanelet: navn og verdi i variabelens farge. Forklaringen står i den gule boksen.
-export function VariablePanel({ vars }: { vars?: readonly (readonly [string, unknown])[] }) {
-  if (!vars || !vars.length) return <div style={{ marginTop: 8, minHeight: 36 }} />;
+export function VariablePanel({ vars }: { vars: readonly PathVariable[] }) {
   return (
     <div style={{ marginTop: 8, padding: "6px 10px", border: "1px solid var(--line)", borderRadius: 12, display: "flex", flexWrap: "wrap", gap: "6px 14px", alignItems: "center" }}>
       {vars.map(([name, val], k) => {

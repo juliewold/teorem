@@ -230,57 +230,6 @@ export const HV = {
     f: ["Kantvektene trenger ikke være forskjellige eller positive. Roten har forelder NIL, så den legger ikke en kant til treet."],
     s: ["Vokser ett tre om gangen uten å sortere alle kanter. Kjøretiden avhenger av prioritetskøen. Fibonacci-haug reduserer kostnaden ved nøkkeloppdatering."]
   },
-  "Bellman-Ford": {
-    p: "Gitt en rettet, vektet graf og kilde $s$, returner FALSE ved en nåbar negativ sykel. Ellers returner TRUE med avstander og forgjengere.",
-    h: "Initialiser og relakser alle kanter i $V-1$ runder. Test deretter alle kanter for en mulig forbedring. En runde uten endringer kan brukes til tidlig stopp i en implementasjon.",
-    k: "Etter runde $i$ er avstanden riktig for noder med en korteste sti på høyst $i$ kanter: forgjengeren på en slik sti var riktig før runden. Uten nåbar negativ sykel har hver nåbar node en korteste sti med høyst $V-1$ kanter, så etter $V-1$ runder er alle avstandene riktige. Hvis en kant fortsatt kan forbedres etter kontrollrunden, finnes en nåbar negativ sykel. Ellers gir ulikhetene $d(v)\\le d(u)+w(u,v)$ langs en sykel at $w(\\text{sykel})\\ge 0$.",
-    f: ["Kilden $s$ må være en node i grafen. En negativ sykel oppdages bare hvis den kan nås fra $s$. Grafen trenger ikke være sammenhengende. Med kantliste er kjøretiden $\\Theta(VE)$ når $E\\ge 1$; uten kanter er den $\\Theta(V)$, fordi bare initialiseringen gjenstår. Med nabolister må hver runde også besøke alle nodene, og da blir kjøretiden $O(V^2+VE)$."],
-    s: ["Tåler negative vekter og oppdager nåbare negative sykler. Den oppgitte prosedyren bruker flere gjennomganger og returnerer et boolsk svar ved sykel, uten å klassifisere alle berørte noder."]
-  },
-  "DAG-Shortest-Paths": {
-    p: "Gitt en rettet asyklisk graf med vekter og kilde $s$, finn alle avstander fra $s$ og forgjengerne. Unåbare noder har $d=\\infty$.",
-    h: "Sorter topologisk. Initialiser og skann nodene i sortert rekkefølge. Relakser utkantene til noden du står ved. Eksempel: $s\\to a$ med 3 og $a\\to b$ med −2 gir $d[a]=3$, så $d[b]=1$.",
-    k: "Når en node behandles, er alle inn-naboene allerede behandlet. Siste kant på en korteste sti er derfor relaksert fra et riktig estimat. Dette er bottom-up DP: behold minimum fra innkantene, med $d[s]=0$ og $\\infty$ der ingen vei finnes.",
-    s: ["Én gjennomgang etter topologisk sortering, også med negative vekter. Krever en DAG."]
-  },
-  "Initialize-Single-Source": {
-    p: "Gitt en graf og en kilde $s$ i grafen, klargjør avstand og forgjenger for hver node.",
-    h: "Sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL. Sett deretter $d[s]=0$. Med kilde A og noder A, B og C blir $d=(0,\\infty,\\infty)$.",
-    k: "Den tomme stien til $s$ har vekt 0. For alle andre noder kjenner vi foreløpig ingen sti. Ingen forgjenger er valgt ennå.",
-    s: ["Samme starttilstand for alle tre algoritmene. Avstandene til andre noder beregnes ved Relax."]
-  },
-  "RELAX": {
-    p: "Gitt en kant $u\\to v$, vekt og estimater fra samme kilde, oppdater $d[v]$ og forgjengeren dersom veien via $u$ er kortere.",
-    h: "Hvis $d[u]=3$, kanten veier 2 og $d[v]=8$, sett $d[v]=5$ og $\\pi[v]=u$. Ved lik eller høyere kandidat beholdes begge feltene. En unåbar avsender med $d[u]=\\infty$ gir ingen forbedring.",
-    k: "Trekantulikheten sier $\\delta(s,v)\\le\\delta(s,u)+w(u,v)$. Estimatene er øvre grenser fordi hver endelig verdi kommer fra en faktisk rute. En unåbar node forblir på $\\infty$. Konvergens: på siste kant av en korteste sti gir riktig $d[u]$ riktig $d[v]$. Derfor virker stirelaksering langs korteste sti i rekkefølge, også med andre kall mellom. Når alle estimatene er riktige og ingen negativ sykel nås, danner forgjengerne et korteste-vei-tre på nåbare noder.",
-    s: ["Konstant arbeid for én kant. Rekkefølgen til Relax-kallene avgjør når hele løsningen er ferdig."]
-  },
-  "PRINT-PATH (sti fra π)": {
-    p: "Gitt en kilde $s$, et mål $v$ og en ferdig forgjengerstruktur fra $s$, skriv ut én korteste sti eller meld at den mangler.",
-    h: "Følg forgjengerne til roten og skriv ut nodene på returen, slik at kilden kommer først. NIL ved et mål ulikt $s$ betyr at det ikke finnes en sti.",
-    k: "I korteste-vei-treet går hver peker ett steg nærmere roten. Returen fra rekursjonen skriver ut nodene i motsatt rekkefølge av oppslagene.",
-    s: ["Bruker bare én sti, men forutsetter en gyldig forgjengerstruktur. Rekursjonen bruker plass proporsjonalt med antallet noder på stien."]
-  },
-  "Floyd-Warshall": {
-    p: "Gitt en rettet, vektet graf med $n=|V|$ noder, finn korteste avstand for hvert ordnet par. Rad $i$ er kilden og kolonne $j$ målet. $\\infty$ betyr at målet ikke kan nås.",
-    h: "Start med vektmatrisen: 0 på diagonalen, kantvekt der det er kant, og $\\infty$ ellers. For hvert $k$, sammenlign $D[i,j]$ med $D[i,k]+D[k,j]$. Hvis gammel verdi er 8 og delveiene veier 3 og 2, skriv inn 5. Ved forbedring kopieres $\\pi_{kj}$ til $\\pi_{ij}$: det siste steget inn i $j$ kommer fra delstien som starter i $k$.",
-    k: "Etter runde $k$ er $D[i,j]$ korteste avstand med mellomnoder blant $1,\\ldots,k$. Ved $k=0$ kan vi bare bruke direkte kanter eller den tomme stien. Uten negative sykler kan vi velge en korteste sti som bruker $k$ høyst én gang. Uten $k$ beholdes det gamle delproblemet. Via $k$ deles stien i to korteste delstier med mellomnoder fra forrige runde. Minimum av de to valgene gir invarianten og etter siste runde er alle mellomnoder tillatt.",
-    f: ["Negative kanter er tillatt. For gyldige avstander og forgjengere for alle par må grafen være uten negative sykler. En negativ diagonalverdi avslører en slik sykel."],
-    s: ["Én avstandsmatrise holder fordi $D[k,k]=0$ og dermed endres verken rad eller kolonne $k$ i runden. Metoden er gunstig for tette grafer og gjør kubisk arbeid også når det er få kanter."]
-  },
-  "PRINT-ALL-PAIRS-SHORTEST-PATH": {
-    p: "Gitt en ferdig forgjengermatrise og et ordnet par $(i,j)$, skriv ut en korteste sti fra $i$ til $j$ eller meld at den ikke finnes.",
-    h: "Hold rad $i$ fast. Er $i=j$, skriv ut $i$. Er $\\pi_{ij}$ NIL ellers, finnes ingen sti. Ellers kall prosedyren på $(i,\\pi_{ij})$ og skriv ut $j$ på returen. Eksempel: $\\pi_{AD}=C$, $\\pi_{AC}=B$ og $\\pi_{AB}=A$ gir utskriften A, B, C, D.",
-    k: "Hvert kall forkorter den valgte stien med én kant. Når kilden er skrevet ut, legger hvert returnerende kall til neste node, slik at utskriften går forfra.",
-    f: ["Matrisen må beskrive gyldige korteste-vei-trær, for eksempel fra Floyd-Warshall uten negative sykler. Et endelig tall i avstandsmatrisen alene angir ingen forgjenger."],
-    s: ["Skriver bare ut stien for det valgte paret. Oppslag i matrisen er konstante, mens rekursjonen bruker én ramme per utskrevet node."]
-  },
-  "Transitive-Closure": {
-    p: "Gitt en rettet graf, returner en boolsk matrise der $T[i,j]=1$ akkurat når $j$ kan nås fra $i$. Den tomme stien gir alltid 1 på diagonalen.",
-    h: "Sett diagonalen og cellene for direkte kanter til 1, resten til 0. Prøv mellomnode $k$ for hvert par. Hvis $T[i,k]=T[k,j]=1$, sett $T[i,j]=1$. En eksisterende ener beholdes.",
-    k: "Etter runde $k$ viser matrisen stier med mellomnoder blant $1,\\ldots,k$. En sti kan finnes allerede, eller gå via $k$ og bestå av to stier som fantes i forrige runde. Derfor virker $t_{ij}\\vee(t_{ik}\\wedge t_{kj})$. En rute som gjentar noder kan forkortes til en sti, så det holder å vurdere ett besøk i $k$.",
-    s: ["Bruker direkte oppslag i en boolsk matrise. Kantvekter og negative sykler påvirker ikke nåbarheten. Resultatet gir ingen avstander eller forgjengere."]
-  },
   "Ford-Fulkerson-Method og Ford-Fulkerson": {
     p: "Gitt et rettet nett med kilde $s$, sluk $t$ og ikke-negative kapasiteter, finn en flyt med størst mulig netto utstrøm fra $s$. Hver kant må holde seg innenfor kapasiteten. Ved andre noder enn $s,t$ skal innflyt være lik utflyt.",
     h: "Start med nullflyt. Finn en $s$–$t$-sti i restnettet. Ta minste restkapasitet langs stien som flaskehals. Legg den til på framoverkanter og trekk den fra på bakoverkanter. Gjenta fra det nye restnettet.",

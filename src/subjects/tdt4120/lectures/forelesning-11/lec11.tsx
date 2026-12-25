@@ -12,12 +12,15 @@ import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNot
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { rt } from "../../../../components/lesson/teachingText";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { colourFormula11, colourMath11 as c } from "./lec11-farger";
-import { GrafMatrisFig, KFig, NegSyklusFig, StiFig, TrekantFig } from "./lec11-figurer";
-import { SimFloyd, SimFwPath, SimTransClosure } from "./lec11-sim";
+import { FloydSimulation } from "../../bibliotek/algoritmer/floyd-warshall/Simulering";
+import { PrintAllPairsSimulation } from "../../bibliotek/algoritmer/print-all-pairs/Simulering";
+import { TransitiveSimulation } from "../../bibliotek/algoritmer/transitive-closure/Simulering";
+import { WeightMatrixFigure } from "../../bibliotek/korteste-vei-alle-par/Begrepsfigurer";
+import { colourFormula, colourMath as c } from "../../bibliotek/korteste-vei-alle-par/farger";
+import { KFig, NegSyklusFig, StiFig, TrekantFig } from "./lec11-figurer";
 
 // i, j, k, d og π har samme farge i teksten som i figurene, matrisene og pseudokoden.
-const FLOYD_WARSHALL = colourFormula11("d_{ij}^{(k)} = \\min\\bigl(d_{ij}^{(k-1)},\\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\bigr)");
+const FLOYD_WARSHALL = colourFormula("d_{ij}^{(k)} = \\min\\bigl(d_{ij}^{(k-1)},\\ d_{ik}^{(k-1)} + d_{kj}^{(k-1)}\\bigr)");
 
 function ProblemAndMatrices() {
   return (
@@ -30,7 +33,7 @@ function ProblemAndMatrices() {
       ]} />
       <h3>Grafen blir til en matrise</h3>
       <p>{rt("Samme graf gjennom forelesningen (lysark s. 407). Til venstre grafen, til høyre vektmatrisen $W$.")}</p>
-      <GrafMatrisFig />
+      <WeightMatrixFigure />
       <ul className="plain">
         <li><b>{rt(c("Rad $i$ og kolonne $j$"))}</b> {rt(c("er nodene. Cellen $(i, j)$ er vekten på kanten $i \\to j$."))}</li>
         <li><b>Diagonalen er 0.</b> En node er null unna seg selv, uten kant.</li>
@@ -85,8 +88,8 @@ function TransitiveClosure() {
       <p><b>Problem:</b> Finn ut om det finnes en vei mellom hvert par av noder, uten å bry seg om lengden.</p>
       <p><b>Input:</b> Grafen på lysark s. 65, med 5 noder og 7 kanter. Startmatrisen T(0) er 1 på diagonalen og der det er kant.</p>
       <p><b>Resultat:</b> Den transitive lukningen T*, med 1 der det finnes en vei.</p>
-      <SimTransClosure />
-      <LessonFormula latex={colourFormula11("t_{ij} = t_{ij} \\vee (t_{ik} \\wedge t_{kj})")}
+      <TransitiveSimulation />
+      <LessonFormula latex={colourFormula("t_{ij} = t_{ij} \\vee (t_{ik} \\wedge t_{kj})")}
         caption={c("Det finnes en vei fra $i$ til $j$ hvis den allerede finnes, eller hvis det finnes en vei via $k$.")} />
       <p>{rt(c("Én tabell er nok. Rad og kolonne $k$ endres ikke i runde $k$, fordi diagonalen er 1."))}</p>
       <ExamSection ids={["e17d-4", "e24a-15", "e18a-12"]} />
@@ -104,7 +107,7 @@ function FloydWarshall() {
       <p><b>Problem:</b> {rt(c("Finn korteste vei mellom alle par. I runde $k$ er $i$ startnoden (rad), $j$ målnoden (kolonne), og $k$ den nye tillatte mellomnoden."))}</p>
       <p><b>Input:</b> {rt("Vektmatrisen $W$ for grafen på lysark s. 407, med 5 noder og to negative kanter (ingen negativ sykel).")}</p>
       <p><b>Resultat:</b> {rt(c("Matrisen $D$ med korteste avstander, og forgjengermatrisen $\\Pi$."))}</p>
-      <SimFloyd />
+      <FloydSimulation />
       <h3>Hvorfor én matrise er nok</h3>
       <p>{rt(c("Rad og kolonne $k$ endres ikke i runde $k$, fordi $d_{kk} = 0$. Derfor kan vi oppdatere tabellen på stedet."))}</p>
       <h3>Kjøretid og plass</h3>
@@ -131,7 +134,7 @@ function Predecessors() {
       <p><b>Problem:</b> {rt(c("Skriv ut en korteste sti fra $i$ til $j$ ved å følge forgjengerne $\\pi$ baklengs fra $j$."))}</p>
       <p><b>Input:</b> {rt(c("Forgjengermatrisen $\\Pi$ etter Floyd-Warshall på grafen i lysark s. 407, med $i = 1$ og $j = 2$."))}</p>
       <p><b>Resultat:</b> Stien 1 → 5 → 4 → 3 → 2, skrevet ut i riktig rekkefølge.</p>
-      <SimFwPath />
+      <PrintAllPairsSimulation />
       <h3>{rt(c("Et lite eksempel: følg $\\Pi$ baklengs"))}</h3>
       <p>{rt("Noder A–D, med kantene $A \\to B$ (2), $A \\to C$ (8), $B \\to C$ (−1), $B \\to D$ (7) og $C \\to D$ (2). Vi vil ha veien fra $A$ til $D$:")}</p>
       <LessonTable label="Å følge forgjengerne fra D til A" columns={["Steg", "Les", "Verdi", "Betyr"]} rows={[
@@ -182,7 +185,7 @@ function Review() {
       ]} />
       <h3>Rekurrensene</h3>
       <LessonFormula latex={FLOYD_WARSHALL} caption={c("Floyd-Warshall, med $d_{ij}^{(0)} = w_{ij}$.")} />
-      <LessonFormula latex={colourFormula11("t_{ij}^{(k)} = t_{ij}^{(k-1)} \\vee \\bigl(t_{ik}^{(k-1)} \\wedge t_{kj}^{(k-1)}\\bigr)")} caption="Transitiv lukning." />
+      <LessonFormula latex={colourFormula("t_{ij}^{(k)} = t_{ij}^{(k-1)} \\vee \\bigl(t_{ik}^{(k-1)} \\wedge t_{kj}^{(k-1)}\\bigr)")} caption="Transitiv lukning." />
       <h3>Algoritmer og kjøretid</h3>
       <LessonTable label="Algoritmene i forelesningen" rowNames columns={["Algoritme", "Kjøretid", "Nøkkelidé"]} rows={[
         ["Floyd-Warshall", "$\\Theta(n^3)$", "legg til én mellomnode om gangen"],

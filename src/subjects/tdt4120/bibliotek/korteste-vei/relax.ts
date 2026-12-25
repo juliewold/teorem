@@ -14,10 +14,25 @@ export function initializeSingleSource(nodes: readonly string[], source: string)
   };
 }
 
-/** Changes v.d and v.π in `estimates` when the way through u is shorter. */
-export function relax({ d, pi }: Estimates, u: string, v: string, w: number): Relaxation {
+/** Line 1 of Relax. Changes nothing. */
+export function compare({ d }: Estimates, u: string, v: string, w: number): Relaxation {
   const du = d[u], dv = d[v], sum = du + w;
-  const updated = dv > sum;
-  if (updated) { d[v] = sum; pi[v] = u; }
-  return { u, v, w, du, dv, sum, updated };
+  return { u, v, w, du, dv, sum, updated: dv > sum };
+}
+
+/** Changes v.d and v.π in `estimates` when the way through u is shorter. */
+export function relax(estimates: Estimates, u: string, v: string, w: number): Relaxation {
+  const relaxed = compare(estimates, u, v, w);
+  if (relaxed.updated) { estimates.d[v] = relaxed.sum; estimates.pi[v] = u; }
+  return relaxed;
+}
+
+/** The order edges are relaxed in, when it is not the order the graph lists them in. */
+export type EdgeOrder = readonly (readonly [from: string, to: string])[];
+export function edgesInOrder({ E }: WeightedGraph, order: EdgeOrder): Edge[] {
+  return order.map(([u, v]) => {
+    const edge = E.find(([from, to]) => from === u && to === v);
+    if (!edge) throw new Error(`Mangler kanten ${u} → ${v}`);
+    return edge;
+  });
 }

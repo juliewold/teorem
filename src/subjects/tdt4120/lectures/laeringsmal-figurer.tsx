@@ -20,11 +20,14 @@ import { SimKnapsackFill } from "./forelesning-06/lec6-ryggsekk";
 import { SimActivitySelector, SimHuffman } from "./forelesning-07/lec7-slide-sim";
 import { SimBFS, SimDFS, SimH9, SimSCC, SimTopo } from "./forelesning-08/lec8-slide-sim";
 import { SimDisjoint, SimGeneric, SimKruskal, SimPrim, SpenntreFig } from "./forelesning-09/lec9-sim";
-import { DpKoblingFig, KorresTreFig, NegSyklerFig, RaskesteVeiFig } from "./forelesning-10/lec10-figurer";
+import { FastestWayFigure, MinimumFigure, NegativeCyclesFigure, ShortestPathTreeFigure } from "../bibliotek/korteste-vei/Begrepsfigurer";
+import { BellmanFordSimulation } from "../bibliotek/algoritmer/bellman-ford/Simulering";
+import { DagSimulation } from "../bibliotek/algoritmer/dag-shortest-paths/Simulering";
 import { DijkstraSimulation } from "../bibliotek/algoritmer/dijkstra/Simulering";
-import { SimRelax } from "./forelesning-10/lec10-relax-sim";
-import { SimBellmanFord, SimDag } from "./forelesning-10/lec10-sim";
-import { SimFloyd, SimFwPath, SimTransClosure } from "./forelesning-11/lec11-sim";
+import { FloydSimulation } from "../bibliotek/algoritmer/floyd-warshall/Simulering";
+import { PrintAllPairsSimulation } from "../bibliotek/algoritmer/print-all-pairs/Simulering";
+import { RelaxSimulation } from "../bibliotek/algoritmer/relax/Simulering";
+import { TransitiveSimulation } from "../bibliotek/algoritmer/transitive-closure/Simulering";
 import { SimBipMatch, SimEdmondsKarp, SimFF, SimFlowBasics, SimMinCut, SimResidual } from "./forelesning-12/lec12-sim";
 import { N13BevisFig, N13BitsFig, N13CertFig, N13CircuitFig, N13EncodingFig, N13RetningFig, N13TypesFig, N13KlasseFig } from "./forelesning-13/lec13-figurer";
 import { N14ChainFig, N14CycleCompareFig, N14DomFig, N14SubsetTable, N14ThreeCnfFig } from "./forelesning-14/lec14-figurer";
@@ -70,17 +73,17 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "I3": SimGeneric,
   "I5": SimKruskal,
   "I6": SimPrim,
-  "J1": RaskesteVeiFig,
-  "J3": NegSyklerFig,
-  "J5": KorresTreFig,
-  "J6": SimRelax,
-  "J8": SimBellmanFord,
-  "J9": SimDag,
-  "J10": DpKoblingFig,
+  "J1": FastestWayFigure,
+  "J3": NegativeCyclesFigure,
+  "J5": ShortestPathTreeFigure,
+  "J6": RelaxSimulation,
+  "J8": BellmanFordSimulation,
+  "J9": DagSimulation,
+  "J10": MinimumFigure,
   "J11": DijkstraSimulation,
-  "K1": SimFwPath,
-  "K2": SimFloyd,
-  "K3": SimTransClosure,
+  "K1": PrintAllPairsSimulation,
+  "K2": FloydSimulation,
+  "K3": TransitiveSimulation,
   "L1": SimFlowBasics,
   "L3": SimResidual,
   "L8": SimFF,

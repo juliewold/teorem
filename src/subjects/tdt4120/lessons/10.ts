@@ -1,8 +1,13 @@
-import { lessonLines } from "../../../components/lesson/PseudocodeWindow/codeLines";
+import { lessonLines, type CodeLine } from "../../../components/lesson/PseudocodeWindow/codeLines";
 import type { Lesson } from "../../../components/lesson/types";
+import { BELLMAN_FORD_CODE } from "../bibliotek/algoritmer/bellman-ford/pseudokode";
+import { DAG_CODE } from "../bibliotek/algoritmer/dag-shortest-paths/pseudokode";
 import { DIJKSTRA_CODE } from "../bibliotek/algoritmer/dijkstra/pseudokode";
+import { INITIALIZE_CODE } from "../bibliotek/algoritmer/initialize-single-source/pseudokode";
+import { RELAX_CODE } from "../bibliotek/algoritmer/relax/pseudokode";
 import { BellmanFordPassFigure, DagFigure, DijkstraNegativeFigure, DijkstraTraceFigure, NegativeCycleFigure, RelaxFigure } from "./figures10";
 
+const indented = (code: readonly CodeLine[]) => lessonLines(code).map(line => "    " + line);
 const drive = (label: string, id: string) => ({ label, url: `https://drive.google.com/file/d/${id}/view`, kind: "drive" as const });
 
 // Based on the pensum booklet (lecture 10, goals J1–J11, chapter 22 innledning og 22.1–22.3), the lecture slides, exercise 10
@@ -94,15 +99,8 @@ export const lesson: Lesson = {
       blocks: [
         { type: "text", text: "Alle algoritmene begynner med det samme: $s.d = 0$, og $v.d = \\infty$ for alle andre noder. Estimatene kan bare senkes. Kanten $(u, v)$ slakkes ved at vi sjekker om en kortere vei til $v$ går via $u$." },
         { type: "pseudocode", title: "Initialize-Single-Source(G, s) og Relax(u, v, w)", lines: [
-          "Initialize-Single-Source(G, s)",
-          "    for each vertex v ∈ G.V",
-          "        v.d = ∞",
-          "        v.π = nil",
-          "    s.d = 0",
-          "Relax(u, v, w)",
-          "    if v.d > u.d + w(u, v)",
-          "        v.d = u.d + w(u, v)",
-          "        v.π = u",
+          "Initialize-Single-Source(G, s)", ...indented(INITIALIZE_CODE),
+          "Relax(u, v, w)", ...indented(RELAX_CODE),
         ], caption: "Initialize-Single-Source setter estimatene. Relax er den eneste operasjonen som endrer dem: den senker $v.d$ hvis det finnes en kortere vei via $u$, og registrerer $u$ som forgjenger. Lysarkene kaller dette Relax(u, v, w) (J6)." },
         { type: "figure", component: RelaxFigure, caption: "Relax på kanten (u, v) med vekt 3, der $u.d = 4$. Til venstre er $v.d = 10$, så senkes den til 7. Til høyre er $v.d = 5$, og den står. Det er aldri nødvendig å øke estimatet." },
         { type: "box", variant: "definition", title: "Egenskaper ved korteste veier og oppdatering (J7)", blocks: [
@@ -127,13 +125,7 @@ export const lesson: Lesson = {
       blocks: [
         { type: "text", text: "I en DAG kan vi løse problemet med dynamisk programmering. For $v \\ne s$ gjelder rekursjonen under, der minimum tas over alle inn-naboer $u$ av $v$. Delproblemene er $\\delta(s, u)$, og delinstansgrafen er grafen selv. Siden det ikke finnes sykler, terminerer rekursjonen." },
         { type: "formula", latex: "\\delta(s, v) = \\min_{(u, v) \\in E} \\{\\, \\delta(s, u) + w(u, v) \\,\\}, \\qquad \\delta(s, s) = 0", name: "Rekursjon for korteste vei i en DAG", caption: "Dette er dynamisk programmering. Bare de noder som kan nås fra $s$, får en endelig verdi. Resten har $\\delta = \\infty$." },
-        { type: "pseudocode", title: "DAG-Shortest-Paths(G, w, s)", lines: [
-          "topologically sort G",
-          "Initialize-Single-Source(G, s)",
-          "for each vertex u, in topologically sorted order",
-          "    for each vertex v ∈ G.Adj[u]",
-          "        Relax(u, v, w)",
-        ], caption: "Den topologiske sorteringen sikrer at alle inn-kanter til $u$ er slakket før vi behandler $u$. Vi bruker ut-kanter (den som sprer informasjon, «reaching»), og ikke inn-kanter («pulling»). Det er ofte enklere å finne ut-naboer, og verdien $u.d$ er riktig når vi kommer til $u$." },
+        { type: "pseudocode", title: "DAG-Shortest-Paths(G, w, s)", lines: lessonLines(DAG_CODE), caption: "Den topologiske sorteringen sikrer at alle inn-kanter til $u$ er slakket før vi behandler $u$. Vi bruker ut-kanter (den som sprer informasjon, «reaching»), og ikke inn-kanter («pulling»). Det er ofte enklere å finne ut-naboer, og verdien $u.d$ er riktig når vi kommer til $u$." },
         { type: "figure", component: DagFigure, caption: "Egen DAG med én negativ kant (b–c) og én negativ kant (d–e). Den topologiske ordenen er a, b, c, d, e, og de fremhevede kantene er de som gir korteste vei til hver node. Verdiene er regnet ut av algoritmen." },
         { type: "box", variant: "theorem", title: "Korrekthet", blocks: [
           { type: "text", text: "**Påstand:** etter kjøringen er $v.d = \\delta(s, v)$ for alle $v$. **Bevis ved induksjon på den topologiske ordenen:** for $s$ er $s.d = 0 = \\delta(s, s)$. Noder som ikke kan nås fra $s$, får $\\infty$ og påvirker ingen andre. Anta at $x.d = \\delta(s, x)$ for alle noder før $u$. Alle inn-kanter $(x, u)$ er da slakket etter at $x$ er behandlet, og $u.d = \\min_x \\{x.d + w(x, u)\\}$. Med induksjonshypotesen er dette $\\min_x \\{\\delta(s, x) + w(x, u)\\} = \\delta(s, u)$ etter rekursjonen." },
@@ -158,16 +150,7 @@ export const lesson: Lesson = {
       title: "Bellman-Ford",
       blocks: [
         { type: "text", text: "En korteste enkel sti har høyst $|V| - 1$ kanter. Bellman-Ford slakker derfor alle kanter $|V| - 1$ ganger, i en fast rekkefølge. Etter $i$ gjennomganger er alle korteste veier med høyst $i$ kanter riktige. Hvis vi trenger flere gjennomganger, har vi en negativ sykel nåbar fra $s$." },
-        { type: "pseudocode", title: "Bellman-Ford(G, w, s)", lines: [
-          "Initialize-Single-Source(G, s)",
-          "for i = 1 to |G.V| − 1",
-          "    for each edge (u, v) ∈ G.E",
-          "        Relax(u, v, w)",
-          "for each edge (u, v) ∈ G.E",
-          "    if v.d > u.d + w(u, v)",
-          "        return false",
-          "return true",
-        ], caption: "Linje 2–4: $|V| - 1$ gjennomganger av alle kantene. Linje 5–7: én kontrollrunde. Finnes det en kant som kan slakkes, er det en negativ sykel nåbar fra $s$, og vi returnerer false. Ellers returnerer vi true, og estimatene er riktige." },
+        { type: "pseudocode", title: "Bellman-Ford(G, w, s)", lines: lessonLines(BELLMAN_FORD_CODE), caption: "Linje 2–4: $|V| - 1$ gjennomganger av alle kantene. Linje 5–7: én kontrollrunde. Finnes det en kant som kan slakkes, er det en negativ sykel nåbar fra $s$, og vi returnerer false. Ellers returnerer vi true, og estimatene er riktige." },
         { type: "figure", component: BellmanFordPassFigure, caption: "Fire noder, med kantene i en fast rekkefølge. I pass 1 får a en verdi via b, og c får riktig verdi i pass 2. Pass 3 endrer ingenting, men algoritmen gjør likevel alle |V| − 1 gjennomganger." },
         { type: "box", variant: "theorem", title: "Korrekthet, uten negative sykler", blocks: [
           { type: "text", text: "**Påstand:** hvis ingen negativ sykel er nåbar fra $s$, er $v.d = \\delta(s, v)$ for alle $v$ etter algoritmen, og den returnerer true. **Bevis:** ta en korteste vei $\\langle v_0, \\ldots, v_k \\rangle$ med $k \\le |V| - 1$. Ved induksjon på $i$ er $v_{i-1}.d = \\delta(s, v_{i-1})$ før pass $i$, så kanten $(v_{i-1}, v_i)$ gir $v_i.d = \\delta(s, v_i)$ i pass $i$, og den holder seg ved path-relaxation. Etter $|V| - 1$ pass er alle riktige. Da er trekantulikheten oppfylt for alle kanter, så kontrollrunden ikke finner noe, og returnerer true." },

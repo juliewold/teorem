@@ -9,12 +9,15 @@ Undervisningsinnholdet i Teorem har tre lag. Avhengighetene går bare én vei: f
 | Forelesning | `src/subjects/<id>/lectures/` | Rekkefølge, introduksjon, overganger og valgte eksempler. |
 
 Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbiblioteket, ikke fra en forelesning.
+En forelesning beholder figurer og simuleringer som bare den bruker. Figurer til eksamensoppgaver blir hos oppgavene.
 Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hit.
-`tests/subject-library.test.mjs` sjekker retningen. Modellen prøves ut i TDT4120 med Insertion-Sort og Dijkstra.
+`tests/subject-library.test.mjs` sjekker retningen. I TDT4120 flyttes algoritmene til biblioteket
+én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 10 og 11 er flyttet.
 
 ## En algoritme i biblioteket
 
-`src/subjects/tdt4120/bibliotek/algoritmer/<algoritme>/`, for eksempel `insertion-sort/` og `dijkstra/`:
+`src/subjects/tdt4120/bibliotek/algoritmer/<algoritme>/`, for eksempel `insertion-sort/` og `dijkstra/`. Bare `fakta.ts` er
+påkrevd. Lag de andre når algoritmen trenger dem. Initialize-Single-Source har for eksempel bare fakta og pseudokode:
 
 | Fil | Ansvar |
 |---|---|
@@ -23,16 +26,24 @@ Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hi
 | `kjoring.ts` | Kjører algoritmen på vilkårlig input (en tabell eller en graf) og gir én tilstand per steg. Bare fakta, ingen tekst eller farger. |
 | `forklaring.ts` | Forklaringen til et steg, og hvilken linje en test hopper til. |
 | `Figur.tsx` | Tegner ett steg. |
-| `Kodevindu.tsx` | Pseudokoden i det felles kodevinduet. |
+| `Kodevindu.tsx` | Pseudokoden i det felles kodevinduet, når den også vises utenfor simuleringen. |
 | `eksempler.ts` | Navngitte eksempler, når inputen er mer enn en enkel tabell. Dijkstra har én graf der algoritmen virker, og ett moteksempel. |
 | `Simulering.tsx` | Setter delene inn i `StepPlayer`. En prop velger input (`values` eller `example`). |
 
 Trenger en forelesning bare antall operasjoner, eller en kortere versjon, leser den det fra kjøringen. Ikke skriv algoritmen på nytt.
+`algoritmer/register.ts` er den ene listen over algoritmene i biblioteket: navnet, faktaene, pseudokoden og simuleringen.
+Algoritmebanken og flashcards slår opp der.
+
 Tegninger som flere algoritmer deler, ligger i `bibliotek/visninger/` (`ValueBox`).
 
-Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. `bibliotek/korteste-vei/` har Relax, fargene, tekstene, panelene
-og grafen som er felles for RELAX, Bellman-Ford, DAG-Shortest-Paths og Dijkstra. De tre første har fortsatt sine egne
-kjøringer i forelesning 10. De henter resten herfra.
+Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Familiene i korteste vei er:
+
+- `bibliotek/korteste-vei/` (fra én node): Relax, fargene, tekstene, panelene, grafen og avspilleren til RELAX, Bellman-Ford,
+  DAG-Shortest-Paths, Dijkstra og PRINT-PATH.
+- `bibliotek/korteste-vei-alle-par/` (fra alle til alle): matrisene, fargene, brikkene, tegningene og avspilleren til Floyd-Warshall,
+  Transitive-Closure og PRINT-ALL-PAIRS-SHORTEST-PATH.
+
+Figurer til begrepene i familien, som både forelesningen og pensumoppsummeringen viser, står i `Begrepsfigurer.tsx`.
 
 ## Felles byggeklosser
 
@@ -64,8 +75,8 @@ Banken eier rekkefølgen, nivåene, søkeordene og visningen. Det faglige innhol
 `lectures/algoritmebank/fakta.ts`. Er algoritmen flyttet, kommer det fra biblioteket. Ellers kommer det fra tabellene i
 `kjoretid.ts` og `hvordan.ts`. Når en algoritme flyttes:
 
-1. Lag `fakta.ts` i mappen til algoritmen, og legg den til i `FROM_LIBRARY`.
-2. Slett radene i `kjoretid.ts` og `hvordan.ts`, og beskrivelsen (`d`) i `algoritmebanken.tsx`. En test feiler hvis de blir stående.
+1. Lag `fakta.ts` i mappen til algoritmen, og legg den til i `algoritmer/register.ts`.
+2. Slett radene i `kjoretid.ts` og `hvordan.ts`, og beskrivelsen, simuleringen og koden i `algoritmebanken.tsx`. En test feiler hvis de blir stående.
 
 Når alle er flyttet, slettes tabellene.
 

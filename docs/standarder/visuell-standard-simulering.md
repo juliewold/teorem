@@ -472,7 +472,7 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
 
 ## 38. Én kilde for rollefarger, og kanter som bare endrer farge (gjelder alle forelesninger, fra forelesning 11)
 
-- **Én felles kilde.** Alle rollefarger i en forelesning står i én liste i fargefilen (`ROLLE11` i `forelesning-11/lec11-farger.tsx`
+- **Én felles kilde.** Alle rollefarger i en forelesning står i én liste i fargefilen (`SHADES` i `bibliotek/korteste-vei-alle-par/farger.ts`
   er mønsteret). Hver rolle har en lys variant (lys flate: gul boks, brikker, KaTeX) og en mørk variant (mørk flate: figur og matrise i
   mørk modus). Figur, matrise, variabelpanel, pseudokode, brikker, gul boks og KaTeX skal lese fra den listen, og ingen steder skal ha
   egne hex-verdier for en rolle.
@@ -484,7 +484,7 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
   mot en mørk flate krever det.
 - **Markerte kanter endrer bare farge.** En kant eller relevant vei som markeres skal ha samme tykkelse, samme pilspiss, samme form
   (stiplet eller ikke), samme størrelse og samme plassering som en vanlig kant. Bare fargen endres. Kantene i forelesning 11 bruker
-  `EDGE_W` i `lec11-felles.tsx`.
+  `EDGE_WIDTH` i `bibliotek/korteste-vei-alle-par/Figur.tsx`.
 - **Kontroll på den vanlige forelesningssiden.** Fargematching sjekkes i nettleseren, i lys og mørk modus, og ikke bare med
   automatiske tester. Automatisk kontroll kan lese den faktiske fargen på hver rolle i formler, subskript, SVG og brikker, og avdekke
   en rolle som har to farger.

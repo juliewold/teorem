@@ -154,23 +154,6 @@ export const KT: Record<string, string[][]> = {
   "MST-Prim": [
     ["Binær haug", "$O(E \\lg V)$", "Nabolister, konstant tid for medlemskap i $Q$ og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$."],
     ["Fibonacci-haug", "$O(E + V \\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."]],
-  "Bellman-Ford": [
-    ["Kantliste (som i pseudokoden)", "$\\Theta(VE)$", "Lysarkene oppgir $\\Theta(VE)$: $V-1$ runder gjennom alle $E$ kantene. Initialisering tar $\\Theta(V)$ og kontrollrunden $\\Theta(E)$."],
-    ["Nabolister", "$O(V^2+VE)$", "CLRS oppgir denne grensen for nabolister: hver runde besøker også alle $V$ listene. Den er $O(VE)$ når $E\\ge V$."]],
-  "DAG-Shortest-Paths": [
-    ["Nabolister", "$\\Theta(V+E)$", "CLRS 4, s. 617. Topologisk sortering og én RELAX per kant."]],
-  "Initialize-Single-Source": [
-    ["Alle tilfeller", "$\\Theta(V)$", "To felt initialiseres per node, før kildens avstand settes til 0."]],
-  "RELAX": [
-    ["Alle tilfeller", "$\\Theta(1)$", "konstant arbeid per kant"]],
-  "PRINT-PATH (sti fra π)": [
-    ["Alle tilfeller", "$O(V)$", "stien har høyst $V$ noder"]],
-  "Floyd-Warshall": [
-    ["Alle tilfeller", "$\\Theta(n^3)$", "$n$ runder med $n^2$ celler og konstant arbeid per celle. Initialisering og plass til $D$ og $\\Pi$ er $\\Theta(n^2)$."]],
-  "PRINT-ALL-PAIRS-SHORTEST-PATH": [
-    ["Sti med $\\ell$ noder", "$\\Theta(\\ell)$", "Ett oppslag og én utskrift per node. Ingen sti tar konstant tid. I verste fall ligger alle $n$ nodene på stien, altså $\\Theta(n)$."]],
-  "Transitive-Closure": [
-    ["Alle tilfeller", "$\\Theta(n^3)$", "$n$ runder med $n^2$ celler. Én og/eller-oppdatering tar konstant tid. Den boolske matrisen bruker $\\Theta(n^2)$ plass."]],
   "Ford-Fulkerson-Method og Ford-Fulkerson": [
     ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "Med nabolister koster hvert søk og hver oppdatering $O(V+E)$. Heltall gir høyst $|f^*|$ økninger, pluss siste søk. Når $V=O(E)$ og $|f^*|\\ge 1$, blir grensen $O(E|f^*|)$. Med irrasjonale kapasiteter terminerer metoden ikke nødvendigvis."]],
   "Edmonds-Karp": [
@@ -292,13 +275,6 @@ export const VARIABLER: Record<string, string> = {
   "Strongly-Connected-Components": "$V$ = antall noder, $E$ = antall kanter",
   "MST-Kruskal": "$E$ = antall kanter, $V$ = antall noder",
   "MST-Prim": "$V$ = antall noder, $E$ = antall kanter",
-  "Bellman-Ford": "$V$ = antall noder, $E$ = antall kanter",
-  "DAG-Shortest-Paths": "$V$ = antall noder, $E$ = antall kanter",
-  "Initialize-Single-Source": "$V$ = antall noder",
-  "PRINT-PATH (sti fra π)": "$V$ = antall noder",
-  "Floyd-Warshall": "$n$ = antall noder",
-  "PRINT-ALL-PAIRS-SHORTEST-PATH": "$n$ = antall noder i grafen, $\\ell$ = antall noder på stien",
-  "Transitive-Closure": "$n$ = antall noder",
   "Ford-Fulkerson-Method og Ford-Fulkerson": "$V$ = antall noder, $E$ = antall kanter, $f^*$ = maks-flyten",
   "Edmonds-Karp": "$V$ = antall noder, $E$ = antall kanter",
   "Restnett og forøkende sti": "$V$ = antall noder, $E$ = antall kanter",
