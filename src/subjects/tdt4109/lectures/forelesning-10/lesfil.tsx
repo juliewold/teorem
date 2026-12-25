@@ -14,7 +14,7 @@ export function TemaLesFil() {
       <Kjor navn="les" />
       <p>Den første linjen <b>åpner</b> filen og gir den navnet <code>fil</code>. Den neste <b>leser</b> alt som står i den. <code>read()</code> gir én lang tekst, med linjeskiftene inni. De teller med i lengden, så 34 er 32 synlige tegn og mellomrom og to linjeskift.</p>
       <Deler deler={[{ kode: "with", navn: "lukk etterpå" }, { kode: "open(", navn: "åpne" }, { kode: '"dikt.txt"', navn: "filnavnet", type: "str" }, { kode: ")", navn: "" }, { kode: "as fil:", navn: "kall den fil" }]} />
-      <p><code>encoding="utf-8"</code> sier hvordan bokstavene er lagret. På Mac og Linux er det valgt fra før. På Windows kan æ, ø og å bli feil uten. Du kan slå det opp, og oppgaver på eksamen dropper det som regel.</p>
+      <p><code>encoding="utf-8"</code> sier hvordan bokstavene er lagret. På Mac og Linux er det valgt fra før. På Windows kan æ, ø og å bli feil uten. Du kan slå det opp.</p>
 
       <h3>Hvorfor <code>with</code>?</h3>
       <p>En åpen fil må lukkes igjen. <code>with</code> gjør det for deg når den innrykkede blokken er ferdig, også når noe går galt. Du kan bruke <i>innholdet</i> etterpå, men ikke <i>filen</i>:</p>
