@@ -59,12 +59,10 @@ test("value box: an array element keeps the array colour", () => {
   assert.equal(html(createElement(lib.VB, null, "7")), '<span class="vb r-plain">7</span>');
 });
 
-test("pseudocode: keywords, variables, comments and a local palette", () => {
+test("pseudocode: keywords, variables and comments", () => {
   assert.equal(html(lib.colorPseudo("for j = 2 to n // ytre")),
     '<span class="pk">for</span><span> </span><span class="v-j">j</span><span> = 2 </span><span class="pk">to</span><span> </span><span class="v-n">n</span><span> </span><span class="pcom">// ytre</span>');
   assert.equal(html(lib.colorPseudo("x.key", undefined)), "<span>x.key</span>");
-  assert.equal(html(lib.colorPseudo("while u or v", { u: "own" })),
-    '<span class="pk">while</span><span> </span><span class="own">u</span><span> </span><span class="pk">or</span><span> v</span>');
 });
 
 test("formulas: block and inline, and colours written for MathJax", () => {

@@ -17,3 +17,9 @@
 .step-player-explanation { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--explanation-border); border-radius: 10px; background: var(--explanation-surface); color: var(--explanation-text); }
 .step-player-heading { font-size: 17px; font-weight: var(--weight-semibold); }
 .step-player-text { margin-top: 2px; font-size: 15px; line-height: 1.4; }
+.fl-root .step-player-counters { min-height: 20px; margin: 6px 0 0; gap: 0 10px; font-size: 13px; }
+/* Variables as plain lines, "name = value", in the colour of the variable. */
+.step-player-values { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 16px; font-weight: var(--weight-semibold); }
+/* A figure drawn in fixed pixels. It stays at the top, and scrolls sideways when the screen is narrower. */
+.step-player-fixed-figure { align-self: flex-start; max-width: 100%; overflow-x: auto; }
+.step-player-fixed-figure > div { position: relative; }
