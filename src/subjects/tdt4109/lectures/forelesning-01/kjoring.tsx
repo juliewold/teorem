@@ -26,7 +26,7 @@ export function TemaKjoring() {
       <h3>Å regne ut er ikke å vise</h3>
       <KodeMedUtskrift kode={PROGRAM.utenPrint} />
       <p>Linje 1 er gyldig, og Python regner ut 7. Ingen har bedt om å få se svaret, så det blir borte.</p>
-      <p>I Jupyter vises verdien av det siste uttrykket i en celle også uten <code>print</code>. I et vanlig program må du bruke <code>print</code>.</p>
+      <p>Øvingene gjøres i Jupyter. Der vises verdien av det siste uttrykket i en celle også uten <code>print</code>. I et vanlig program må du bruke <code>print</code>. Hvis Jupyter ikke fungerer, kan du bruke Thonny eller VS Code.</p>
 
       <h3>Vis flere ting på samme linje</h3>
       <p>Skill dem med komma. <code>print</code> setter ett mellomrom mellom dem.</p>
@@ -43,6 +43,7 @@ export function TemaKjoring() {
       <h3>Kjørefeil: Python forstår koden, men får det ikke til</h3>
       <KodeMedUtskrift kode={PROGRAM.kjorefeil} />
       <p>Tegnet <code>/</code> betyr deling, og det går ikke an å dele på 0. Linje 1 er allerede utført. Programmet stopper på linje 2, så linje 3 blir aldri utført.</p>
+      <p>Feilmeldingen forteller to ting: hvilken linje som feilet, og hva som gikk galt. Her er det linje 2 og <code>ZeroDivisionError</code>.</p>
 
       <h3>Logisk feil: svaret er galt</h3>
       <p>Dette programmet skal vise snittet av 4 og 6:</p>

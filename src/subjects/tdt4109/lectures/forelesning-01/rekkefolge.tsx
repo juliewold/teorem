@@ -47,7 +47,7 @@ export function TemaRekkefolge() {
           [<Latex latex="\dfrac{3 + 5}{2}" display={false} />, <code>(3 + 5) / 2</code>, "Hele telleren skal deles"],
           [<Latex latex="\dfrac{12}{2 \cdot 3}" display={false} />, <code>12 / (2 * 3)</code>, "Hele nevneren hører sammen"],
           [<Latex latex="2^{1 + 3}" display={false} />, <code>2 ** (1 + 3)</code>, "Hele eksponenten hører sammen"],
-          [<Latex latex="4[9 - (2 + 1)]" display={false} />, <code>4 * (9 - (2 + 1))</code>, "Bare vanlige parenteser, og gangetegnet må skrives"],
+          [<Latex latex="4[9 - (2 + 1)]" display={false} />, <code>4 * (9 - (2 + 1))</code>, "Klammene blir vanlige parenteser, og gangetegnet må skrives"],
         ]}
       />
       <Husk>Er du i tvil, setter du parentes. Det endrer ikke svaret når rekkefølgen allerede var riktig, og koden blir lettere å lese.</Husk>

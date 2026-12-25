@@ -29,6 +29,10 @@ export function TemaVariabler() {
       <p>Prisen endres på linje 4, men <code>total</code> er fortsatt 150. Variabelen husker <b>resultatet</b>, ikke regnestykket. Vil du ha ny total, må du regne den ut på nytt.</p>
       <Husk>En variabel får bare ny verdi når en linje tilordner den en ny verdi.</Husk>
 
+      <h3>Typen følger verdien</h3>
+      <p>Variabelen har ingen egen type. Den har typen til verdien den viser til akkurat nå, og typen endres når verdien endres.</p>
+      <KodeMedUtskrift kode={PROGRAM.typeskifte} />
+
       <h3>Bygg videre på den gamle verdien</h3>
       <Sporing kode={PROGRAM.oppdater} />
       <p>I matematikk er <i>x = x + 5</i> umulig. I Python er det helt vanlig, fordi høyre side regnes ut først. Den bruker den gamle verdien, 10. Så får navnet den nye verdien, 15.</p>
@@ -56,16 +60,16 @@ export function TemaVariabler() {
       <h3>NameError: Python kjenner ikke navnet</h3>
       <KodeMedUtskrift kode={PROGRAM.navnefeil} />
       <p>Python skiller mellom store og små bokstaver, så <code>radius</code> og <code>Radius</code> er to ulike navn. Du får samme feil når du glemmer anførselstegn rundt en tekst, eller bruker en variabel før den har fått en verdi.</p>
-      <VanligFeil>Kall aldri en variabel <code>print</code>, <code>int</code> eller <code>str</code>. Det er lov, men da viser navnet til verdien din, og du får ikke lenger tak i funksjonen.</VanligFeil>
+      <VanligFeil>Kall aldri en variabel <code>print</code>, <code>int</code> eller <code>str</code>. Python tillater det, men da peker navnet på verdien din, og du kan ikke lenger bruke funksjonen med det navnet.</VanligFeil>
 
       <ProvSelv svar={<><Sporing kode={PROGRAM.kopi} /><p>På linje 2 får <code>y</code> den verdien <code>x</code> har akkurat da. At <code>x</code> får en ny verdi senere, påvirker ikke <code>y</code>.</p></>}>
-        <p>Hva skrives ut? Får <code>y</code> også verdien 9?</p>
+        <p>Hva skrives ut? Hvilken verdi har <code>y</code> til slutt?</p>
         <Kode kode={PROGRAM.kopi} />
       </ProvSelv>
-      <LectureFold title="Flere variabler på én linje" tag="Kan slå opp" ownTag>
+      <LectureFold title="Flere variabler på én linje" tag="Grunnforståelse" ownTag>
         <p><code>a, b = 1, 2</code> gir <code>a</code> verdien 1 og <code>b</code> verdien 2. Hele høyre side regnes ut først, så <code>a, b = b, a</code> bytter verdiene uten en ekstra variabel. <code>a = b = 0</code> gir begge verdien 0.</p>
       </LectureFold>
-      <LectureFold title="Objekter og minneadresser" tag="Ikke pensum" ownTag>
+      <LectureFold title="Objekter og minneadresser" tag="Grunnforståelse" ownTag>
         <p>Etter <code>y = x</code> viser begge navnene til samme objekt i minnet. For tall og tekst merker du det ikke, fordi slike objekter aldri endres. For lister betyr det mye, og det kommer i forelesning 6. Selve minneadressene, som <code>id()</code> viser, er ikke eksamensstoff.</p>
       </LectureFold>
     </div>
