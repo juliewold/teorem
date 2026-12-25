@@ -8,7 +8,7 @@ import { EKSAMEN, PROGRAM } from "./eksempler";
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>I kodeforståelsesoppgavene på eksamen må du finne svaret uten å kjøre koden. Da gjør du jobben til Python selv. En <b>sporingstabell</b> husker verdiene for deg.</p>
+      <p>Når du skal finne svaret uten å kjøre koden, gjør du jobben til Python selv. En <b>sporingstabell</b> husker verdiene for deg.</p>
 
       <h3>Slik lager du tabellen</h3>
       <ol>
@@ -36,18 +36,19 @@ export function TemaEksamen() {
       <h3>Oppgave 1: Regn ut</h3>
       <p>Velg verdien til hvert uttrykk. Legg merke til hvilke svar som er int, og hvilke som er float.</p>
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.uttrykk} valg={["3", "3.0", "6", "14", "17"]} />
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 2: Typekonvertering</h3>
       <p>Hva blir resultatet? Velg Error hvis uttrykket gir feil. Et valg kan være riktig flere ganger, eller ikke i det hele tatt.</p>
       <Kode kode={'num = 6.85\ntext = "6.85"'} />
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.konvertering} valg={["6", "'6'", "6.0", "6.85", "'6.85'", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som «Typekonvertering» høsten 2025 og august 2026, som ga 4 %. Verdiene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Hvilken type?</h3>
       <p>Hvilken type får resultatet?</p>
       <Kode kode={'i = 6\nx = 2.0\ns = "kode"'} />
       <Kryssoppgave svar="type" uttrykk={EKSAMEN.typer} valg={["int", "float", "str", "bool", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som «Operatorer og typer» i august 2023 og type-oppgaven høsten 2024. Verdiene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.handleFeil} />

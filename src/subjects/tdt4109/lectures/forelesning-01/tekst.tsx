@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
+import { KodeMedUtskrift } from "../shared/kode";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { EgetUttrykk, Utregning } from "../shared/utregning";
 import { Svar } from "../shared/verdier";
+import { PROGRAM } from "./eksempler";
 
 const rad = (uttrykk: string, forklaring: ReactNode) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} />, forklaring];
 
@@ -19,7 +21,9 @@ export function TemaTekst() {
       <p>En tekst kan ganges med et heltall. <code>"ha" * 3</code> gir <Svar uttrykk={'"ha" * 3'} />.</p>
 
       <h3>Resten gir TypeError</h3>
-      <p>Når operatoren ikke er laget for typene, stopper programmet med kjørefeilen <code>TypeError</code>.</p>
+      <p>Når operatoren ikke er laget for typene, stopper programmet med kjørefeilen <code>TypeError</code>. Feilmeldingen sier hvilke typer som ikke passer sammen:</p>
+      <KodeMedUtskrift kode={PROGRAM.rom} />
+      <p>Løsningen er å gjøre den ene verdien om til den andre typen. Det viser vi i tema 1.7.</p>
       <Tabell
         kolonner={["Uttrykk", "Svar", "Hvorfor"]}
         rader={[
@@ -54,6 +58,7 @@ export function TemaTekst() {
       <Utregning uttrykk="9 // 2 * 1.0" />
       <Utregning uttrykk="10 / 5 == 2" />
       <Utregning uttrykk={'"7" * 2 + 7'} />
+      <p>Først blir <code>"7" * 2</code> til teksten <code>"77"</code>. Så prøver Python å legge teksten og tallet 7 sammen, og det går ikke. Feilen ligner på den i tema 1.7.</p>
       <Husk>Den <b>siste</b> operasjonen bestemmer typen til svaret.</Husk>
 
       <ProvSelv svar={<Utregning uttrykk={'"1" * 2 + "0"'} />}>

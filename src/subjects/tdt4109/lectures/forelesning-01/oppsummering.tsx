@@ -12,7 +12,7 @@ export function OppsummeringF1() {
         <li>Typene er <b>int</b> (heltall), <b>float</b> (punktum eller e), <b>str</b> (anførselstegn) og <b>bool</b> (<code>True</code> og <code>False</code>).</li>
         <li><code>=</code> regner ut høyre side først og gir så navnet verdien. Variabelen husker resultatet, ikke regnestykket.</li>
         <li>Rekkefølgen er parentes, <code>**</code>, minustegn foran, <code>* / // %</code>, <code>+ -</code> og til slutt sammenligning. På samme nivå går du fra venstre.</li>
-        <li><code>/</code> gir alltid float. For de andre er svaret float når minst ett av tallene er float.</li>
+        <li><code>/</code> gir alltid float. For de andre er svaret float når minst ett av tallene er float. Unntak: <code>**</code> med negativ eksponent gir float, også med to heltall.</li>
         <li><code>+</code> skjøter to tekster, og <code>*</code> gjentar en tekst et helt antall ganger. Tekst pluss tall gir feil.</li>
       </ul>
 

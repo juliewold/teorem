@@ -73,6 +73,18 @@ a = b
 b = lagret`,
   navnefeil: `radius = 5
 print(Radius)`,
+  typeskifte: `x = 5
+print(type(x))
+x = "fem"
+print(type(x))`,
+  rom: `print("rom" + 4)`,
+  prisFeil: `banan_pris = 10.50
+melk_pris = '23.50'
+print(banan_pris + melk_pris)`,
+  prisRiktig: `banan_pris = 10.50
+melk_pris = '23.50'
+melk_pris = float(melk_pris)
+print(banan_pris + melk_pris)`,
   kopi: `x = 4
 y = x
 x = 9
@@ -109,7 +121,7 @@ total = int(pris) * antall
 print("Sum: " + str(total))`,
 } as const;
 
-// Oppgaver i samme form som på eksamen, med egne verdier.
+// Oppgavene i tema 1.8, laget for Teorem, med egne verdier.
 export const EKSAMEN = {
   uttrykk: [
     { vis: "2 + 3 * 2 ** 2" },

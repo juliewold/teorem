@@ -19,9 +19,9 @@ export function TemaTyper() {
       <p>Tekst står mellom anførselstegn. Typen heter <b>str</b>, fra <i>string</i>, og på norsk sier vi også <i>streng</i>. Derfor er <code>"42"</code> tekst, selv om den bare består av sifre.</p>
 
       <h3>Sant og usant</h3>
-      <p>Du kan spørre Python om noe stemmer. Her spør vi om 3 er større enn 2, og om 3 er mindre enn 2:</p>
+      <p>Du kan spørre Python om noe stemmer. <code>&gt;</code> betyr «større enn», og <code>&lt;</code> betyr «mindre enn». Her spør vi om 3 er større enn 2, og om 3 er mindre enn 2:</p>
       <KodeMedUtskrift kode={PROGRAM.sant} />
-      <p>Svaret er enten <code>True</code> (sant) eller <code>False</code> (usant). Typen heter <b>bool</b>, og den har bare disse to verdiene. De skrives med stor forbokstav og uten anførselstegn.</p>
+      <p>Svaret er enten <code>True</code> (sant) eller <code>False</code> (usant). Typen heter <b>bool</b>, og den har bare disse to verdiene. De skrives med stor forbokstav og uten anførselstegn. Vi går grundig gjennom sammenligning i forelesning 3.</p>
 
       <h3>Slik kjenner du dem igjen</h3>
       <Tabell
@@ -36,7 +36,7 @@ export function TemaTyper() {
       <Husk>Skrivemåten avgjør typen, ikke hva verdien ligner på.</Husk>
 
       <h3>Hvorfor typen betyr noe</h3>
-      <p>Tegnet <code>*</code> betyr gange. Se hva som skjer når vi ganger tre verdier som ligner på hverandre, med 3:</p>
+      <p>Tegnet <code>*</code> betyr gange. Her ganger vi tre verdier som ligner på hverandre, hver for seg med 3:</p>
       <KodeMedUtskrift kode={PROGRAM.gange} />
       <p>Heltallet gir et heltall, og flyttallet gir et flyttall. Teksten blir gjentatt tre ganger. Typen bestemmer altså hva Python gjør.</p>
 
@@ -59,7 +59,7 @@ export function TemaTyper() {
       <h3>Slik skriver du tekst</h3>
       <p>Enkle og doble anførselstegn virker likt, men du må avslutte med samme tegn som du startet med. Skal det stå anførselstegn inne i teksten, bruker du den andre typen utenpå:</p>
       <KodeMedUtskrift kode={PROGRAM.anforsel} />
-      <p>De ytterste anførselstegnene viser hvor teksten starter og slutter. De er ikke en del av teksten, så <code>print</code> viser dem ikke. Tekst over flere linjer skrives med tre anførselstegn på hver side.</p>
+      <p>De ytterste anførselstegnene viser hvor teksten starter og slutter. De er ikke en del av teksten, så <code>print</code> viser dem ikke.</p>
 
       <ProvSelv svar={
         <Tabell kolonner={["Verdi", "Type", "Hvorfor"]} rader={[

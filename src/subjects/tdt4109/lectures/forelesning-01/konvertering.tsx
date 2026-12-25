@@ -13,7 +13,11 @@ const rad = (uttrykk: string, forklaring: ReactNode) => [<code>{uttrykk}</code>,
 export function TemaKonvertering() {
   return (
     <div className="itgk-tema">
-      <p>Tall kommer ofte som tekst. Det gjelder blant annet alt brukeren skriver inn. Skal du regne med dem, må du lage tall av teksten først:</p>
+      <p>Tall kommer ofte som tekst. Det gjelder blant annet alt brukeren skriver inn. Da kan du ikke regne med dem før de er gjort om til tall.</p>
+      <KodeMedUtskrift kode={PROGRAM.prisFeil} />
+      <p>Feilmeldingen sier hvilke typer som ikke passer sammen: <code>float</code> og <code>str</code>. Løsningen er å gjøre den ene verdien om til den andre typen før du regner:</p>
+      <KodeMedUtskrift kode={PROGRAM.prisRiktig} />
+      <p>Det samme gjelder tekst som består av sifre. Pluss skjøter teksten, så du må lage tall av hver tekst først:</p>
       <KodeMedUtskrift kode={PROGRAM.tekstsum} />
       <p>På linje 1 skjøtes tekstene. På linje 2 lager <code>int()</code> et heltall av hver tekst, og så legges tallene sammen.</p>
       <Kjede start={'"12"'} funksjoner={["int"]} />
@@ -38,7 +42,7 @@ export function TemaKonvertering() {
         rad("int(\"\")", "En tom tekst er ikke et tall"),
       ]} />
       <p><code>ValueError</code> betyr at typen er riktig, men at innholdet ikke kan brukes.</p>
-      <Husk><code>int(8.99)</code> virker, men <code>int("8.99")</code> gir feil. Denne forskjellen er spurt om på begge de to siste eksamenene.</Husk>
+      <Husk><code>int(8.99)</code> virker, men <code>int("8.99")</code> gir <code>ValueError</code>. Tekst med punktum må gjøres om med <code>float()</code> først.</Husk>
 
       <h3>Flere funksjoner etter hverandre</h3>
       <p>Vil du ha et heltall ut av teksten <code>"8.99"</code>, må du gå veien om float:</p>
@@ -68,7 +72,7 @@ export function TemaKonvertering() {
       <ProvSelv svar={<Utregning uttrykk={'str(int(5.7)) + "0"'} />}>
         <p>Finn verdien og typen til <code>str(int(5.7)) + "0"</code>.</p>
       </ProvSelv>
-      <LectureFold title="Hvorfor blir 0.1 + 0.2 ikke nøyaktig 0.3?" tag="Pensum, men ikke eksamen" ownTag>
+      <LectureFold title="Hvorfor blir 0.1 + 0.2 ikke nøyaktig 0.3?" tag="Grunnforståelse" ownTag>
         <Utregning uttrykk="0.1 + 0.2" />
         <p>Datamaskinen lagrer tall med sifrene 0 og 1. I titallsystemet kan ikke en tredel skrives med et bestemt antall sifre, for 0,333… tar aldri slutt. I totallsystemet gjelder det samme for en tidel. Python lagrer derfor det nærmeste tallet som får plass, og den lille forskjellen kalles <b>avrundingsfeil</b>.</p>
         <p>Den er så liten at du sjelden merker den. Men spør ikke om to desimaltall er helt like. Spør heller om forskjellen er mindre enn for eksempel 0.0001.</p>
