@@ -22,7 +22,7 @@ export function TemaFil() {
       <p><code>np.savetxt("ut.txt", data)</code> skriver en array til fil. Andre måter å lese og skrive filer på kommer i forelesning 10.</p>
 
       <h3>Endre dataene i en løkke</h3>
-      <p>Dette er en gjenganger på eksamen. Går du gjennom en array med <code>for</code>, er <code>rad</code> et vindu inn i arrayen, som i tema 8.9. Endrer du en plass i raden, endres dataene:</p>
+      <p>Dette går igjen i mange oppgaver. Går du gjennom en array med <code>for</code>, er <code>rad</code> et vindu inn i arrayen, som i tema 8.9. Endrer du en plass i raden, endres dataene:</p>
       <KodeMedUtskrift kode={PROGRAM.endreRad} filer={FILER.endreRad} />
       <p>Men gir du et <i>navn</i> en ny verdi, skjer det ingenting med dataene:</p>
       <KodeMedUtskrift kode={PROGRAM.endreVerdi} filer={FILER.endreVerdi} />
