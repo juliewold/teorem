@@ -1,4 +1,4 @@
-import { N14DomFig } from "../lectures/forelesning-14/lec14-figurer";
+import { TriangleFigure } from "../bibliotek/np-kompletthet/Begrepsfigurer";
 import { SRC_23D, SRC_25A } from "./eksamenKilder";
 import { SRC_23A } from "./lec1-eksamenskort";
 
@@ -75,7 +75,7 @@ export const EXAM_CARDS_PART_12 = [
       "Anta at du allerede vet at VERTEX-COVER er NP-komplett. Bruk denne kunnskapen til å vise at DOMINATING-SET er NP-komplett. For full uttelling må alle delene av et NP-kompletthetsbevis være med.",
       "Hint: Anta at noden w bare har u og v som naboer, og at u og v er naboer med hverandre, som i figur 6. Hvis w er med i løsningen, kan vi bytte den ut med u eller v."
     ],
-    figure: <N14DomFig />,
+    figure: <TriangleFigure />,
     ownOptions: true,
     options: [
       { t: "DOMINATING-SET er i NP fordi den dominerende mengden er et sertifikat. Reduser fra VERTEX-COVER: for hver kant (u, v) legg til en ny node w med kanter til u og v. Vis begge veier." },

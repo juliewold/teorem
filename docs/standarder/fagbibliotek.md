@@ -11,8 +11,8 @@ Undervisningsinnholdet i Teorem har tre lag. Avhengighetene går bare én vei: f
 Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbiblioteket, ikke fra en forelesning.
 En forelesning beholder figurer og simuleringer som bare den bruker. Figurer til eksamensoppgaver blir hos oppgavene.
 Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hit.
-`tests/subject-library.test.mjs` sjekker retningen. I TDT4120 flyttes algoritmene til biblioteket
-én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 2a og 3 til 12 er flyttet.
+`tests/subject-library.test.mjs` sjekker retningen. I TDT4120 er alle de 84 oppføringene i algoritmebanken i biblioteket.
+Oversikten henter én introduksjonsfigur fra forelesning 1. Den hører ikke til noen algoritme.
 
 ## En algoritme i biblioteket
 
@@ -52,7 +52,7 @@ Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Famil
 - `bibliotek/sortering/`: sortering og søk. `partition.ts` har PARTITION, som Quicksort, Randomized-Quicksort og Randomized-Select kjører.
   Den stopper ved hver hendelse, og algoritmen velger selv hva som vises og forklares. Resten er utseendet: `farger.ts`, `tekst.tsx` og
   `Variabelpanel.tsx` til binærsøk, Merge-Sort og Quicksort, og `brikkefarger.ts` og `Avspiller.tsx` til
-  Counting-Sort, Radix-Sort, Bucket-Sort og Randomized-Select. Figuren av stabil sortering ligger også her.
+  Counting-Sort, Radix-Sort, Bucket-Sort og Randomized-Select. Figuren av stabil sortering og kontrollene IS-SORTED og SORTS (`kontroll.ts`) ligger også her.
 - `bibliotek/trestrukturer/`: hauger og søketrær, med felles farger, noder og avspiller. `haug.ts` er haugen, og `maxHeapify.ts` er MAX-HEAPIFY,
   som Max-Heapify, Build-Max-Heap, Heapsort og Max-Heap-Extract-Max kjører. `soketre.ts` er søketreet: veien ned fra roten, som både
   Tree-Search og Tree-Insert følger, og plassene i figuren. `gjennomgang.ts` er treet til Inorder-Tree-Walk, Tree-Minimum og Tree-Successor.
@@ -70,6 +70,10 @@ Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Famil
 - `bibliotek/datastrukturer/`: stakk, kø, lenket liste, hashtabell og tabelldobling, med felles farger, tekster, figurdeler og avspiller.
   `Deler.tsx` har boksene, rammene, navnene og pilene. `Listefigur.tsx` tegner den dobbeltlenkede listen i både innsetting, og søk og sletting.
   Adressering, direkte adressering, perfekt hashing og MULTIPOP har ingen simulering.
+- `bibliotek/np-kompletthet/`: problemer og reduksjoner i forelesning 13 og 14, med felles farger, tekster, variabelpanel og avspiller.
+  `RolleGraf.tsx` tegner grafen i forelesning 13 og `FargetGraf.tsx` grafen i forelesning 14. De fleste problemene har bare fakta.
+  CIRCUIT-SAT, 3-CNF-SAT, HAM-CYCLE og SUBSET-SUM har en stillestående figur i pensumoppsummeringen. Forelesningen viser tabellen i SUBSET-SUM steg for steg.
+  Reduksjonen fra INDEPENDENT-SET til CLIQUE står i `algoritmer/reductions/`.
 
 Figurer til begrepene i familien, som både forelesningen og pensumoppsummeringen viser, står i `Begrepsfigurer.tsx`.
 
@@ -99,14 +103,11 @@ Figurer til begrepene i familien, som både forelesningen og pensumoppsummeringe
 
 ## Algoritmebanken
 
-Banken eier rekkefølgen, nivåene, søkeordene og visningen. Det faglige innholdet henter den med `factsOf` i
-`lectures/algoritmebank/fakta.ts`. Er algoritmen flyttet, kommer det fra biblioteket. Ellers kommer det fra tabellene i
-`kjoretid.ts` og `hvordan.ts`. Når en algoritme flyttes:
+Banken eier rekkefølgen, nivåene, søkeordene og visningen. Alt faglig innhold kommer fra registeret. `kjoretid.ts` bestemmer
+bare rekkefølgen og fargene til kjøretidene. Slik legger du til en algoritme:
 
 1. Lag `fakta.ts` i mappen til algoritmen, og legg den til i `algoritmer/register.ts`.
-2. Slett radene i `kjoretid.ts` og `hvordan.ts`, og beskrivelsen, simuleringen og koden i `algoritmebanken.tsx`. En test feiler hvis de blir stående.
-
-Når alle er flyttet, slettes tabellene.
+2. Legg til navnet og forelesningen i `algoritmebanken.tsx`. En test feiler hvis banken og registeret ikke har de samme oppføringene.
 
 Forelesninger og pensumtekster forklarer stoffet med egne ord og i egen rekkefølge. Pseudokode, kjøretider, krav og egenskaper henter
 de fra biblioteket når teksten er den samme. Flashcards ligger i databasen, så en test sjekker at svarene stemmer med biblioteket.

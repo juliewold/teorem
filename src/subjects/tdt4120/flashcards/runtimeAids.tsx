@@ -1,6 +1,5 @@
 import type { ComponentType } from "react";
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
-import { ALG_BANK, pseudoOf, simOf } from "../lectures/algoritmebank/algoritmebanken";
 import { ALGORITHMS } from "../bibliotek/algoritmer/register";
 import { DisjointSetsSimulation } from "../bibliotek/algoritmer/disjoint-sets/Simulering";
 import { HeapsortSimulation } from "../bibliotek/algoritmer/heapsort/Simulering";
@@ -10,7 +9,7 @@ import { TreeNeighboursSimulation } from "../bibliotek/algoritmer/tree-neighbour
 import { InsertionSortCode } from "../bibliotek/algoritmer/insertion-sort/Kodevindu";
 import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
 import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { IS_SORTED_LINES, SORTS_LINES } from "../lectures/forelesning-02b/lec2b";
+import { IS_SORTED_CODE, SORTS_CODE } from "../bibliotek/sortering/kontroll";
 import { BISECT_ITERATIVE_CODE } from "../bibliotek/algoritmer/binary-search/pseudokode";
 import { BinarySearchSimulation } from "../bibliotek/algoritmer/binary-search/Simulering";
 import { BucketSortSimulation } from "../bibliotek/algoritmer/bucket-sort/Simulering";
@@ -23,7 +22,8 @@ import { RandomizedSelectSimulation } from "../bibliotek/algoritmer/randomized-s
 import { RECURSIVE_ACTIVITY_SELECTOR_CODE } from "../bibliotek/algoritmer/recursive-activity-selector/pseudokode";
 import { SELECT_CODE } from "../bibliotek/algoritmer/select/pseudokode";
 import { RANDOMIZED_PARTITION_CODE } from "../bibliotek/sortering/partition";
-import { N13VerifySim, N13_VERIFY_LONG } from "../lectures/forelesning-13/lec13";
+import { VERIFY_LONG_PATH_CODE } from "../bibliotek/algoritmer/verify-long-path/pseudokode";
+import { VerifyShortPathSimulation } from "../bibliotek/algoritmer/verify-short-path/Simulering";
 import { SimulationPresentation } from "../../../components/lesson/StepPlayer/simulationPresentation";
 
 type Line = { t: string; n?: string | number; ln?: number; hdr?: boolean };
@@ -31,7 +31,6 @@ type Aids = Omit<FlashcardLearningAids, "explanation"> & { analysisLabel?: strin
 type Simulation = NonNullable<Aids["Simulation"]>;
 
 const aids = new Map<string, Aids>();
-const bank = ALG_BANK.flatMap<{ n: string }>(({ items }) => items);
 
 function codeWindow(lines: readonly Line[], title = lines[0].t) {
   return function RuntimeCode({ active }: { active: string[] }) {
@@ -43,13 +42,11 @@ function slideCode(title: string, lines: readonly string[]): Line[] {
   return [{ hdr: true, t: title }, ...lines.map((t, i) => ({ n: String(i + 1), ln: i + 1, t }))];
 }
 
-/** The code and the simulation of an algorithm. They come from the library, or from the bank until the algorithm has moved. */
-function algorithm(name: string): { code?: readonly Line[]; Simulation?: ComponentType } {
-  const moved = ALGORITHMS[name];
-  if (moved) return moved;
-  const item = bank.find(entry => entry.n === name);
-  if (!item) throw new Error(`Unknown algorithm ${name}`);
-  return { code: pseudoOf(item), Simulation: simOf(item) };
+/** An algorithm in the library, by its name in the algorithm bank. */
+function algorithm(name: string) {
+  const found = ALGORITHMS[name];
+  if (!found) throw new Error(`Unknown algorithm ${name}`);
+  return found;
 }
 
 /** Reuse a named procedure from the algorithm, without copying or editing its lines. */
@@ -130,8 +127,8 @@ setAlgorithm("hash-search-expected hash-search-worst", chainedHash, { procedure:
 setAlgorithm("hash-delete", chainedHash, { procedure: "CHAINED-HASH-DELETE" });
 setAlgorithm("table-insert-amortized table-insert-worst", "Tabelldobling: TABLE-INSERT", { showSimulation: true });
 setAlgorithm("multipop stack-amortized", "MULTIPOP (aggregert analyse)");
-set("is-sorted-best is-sorted-worst", { Pseudocode: codeWindow(slideCode("IS-SORTED(A, n)", IS_SORTED_LINES)), analysisLines: ["1", "2"] });
-set("sorts", { Pseudocode: codeWindow(slideCode("SORTS(A, π, n)", SORTS_LINES)), analysisLines: ["1", "2"] });
+set("is-sorted-best is-sorted-worst", { Pseudocode: codeWindow(IS_SORTED_CODE), analysisLines: ["1", "2"] });
+set("sorts", { Pseudocode: codeWindow(SORTS_CODE), analysisLines: ["1", "2"] });
 
 // 3 · Splitt og hersk
 const bisect = "Binærsøk (Bisect)";
@@ -317,10 +314,10 @@ setAlgorithm("min-cut", "Minimalt snitt (maks-flyt/min-snitt)", { showSimulation
 setAlgorithm("bipartite-matching", "Bipartitt matching med maks-flyt", { showSimulation: true });
 
 // 13 og 14 · Verifikasjon og terskelsøk
-setAlgorithm("verify-short-path", "VERIFY-SHORT-PATH", { example: () => <N13VerifySim validOnly />, active: ["5", "6"] });
+setAlgorithm("verify-short-path", "VERIFY-SHORT-PATH", { example: () => <VerifyShortPathSimulation validOnly />, active: ["5", "6"] });
 set("verify-long-path", {
   Pseudocode: codeWindow([
-    ...slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG),
+    ...VERIFY_LONG_PATH_CODE,
     { hdr: true, t: "Tillegg for enkel sti: kjør denne sjekken før lysarkkoden" },
     { n: "S1", t: "seen = ∅" },
     { n: "S2", t: "for i = 1 to n" },

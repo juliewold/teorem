@@ -62,6 +62,13 @@ I kodevinduet til hashtabellen har linjen i CHAINED-HASH-DELETE ikke noe linjenu
 
 **Forslag til retting.** Gi linjen `ln: 1` i `bibliotek/algoritmer/chained-hash/pseudokode.ts`.
 
+## Pilene i reduksjonskartet går gjennom lysarkhenvisningene
+
+I kartet over reduksjonene i forelesning 14 (tema 10, oversikten og pensumoppsummeringen) går de loddrette pilene gjennom første bokstav i
+«lys. 64–72», «lys. 74–87» og «lys. 94–119». Pilene og tallene er riktige.
+
+**Forslag til retting.** Flytt de tre tekstene litt til høyre i `ReductionMap` i `bibliotek/np-kompletthet/Begrepsfigurer.tsx`.
+
 ## Svak kontrast på farget bakgrunn
 
 Målt i startvisningen i alle temaene, 25. desember 2026. Laveste kontrast er 3,8:1, i ett tall i figuren i `f3/3`. Ellers gjelder det

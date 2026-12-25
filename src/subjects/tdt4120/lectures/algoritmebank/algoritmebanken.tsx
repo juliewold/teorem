@@ -3,14 +3,11 @@
 import { isOrdinaryExamCard } from "../../../../services/exams/examBank/examBankModel";
 import { LVL } from "./levels";
 import { kjoretidRader } from "./kjoretid";
-import { factsOf } from "./fakta";
 import { ALGORITHMS } from "../../bibliotek/algoritmer/register";
 import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
-import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAS_SHORT, N13_VERIFY_LONG, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { colorPseudo, rt } from "../shared/felles-komponenter";
 import { ExamCard } from "../../exams/felles-eksamen";
 import { FL_BASE } from "../routes";
@@ -24,20 +21,6 @@ import { getExamCards } from "../registry";
 export function algSlug(name) {
   return name.toLowerCase().replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
-
-// Simuleringer: gjenbruker de samme komponentene som forelesningene
-
-// Pseudokode for algoritmer som ikke har egen simulering ennå. Format som i forelesningene: {n, t, m}.
-// Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
-const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
-// Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
-const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
-
-// Simulering og pseudokode kommer fra fagbiblioteket. Oppføringene som ikke er flyttet ennå, har dem her.
-// Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
-export function simOf(it) { return ALGORITHMS[it.n]?.Simulation || it.sim || (it.simRef ? it.simRef() : null); }
-export function pseudoOf(it) { const p = ALGORITHMS[it.n]?.code ?? it.pseudo; return typeof p === "function" ? p() : p; }
-
 
 export const ALG_BANK = [
   { cat: "Sortering", items: [
@@ -131,20 +114,20 @@ export const ALG_BANK = [
     { n: "Decode-PFC", l: "7" },
   ] },
   { cat: "NP-kompletthet og reduksjoner", items: [
-    { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b", d: "Oversetter en instans av ett problem til et annet, slik at svaret blir det samme. Viser retningen av vanskelighet.", sim: SimReduction, },
-    { n: "CIRCUIT-SAT", l: "13", d: "Beslutningsproblemet spør om en boolsk krets har en tilordning som gir utgang 1. NP-kompletthetsbeviset tar utgangspunkt i en vilkårlig NP-verifikator.", },
-    { n: "VERIFY-SHORT-PATH", l: "13", d: "Sjekker et sertifikat: er p en sti fra u til v med høyst k kanter?", pseudo: slideCode("VERIFY-SHORT-PATH(G, u, v, k; p, n)", N13_VERIFY_SHORT), },
-    { n: "VERIFY-LONG-PATH", l: "13", d: "Sjekker et sertifikat: er p en enkel sti fra u til v med minst k kanter? Sjekken for enkel sti er vår utvidelse til lysark 115.", pseudo: slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG), },
-    { n: "Søk vha. beslutning (FIND-PATH)", l: "13", d: "Bruker et beslutningsproblem til å finne en sti. Stien bygges én node om gangen, eller korteste lengde finnes ved å prøve k = 0, 1, … (lysark 173–178).", pseudo: multiCode([["HAS-SHORT-PATH(G, u, v, k)", N13_HAS_SHORT], ["FIND-PATH(G, s, t, k)", N13_FIND_PATH_K], ["FIND-SHORTEST-PATH(G, s, t)", N13_FIND_SHORTEST], ["FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)", N13_FIND_WEIGHTED], ["FIND-PATH rekursivt(G, s, t)", N13_FIND_PATH_REC]]), },
-    { n: "CLIQUE (klikk)", l: "14", d: "Beslutningsproblemet: har grafen en klikk med minst k noder, der alle parene er kanter? Optimeringsproblemet MAX-CLIQUE finner den største klikken.", },
-    { n: "SUBSET-SUM", l: "14", d: "Avgjør om noen delmengde av tallene har en gitt sum.", },
-    { n: "VERTEX-COVER", l: "14", d: "Avgjør om det finnes et nodedekke med k noder.", },
-    { n: "HAM-CYCLE", l: "14", d: "Avgjør om grafen har en sykel som besøker alle nodene.", },
-    { n: "SAT", l: "14", d: "Avgjør om en logisk formel kan gjøres sann.", },
-    { n: "3-CNF-SAT", l: "14", d: "SAT der hvert ledd har nøyaktig tre literaler.", },
-    { n: "TSP", l: "14", d: "Finnes en rundtur som besøker hver node én gang, med total vekt høyst k?", },
-    { n: "Binært ryggsekkproblem", l: "14", d: "Finnes et valg av hele gjenstander med verdi minst k og vekt høyst W?", },
-    { n: "Lengste enkle vei", l: "14", d: "Finnes en enkel sti mellom de oppgitte endepunktene med minst k kanter?", }
+    { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b" },
+    { n: "CIRCUIT-SAT", l: "13" },
+    { n: "VERIFY-SHORT-PATH", l: "13" },
+    { n: "VERIFY-LONG-PATH", l: "13" },
+    { n: "Søk vha. beslutning (FIND-PATH)", l: "13" },
+    { n: "CLIQUE (klikk)", l: "14" },
+    { n: "SUBSET-SUM", l: "14" },
+    { n: "VERTEX-COVER", l: "14" },
+    { n: "HAM-CYCLE", l: "14" },
+    { n: "SAT", l: "14" },
+    { n: "3-CNF-SAT", l: "14" },
+    { n: "TSP", l: "14" },
+    { n: "Binært ryggsekkproblem", l: "14" },
+    { n: "Lengste enkle vei", l: "14" }
   ] }
 ];
 
@@ -229,7 +212,7 @@ export function examMatches(c, kws) {
 }
 // Original pseudokode med linjenummer. Brukes bare når oppføringen ikke har simulering.
 export function AlgPseudo({ it }) {
-  const p = pseudoOf(it);
+  const p = ALGORITHMS[it.n].code;
   if (!p || !p.length) return null;
   let n = 0;
   return (
@@ -330,7 +313,7 @@ const withLabel = ({ label, text }) => (label ? `${label}: ${text}` : text);
 
 // Kjøretid på forsiden: de samme radene som på detaljsiden, uten forklaringen.
 function KortKjoretid({ it }) {
-  const rader = kjoretidRader(factsOf(it).runtimes);
+  const rader = kjoretidRader(ALGORITHMS[it.n].facts.runtimes);
   return (
     <div className="algkort-tid">
       {rader.map((r, k) => (
@@ -470,10 +453,8 @@ export function AlgPage({ slug }) {
   const previous = ALG_NAV_ORDER[index - 1]?.it;
   const next = ALG_NAV_ORDER[index + 1]?.it;
   const meta = metaOf(it);
-  const Sim = simOf(it);
-  const Figur = ALGORITHMS[it.n]?.Figure ?? it.figur;
-  const pseudo = pseudoOf(it);
-  const { summary, problem, idea, requirements = [], runtimes, variables, correctness, properties } = factsOf(it);
+  const { facts, code: pseudo, Simulation: Sim, Figure: Figur } = ALGORITHMS[it.n];
+  const { summary, problem, idea, requirements = [], runtimes, variables, correctness, properties } = facts;
   const rader = kjoretidRader(runtimes);
   const cards = (getExamCards() || []).filter(c => (meta.lvl === "stotte" ? !isOrdinaryExamCard(c) : isOrdinaryExamCard(c)) && examMatches(c, meta.kw));
   return (

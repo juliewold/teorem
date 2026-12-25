@@ -6,17 +6,14 @@ import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNot
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { rt } from "../../../../components/lesson/teachingText";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { PseudoBlock } from "../shared/felles-komponenter";
-import { SimReduction } from "./lec2b-reduksjon-sim";
+import { Procedures, PseudoBlock } from "../shared/felles-komponenter";
+import { ReductionSimulation } from "../../bibliotek/algoritmer/reductions/Simulering";
+import { IS_SORTED_CODE, SORTS_CODE } from "../../bibliotek/sortering/kontroll";
 
 // ---------- Forelesning 2b: Problemer og reduksjoner ----------
 // Støttestoff i pensumheftet 2026 (læringsmål B6–B7). Reduksjoner brukes i forelesning 13 og 14.
 // Kilder: lysark forelesn02b.pdf (tre deler: 1:3 Problemer, 2:3 Reduksjoner, 3:3 Dekomponering),
 // pensumheftet (appendiks B.1), og øving 2b med spørsmål 9 (INDEPENDENT-SET → CLIQUE).
-
-export const IS_SORTED_LINES = ["for i = 1 to n − 1", "  if A[i] > A[i + 1]", "    return FALSE", "return TRUE"];
-
-export const SORTS_LINES = ["for i = 1 to n − 1", "  if A[π[i]] > A[π[i + 1]]", "    return FALSE", "return TRUE"];
 
 const PROBLEM_TYPES = ["Et beslutningsproblem", "Et søkeproblem", "Et optimeringsproblem", "Et verifikasjonsproblem"];
 const TYPE_QUESTIONS = [
@@ -140,8 +137,8 @@ function ProblemKinds() {
       <Reminder>Å sjekke en løsning er ofte raskt. Å finne den er ofte vanskelig.</Reminder>
 
       <h3>Eksempel: Is-Sorted og Sorts</h3>
-      <PseudoBlock title="IS-SORTED(A, n)" lines={IS_SORTED_LINES} />
-      <PseudoBlock title="SORTS(A, π, n)" lines={SORTS_LINES} />
+      <Procedures code={IS_SORTED_CODE} />
+      <Procedures code={SORTS_CODE} />
       <p>{rt("Begge er lineære. Å finne permutasjonen $\\pi$ krever $\\Omega(n \\lg n)$ i verste fall (forelesning 4).")}</p>
 
       <h3>Eksempel: CLIQUE</h3>
@@ -167,7 +164,7 @@ function Reductions() {
       <p>{rt("Vi endrer ikke svaret, bare instansen. Derfor kan løseren for $Y$ gi svaret for $X$.")}</p>
 
       <h3>Eksempel: INDEPENDENT-SET → CLIQUE</h3>
-      <SimReduction />
+      <ReductionSimulation />
       <p><b>Hva endres:</b> kantene. <b>Hva beholdes:</b> nodene og {rt("$k$")}.</p>
       <ExamSection ids={["o2b-9"]} title="Øving 2b" />
 

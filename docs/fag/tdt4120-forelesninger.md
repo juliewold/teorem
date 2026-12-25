@@ -40,7 +40,7 @@ Forelesning 1 er referansen for struktur og utseende. Følg [den pedagogiske sta
 2. Simuleringene ligger i samme mappe eller i `shared/`. Det som brukes flere steder, skal ligge i [fagbiblioteket](../standarder/fagbibliotek.md) når det bygges om.
 3. Eksamenskortene for forelesningen finnes i `src/subjects/tdt4120/exams/`. Søk etter `lecture: NN` i filen.
    Sett `origin` på et kort når teksten er sammenlignet med eksamenssettet. Når alle kortene i en `ExamSection` har `origin`, vises de i den felles formen.
-4. Algoritmebanken kan vise simuleringer fra forelesningene. Importer dem fra mappen for forelesningen.
+4. Algoritmebanken henter alt om algoritmene fra registeret i fagbiblioteket (`bibliotek/algoritmer/register.ts`), ikke fra forelesningene.
 5. Kjør `npm run dev` og åpne `/#/fag/tdt4120/forelesninger/fNN` for å kontrollere endringen.
 
 Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke skriv `#/f3/2` direkte.
@@ -51,8 +51,8 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
   Typene for steg, figurer og kodelinjer ligger i `felles-typer.ts`. Bruk dem i nye simuleringer.
   Alle temaene er flyttet til de felles undervisningskomponentene, og er typesjekket. Figurene og simuleringene i forelesning 3 til 9
   og 11 til 14 er også typesjekket. I de andre har de fortsatt `// @ts-nocheck`.
-- **Avspillere.** Alle steg-for-steg-visninger i faget bruker `StepPlayer`. `Sim13` og de andre i forelesningene kobler bare stegene til
-  feltene i avspilleren. `tests/step-player.test.mjs` feiler hvis en fil i faget lager egne avspillerknapper eller egen avspilling.
+- **Avspillere.** Alle steg-for-steg-visninger i faget bruker `StepPlayer`. Avspillerne i fagbiblioteket kobler bare stegene til
+  feltene i den. `tests/step-player.test.mjs` feiler hvis en fil i faget lager egne avspillerknapper eller egen avspilling.
 - **Store filer.** Noen filer i forelesningene er over 700 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.

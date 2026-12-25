@@ -21,12 +21,12 @@ test("pages take teaching content from the library, not from a lecture", () => {
   assert.deepEqual(leaks(/^src\/pages\//, target => !/^src\/subjects\/[^/]+\/lectures\//.test(target)), []);
 });
 
-// The lectures whose algorithms have moved to the library. The rest follow one group at a time.
-const moved = /^src\/subjects\/tdt4120\/lectures\/forelesning-(?:02a|0[3-9]|1[012])\//;
-test("the algorithm bank, the flashcards and the curriculum summary do not take content from a lecture that has moved", () => {
+// The overview shows one introduction figure from lecture 1, which has no algorithm of its own.
+const lecture = /^src\/subjects\/tdt4120\/lectures\/forelesning-(?!01\/)/;
+test("the algorithm bank, the flashcards and the curriculum summary do not take content from a lecture", () => {
   const consumers = /^src\/subjects\/tdt4120\/(?:flashcards\/|lessons\/|lectures\/(?:algoritmebank\/|laeringsmal|oversikt))/;
   assert.ok(modules.filter(name => consumers.test(name)).length > 10);
-  assert.deepEqual(leaks(consumers, target => !moved.test(target)), []);
+  assert.deepEqual(leaks(consumers, target => !lecture.test(target)), []);
 });
 
 test("every algorithm in the library is in the register", () => {

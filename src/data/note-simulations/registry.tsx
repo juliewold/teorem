@@ -167,9 +167,9 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "NP: verifisere et sertifikat for korteste sti",
     description: "Sjekk av et sertifikat for en sti med høyst k kanter. Kan vise bare det gyldige forløpet.",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-13/lec13").then(module => ({
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/verify-short-path/Simulering").then(module => ({
       default: function NpVerifySim(props: SimulationProps) {
-        return <module.N13VerifySim validOnly={props.validOnly === true} />;
+        return <module.VerifyShortPathSimulation validOnly={props.validOnly === true} />;
       },
     }))),
   },

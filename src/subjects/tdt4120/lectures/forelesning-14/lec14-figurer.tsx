@@ -4,57 +4,27 @@
 import { useMemo, type ReactNode } from "react";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { rt } from "../../../../components/lesson/teachingText";
-import { ROLLE13, pageCol, type Rolle13 } from "../forelesning-13/lec13-farger";
-import { Sim13, type Steg13 } from "../forelesning-13/lec13-sim";
-import { VizLegend } from "../shared/felles-algoritmevisualisering";
+import { HAM_CYCLE, HAM_GRAPH } from "../../bibliotek/algoritmer/ham-cycle/eksempler";
+import { SUBSET_ROWS, SUBSET_TARGET } from "../../bibliotek/algoritmer/subset-sum/eksempler";
+import { NpPlayer } from "../../bibliotek/np-kompletthet/Avspiller";
+import { ColouredGraph } from "../../bibliotek/np-kompletthet/FargetGraf";
+import { MAP_COLOURS, NODE_COLOURS, pageColour, ROLE_COLOURS, type Role } from "../../bibliotek/np-kompletthet/farger";
+import { edgeLine, edgeName, SIX_NODES, type Edge, type Point } from "../../bibliotek/np-kompletthet/grafkanter";
+import type { NpStep } from "../../bibliotek/np-kompletthet/steg";
 
-type Point = [number, number];
-type Edge = [string, string];
-type Regel14 = [RegExp, Rolle13];
-type Steg14 = Steg13 & { eq: string; txt: string; eqRules?: Regel14[] };
+type Regel14 = [RegExp, Role];
+type Steg14 = NpStep & { eq: string; txt: string; eqRules?: Regel14[] };
 type StepProps = { step: number };
 
-// Fargene i forelesningen. Ikke blå og turkis i samme figur.
-// Rosa: NP-komplette problemer. Oransje: NP-harde problemer som ikke er vist NP-komplette.
-// Grønn: valgt, gyldig eller sertifikat. Rød: ugyldig eller forkastet. Brun: reduksjonen (pilene).
-const NODE = { ok: "#15803d", bad: "#b91c1c", npc: "#be185d", slate: "#475569", amber: "#b45309" };
-const K = { npc: "#be185d", nph: "#c2410c", ok: "var(--green)", bad: "var(--red)", red: "var(--amber)" };
-
-// Graf med faste posisjoner. hi: node → farge. he: kant "a|b" → farge. stiplet: kantene som tegnes stiplet.
-const kantNavn = (a: string, b: string) => (a < b ? a + "|" + b : b + "|" + a);
-function N14Graph({ nodes, edges, hi, he, w, h, stiplet = [] }: {
-  nodes: Record<string, Point>; edges: readonly Edge[]; hi: Partial<Record<string, string>>; he: Partial<Record<string, string>>; w: number; h: number; stiplet?: readonly string[];
-}) {
-  return (
-    <svg viewBox={"0 0 " + w + " " + h} width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Graf">
-      {edges.map((e, i) => {
-        const p = nodes[e[0]], q = nodes[e[1]];
-        const navn = kantNavn(e[0], e[1]);
-        const c = he[navn];
-        return <line key={"e" + i} {...N14Kant(p, q, 17)} stroke={c || "var(--line)"} strokeWidth={c ? 4 : 2} strokeDasharray={stiplet.includes(navn) ? "5 4" : undefined} />;
-      })}
-      {Object.keys(nodes).map(id => {
-        const p = nodes[id];
-        const c = hi[id];
-        return (
-          <g key={"n" + id}>
-            <circle cx={p[0]} cy={p[1]} r="17" style={{ fill: c || "var(--surface)", stroke: c || "var(--fg)", strokeWidth: 2 }} />
-            <text x={p[0]} y={p[1] + 5} textAnchor="middle" style={{ fill: c ? "#ffffff" : "var(--fg)", fontSize: 13, fontWeight: 600 }}>{id}</text>
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
 
 // ---------- Roller og fargene i forelesning 14 ----------
-// Samme palett som forelesning 13 (ROLLE13, lec13-farger.tsx), og samme betydning overalt:
+// Samme palett som forelesning 13 (ROLE_COLOURS i bibliotek/np-kompletthet/farger.ts), og samme betydning overalt:
 //   A: kjent NP-komplett problem, startinstansen vi reduserer fra (rosa).
 //   B: nytt problem, målinstansen vi bygger (gul-brun).
 //   i: variabler og literaler (blå). m3: hjelpevariabler og syntaksnoder (fiolett). p: slakk og hjelpetall (oransje).
 //   k: ledd (fuchsia). ok: valgt, sann, gyldig, ja og ferdig (grønn). bad: falsk, nei og ugyldig (rød). dim: ikke med (grå).
 // SOLID er de faste fargene for fylte figurer med hvit tekst. De er like i lys og mørk modus.
-const SOLID = { ok: ROLLE13.ok.c, A: ROLLE13.A.c, B: ROLLE13.B.c };
+const SOLID = { ok: ROLE_COLOURS.ok.c, A: ROLE_COLOURS.A.c, B: ROLE_COLOURS.B.c };
 const GRA = "#64748b";
 
 // Variabler i formler får rollefarge fra samme regler som figuren. Hver regel er [regulært uttrykk, rolle].
@@ -63,15 +33,15 @@ function paint14(str: string, rules: Regel14[]) {
   const re = new RegExp(rules.map(([r]) => "(" + r.source + ")").join("|"), "g");
   return str.replace(/\$([^$]+)\$/g, (_, math: string) => "$" + math.replace(re, (tok, ...g) => {
     const k = g.slice(0, rules.length).findIndex(x => x !== undefined);
-    return "\\textcolor{" + ROLLE13[rules[k][1]].c + "}{" + tok + "}";
+    return "\\textcolor{" + ROLE_COLOURS[rules[k][1]].c + "}{" + tok + "}";
   }) + "$");
 }
 
-// Simuleringsoppsettet fra forelesning 13 (Sim13): figur til venstre, og knapper, ja/nei og gul boks til høyre.
+// Simuleringsoppsettet fra forelesning 13 (NpPlayer): figur til venstre, og knapper, ja/nei og gul boks til høyre.
 // rules er fargeregler for variablene i figuren, og de samme reglene gjelder for formler og tekst i den gule boksen.
 function N14Sim({ title, steps, fig, rules }: { title: string; steps: Steg14[]; fig: (step: number) => ReactNode; rules: Regel14[] }) {
   const painted = useMemo(() => steps.map((x, n) => ({ ...x, n, eq: paint14(x.eq, x.eqRules || rules), txt: paint14(x.txt, rules) })), [steps, rules]);
-  return <Sim13 title={title} steps={painted} render={step => fig(step.n)} />;
+  return <NpPlayer title={title} steps={painted} render={step => fig(step.n)} />;
 }
 
 // Fargeregler per simulering. Samme rolle som i figuren (se kommentarene ved figurene).
@@ -111,7 +81,7 @@ const CIRC_PORT: Record<string, [type: string, inn: string[]]> = { x4: ["NOT", [
 export function N14CircuitFig({ step }: StepProps) {
   const inn = ["x1", "x2", "x3"];
   const synlig = (n: string) => (inn.includes(n) ? step >= 1 : step >= CIRC_STEG_PORT[n]);
-  const verdiFarge = (v: number) => pageCol(v === 1 ? "ok" : "bad");
+  const verdiFarge = (v: number) => pageColour(v === 1 ? "ok" : "bad");
   const kanter: { id: string; fra: Point; til: Point; aktiv: boolean }[] = [];
   Object.keys(CIRC_PORT).forEach((navn) => {
     const [, kilder] = CIRC_PORT[navn];
@@ -131,14 +101,14 @@ export function N14CircuitFig({ step }: StepProps) {
         <line key={e.id} x1={e.fra[0]} y1={e.fra[1]} x2={e.til[0]} y2={e.til[1]} data-role="line" style={{ stroke: e.aktiv ? SOLID.ok : GRA, strokeWidth: e.aktiv ? 3 : 2 }} />
       ))}
       <line x1={utKant.fra[0]} y1={utKant.fra[1]} x2={utKant.til[0]} y2={utKant.til[1]} data-role="line" style={{ stroke: step >= 8 ? SOLID.ok : GRA, strokeWidth: step >= 8 ? 4 : 2 }} />
-      <text data-role="label" x={utKant.til[0] + 4} y={utKant.til[1] + 5} style={{ fill: pageCol("B"), fontSize: 13, fontWeight: 600 }}>y</text>
+      <text data-role="label" x={utKant.til[0] + 4} y={utKant.til[1] + 5} style={{ fill: pageColour("B"), fontSize: 13, fontWeight: 600 }}>y</text>
       {inn.map(n => {
         const [x, y] = CIRC_POS[n];
         const vis = step >= 1;
         return (
           <g key={n}>
-            <circle cx={x} cy={y} r="16" style={{ fill: "var(--surface)", stroke: pageCol("i"), strokeWidth: 2.5 }} />
-            <text data-role="label" x={x} y={y + 5} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 13, fontWeight: 600 }}>{n}</text>
+            <circle cx={x} cy={y} r="16" style={{ fill: "var(--surface)", stroke: pageColour("i"), strokeWidth: 2.5 }} />
+            <text data-role="label" x={x} y={y + 5} textAnchor="middle" style={{ fill: pageColour("i"), fontSize: 13, fontWeight: 600 }}>{n}</text>
             {vis && <text data-role="label" x={x} y={y - 22} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 600 }}>{CIRC_VERDI[n]}</text>}
           </g>
         );
@@ -150,13 +120,13 @@ export function N14CircuitFig({ step }: StepProps) {
         const vis = synlig(n);
         return (
           <g key={n}>
-            <rect x={cx - 31} y={cy - 22} width="62" height="44" rx="8" style={{ fill: "var(--surface)", stroke: aktiv ? pageCol("B") : "var(--fg)", strokeWidth: aktiv ? 4 : 2 }} />
+            <rect x={cx - 31} y={cy - 22} width="62" height="44" rx="8" style={{ fill: "var(--surface)", stroke: aktiv ? pageColour("B") : "var(--fg)", strokeWidth: aktiv ? 4 : 2 }} />
             <text data-role="label" x={cx} y={cy - 3} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>{type} {n}</text>
             {vis && <text data-role="label" x={cx} y={cy + 14} textAnchor="middle" style={{ fill: verdiFarge(CIRC_VERDI[n]), fontSize: 13, fontWeight: 600 }}>= {CIRC_VERDI[n]}</text>}
           </g>
         );
       })}
-      {step === 8 && <text data-role="label" x="240" y="212" textAnchor="middle" style={{ fill: pageCol("ok"), fontSize: 14, fontWeight: 600 }}>x10 = 1: utgangen er 1</text>}
+      {step === 8 && <text data-role="label" x="240" y="212" textAnchor="middle" style={{ fill: pageColour("ok"), fontSize: 14, fontWeight: 600 }}>x10 = 1: utgangen er 1</text>}
     </svg>
   );
 }
@@ -195,7 +165,7 @@ export function N14SatTreeFig({ step }: StepProps) {
   return (
     <svg viewBox="0 0 360 340" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Syntakstreet for formelen, med en variabel per indre node">
       {SAT_KANTER.map(([a, b], i) => {
-        const e = N14Kant([pos(a).x, pos(a).y], [pos(b).x, pos(b).y], 16);
+        const e = edgeLine([pos(a).x, pos(a).y], [pos(b).x, pos(b).y], 16);
         return <line key={"k" + i} data-role="line" x1={e.x1} y1={e.y1} x2={e.x2} y2={e.y2} style={{ stroke: GRA, strokeWidth: 2 }} />;
       })}
       {Object.keys(SAT_NODER).map(id => {
@@ -203,9 +173,9 @@ export function N14SatTreeFig({ step }: StepProps) {
         const on = ferdig(id);
         return (
           <g key={id}>
-            <circle cx={n.x} cy={n.y} r="15" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageCol("m3"), strokeWidth: on ? 3 : 2.5 }} />
+            <circle cx={n.x} cy={n.y} r="15" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageColour("m3"), strokeWidth: on ? 3 : 2.5 }} />
             <text data-role="label" x={n.x} y={n.y + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : "var(--fg)", fontSize: 14, fontWeight: 600 }}>{n.op}</text>
-            {step >= 1 && <text data-role="label" x={n.x + 20} y={n.y + 4} style={{ fill: pageCol("m3"), fontSize: 13, fontWeight: 600 }}>{id}</text>}
+            {step >= 1 && <text data-role="label" x={n.x + 20} y={n.y + 4} style={{ fill: pageColour("m3"), fontSize: 13, fontWeight: 600 }}>{id}</text>}
           </g>
         );
       })}
@@ -213,8 +183,8 @@ export function N14SatTreeFig({ step }: StepProps) {
         const b = SAT_BLAD[id];
         return (
           <g key={id}>
-            <circle cx={b.x} cy={b.y} r="16" style={{ fill: "var(--surface)", stroke: pageCol("i"), strokeWidth: 2 }} />
-            <text data-role="label" x={b.x} y={b.y + 4} textAnchor="middle" style={{ fill: pageCol("i"), fontSize: 11, fontWeight: 600 }}>{id}</text>
+            <circle cx={b.x} cy={b.y} r="16" style={{ fill: "var(--surface)", stroke: pageColour("i"), strokeWidth: 2 }} />
+            <text data-role="label" x={b.x} y={b.y + 4} textAnchor="middle" style={{ fill: pageColour("i"), fontSize: 11, fontWeight: 600 }}>{id}</text>
           </g>
         );
       })}
@@ -233,17 +203,6 @@ export const N14_SAT_STEPS: Steg14[] = [
 
 export function N14SatStepper() {
   return <N14Sim title="SAT → 3-CNF-SAT" rules={R14_SAT} steps={N14_SAT_STEPS} fig={i => <N14SatTreeFig step={i} />} />;
-}
-
-export function N14ThreeCnfFig() {
-  return (
-    <figure style={{ margin: "8px 0" }}>
-      <div style={{ background: "transparent", padding: 6, fontSize: 16, textAlign: "center" }}>
-        {rt("$(x \\vee y \\vee \\neg z) \\wedge (\\neg y \\vee w \\vee u) \\wedge (\\neg v \\vee \\neg x \\vee \\neg z)$")}
-      </div>
-      <figcaption className="small muted" style={{ textAlign: "center" }}>{rt("Tre ledd, og hvert ledd har nøyaktig $3$ literaler. Det er 3-CNF-form. Ledd 1 er $x \\vee y \\vee \\neg z$.")}</figcaption>
-    </figure>
-  );
 }
 
 // ---------- 3-CNF-SAT → CLIQUE ----------
@@ -280,10 +239,10 @@ export function N14CliqueFig({ step }: StepProps) {
   return (
     <svg viewBox="0 0 360 255" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Graf med én node per literal i formelen, og kanter mellom literaler i ulike ledd">
       {step >= 1 && [{ t: "ledd 1", x: 60 }, { t: "ledd 2", x: 180 }, { t: "ledd 3", x: 300 }].map(({ t, x }) => (
-        <text key={t} data-role="label" x={x} y="245" textAnchor="middle" style={{ fill: pageCol("k"), fontSize: 12, fontWeight: 600 }}>{t}</text>
+        <text key={t} data-role="label" x={x} y="245" textAnchor="middle" style={{ fill: pageColour("k"), fontSize: 12, fontWeight: 600 }}>{t}</text>
       ))}
       {synlige.map((e, i) => {
-        const k = N14Kant(P[e[0]], P[e[1]], 17);
+        const k = edgeLine(P[e[0]], P[e[1]], 17);
         const on = step >= 5 && klikkKant(e);
         return <line key={"e" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={{ stroke: on ? SOLID.ok : GRA, strokeWidth: on ? 4 : 1.6 }} />;
       })}
@@ -291,8 +250,8 @@ export function N14CliqueFig({ step }: StepProps) {
         const on = step >= 5 && N14_LIT_CLIQUE.includes(v.id);
         return (
           <g key={v.id}>
-            <circle cx={v.p[0]} cy={v.p[1]} r="17" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageCol("i"), strokeWidth: 2 }} />
-            <text data-role="label" x={v.p[0]} y={v.p[1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageCol("i"), fontSize: 12, fontWeight: 600 }}>{v.t}</text>
+            <circle cx={v.p[0]} cy={v.p[1]} r="17" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageColour("i"), strokeWidth: 2 }} />
+            <text data-role="label" x={v.p[0]} y={v.p[1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageColour("i"), fontSize: 12, fontWeight: 600 }}>{v.t}</text>
           </g>
         );
       })}
@@ -316,10 +275,10 @@ export function N14CliqueStepper() {
 // ---------- CLIQUE → VERTEX-COVER ----------
 // Grafen G fra lysark 83–87. Klikken {1, 2, 4, 5} blir uavhengig i komplementet Ḡ, og {3, 6} blir nodedekket der.
 export function N14VcFig({ step }: StepProps) {
-  const P = N14_P;
+  const P = SIX_NODES;
   const klikk = (e: Edge) => N14_CLIQUE_G.includes(e[0]) && N14_CLIQUE_G.includes(e[1]);
   const kant = (p: string, q: string, col: string, w: number, op: number) => {
-    const k = N14Kant(P[p], P[q], 17);
+    const k = edgeLine(P[p], P[q], 17);
     return <line data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={{ stroke: col, strokeWidth: w, opacity: op }} />;
   };
   return (
@@ -379,15 +338,15 @@ export function N14WidgetFig({ step, tall = false }: StepProps & { tall?: boolea
   const tekst = step === 0 ? "widgeten uv" : step === 1 ? "velger u" : step === 2 ? "velger v" : "velger u og v";
   return (
     <svg viewBox={tall ? "0 -30 360 230" : "0 0 360 170"} width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Widgeten for kanten uv, gjennomgått via u, via v eller via begge sider">
-      <rect x="115" y="45" width="130" height="50" rx="10" style={{ fill: "var(--surface)", stroke: pageCol("B"), strokeWidth: 2 }} />
-      <text data-role="label" x="180" y="75" textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 16, fontWeight: 600 }}>uv</text>
+      <rect x="115" y="45" width="130" height="50" rx="10" style={{ fill: "var(--surface)", stroke: pageColour("B"), strokeWidth: 2 }} />
+      <text data-role="label" x="180" y="75" textAnchor="middle" style={{ fill: pageColour("B"), fontSize: 16, fontWeight: 600 }}>uv</text>
       <line data-role="line" x1="135" y1="27" x2="135" y2="45" style={linje(viaU)} />
       <line data-role="line" x1="135" y1="95" x2="135" y2="120" style={linje(viaU)} />
       <line data-role="line" x1="225" y1="27" x2="225" y2="45" style={linje(viaV)} />
       <line data-role="line" x1="225" y1="95" x2="225" y2="120" style={linje(viaV)} />
-      <text data-role="label" x="135" y="17" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 13, fontWeight: 600 }}>u</text>
-      <text data-role="label" x="225" y="17" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 13, fontWeight: 600 }}>v</text>
-      <text data-role="label" x="180" y="152" textAnchor="middle" style={{ fill: step === 0 ? "var(--muted)" : pageCol("ok"), fontSize: 13, fontWeight: 600 }}>{tekst}</text>
+      <text data-role="label" x="135" y="17" textAnchor="middle" style={{ fill: pageColour("A"), fontSize: 13, fontWeight: 600 }}>u</text>
+      <text data-role="label" x="225" y="17" textAnchor="middle" style={{ fill: pageColour("A"), fontSize: 13, fontWeight: 600 }}>v</text>
+      <text data-role="label" x="180" y="152" textAnchor="middle" style={{ fill: step === 0 ? "var(--muted)" : pageColour("ok"), fontSize: 13, fontWeight: 600 }}>{tekst}</text>
     </svg>
   );
 }
@@ -407,26 +366,26 @@ function N14VcHamFig({ step }: StepProps) {
   return (
     <svg viewBox="0 0 360 230" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Eksempelgrafen G med noder w, x, y og z, og widgetene wx, wz, wy og xy med selektorene 1 og 2">
       {vis && KANTER.map(([a, b], i) => {
-        const k = N14Kant(P[a], P[b], 16);
+        const k = edgeLine(P[a], P[b], 16);
         return <line key={"k" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={dekket(a, b) ? grønn : grå} />;
       })}
       {Object.keys(P).map(id => {
         const on = (id === "w" && valgtW) || (id === "y" && valgtY);
         return (
           <g key={"p" + id}>
-            <circle cx={P[id][0]} cy={P[id][1]} r="15" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageCol("A"), strokeWidth: 2 }} />
-            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageCol("A"), fontSize: 14, fontWeight: 600 }}>{id}</text>
+            <circle cx={P[id][0]} cy={P[id][1]} r="15" style={{ fill: on ? SOLID.ok : "var(--surface)", stroke: on ? SOLID.ok : pageColour("A"), strokeWidth: 2 }} />
+            <text data-role="label" x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: on ? "#ffffff" : pageColour("A"), fontSize: 14, fontWeight: 600 }}>{id}</text>
           </g>
         );
       })}
-      {vis && <text data-role="label" x="80" y="222" textAnchor="middle" style={{ fill: pageCol("n"), fontSize: 14, fontWeight: 600 }}>k = 2</text>}
+      {vis && <text data-role="label" x="80" y="222" textAnchor="middle" style={{ fill: pageColour("n"), fontSize: 14, fontWeight: 600 }}>k = 2</text>}
       {vis && <line data-role="line" x1="200" y1="54" x2="200" y2="75" style={liste(valgtW)} />}
       {vis && <line data-role="line" x1="200" y1="109" x2="200" y2="130" style={liste(valgtW)} />}
       {vis && <line data-role="line" x1="200" y1="164" x2="200" y2="185" style={liste(valgtY)} />}
       {vis && Object.keys(W).map(t => (
         <g key={"w" + t}>
-          <rect x={W[t][0] - 40} y={W[t][1]} width="80" height="34" rx="6" style={{ fill: "var(--surface)", stroke: ferdig ? SOLID.ok : pageCol("B"), strokeWidth: 2 }} />
-          <text data-role="label" x={W[t][0]} y={W[t][1] + 22} textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 14, fontWeight: 600 }}>{t}</text>
+          <rect x={W[t][0] - 40} y={W[t][1]} width="80" height="34" rx="6" style={{ fill: "var(--surface)", stroke: ferdig ? SOLID.ok : pageColour("B"), strokeWidth: 2 }} />
+          <text data-role="label" x={W[t][0]} y={W[t][1] + 22} textAnchor="middle" style={{ fill: pageColour("B"), fontSize: 14, fontWeight: 600 }}>{t}</text>
         </g>
       ))}
       {sel && <line data-role="line" x1="286" y1="37" x2="240" y2="37" style={ferdig ? grønn : grå} />}
@@ -435,8 +394,8 @@ function N14VcHamFig({ step }: StepProps) {
       {sel && <path data-role="line" d="M240,202 H342 V37 H314" style={ferdig ? grønn : grå} />}
       {sel && [{ t: "1", y: 37 }, { t: "2", y: 147 }].map(({ t, y }) => (
         <g key={"s" + t}>
-          <circle cx="300" cy={y} r="14" style={{ fill: "var(--surface)", stroke: pageCol("m3"), strokeWidth: 2.5 }} />
-          <text data-role="label" x="300" y={y + 5} textAnchor="middle" style={{ fill: pageCol("m3"), fontSize: 14, fontWeight: 600 }}>{t}</text>
+          <circle cx="300" cy={y} r="14" style={{ fill: "var(--surface)", stroke: pageColour("m3"), strokeWidth: 2.5 }} />
+          <text data-role="label" x="300" y={y + 5} textAnchor="middle" style={{ fill: pageColour("m3"), fontSize: 14, fontWeight: 600 }}>{t}</text>
         </g>
       ))}
     </svg>
@@ -446,35 +405,6 @@ function N14VcHamFig({ step }: StepProps) {
 export function N14VcHamStepper() {
   return (
     <N14Sim title="VERTEX-COVER → HAM-CYCLE" rules={R14_VCHAM} steps={N14_VCHAM_STEPS} fig={i => (i <= 3 ? <N14WidgetFig step={i} tall /> : <N14VcHamFig step={i} />)} />
-  );
-}
-
-// ---------- HAM-CYCLE: sykel, sti og Hamilton-sykel ----------
-// Grafen fra lysark 89 og 127: noder 1–6 og 9 kanter. Hamiltonsykelen 3–4–6–2–5–1–3 besøker alle nodene.
-const N14_HAM_G: Edge[] = [["4", "5"], ["4", "3"], ["4", "1"], ["4", "6"], ["5", "2"], ["5", "1"], ["3", "1"], ["6", "2"], ["6", "1"]];
-const HAM_CYCLE = ["3|4", "4|6", "2|6", "2|5", "1|5", "1|3"];
-export function N14CycleCompareFig() {
-  const panels = [
-    { t: "Hamiltonsykel", note: "alle 6 noder, og tilbake til start", edges: HAM_CYCLE, col: NODE.ok, tekst: pageCol("ok"), dash: false },
-    { t: "Sykel, ikke Hamilton", note: "bare 1, 4 og 5. Nodene 2, 3 og 6 mangler", edges: ["1|4", "4|5", "1|5"], col: NODE.bad, tekst: pageCol("bad"), dash: false },
-    { t: "Hamiltonsti", note: "alle noder, men ingen kant tilbake til start", edges: ["3|4", "4|6", "2|6", "2|5", "1|5"], col: NODE.slate, tekst: pageCol("n"), dash: true }
-  ];
-  return (
-    <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "center" }}>
-      {panels.map((p, i) => {
-        const he: Record<string, string> = {};
-        p.edges.forEach(k => { he[k] = p.col; });
-        const hi: Record<string, string> = {};
-        p.edges.forEach(k => { const [a, b] = k.split("|"); hi[a] = p.col; hi[b] = p.col; });
-        return (
-          <div key={i} style={{ width: 200, textAlign: "center" }}>
-            <div className="small" style={{ fontWeight: 600, color: p.tekst }}>{p.t}</div>
-            <N14Graph nodes={N14_P} edges={N14_HAM_G} hi={hi} he={he} stiplet={p.dash ? p.edges : []} w={300} h={250} />
-            <div className="small muted">{p.note}</div>
-          </div>
-        );
-      })}
-    </div>
   );
 }
 
@@ -489,7 +419,7 @@ export const N14_TSP_STEPS: Steg14[] = [
 
 // Buen for en kant med kostnad 1: av de to sidene og tre bøyene velges den som holder seg lengst fra andre noder.
 function N14TspBue(N: Record<string, Point>, a: string, b: string) {
-  const k = N14Kant(N[a], N[b], 17);
+  const k = edgeLine(N[a], N[b], 17);
   const dx = k.x2 - k.x1, dy = k.y2 - k.y1, len = Math.hypot(dx, dy);
   const mx = (k.x1 + k.x2) / 2, my = (k.y1 + k.y2) / 2;
   let best = { klarest: -Infinity, cx: 0, cy: 0 };
@@ -507,20 +437,20 @@ function N14TspBue(N: Record<string, Point>, a: string, b: string) {
 }
 
 export function N14TspFig({ step }: StepProps) {
-  const N = N14_P;
-  const Gset = new Set(N14_HAM_G.map(([a, b]) => kantNavn(a, b)));
+  const N = SIX_NODES;
+  const Gset = new Set(HAM_GRAPH.map(([a, b]) => edgeName(a, b)));
   const Sykel = new Set(HAM_CYCLE);
   const alle: Edge[] = [];
-  for (const a of Object.keys(N)) for (const b of Object.keys(N)) if (a < b && !Gset.has(kantNavn(a, b))) alle.push([a, b]);
+  for (const a of Object.keys(N)) for (const b of Object.keys(N)) if (a < b && !Gset.has(edgeName(a, b))) alle.push([a, b]);
   return (
     <svg viewBox="0 0 330 260" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Komplett graf med kostnad 0 for kantene i G og kostnad 1 for de andre parene">
       {step === 2 && alle.map(([a, b], i) => {
         const bue = N14TspBue(N, a, b);
         return <path key={"c" + i} data-role="line" d={"M" + bue.k.x1 + "," + bue.k.y1 + " Q" + bue.cx + "," + bue.cy + " " + bue.k.x2 + "," + bue.k.y2} style={{ stroke: "var(--muted)", strokeWidth: 1.5, strokeDasharray: "5 4", fill: "none" }} />;
       })}
-      {N14_HAM_G.map(([a, b], i) => {
-        const k = N14Kant(N[a], N[b], 17);
-        const sykel = step >= 3 && Sykel.has(kantNavn(a, b));
+      {HAM_GRAPH.map(([a, b], i) => {
+        const k = edgeLine(N[a], N[b], 17);
+        const sykel = step >= 3 && Sykel.has(edgeName(a, b));
         if (step === 4 && !sykel) return null;
         const col = step >= 1 ? SOLID.ok : "#94a3b8";
         return <line key={"g" + i} data-role="line" x1={k.x1} y1={k.y1} x2={k.x2} y2={k.y2} style={{ stroke: sykel ? SOLID.ok : col, strokeWidth: sykel ? 5 : step >= 1 ? 3 : 1.6, opacity: step >= 3 && !sykel ? 0.35 : 1 }} />;
@@ -531,7 +461,7 @@ export function N14TspFig({ step }: StepProps) {
           <text data-role="label" x={N[id][0]} y={N[id][1] + 5} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 13, fontWeight: 600 }}>{id}</text>
         </g>
       ))}
-      {step === 4 && <text data-role="label" x="165" y="18" textAnchor="middle" style={{ fontSize: 13, fontWeight: 600 }}><tspan style={{ fill: pageCol("ok") }}>total kostnad 0 ≤ </tspan><tspan style={{ fill: pageCol("n") }}>k = 0</tspan></text>}
+      {step === 4 && <text data-role="label" x="165" y="18" textAnchor="middle" style={{ fontSize: 13, fontWeight: 600 }}><tspan style={{ fill: pageColour("ok") }}>total kostnad 0 ≤ </tspan><tspan style={{ fill: pageColour("n") }}>k = 0</tspan></text>}
     </svg>
   );
 }
@@ -543,55 +473,6 @@ export function N14TspStepper() {
 // ---------- 3-CNF-SAT → SUBSET-SUM ----------
 // Tabellen fra lysark 136–148: formelen (x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ ¬x2 ∨ ¬x3) ∧ (¬x1 ∨ ¬x2 ∨ x3) ∧ (x1 ∨ x2 ∨ x3).
 // Kolonnene x1, x2, x3 er variabeldelen. (4)–(7) er leddene C1–C4.
-const SS_ROWS: { n: string; v: number[]; sel?: boolean }[] = [
-  { n: "x1", v: [1, 0, 0, 1, 0, 0, 1], sel: true },
-  { n: "¬x1", v: [1, 0, 0, 0, 1, 1, 0] },
-  { n: "x2", v: [0, 1, 0, 0, 0, 0, 1] },
-  { n: "¬x2", v: [0, 1, 0, 1, 1, 1, 0], sel: true },
-  { n: "x3", v: [0, 0, 1, 0, 0, 1, 1], sel: true },
-  { n: "¬x3", v: [0, 0, 1, 1, 1, 0, 0] },
-  { n: "slakk (4): 1", v: [0, 0, 0, 1, 0, 0, 0] },
-  { n: "slakk (4): 2", v: [0, 0, 0, 2, 0, 0, 0], sel: true },
-  { n: "slakk (5): 1", v: [0, 0, 0, 0, 1, 0, 0], sel: true },
-  { n: "slakk (5): 2", v: [0, 0, 0, 0, 2, 0, 0], sel: true },
-  { n: "slakk (6): 1", v: [0, 0, 0, 0, 0, 1, 0] },
-  { n: "slakk (6): 2", v: [0, 0, 0, 0, 0, 2, 0], sel: true },
-  { n: "slakk (7): 1", v: [0, 0, 0, 0, 0, 0, 1] },
-  { n: "slakk (7): 2", v: [0, 0, 0, 0, 0, 0, 2], sel: true }
-];
-const SS_T = [1, 1, 1, 4, 4, 4, 4];
-
-export function N14SubsetTable() {
-  const sum = SS_T.map((_, j) => SS_ROWS.filter(r => r.sel).reduce((a, r) => a + r.v[j], 0));
-  const ok = sum.every((s, j) => s === SS_T[j]);
-  return (
-    <div style={{ overflowX: "auto", margin: "8px 0" }}>
-      <table className="tab" style={{ width: "auto", margin: "0 auto" }}>
-        <thead><tr><th>Tall</th>{["x1", "x2", "x3", "(4)", "(5)", "(6)", "(7)"].map(h => <th key={h} style={{ textAlign: "center" }}>{h}</th>)}<th>valgt</th></tr></thead>
-        <tbody>
-          {SS_ROWS.map((r, i) => (
-            <tr key={i} style={{ background: r.sel ? "var(--green-soft)" : "transparent" }}>
-              <td style={{ whiteSpace: "nowrap", fontSize: 12, color: r.n.startsWith("slakk") ? pageCol("p") : undefined, fontWeight: r.n.startsWith("slakk") ? 600 : undefined }}>{r.n}</td>
-              {r.v.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: v ? 600 : 400, color: v ? "inherit" : "var(--muted)", minWidth: 22 }}>{v}</td>)}
-              <td style={{ textAlign: "center", color: K.ok, fontWeight: 600 }}>{r.sel ? "✓" : ""}</td>
-            </tr>
-          ))}
-          <tr>
-            <td style={{ fontWeight: 600 }}>t</td>
-            {SS_T.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600 }}>{v}</td>)}
-            <td />
-          </tr>
-          <tr>
-            <td style={{ fontSize: 12 }}>sum av valgte</td>
-            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", color: v === SS_T[j] ? K.ok : K.bad, fontWeight: 600 }}>{v}</td>)}
-            <td style={{ fontSize: 12 }}>{ok ? "stemmer med t" : "stemmer ikke"}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
 // ---------- 3-CNF-SAT → SUBSET-SUM: tabellen bygges steg for steg (lysark 137–148) ----------
 export const SS_STEG: Steg14[] = [
   { eq: "$\\varphi$ har fire [[k:ledd]] over $x_1$, $x_2$ og $x_3$", txt: "Spørsmålet er om $\\varphi$ kan være sann. Vi bygger en tabell med tall, der en delmengde med sum $t$ svarer til en tilordning." },
@@ -606,40 +487,40 @@ export const SS_STEG: Steg14[] = [
 function N14SubsetBuild({ step }: StepProps) {
   // Tallene vises etter hvert som de kommer til. Cellene finnes fra steg 0, så tabellen ikke hopper.
   const vis = (r: number, j: number) => (r < 6 ? (j < 3 ? step >= 1 : step >= 2) : step >= 3);
-  const valgt = SS_ROWS.filter(r => r.sel);
-  const sum = SS_T.map((_, j) => valgt.reduce((a, r) => a + r.v[j], 0));
+  const valgt = SUBSET_ROWS.filter(r => r.sel);
+  const sum = SUBSET_TARGET.map((_, j) => valgt.reduce((a, r) => a + r.v[j], 0));
   return (
     <div style={{ overflowX: "auto" }}>
       <table className="tab" style={{ width: "auto", margin: "0 auto", fontSize: 13 }}>
         <thead>
           <tr>
             <th></th>
-            {["x1", "x2", "x3"].map(h => <th key={h} style={{ textAlign: "center", color: pageCol("i") }}>{h}</th>)}
-            {["(4)", "(5)", "(6)", "(7)"].map(h => <th key={h} style={{ textAlign: "center", color: pageCol("k") }}>{h}</th>)}
+            {["x1", "x2", "x3"].map(h => <th key={h} style={{ textAlign: "center", color: pageColour("i") }}>{h}</th>)}
+            {["(4)", "(5)", "(6)", "(7)"].map(h => <th key={h} style={{ textAlign: "center", color: pageColour("k") }}>{h}</th>)}
             <th></th>
           </tr>
         </thead>
         <tbody>
-          {SS_ROWS.map((row, r) => {
+          {SUBSET_ROWS.map((row, r) => {
             const on = row.sel && step >= 5;
             return (
               <tr key={r} style={{ background: on ? "var(--green-soft)" : "transparent" }}>
-                <td style={{ whiteSpace: "nowrap", fontSize: 12, color: pageCol(row.n.startsWith("slakk") ? "p" : "i"), fontWeight: row.n.startsWith("slakk") ? 600 : undefined }}>{row.n}</td>
+                <td style={{ whiteSpace: "nowrap", fontSize: 12, color: pageColour(row.n.startsWith("slakk") ? "p" : "i"), fontWeight: row.n.startsWith("slakk") ? 600 : undefined }}>{row.n}</td>
                 {row.v.map((v, j) => (
-                  <td key={j} style={{ textAlign: "center", fontWeight: 600, minWidth: 22, opacity: vis(r, j) ? 1 : 0, color: v ? (j < 3 ? pageCol("i") : pageCol("k")) : "var(--muted)" }}>{v}</td>
+                  <td key={j} style={{ textAlign: "center", fontWeight: 600, minWidth: 22, opacity: vis(r, j) ? 1 : 0, color: v ? (j < 3 ? pageColour("i") : pageColour("k")) : "var(--muted)" }}>{v}</td>
                 ))}
-                <td style={{ textAlign: "center", color: K.ok, fontWeight: 600, minWidth: 18 }}>{on ? "✓" : ""}</td>
+                <td style={{ textAlign: "center", color: MAP_COLOURS.ok, fontWeight: 600, minWidth: 18 }}>{on ? "✓" : ""}</td>
               </tr>
             );
           })}
           <tr>
-            <td style={{ fontWeight: 600, color: pageCol("n") }}>t</td>
-            {SS_T.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600, color: pageCol("n"), opacity: step >= 4 ? 1 : 0 }}>{v}</td>)}
+            <td style={{ fontWeight: 600, color: pageColour("n") }}>t</td>
+            {SUBSET_TARGET.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600, color: pageColour("n"), opacity: step >= 4 ? 1 : 0 }}>{v}</td>)}
             <td />
           </tr>
           <tr>
             <td style={{ fontSize: 12 }}>sum av valgte</td>
-            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600, opacity: step >= 6 ? 1 : 0, color: v === SS_T[j] ? K.ok : K.bad }}>{v}</td>)}
+            {sum.map((v, j) => <td key={j} style={{ textAlign: "center", fontWeight: 600, opacity: step >= 6 ? 1 : 0, color: v === SUBSET_TARGET[j] ? MAP_COLOURS.ok : MAP_COLOURS.bad }}>{v}</td>)}
             <td />
           </tr>
         </tbody>
@@ -674,18 +555,18 @@ export function N14MetodeFig({ step }: StepProps) {
   return (
     <svg viewBox="0 0 360 180" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Reduksjon fra det kjente NP-komplette språket L' til det nye språket L">
       <defs>
-        <marker id="n14mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: K.red }} /></marker>
+        <marker id="n14mf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: MAP_COLOURS.red }} /></marker>
       </defs>
       {kjent && <rect x="16" y="50" width="120" height="50" rx="10" style={{ fill: "var(--pink-soft)", stroke: SOLID.A, strokeWidth: 2.5 }} />}
-      {kjent && <text data-role="label" x="76" y="81" textAnchor="middle" style={{ fill: pageCol("A"), fontSize: 18, fontWeight: 600 }}>{"L′"}</text>}
+      {kjent && <text data-role="label" x="76" y="81" textAnchor="middle" style={{ fill: pageColour("A"), fontSize: 18, fontWeight: 600 }}>{"L′"}</text>}
       {kjent && <text data-role="label" x="76" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>NP-komplett</text>}
-      <rect x="224" y="50" width="120" height="50" rx="10" style={{ fill: "var(--surface)", stroke: ny ? pageCol("B") : GRA, strokeWidth: 2.5, strokeDasharray: ny ? "none" : "5 4" }} />
-      <text data-role="label" x="284" y="81" textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 18, fontWeight: 600 }}>{"L"}</text>
+      <rect x="224" y="50" width="120" height="50" rx="10" style={{ fill: "var(--surface)", stroke: ny ? pageColour("B") : GRA, strokeWidth: 2.5, strokeDasharray: ny ? "none" : "5 4" }} />
+      <text data-role="label" x="284" y="81" textAnchor="middle" style={{ fill: pageColour("B"), fontSize: 18, fontWeight: 600 }}>{"L"}</text>
       {ny && <text data-role="label" x="284" y="122" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 12, fontWeight: 600 }}>{"i NP ✓"}</text>}
-      {f && <line data-role="arrow" x1="140" y1="75" x2="220" y2="75" style={{ stroke: K.red, strokeWidth: 3 }} markerEnd="url(#n14mf)" />}
-      {f && <text data-role="label" x="180" y="66" textAnchor="middle" style={{ fill: K.red, fontSize: 14, fontWeight: 600 }}>{"f"}</text>}
-      {ekv && <text data-role="label" x="180" y="146" textAnchor="middle" style={{ fontSize: 12 }}><tspan style={{ fill: pageCol("A") }}>x ∈ L′</tspan><tspan style={{ fill: "var(--fg)" }}> ⇔ </tspan><tspan style={{ fill: K.red }}>f</tspan><tspan style={{ fill: "var(--fg)" }}>(</tspan><tspan style={{ fill: pageCol("A") }}>x</tspan><tspan style={{ fill: "var(--fg)" }}>) ∈ </tspan><tspan style={{ fill: pageCol("B") }}>L</tspan></text>}
-      {poly && <text data-role="label" x="180" y="166" textAnchor="middle" style={{ fontSize: 12 }}><tspan style={{ fill: K.red }}>f</tspan><tspan style={{ fill: "var(--fg)" }}> kjører i polynomisk tid · </tspan><tspan style={{ fill: pageCol("B") }}>L</tspan><tspan style={{ fill: "var(--fg)" }}> er NP-komplett</tspan></text>}
+      {f && <line data-role="arrow" x1="140" y1="75" x2="220" y2="75" style={{ stroke: MAP_COLOURS.red, strokeWidth: 3 }} markerEnd="url(#n14mf)" />}
+      {f && <text data-role="label" x="180" y="66" textAnchor="middle" style={{ fill: MAP_COLOURS.red, fontSize: 14, fontWeight: 600 }}>{"f"}</text>}
+      {ekv && <text data-role="label" x="180" y="146" textAnchor="middle" style={{ fontSize: 12 }}><tspan style={{ fill: pageColour("A") }}>x ∈ L′</tspan><tspan style={{ fill: "var(--fg)" }}> ⇔ </tspan><tspan style={{ fill: MAP_COLOURS.red }}>f</tspan><tspan style={{ fill: "var(--fg)" }}>(</tspan><tspan style={{ fill: pageColour("A") }}>x</tspan><tspan style={{ fill: "var(--fg)" }}>) ∈ </tspan><tspan style={{ fill: pageColour("B") }}>L</tspan></text>}
+      {poly && <text data-role="label" x="180" y="166" textAnchor="middle" style={{ fontSize: 12 }}><tspan style={{ fill: MAP_COLOURS.red }}>f</tspan><tspan style={{ fill: "var(--fg)" }}> kjører i polynomisk tid · </tspan><tspan style={{ fill: pageColour("B") }}>L</tspan><tspan style={{ fill: "var(--fg)" }}> er NP-komplett</tspan></text>}
     </svg>
   );
 }
@@ -698,7 +579,6 @@ export function N14MethodStepper() {
 // ---------- Eksempelgrafen fra lysark 83–87 (CLIQUE og VERTEX-COVER) ----------
 // G har 6 noder og 10 kanter. En klikk med 4 noder er {1, 2, 4, 5}. Komplementet Ḡ har 5 kanter.
 // Et nodedekke med 2 noder i Ḡ er {3, 6}. Komplementet av klikken er den uavhengige mengden i Ḡ.
-const N14_P: Record<string, Point> = { "4": [40, 25], "5": [125, 25], "3": [20, 95], "6": [146, 85], "2": [40, 145], "1": [125, 145] };
 const N14_G: Edge[] = [["4", "5"], ["4", "3"], ["4", "2"], ["4", "1"], ["5", "1"], ["5", "2"], ["3", "6"], ["3", "1"], ["6", "2"], ["2", "1"]];
 const N14_GBAR: Edge[] = [["1", "6"], ["2", "3"], ["3", "5"], ["4", "6"], ["5", "6"]];
 const N14_CLIQUE_G = ["1", "2", "4", "5"];
@@ -708,89 +588,16 @@ export function N14CliqueVcFig({ mode }: { mode: "G" | "komplement" }) {
   // G: klikken {1, 2, 4, 5} er grønn, og kantene mellom dem er grønne.
   // Ḡ: nodedekket {3, 6} er rosa, og kantene de dekker er rosa.
   const H = mode === "G"
-    ? Object.fromEntries(N14_CLIQUE_G.map(v => [v, NODE.ok]))
-    : Object.fromEntries(N14_COVER.map(v => [v, NODE.npc]));
+    ? Object.fromEntries(N14_CLIQUE_G.map(v => [v, NODE_COLOURS.ok]))
+    : Object.fromEntries(N14_COVER.map(v => [v, NODE_COLOURS.npc]));
   const E: Record<string, string> = {};
   if (mode === "G") {
     for (let i = 0; i < N14_CLIQUE_G.length; i++) for (let j = i + 1; j < N14_CLIQUE_G.length; j++) {
       const a = N14_CLIQUE_G[i], b = N14_CLIQUE_G[j];
-      E[kantNavn(a, b)] = K.ok;
+      E[edgeName(a, b)] = MAP_COLOURS.ok;
     }
   } else {
-    N14_GBAR.forEach(([a, b]) => { if (N14_COVER.includes(a) || N14_COVER.includes(b)) E[kantNavn(a, b)] = K.npc; });
+    N14_GBAR.forEach(([a, b]) => { if (N14_COVER.includes(a) || N14_COVER.includes(b)) E[edgeName(a, b)] = MAP_COLOURS.npc; });
   }
-  return <N14Graph nodes={N14_P} edges={mode === "G" ? N14_G : N14_GBAR} hi={H} he={E} w={170} h={170} />;
-}
-
-// Figur 6 fra øving/eksamen 2016: w er bare naboer med u og v, og u og v er naboer.
-export function N14DomFig() {
-  const P: Record<string, Point> = { u: [60, 40], v: [180, 40], w: [120, 130] };
-  const E = [["u", "v"], ["u", "w"], ["v", "w"]];
-  return (
-    <svg viewBox="0 0 240 170" width="100%" style={{ display: "block", maxWidth: 260, margin: "0 auto" }} role="img" aria-label="Trekant med u, v og w">
-      {E.map(([a, b], i) => <line key={i} x1={P[a][0]} y1={P[a][1]} x2={P[b][0]} y2={P[b][1]} stroke="var(--line)" strokeWidth="2.5" />)}
-      {Object.keys(P).map(id => (
-        <g key={id}>
-          <circle cx={P[id][0]} cy={P[id][1]} r="17" style={{ fill: id === "w" ? NODE.amber : "var(--surface)", stroke: "var(--fg)", strokeWidth: 2 }} />
-          <text x={P[id][0]} y={P[id][1] + 5} textAnchor="middle" style={{ fill: id === "w" ? "#ffffff" : "var(--fg)", fontSize: 13, fontWeight: 600 }}>{id}</text>
-        </g>
-      ))}
-      <text x="120" y="165" textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>Figur 6: w har bare naboene u og v.</text>
-    </svg>
-  );
-}
-
-// Reduksjonskartet. Pilene går fra det kjente problemet til det nye. Tallene er lysarkene.
-export function N14ChainFig() {
-  const box = (x: number, y: number, t: string, { soft, col }: { soft: string; col: string }) => (
-    <g key={t + x + y}>
-      <rect x={x} y={y} width="96" height="36" rx="10" style={{ fill: soft, stroke: col, strokeWidth: 2 }} />
-      <text x={x + 48} y={y + 23} textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 10.5, fontWeight: 600 }}>{t}</text>
-    </g>
-  );
-  const npc = { col: K.npc, soft: "var(--pink-soft)" };
-  const nph = { col: K.nph, soft: "var(--orange-soft)" };
-  const arrow = (x1: number, y1: number, x2: number, y2: number, label: string, lx: number, ly: number) => (
-    <g key={x1 + "," + y1 + "," + x2 + "," + y2}>
-      <line x1={x1} y1={y1} x2={x2} y2={y2} style={{ stroke: K.red }} strokeWidth="2.5" markerEnd="url(#n14ch)" />
-      <text x={lx} y={ly} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 10 }}>{label}</text>
-    </g>
-  );
-  return (
-    <figure style={{ margin: "8px 0" }}>
-      <svg viewBox="0 0 360 344" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Reduksjonskart for NP-komplette problemer i forelesning 14">
-        <defs>
-          <marker id="n14ch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: K.red }} /></marker>
-        </defs>
-        {box(6, 20, "CIRCUIT-SAT", npc)}
-        {box(132, 20, "SAT", npc)}
-        {box(258, 20, "3-CNF-SAT", npc)}
-        {box(132, 96, "SUBSET-SUM", npc)}
-        {box(6, 96, "RYGGSEKK", nph)}
-        {box(258, 96, "CLIQUE", npc)}
-        {box(258, 172, "VERTEX-COVER", npc)}
-        {box(258, 248, "HAM-CYCLE", npc)}
-        {box(132, 248, "TSP", npc)}
-        {box(258, 304, "LONG-PATH", nph)}
-        {arrow(103, 38, 131, 38, "lys. 32–40", 117, 14)}
-        {arrow(229, 38, 257, 38, "lys. 42–60", 243, 14)}
-        {arrow(262, 57, 200, 95, "lys. 133–148", 176, 84)}
-        {arrow(131, 114, 103, 114, "lys. 150", 117, 90)}
-        {arrow(306, 57, 306, 95, "lys. 64–72", 332, 80)}
-        {arrow(306, 133, 306, 171, "lys. 74–87", 332, 156)}
-        {arrow(306, 209, 306, 247, "lys. 94–119", 332, 232)}
-        {arrow(257, 266, 229, 266, "lys. 124–128", 243, 240)}
-        {arrow(306, 285, 306, 303, "F13", 332, 298)}
-      </svg>
-      <figcaption className="small muted" style={{ textAlign: "center" }}>{rt("Pilene går fra det kjente problemet til det nye. F13 er forelesning 13. Ryggsekk og LONG-PATH er også NP-komplette når de stilles som ja/nei-spørsmål.")}</figcaption>
-      <VizLegend items={[[K.npc, "NP-komplett"], [K.nph, "pensum krever bare NP-hard (N4, N5)"]]} />
-    </figure>
-  );
-}
-
-// ---------- Hjelp: linjer som starter og slutter ved kanten av nodene ----------
-// Linjer går ikke over bokstavene i nodene. Radien er den samme som nodene i figuren (r).
-function N14Kant(p: Point, q: Point, r: number) {
-  const dx = q[0] - p[0], dy = q[1] - p[1], d = Math.hypot(dx, dy);
-  return { x1: p[0] + dx / d * r, y1: p[1] + dy / d * r, x2: q[0] - dx / d * r, y2: q[1] - dy / d * r };
+  return <ColouredGraph nodes={SIX_NODES} edges={mode === "G" ? N14_G : N14_GBAR} hi={H} he={E} w={170} h={170} />;
 }

@@ -8,9 +8,12 @@ import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNot
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { rt } from "../../../../components/lesson/teachingText";
 import { ExamSection } from "../../exams/felles-eksamen";
+import { CycleComparison } from "../../bibliotek/algoritmer/ham-cycle/Figur";
+import { ThreeCnfFormula } from "../../bibliotek/algoritmer/three-cnf-sat/Figur";
+import { ReductionMap } from "../../bibliotek/np-kompletthet/Begrepsfigurer";
 import {
-  N14ChainFig, N14CircuitFig, N14CircuitStepper, N14CliqueFig, N14CliqueStepper, N14CliqueVcFig, N14CycleCompareFig, N14LogicFig,
-  N14MetodeFig, N14SatStepper, N14SatTreeFig, N14SubsetStepper, N14ThreeCnfFig, N14TspFig, N14TspStepper, N14VcFig, N14VcHamStepper,
+  N14CircuitFig, N14CircuitStepper, N14CliqueFig, N14CliqueStepper, N14CliqueVcFig, N14LogicFig,
+  N14MetodeFig, N14SatStepper, N14SatTreeFig, N14SubsetStepper, N14TspFig, N14TspStepper, N14VcFig, N14VcHamStepper,
   N14VcStepper, N14WidgetFig,
 } from "./lec14-figurer";
 
@@ -50,7 +53,7 @@ function Overview() {
       ]} />
       <p><b>Beslutning:</b> Reduksjoner gjelder ja/nei-spørsmål. Ved optimering, for eksempel «finn den største klikken», bruker vi beslutningsversjonen.</p>
       <h3>Reduksjonskartet</h3>
-      <N14ChainFig />
+      <ReductionMap />
     </div>
   );
 }
@@ -103,7 +106,7 @@ function ThreeCnfSat() {
       <p>{rt("Hver delformel får en ny variabel, og korte ledd fylles ut med hjelpevariabler. Hjelpevariablene er bestemt av $x$-verdiene, så den nye formelen er sann nøyaktig når den gamle er sann.")}</p>
       <N14SatTreeFig step={4} />
       <LectureFold title="Fordypning: Fra SAT til 3-CNF-SAT steg for steg, og beviset">
-        <N14ThreeCnfFig />
+        <ThreeCnfFormula />
         <N14SatStepper />
         <ProofIdea points={[
           ["Idé", "En ny variabel for hver delformel, og en likhet «variabel ⇔ delformel». Hver likhet gjøres om til ledd med en sannhetstabell."],
@@ -171,7 +174,7 @@ function HamCycle() {
     <div>
       <LessonDefinitions definitions={[{ term: "HAM-CYCLE", text: "Instans: en urettet graf. Spørsmål: finnes en sykel som besøker hver node nøyaktig én gang?" }]} />
       <p>Sertifikatet er rekkefølgen av nodene.</p>
-      <N14CycleCompareFig />
+      <CycleComparison />
       <h3>VERTEX-COVER ≤ HAM-CYCLE</h3>
       <p>{rt("Hver kant i $G$ blir en liten «bom» som sykelen må gå gjennom. Sykelen må velge nøyaktig $k$ av nodenes lister, og det er dette som tilsvarer et nodedekke med $k$ noder.")}</p>
       <N14WidgetFig step={3} />

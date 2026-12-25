@@ -10,6 +10,7 @@ export function C(props: { c: string; children?: React.ReactNode }) { return <sp
 // Brukes i forklaringer, betingelser, banner og variabler.
 import { VB } from "../../../../components/lesson/ValueBox";
 import { TeX } from "../../../../components/lesson/TeX";
+import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { rt } from "../../../../components/lesson/teachingText";
 import { medNotasjon } from "../../../../components/lesson/notation";
 import { mathifyRoot } from "../../../../components/lesson/mathify";
@@ -95,4 +96,10 @@ export function PseudoBlock({ title, lines }: { title: string; lines: readonly s
       ))}
     </div>
   );
+}
+
+/** Pseudokoden fra fagbiblioteket, med hver prosedyre for seg. */
+export function Procedures({ code }: { code: readonly CodeLine[] }) {
+  const starts = code.flatMap((line, i) => (line.hdr ? [i] : []));
+  return starts.map((start, k) => <PseudoBlock key={start} title={code[start].t} lines={code.slice(start + 1, starts[k + 1]).map(line => line.t)} />);
 }
