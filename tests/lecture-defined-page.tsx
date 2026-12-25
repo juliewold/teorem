@@ -75,7 +75,7 @@ await render('example lecture: topic shows its component and goal', null, lectur
 await render('example lecture: a missing component shows the load error', null, lecturePage(broken, 0),
   el => hasText(el, 'Kunne ikke laste forelesningen'));
 
-// The real subject route: lecture 1 is defined in its folder, lecture 2 still uses the legacy page.
+// The real subject route: lecture 2 is defined in its folder (lecture 6 still uses the legacy page).
 const f2Title = LECTURES.find(item => item.key === 'f2')?.title ?? '';
 const subjectRoutes = () => <Routes><Route path="/fag/:subjectId/forelesninger/*" element={<ForelesningerPage />} /></Routes>;
 for (const role of ['admin', 'user'] as const) {
@@ -83,7 +83,7 @@ for (const role of ['admin', 'user'] as const) {
     el => hasText(el, 'Verdier, typer og variabler') && el.querySelectorAll('a[href*="/f1/"]').length >= 9, false, '/fag/tdt4109/forelesninger/f1');
   await render(`route f1/1 (${role})`, role, subjectRoutes,
     el => el.querySelector('.lec-body') !== null && el.querySelector('.lec-body')!.textContent!.length > 50, false, '/fag/tdt4109/forelesninger/f1/1');
-  await render(`route f2 (lecture 2, not migrated) (${role})`, role, subjectRoutes,
+  await render(`route f2 (lecture 2, defined in its folder) (${role})`, role, subjectRoutes,
     el => f2Title !== '' && hasText(el, f2Title), false, '/fag/tdt4109/forelesninger/f2');
 }
 // A hidden lecture is not listed and does not open; a planned lecture is listed as not yet available.
