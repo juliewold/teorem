@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { LECTURE_OUTLINES } from "../../../generated/lectureOutlines.ts";
 import { Tabell } from "../shared/innhold";
 import { KodeMedUtskrift } from "../shared/kode";
 import { FL_BASE } from "../routes";
+import { LECTURES } from "../lectureList.ts";
+import { outlineTopics } from "../../../../components/lecture/LectureDefinition/defineLecture.ts";
 import { FILER, PROGRAM, SVAR } from "./eksempler";
 
 // Byggeklossene i pensumoppsummeringen. Selve kodevinduet, tabellene og figurene er de samme som i forelesningene.
@@ -10,7 +11,8 @@ import { FILER, PROGRAM, SVAR } from "./eksempler";
 /** Et tema med nummeret leseren ser, for eksempel «6.11». Id-en i adressen kan være en annen. */
 function tema(nr: string): { href: string; title: string } {
   const [forelesning, nummer] = nr.split(".");
-  const funnet = LECTURE_OUTLINES.tdt4109[`f${forelesning}`]?.find(t => t.label === nummer);
+  const topics = LECTURES.find(lecture => lecture.key === `f${forelesning}`)?.topics ?? [];
+  const funnet = outlineTopics(topics).find(t => t.label === nummer);
   if (!funnet) throw new Error(`Fant ikke tema ${nr}`);
   return { href: `${FL_BASE}/f${forelesning}/${funnet.id}`, title: funnet.title };
 }

@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 6. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F6: Laeringsmal[] = [
   { kode: "6.1", tekst: "Lage lister og hente verdier med positive og negative plassnumre.", temaer: [1], kilder: ["H-3", "Øving 5"], kunnskap: "maa" },

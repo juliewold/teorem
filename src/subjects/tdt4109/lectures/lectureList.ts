@@ -1,7 +1,5 @@
 // The lectures of TDT4109 in reading order. This is the only list of them: the subject module, the lecture pages, the
-// subject page and the table of contents all read it. All twelve lectures define themselves in their folders. The legacy
-// page in legacy/ is no longer used by any lecture and is removed in the final cleanup.
-import type { LectureMeta } from "../../../components/lecture/LectureDefinition/defineLecture.ts";
+// subject page and the table of contents all read it. Each lecture defines itself in its own folder.
 import { LECTURE_F1 } from "./forelesning-01/index.ts";
 import { LECTURE_F2 } from "./forelesning-02/index.ts";
 import { LECTURE_F3 } from "./forelesning-03/index.ts";
@@ -16,18 +14,12 @@ import { LECTURE_F11 } from "./forelesning-11/index.ts";
 import { LECTURE_F12 } from "./forelesning-12/index.ts";
 import type { CoursePage } from "../../../services/subjects/lectureCourse.ts";
 
-// No lectures are on the legacy page any more. Phase C removes this list and legacy/.
-const LEGACY_LECTURES: LectureMeta[] = [
-];
-
-export const LECTURES = [LECTURE_F1, LECTURE_F2, LECTURE_F3, LECTURE_F4, LECTURE_F5, LECTURE_F6, LECTURE_F7, LECTURE_F8, LECTURE_F9, LECTURE_F10, LECTURE_F11, LECTURE_F12, ...LEGACY_LECTURES];
+export const LECTURES = [LECTURE_F1, LECTURE_F2, LECTURE_F3, LECTURE_F4, LECTURE_F5, LECTURE_F6, LECTURE_F7, LECTURE_F8, LECTURE_F9, LECTURE_F10, LECTURE_F11, LECTURE_F12];
 
 /** The lectures a student can open, in reading order. The pensum summary lists these. */
 export const READY_LECTURES = LECTURES.filter(lecture => lecture.status === "ready");
 
-// The pages under the lecture address that are not defined lectures: the pensum summary, and the legacy lectures.
-const legacyPage = () => import("./legacy/LegacyLecture.tsx");
+// The pages under the lecture address that are not lectures: the pensum summary.
 export const PAGES: Record<string, () => Promise<{ default: CoursePage }>> = {
   pensum: () => import("./pensum/pensumoppsummering.tsx").then(module => ({ default: module.PensumOppsummering })),
-  ...Object.fromEntries(LEGACY_LECTURES.map(lecture => [lecture.key, legacyPage])),
 };

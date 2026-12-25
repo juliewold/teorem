@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 9. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F9: Laeringsmal[] = [
   { kode: "9.1", tekst: "Forklare hva nøkkel og verdi er, og slå opp i en ordbok.", temaer: [1], kilder: ["C-4", "Tidligere eksamener"], kunnskap: "maa" },

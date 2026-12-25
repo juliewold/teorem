@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 3. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F3: Laeringsmal[] = [
   { kode: "3.1", tekst: "Bruke de seks sammenligningsoperatorene, og skille mellom = og ==.", temaer: [1], kilder: ["G-1", "Øving 2"], kunnskap: "maa" },

@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 12. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F12: Laeringsmal[] = [
   { kode: "12.1", tekst: "Finne inndata, returverdi, regel og spesielle tilfeller i en oppgavetekst.", temaer: [1], kilder: ["Tidligere eksamener"], kunnskap: "maa" },

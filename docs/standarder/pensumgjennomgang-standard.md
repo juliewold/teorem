@@ -61,7 +61,7 @@ Feltene følger typen `Lesson`:
 
 ## Format B: Forelesningsmodul
 
-- Hver forelesning har en oversikt over temaene. Fagsiden bruker den via `outline.ts`, som genereres med `npm run outlines`.
+- Hver forelesning har en oversikt over temaene. Fag med forelesningsmoduler (`lectureCourse()`) leser temaene fra forelesningens `index.ts`. Fag med egen `outline.ts`, som TDT4120 og TDT4160, får temaene fra den genererte filen, som lages med `npm run outlines`.
 - Hvert tema har en id, en etikett og en tittel. Etiketten er nummeret som vises, for eksempel `1.2`, eller tom for
   oppsummeringer. Id-en er unik innenfor forelesningen og endres ikke, fordi den brukes i fremdriften.
 - En oppsummering er siste tema i forelesningen og har ingen etikett.

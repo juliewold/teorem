@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 5. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F5: Laeringsmal[] = [
   { kode: "5.1", tekst: "Forklare hvilke variabler som er lokale, og følge et program der samme navn brukes flere steder.", temaer: [1], kilder: ["F-10", "H-6", "Tidligere eksamener"], kunnskap: "maa" },

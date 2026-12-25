@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 4. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F4: Laeringsmal[] = [
   { kode: "4.1", tekst: "Oppdatere en variabel ut fra verdien den har, også med +=, -= og *=.", temaer: [1], kilder: ["F-1", "Øving 3"], kunnskap: "maa" },

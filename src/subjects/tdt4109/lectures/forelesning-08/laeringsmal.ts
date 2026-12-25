@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 8. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F8: Laeringsmal[] = [
   { kode: "8.1", tekst: "Forklare forskjellen mellom en liste og en array, og hva + og * gjør med hver av dem.", temaer: [1], kilder: ["H-8", "Tidligere eksamener"], kunnskap: "maa" },

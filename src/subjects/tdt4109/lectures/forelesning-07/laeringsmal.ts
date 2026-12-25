@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 7. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F7: Laeringsmal[] = [
   { kode: "7.1", tekst: "Hente tegn og utdrag av en tekst, også baklengs.", temaer: [1], kilder: ["C-2", "H-7", "Tidligere eksamener"], kunnskap: "maa" },
