@@ -1,6 +1,6 @@
 // The lectures of TDT4109 in reading order. This is the only list of them: the subject module, the lecture pages, the
-// subject page and the table of contents all read it. Lectures 1 to 9 define themselves in their folders. Lectures 10 to
-// 12 are listed here until they are migrated, and their pages are in legacy/.
+// subject page and the table of contents all read it. All twelve lectures define themselves in their folders. The legacy
+// page in legacy/ is no longer used by any lecture and is removed in the final cleanup.
 import type { LectureMeta } from "../../../components/lecture/LectureDefinition/defineLecture.ts";
 import { LECTURE_F1 } from "./forelesning-01/index.ts";
 import { LECTURE_F2 } from "./forelesning-02/index.ts";
@@ -11,16 +11,16 @@ import { LECTURE_F6 } from "./forelesning-06/index.ts";
 import { LECTURE_F7 } from "./forelesning-07/index.ts";
 import { LECTURE_F8 } from "./forelesning-08/index.ts";
 import { LECTURE_F9 } from "./forelesning-09/index.ts";
+import { LECTURE_F10 } from "./forelesning-10/index.ts";
+import { LECTURE_F11 } from "./forelesning-11/index.ts";
+import { LECTURE_F12 } from "./forelesning-12/index.ts";
 import type { CoursePage } from "../../../services/subjects/lectureCourse.ts";
 
-// The lectures still on the legacy page, until they are migrated. Each one is listed here and loads its page from legacy/.
+// No lectures are on the legacy page any more. Phase C removes this list and legacy/.
 const LEGACY_LECTURES: LectureMeta[] = [
-  { key: "f10", heading: "Forelesning 10", title: "Filer, unntak og requests", status: "ready" },
-  { key: "f11", heading: "Forelesning 11", title: "Algoritmer, rekursjon og funksjon som parameter", status: "ready" },
-  { key: "f12", heading: "Forelesning 12", title: "Fra problem til program", status: "ready" },
 ];
 
-export const LECTURES = [LECTURE_F1, LECTURE_F2, LECTURE_F3, LECTURE_F4, LECTURE_F5, LECTURE_F6, LECTURE_F7, LECTURE_F8, LECTURE_F9, ...LEGACY_LECTURES];
+export const LECTURES = [LECTURE_F1, LECTURE_F2, LECTURE_F3, LECTURE_F4, LECTURE_F5, LECTURE_F6, LECTURE_F7, LECTURE_F8, LECTURE_F9, LECTURE_F10, LECTURE_F11, LECTURE_F12, ...LEGACY_LECTURES];
 
 /** The lectures a student can open, in reading order. The pensum summary lists these. */
 export const READY_LECTURES = LECTURES.filter(lecture => lecture.status === "ready");
