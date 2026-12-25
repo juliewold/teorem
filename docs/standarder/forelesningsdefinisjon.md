@@ -72,12 +72,4 @@ flashcards. Innhold som bare brukes i én forelesning skrives direkte i forelesn
 
 ## Visuell kontroll
 
-Identisk HTML betyr ikke identisk utseende. Stiler ligger i CSS-filer, og HTML-sammenligning ser dem ikke. Dette ble
-erfaringen da ITGK mistet stilarket for kodeblokker, tabeller og oppgavekort i produksjon (PR #420).
-
-- En ombygging som skal bevare design, kontrolleres visuelt i både lys og mørk modus, ikke bare med HTML-sammenligning.
-  Sjekk minst én side med kodeblokker, tabell, illustrasjon og interaktive oppgaver per forelesning.
-- Et fag med egne stilark legger dem i `styles` i `subject.ts`. Stilarket må være med når forelesningene lastes.
-- Nettlesertester skal ikke importere stilark for hånd hvis produksjonskoden selv skal laste dem. Testen må bruke samme
-  inngang som produksjon, ellers skjuler den feil som produksjon har.
-- Testoppsettet skal etterligne produksjon så nøyaktig som mulig: samme stilark, samme rute og samme tema.
+Visuell verifisering gjelder hele Teorem og er beskrevet i [designtokens og stiler](design-tokens.md#visuell-verifisering-ved-ombygging). For forelesninger betyr det: kontroller minst én side per forelesning med kodeblokker, tabell, illustrasjon og interaktive oppgaver, i lyst og mørkt tema, og kontroller at `styles` i `subject.ts` er med.
