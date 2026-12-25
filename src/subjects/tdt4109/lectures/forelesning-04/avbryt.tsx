@@ -32,7 +32,7 @@ export function TemaAvbryt() {
       />
 
       <h3>Er <i>alle</i> verdiene riktige?</h3>
-      <p>Funksjonen skal svare på om alle tallene er positive. Dette er en av de vanligste feilene i faget:</p>
+      <p>Funksjonen skal svare på om alle tallene er positive. Dette er en vanlig feil:</p>
       <Kode kode={PROGRAM.alleFeil} />
       <Testtabell kode={PROGRAM.alleFeil} tester={TESTER.alle} />
       <p>Begge grenene returnerer, så funksjonen er ferdig etter <b>første</b> tall. Den ser aldri −2 bakerst.</p>
