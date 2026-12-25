@@ -10,8 +10,8 @@
   --blue: #2563eb; --blue-soft: #e4edff;
   --purple: #7c3aed; --purple-soft: #f0e9ff;
   --teal: #0b736a; --teal-soft: #dcf7f3;
-  --orange: #ea6a0c; --orange-soft: #ffeedd;
-  --pink: #db2777; --pink-soft: #ffe4f1;
+  --orange: #c2410c; --orange-soft: #ffeedd;
+  --pink: #be185d; --pink-soft: #ffe4f1;
   --green: #15803d; --green-soft: #dcf7e4;
   --red: #c81e1e; --red-soft: #fde2e2;
   --amber: #b45309; --amber-soft: #fff1c7;
@@ -349,11 +349,11 @@
 .fl-root .vb.r-na { background: #fef9c3; border-color: #ca8a04; color: #a16207; }
 .fl-root, .fl-root .lys-flate {
   --v-i: #2563eb;   
-  --v-j: #ea580c;   
+  --v-j: #c2410c;   
   --v-k: #a21caf;   
-  --v-n: #db2777;   
+  --v-n: #be185d;   
   --v-R: #be123c;   
-  --v-m: #ca8a04;   
+  --v-m: #a16207;   
   --v-p: #92400e;   
   --v-q: #0e7490;   
   --v-key: #7c3aed; 
@@ -363,9 +363,9 @@
   --v-d: #9b5504;   
   --v-C: #4d7c0f;   
   --v-B: #4f46e5;   
-  --v-ptr: #0284c7; 
-  --v-w: #0891b2;   
-  --v-y: #65a30d;   
+  --v-ptr: #0369a1; 
+  --v-w: #0e7490;   
+  --v-y: #4d7c0f;   
   --v-z: #475569;   
 }
 :root[data-theme="dark"] .fl-root {

@@ -68,8 +68,9 @@ export function ExpectedTimeFig() {
       </div>
       <div style={PANEL}>
         <div style={PANEL_TITLE}>2. Halvparten av valgene er gode</div>
-        <div className="small" style={{ marginBottom: 6 }}>Pivoten er tilfeldig. Den havner i den midterste halvdelen med sannsynlighet 1/2. Da er begge delene minst en fjerdedel av n.</div>
-        <Row><Good>god</Good><Bad>dårlig</Bad><Good>god</Good><Bad>dårlig</Bad></Row>
+        <div className="small" style={{ marginBottom: 6 }}>Pivoten er tilfeldig. Med sannsynlighet 1/2 havner den i den midterste halvdelen av den sorterte rekkefølgen. Da er begge delene omtrent en fjerdedel av n eller større.</div>
+        <Row><Bad>dårlig</Bad><Good flex={2}>god</Good><Bad>dårlig</Bad></Row>
+        <div className="small" style={{ display: "flex", justifyContent: "space-between", marginTop: 2 }}><span>minste</span><span>største</span></div>
         <div style={PANEL_NOTE}>{rt("Hver god splitt krymper størrelsen med en fast brøkdel. Derfor er det $O(\\lg n)$ nivåer i forventning.")}</div>
       </div>
       <div style={PANEL}>

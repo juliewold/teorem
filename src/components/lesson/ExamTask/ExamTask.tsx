@@ -38,6 +38,8 @@ type Solution = {
   note?: ReactNode;
   figure?: ReactNode;
   steps: readonly ReactNode[];
+  /** The finished code, for tasks where the student writes a program. */
+  code?: ReactNode;
   thinking?: readonly ReactNode[];
   /** Why the wrong answers are wrong. */
   mistakes?: readonly { answer: ReactNode; why: ReactNode }[];
@@ -45,13 +47,14 @@ type Solution = {
   written?: ReactNode;
 };
 
-export function ExamTaskSolution({ note, figure, steps, thinking = [], mistakes = [], written }: Solution) {
+export function ExamTaskSolution({ note, figure, steps, code, thinking = [], mistakes = [], written }: Solution) {
   return (
     <div className="exam-task-solution">
       {note && <p>{rt(note)}</p>}
       {figure}
       {steps.length > 0 && <h4>Løsning</h4>}
       {steps.map((step, k) => <div key={k} className="exam-task-step"><strong>Steg {k + 1}:</strong> {rt(step)}</div>)}
+      {code && <><h4>Ferdig kode</h4>{code}</>}
       {thinking.length > 0 && <><h4>Slik tenker du</h4><ul>{thinking.map((text, k) => <li key={k}>{rt(text)}</li>)}</ul></>}
       {mistakes.length > 0 && (
         <><h4>Misforståelser bak de gale svarene</h4><ul>{mistakes.map(({ answer, why }, k) => <li key={k}><strong>{rt(answer)}:</strong> {rt(why)}</li>)}</ul></>

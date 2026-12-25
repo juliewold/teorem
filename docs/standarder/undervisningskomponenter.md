@@ -170,6 +170,7 @@ Studenten skal alltid se om vi viser noe, om de skal øve, eller om de prøver s
 - Oppgaven ligger i en folding som er lukket fra start. Kilde og tittel er synlige.
 - Kilden skrives helt ut, som «Kontinuasjonseksamen 2024, oppgave 1.3». Koder som «K24» brukes ikke.
 - Rekkefølgen er oppgavetekst, opphav og kilde, eventuelle svaralternativer, og så løsning.
+- Når studenten skal skrive et program, viser løsningen den ferdige koden i kodevinduet, etter forklaringen.
 - Løsningen kan avsluttes med «Dette kan du skrive på eksamen:» når det hjelper studenten å formulere svaret.
 
 ### Opphav

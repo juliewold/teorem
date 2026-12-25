@@ -1,5 +1,7 @@
+/* minmax(0, 1fr): a wide simulation scrolls inside its card instead of making the page wider. */
 .flashcard-tema-cards {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.75rem;
   margin-top: var(--space-24);
   min-width: 0;
@@ -12,6 +14,7 @@
 /* Same cards as in practice, stacked. */
 .flashcard-tema-item {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-12);
   margin-bottom: 1.25rem;
   min-width: 0;
