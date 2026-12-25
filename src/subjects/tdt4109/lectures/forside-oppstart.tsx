@@ -3,6 +3,8 @@
 import { LectureTopicPage } from "../../../components/lecture/LectureTopicPage/LectureTopicPage";
 import { LectureHomeHeader } from "../../../components/lecture/LectureHomeHeader/LectureHomeHeader";
 import { LectureOverviewHeader } from "../../../components/lecture/LectureOverview/LectureOverview";
+import { DefinedLecturePage } from "../../../components/lecture/LectureDefinition/DefinedLecturePage";
+import { DEFINED_LECTURES } from "./course.ts";
 import { CONTENT } from "./innhold";
 import { laeringsmalForTema } from "./laeringsmal";
 import { COURSE_LECTURES, READY_LECTURES, type LectureInfo } from "./lectureIndex";
@@ -66,9 +68,14 @@ export function ForelesningerApp({ path }: { path: string }) {
   const [key, tema] = path.split("/").filter(Boolean);
   if (key === PENSUM_KEY) return <div className="wrap"><main><PensumOppsummering /></main></div>;
   const lecture = READY_LECTURES.find(item => item.key === key);
+  const defined = lecture && DEFINED_LECTURES.find(item => item.key === lecture.key);
   return (
     <div className="wrap"><main>
-      {lecture ? <LectureView key={lecture.key} lecture={lecture} theme={Number(tema) || 0} /> : <Home />}
+      {defined ? (
+        <DefinedLecturePage key={defined.key} lecture={defined} subjectId={SUBJECT_ID} subjectCode="TDT4109" subjectHref={SUBJECT_HREF}
+          base={lectureHref(defined.key)} lectures={READY_LECTURES.map(item => ({ key: item.key, heading: item.heading, title: item.title, href: lectureHref(item.key) }))}
+          theme={Number(tema) || 0} />
+      ) : lecture ? <LectureView key={lecture.key} lecture={lecture} theme={Number(tema) || 0} /> : <Home />}
     </main></div>
   );
 }

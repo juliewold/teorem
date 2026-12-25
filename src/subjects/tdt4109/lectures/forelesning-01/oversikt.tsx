@@ -3,7 +3,7 @@ import { LAERINGSMAL_F1 } from "./laeringsmal";
 import { FL_BASE } from "../routes";
 import { KunnskapsTag } from "../shared/innhold";
 import { Utregning } from "../shared/utregning";
-import { TEMAER_F1 } from "./temaer";
+import { LECTURE_F1 } from "./index";
 
 const BASE = `${FL_BASE}/f1`;
 const mal = LAERINGSMAL_F1;
@@ -23,7 +23,7 @@ export function OversiktF1() {
             code: m.kode,
             text: m.tekst,
             note: <><KunnskapsTag type={m.kunnskap} /> {m.merknad}</>,
-            links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: TEMAER_F1.find(t => t.id === id)?.title ?? "" })),
+            links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: LECTURE_F1.topics.find(t => t.id === id)?.title ?? "" })),
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
