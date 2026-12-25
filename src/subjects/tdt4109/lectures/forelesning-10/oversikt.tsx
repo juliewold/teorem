@@ -1,13 +1,13 @@
 import { LectureGoalList, LectureOverviewFigure, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../../../../components/lecture/LectureOverview/LectureOverview";
-import { LAERINGSMAL } from "../laeringsmal";
+import { LAERINGSMAL_F10 } from "./laeringsmal";
 import { FL_BASE } from "../routes";
 import { KunnskapsTag } from "../shared/innhold";
 import { Foresporsel } from "../shared/nett";
 import { TJENER } from "./eksempler";
-import { TEMAER_F10 } from "./temaer";
+import { LECTURE_F10 } from "./index";
 
 const BASE = `${FL_BASE}/f10`;
-const mal = LAERINGSMAL.f10;
+const mal = LAERINGSMAL_F10;
 const ADRESSE = "https://hytter.example/api/hytter/2";
 
 export function OversiktF10() {
@@ -25,7 +25,7 @@ export function OversiktF10() {
             code: m.kode,
             text: m.tekst,
             note: <><KunnskapsTag type={m.kunnskap} /> {m.merknad}</>,
-            links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: TEMAER_F10.find(t => t.id === id)?.title ?? "" })),
+            links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: LECTURE_F10.topics.find(t => t.id === id)?.title ?? "" })),
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
