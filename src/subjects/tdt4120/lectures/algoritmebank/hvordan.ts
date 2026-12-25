@@ -2,16 +2,6 @@
 // h = hovedideen (kort). f = forutsetninger som kjøretiden og korrektheten krever.
 // p = problemet (input og output), k = korrekthet, s = styrker og svakheter. p, k og s vises bare når de finnes.
 export const HV = {
-  "Stakk: PUSH og POP": { h: "Toppen er enden av tabellen. PUSH legger til på toppen, og POP fjerner fra toppen.", f: [] },
-  "Kø: ENQUEUE og DEQUEUE": { h: "En sirkulær tabell med head og tail. ENQUEUE legger til bakerst, og DEQUEUE tar fra forrest.", f: [] },
-  "Lenket liste: LIST-PREPEND og LIST-INSERT": { h: "Nye noder settes inn ved å endre pekerne. Ved innsetting etter y peker den nye noden til y.next, og y.next peker til den nye noden.", f: [] },
-  "Lenket liste: LIST-SEARCH og LIST-DELETE": { h: "Søket går node for node til nøkkelen er funnet. Sletting av x krever at vi endrer pekeren i forrige node, og det er billig bare i dobbel-lenket liste.", f: [] },
-  "Hashtabell med kjeding: CHAINED-HASH-INSERT": { h: "Hashfunksjonen h(k) velger bøtte, og kollisjoner legges i en kjede i bøtta. Søk går bare gjennom kjeden i den bøtta.", f: ["Forventet søketid forutsetter uniform hashing. Innsetting uten duplikatsjekk bruker konstant tid med konstant tid for hashing."] },
-  "Perfekt hashing": { h: "To nivåer med hashing for et fast sett nøkler. Hver bøtte i det ytre nivået får sin egen tabell, og tabellen gjøres stor nok til at det ikke blir kollisjoner.", f: ["Nøklene er statiske: settet endres ikke etter bygging."] },
-  "Tabell og matrise: adressering": { h: "Elementet A[i] ligger på adressen a + b · (i − s), der a er startadressen, b er størrelsen per element og s er startindeksen. Oppslag er én beregning.", f: [] },
-  "Direkte adressering": { h: "Nøkkelen er indeksen i tabellen: T[k] er elementet med nøkkel k. Ingen kollisjoner, fordi hver nøkkel har sin egen plass.", f: ["Nøklene er små heltall fra et kjent område."] },
-  "Tabelldobling: TABLE-INSERT": { h: "Tabellen dobles når den er full, og alle elementene kopieres over. Det er dyrt når det skjer, men summen av kopieringene er lineær i antall innsettinger.", f: ["Bare innsetting, uten sletting."] },
-  "MULTIPOP (aggregert analyse)": { h: "Fjerner inntil k elementer fra toppen av stakken ved å kalle POP gjentatte ganger til stakken er tom eller k er nådd.", f: ["Brukes til å vise aggregert analyse."] },
   "Reduksjoner (Karp, Cook og Levin)": { h: "Oversetter en instans av X til en instans av Y, slik at svaret blir det samme. Da kan vi bruke en løser for Y til å løse X.", f: ["Reduksjonen er polynomisk."] },
   "CIRCUIT-SAT": {
     p: "Input er en kodet boolsk krets uten sykler, med innganger og én utgang. Svar ja akkurat når en tilordning av inngangsbitene gjør utgangen lik 1.",

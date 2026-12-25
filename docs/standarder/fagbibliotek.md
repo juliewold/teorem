@@ -12,7 +12,7 @@ Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbibl
 En forelesning beholder figurer og simuleringer som bare den bruker. Figurer til eksamensoppgaver blir hos oppgavene.
 Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hit.
 `tests/subject-library.test.mjs` sjekker retningen. I TDT4120 flyttes algoritmene til biblioteket
-én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 3 til 12 er flyttet.
+én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 2a og 3 til 12 er flyttet.
 
 ## En algoritme i biblioteket
 
@@ -25,8 +25,8 @@ påkrevd. Lag de andre når algoritmen trenger dem. Initialize-Single-Source har
 | `pseudokode.ts` | Linjene, likt lysarkene. |
 | `kjoring.ts` | Kjører algoritmen på vilkårlig input (en tabell eller en graf) og gir én tilstand per steg. Bare fakta, ingen tekst eller farger. |
 | `forklaring.ts` | Forklaringen til et steg, og hvilken linje en test hopper til. |
-| `steg.ts` | Kjøringen og forklaringen i samme fil, når teksten følger kjøringen steg for steg. Sorteringene, haugene, søketrærne, traverseringene, spenntrærne, dynamisk programmering og de grådige algoritmene bruker denne i stedet for de to over. |
-| `Figur.tsx` | Tegner ett steg. Select, rotfestede trær og grafrepresentasjoner har bare en stillestående figur. Stavkapping og ryggsekk deler figurene i familien. |
+| `steg.ts` | Kjøringen og forklaringen i samme fil, når teksten følger kjøringen steg for steg. Sorteringene, haugene, søketrærne, traverseringene, spenntrærne, dynamisk programmering, de grådige algoritmene og datastrukturene bruker denne i stedet for de to over. |
+| `Figur.tsx` | Tegner ett steg. Select, rotfestede trær og grafrepresentasjoner har bare en stillestående figur, og direkte adressering har en som forelesningen og oversikten viser. Stavkapping og ryggsekk deler figurene i familien. |
 | `Kodevindu.tsx` | Pseudokoden i det felles kodevinduet, når den også vises utenfor simuleringen. |
 | `eksempler.ts` | Navngitte eksempler, når inputen er mer enn en enkel tabell. Dijkstra har én graf der algoritmen virker, og ett moteksempel. |
 | `Simulering.tsx` | Setter delene inn i `StepPlayer`. En prop velger input (`values` eller `example`). |
@@ -67,6 +67,9 @@ Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Famil
   og CUT-ROD′, som bare skiller seg i om svarene lagres. `trapp.ts` og `Trappetre.tsx` er kalltreet til trappen.
 - `bibliotek/gradighet/`: aktivitetsutvelgelse, fraksjonell ryggsekk og Huffman, med felles farger, tekster og avspiller.
   `huffmantre.ts` bygger treet fra vilkårlige frekvenser, og både Huffman og Decode-PFC bruker det.
+- `bibliotek/datastrukturer/`: stakk, kø, lenket liste, hashtabell og tabelldobling, med felles farger, tekster, figurdeler og avspiller.
+  `Deler.tsx` har boksene, rammene, navnene og pilene. `Listefigur.tsx` tegner den dobbeltlenkede listen i både innsetting, og søk og sletting.
+  Adressering, direkte adressering, perfekt hashing og MULTIPOP har ingen simulering.
 
 Figurer til begrepene i familien, som både forelesningen og pensumoppsummeringen viser, står i `Begrepsfigurer.tsx`.
 

@@ -39,6 +39,29 @@ Figuren og tabellen viser 2.5, mens teksten viser 2,5. Norsk tekst skal ha komma
 
 **Forslag til retting.** Bruk komma i `oneDecimal` i `bibliotek/algoritmer/fractional-knapsack/Figur.tsx`.
 
+## Pilene i den lenkede listen vises ikke i forelesning 2a
+
+I forelesning 2a, tema 3, mangler alle pilene mellom nodene, i begge simuleringene. I algoritmebanken og pensumoppsummeringen vises de.
+Raden i figuren har ingen egen bredde, så regelen `.lec-body svg { max-width: 100% }` i `LectureContent.css` gjør tegningen 0 px bred.
+Regelen kom 20. desember 2026.
+
+**Forslag til retting.** Gi SVG-en i `Arrows` i `bibliotek/datastrukturer/Deler.tsx` `maxWidth: "none"`. Kontroller stakken, hashtabellen og
+tabelldoblingen på 375 px etterpå.
+
+## Telleren «Pekere endret» følger ikke stegene i den lenkede listen
+
+I simuleringen av LIST-PREPEND og LIST-INSERT står telleren på 0 i hele LIST-PREPEND, selv om hver innsetting setter både pekere i
+noden og `L.head`. I LIST-INSERT er den én for lav i de to første stegene: 0 når `x.next` settes, og 1 når `x.prev` settes.
+Forklaringene og summen i LIST-INSERT er riktige.
+
+**Forslag til retting.** Tell i det steget som setter pekeren, også i LIST-PREPEND, i `bibliotek/algoritmer/list-insert/steg.ts`.
+
+## CHAINED-HASH-DELETE mangler linjenummer
+
+I kodevinduet til hashtabellen har linjen i CHAINED-HASH-DELETE ikke noe linjenummer. Linjene i de to andre prosedyrene har det.
+
+**Forslag til retting.** Gi linjen `ln: 1` i `bibliotek/algoritmer/chained-hash/pseudokode.ts`.
+
 ## Svak kontrast på farget bakgrunn
 
 Målt i startvisningen i alle temaene, 25. desember 2026. Laveste kontrast er 3,8:1, i ett tall i figuren i `f3/3`. Ellers gjelder det

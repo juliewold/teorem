@@ -1,15 +1,25 @@
 // Forelesning 2a: Datastrukturer (støttestoff). Følger docs/standarder/tdt4120-pedagogisk-standard.md.
 import { useState } from "react";
+import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { LessonCalculation } from "../../../../components/lesson/LessonCalculation/LessonCalculation";
 import { LessonFormula } from "../../../../components/lesson/LessonFormula/LessonFormula";
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { rt } from "../../../../components/lesson/teachingText";
+import { CHAINED_HASH_CODE } from "../../bibliotek/algoritmer/chained-hash/pseudokode";
+import { ChainedHashSimulation } from "../../bibliotek/algoritmer/chained-hash/Simulering";
+import { DirectAddressTable } from "../../bibliotek/algoritmer/direct-address/Figur";
+import { DIRECT_ADDRESS_CODE } from "../../bibliotek/algoritmer/direct-address/pseudokode";
+import { ListDeleteSimulation } from "../../bibliotek/algoritmer/list-delete/Simulering";
+import { ListInsertSimulation } from "../../bibliotek/algoritmer/list-insert/Simulering";
+import { MULTIPOP_CODE } from "../../bibliotek/algoritmer/multipop/pseudokode";
+import { QueueSimulation } from "../../bibliotek/algoritmer/queue/Simulering";
+import { StackSimulation } from "../../bibliotek/algoritmer/stack/Simulering";
+import { TableInsertSimulation } from "../../bibliotek/algoritmer/table-insert/Simulering";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { LECTURE1_THEMES } from "../forelesning-01/lec1-temaer";
 import { StaticArr, VizLegend } from "../shared/felles-algoritmevisualisering";
 import { PseudoBlock, VB, colorPseudo } from "../shared/felles-komponenter";
-import { DirectFig, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV } from "./lec2a-sim";
 
 // ---------- Forelesning 2a: Datastrukturer (støttestoff) ----------
 // Pensumheftet 2026 (side 12): læringsmål B1–B5. Støttelitteratur: CLRS 10 (innledning, 10.1, 10.2), 11 (til 11.3.1) og 16 (s. 460–463).
@@ -47,6 +57,12 @@ function MatrixLinear() {
       <VizLegend items={ROW_COLOURS.map((colour, row) => [colour, `Rad ${row + 1}`])} />
     </div>
   );
+}
+
+// Pseudokoden fra fagbiblioteket, med hver prosedyre for seg.
+function Procedures({ code }: { code: readonly CodeLine[] }) {
+  const starts = code.flatMap((line, i) => (line.hdr ? [i] : []));
+  return starts.map((start, k) => <PseudoBlock key={start} title={code[start].t} lines={code.slice(start + 1, starts[k + 1]).map(line => line.t)} />);
 }
 
 // Tema 1: Tabeller og matriser (B1)
@@ -92,7 +108,7 @@ function StackAndQueue() {
       <p><b>Hva:</b> {rt("En stakk er en tabell der vi bare bruker toppen. $S.top$ er indeksen til det øverste elementet, og den er også antall elementer.")}</p>
       <p><b>Hvorfor:</b> Stakken er naturlig når det siste vi la inn skal tas ut først. DFS i forelesning 8 gjør det samme: den sist oppdagede noden besøkes først.</p>
       <p><b>Input og output:</b> {rt("PUSH får stakken $S$ og elementet $x$, og legger $x$ øverst. POP tar ut det øverste og returnerer det.")}</p>
-      <SimStackV />
+      <StackSimulation />
       <p><b>Kjøretid:</b> {rt("PUSH og POP gjør et fast antall sjekker og tilordninger, så de tar $\\Theta(1)$. Ingen elementer flyttes.")}</p>
       <p><b>Eksempel:</b> {rt("En stakk med plass til 4 tall er full når $S.top = 4$. PUSH(S, x) gir ERROR: overflow, og ingenting legges inn.")}</p>
 
@@ -100,7 +116,7 @@ function StackAndQueue() {
       <p><b>Hva:</b> {rt("ENQUEUE legger til bakerst, og DEQUEUE tar ut fremst. $Q.head$ peker på det første elementet, og $Q.tail$ på den første ledige plassen bakerst.")}</p>
       <p><b>Hvorfor:</b> Køen er naturlig når rekkefølgen skal bevares. BFS i forelesning 8 bruker en kø: nodene besøkes etter hvor langt de er fra start.</p>
       <p><b>Sirkulær tabell:</b> {rt("Når $Q.tail$ er på siste plass, hopper den tilbake til plass 1. Plassene som er tatt ut, kan brukes igjen.")}</p>
-      <SimQueueV />
+      <QueueSimulation />
       <p><b>Kjøretid:</b> {rt("ENQUEUE og DEQUEUE gjør et fast antall steg, så de tar $\\Theta(1)$.")}</p>
       <p><b>Tom eller full:</b> {rt("Når $Q.head = Q.tail$, kan køen være tom eller full. Lysarkets kø har ingen egen full-sjekk. Oppgaver som spør om full kø, må si det.")}</p>
       <p><b>På eksamen:</b> {rt("Hvis oppgaven viser en tabell og spør hva ENQUEUE eller DEQUEUE gjør, følg $head$ og $tail$ steg for steg, og husk hoppet tilbake til plass 1.")}</p>
@@ -119,12 +135,12 @@ function LinkedLists() {
       <p><b>Input og output:</b> {rt("LIST-PREPEND får listen $L$ og noden $x$. LIST-INSERT får noden $x$ og noden $y$ som $x$ skal settes etter.")}</p>
 
       <h3>Innsetting: vi har pekeren</h3>
-      <SimListInsV />
+      <ListInsertSimulation />
       <p><b>Kjøretid:</b> {rt("LIST-PREPEND og LIST-INSERT endrer et fast antall pekere, så de tar $\\Theta(1)$. Forutsetningen er at vi allerede har $y$, eller at vi setter inn først.")}</p>
       <CommonMistake>{"Tro at innsetting alltid er konstant. Hvis vi bare har nøkkelen $k$, og ikke pekeren til $y$, må vi søke først. Det tar $\\Theta(n)$."}</CommonMistake>
 
       <h3>Søk og sletting</h3>
-      <SimListV />
+      <ListDeleteSimulation />
       <p><b>Søk:</b> {rt("LIST-SEARCH følger pekerne fra $L.head$ til nøkkelen finnes eller listen er slutt. Det tar $\\Theta(n)$ i verste tilfelle.")}</p>
       <h4>Slik finner du kjøretiden til LIST-SEARCH</h4>
       <LessonTable label="Hvor mange ganger hver linje i LIST-SEARCH kjøres i verste tilfelle" columns={["Linje", "Kode", "Antall ganger (verste tilfelle)", "Hvorfor"]} rows={[
@@ -154,22 +170,20 @@ function HashTables() {
       <p><b>Hva:</b> {rt("En hashfunksjon $h$ regner ut en indeks av nøkkelen $k$. Indeksen $h(k)$ forteller hvilken bøtte i tabellen $k$ hører til.")}</p>
       <p><b>Hvorfor:</b> {rt("Nøklene kan være store eller ikke heltall. Med hashing trenger vi bare en tabell med $m$ plasser, ikke en plass for hver mulige nøkkel.")}</p>
       <p><b>Input og output:</b> {rt("Input er nøkkelen $k$ og tabellen $T$. Output er elementet med nøkkel $k$, eller NIL.")}</p>
-      <SimHashV />
+      <ChainedHashSimulation />
       <p><b>Kollisjon:</b> {rt("To nøkler med samme $h$-verdi havner i samme bøtte. I figuren kolliderer 12 og 22, fordi $12 \\bmod 5 = 22 \\bmod 5 = 2$.")}</p>
 
       <h3>Direkte adressering: utgangspunktet</h3>
       <p><b>Idé:</b> {rt("Nøkkelen er indeksen. $T[k]$ inneholder elementet med nøkkel $k$, eller ingenting. Det gir $\\Theta(1)$, men tabellen må ha plass til alle mulige nøkler.")}</p>
-      <DirectFig />
-      <PseudoBlock title="DIRECT-ADDRESS-SEARCH(T, k)" lines={["return T[k]"]} />
-      <PseudoBlock title="DIRECT-ADDRESS-INSERT(T, x)" lines={["T[x.key] = x"]} />
-      <PseudoBlock title="DIRECT-ADDRESS-DELETE(T, x)" lines={["T[x.key] = NIL"]} />
+      <DirectAddressTable />
+      <Procedures code={DIRECT_ADDRESS_CODE} />
 
       <h3>Divisjonsmetoden</h3>
       <LessonFormula latex="h(k) = k \bmod m" caption="Velg gjerne et primtall $m$ som ikke ligger nær en toerpotens. Er $m = 2^p$, bestemmes resten bare av de $p$ laveste bitene." />
 
       <h3>Kjeding (chaining)</h3>
       <p><b>Kjeding:</b> {rt("Hver bøtte er en lenket liste. Søk, innsetting og sletting skjer i kjeden til bøtta nøkkelen hører til. CHAINED-HASH-INSERT bruker LIST-PREPEND, så innsetting er $\\Theta(1)$.")}</p>
-      <PseudoBlock title="CHAINED-HASH-SEARCH(T, k)" lines={["return LIST-SEARCH(T[h(k)], k)"]} />
+      <Procedures code={CHAINED_HASH_CODE.slice(0, 2)} />
       <p><b>Kjøretid:</b> {rt("I verste tilfelle havner alle nøkler i samme bøtte, og søket er $\\Theta(n)$. Med uniform hashing er forventet søketid $O(1 + \\alpha)$, der $\\alpha = n/m$. Det er en forventning, ikke en garanti.")}</p>
       <p><b>Forutsetning:</b> Uniform hashing: hver nøkkel er like sannsynlig i hver bøtte, uavhengig av de andre nøklene. Uten den kan alle nøklene havne i samme bøtte.</p>
       <p><b>Korrekthet:</b> {rt("Nøkkelen $k$ ligger i bøtta $h(k)$ hvis den finnes. Søket går gjennom hele bøtta, så vi finner den.")}</p>
@@ -191,7 +205,7 @@ function DynamicTables() {
       <p><b>Hva:</b> {rt("En dynamisk tabell har en kapasitet $T.size$ og en teller $T.num$ for hvor mange elementer som er inne. Når den er full, lager vi en ny tabell med dobbel størrelse og kopierer alt over.")}</p>
       <p><b>Hvorfor:</b> Da slipper vi å sette en øvre grense på antall elementer. Prisen er at noen innsettinger er dyre.</p>
       <p><b>Input og output:</b> {rt("TABLE-INSERT får tabellen $T$ og elementet $x$, og legger $x$ inn. Ingen output.")}</p>
-      <SimDynV />
+      <TableInsertSimulation />
 
       <h3>Regning: 9 innsettinger</h3>
       <LessonTable label="Kostnaden for hver av de 9 innsettingene" columns={["Innsetting nr.", "Kostnad", "Hva skjer?"]} rows={[
@@ -229,7 +243,7 @@ function DynamicTables() {
       <p><b>Forutsetning:</b> {rt("Vi setter bare inn elementer. Analysen gjelder en følge av $n$ innsettinger, ikke hver enkelt innsetting.")}</p>
 
       <h3>Aggregert analyse: MULTIPOP</h3>
-      <PseudoBlock title="MULTIPOP(S, k)" lines={["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]} />
+      <Procedures code={MULTIPOP_CODE} />
       <p>{rt("Én MULTIPOP kan koste $\\Theta(n)$. Men hvert element kan bare tas ut én gang etter at det er lagt inn. Med $n$ operasjoner er det høyst $n$ fjerninger totalt, altså $O(1)$ i snitt per operasjon.")}</p>
       <ExamSection ids={["e24a-6"]} />
     </div>

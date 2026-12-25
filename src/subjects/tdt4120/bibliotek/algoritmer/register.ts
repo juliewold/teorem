@@ -3,6 +3,7 @@ import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/co
 import { ACTIVITY_SELECTOR_FACTS } from "./activity-selector/fakta";
 import { ACTIVITY_SELECTOR_CODE } from "./activity-selector/pseudokode";
 import { ActivitySelectorSimulation } from "./activity-selector/Simulering";
+import { ARRAY_ADDRESSING_FACTS } from "./array-addressing/fakta";
 import { BELLMAN_FORD_FACTS } from "./bellman-ford/fakta";
 import { BELLMAN_FORD_CODE } from "./bellman-ford/pseudokode";
 import { BellmanFordSimulation } from "./bellman-ford/Simulering";
@@ -26,6 +27,9 @@ import { BucketSortSimulation } from "./bucket-sort/Simulering";
 import { BUILD_MAX_HEAP_FACTS } from "./build-max-heap/fakta";
 import { BUILD_MAX_HEAP_CODE } from "./build-max-heap/pseudokode";
 import { BuildMaxHeapSimulation } from "./build-max-heap/Simulering";
+import { CHAINED_HASH_FACTS } from "./chained-hash/fakta";
+import { CHAINED_HASH_CODE } from "./chained-hash/pseudokode";
+import { ChainedHashSimulation } from "./chained-hash/Simulering";
 import { CONNECTED_COMPONENTS_FACTS } from "./connected-components/fakta";
 import { CONNECTED_COMPONENTS_CODE } from "./connected-components/pseudokode";
 import { ConnectedComponentsSimulation } from "./connected-components/Simulering";
@@ -47,6 +51,8 @@ import { DfsSimulation } from "./dfs/Simulering";
 import { DIJKSTRA_FACTS } from "./dijkstra/fakta";
 import { DIJKSTRA_CODE } from "./dijkstra/pseudokode";
 import { DijkstraSimulation } from "./dijkstra/Simulering";
+import { DIRECT_ADDRESS_FACTS } from "./direct-address/fakta";
+import { DIRECT_ADDRESS_CODE } from "./direct-address/pseudokode";
 import { DISJOINT_SETS_FACTS } from "./disjoint-sets/fakta";
 import { DISJOINT_SETS_CODE } from "./disjoint-sets/pseudokode";
 import { DisjointSetsSimulation } from "./disjoint-sets/Simulering";
@@ -97,6 +103,12 @@ import { KruskalSimulation } from "./kruskal/Simulering";
 import { LCS_LENGTH_FACTS } from "./lcs-length/fakta";
 import { LCS_LENGTH_CODE } from "./lcs-length/pseudokode";
 import { LcsLengthSimulation } from "./lcs-length/Simulering";
+import { LIST_DELETE_FACTS } from "./list-delete/fakta";
+import { LIST_DELETE_CODE } from "./list-delete/pseudokode";
+import { ListDeleteSimulation } from "./list-delete/Simulering";
+import { LIST_INSERT_FACTS } from "./list-insert/fakta";
+import { LIST_INSERT_CODE } from "./list-insert/pseudokode";
+import { ListInsertSimulation } from "./list-insert/Simulering";
 import { MAX_HEAPIFY_FACTS } from "./max-heapify/fakta";
 import { MAX_HEAPIFY_CODE } from "./max-heapify/pseudokode";
 import { MaxHeapifySimulation } from "./max-heapify/Simulering";
@@ -108,6 +120,9 @@ import { MERGE_SORT_CODE } from "./merge-sort/pseudokode";
 import { MergeSortSimulation } from "./merge-sort/Simulering";
 import { MINIMUM_CUT_FACTS } from "./minimum-cut/fakta";
 import { MinimumCutSimulation } from "./minimum-cut/Simulering";
+import { MULTIPOP_FACTS } from "./multipop/fakta";
+import { MULTIPOP_CODE } from "./multipop/pseudokode";
+import { PERFECT_HASHING_FACTS } from "./perfect-hashing/fakta";
 import { PRIM_FACTS } from "./prim/fakta";
 import { PRIM_CODE } from "./prim/pseudokode";
 import { PrimSimulation } from "./prim/Simulering";
@@ -126,6 +141,9 @@ import { PrintPathSimulation } from "./print-path/Simulering";
 import { PRIORITY_TRAVERSAL_FACTS } from "./priority-traversal/fakta";
 import { PRIORITY_TRAVERSAL_CODE } from "./priority-traversal/pseudokode";
 import { PriorityTraversalSimulation } from "./priority-traversal/Simulering";
+import { QUEUE_FACTS } from "./queue/fakta";
+import { QUEUE_CODE } from "./queue/pseudokode";
+import { QueueSimulation } from "./queue/Simulering";
 import { QUICKSORT_FACTS } from "./quicksort/fakta";
 import { QUICKSORT_CODE } from "./quicksort/pseudokode";
 import { QuicksortSimulation } from "./quicksort/Simulering";
@@ -149,9 +167,15 @@ import { ROOTED_TREES_FACTS } from "./rooted-trees/fakta";
 import { FirstChildNextSibling } from "./rooted-trees/Figur";
 import { SELECT_FACTS } from "./select/fakta";
 import { SELECT_CODE } from "./select/pseudokode";
+import { STACK_FACTS } from "./stack/fakta";
+import { STACK_CODE } from "./stack/pseudokode";
+import { StackSimulation } from "./stack/Simulering";
 import { SCC_FACTS } from "./strongly-connected-components/fakta";
 import { SCC_CODE } from "./strongly-connected-components/pseudokode";
 import { SccSimulation } from "./strongly-connected-components/Simulering";
+import { TABLE_INSERT_FACTS } from "./table-insert/fakta";
+import { TABLE_INSERT_CODE } from "./table-insert/pseudokode";
+import { TableInsertSimulation } from "./table-insert/Simulering";
 import { TOPOLOGICAL_SORT_FACTS } from "./topological-sort/fakta";
 import { TOPOLOGICAL_SORT_CODE } from "./topological-sort/pseudokode";
 import { TopologicalSortSimulation } from "./topological-sort/Simulering";
@@ -235,4 +259,14 @@ export const ALGORITHMS: Readonly<Record<string, LibraryAlgorithm | undefined>> 
   "Fraksjonell ryggsekk (kontinuerlig)": { facts: FRACTIONAL_KNAPSACK_FACTS, Simulation: FractionalKnapsackSimulation },
   "Huffman-koding": { facts: HUFFMAN_FACTS, code: HUFFMAN_CODE, Simulation: HuffmanSimulation },
   "Decode-PFC": { facts: DECODE_PFC_FACTS, code: DECODE_PFC_CODE, Simulation: DecodePfcSimulation },
+  "Tabell og matrise: adressering": { facts: ARRAY_ADDRESSING_FACTS },
+  "Direkte adressering": { facts: DIRECT_ADDRESS_FACTS, code: DIRECT_ADDRESS_CODE },
+  "Stakk: PUSH og POP": { facts: STACK_FACTS, code: STACK_CODE, Simulation: StackSimulation },
+  "Kø: ENQUEUE og DEQUEUE": { facts: QUEUE_FACTS, code: QUEUE_CODE, Simulation: QueueSimulation },
+  "Lenket liste: LIST-PREPEND og LIST-INSERT": { facts: LIST_INSERT_FACTS, code: LIST_INSERT_CODE, Simulation: ListInsertSimulation },
+  "Lenket liste: LIST-SEARCH og LIST-DELETE": { facts: LIST_DELETE_FACTS, code: LIST_DELETE_CODE, Simulation: ListDeleteSimulation },
+  "Hashtabell med kjeding: CHAINED-HASH-INSERT": { facts: CHAINED_HASH_FACTS, code: CHAINED_HASH_CODE, Simulation: ChainedHashSimulation },
+  "Perfekt hashing": { facts: PERFECT_HASHING_FACTS },
+  "Tabelldobling: TABLE-INSERT": { facts: TABLE_INSERT_FACTS, code: TABLE_INSERT_CODE, Simulation: TableInsertSimulation },
+  "MULTIPOP (aggregert analyse)": { facts: MULTIPOP_FACTS, code: MULTIPOP_CODE },
 };

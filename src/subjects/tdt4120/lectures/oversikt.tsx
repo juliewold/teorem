@@ -9,7 +9,7 @@ import {
   LectureGoalList, LectureOverviewFigure, LectureOverviewHeader, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections,
 } from "../../../components/lecture/LectureOverview/LectureOverview";
 import { BruteFigur } from "./forelesning-01/lec1-intro";
-import { DirectFig } from "./forelesning-02a/lec2a-sim";
+import { DirectAddressTable } from "../bibliotek/algoritmer/direct-address/Figur";
 import { StableSortFigure } from "../bibliotek/sortering/StabilFigur";
 import { SubproblemGraph } from "../bibliotek/dynamisk-programmering/Begrepsfigurer";
 import { GreedyCoins } from "../bibliotek/gradighet/Begrepsfigurer";
@@ -121,7 +121,7 @@ export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", 
 // Figurene gjenbrukes fra temaene (ingen nye figurer).
 const OVERVIEW_FIGURE = {
   "1": BruteFigur,
-  "2a": DirectFig,
+  "2a": DirectAddressTable,
   "4": StableSortFigure,
   "6": SubproblemGraph,
   "7": GreedyCoins,

@@ -5,8 +5,11 @@ import { createServer } from "vite";
 
 const dir = new URL("../src/subjects/tdt4120/lectures/algoritmebank/", import.meta.url);
 
+// The bank loads the Supabase client. It gets test values, never the settings on this machine.
+process.env.VITE_SUPABASE_URL = "https://supabase.example";
+process.env.VITE_SUPABASE_ANON_KEY = "public-test-key";
 const server = await createServer({
-  configFile: false, appType: "custom", logLevel: "error",
+  configFile: false, envDir: false, appType: "custom", logLevel: "error",
   server: { middlewareMode: true, watch: null, hmr: false, ws: false },
   optimizeDeps: { noDiscovery: true },
 });
@@ -24,6 +27,18 @@ const kjoretidRader = name => rowsOf(factsOf({ n: name }).runtimes);
 
 test("the algorithm bank has unique entry names", () => {
   assert.equal(new Set(bankNames).size, bankNames.length);
+});
+
+// The file has no type check, so a constant that is missing is first found when the page is opened.
+test("the algorithm bank can be opened, and every entry finds its simulation and code", async () => {
+  const { ALG_BANK, pseudoOf, simOf } = await load("lectures/algoritmebank/algoritmebanken.tsx");
+  const entries = ALG_BANK.flatMap(({ items }) => items);
+  assert.deepEqual(entries.map(entry => entry.n).sort(), [...bankNames].sort());
+  for (const entry of entries) {
+    simOf(entry);
+    const code = pseudoOf(entry);
+    if (code) assert.ok(code.length > 0, entry.n);
+  }
 });
 
 test("every runtime, variable and explanation key names an entry in the bank", () => {
