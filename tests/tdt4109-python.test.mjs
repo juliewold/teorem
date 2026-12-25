@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
 import { READY_LECTURES } from "../src/subjects/tdt4109/lectures/lectureList.ts";
+import { outlineTopics } from "../src/components/lecture/LectureDefinition/defineLecture.ts";
 import { fasit, INN, kjorProgram, minneFra, PythonFeil, regnUt, repr, UT } from "../src/subjects/tdt4109/lectures/shared/python.ts";
 
 // Lecture 8 uses NumPy. Those programs are compared when the Python in use has it: TDT4109_PYTHON=/path/to/python3 npm test
@@ -296,30 +297,33 @@ test("an exam table always has the right answer among its choices", () => {
   }
 });
 
+// The learning goals of a lecture are in its own folder: laeringsmal.ts exports one list of goals.
+async function goalsOf(key) {
+  const folder = `forelesning-${key.slice(1).padStart(2, "0")}`;
+  return Object.values(await import(new URL(`../src/subjects/tdt4109/lectures/${folder}/laeringsmal.ts`, import.meta.url)))[0];
+}
+
 test("every learning goal has a source and a theme, and every theme has a goal", async () => {
-  const { LAERINGSMAL } = await import("../src/subjects/tdt4109/lectures/laeringsmal.ts");
-  const { LECTURE_OUTLINES } = await import("../src/subjects/generated/lectureOutlines.ts");
-  for (const { key } of LECTURES) {
-    const themes = LECTURE_OUTLINES.tdt4109[key];
-    for (const goal of LAERINGSMAL[key]) {
+  for (const { key, topics } of READY_LECTURES) {
+    const goals = await goalsOf(key);
+    for (const goal of goals) {
       assert.ok(goal.kilder.length > 0, goal.tekst);
-      assert.ok(goal.temaer.length > 0 && goal.temaer.every(id => themes.some(theme => theme.id === id)), goal.tekst);
+      assert.ok(goal.temaer.length > 0 && goal.temaer.every(id => topics.some(theme => theme.id === id)), goal.tekst);
     }
-    for (const theme of themes.filter(item => item.label)) {
-      assert.ok(LAERINGSMAL[key].some(goal => goal.temaer.includes(theme.id)), theme.title);
+    for (const theme of topics.filter(item => item.label)) {
+      assert.ok(goals.some(goal => goal.temaer.includes(theme.id)), theme.title);
     }
   }
 });
 
 test("the course summary covers every lecture and links to themes that exist", async () => {
-  const { LECTURE_OUTLINES } = await import("../src/subjects/generated/lectureOutlines.ts");
   const numbers = SUMMARY.pages.flatMap(page => [
     ...[...page.matchAll(/temaer=\{(\[.*?\])\}/g)].flatMap(m => JSON.parse(m[1])),
     ...[...page.matchAll(/<Tema nr="([^"]+)"/g)].map(m => m[1]),
   ]);
   for (const number of numbers) {
     const [lecture, label] = number.split(".");
-    assert.ok(LECTURE_OUTLINES.tdt4109[`f${lecture}`]?.some(theme => theme.label === label), number);
+    assert.ok(outlineTopics(READY_LECTURES.find(item => item.key === `f${lecture}`).topics).some(theme => theme.label === label), number);
   }
   for (const { key } of LECTURES) assert.ok(numbers.some(number => `f${number.split(".")[0]}` === key), key);
   // Every program is shown, so an unused one is noticed.

@@ -27,10 +27,15 @@ forelesninger.
 
    | Fil | Innhold |
    |---|---|
-   | `lectureList.ts` | `LECTURES`: alle forelesningene i leserekkefølge. Hver forelesning er enten en mappe som definerer seg selv, eller en metadatapost. `PAGES`: sider under forelesningsadressen som ikke er forelesninger, for eksempel pensumoppsummeringen. |
+   | `lectureList.ts` | `LECTURES`: alle forelesningene i leserekkefølge. `PAGES`: sider under forelesningsadressen som ikke er forelesninger, for eksempel pensumoppsummeringen. |
    | `forelesning-NN/index.ts` | Nøkkel, overskrift, tittel, status (`ready`, `planned` eller `hidden`), ingress og temaer med ID, etikett og tittel. Laster ingen komponenter. |
-   | `forelesning-NN/content.tsx` | Komponent for hvert tema, samme ID som i `index.ts`. Valgfri egen oversikt og læringsmål. Lastes når forelesningen åpnes. |
-   | `outline.ts` | `lectureOutline()`, som gir temaene per forelesning til innholdsfortegnelsen og `npm run outlines`. Trengs så lenge fagets forelesninger ikke alle har temaer i `index.ts`. |
+   | `forelesning-NN/content.tsx` | Komponent for hvert tema, samme ID som i `index.ts`. Valgfri egen oversikt. Lastes når forelesningen åpnes. |
+   | `forelesning-NN/laeringsmal.ts` | Læringsmålene for forelesningen, med kode, tekst, tema, kilde og kunnskapstype. Typen `Laeringsmal` ligger i `lectures/shared/laeringsmal.ts`. |
+   | `forelesning-NN/…` | Temainnhold, figurer, simuleringer og eksempler, importert fra `content.tsx`. |
+
+   Forelesningssiden viser etiketten fra `index.ts`, for eksempel `1.2`. Pensumlisten og innholdsfortegnelsen nummererer temaene
+   1, 2, 3 … ut fra rekkefølgen i `index.ts`, og oppsummeringen har ingen nummer. Fag med egen `outline.ts`, som TDT4120 og
+   TDT4160, bruker `npm run outlines`.
 
 3. Lag fagmodulen `src/subjects/<id>/subject.ts`:
 
@@ -46,7 +51,9 @@ forelesninger.
    ```
 
    Registrer modulen i `src/subjects/modules.ts`. `rootClass` gir rotelementet en klasse som fagets stiler kan bruke.
-4. Kjør `npm run outlines`, og deretter `npm run lint`, `npx tsc -b`, `npm test` og `npm run build`.
+4. Kjør `npm run lint`, `npx tsc -b`, `npm test` og `npm run build`.
+
+Et lite eksempel, med én forelesning og ett tema, står i [forelesningsdefinisjon](../standarder/forelesningsdefinisjon.md).
 
 Hver forelesning får sin egen status: `ready` vises og kan åpnes, `planned` vises som ikke tilgjengelig ennå, og
 `hidden` vises ikke for studenter og kan ikke åpnes. Ved `hidden` er både listen, pensumet og adressen skjult.

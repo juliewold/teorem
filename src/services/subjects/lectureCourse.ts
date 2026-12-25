@@ -7,10 +7,10 @@ import { outlineTopics } from "../../components/lecture/LectureDefinition/define
 import type { SidebarLecture } from "../../components/lecture/LectureSidebar/LectureSidebar";
 import type { SubjectModule } from "../../subjects/types.ts";
 import { subjects } from "../../subjects/registry.ts";
-import { lectureThemeItems, type PensumGroup } from "./pensum.ts";
+import type { PensumGroup } from "./pensum.ts";
 
 /** What a page under a lecture address receives from the shared lecture route. */
-export type CoursePageProps = {
+type CoursePageProps = {
   /** The rest of the address after the lecture base, for example "f2/1". */
   path: string;
   subjectId: string;
@@ -20,23 +20,18 @@ export type CoursePageProps = {
   base: string;
   /** The lectures shown in the sidebar. */
   lectures: readonly SidebarLecture[];
-  /** The lecture of the page, for lecture pages. */
-  lecture?: LectureMeta;
 };
 
 export type CoursePage = ComponentType<CoursePageProps>;
 
 /** A lecture in the list. Lectures that define themselves also have loadContent (see DefinedLecture). */
-export type CourseLecture = LectureMeta | DefinedLecture;
+type CourseLecture = LectureMeta | DefinedLecture;
 
 export type LectureCourseConfig = {
   subjectId: string;
   /** The lectures in reading order. Hidden lectures are kept here, but are neither listed nor open. */
   lectures: readonly CourseLecture[];
-  /**
-   * Pages under the lecture address, loaded when they are opened. A lecture key gives the page of a lecture that has not
-   * defined itself yet. Other keys, such as "pensum", are pages of the subject that are not lectures.
-   */
+  /** Pages of the subject under the lecture address, such as "pensum". They are loaded when they are opened. */
   pages?: Readonly<Record<string, () => Promise<{ default: CoursePage }>>>;
   /** Extra class on the page root, which the subject's styles use. */
   rootClass?: string;
@@ -76,9 +71,7 @@ export function coursePensum(config: LectureCourseConfig): PensumGroup[] {
       code: lecture.key.toUpperCase(),
       title: lecture.title,
       path,
-      themes: lecture.topics
-        ? outlineTopics(lecture.topics).map(topic => ({ label: topic.label, title: topic.title, path: `${path}/${topic.id}` }))
-        : lectureThemeItems(config.subjectId, lecture.key, path),
+      themes: outlineTopics(lecture.topics ?? []).map(topic => ({ label: topic.label, title: topic.title, path: `${path}/${topic.id}` })),
     };
   });
   return items.length ? [{ id: "forelesninger", title: "Forelesninger", items }] : [];

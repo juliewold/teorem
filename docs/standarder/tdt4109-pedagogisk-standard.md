@@ -99,7 +99,7 @@ uttrykk (`EgetUttrykk`) eller svarene på en oppgave (`Kryssoppgave`). De står 
 
 ## Pensum og kilder
 
-- Emnet har ingen nummerert målliste. Målene i `laeringsmal.ts` er formulert ut fra emnematerialet, og hvert mål har kilde og tema.
+- Emnet har ingen nummerert målliste. Målene ligger i `laeringsmal.ts` i hver forelesningsmappe. De er formulert ut fra emnematerialet, og hvert mål har kilde og tema.
 - Tidligere eksamener brukes til å finne oppgavetyper og fallgruver. Verdier, kode og formuleringer lages på nytt.
 - Kildemateriale kopieres ikke inn i repoet.
 - Stoff faglærer har tatt ut av pensum, merkes «Ikke pensum» og står i en folding. Det er merket som sier

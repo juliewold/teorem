@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 10. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F10: Laeringsmal[] = [
   { kode: "10.1", tekst: "Åpne en fil med with og lese innholdet som tekst.", temaer: [1], kilder: ["D-6"], kunnskap: "maa" },

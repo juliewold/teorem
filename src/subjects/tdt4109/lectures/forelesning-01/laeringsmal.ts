@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 1. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F1: Laeringsmal[] = [
   { kode: "1.1", tekst: "Forklare hvordan Python kjører et program linje for linje.", temaer: [1], kilder: ["I-6 og I-7", "I-8"], kunnskap: "maa" },

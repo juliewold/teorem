@@ -1,5 +1,4 @@
-// The route under a subject's lecture address: a lecture that defines itself, a page of a lecture that has not yet,
-// a page of the subject, or the lecture home. The layout and the address rules are the same for every subject.
+// The route under a subject's lecture address: a lecture that defines itself, a page of the subject, or the lecture home. The layout and the address rules are the same for every subject.
 import * as React from "react";
 import { DefinedLecturePage } from "../LectureDefinition/DefinedLecturePage";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
@@ -32,13 +31,6 @@ export function CourseRoute({ config, pages, path }: { config: LectureCourseConf
         lectures={sidebar}
         theme={Number(tema) || 0}
       />
-    );
-  } else if (lecture && lecture.status === "ready" && pages[key]) {
-    const Page = pages[key];
-    body = (
-      <React.Suspense fallback={fallback}>
-        <Page path={path} lecture={lecture} subjectId={config.subjectId} subjectCode={subject.code} subjectHref={subjectHref} base={`${moduleBase}/${lecture.key}`} lectures={sidebar} />
-      </React.Suspense>
     );
   } else if (!lecture && key && pages[key]) {
     const Page = pages[key];

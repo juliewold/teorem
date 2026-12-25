@@ -1,6 +1,6 @@
 // Læringsmålene for forelesning 2. Samme innhold som før, flyttet fra lectures/laeringsmal.ts.
 // Kodene og kildene er forklart i lectures/laeringsmal.ts.
-import type { Laeringsmal } from "../laeringsmal";
+import type { Laeringsmal } from "../shared/laeringsmal";
 
 export const LAERINGSMAL_F2: Laeringsmal[] = [
   { kode: "2.1", tekst: "Skrive ut flere verdier på en linje, og forklare forskjellen på komma og pluss.", temaer: [1], kilder: ["I-9 og I-10", "Øving 1"], kunnskap: "maa" },

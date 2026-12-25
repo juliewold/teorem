@@ -39,18 +39,20 @@ test("the forelesning page finds each subject's module in the registry and names
   assert.doesNotMatch(page, /"tdt\d+"/, "the page names no course");
 });
 
-test("every lecture module folder has an outline for the table of contents", () => {
+test("every lecture module folder has an outline for the table of contents, or lists its lectures in lectureList.ts", () => {
   const subjectsDir = new URL("../src/subjects/", import.meta.url);
   const modules = readdirSync(subjectsDir).filter((name) => existsSync(new URL(`${name}/lectures/`, subjectsDir)));
   assert.ok(modules.length >= 2, "the lecture modules are found");
   for (const dir of modules) {
-    assert.ok(existsSync(new URL(`${dir}/lectures/outline.ts`, subjectsDir)), `${dir}/lectures/outline.ts exists`);
+    const hasOutline = existsSync(new URL(`${dir}/lectures/outline.ts`, subjectsDir));
+    const listsLectures = existsSync(new URL(`${dir}/lectures/lectureList.ts`, subjectsDir));
+    assert.ok(hasOutline || listsLectures, `${dir} has lectures/outline.ts or lectures/lectureList.ts`);
   }
 });
 
 test("TDT4109 uses the shared lecture module, and has no page or pensum of its own", () => {
   const subjectsDir = new URL("../src/subjects/tdt4109/", import.meta.url);
-  for (const file of ["lectures/lectureApp.tsx", "lectures/pensum.ts", "lectures/forside-oppstart.tsx", "lectures/lectureIndex.ts", "lectures/course.ts"]) {
+  for (const file of ["lectures/lectureApp.tsx", "lectures/pensum.ts", "lectures/forside-oppstart.tsx", "lectures/lectureIndex.ts", "lectures/course.ts", "lectures/innhold.ts", "lectures/laeringsmal.ts", "lectures/outline.ts", "lectures/legacy/LegacyLecture.tsx"]) {
     assert.ok(!existsSync(new URL(file, subjectsDir)), `tdt4109/${file} is replaced by the shared module`);
   }
 });
