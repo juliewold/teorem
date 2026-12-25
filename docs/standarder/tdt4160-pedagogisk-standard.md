@@ -61,7 +61,7 @@ Modellen er interaktive læremidler som VisuAlgo og simuleringene i TDT4120.
 - **Automatisk kontroll.** I nettleseren skal ingen tekst være klippet utenfor SVG-en eller overlappe
   annen tekst, i både lys og mørk modus.
 
-Paletten er hentet fra TDT4120 (Algdat), `lec12-farger.tsx` og `forelesninger.css`, og ligger i
+Paletten er hentet fra TDT4120 (Algdat), `bibliotek/maksimal-flyt/farger.ts` og `forelesninger.css`, og ligger i
 `forelesning-03/lec3-farger.ts`. Hver rolle har en pastellbakgrunn med mørk tekst, en sterk farge
 for kanter, og en lysere variant som brukes for tekst og piler på mørk side. Pastellbakgrunnen er den
 samme i lys og mørk modus, som i Algdat. Bruk `rolleStil`, `brikkeStil` og `rolleFarge`. Ikke bruk

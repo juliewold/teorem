@@ -1,5 +1,5 @@
 // Forelesning 12: Maksimal flyt. Pensum: CLRS kap. 24 (hele kapitlet), pensumheftet 2026 og lysark forelesn12_kort.pdf.
-// Læringsmålene L1–L13 står i oversikten (oversikt.tsx). Figurene er bygget av lec12-algoritmer.ts.
+// Læringsmålene L1–L13 står i oversikten (oversikt.tsx). Algoritmene og simuleringene ligger i fagbiblioteket.
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { LessonCalculation } from "../../../../components/lesson/LessonCalculation/LessonCalculation";
 import { LessonDefinitions } from "../../../../components/lesson/LessonDefinition/LessonDefinition";
@@ -8,8 +8,15 @@ import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNot
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { rt } from "../../../../components/lesson/teachingText";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { colourFormula12, colourMath12 as c } from "./lec12-farger";
-import { FFMethodCode, SimBipMatch, SimEdmondsKarp, SimFF, SimFlowBasics, SimMinCut, SimResidual } from "./lec12-sim";
+import { BipartiteMatchingSimulation } from "../../bibliotek/algoritmer/bipartite-matching/Simulering";
+import { EdmondsKarpSimulation } from "../../bibliotek/algoritmer/edmonds-karp/Simulering";
+import { FORD_FULKERSON_METHOD_CODE } from "../../bibliotek/algoritmer/ford-fulkerson/pseudokode";
+import { FordFulkersonSimulation } from "../../bibliotek/algoritmer/ford-fulkerson/Simulering";
+import { MinimumCutSimulation } from "../../bibliotek/algoritmer/minimum-cut/Simulering";
+import { ResidualNetworkSimulation } from "../../bibliotek/algoritmer/residual-network/Simulering";
+import { colourFormula, colourMath as c } from "../../bibliotek/maksimal-flyt/farger";
+import { FlowSimulation } from "../../bibliotek/maksimal-flyt/FlytSimulering";
+import { FlowCode } from "../../bibliotek/maksimal-flyt/Kodevindu";
 
 // Kilden, sluket, flyten, kapasiteten og restkapasiteten har samme farge i teksten som i figurene.
 
@@ -25,7 +32,7 @@ function FlowNetworks() {
         { term: "Flytbevaring", text: c("I alle noder unntatt $s$ og $t$ er det like mye flyt inn som ut.") },
         { term: "Flytverdi", text: c("$|f|$ er det som går ut av $s$, minus det som går inn i $s$.") },
       ]} />
-      <SimFlowBasics />
+      <FlowSimulation />
       <h3>To spesialtilfeller</h3>
       <ul className="plain">
         <li><b>Antiparallelle kanter</b> {rt("($u \\to v$ og $v \\to u$): sett inn en ny node $v'$ på den ene kanten, med samme kapasitet på de to nye kantene.")}</li>
@@ -41,10 +48,10 @@ function ResidualNetworks() {
     <div>
       <p><b>Restnettet</b> {rt("svarer på to spørsmål for hver kant: hvor mye kan vi sende mer framover, og hvor mye kan vi angre? Angre er en [[back12:bakoverkant]], og den finnes bare fordi det allerede går flyt den andre veien.")}</p>
       <LessonFormulas formulas={[
-        { latex: colourFormula12("c_f(u, v) = c(u, v) - f(u, v)"), caption: "[[cf12:Framover]]: ledig kapasitet." },
-        { latex: colourFormula12("c_f(v, u) = f(u, v)"), caption: "[[back12:Bakover]], når det går flyt fra $u$ til $v$: flyten vi kan oppheve." },
+        { latex: colourFormula("c_f(u, v) = c(u, v) - f(u, v)"), caption: "[[cf12:Framover]]: ledig kapasitet." },
+        { latex: colourFormula("c_f(v, u) = f(u, v)"), caption: "[[back12:Bakover]], når det går flyt fra $u$ til $v$: flyten vi kan oppheve." },
       ]} />
-      <SimResidual />
+      <ResidualNetworkSimulation />
       <h3>Forøkende sti</h3>
       <p>{rt(c("En forøkende sti er en sti fra $s$ til $t$ i restnettet. Flaskehalsen er den minste restkapasiteten på stien, og så mye kan flyten øke."))}</p>
       <p><b>Eksempel:</b> {rt(c("På stien $s \\to a \\to b \\to t$ er restkapasitetene $5$, $3$ og $4$. Flaskehalsen er $\\min(5, 3, 4) = 3$. Etter å ha sendt $3$ langs stien synker restkapasiteten med $3$ på hver kant i stien, og øker med $3$ i motsatt retning."))}</p>
@@ -60,10 +67,10 @@ function FordFulkerson() {
       <p><b>Input:</b> Et flytnett G med kilde s og sluk t.</p>
       <p><b>Resultat:</b> En maks-flyt f.</p>
       <p><b>Metoden:</b> Så lenge det finnes en forøkende sti i restnettet, send flaskehalsen langs den. Når ingen sti finnes, er flyten maksimal. Metoden sier ikke hvilken sti vi skal velge, og valget avgjør antall runder.</p>
-      <FFMethodCode />
+      <FlowCode lines={FORD_FULKERSON_METHOD_CODE} title="Pseudokode, lysark 159–163" />
       <h3>Ford-Fulkerson i detalj</h3>
       <p>Simuleringen bruker den offisielle pseudokoden fra lysarkene (lysark 164–175). Hver runde sender flaskehalsen, og oppdaterer flyten framover og bakover.</p>
-      <SimFF />
+      <FordFulkersonSimulation />
       <p>Stivalget avgjør hvor mange runder vi bruker. I nettverk A over gir de fire stiene bare 1 enhet per runde, mens Edmonds-Karp finner samme flyt på to runder.</p>
       <h3>Heltallsteoremet (L12)</h3>
       <p>Hvis alle kapasitetene er heltall, finnes det en maks-flyt der alle flytverdiene er heltall. Ford-Fulkerson med heltallskapasiteter gir en heltallig flyt, fordi hver flaskehals er et heltall.</p>
@@ -86,7 +93,7 @@ function EdmondsKarp() {
       <p>Med de uheldige stiene bruker Ford-Fulkerson en bakoverkant i runde 2. Edmonds-Karp finner ikke den stien, fordi BFS finner de korteste stiene først.</p>
       <h3>Et større eksempel: CLRS 24.1</h3>
       <p>Nettverket er CLRS figur 24.1. Edmonds-Karp finner tre forøkende stier, og maks-flyten er 23.</p>
-      <SimEdmondsKarp />
+      <EdmondsKarpSimulation />
       <ExamSection ids={["e22d-17", "e23d-6", "e25d-17"]} />
     </div>
   );
@@ -101,7 +108,7 @@ function MinimumCut() {
       ]} />
       <h3>Maks-flyt/min-snitt-teoremet (L7)</h3>
       <p>Maks-flyten er lik den minste kapasiteten av alle snitt.</p>
-      <SimMinCut />
+      <MinimumCutSimulation />
       <h3>Hvorfor er det sant?</h3>
       <ul className="plain">
         <li>{rt(c("Flytbevaring gjør at flyten over snittet er lik $|f|$. Den er høyst $c(S, T)$, så maks-flyt $\\leq$ min-snitt."))}</li>
@@ -128,7 +135,7 @@ function BipartiteMatching() {
         <li>Løs maks-flyt. Maks-flyten er antall par.</li>
         <li>{rt("Kantene mellom $L$ og $R$ med flyt 1 er matchingen. Heltallsteoremet gir at flyten er 0 eller 1 på hver kant.")}</li>
       </ol>
-      <SimBipMatch />
+      <BipartiteMatchingSimulation />
       <CommonMistake>Å svare med summen av kapasitetene. Antall par er maks-flyten. Alle kantene har kapasitet 1, så summen av kapasitetene er bare antall kanter.</CommonMistake>
       <h3>Flere reduksjoner</h3>
       <p>Samme metode brukes i andre problemer. Spør først: hva er kilden og sluket, hva er kapasitetene, og hva tilsvarer flyten?</p>

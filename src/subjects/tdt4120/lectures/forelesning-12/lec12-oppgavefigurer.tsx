@@ -1,10 +1,11 @@
 // Forelesning 12: oppgavefigurer. Figurene er gjenskapt med samme noder, kanter og tall som i oppgavene
 // (eksamen 2023 des. figur 2, eksamen 2025 des. figur 2, og øving 12 oppgave 6, 12 og 13). Flyt/kapasitet står på
-// hver kant som f/c. Figurene er statiske, og fargene følger ROLLE12 (visuell standard, avsnitt 38).
+// hver kant som f/c. Figurene er statiske, og fargene følger SHADES i bibliotek/maksimal-flyt/farger.ts (visuell standard, avsnitt 38).
 //
 // Høyden settes av nodeplasseringen: nederste node, radius og etikett skal ligge innenfor viewBox (ingen kutting, avsnitt 27).
-import type { FlowEdge } from "./lec12-algoritmer";
-import { NetGroup12, TOP, type Layout, type NetItem } from "./lec12-felles";
+import { NetworkGroup } from "../../bibliotek/maksimal-flyt/Figur";
+import type { FlowEdge } from "../../bibliotek/maksimal-flyt/flyt";
+import { TOP, type Layout, type NetItem } from "../../bibliotek/maksimal-flyt/tegning";
 
 // Plass under nederste node til etikett og tekst. Radius er 17, og etiketter ligger inntil 44 px under og over noden.
 const NODE_PAD = 56;
@@ -24,7 +25,7 @@ function NetSvg({ id, pos, items, W, H }: Size & { items: readonly NetItem[] }) 
   const H2 = Math.max(H, Math.max(...Object.values(pos).map(p => p[1])) + TOP + NODE_PAD);
   return (
     <svg viewBox={`0 0 ${W} ${H2}`} width={W} height={H2} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}>
-      <NetGroup12 id={id} pos={pos} items={items} w={W} h={H2} />
+      <NetworkGroup id={id} pos={pos} items={items} w={W} h={H2} />
     </svg>
   );
 }

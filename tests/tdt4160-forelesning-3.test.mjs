@@ -274,7 +274,7 @@ test("pastellfargene har lesbar tekst i lys og mørk modus, og samme familie som
     assert.ok(kontrast(f.side, "#faf9fd") >= 3, `${rolle}: tekst på siden, lys modus ${kontrast(f.side, "#faf9fd").toFixed(2)}`);
     assert.ok(kontrast(f.mSide, "#201e2b") >= 4.5, `${rolle}: tekst på siden, mørk modus ${kontrast(f.mSide, "#201e2b").toFixed(2)}`);
   }
-  // Rollene bruker de samme Algdat-fargene som ROLLE12 for familiene som er tatt med.
+  // Rollene bruker de samme Algdat-fargene som maksimal flyt for familiene som er tatt med.
   assert.equal(F3_FARGER.rs1.side, "#15803d");
   assert.equal(F3_FARGER.rd.bg, "#ccfbf1");
   assert.equal(F3_FARGER.opcode.bg, "#ede9fe");
