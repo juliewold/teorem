@@ -31,10 +31,10 @@ export function OversiktF10() {
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
           <p><KunnskapsTag type="maa" /> Lese og skrive tekstfiler, gjøre linjer om til data, <code>try</code> og <code>except</code>, <code>raise</code>, og hva <code>requests.get</code>, <code>status_code</code>, <code>text</code> og <code>json()</code> gir.</p>
           <p><KunnskapsTag type="slaa" /> Navnene på unntakene i <code>requests</code>, <code>timeout</code>, <code>params</code> og <code>encoding</code>.</p>
-          <p><KunnskapsTag type="utenfor" /> Å skrive programmer mot et ukjent API på eksamen, å sende data til en tjener, og innlogging mot et API.</p>
+          <p><KunnskapsTag type="utenfor" /> Å skrive programmer mot et ukjent API, å sende data til en tjener, og innlogging mot et API.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Lesing av filer har vært med på alle de siste eksamenene, ofte sammen med <code>try</code>. I den lange delen har du måttet bruke <code>raise</code> i 2025 og 2026. <code>requests</code> er nytt i 2026. Faglærer har sagt at du ikke skal skrive kode mot et API, men at det kan komme automatisk rettede spørsmål om grunnleggende <code>requests</code> og JSON. Derfor forklarer tema 10.10 til 10.12 nøyaktig hva hvert steg gir. Tema 10.14 har åtte oppgaver.</p>
+          <p>Lesing av filer og bruk av <code>try</code> er sentralt i tema 10.1 til 10.9. <code>raise</code> brukes i tema 10.8. <code>requests</code> og JSON er nytt i pensum i 2026. Tema 10.10 til 10.12 forklarer nøyaktig hva hvert steg gir.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem. Hytte-API-et er oppdiktet.</p>
