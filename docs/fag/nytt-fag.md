@@ -58,7 +58,7 @@ forelesninger.
    ```
 
    Registrer modulen i `src/subjects/modules.ts`. `rootClass` gir rotelementet en klasse som fagets stiler kan bruke.
-4. Kjør `npm run lint`, `npx tsc -b`, `npm test` og `npm run build`.
+4. Kjør `npm run lint`, `npx tsc -b`, `npm test` og `npm run build`. For nye sider og endret utseende: se [Visuell kontroll](../standarder/forelesningsdefinisjon.md#visuell-kontroll).
 
 Et lite eksempel, med én forelesning og ett tema, står i [forelesningsdefinisjon](../standarder/forelesningsdefinisjon.md).
 

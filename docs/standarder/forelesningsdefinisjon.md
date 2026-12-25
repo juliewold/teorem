@@ -29,7 +29,7 @@ En liten forelesning kan være én `content.tsx`-fil med alt innholdet. Store fo
 2. Skriv `index.ts` med `defineLecture({ key, heading, title, status: "ready", topics, loadContent })`.
 3. Skriv `content.tsx` med `content: LectureContent`.
 4. Legg definisjonen til i `LECTURES` i `lectures/lectureList.ts` for faget.
-5. Kjør `npm test`.
+5. Kjør `npm test`. Hvis forelesningen endrer utseende, gjør visuell kontroll etter [Visuell kontroll](#visuell-kontroll).
 
 Pensum og innholdsfortegnelse oppdateres automatisk. Fagets forside og forelesningssiden trenger ingen endring.
 
@@ -69,3 +69,15 @@ Deretter legges `LECTURE_F1` til i `lectures/lectureList.ts`, og fagets `subject
 
 Fagbiblioteket er valgfritt. Bruk det bare når en algoritme eller et begrep trengs av flere forelesninger, oversikter eller
 flashcards. Innhold som bare brukes i én forelesning skrives direkte i forelesningsmappen.
+
+## Visuell kontroll
+
+Identisk HTML betyr ikke identisk utseende. Stiler ligger i CSS-filer, og HTML-sammenligning ser dem ikke. Dette ble
+erfaringen da ITGK mistet stilarket for kodeblokker, tabeller og oppgavekort i produksjon (PR #420).
+
+- En ombygging som skal bevare design, kontrolleres visuelt i både lys og mørk modus, ikke bare med HTML-sammenligning.
+  Sjekk minst én side med kodeblokker, tabell, illustrasjon og interaktive oppgaver per forelesning.
+- Et fag med egne stilark legger dem i `styles` i `subject.ts`. Stilarket må være med når forelesningene lastes.
+- Nettlesertester skal ikke importere stilark for hånd hvis produksjonskoden selv skal laste dem. Testen må bruke samme
+  inngang som produksjon, ellers skjuler den feil som produksjon har.
+- Testoppsettet skal etterligne produksjon så nøyaktig som mulig: samme stilark, samme rute og samme tema.
