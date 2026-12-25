@@ -46,45 +46,6 @@ export const KT: Record<string, string[][]> = {
   "MULTIPOP (aggregert analyse)": [
     ["Ett kall", "$\\Theta(1+\\min(k,s))$", "Løkka stopper etter $k$ uttak eller når den er tom."],
     ["Amortisert per stakkoperasjon", "$O(1)$", "Fra tom stakk kan hver Push belastes for høyst én senere fjerning. Dette gjelder en sekvens av Push, Pop og Multipop."]],
-  "Disjunkte mengder: Make-Set, Find-Set og Union": [
-    ["Make-Set", "$\\Theta(1)$", "setter opp én ny mengde"],
-    ["Link", "$\\Theta(1)$", "Sammenligner rangene til to røtter og endrer én peker og eventuelt ett rangfelt."],
-    ["Amortisert", "$O(\\alpha(n))$", "Find-Set følger foreldre. Union gjør to Find-Set og én Link. Med begge heuristikkene koster en sekvens på $m$ operasjoner $O(m\\alpha(n))$"]],
-  "Connected-Components og Same-Component": [
-    ["Alle tilfeller", "$O((V + E)\\,\\alpha(V))$", "Med union etter rang og stikomprimering: $V$ Make-Set, to Find-Set per kant og høyst én Union per kant (CLRS 21.2). Siden Make-Set tar konstant tid, holder også $O(V + E\\,\\alpha(V))$."],
-    ["Same-Component, amortisert", "$O(\\alpha(V))$", "To Find-Set og én sammenligning. Amortisert grense med union etter rang og stikomprimering."]],
-  "Grafrepresentasjoner": [
-    ["Alle kanter, nabolister", "$\\Theta(V+E)$", "Les alle nabolistene. En rettet kant har én listeoppføring, og en urettet kant har to."],
-    ["Alle kanter, nabomatrise", "$\\Theta(V^2)$", "Skann alle cellene i matrisen."],
-    ["Ett kantoppslag, nabolister", "$O(V)$", "Søk etter $v$ i nabolista til $u$, som i verste fall har rundt $V$ oppføringer i en enkel graf."],
-    ["Ett kantoppslag, nabomatrise", "$\\Theta(1)$", "Les cellen $A[u,v]$ direkte."]],
-  "BFS (bredde-først-søk)": [
-    ["Nabolister, beste", "$\\Theta(V)$", "$s$ når ingen andre noder, så initialiseringen av de $V$ nodene dominerer (lysark, forelesning 8)."],
-    ["Nabolister, verste", "$\\Theta(V+E)$", "Initialiser alle $V$ noder, og skann bare listene til nådde noder. Når alle nås, leses $E$ oppføringer i rettet graf eller $2E$ i urettet graf."],
-    ["Nabomatrise, verste", "$\\Theta(V^2)$", "Hver nådd node krever en hel rad med $V$ oppslag. I verste fall nås alle."]],
-  "Print-Path (BFS)": [
-    ["Med ferdig BFS-tre", "$\\Theta(k)$ for en sti med $k$ noder, $\\Theta(1)$ uten sti", "Ett kall per node på stien. En unåbar node har ingen forgjenger."],
-  ],
-  "DFS og DFS-Visit (dybde-først-søk)": [
-    ["DFS, nabolister", "$\\Theta(V+E)$", "Ytre løkke sikrer at alle noder besøkes, og DFS-Visit kalles én gang per node. Til sammen blir det én skanning av alle nabolister, med én oppføring per rettet kant og to per urettet kant."],
-    ["DFS, nabomatrise", "$\\Theta(V^2)$", "Hver av de $V$ nodene krever $V$ cellesjekker i sin rad."],
-  ],
-  "Topological-Sort": [
-    ["Med nabolister", "$\\Theta(V+E)$", "DFS pluss $V$ innsettinger fremst i en lenket liste, hver i konstant tid."],
-  ],
-  "Strongly-Connected-Components": [
-    ["Med nabolister", "$\\Theta(V+E)$", "To DFS-pass og én transponering. Legg hver ferdig node fremst ved første pass, så rotordenen fås uten separat sortering."],
-  ],
-  "Generell graftraversering (prioritetskø)": [
-    ["Beste", "$\\Omega(V)$", "Nedre grense fra lysarket (forelesning 8): søket starter ett sted og kan stoppe uten å nå andre noder. Resten avhenger av køen."],
-    ["Verste", "$\\Omega(V+E)$", "Nedre grense fra lysarket: alle noder og kanter undersøkes. Med nabolister gir FIFO- og LIFO-kø $\\Theta(V+E)$, mens en dyrere kø gir mer."]],
-  "Generic-MST": [
-    ["Ingen egen kjøretid", "Se Kruskal og Prim", "generisk metode: kjøretiden avhenger av hvordan de trygge kantene finnes"]],
-  "MST-Kruskal": [
-    ["Sammenhengende, enkel graf", "$O(E \\lg V)$", "Sortering i $O(E\\lg E)$, deretter $O((V+E)\\alpha(V))$ for skogen. Sammenheng gir $V\\le E+1$. For en enkel graf gir $E=O(V^2)$ også grensen $O(E\\lg V)$."]],
-  "MST-Prim": [
-    ["Binær haug", "$O(E \\lg V)$", "Nabolister, konstant tid for medlemskap i $Q$ og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$."],
-    ["Fibonacci-haug", "$O(E + V \\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."]],
   "Stavkapping, rekursiv (CUT-ROD)": [
     ["Alle tilfeller", "$\\Theta(2^n)$", "Antall kall er $C(0)=1$ og $C(n)=1+\\sum_{j=0}^{n-1}C(j)=2C(n-1)$. Hver løkkerunde gir én kant i kalltreet, så totalt arbeid er proporsjonalt med antall kall."]],
   "Stavkapping med memoisering (CUT-ROD′)": [
@@ -167,16 +128,6 @@ export const VARIABLER: Record<string, string> = {
   "Hashtabell med kjeding: CHAINED-HASH-INSERT": "$n$ = antall nøkler, $m$ = antall bøtter, $\\alpha = n/m$ er lastfaktoren",
   "Tabelldobling: TABLE-INSERT": "$n$ = antall innsettinger",
   "MULTIPOP (aggregert analyse)": "$k$ = maksimalt antall uttak, $s$ = antall elementer på stakken før kallet.",
-  "Disjunkte mengder: Make-Set, Find-Set og Union": "$n$ = antall elementer. $\\alpha$ vokser så sakte at den er under 5 for alle praktiske $n$",
-  "Connected-Components og Same-Component": "$V$ = antall noder, $E$ = antall kanter",
-  "Generell graftraversering (prioritetskø)": "$V$ = antall noder, $E$ = antall kanter",
-  "BFS (bredde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
-  "Print-Path (BFS)": "$k$ = antall noder på stien",
-  "DFS og DFS-Visit (dybde-først-søk)": "$V$ = antall noder, $E$ = antall kanter",
-  "Topological-Sort": "$V$ = antall noder, $E$ = antall kanter",
-  "Strongly-Connected-Components": "$V$ = antall noder, $E$ = antall kanter",
-  "MST-Kruskal": "$E$ = antall kanter, $V$ = antall noder",
-  "MST-Prim": "$V$ = antall noder, $E$ = antall kanter",
   "Stavkapping, rekursiv (CUT-ROD)": "$n$ = lengden på stangen",
   "Stavkapping med memoisering (CUT-ROD′)": "$n$ = lengden på stangen",
   "Stavkapping (Rod-Cutting)": "$n$ = lengden på stangen",

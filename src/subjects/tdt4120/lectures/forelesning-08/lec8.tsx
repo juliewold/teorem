@@ -5,11 +5,18 @@ import { LessonCalculation } from "../../../../components/lesson/LessonCalculati
 import { LessonDefinitions, LessonTheorem } from "../../../../components/lesson/LessonDefinition/LessonDefinition";
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
+import { BfsSimulation } from "../../bibliotek/algoritmer/bfs/Simulering";
+import { BfsPrintPathSimulation } from "../../bibliotek/algoritmer/bfs-print-path/Simulering";
+import { DfsSimulation } from "../../bibliotek/algoritmer/dfs/Simulering";
+import { PriorityTraversalSimulation } from "../../bibliotek/algoritmer/priority-traversal/Simulering";
+import { SccSimulation } from "../../bibliotek/algoritmer/strongly-connected-components/Simulering";
+import { TopologicalSortSimulation } from "../../bibliotek/algoritmer/topological-sort/Simulering";
+import { GraphRepresentations } from "../../bibliotek/algoritmer/graph-representations/Figur";
+import { pageText as rt } from "../../bibliotek/graftraversering/tekst";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { TopicGoal } from "../shared/TopicIntro";
-import { rt8 as rt } from "./lec8-farger";
-import { AvstandMotTid, GrafNabo, Kanttyper, RettetUrettet, SterkKomponent, TreKoer } from "./lec8-figurer";
-import { SimBFS, SimDFS, SimH9, SimPrintPath, SimSCC, SimSCCFeil, SimTopo } from "./lec8-slide-sim";
+import { AvstandMotTid, Kanttyper, RettetUrettet, SterkKomponent, TreKoer } from "./lec8-figurer";
+import { SimSCCFeil } from "./lec8-scc-feil";
 
 function Representations() {
   return (
@@ -19,7 +26,7 @@ function Representations() {
       <p><b>Sti:</b> kanter etter hverandre.</p>
       <p><b>Sykel:</b> en lukket sti med minst én kant, der start- og sluttnoden er den eneste gjentatte noden. I en urettet graf må kantene være ulike.</p>
       <h3>Samme graf, to representasjoner</h3>
-      <GrafNabo />
+      <GraphRepresentations />
       <p>Nabolister lagrer bare kantene. Nabomatrisen har en celle for hvert par av noder, også der det ikke finnes kant.</p>
       <LessonTable label="Nabolister og nabomatrise" rowNames columns={["", "Nabolister", "Nabomatrise"]} rows={[
         ["Minnebruk", "$\\Theta(V + E)$", "$\\Theta(V^2)$"],
@@ -47,7 +54,7 @@ function GeneralTraversal() {
       </ul>
       <h3>Vilkårlig prioritetskø (H9)</h3>
       <p>Her tas noden med lavest tall ut først. Appendiks F beskriver varianten uten pseudokode. Simuleringen bruker tallene som prioritet.</p>
-      <SimH9 />
+      <PriorityTraversalSimulation />
       <p>{rt("I appendiks F setter MST-Prim og Dijkstra alle noder i $Q$ først og velger neste node etter nøkkel. Dette tas opp i forelesning 9 og 10.")}</p>
       <LectureFold title="Fordypning: Hvorfor finner vi alle nåbare noder?">
         <p>Hvis en sti fra start ender i en uoppdaget node, må den ha en første kant fra en oppdaget node til en uoppdaget node. Når alle oppdagede noder er behandlet, må den kanten være undersøkt, og målnoden oppdaget.</p>
@@ -65,11 +72,11 @@ function BreadthFirstSearch() {
     <div>
       <TopicGoal goal={rt("kjøre BFS for hånd, og bruke $d$ og $\\pi$ til å finne korteste vei i antall kanter.")} why="BFS er den enkleste måten å finne korteste vei i en graf uten vekter." />
       <p>{rt("BFS finner antall kanter i korteste sti fra $s$ til hver nåbar node, og lagrer én forgjenger per node.")}</p>
-      <SimBFS />
+      <BfsSimulation />
       <p><b>Korteste vei:</b> {rt("[[d:$d$]] er antall kanter fra $A$. Følg [[pi:$\\pi$]] bakover: $\\pi[D] = C$ og $\\pi[C] = A$, så stien er $A \\to C \\to D$. En unåbar node beholder $\\infty$ og har ingen forgjenger.")}</p>
       <h3>Skriv ut stien (PRINT-PATH)</h3>
       <p>{rt("Kallene går bakover $D, C, A$. $A$ skrives ut i basistilfellet, og $C$ og $D$ skrives ut på vei tilbake.")}</p>
-      <SimPrintPath />
+      <BfsPrintPathSimulation />
       <CommonMistake>Å bruke BFS når kantene har ulike vekter. BFS minimerer antall kanter. Med like vekter gir det også korteste vei i vekt, men med ulike vekter må vi bruke Dijkstra (forelesning 10).</CommonMistake>
       <LectureFold title={rt("Fordypning: Hvorfor er $d$ lik korteste avstand?")}>
         <ol className="plain">
@@ -106,7 +113,7 @@ function DepthFirstSearch() {
     <div>
       <TopicGoal goal={rt("utføre DFS for hånd: sette $d$- og $f$-tider og bygge DFS-skogen.")} why="DFS ligger bak kantklassifisering, topologisk sortering og sterke komponenter." />
       <p>Full DFS prøver alle noder som røtter og gir en skog med forgjengere, oppdagelsestider og sluttider.</p>
-      <SimDFS />
+      <DfsSimulation />
       <h3>Avstand mot tidspunkt</h3>
       <p>{rt("I BFS er [[d:$d$]] antall kanter fra $A$. I DFS er [[d:$d$]] og [[f:$f$]] klokkeslett. $A$ får $d = 1$ og $f = 10$.")}</p>
       <AvstandMotTid />
@@ -174,7 +181,7 @@ function TopologicalSorting() {
         { term: "Topologisk sortering", text: "En rekkefølge av nodene i en DAG der alle piler peker framover." },
       ]} />
       <p>{rt("I eksemplet betyr pilen skjorte $\\to$ slips at skjorten må tas på før slipset. Flere rekkefølger kan være gyldige.")}</p>
-      <SimTopo />
+      <TopologicalSortSimulation />
       <p><b>Hvordan listen bygges:</b> {rt("Hver gang en node blir ferdig ([[f:$f$]]), settes den først i listen. Den som ble ferdig sist, står først.")}</p>
       <p><b>Hvorfor virker det?</b> {rt("En pil $u \\to v$ gir $v.f < u.f$, fordi $v$ må bli ferdig før $u$. En grå $v$ ville gitt en bakoverkant, altså en sykel.")}</p>
       <p><b>Kjøretid:</b> {rt("$\\Theta(V + E)$ med nabolister, siden hver innsetting først i den lenkede listen tar konstant tid.")}</p>
@@ -191,7 +198,7 @@ function StrongComponents() {
       <p><b>Intuisjon:</b> {rt("$a$, $b$ og $c$ kan nå hverandre i ring, så de er én sterk komponent. Fra $c$ kan vi gå til $d$, men det er ingen vei tilbake. Derfor er $d$ en egen komponent.")}</p>
       <SterkKomponent />
       <p><b>Snudd graf:</b> {rt("$G^T$ har de samme nodene som $G$, men alle kantene er snudd. Komponentene er de samme i $G$ og $G^T$.")}</p>
-      <SimSCC />
+      <SccSimulation />
       <h3>Hvorfor trengs første DFS?</h3>
       <p>{rt("Start den andre DFS-en på node $8$ i stedet for på den med størst [[f:$f$]], og se hva som skjer.")}</p>
       <SimSCCFeil />

@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
 import { ALG_BANK, pseudoOf, simOf } from "../lectures/algoritmebank/algoritmebanken";
 import { ALGORITHMS } from "../bibliotek/algoritmer/register";
+import { DisjointSetsSimulation } from "../bibliotek/algoritmer/disjoint-sets/Simulering";
 import { HeapsortSimulation } from "../bibliotek/algoritmer/heapsort/Simulering";
 import { MaxHeapifySimulation } from "../bibliotek/algoritmer/max-heapify/Simulering";
 import { FirstChildNextSibling } from "../bibliotek/algoritmer/rooted-trees/Figur";
@@ -23,7 +24,6 @@ import { SELECT_CODE } from "../bibliotek/algoritmer/select/pseudokode";
 import { RANDOMIZED_PARTITION_CODE } from "../bibliotek/sortering/partition";
 import { REC_ACT_CODE } from "../lectures/forelesning-07/lec7";
 import { SimRodMemo, SimRodRecursion } from "../lectures/forelesning-06/lec6-rod";
-import { SimDisjoint } from "../lectures/forelesning-09/lec9-sim";
 import { N13VerifySim, N13_VERIFY_LONG } from "../lectures/forelesning-13/lec13";
 import { SimulationPresentation } from "../../../components/lesson/StepPlayer/simulationPresentation";
 
@@ -287,7 +287,7 @@ for (const [slugs, name] of [
   ["make-set", "Make-Set"], ["link", "Link"], ["find-set-amortized find-set-worst", "Find-Set"],
   ["union-amortized", "Union"], ["same-component", "Same-Component"],
 ]) {
-  setAlgorithm(slugs, unionFind, { procedure: name, example: name === "Same-Component" || slugs.includes("worst") ? undefined : SimDisjoint });
+  setAlgorithm(slugs, unionFind, { procedure: name, example: name === "Same-Component" || slugs.includes("worst") ? undefined : DisjointSetsSimulation });
 }
 setAlgorithm("connected-components", "Connected-Components og Same-Component", { showSimulation: true });
 setAlgorithm("kruskal", "MST-Kruskal", { showSimulation: true });

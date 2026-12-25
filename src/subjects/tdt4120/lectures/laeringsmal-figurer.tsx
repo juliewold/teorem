@@ -25,8 +25,16 @@ import { SimLCSLength } from "./forelesning-06/lec6-lcs";
 import { SimRodBottomUp, SimRodMemo, SimRodPrint } from "./forelesning-06/lec6-rod";
 import { SimKnapsackFill } from "./forelesning-06/lec6-ryggsekk";
 import { SimActivitySelector, SimHuffman } from "./forelesning-07/lec7-slide-sim";
-import { SimBFS, SimDFS, SimH9, SimSCC, SimTopo } from "./forelesning-08/lec8-slide-sim";
-import { SimDisjoint, SimGeneric, SimKruskal, SimPrim, SpenntreFig } from "./forelesning-09/lec9-sim";
+import { BfsSimulation } from "../bibliotek/algoritmer/bfs/Simulering";
+import { DfsSimulation } from "../bibliotek/algoritmer/dfs/Simulering";
+import { DisjointSetsSimulation } from "../bibliotek/algoritmer/disjoint-sets/Simulering";
+import { GenericMstSimulation } from "../bibliotek/algoritmer/generic-mst/Simulering";
+import { KruskalSimulation } from "../bibliotek/algoritmer/kruskal/Simulering";
+import { PrimSimulation } from "../bibliotek/algoritmer/prim/Simulering";
+import { PriorityTraversalSimulation } from "../bibliotek/algoritmer/priority-traversal/Simulering";
+import { SccSimulation } from "../bibliotek/algoritmer/strongly-connected-components/Simulering";
+import { TopologicalSortSimulation } from "../bibliotek/algoritmer/topological-sort/Simulering";
+import { SpanningTreeExamples } from "../bibliotek/spenntraer/Begrepsfigurer";
 import { FastestWayFigure, MinimumFigure, NegativeCyclesFigure, ShortestPathTreeFigure } from "../bibliotek/korteste-vei/Begrepsfigurer";
 import { BellmanFordSimulation } from "../bibliotek/algoritmer/bellman-ford/Simulering";
 import { DagSimulation } from "../bibliotek/algoritmer/dag-shortest-paths/Simulering";
@@ -75,16 +83,16 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "F9": SimKnapsackFill,
   "G3": SimActivitySelector,
   "G4": SimHuffman,
-  "H2": SimBFS,
-  "H3": SimDFS,
-  "H5": SimTopo,
-  "H6": SimSCC,
-  "H9": SimH9,
-  "I1": SimDisjoint,
-  "I2": SpenntreFig,
-  "I3": SimGeneric,
-  "I5": SimKruskal,
-  "I6": SimPrim,
+  "H2": BfsSimulation,
+  "H3": DfsSimulation,
+  "H5": TopologicalSortSimulation,
+  "H6": SccSimulation,
+  "H9": PriorityTraversalSimulation,
+  "I1": DisjointSetsSimulation,
+  "I2": SpanningTreeExamples,
+  "I3": GenericMstSimulation,
+  "I5": KruskalSimulation,
+  "I6": PrimSimulation,
   "J1": FastestWayFigure,
   "J3": NegativeCyclesFigure,
   "J5": ShortestPathTreeFigure,

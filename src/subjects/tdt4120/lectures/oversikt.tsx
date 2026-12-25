@@ -13,7 +13,7 @@ import { DirectFig } from "./forelesning-02a/lec2a-sim";
 import { StableSortFigure } from "../bibliotek/sortering/StabilFigur";
 import { DelinstansFig } from "./forelesning-06/lec6-figurer";
 import { CoinFig } from "./forelesning-07/lec7-figurer";
-import { SpenntreFig } from "./forelesning-09/lec9-sim";
+import { SpanningTreeExamples } from "../bibliotek/spenntraer/Begrepsfigurer";
 import { FastestWayFigure } from "../bibliotek/korteste-vei/Begrepsfigurer";
 import { WeightMatrixFigure } from "../bibliotek/korteste-vei-alle-par/Begrepsfigurer";
 import { N13KlasseFig } from "./forelesning-13/lec13-figurer";
@@ -125,7 +125,7 @@ const OVERVIEW_FIGURE = {
   "4": StableSortFigure,
   "6": DelinstansFig,
   "7": CoinFig,
-  "9": SpenntreFig,
+  "9": SpanningTreeExamples,
   "10": FastestWayFigure,
   "11": WeightMatrixFigure,
   "13": N13KlasseFig,
@@ -218,4 +218,3 @@ export function OverviewPage({ lecKey, base, error }) {
     </div>
   );
 }
-

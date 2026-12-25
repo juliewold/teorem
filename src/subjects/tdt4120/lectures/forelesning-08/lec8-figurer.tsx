@@ -1,35 +1,14 @@
 // Forelesning 8: de faste figurene. Grafene tegnes med samme komponent som i simuleringene, så noder, kanter og farger er like.
 import type { ReactNode } from "react";
-import { chip8, lt8, NodeVerdier, rt8, TabellBoks, txt8, type Role8 } from "./lec8-farger";
-import { EX_ADJ, EX_EDGES, EX_POS, EX_V, Graph, type EdgeKind, type NodeState } from "./lec8-slide-sim";
+import { EXAMPLE_GRAPH } from "../../bibliotek/graftraversering/eksempelgraf";
+import { chip, textColour, type EdgeKind, type GraphRole } from "../../bibliotek/graftraversering/farger";
+import type { NodeState } from "../../bibliotek/graftraversering/graf";
+import { Graph } from "../../bibliotek/graftraversering/GrafFigur";
+import { NodeValues } from "../../bibliotek/graftraversering/Paneler";
+import { pageText, stepText } from "../../bibliotek/graftraversering/tekst";
 import "./lec8.css";
 
 const plain = (list: readonly (readonly [string, string])[]) => list.map(([u, v]) => ({ u, v }));
-
-// Den samme grafen lagret på to måter. Kanten A → C er markert alle tre stedene.
-export function GrafNabo() {
-  const hi = (a: string, b: string) => a === "A" && b === "C";
-  const nodes = EX_V.map(id => ({ id, x: EX_POS[id][0], y: EX_POS[id][1], tag: id === "A" ? "start" : undefined }));
-  const edges = EX_EDGES.map(([u, v]) => ({ u, v, kind: hi(u, v) ? "cur" as const : undefined }));
-  return (
-    <div className="lec8-graph-lists">
-      <Graph nodes={nodes} edges={edges} W={490} H={300} directed />
-      <div>
-        <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Nabolister</div>
-        {EX_V.map(a => (
-          <div key={a} style={{ display: "flex", gap: 6, alignItems: "center", marginBottom: 4 }}>
-            <span style={{ width: 30, height: 30, borderRadius: 999, background: "var(--line)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 600 }}>{a}</span>
-            {EX_ADJ[a].length ? EX_ADJ[a].map(b => (
-              <span key={b} style={{ width: 30, height: 30, borderRadius: 8, border: "2px solid var(--fg)", display: "inline-flex", alignItems: "center", justifyContent: "center", fontWeight: 600, background: hi(a, b) ? "#fef3c7" : "var(--surface)", color: hi(a, b) ? "#422006" : "var(--fg)" }}>{b}</span>
-            )) : <span style={{ color: "var(--muted)" }}>–</span>}
-          </div>
-        ))}
-        <div style={{ fontSize: 14, fontWeight: 600, margin: "10px 0 4px" }}>Nabomatrise</div>
-        <TabellBoks ids={EX_V} rows={EX_V.map(a => ({ label: a, get: b => (EX_EDGES.some(([x, y]) => x === a && y === b) ? 1 : 0) }))} />
-      </div>
-    </div>
-  );
-}
 
 // Rettet og urettet: samme fire noder. Pilen viser hvilken vei kanten kan brukes.
 export function RettetUrettet() {
@@ -57,9 +36,9 @@ function KantEksempel({ kind, vState, navn, children }: { kind: Exclude<EdgeKind
   ];
   return (
     <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 10px", background: "var(--surface)" }}>
-      <div style={{ fontWeight: 600, fontSize: 15, color: `color-mix(in srgb, ${txt8(kind)} 70%, var(--fg))` }}>{navn}</div>
+      <div style={{ fontWeight: 600, fontSize: 15, color: `color-mix(in srgb, ${textColour(kind)} 70%, var(--fg))` }}>{navn}</div>
       <Graph nodes={nodes} edges={[{ u: "u", v: "v", kind }]} W={200} H={100} directed radius={18} />
-      <div style={{ fontSize: 14, marginTop: 4 }}>{rt8(children)}</div>
+      <div style={{ fontSize: 14, marginTop: 4 }}>{pageText(children)}</div>
     </div>
   );
 }
@@ -87,18 +66,18 @@ export function SterkKomponent() {
 // ---------- Tre køer med de samme elementene: FIFO, LIFO og prioritetskø ----------
 // Elementene A, B, C settes inn i samme rekkefølge. Den som tas ut først, er bestemt av datastrukturen.
 const KO_PRI: Record<string, number> = { A: 3, B: 1, C: 2 };
-function KoBoks({ children, role, hl }: { children: ReactNode; role: Role8; hl?: boolean }) {
-  const ch = chip8(role);
+function KoBoks({ children, role, hl }: { children: ReactNode; role: GraphRole; hl?: boolean }) {
+  const ch = chip(role);
   return (
-    <span data-chip={role} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: 40, height: 40, borderRadius: 8, border: "2px solid " + (hl ? ch.border : txt8(role)), background: hl ? ch.background : "var(--surface)", fontWeight: 600, fontSize: 18, color: hl ? ch.color : txt8(role) }}>{children}</span>
+    <span data-chip={role} style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", minWidth: 40, height: 40, borderRadius: 8, border: "2px solid " + (hl ? ch.border : textColour(role)), background: hl ? ch.background : "var(--surface)", fontWeight: 600, fontSize: 18, color: hl ? ch.color : textColour(role) }}>{children}</span>
   );
 }
-function KoRad({ tittel, ut, forklaring, role }: { tittel: string; ut: string[]; forklaring: string; role: Role8 }) {
+function KoRad({ tittel, ut, forklaring, role }: { tittel: string; ut: string[]; forklaring: string; role: GraphRole }) {
   return (
     <div className="lec8-queue-row">
       <div>
-        <div style={{ fontWeight: 600, fontSize: 15, color: txt8(role) }}>{tittel}</div>
-        <div style={{ fontSize: 13, color: "var(--muted)" }}>{lt8(forklaring, true)}</div>
+        <div style={{ fontWeight: 600, fontSize: 15, color: textColour(role) }}>{tittel}</div>
+        <div style={{ fontSize: 13, color: "var(--muted)" }}>{stepText(forklaring, true)}</div>
       </div>
       <div style={{ display: "flex", gap: 4, alignItems: "center" }}>
         <span style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600, marginRight: 2 }}>inn</span>
@@ -126,7 +105,7 @@ export function AvstandMotTid() {
   const bfs: Record<string, string | number> = { A: 0, B: 1, C: 1, D: 2, E: 1, F: "∞" };
   const start: Record<string, number> = { A: 1, B: 2, C: 3, D: 4, E: 8, F: 11 };
   const slutt: Record<string, number> = { A: 10, B: 7, C: 6, D: 5, E: 9, F: 12 };
-  return <NodeVerdier ids={EX_V} columns={[
+  return <NodeValues ids={EXAMPLE_GRAPH.nodes} columns={[
     { label: "BFS d", role: "d", get: x => bfs[x] },
     { label: "DFS d", role: "d", get: x => start[x] },
     { label: "DFS f", role: "f", get: x => slutt[x] },

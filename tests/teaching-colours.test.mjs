@@ -6,7 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 
-let server, tex, mathText, lec3, lec9, allPairs, maximumFlow, clock, roles, player;
+let server, tex, mathText, lec3, spanningTrees, allPairs, maximumFlow, clock, roles, player;
 before(async () => {
   server = await createServer({
     configFile: false, appType: "custom", logLevel: "error",
@@ -14,11 +14,11 @@ before(async () => {
     optimizeDeps: { noDiscovery: true },
   });
   const load = path => server.ssrLoadModule(`/src/${path}`);
-  [tex, mathText, lec3, lec9, allPairs, maximumFlow, clock, roles, player] = await Promise.all([
+  [tex, mathText, lec3, spanningTrees, allPairs, maximumFlow, clock, roles, player] = await Promise.all([
     "components/lesson/TeX.tsx",
     "components/common/MathText/texToHtml.ts",
     "subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk-farger.tsx",
-    "subjects/tdt4120/lectures/forelesning-09/lec9-farger.tsx",
+    "subjects/tdt4120/bibliotek/spenntraer/tekst.tsx",
     "subjects/tdt4120/bibliotek/korteste-vei-alle-par/farger.ts",
     "subjects/tdt4120/bibliotek/maksimal-flyt/farger.ts",
     "subjects/tdt4160/lectures/shared/klokkesyklus.tsx",
@@ -69,7 +69,7 @@ test("the symbols in the master theorem and in lectures 11 and 12 follow the the
 
 test("lecture 9 uses theme colours on the page and turns them off in the yellow box", async () => {
   const css = await readFile(new URL("../src/components/lecture/forelesninger.css", import.meta.url), "utf8");
-  const page = renderToStaticMarkup(createElement("p", null, lec9.lt9("Grafen: 5 noder. key og rank")));
+  const page = renderToStaticMarkup(createElement("p", null, spanningTrees.stepText("Grafen: 5 noder. key og rank")));
   assert.ok(page.includes("var(--theme-text, #1c1917)"), "neutral numbers follow the theme");
   const light = [...css.matchAll(/\.fl-root \.lys-flate \{([^}]*)\}/g)].map(match => match[1]).join("");
   for (const [, name] of page.matchAll(/var\((--theme-[\w-]+), #/g)) assert.ok(light.includes(`${name}: initial;`), name);

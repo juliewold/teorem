@@ -12,7 +12,7 @@ Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbibl
 En forelesning beholder figurer og simuleringer som bare den bruker. Figurer til eksamensoppgaver blir hos oppgavene.
 Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hit.
 `tests/subject-library.test.mjs` sjekker retningen. I TDT4120 flyttes algoritmene til biblioteket
-én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 3, 4, 5, 10, 11 og 12 er flyttet.
+én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 3, 4, 5, 8, 9, 10, 11 og 12 er flyttet.
 
 ## En algoritme i biblioteket
 
@@ -25,8 +25,8 @@ påkrevd. Lag de andre når algoritmen trenger dem. Initialize-Single-Source har
 | `pseudokode.ts` | Linjene, likt lysarkene. |
 | `kjoring.ts` | Kjører algoritmen på vilkårlig input (en tabell eller en graf) og gir én tilstand per steg. Bare fakta, ingen tekst eller farger. |
 | `forklaring.ts` | Forklaringen til et steg, og hvilken linje en test hopper til. |
-| `steg.ts` | Kjøringen og forklaringen i samme fil, når teksten følger kjøringen steg for steg. Sorteringene, haugene og søketrærne bruker denne i stedet for de to over. |
-| `Figur.tsx` | Tegner ett steg. Select og rotfestede trær har bare en stillestående figur. |
+| `steg.ts` | Kjøringen og forklaringen i samme fil, når teksten følger kjøringen steg for steg. Sorteringene, haugene, søketrærne, traverseringene og spenntrærne bruker denne i stedet for de to over. |
+| `Figur.tsx` | Tegner ett steg. Select, rotfestede trær og grafrepresentasjoner har bare en stillestående figur. |
 | `Kodevindu.tsx` | Pseudokoden i det felles kodevinduet, når den også vises utenfor simuleringen. |
 | `eksempler.ts` | Navngitte eksempler, når inputen er mer enn en enkel tabell. Dijkstra har én graf der algoritmen virker, og ett moteksempel. |
 | `Simulering.tsx` | Setter delene inn i `StepPlayer`. En prop velger input (`values` eller `example`). |
@@ -55,6 +55,12 @@ Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Famil
 - `bibliotek/trestrukturer/`: hauger og søketrær, med felles farger, noder og avspiller. `haug.ts` er haugen, og `maxHeapify.ts` er MAX-HEAPIFY,
   som Max-Heapify, Build-Max-Heap, Heapsort og Max-Heap-Extract-Max kjører. `soketre.ts` er søketreet: veien ned fra roten, som både
   Tree-Search og Tree-Insert følger, og plassene i figuren. `gjennomgang.ts` er treet til Inorder-Tree-Walk, Tree-Minimum og Tree-Successor.
+- `bibliotek/graftraversering/`: `traversering.ts` er løkken til BFS og den generelle traverseringen, som bare skiller seg i hvem som tas ut
+  av køen. `dfs.ts` er DFS, og `dfssteg.ts` skriver forklaringene til DFS, Topological-Sort og Strongly-Connected-Components.
+  Fargene, tekstene, panelene, grafen, eksempelgrafen og avspilleren ligger også her. Print-Path fra BFS er den samme kjøringen som PRINT-PATH.
+- `bibliotek/spenntraer/`: spenntrær og disjunkte mengder. `disjunkteMengder.ts` har Make-Set, Find-Set og Link, som Connected-Components og
+  Kruskal kjører. `SkogFigur.tsx` tegner skogen, og `eksempelgraf.ts` er den vektede grafen til Generic-MST, Kruskal og Prim.
+  Forelesning 10 sammenligner korteste vei og spenntre på den samme grafen.
 
 Figurer til begrepene i familien, som både forelesningen og pensumoppsummeringen viser, står i `Begrepsfigurer.tsx`.
 

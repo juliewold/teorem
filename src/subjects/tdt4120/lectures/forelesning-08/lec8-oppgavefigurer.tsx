@@ -1,6 +1,6 @@
 // Oppgavefigurer for øvingskort og eksamenskort i forelesning 8. Figurene er gjenskapt fra de originale oppgavene
 // (INGInious-arkivet og eksamensoppgavene), med de samme nodene og kantene. Retningen på kantene er den samme som i originalen.
-import { Graph } from "./lec8-slide-sim";
+import { Graph } from "../../bibliotek/graftraversering/GrafFigur";
 
 const Noder = (list: [id: string, x: number, y: number][]) => list.map(([id, x, y]) => ({ id, x, y }));
 const Kanter = (list: [u: string, v: string][]) => list.map(([u, v]) => ({ u, v }));

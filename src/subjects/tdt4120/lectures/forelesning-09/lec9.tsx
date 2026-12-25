@@ -7,10 +7,15 @@ import { LessonDefinitions, LessonTheorem } from "../../../../components/lesson/
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { rt } from "../../../../components/lesson/teachingText";
+import { ConnectedComponentsSimulation } from "../../bibliotek/algoritmer/connected-components/Simulering";
+import { DisjointSetsSimulation } from "../../bibliotek/algoritmer/disjoint-sets/Simulering";
+import { GenericMstSimulation } from "../../bibliotek/algoritmer/generic-mst/Simulering";
+import { KruskalSimulation } from "../../bibliotek/algoritmer/kruskal/Simulering";
+import { PrimSimulation } from "../../bibliotek/algoritmer/prim/Simulering";
+import { SpanningTreeExamples } from "../../bibliotek/spenntraer/Begrepsfigurer";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { Problem, TopicGoal } from "../shared/TopicIntro";
-import { SimConnComp } from "./lec9-conncomp-sim";
-import { BytteFig, DSKomprimering, KortVsMinFig, SammenlignFig, SimDisjoint, SimGeneric, SimKruskal, SimPrim, SpenntreFig } from "./lec9-sim";
+import { BytteFig, DSKomprimering, KortVsMinFig, SammenlignFig } from "./lec9-figurer";
 
 function SpanningTrees() {
   return (
@@ -23,7 +28,7 @@ function SpanningTrees() {
         { term: "Spenntre", text: "En sammenhengende spennskog. Et spenntre over $|V|$ noder har $|V| - 1$ kanter." },
         { term: "Minimalt spenntre", text: "Et spenntre $T$ med lavest mulig vekt $w(T) = \\sum_{(u, v) \\in T} w(u, v)$, altså summen av vektene på kantene i treet." },
       ]} />
-      <SpenntreFig />
+      <SpanningTreeExamples />
       <p>Når alle vektene er ulike, finnes det nøyaktig ett minimalt spenntre. Er noen vekter like, kan det finnes flere.</p>
       <h3>Minimalt spenntre er ikke korteste vei</h3>
       <KortVsMinFig />
@@ -51,7 +56,7 @@ function SafeEdges() {
       <LessonTheorem name="Trygge kanter" text="Når [[vA:$A$]] er del av et minimalt spenntre, og snittet respekterer [[vA:$A$]], er en lett kant over snittet trygg." />
       <h3>Generic-MST</h3>
       <p>{rt("Generic-MST er ikke en konkret algoritme. Den finner en trygg kant og legger den til, helt til [[vA:$A$]] er et spenntre.")}</p>
-      <SimGeneric />
+      <GenericMstSimulation />
       <CommonMistake>{rt("Å kalle en lett kant trygg uten å sjekke snittet. Den er garantert trygg bare når snittet respekterer [[vA:$A$]], altså når det ikke krysser noen kant du allerede har valgt.")}</CommonMistake>
       <h3>Hvorfor er den lette kanten trygg? Bytteargumentet</h3>
       <p>{rt("Anta at [[vA:$A$]] er en del av et minimalt spenntre $T$, og at $e = (u, v)$ er en lett kant over snittet.")}</p>
@@ -78,7 +83,7 @@ function DisjointSets() {
         ["Link($x, y$)", "kobler to ulike røtter etter rang", "$\\Theta(1)$"],
         ["Union($x, y$)", "Link av røttene til $x$ og $y$", "$O(\\alpha(n))$ amortisert"],
       ]} />
-      <SimDisjoint />
+      <DisjointSetsSimulation />
       <h3>Rang: hvilket tre som havner under hvilket</h3>
       <p>Rang er en øvre grense for høyden til noden. Union henger treet med lavest rang under roten til treet med høyest rang. Er rangene like, øker rangen til den nye roten med 1. Intuisjonen er at det lave treet ikke kan gjøre det høye treet høyere.</p>
       <CommonMistake>Å lese rangen som høyden. Find-Set endrer pekerne, men ikke rangene, så rangen kan være større enn høyden.</CommonMistake>
@@ -87,7 +92,7 @@ function DisjointSets() {
       <DSKomprimering />
       <h3>Connected-Components: finn komponentene</h3>
       <p>Connected-Components gjør hver node til en egen mengde, og slår sammen mengdene for hver kant som binder sammen to ulike mengder. Når den er ferdig, er hver mengde en komponent. Same-Component sjekker om to noder er i samme mengde.</p>
-      <SimConnComp />
+      <ConnectedComponentsSimulation />
       <p>Underveis svarer Same-Component bare for kantene som er behandlet. Etter siste kant svarer den for hele grafen.</p>
       <LectureFold title="Fordypning: Kjøretid for skogen">
         <p>{rt("Med union etter rang og stikomprimering er $m$ operasjoner på $n$ elementer $O(m\\,\\alpha(n))$, og kostnaden per operasjon er amortisert $O(\\alpha(n))$. Connected-Components bruker $O(V + E\\,\\alpha(V))$. Når grafen er fast og vi bare vil finne komponentene, kan DFS gjøre det i $\\Theta(V + E)$. Skogen er nyttig når nye kanter legges til over tid.")}</p>
@@ -105,7 +110,7 @@ function Kruskal() {
       <Problem problem="Finne et minimalt spenntre ved å ta den letteste kanten som ikke lager en sykel, til vi har et tre." input="Den sammenhengende, urettede grafen A–E med vekter. Kantene sorteres først." result="Kantene i [[vA:$A$]], som er et minimalt spenntre med vekt 16." />
       <p><b>Idé:</b> Gå gjennom kantene fra den letteste. Ta kanten hvis den binder sammen to ulike trær. Hopp over den hvis den lager en sykel.</p>
       <p><b>Sammenhengen med skogen:</b> Hver sjekk er to Find-Set, og hver valgt kant er en Union. Skogen under grafen viser hvilke noder som er i samme tre.</p>
-      <SimKruskal />
+      <KruskalSimulation />
       <h3>Hvorfor er kanten trygg?</h3>
       <p>{rt("La $S$ være treet som $u$ ligger i. Snittet $(S, V - S)$ respekterer [[vA:$A$]], fordi ingen valgt kant går ut av treet. Hadde det funnes en lettere kant over snittet, ville den blitt behandlet før. Da lå endene i ulike trær, så den ville blitt valgt, og endene ville vært i samme tre nå. Derfor er $(u, v)$ en lett kant over snittet, og den er trygg.")}</p>
       <h3>Kjøretid</h3>
@@ -133,7 +138,7 @@ function Prim() {
       <TopicGoal goal="utføre MST-Prim: $\mathit{key}$, $\pi$, køen $Q$ og Extract-Min. Forklare kjøretiden $O(E \lg V)$ med binærhaug og $O(E + V \lg V)$ med Fibonacci-haug, og hvorfor $V$ innsettinger og Build-Min-Heap gir samme totale kjøretid (I6, Z3, Z6)." why="Køen finner den letteste kanten ut fra det voksende treet." />
       <Problem problem="Finne et minimalt spenntre ved å la ett tre vokse fra startnoden $r$." input="Den sammenhengende, urettede grafen med vekter og startnoden $r = A$." result="Kantene $(v, v.\pi)$ for alle noder utenom roten utgjør treet. Rotens forgjenger er NIL. I eksemplet er vekten 16." />
       <p><b>Idé:</b> {rt("Ett tre vokser fra startnoden. Hver gang tar vi ut noden i køen med lavest [[vkey:$\\mathit{key}$]], og legger til den letteste kanten fra treet til den noden.")}</p>
-      <SimPrim />
+      <PrimSimulation />
       <h3>Tre tall som ikke må forveksles</h3>
       <ul className="plain">
         <li>{rt("[[vm:$w(u, v)$]] er vekten på én kant.")}</li>
