@@ -1,4 +1,4 @@
-import { chipStep, indexOf, valueOf, type ChipStep, type ChipVariable, type NewStep } from "../../sortering/steg";
+import { chipStep, indexOf, valueOf, type ChipStep, type ChipVariable, type NewStep } from "../../visninger/brikkesteg";
 
 /** The array from the slides. */
 export const COUNTING_SORT_EXAMPLE = { values: [2, 0, 2, 3, 0, 1], k: 3 };

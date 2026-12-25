@@ -1,13 +1,13 @@
 import type { NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 
-/** The third one is the role that gives the colour. */
-export type ChipVariable = readonly [name: string, value: string | number, role: string];
+/** The role gives the colour, and is the name when it is left out. isIndex tells a position from a value when the name does not. */
+export type ChipVariable = readonly [name: string, value: string | number, role?: string, isIndex?: boolean];
 /**
- * One step in Randomized-Select, Counting-Sort, Radix-Sort and Bucket-Sort. The heading and the text can hold {{K:value}},
- * a value in the colour of role K, and {{pK:value}}, an index in the same colour. `figure` is what the figure shows.
+ * One step in a simulation where the figure, the variables and the text share the same chips. The heading and the text can hold {{K:value}},
+ * a value in the colour of role K, {{pK:value}}, an index in the same colour, and [[K:text]], a variable name. `figure` is what the figure shows.
  */
 export type ChipStep<F> = {
-  line: string | null;
+  line: string | readonly string[] | null;
   next: NextLine[];
   heading: string;
   text: string;

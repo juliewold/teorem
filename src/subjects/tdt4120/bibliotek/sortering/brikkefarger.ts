@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { mixWhite } from "../visninger/farger";
+import { chipLook, NEUTRAL_CHIP } from "../visninger/farger";
 
 /** The colours on the page in Randomized-Select, Counting-Sort, Radix-Sort and Bucket-Sort. They follow the theme. */
 export const VARIABLE_COLOUR: Record<string, string> = {
@@ -22,17 +22,14 @@ export const CODE_COLOURS = {
 };
 
 /** The roles of the chips. g is in its final place, and b is neutral. The chips are light in both themes, with dark text. */
-export const CHIP_COLOUR: Record<string, `#${string}`> = {
+export const CHIP_COLOUR: Record<string, string> = {
   p: "#92400e", q: "#0e7490", r: "#166534", i: "#1d4ed8", j: "#a83a0a", k: "#86198f",
   x: "#be185d", n: "#be185d", key: "#6d28d9", g: "#166534", A: "#0f766e", B: "#4338ca", C: "#3f6212",
   d: "#a04a07", L: "#0e7490", R: "#be123c", b: "#1c1917"
 };
-/** The colours of a chip. The background is opaque, so that it does not get dark in the dark theme. */
-export function chip(key: string) {
-  const c = CHIP_COLOUR[key] || CHIP_COLOUR.b;
-  if (!CHIP_COLOUR[key] || key === "b") return { color: CHIP_COLOUR.b, border: "#78716c", background: "#ffffff" };
-  return { color: c, border: c, background: mixWhite(c, 0.14) };
-}
+export const chip = (role: string) => (CHIP_COLOUR[role] && role !== "b" ? chipLook(CHIP_COLOUR[role]) : NEUTRAL_CHIP);
+/** An empty or discarded place. */
+export const EMPTY_CHIP = { color: "#94a3b8", border: "#94a3b8", background: "transparent" };
 
 /** The explanation is yellow in both themes. The variables have the colours of the chips there. */
 export const ON_YELLOW = {

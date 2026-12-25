@@ -1,4 +1,4 @@
-import { chipStep, indexOf, valueOf, type ChipStep } from "../../sortering/steg";
+import { chipStep, indexOf, valueOf, type ChipStep } from "../../visninger/brikkesteg";
 
 /** 457 and 451 have the same first two digits, so only a stable sort gets them in the right order. */
 export const RADIX_SORT_EXAMPLE = [457, 329, 451, 839];

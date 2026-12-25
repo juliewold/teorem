@@ -62,7 +62,7 @@ const BRO9: Record<string, string | undefined> = {
 };
 const tekst9 = (key: string) => (BRO9[key] ? `var(--theme-v-${BRO9[key]}, ${VCOL9[key]})` : `var(--theme-text, ${CHIP9.t})`);
 
-// Lys tint av en rollefarge: 14 % hvit, som i forelesning 5 (CHIP5). Brikken er lys i begge moduser.
+// Lys tint av en rollefarge: 14 % hvit, som i hauger og søketrær. Brikken er lys i begge moduser.
 export function tint9(hex: string) {
   const n = parseInt(hex.slice(1), 16);
   const m = (c: number) => Math.round(c + (255 - c) * 0.86);

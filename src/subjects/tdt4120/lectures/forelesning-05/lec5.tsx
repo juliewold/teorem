@@ -10,10 +10,19 @@ import { colorPseudo } from "../../../../components/lesson/pseudocode";
 import { rt } from "../../../../components/lesson/teachingText";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { Problem, TopicGoal } from "../shared/TopicIntro";
-import { SimInorder, SimTreeSucc } from "./lec5-gjennomgang-sim";
+import { BuildMaxHeapSimulation } from "../../bibliotek/algoritmer/build-max-heap/Simulering";
+import { PriorityQueueSimulation } from "../../bibliotek/algoritmer/heap-priority-queue/Simulering";
+import { HeapsortSimulation } from "../../bibliotek/algoritmer/heapsort/Simulering";
+import { InorderSimulation } from "../../bibliotek/algoritmer/inorder-tree-walk/Simulering";
+import { MaxHeapifySimulation } from "../../bibliotek/algoritmer/max-heapify/Simulering";
+import { FirstChildNextSibling } from "../../bibliotek/algoritmer/rooted-trees/Figur";
+import { TreeInsertSimulation } from "../../bibliotek/algoritmer/tree-insert/Simulering";
+import { TreeNeighboursSimulation } from "../../bibliotek/algoritmer/tree-neighbours/Simulering";
+import { TreeSearchSimulation } from "../../bibliotek/algoritmer/tree-search/Simulering";
+import { TreeConcepts } from "../../bibliotek/trestrukturer/Begrepsfigurer";
+import { HeightSimulation } from "../../bibliotek/trestrukturer/HoydeSimulering";
 import { HeapPar } from "./lec5-heapvisuelt";
-import { SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimHeight, SimMaxHeapify, SimPriorityQueue } from "./lec5-simuleringer";
-import { BinaryCompare, BstProperty, FirstChildNextSibling, PointerRepresentation, TreeConcepts } from "./lec5-trebegreper";
+import { BinaryCompare, BstProperty, PointerRepresentation } from "./lec5-trebegreper";
 
 function Trees() {
   return (
@@ -51,23 +60,23 @@ function SearchTrees() {
         ["$k > x$.key", "gå til høyre barn"],
         ["$x = $ NIL", "finnes ikke. Returner NIL"],
       ]} />
-      <SimBSTSearch />
+      <TreeSearchSimulation />
       <p><b>Hvorfor er det riktig?</b> {rt("Er $k < x$.key, kan $k$ ikke ligge i høyre deltre, fordi alt der er minst $x$.key. Er $k > x$.key, kan den ikke ligge i venstre deltre. Finnes $k$, ligger den derfor alltid i det deltreet søket går til. Når søket når NIL, er det ingen plass igjen der $k$ kan ligge.")}</p>
 
       <h3>Innsetting</h3>
       <p>{rt("Tree-Insert går nedover på samme måte som et søk, til den finner en ledig plass. Den nye noden $z$ blir et løv der. Her setter vi inn $\\langle 5, 3, 8, 1, 4\\rangle$ i den rekkefølgen.")}</p>
-      <SimBSTInsert />
+      <TreeInsertSimulation />
 
       <h3>Inorder-Tree-Walk</h3>
       <p>Skriv ut venstre deltre, så noden selv, og til slutt høyre deltre. Da kommer nøklene ut i sortert rekkefølge.</p>
-      <SimInorder />
+      <InorderSimulation />
 
       <h3>Minimum, maksimum og etterfølger</h3>
       <LessonDefinitions definitions={[
         { term: "Tree-Minimum", text: "Gå til venstre så lenge det finnes et venstre barn. Tree-Maximum går til høyre." },
         { term: "Tree-Successor", text: "Har $x$ et høyre deltre, er svaret minimum der. Ellers går vi opp til vi kommer fra et venstre barn. Tree-Predecessor er speilbildet." },
       ]} />
-      <SimTreeSucc />
+      <TreeNeighboursSimulation />
 
       <h3>Sletting</h3>
       <p>{rt("Pensum krever ikke grundig forståelse av Tree-Delete og Transplant. Det holder å kjenne de tre tilfellene, etter hvor mange barn noden $z$ har.")}</p>
@@ -80,7 +89,7 @@ function SearchTrees() {
 
       <h3>Høyden avgjør kjøretiden</h3>
       <p>De samme nøklene kan gi et høyt eller et lavt tre. Det kommer an på rekkefølgen de settes inn i.</p>
-      <SimHeight />
+      <HeightSimulation />
       <LessonDefinitions definitions={[
         { term: "Forventet høyde", text: "Setter vi inn nøklene i tilfeldig rekkefølge, er forventet høyde $\\Theta(\\lg n)$. Søk tar da forventet $O(\\lg n)$ (E5)." },
         { term: "Garantert høyde", text: "Det finnes søketrær der høyden alltid er $\\Theta(\\lg n)$, for eksempel AVL-trær og rød-svarte trær. Du trenger bare å kjenne resultatet (E6)." },
@@ -141,7 +150,7 @@ function Heaps() {
       <p>{rt("Alle tre tar $\\Theta(1)$.")}</p>
       <h3>Max-Heapify: reparer én forelder</h3>
       <p>{rt("Delene under plass $i$ må allerede være heaper. Er $A[i]$ mindre enn et av barna, bytter vi med det største barnet, og fortsetter nedover til den står riktig.")}</p>
-      <SimMaxHeapify />
+      <MaxHeapifySimulation />
       <h3>Hvorfor er det riktig?</h3>
       <p>{rt("Er $A[i]$ størst av $i$, $l$ og $r$, er hele delen under $i$ en heap, og vi er ferdige. Ellers bytter vi $A[i]$ med det største barnet $m$. Nå har plass $i$ den største av de tre verdiene, så bare delen under $m$ kan være feil. Kallet på $m$ retter den på samme måte. Rekursjonen stopper senest i et løv.")}</p>
       <h3>Kjøretid</h3>
@@ -166,7 +175,7 @@ function BuildAndPriorityQueue() {
       <h3>Build-Max-Heap</h3>
       <Problem problem="Gjøre en vilkårlig tabell om til en heap." input="En tabell $A$ med $n$ tall." result="$A$ er en maks-heap med de samme tallene." />
       <p>Løvene er allerede heaper. Vi kaller derfor Max-Heapify bare på foreldrene, fra den siste til roten.</p>
-      <SimBuildHeap />
+      <BuildMaxHeapSimulation />
       <p><b>Løkkeinvarianten:</b> {rt("Før hver runde er plassene $i + 1, \\ldots, n$ røtter i maks-heaper. Ved start gjelder det fordi de alle er løv. Barna til $i$ har høyere nummer enn $i$, så Max-Heapify gjør $i$ til rot i en maks-heap, og invarianten holder i neste runde. Når løkken er ferdig, er også plass 1 rot i en maks-heap.")}</p>
       <LectureFold title={rt("Slik finner du at Build-Max-Heap er $\\Theta(n)$")}>
         <p>{rt("En node har høyde $h$ hvis den lengste veien ned til et løv har $h$ kanter. De fleste nodene står lavt, og der er arbeidet lite.")}</p>
@@ -188,7 +197,7 @@ function BuildAndPriorityQueue() {
       <h3>Prioritetskø</h3>
       <LessonDefinitions definitions={[{ term: "Prioritetskø", text: "En mengde elementer med nøkler, der vi kan sette inn et element, og hente ut det med størst nøkkel. En maks-heap kan brukes som prioritetskø." }]} />
       <p>{rt("Insert legger det nye elementet nederst og lar det stige opp. Extract-Max henter ut roten, flytter det siste elementet til toppen og reparerer nedover. Her er $A = \\langle 9, 4, 7, 2, 1\\rangle$. Vi setter inn 8, og henter så ut det største.")}</p>
-      <SimPriorityQueue />
+      <PriorityQueueSimulation />
       <p><b>Hvorfor er Increase-Key riktig?</b> {rt("Heapen er gyldig hele veien, bortsett fra at $A[i]$ kan være større enn forelderen. Bytter vi med en mindre forelder, er $A[i]$ større enn begge barna sine, for forelderen var minst like stor som dem. Løkken stopper når forelderen er stor nok, eller i roten, og da er hele heapen gyldig.")}</p>
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretidene til heap-operasjonene" rowNames columns={["Operasjon", "Kjøretid", "Hvorfor"]} rows={[
@@ -212,7 +221,7 @@ function Heapsort() {
       <Problem problem="Sortere en tabell på stedet." input="En tabell $A$ med $n$ tall." result="$A$ sortert stigende." />
       <h3>Ideen</h3>
       <p>Gjør tabellen om til en maks-heap. Bytt det største tallet, som står først, med det siste i heapen. Gjør heapen én plass mindre, reparer den fra roten, og gjenta.</p>
-      <SimHeapsort />
+      <HeapsortSimulation />
       <h3>Hvorfor er det riktig?</h3>
       <p><b>Løkkeinvarianten:</b> {rt("Før hver runde er $A[1..i]$ en maks-heap med de $i$ minste tallene, og $A[i+1..n]$ er de $n - i$ største, sortert. Byttet setter det største i heapen på plass $i$, så invarianten gjelder for $i - 1$. Når heapen har ett tall, er hele tabellen sortert.")}</p>
       <h3>Kjøretid</h3>

@@ -19,32 +19,6 @@ const RANG: Record<string, number> = { "Beste": 1, "Alle tilfeller": 2, "Forvent
 const FARGE: Record<string, string> = { "Beste": "green", "Alle tilfeller": "blue", "Forventet": "teal", "Gjennomsnittlig": "purple", "Amortisert": "orange", "Verste": "red" };
 
 export const KT: Record<string, string[][]> = {
-  "Heapsort": [
-    ["Beste (ulike nøkler)", "$\\Theta(n \\lg n)$", "CLRS (oppgave 6.4-5): med ulike nøkler er også beste tilfelle $\\Omega(n\\lg n)$. Utvinningsfasen gir fortsatt $n-1$ reparasjoner som hver kan gå flere nivåer ned. Bygging tar $\\Theta(n)$."],
-    ["Beste (alle nøkler like)", "$\\Theta(n)$", "Beste tilfelle på lysarket (forelesning 5) er $\\Theta(n)$, og det forutsetter like nøkler. Bygging gjør ingen bytter, og hver Max-Heapify stopper med én sammenligning, siden $A[l] > A[i]$ er falsk."],
-    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Øvre grense fra verste tilfelle, og nedre grense $\\Omega(n\\lg n)$ fra sammenligningsargumentet, også i snitt."],
-    ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$, og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver."],
-  ],
-  "Rotfestede trær": [
-    ["Forelder / første barn / neste søsken", "$\\Theta(1)$", "Les ett felt i noden når representasjonen har den aktuelle pekeren."],
-    ["Besøk alle barna", "$\\Theta(d+1)$", "Følg neste søsken for hvert av de $d$ barna, og stopp ved NIL."],
-  ],
-  "Tree-Search (iterativ og rekursiv)": [
-    ["Beste", "$\\Theta(1)$", "Nøkkelen står i roten."],
-    ["Verste", "$O(h)$", "Én sti på høyst $h+1$ noder. Dette kan bli $\\Theta(n)$ i et skjevt tre. Ved uniformt tilfeldig innsettingsrekkefølge av ulike nøkler er forventet høyde $\\Theta(\\lg n)$, som gir en forventet øvre grense for søk."],
-  ],
-  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": [
-    ["Verste", "$O(h)$", "Følger én sti ned eller opp. I et skjevt tre kan en slik sti inneholde alle $n$ noder."],
-  ],
-  "INORDER-TREE-WALK": [
-    ["Alle tilfeller", "$\\Theta(n)$", "hver node besøkes én gang, og hvert tomt barn gir ett NIL-kall"]],
-  "Tree-Insert": [
-    ["Verste", "$O(h)$", "Søker etter NIL langs én sti, og oppdaterer et fast antall pekere. Sortert innsetting av ulike nøkler kan gi $\\Theta(n)$ for neste innsetting."],
-  ],
-  "Tree-Delete og Transplant": [
-    ["Tree-Delete", "$O(h)$", "Kan måtte finne etterfølgeren langs en sti."],
-    ["Transplant", "$\\Theta(1)$", "Kobler om et fast antall pekere."],
-  ],
   "Stakk: PUSH og POP": [
     ["Alle tilfeller", "$\\Theta(1)$", "ingen løkke, fast antall steg"]],
   "Kø: ENQUEUE og DEQUEUE": [
@@ -72,17 +46,6 @@ export const KT: Record<string, string[][]> = {
   "MULTIPOP (aggregert analyse)": [
     ["Ett kall", "$\\Theta(1+\\min(k,s))$", "Løkka stopper etter $k$ uttak eller når den er tom."],
     ["Amortisert per stakkoperasjon", "$O(1)$", "Fra tom stakk kan hver Push belastes for høyst én senere fjerning. Dette gjelder en sekvens av Push, Pop og Multipop."]],
-  "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": [
-    ["Max-Heap-Maximum", "$\\Theta(1)$", "Leser roten."],
-    ["Insert / Increase-Key", "$O(\\lg n)$", "Med ledig kapasitet for Insert og kjent indeks for Increase-Key. Nøkkelen stiger ett nivå per bytte, så i verste tilfelle går den helt til roten."],
-    ["Extract-Max", "$O(\\lg n)$", "Én reparasjon fra roten med Max-Heapify. Min-variantene har de samme grensene."]],
-  "MAX-HEAPIFY": [
-    ["Beste", "$\\Theta(1)$", "Ordenen holder allerede ved $i$."],
-    ["Verste", "$\\Theta(\\lg n)$", "Fra roten kan nøkkelen synke til et blad. Konstant arbeid per nivå, og haugens høyde er $\\lfloor \\lg n\\rfloor$. For et vilkårlig kall skriver boka og lysarkene $O(\\lg n)$."],
-  ],
-  "BUILD-MAX-HEAP": [
-    ["Alle tilfeller", "$\\Theta(n)$", "Det er høyst $\\lceil n/2^{h+1}\\rceil$ noder med høyde $h$. Arbeidet per indre node er $O(h)$, og $\\sum_{h\\ge 1} h/2^h=2$. Avrundingen legger til høyst $O((\\lg n)^2)$. Løkka kaller Heapify på $\\lfloor n/2\\rfloor$ noder, som også gir $\\Omega(n)$."],
-  ],
   "Disjunkte mengder: Make-Set, Find-Set og Union": [
     ["Make-Set", "$\\Theta(1)$", "setter opp én ny mengde"],
     ["Link", "$\\Theta(1)$", "Sammenligner rangene til to røtter og endrer én peker og eventuelt ett rangfelt."],
@@ -201,19 +164,9 @@ export const KT: Record<string, string[][]> = {
 
 // Variabler i kjøretidsuttrykkene. Vises under tabellen på detaljsiden.
 export const VARIABLER: Record<string, string> = {
-  "Heapsort": "$n$ = antall elementer",
-  "Rotfestede trær": "$d$ = antall barn til noden",
-  "Tree-Search (iterativ og rekursiv)": "$h$ = høyden målt i kanter, $n$ = antall noder",
-  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": "$h$ = høyden målt i kanter, $n$ = antall noder",
-  "INORDER-TREE-WALK": "$n$ = antall noder",
-  "Tree-Insert": "$h$ = høyden målt i kanter, $n$ = antall noder",
-  "Tree-Delete og Transplant": "$h$ = høyden målt i kanter",
   "Hashtabell med kjeding: CHAINED-HASH-INSERT": "$n$ = antall nøkler, $m$ = antall bøtter, $\\alpha = n/m$ er lastfaktoren",
   "Tabelldobling: TABLE-INSERT": "$n$ = antall innsettinger",
   "MULTIPOP (aggregert analyse)": "$k$ = maksimalt antall uttak, $s$ = antall elementer på stakken før kallet.",
-  "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": "$n$ = antall elementer i heapen",
-  "MAX-HEAPIFY": "$n$ = antall elementer i heapen",
-  "BUILD-MAX-HEAP": "$n$ = antall elementer",
   "Disjunkte mengder: Make-Set, Find-Set og Union": "$n$ = antall elementer. $\\alpha$ vokser så sakte at den er under 5 for alle praktiske $n$",
   "Connected-Components og Same-Component": "$V$ = antall noder, $E$ = antall kanter",
   "Generell graftraversering (prioritetskø)": "$V$ = antall noder, $E$ = antall kanter",

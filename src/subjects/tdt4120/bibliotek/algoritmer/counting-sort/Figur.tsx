@@ -1,5 +1,5 @@
-import { VARIABLE_COLOUR } from "../../sortering/brikkefarger";
-import { IndexChip, Label, ValueChip } from "../../sortering/Brikker";
+import { chip, EMPTY_CHIP, VARIABLE_COLOUR } from "../../sortering/brikkefarger";
+import { IndexChip, Label, ValueChip } from "../../visninger/Brikker";
 import type { CountingSortView } from "./steg";
 
 const A_COL = VARIABLE_COLOUR.A, B_COL = VARIABLE_COLOUR.B, C_COL = VARIABLE_COLOUR.C;
@@ -20,30 +20,30 @@ export function CountingSortFigure({ view: f }: { view: CountingSortView }) {
       {A.map((_, k) => {
         const jj = k + 1;
         const act = jj === j;
-        return <IndexChip key={"pa" + k} x={xA(jj) + 11} y={0} w={34} h={26} role={act ? "j" : "b"} text={jj} fs={14} />;
+        return <IndexChip key={"pa" + k} x={xA(jj) + 11} y={0} w={34} h={26} look={chip(act ? "j" : "b")} text={jj} fs={14} />;
       })}
       {A.map((v, k) => {
         const jj = k + 1;
         const act = jj === j;
-        return <ValueChip key={"a" + k} x={xA(jj)} y={34} w={56} h={56} role={act ? "j" : "A"} text={v + mark[k]} />;
+        return <ValueChip key={"a" + k} x={xA(jj)} y={34} w={56} h={56} look={chip(act ? "j" : "A")} text={v + mark[k]} />;
       })}
       {/* C */}
-      {C.map((v, cc) => <ValueChip key={"c" + cc} x={xC(cc)} y={134} w={56} h={56} role="C" text={v} />)}
+      {C.map((v, cc) => <ValueChip key={"c" + cc} x={xC(cc)} y={134} w={56} h={56} look={chip("C")} text={v} />)}
       {C.map((_, cc) => (
-        <IndexChip key={"pc" + cc} x={xC(cc) + 11} y={196} w={34} h={26} role={cc === c ? "C" : "b"} text={cc} fs={14} />
+        <IndexChip key={"pc" + cc} x={xC(cc) + 11} y={196} w={34} h={26} look={chip(cc === c ? "C" : "b")} text={cc} fs={14} />
       ))}
       {/* B: empty places are dashed. The values get green when the algorithm is done */}
       {B.map((item, k) => {
         const p1 = k + 1;
         const act = p1 === pos;
-        const look = item === null ? { bg: "transparent", bd: "#94a3b8", col: "#94a3b8" } : { role: f.done ? "g" : act ? "j" : "B" };
+        const look = item === null ? EMPTY_CHIP : chip(f.done ? "g" : act ? "j" : "B");
         return (
-          <ValueChip key={"b" + k} x={xB(p1)} y={252} w={56} h={56} {...look} dashed={item === null}
+          <ValueChip key={"b" + k} x={xB(p1)} y={252} w={56} h={56} look={look} dashed={item === null}
             text={item === null ? "" : item.v + item.mark} />
         );
       })}
       {B.map((_, k) => (
-        <IndexChip key={"pb" + k} x={xB(k + 1) + 11} y={316} w={34} h={26} role={k + 1 === pos ? "B" : "b"} text={k + 1} fs={14} />
+        <IndexChip key={"pb" + k} x={xB(k + 1) + 11} y={316} w={34} h={26} look={chip(k + 1 === pos ? "B" : "b")} text={k + 1} fs={14} />
       ))}
       {/* A[j] points to C[A[j]] */}
       {lookup && (
