@@ -365,7 +365,7 @@ if terning == 6:
 else:
     print("Du fikk", terning)`;
 
-// Oppgaver i samme form som på eksamen, med egne verdier.
+// Oppgavene i tema 3.9, laget for Teorem, med egne verdier.
 export const EKSAMEN = {
   relasjoner: [
     { vis: "a + 2 == b" },
