@@ -12,7 +12,7 @@ export function TemaNostet() {
     <div className="itgk-tema">
       <p>En blokk kan inneholde en ny <code>if</code>. Det indre spørsmålet blir bare stilt hvis det ytre er sant:</p>
       <Veier kode={VEIER.nostet.kode} starter={VEIER.nostet.starter.slice(1)} />
-      <p>Innrykket viser hvor du er. Den innerste blokken har åtte mellomrom, for den ligger inne i to blokker. <code>else</code> på linje 6 hører til <code>if</code>-en med samme innrykk, altså <code>timer &gt; 2</code>.</p>
+      <p>Innrykket viser hvor du er. Den innerste blokken har åtte mellomrom, for den ligger inne i to blokker. <code>else</code> på linje 4 hører til <code>if</code>-en med samme innrykk, altså <code>timer &gt; 2</code>.</p>
       <p>Tabellen viser alle de tre utfallene. Uten medlemskap blir antall timer aldri sjekket:</p>
       <Betingelser {...VEIER.nostet} />
 

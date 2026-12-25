@@ -22,7 +22,7 @@ export function TemaUnntak() {
         <li>Går alt bra, hoppes <code>except</code>-blokken over.</li>
         <li>Går noe galt, hopper Python rett til <code>except</code>. <b>Resten av <code>try</code>-blokken blir aldri kjørt</b>, og Python går ikke tilbake til den.</li>
       </ul>
-      <p>Det siste er det eksamensoppgavene oftest spør om. I sporingen ser du hoppet som en rad med feil, og så raden med <code>except</code>:</p>
+      <p>Det siste er ofte det som er vanskelig å følge. I sporingen ser du hoppet som en rad med feil, og så raden med <code>except</code>:</p>
       <Sporing kode={PROGRAM.sporTry} />
       <p><code>andel</code> får aldri noen verdi, for delingen på linje 3 feilet.</p>
 

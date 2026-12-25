@@ -16,7 +16,7 @@ export const LECTURE_F3 = defineLecture({
     { id: 6, label: "3.6", title: "Hent ett tegn fra en tekst" },
     { id: 7, label: "3.7", title: "Sammenlign tekst" },
     { id: 8, label: "3.8", title: "Fra krav til kode" },
-    { id: 9, label: "3.9", title: "Oppgaver på eksamensnivå" },
+    { id: 9, label: "3.9", title: "Oppgaver med betingelser" },
     { id: 10, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
