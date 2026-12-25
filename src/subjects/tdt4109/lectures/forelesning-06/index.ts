@@ -19,7 +19,7 @@ export const LECTURE_F6 = defineLecture({
     { id: 9, label: "6.9", title: "Tupler" },
     { id: 10, label: "6.10", title: "Lister i lister" },
     { id: 13, label: "6.11", title: "Trekk tilfeldig fra en liste" },
-    { id: 11, label: "6.12", title: "Oppgaver på eksamensnivå" },
+    { id: 11, label: "6.12", title: "Oppgaver med lister" },
     { id: 12, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
