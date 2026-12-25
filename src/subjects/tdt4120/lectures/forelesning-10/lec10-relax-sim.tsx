@@ -98,7 +98,6 @@ export function SimRelax() {
       nodeIds={GRAPH_R.V}
       figure={(st) => relaxFigure(st)}
       extra={(st) => st.cmp ? <Compare {...st.cmp} /> : null}
-      minYellow={120}
     />
   );
 }

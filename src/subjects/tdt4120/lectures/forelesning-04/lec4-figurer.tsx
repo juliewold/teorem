@@ -1,7 +1,8 @@
 // Figurene for forelesning 4. Hver figur har fast størrelse i piksler og skaleres av FitFig (lec4-felles).
 // Tallene og rollene kommer fra steg-filen (lec4-steg.ts), slik at figur, variabelpanel og gul boks viser samme steg.
 import type { ReactNode } from "react";
-import { V4, Sq, Pill, Tag, FitFig, chip } from "./lec4-felles";
+import { V4, Sq, Pill, Tag, chip } from "./lec4-felles";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
 import { LB_NODES, LB_A, type BkView, type CsView, type RsView, type RxView } from "./lec4-steg";
 
 const A_COL = V4.A, B_COL = V4.B, C_COL = V4.C;

@@ -51,8 +51,8 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
   Typene for steg, figurer og kodelinjer ligger i `felles-typer.ts`. Bruk dem i nye simuleringer.
   Alle temaene er flyttet til de felles undervisningskomponentene, og er typesjekket. Figurene og simuleringene i forelesning 3 til 9
   og 11 til 14 er også typesjekket. I de andre har de fortsatt `// @ts-nocheck`.
-- **Avspillere.** Forelesning 1, 2a, 2b, 13 og 14 og Dijkstra bruker `StepPlayer`. De andre har fortsatt egne rammer (`Sim4` til `Sim12`, og
-  tre i forelesning 3). De flyttes gruppe for gruppe, og den gamle rammen slettes i samme PR.
+- **Avspillere.** Forelesning 1, 2a, 2b og 8 til 14 bruker `StepPlayer`. Der er `Sim8` til `Sim13` bare koblingen fra stegene i forelesningen til
+  feltene i avspilleren. Forelesning 4 til 7 har fortsatt egne rammer (`Sim4` til `Sim7`), og forelesning 3 har tre. De flyttes gruppe for gruppe, og den gamle rammen slettes i samme PR.
 - **Store filer.** `shared/felles-simuleringer-clrs.tsx` og flere forelesninger er over 1000 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.

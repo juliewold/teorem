@@ -65,7 +65,7 @@ export function SimFlowBasics() {
     <Sim12
       title="Simulering: flyt og kapasitet i nettverk A"
       steps={steps}
-      figW={PW + 20} figH={PH + 10} maxScale={1.9} minYellow={92}
+      figW={PW + 20} figH={PH + 10} maxScale={1.9}
       figure={(st) => (
         <SingleSvg12 id="fb" pos={POS_A} title={FLOW_TITLE} items={flowItems(NET_A, st.f, new Set(st.hl))} />
       )}
@@ -98,12 +98,12 @@ export function SimResidual() {
     <Sim12
       title="Simulering: flytnett og restnett side om side"
       steps={residualSteps()}
-      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2} minYellow={96}
-      figure={({ net, f, pathArcs = [], delta }, cur) => {
+      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2}
+      figure={({ net, f, pathArcs = [], delta }) => {
         const pos = net === NET_ONE ? POS_ONE : POS_A;
         return (
           <PairSvg12
-            id={"rs" + cur}
+            id="rs"
             left={{ pos, title: FLOW_TITLE, items: flowItems(net, f, new Set(pathArcs.map(a => a.key))) }}
             right={{ pos, title: [{ t: "Restnett: " }, { t: "framover", c: "cf" }, { t: " og " }, { t: "↩ bakover", c: "back" }], items: resItems(residualArcs(net, f), pathArcs, delta) }}
           />
@@ -211,8 +211,8 @@ export function SimFF() {
       steps={steps}
       code={FF_CODE}
       macTitle="Pseudokode, lysark 164–175"
-      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2} minYellow={108}
-      figure={(st, cur) => {
+      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2}
+      figure={(st) => {
         const pathArcs = st.path ?? [];
         const arcsNow = residualArcs(NET_A, st.f);
         const hl = new Set(pathArcs.map(a => a.key));
@@ -228,7 +228,7 @@ export function SimFF() {
         }
         return (
           <PairSvg12
-            id={"ff" + cur}
+            id="ff"
             left={{ pos: POS_A, title: FLOW_TITLE, items: left.items, nodes }}
             right={{ pos: POS_A, title: [{ t: "Restnett: " }, { t: "restkapasitet", c: "cf" }], items: right, nodes }}
           />
@@ -278,8 +278,8 @@ export function SimEdmondsKarp() {
       steps={steps}
       code={FF_METHOD_CODE}
       macTitle="Pseudokode, lysark 159–163"
-      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2} minYellow={108}
-      figure={(st, cur) => {
+      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2}
+      figure={(st) => {
         const pathArcs = st.path ?? [];
         const hl = new Set(pathArcs.map(a => a.key));
         const arcsNow = residualArcs(NET_B, st.f);
@@ -288,7 +288,7 @@ export function SimEdmondsKarp() {
         if (st.cur) nodes[st.cur] = { ...nodes[st.cur], ring: VCOL12.Q };
         return (
           <PairSvg12
-            id={"ek" + cur}
+            id="ek"
             left={{ pos: POS_B, title: FLOW_TITLE, items: flowItems(NET_B, st.f, hl) }}
             right={{ pos: POS_B, title: [{ t: "Restnett og " }, { t: "d", c: "d" }, { t: " (avstand fra s)" }], items: resItems(arcsNow, pathArcs, st.delta), nodes }}
           />
@@ -321,7 +321,7 @@ export function SimMinCut() {
     <Sim12
       title="Simulering: snitt, kapasitet og minimalt snitt på nettverk B"
       steps={steps}
-      figW={PW + 20} figH={PH + 10} maxScale={1.9} minYellow={108}
+      figW={PW + 20} figH={PH + 10} maxScale={1.9}
       figure={(st) => {
         const S = new Set(st.S);
         const cut = st.cut;
@@ -370,15 +370,15 @@ export function SimBipMatch() {
     <Sim12
       title="Simulering: bipartitt matching som maks-flyt"
       steps={steps}
-      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2} minYellow={108}
-      figure={(st, cur) => {
+      figW={2 * PW + 16} figH={PH + 6} maxScale={1.2}
+      figure={(st) => {
         // Venstre: bipartitt graf. Matchede kanter er fiolette, fordi matching er flyt 1 (f). Oransje er bare forøkende sti.
         const mset = new Set(st.match.map(([l, r]) => l + ">" + r));
         const matching = NET_BIP.edges.map(([l, r]): NetItem => ({ from: l, to: r, kind: mset.has(l + ">" + r) ? "match" : "flow" }));
         // Høyre: flytnett etter reduksjonen.
         const onPath = new Set(st.pathArcs.map(a => a.key));
         return (
-          <PairSvg12 id={"bm" + cur}
+          <PairSvg12 id="bm"
             left={{ pos: POS_BIP, title: [{ t: "Bipartitt graf: matching" }], items: matching }}
             right={{ pos: POS_BIPFLOW, title: FLOW_TITLE, items: flowItems(BIP_FLOW, st.f, onPath) }} />
         );

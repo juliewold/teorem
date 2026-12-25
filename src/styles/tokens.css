@@ -178,6 +178,7 @@
   --explanation-surface: #fef3c7;
   --explanation-border: #f59e0b;
   --explanation-text: #1c1917;
+  --explanation-success: #166534;
 }
 @media (max-width: 600px){:root { --text-title: 1.75rem; }
 }

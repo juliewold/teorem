@@ -7,7 +7,7 @@ import { SimulationPresentation } from "../../../../components/lesson/StepPlayer
 import type { CodeLine, NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { FitFig } from "../forelesning-04/lec4-felles";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
 import { VarsPanel7, YellowBox7, VCODE7, WIN7, type Tekst7, type Var7 } from "./lec7-farger";
 import "./lec7.css";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";

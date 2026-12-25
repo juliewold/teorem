@@ -3,7 +3,6 @@
 // variabelpanel, tabeller, kø/stakk og gul boks. Brikkene er ugjennomsiktige og like i lys og mørk modus.
 // Kantene i grafen bruker de samme rollene for kanttyper (tree, back, fwd, cross) og aktiv kant (cur), slik at forklaringen
 // og figuren bruker samme farge.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { rt, mathSplit } from "../../../../components/lesson/teachingText";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import "./lec8.css";
@@ -164,17 +163,6 @@ export function VarsPanel8({ vars }: { vars: readonly Var8[] }) {
           </span>
         );
       })}
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen: banner (overskrift med beregning), what (én kort forklaring).
-// final: siste steg, som starter med «Ferdig!» i grønt.
-export function YellowBox8({ st, minH = 96 }: { st: { banner: string; what: string; final?: boolean }; minH?: number }) {
-  return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.banner && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt8(st.banner)}</div>}
-      {st.what && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt8(st.what)}</div>}
     </div>
   );
 }

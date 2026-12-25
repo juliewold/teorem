@@ -104,8 +104,6 @@ export function SimBellmanFord() {
       code={BF_CODE}
       nodeIds={GRAPH_A.V}
       figure={(st) => <ShortestPathFigure graph={GRAPH_A} {...st.f} finished={st.f.done} />}
-      minYellow={130}
-      lineFor={(st) => st.line}
     />
   );
 }
@@ -121,8 +119,6 @@ export function SimBFNeg() {
       code={BF_CODE}
       nodeIds={GRAPH_NEG.V}
       figure={(st) => <ShortestPathFigure graph={GRAPH_NEG} {...st.f} finished={st.f.done} />}
-      minYellow={130}
-      lineFor={(st) => st.line}
     />
   );
 }
@@ -180,7 +176,6 @@ export function SimDag() {
       nodeIds={GRAPH_DAG.V}
       figure={(st) => <ShortestPathFigure graph={GRAPH_DAG} {...st.f} finished={st.f.done} />}
       extra={(st) => <TopoRow topo={st.topo} u={st.u} done={st.done || []} />}
-      minYellow={110}
     />
   );
 }
@@ -220,7 +215,6 @@ export function SimPathRebuild() {
       nodeIds={graph.V}
       figure={(st) => <ShortestPathFigure graph={graph} d={st.f.d} pi={st.f.pi} finished={graph.V} u={st.vis.v} showPi={false} />}
       extra={(st) => <Chips label="Utskrift" items={st.path || []} color={PATH_COLORS.u} empty="ingen ennå" />}
-      minYellow={110}
     />
   );
 }

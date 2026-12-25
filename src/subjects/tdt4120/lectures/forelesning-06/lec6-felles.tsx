@@ -6,7 +6,7 @@ import { SimulationPresentation } from "../../../../components/lesson/StepPlayer
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { FitFig } from "../forelesning-04/lec4-felles";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
 import { VarsPanel6, YellowBox6, VCODE6, VCOL6, WIN6, type Var6 } from "./lec6-farger";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";

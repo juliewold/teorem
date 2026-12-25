@@ -1,19 +1,14 @@
-// Forelesning 12: felles ramme, nettverkstegning, kodevindu og tallbokser. Samme oppbygging som forelesning 11:
-// figur til venstre, og høyre kolonne med Mac-kodevindu, variabelpanel og gul forklaringsboks. Kontrollknappene
-// står under figuren. Under 1100 px legges kodevinduet og forklaringen ved siden av hverandre under figuren.
+// Forelesning 12: nettverkstegning, kodefarger, tallbokser og stegene i simuleringene. Alle bruker den felles avspilleren.
 //
 // Kanter: hver kant er én sti med fast strekbredde og fast pilhode. Når en kant blir aktiv, endres bare fargen
 // (visuell standard, avsnitt 20). Pilhodene har fast størrelse i brukerenheter, slik at de ikke vokser med strek.
-import { Fragment, useContext, type ReactNode } from "react";
-import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
+import { Fragment, type ReactNode } from "react";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { medNotasjon } from "../../../../components/lesson/notation";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { FitFig } from "../forelesning-04/lec4-felles";
-import { VarsPanel12, YellowBox12, ROLLE12, vt, pageCol, type Rolle12, type Var12 } from "./lec12-farger";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
+import { VarsPanel12, ROLLE12, vt, pageCol, type Rolle12, type Var12 } from "./lec12-farger";
 
 type Point = readonly [x: number, y: number];
 export type Layout = Record<string, Point>;
@@ -248,62 +243,28 @@ export function colorCode12(text: string) {
     : <Fragment key={k}>{medNotasjon(del, ord, farge)}</Fragment>));
 }
 
-// Felles ramme for simuleringene i forelesning 12.
-// steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st, cur) gir SVG.
-// Figuren står til venstre, med kontrollknappene under. Kodevindu, variabelpanel og gul boks står til høyre.
+// Avspilleren skriver «Ferdig!» i grønt, men her er grønn restkapasitet (cf). Derfor har forelesningen sin egen, i tekstfargen.
+const finished = <span style={{ marginRight: 8 }}>✓ Ferdig!</span>;
+
+// steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st) gir SVG.
+// Figurene er brede (ofte to nettverk side om side), så de får hele bredden når det er trangt.
 export type Step12 = { lines?: string[]; phase?: string; roundStart?: boolean; vars: Var12[]; banner: string; what: string };
 type Sim12Props<S extends Step12> = {
-  steps: readonly S[]; code?: readonly CodeLine[]; title: string; macTitle?: string; figure: (step: S, index: number) => ReactNode;
-  figW: number; figH: number; maxScale: number; minYellow: number;
+  steps: readonly S[]; code?: readonly CodeLine[]; title: string; macTitle?: string; figure: (step: S) => ReactNode;
+  figW: number; figH: number; maxScale: number;
 };
-export function Sim12<S extends Step12>({ steps, code, title, macTitle, figure, figW, figH, maxScale, minYellow }: Sim12Props<S>) {
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
-  const roundIdx = steps.map((x, k) => (x.roundStart ? k : -1)).filter(k => k >= 0);
-  const nextRound = roundIdx.find(k => k > cur) ?? null;
-  const prevRound = [...roundIdx].reverse().find(k => k < cur) ?? 0;
-  const controls = (
-    <div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-        <button onClick={S.reset} style={btn}>⏮ Start</button>
-        <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-        <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-        <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
-        <button onClick={S.end} style={btn}>⏭ Siste</button>
-      </div>
-      {roundIdx.length > 0 && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center", marginTop: 5 }}>
-          <button onClick={() => S.go(prevRound)} disabled={cur === 0} style={btn}>⤺ Forrige runde</button>
-          <button onClick={() => nextRound !== null && S.go(nextRound)} disabled={nextRound === null} style={btn}>Neste runde ⤻</button>
-        </div>
-      )}
-    </div>
-  );
-  const mac = showCode && code ? <PseudocodeWindow lines={code} active={st.lines} title={macTitle} colorLine={colorCode12} fontSize="clamp(12px, 2.2vw, 14px)" /> : null;
+export function Sim12<S extends Step12>({ steps, code, title, macTitle, figure, figW, figH, maxScale }: Sim12Props<S>) {
   return (
-    <section data-sim="1" className="sim12-box" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <style>{`.sim12-box{container-type:inline-size}.sim12-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:14px;align-items:start}.sim12-side{display:flex;flex-direction:column;gap:8px;min-width:0}.sim12-ctl,.sim12-code,.sim12-info{min-width:0}@container (max-width:1000px){.sim12-main{grid-template-columns:minmax(0,1fr)}.sim12-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"ctl code" "info code";gap:14px}.sim12-nocode{grid-template-columns:minmax(0,1fr);grid-template-areas:"ctl" "info"}.sim12-ctl{grid-area:ctl}.sim12-info{grid-area:info}.sim12-code{grid-area:code}}@container (max-width:640px){.sim12-side{display:flex;flex-direction:column}}`}</style>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
-        <b style={{ fontSize: 16 }}>{title}</b>
-        <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
-      </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
-      <div className="sim12-main" style={{ marginTop: 6 }}>
-        <div style={{ minWidth: 0 }}>
-          <FitFig w={figW} h={figH} maxScale={maxScale}>{figure(st, cur)}</FitFig>
-        </div>
-        <div className={"sim12-side" + (mac ? "" : " sim12-nocode")}>
-          <div className="sim12-ctl">{controls}</div>
-          {mac && <div className="sim12-code">{mac}</div>}
-          <div className="sim12-info">
-            <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel12 vars={s.vars} />} />
-            {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox12 eq={vt(s.banner)} txt={vt(s.what)} minH={minYellow} final={steps.indexOf(s) === steps.length - 1} />} />}
-          </div>
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      columns="wide"
+      rounds={{ startsAt: step => Boolean(step.roundStart) }}
+      phase={steps.some(step => step.phase) ? step => step.phase : undefined}
+      figure={step => <FitFig w={figW} h={figH} maxScale={maxScale}>{figure(step)}</FitFig>}
+      code={code && (step => <PseudocodeWindow lines={code} active={step.lines} title={macTitle} colorLine={colorCode12} fontSize={14} />)}
+      variables={step => <VarsPanel12 vars={step.vars} />}
+      explanation={step => ({ heading: <>{step === steps.at(-1) && finished}{vt(step.banner)}</>, text: vt(step.what) })}
+    />
   );
 }

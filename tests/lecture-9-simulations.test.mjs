@@ -15,14 +15,10 @@ for (const name of ["lec9-farger", "lec9-felles", "lec9-sim"]) {
 }
 
 const renderOnlyImports = {
-  react: ["useContext", "useId"],
-  "../../../../components/lesson/StepPlayer/simulationPresentation": ["SimulationPresentation"],
   "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow": ["PseudocodeWindow"],
-  "../../../../components/lesson/StepPlayer/useSteps": ["useSteps"],
-  "../forelesning-04/lec4-felles": ["FitFig"],
-  "../../../../components/lesson/StepPlayer/ReservertHoyde": ["ReservertHoyde"],
-  "../shared/felles-gul-boks": ["GUL_BOKS"],
-  "../../../../components/lecture/LectureContent/LectureContent": ["SimPlayLabel"],
+  react: ["useId"],
+  "../../../../components/lesson/StepPlayer/FitFig": ["FitFig"],
+  "../../../../components/lesson/StepPlayer/StepPlayer": ["StepPlayer"],
 };
 const sim = modules.get("./lec9-sim");
 await sim.link(path => modules.get(path) ?? new vm.SyntheticModule(renderOnlyImports[path], () => {}));

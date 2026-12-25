@@ -6,7 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 
-let server, tex, mathText, lec3, lec9, lec11, lec12, clock, roles;
+let server, tex, mathText, lec3, lec9, lec11, lec12, clock, roles, player;
 before(async () => {
   server = await createServer({
     configFile: false, appType: "custom", logLevel: "error",
@@ -14,7 +14,7 @@ before(async () => {
     optimizeDeps: { noDiscovery: true },
   });
   const load = path => server.ssrLoadModule(`/src/${path}`);
-  [tex, mathText, lec3, lec9, lec11, lec12, clock, roles] = await Promise.all([
+  [tex, mathText, lec3, lec9, lec11, lec12, clock, roles, player] = await Promise.all([
     "components/lesson/TeX.tsx",
     "components/common/MathText/texToHtml.ts",
     "subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk-farger.tsx",
@@ -23,6 +23,7 @@ before(async () => {
     "subjects/tdt4120/lectures/forelesning-12/lec12-farger.tsx",
     "subjects/tdt4160/lectures/shared/klokkesyklus.tsx",
     "subjects/tdt4160/lectures/forelesning-03/lec3-farger.ts",
+    "components/lesson/StepPlayer/StepPlayer.tsx",
   ].map(load));
 });
 after(() => server.close());
@@ -75,7 +76,8 @@ test("lecture 9 uses theme colours on the page and turns them off in the yellow 
   const dark = css.match(/:root\[data-theme="dark"\] \.fl-root \{\s*--v-i[^}]*\}/)[0];
   for (const [, name] of dark.matchAll(/(--theme-v-[\w]+):/g)) assert.ok(light.includes(`${name}: initial;`), name);
   for (const [, name] of dark.matchAll(/(--v-[\w]+):/g)) assert.match(light, new RegExp(`${name}: #`), `${name} has its light value in the box`);
-  assert.ok(html(lec9.YellowBox9, { eq: "u", txt: "v" }).includes('class="lys-flate"'));
+  const box = { title: "t", steps: [{}], figure: () => null, explanation: () => ({ heading: "u", text: "v" }) };
+  assert.match(html(player.StepPlayer, box), /class="step-player-explanation lys-flate"/);
 });
 
 test("the pipeline overview sets text colours that the stylesheet cannot override", () => {

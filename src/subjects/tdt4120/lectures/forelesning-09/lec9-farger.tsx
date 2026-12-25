@@ -2,7 +2,6 @@
 // Brikkene er mørk tekst og mørk kant på hvit bakgrunn. De er like i lys og mørk modus (avsnitt 31–32).
 // Kodevinduet bruker lysere varianter (WIN9), fordi det alltid er mørkt. Komponentfarger, kanttilstander og
 // variabelfarger er tre ulike sett, og forklares i legenden under figuren.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import type { CSSProperties, ReactNode } from "react";
 
 // Variabler og roller. Samme rolle har samme farge overalt.
@@ -176,18 +175,6 @@ export function VarsPanel9({ vars }: { vars: readonly Var9[] }) {
           </span>
         );
       })}
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Fargene følger variablene.
-// final: siste steg. Overskriften starter med «Ferdig!» i grønt (avsnitt 31).
-export function YellowBox9({ eq, txt, minH = 96, extra, final = false }: { eq: string; txt: string; minH?: number; extra?: ReactNode; final?: boolean }) {
-  return (
-    <div aria-live="polite" className="lys-flate" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: CHIP9.t }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: CHIP9.ok, fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt9(eq)}</div>}
-      {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt9(txt)}</div>}
-      {extra}
     </div>
   );
 }
