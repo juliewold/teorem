@@ -1,4 +1,4 @@
-import { chipStep, indexOf, valueOf, type ChipStep, type ChipVariable, type NewStep } from "../../sortering/steg";
+import { chipStep, indexOf, valueOf, type ChipStep, type ChipVariable, type NewStep } from "../../visninger/brikkesteg";
 
 /** In the worst case, every number is in the same bucket, in reverse order. */
 export const BUCKET_SORT_EXAMPLES = {

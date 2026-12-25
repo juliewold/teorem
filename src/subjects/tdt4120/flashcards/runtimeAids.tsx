@@ -2,6 +2,10 @@ import type { ComponentType } from "react";
 import type { FlashcardLearningAids } from "../../../components/flashcards/FlashcardLearningAids/FlashcardLearningAids";
 import { ALG_BANK, pseudoOf, simOf } from "../lectures/algoritmebank/algoritmebanken";
 import { ALGORITHMS } from "../bibliotek/algoritmer/register";
+import { HeapsortSimulation } from "../bibliotek/algoritmer/heapsort/Simulering";
+import { MaxHeapifySimulation } from "../bibliotek/algoritmer/max-heapify/Simulering";
+import { FirstChildNextSibling } from "../bibliotek/algoritmer/rooted-trees/Figur";
+import { TreeNeighboursSimulation } from "../bibliotek/algoritmer/tree-neighbours/Simulering";
 import { InsertionSortCode } from "../bibliotek/algoritmer/insertion-sort/Kodevindu";
 import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
 import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
@@ -18,9 +22,6 @@ import { RandomizedSelectSimulation } from "../bibliotek/algoritmer/randomized-s
 import { SELECT_CODE } from "../bibliotek/algoritmer/select/pseudokode";
 import { RANDOMIZED_PARTITION_CODE } from "../bibliotek/sortering/partition";
 import { REC_ACT_CODE } from "../lectures/forelesning-07/lec7";
-import { FirstChildNextSibling } from "../lectures/forelesning-05/lec5-trebegreper";
-import { SimTreeSucc } from "../lectures/forelesning-05/lec5-gjennomgang-sim";
-import { SimHeapsort, SimMaxHeapify } from "../lectures/forelesning-05/lec5-simuleringer";
 import { SimRodMemo, SimRodRecursion } from "../lectures/forelesning-06/lec6-rod";
 import { SimDisjoint } from "../lectures/forelesning-09/lec9-sim";
 import { N13VerifySim, N13_VERIFY_LONG } from "../lectures/forelesning-13/lec13";
@@ -169,10 +170,10 @@ set("select-smallest", {
 });
 
 // 5 · Rotfaste trestrukturer
-setAlgorithm("max-heapify-best", "MAX-HEAPIFY", { example: () => <SimMaxHeapify best /> });
+setAlgorithm("max-heapify-best", "MAX-HEAPIFY", { example: () => <MaxHeapifySimulation example="best" /> });
 setAlgorithm("max-heapify-worst", "MAX-HEAPIFY", { showSimulation: true });
 setAlgorithm("build-max-heap", "BUILD-MAX-HEAP", { showSimulation: true });
-setAlgorithm("heap-sort-best", "Heapsort", { example: () => <SimHeapsort best /> });
+setAlgorithm("heap-sort-best", "Heapsort", { example: () => <HeapsortSimulation example="best" /> });
 setAlgorithm("heap-sort-average", "Heapsort", { showSimulation: true });
 setAlgorithm("heap-sort-worst", "Heapsort");
 const heapQueue = "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max";
@@ -182,9 +183,9 @@ setAlgorithm("max-heap-increase", heapQueue, { procedure: "MAX-HEAP-INCREASE-KEY
 setAlgorithm("inorder-tree-walk", "INORDER-TREE-WALK", { showSimulation: true });
 setAlgorithm("iterative-tree-search", "Tree-Search (iterativ og rekursiv)");
 const treeNeighbors = "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor";
-setAlgorithm("tree-minimum", treeNeighbors, { procedure: "TREE-MINIMUM", example: () => <SimTreeSucc example="min" /> });
+setAlgorithm("tree-minimum", treeNeighbors, { procedure: "TREE-MINIMUM", example: () => <TreeNeighboursSimulation example="minimum" /> });
 setAlgorithm("tree-maximum", treeNeighbors, { procedure: "TREE-MAXIMUM" });
-setAlgorithm("tree-successor", treeNeighbors, { procedure: "TREE-SUCCESSOR", example: () => <SimTreeSucc example="suc" /> });
+setAlgorithm("tree-successor", treeNeighbors, { procedure: "TREE-SUCCESSOR", example: () => <TreeNeighboursSimulation example="successor" /> });
 setAlgorithm("tree-insert tree-insert-expected", "Tree-Insert");
 setAlgorithm("transplant", "Tree-Delete og Transplant", { procedure: "TRANSPLANT" });
 setAlgorithm("tree-delete", "Tree-Delete og Transplant", { procedure: "TREE-DELETE" });

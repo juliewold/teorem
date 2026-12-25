@@ -11,6 +11,9 @@ import { BipartiteMatchingSimulation } from "./bipartite-matching/Simulering";
 import { BUCKET_SORT_FACTS } from "./bucket-sort/fakta";
 import { BUCKET_SORT_CODE } from "./bucket-sort/pseudokode";
 import { BucketSortSimulation } from "./bucket-sort/Simulering";
+import { BUILD_MAX_HEAP_FACTS } from "./build-max-heap/fakta";
+import { BUILD_MAX_HEAP_CODE } from "./build-max-heap/pseudokode";
+import { BuildMaxHeapSimulation } from "./build-max-heap/Simulering";
 import { COUNTING_SORT_FACTS } from "./counting-sort/fakta";
 import { COUNTING_SORT_CODE } from "./counting-sort/pseudokode";
 import { CountingSortSimulation } from "./counting-sort/Simulering";
@@ -29,11 +32,23 @@ import { FloydSimulation } from "./floyd-warshall/Simulering";
 import { FORD_FULKERSON_FACTS } from "./ford-fulkerson/fakta";
 import { FORD_FULKERSON_CODE } from "./ford-fulkerson/pseudokode";
 import { FordFulkersonSimulation } from "./ford-fulkerson/Simulering";
+import { PRIORITY_QUEUE_FACTS } from "./heap-priority-queue/fakta";
+import { PRIORITY_QUEUE_CODE } from "./heap-priority-queue/pseudokode";
+import { PriorityQueueSimulation } from "./heap-priority-queue/Simulering";
+import { HEAPSORT_FACTS } from "./heapsort/fakta";
+import { HEAPSORT_CODE } from "./heapsort/pseudokode";
+import { HeapsortSimulation } from "./heapsort/Simulering";
 import { INITIALIZE_FACTS } from "./initialize-single-source/fakta";
 import { INITIALIZE_CODE } from "./initialize-single-source/pseudokode";
+import { INORDER_FACTS } from "./inorder-tree-walk/fakta";
+import { INORDER_CODE } from "./inorder-tree-walk/pseudokode";
+import { InorderSimulation } from "./inorder-tree-walk/Simulering";
 import { INSERTION_SORT_FACTS } from "./insertion-sort/fakta";
 import { INSERTION_SORT_CODE } from "./insertion-sort/pseudokode";
 import { InsertionSortSimulation } from "./insertion-sort/Simulering";
+import { MAX_HEAPIFY_FACTS } from "./max-heapify/fakta";
+import { MAX_HEAPIFY_CODE } from "./max-heapify/pseudokode";
+import { MaxHeapifySimulation } from "./max-heapify/Simulering";
 import { MERGE_SORT_FACTS } from "./merge-sort/fakta";
 import { MERGE_SORT_CODE } from "./merge-sort/pseudokode";
 import { MergeSortSimulation } from "./merge-sort/Simulering";
@@ -62,14 +77,27 @@ import { RELAX_CODE } from "./relax/pseudokode";
 import { RelaxSimulation } from "./relax/Simulering";
 import { RESIDUAL_NETWORK_FACTS } from "./residual-network/fakta";
 import { ResidualNetworkSimulation } from "./residual-network/Simulering";
+import { ROOTED_TREES_FACTS } from "./rooted-trees/fakta";
+import { FirstChildNextSibling } from "./rooted-trees/Figur";
 import { SELECT_FACTS } from "./select/fakta";
 import { SELECT_CODE } from "./select/pseudokode";
 import { TRANSITIVE_FACTS } from "./transitive-closure/fakta";
 import { TRANSITIVE_CODE } from "./transitive-closure/pseudokode";
 import { TransitiveSimulation } from "./transitive-closure/Simulering";
+import { TREE_DELETE_FACTS } from "./tree-delete/fakta";
+import { TREE_DELETE_CODE } from "./tree-delete/pseudokode";
+import { TREE_INSERT_FACTS } from "./tree-insert/fakta";
+import { TREE_INSERT_CODE } from "./tree-insert/pseudokode";
+import { TreeInsertSimulation } from "./tree-insert/Simulering";
+import { TREE_NEIGHBOURS_FACTS } from "./tree-neighbours/fakta";
+import { TREE_NEIGHBOURS_CODE } from "./tree-neighbours/pseudokode";
+import { TreeNeighboursSimulation } from "./tree-neighbours/Simulering";
+import { TREE_SEARCH_FACTS } from "./tree-search/fakta";
+import { ITERATIVE_TREE_SEARCH_CODE } from "./tree-search/pseudokode";
+import { TreeSearchSimulation } from "./tree-search/Simulering";
 
-/** What the library knows about an algorithm. Some have no simulation, and some have no code of their own. */
-export type LibraryAlgorithm = { facts: AlgorithmFacts; code?: readonly CodeLine[]; Simulation?: ComponentType };
+/** What the library knows about an algorithm. Some have no simulation, and some have no code of their own. `Figure` is shown when there is neither. */
+export type LibraryAlgorithm = { facts: AlgorithmFacts; code?: readonly CodeLine[]; Simulation?: ComponentType; Figure?: ComponentType };
 
 /** Every algorithm in the library, by its name in the algorithm bank. The bank and the flashcards look algorithms up here. */
 export const ALGORITHMS: Readonly<Record<string, LibraryAlgorithm | undefined>> = {
@@ -83,6 +111,16 @@ export const ALGORITHMS: Readonly<Record<string, LibraryAlgorithm | undefined>> 
   "Binærsøk (Bisect)": { facts: BISECT_FACTS, code: BISECT_CODE, Simulation: BinarySearchSimulation },
   "Randomized-Select": { facts: RANDOMIZED_SELECT_FACTS, code: RANDOMIZED_SELECT_CODE, Simulation: RandomizedSelectSimulation },
   "Select": { facts: SELECT_FACTS, code: SELECT_CODE },
+  "Heapsort": { facts: HEAPSORT_FACTS, code: HEAPSORT_CODE, Simulation: HeapsortSimulation },
+  "MAX-HEAPIFY": { facts: MAX_HEAPIFY_FACTS, code: MAX_HEAPIFY_CODE, Simulation: MaxHeapifySimulation },
+  "BUILD-MAX-HEAP": { facts: BUILD_MAX_HEAP_FACTS, code: BUILD_MAX_HEAP_CODE, Simulation: BuildMaxHeapSimulation },
+  "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max": { facts: PRIORITY_QUEUE_FACTS, code: PRIORITY_QUEUE_CODE, Simulation: PriorityQueueSimulation },
+  "Tree-Search (iterativ og rekursiv)": { facts: TREE_SEARCH_FACTS, code: ITERATIVE_TREE_SEARCH_CODE, Simulation: TreeSearchSimulation },
+  "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": { facts: TREE_NEIGHBOURS_FACTS, code: TREE_NEIGHBOURS_CODE, Simulation: TreeNeighboursSimulation },
+  "INORDER-TREE-WALK": { facts: INORDER_FACTS, code: INORDER_CODE, Simulation: InorderSimulation },
+  "Tree-Insert": { facts: TREE_INSERT_FACTS, code: TREE_INSERT_CODE, Simulation: TreeInsertSimulation },
+  "Tree-Delete og Transplant": { facts: TREE_DELETE_FACTS, code: TREE_DELETE_CODE },
+  "Rotfestede trær": { facts: ROOTED_TREES_FACTS, Figure: FirstChildNextSibling },
   "Dijkstra": { facts: DIJKSTRA_FACTS, code: DIJKSTRA_CODE, Simulation: DijkstraSimulation },
   "Bellman-Ford": { facts: BELLMAN_FORD_FACTS, code: BELLMAN_FORD_CODE, Simulation: BellmanFordSimulation },
   "DAG-Shortest-Paths": { facts: DAG_FACTS, code: DAG_CODE, Simulation: DagSimulation },

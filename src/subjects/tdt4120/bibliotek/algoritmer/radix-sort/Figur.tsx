@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { chip } from "../../sortering/brikkefarger";
-import { Label } from "../../sortering/Brikker";
+import { Label } from "../../visninger/Brikker";
 import type { RadixSortView } from "./steg";
 
 const left = (k: number) => 120 + k * 150;

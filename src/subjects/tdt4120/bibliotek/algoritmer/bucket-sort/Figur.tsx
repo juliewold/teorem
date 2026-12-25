@@ -1,5 +1,5 @@
-import { VARIABLE_COLOUR } from "../../sortering/brikkefarger";
-import { IndexChip, Label, ValueChip } from "../../sortering/Brikker";
+import { chip, VARIABLE_COLOUR } from "../../sortering/brikkefarger";
+import { IndexChip, Label, ValueChip } from "../../visninger/Brikker";
 import type { BucketSortView } from "./steg";
 
 const A_COL = VARIABLE_COLOUR.A, B_COL = VARIABLE_COLOUR.B;
@@ -16,11 +16,11 @@ export function BucketSortFigure({ view }: { view: BucketSortView }) {
         const act = mv && mv.i === k + 1;
         const gone = inputDone.includes(k + 1);
         return (
-          <ValueChip key={"ia" + k} x={inputX(k)} y={20} w={76} h={46} role={act ? "i" : "A"} fs={17} text={f2(v)} opacity={gone && !act ? 0.4 : 1} />
+          <ValueChip key={"ia" + k} x={inputX(k)} y={20} w={76} h={46} look={chip(act ? "i" : "A")} fs={17} text={f2(v)} opacity={gone && !act ? 0.4 : 1} />
         );
       })}
       {input.map((_, k) => (
-        <IndexChip key={"ipa" + k} x={inputX(k) + 21} y={74} w={34} h={24} role={mv && mv.i === k + 1 ? "i" : "b"} text={k + 1} fs={13} />
+        <IndexChip key={"ipa" + k} x={inputX(k) + 21} y={74} w={34} h={24} look={chip(mv && mv.i === k + 1 ? "i" : "b")} text={k + 1} fs={13} />
       ))}
       {/* The buckets */}
       {B.map((list, b) => {
@@ -33,10 +33,10 @@ export function BucketSortFigure({ view }: { view: BucketSortView }) {
               const isMoved = sb && sort.moved !== undefined && sort.list[sort.moved] === v && v !== sort.key;
               return (
                 <ValueChip key={"bv" + b + "-" + t + "-" + v} x={20} y={12 + t * 44} w={60} h={36} fs={15}
-                  role={isKey ? "key" : isMoved ? "j" : "A"} text={f2(v)} />
+                  look={chip(isKey ? "key" : isMoved ? "j" : "A")} text={f2(v)} />
               );
             })}
-            <IndexChip x={33} y={198} w={34} h={24} role={sb ? "i" : act ? "B" : "b"} text={b} fs={13} />
+            <IndexChip x={33} y={198} w={34} h={24} look={chip(sb ? "i" : act ? "B" : "b")} text={b} fs={13} />
           </div>
         );
       })}
@@ -44,7 +44,7 @@ export function BucketSortFigure({ view }: { view: BucketSortView }) {
       {/* The result */}
       <Label x={0} y={380} text="Resultat" col="var(--fg)" fs={14} align="left" w={100} />
       {result.map((v, k) => (
-        <ValueChip key={"ro" + k} x={110 + k * 110} y={364} w={76} h={46} role="g" fs={17} text={f2(v)} />
+        <ValueChip key={"ro" + k} x={110 + k * 110} y={364} w={76} h={46} look={chip("g")} fs={17} text={f2(v)} />
       ))}
       {mv && (
         <svg width={700} height={420} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>

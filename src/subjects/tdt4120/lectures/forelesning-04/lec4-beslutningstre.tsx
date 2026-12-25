@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
 import { VARIABLE_COLOUR } from "../../bibliotek/sortering/brikkefarger";
-import { Label } from "../../bibliotek/sortering/Brikker";
+import { Label } from "../../bibliotek/visninger/Brikker";
 
 // Input er ⟨4, 9, 2⟩. Treet har én node per sammenligning og ett løv per rekkefølge.
 // Ett løv er en sortert rekkefølge av indeksene (1-basert), slik at løv [3,1,2] betyr A[3] ≤ A[1] ≤ A[2].

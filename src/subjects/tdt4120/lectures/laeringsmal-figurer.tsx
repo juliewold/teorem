@@ -14,8 +14,11 @@ import { BucketSortSimulation } from "../bibliotek/algoritmer/bucket-sort/Simule
 import { CountingSortSimulation } from "../bibliotek/algoritmer/counting-sort/Simulering";
 import { RadixSortSimulation } from "../bibliotek/algoritmer/radix-sort/Simulering";
 import { RandomizedSelectSimulation } from "../bibliotek/algoritmer/randomized-select/Simulering";
-import { SimBSTInsert, SimHeapsort, SimHeight, SimMaxHeapify } from "./forelesning-05/lec5-simuleringer";
-import { TreeConcepts } from "./forelesning-05/lec5-trebegreper";
+import { HeapsortSimulation } from "../bibliotek/algoritmer/heapsort/Simulering";
+import { MaxHeapifySimulation } from "../bibliotek/algoritmer/max-heapify/Simulering";
+import { TreeInsertSimulation } from "../bibliotek/algoritmer/tree-insert/Simulering";
+import { TreeConcepts } from "../bibliotek/trestrukturer/Begrepsfigurer";
+import { HeightSimulation } from "../bibliotek/trestrukturer/HoydeSimulering";
 import { DelinstansFig, OptDelFig } from "./forelesning-06/lec6-figurer";
 import { OverlappTre } from "./forelesning-06/lec6-intro";
 import { SimLCSLength } from "./forelesning-06/lec6-lcs";
@@ -57,11 +60,11 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "D5": BucketSortSimulation,
   "D6": RandomizedSelectSimulation,
   "D7": SelectFigure,
-  "E1": SimMaxHeapify,
-  "E2": SimHeapsort,
+  "E1": MaxHeapifySimulation,
+  "E2": HeapsortSimulation,
   "E3": TreeConcepts,
-  "E4": SimBSTInsert,
-  "E5": SimHeight,
+  "E4": TreeInsertSimulation,
+  "E5": HeightSimulation,
   "F1": DelinstansFig,
   "F2": OptDelFig,
   "F3": SimRodMemo,

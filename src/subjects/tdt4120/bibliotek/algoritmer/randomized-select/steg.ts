@@ -1,5 +1,5 @@
 import { exchange, partition } from "../../sortering/partition";
-import { chipStep, indexOf, valueOf, type ChipStep, type ChipVariable } from "../../sortering/steg";
+import { chipStep, indexOf, valueOf, type ChipStep, type ChipVariable } from "../../visninger/brikkesteg";
 
 /** `picks` are the positions RANDOM gives, in order. In the worst case, it always picks the smallest. */
 export const RANDOMIZED_SELECT_EXAMPLES = {

@@ -4,6 +4,13 @@ Feil som er funnet, men ikke rettet. Fjern feilen herfra i samme PR som retter d
 Kravet til vanlig tekst er 4,5:1 i begge temaer. Standarden for farger i undervisningen står i
 [design-tokens.md](../standarder/design-tokens.md).
 
+## Feil linje markeres i Heapsort
+
+I simuleringen av Heapsort viser steget som bytter roten med siste plass, og steget som krymper heapen, til linje 2, 3 og 4 i MAX-HEAPIFY.
+De skal vise til linje 2, 3 og 4 i HEAPSORT. Teksten, figuren og resultatet er riktige.
+
+**Forslag til retting.** Bruk `H2`, `H3` og `H4` i `bibliotek/algoritmer/heapsort/steg.ts`.
+
 ## Svak kontrast på farget bakgrunn
 
 Målt i startvisningen i alle temaene, 25. desember 2026. Laveste kontrast er 3,8:1, i ett tall i figuren i `f3/3`. Ellers gjelder det

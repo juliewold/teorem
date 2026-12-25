@@ -10,9 +10,6 @@ import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
-import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
-import { FirstChildNextSibling } from "../forelesning-05/lec5-trebegreper";
-import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
 import { CC_CODE, SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
 import { GEN_CODE, DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
 import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
@@ -45,25 +42,6 @@ export function algSlug(name) {
 // Simuleringer: gjenbruker de samme komponentene som forelesningene
 
 // Pseudokode for algoritmer som ikke har egen simulering ennå. Format som i forelesningene: {n, t, m}.
-export const TREE_MIN_CODE = [
-  { hdr: true, t: "TREE-MINIMUM(x)" },
-  { n: 1, ln: 1, t: "while x.left ≠ NIL", m: "" },
-  { n: 2, ln: 2, t: "  x = x.left", m: "" },
-  { n: 3, ln: 3, t: "return x", m: "" },
-  { hdr: true, t: "TREE-SUCCESSOR(x)" },
-  { n: 1, ln: 1, t: "if x.right ≠ NIL", m: "" },
-  { n: 2, ln: 2, t: "  return TREE-MINIMUM(x.right)", m: "" },
-  { n: 3, ln: 3, t: "else", m: "" },
-  { n: 4, ln: 4, t: "  y = x.p", m: "" },
-  { n: 5, ln: 5, t: "  while y ≠ NIL and x == y.right", m: "" },
-  { n: 6, ln: 6, t: "    x = y", m: "" },
-  { n: 7, ln: 7, t: "    y = y.p", m: "" },
-  { n: 8, ln: 8, t: "return y", m: "" },
-  { hdr: true, t: "TREE-MAXIMUM(x)" },
-  { n: 1, ln: 1, t: "while x.right ≠ NIL", m: "" },
-  { n: 2, ln: 2, t: "  x = x.right", m: "" },
-  { n: 3, ln: 3, t: "return x", m: "" }
-];
 export const GENMST_CODE = [{ hdr: true, t: "Generic-MST(G, w)" }, ...GEN_CODE];
 // Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
 const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
@@ -71,7 +49,6 @@ const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...line
 const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
 const DIRECT_CODE = multiCode([["DIRECT-ADDRESS-SEARCH(T, k)", ["return T[k]"]], ["DIRECT-ADDRESS-INSERT(T, x)", ["T[x.key] = x"]], ["DIRECT-ADDRESS-DELETE(T, x)", ["T[x.key] = NIL"]]]);
 const MULTIPOP_CODE = multiCode([["MULTIPOP(S, k)", ["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]]]);
-const INORDER_CODE = multiCode([["INORDER-TREE-WALK(x)", ["if x ≠ NIL", "  INORDER-TREE-WALK(x.left)", "  print x.key", "  INORDER-TREE-WALK(x.right)"]]]);
 
 // Simulering og pseudokode kommer fra fagbiblioteket. Oppføringene som ikke er flyttet ennå, har dem her.
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
@@ -79,38 +56,13 @@ export function simOf(it) { return ALGORITHMS[it.n]?.Simulation || it.sim || (it
 export function pseudoOf(it) { const p = ALGORITHMS[it.n]?.code ?? it.pseudo; return typeof p === "function" ? p() : p; }
 
 
-// CLRS 4. utgave, 12.3: TRANSPLANT og TREE-DELETE. Linjenumrene er CLRS sine.
-export const TD_CODE = [
-  { hdr: true, t: "TRANSPLANT(T, u, v)" },
-  { n: "1", ln: 1, t: "if u.p == NIL", m: "" },
-  { n: "2", ln: 2, t: "  T.root = v", m: "" },
-  { n: "3", ln: 3, t: "elseif u == u.p.left", m: "" },
-  { n: "4", ln: 4, t: "  u.p.left = v", m: "" },
-  { n: "5", ln: 5, t: "else u.p.right = v", m: "" },
-  { n: "6", ln: 6, t: "if v ≠ NIL", m: "" },
-  { n: "7", ln: 7, t: "  v.p = u.p", m: "" },
-  { hdr: true, t: "TREE-DELETE(T, z)" },
-  { n: "1", ln: 1, t: "if z.left == NIL", m: "" },
-  { n: "2", ln: 2, t: "  TRANSPLANT(T, z, z.right)", m: "" },
-  { n: "3", ln: 3, t: "elseif z.right == NIL", m: "" },
-  { n: "4", ln: 4, t: "  TRANSPLANT(T, z, z.left)", m: "" },
-  { n: "5", ln: 5, t: "else y = TREE-MINIMUM(z.right)", m: "" },
-  { n: "6", ln: 6, t: "  if y.p ≠ z", m: "" },
-  { n: "7", ln: 7, t: "    TRANSPLANT(T, y, y.right)", m: "" },
-  { n: "8", ln: 8, t: "    y.right = z.right", m: "" },
-  { n: "9", ln: 9, t: "    y.right.p = y", m: "" },
-  { n: "10", ln: 10, t: "  TRANSPLANT(T, z, y)", m: "" },
-  { n: "11", ln: 11, t: "  y.left = z.left", m: "" },
-  { n: "12", ln: 12, t: "  y.left.p = y", m: "" }
-];
-
 export const ALG_BANK = [
   { cat: "Sortering", items: [
     { n: "Insertion-Sort", l: "1" },
     { n: "Merge-Sort", l: "3" },
     { n: "Quicksort", l: "3" },
     { n: "Randomized-Quicksort", l: "3" },
-    { n: "Heapsort", l: "5", d: "Bygger en maks-haug og henter ut største element gang på gang.", sim: SimHeapsort, pseudo: HEAPSORT_CODE, },
+    { n: "Heapsort", l: "5" },
     { n: "Counting-Sort", l: "4" },
     { n: "Radix-Sort", l: "4" },
     { n: "Bucket-Sort", l: "4" }
@@ -119,11 +71,11 @@ export const ALG_BANK = [
     { n: "Binærsøk (Bisect)", l: "3" },
     { n: "Randomized-Select", l: "4" },
     { n: "Select", l: "4" },
-    { n: "Tree-Search (iterativ og rekursiv)", l: "5", d: "Søker etter en nøkkel i et binært søketre ved å gå til venstre eller høyre. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", sim: SimBSTSearch, pseudo: TS_CODE, },
-    { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5", sim: SimTreeSucc, d: "Finner minste og største nøkkel, og nøkkelen som kommer rett etter (Successor) eller rett før (Predecessor) i et binært søketre.", pseudo: TREE_MIN_CODE, },
-    { n: "INORDER-TREE-WALK", l: "5", d: "Skriver ut nøklene i et binært søketre i sortert rekkefølge.", sim: SimInorder, pseudo: INORDER_CODE, },
-    { n: "Tree-Insert", l: "5", d: "Setter inn nøkler i et binært søketre og bevarer søketre-egenskapen.", sim: SimBSTInsert, pseudo: TI_CODE, },
-    { n: "Tree-Delete og Transplant", l: "5", d: "Fjerner en node fra et binært søketre. Søketre-egenskapen bevares ved at noden erstattes av et barn, eller av etterfølgeren når den har to barn.", pseudo: TD_CODE, }
+    { n: "Tree-Search (iterativ og rekursiv)", l: "5" },
+    { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5" },
+    { n: "INORDER-TREE-WALK", l: "5" },
+    { n: "Tree-Insert", l: "5" },
+    { n: "Tree-Delete og Transplant", l: "5" }
   ] },
   { cat: "Datastrukturer", items: [
     { n: "Tabell og matrise: adressering", l: "2a", d: "Tabeller ligger i sammenhengende minne, så et element finnes ved å regne ut adressen: adresse(A[i]) = a + b·(i − s), der a er startadressen, b er størrelsen per element og s er startindeksen. Oppslag er O(1)." },
@@ -136,10 +88,10 @@ export const ALG_BANK = [
     { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1) i verste tilfelle." },
     { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDynV, pseudo: DY_CODE_V, },
     { n: "MULTIPOP (aggregert analyse)", l: "2a", d: "Fjerner de $k$ øverste elementene fra en stakk, eller alle hvis det er færre.", pseudo: MULTIPOP_CODE, },
-    { n: "Rotfestede trær", l: "5", d: "Representerer foreldre, barn og søsken med pekere.", figur: FirstChildNextSibling },
-    { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5", d: "Setter inn og henter ut det største elementet i en maks-haug. Min-haug (Build-Min-Heap, Min-Heap-Extract-Min) gjør det samme med omvendt ulikhet.", sim: SimPriorityQueue, pseudo: PQ_CODE, },
-    { n: "MAX-HEAPIFY", l: "5", d: "Flytter en node nedover i heapen til heapegenskapen holder igjen.", sim: SimMaxHeapify, pseudo: HEAPIFY_CODE, },
-    { n: "BUILD-MAX-HEAP", l: "5", d: "Gjør en vilkårlig tabell om til en maks-heap ved å kalle MAX-HEAPIFY fra midten og bakover.", sim: SimBuildHeap, pseudo: BUILD_CODE, },
+    { n: "Rotfestede trær", l: "5" },
+    { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5" },
+    { n: "MAX-HEAPIFY", l: "5" },
+    { n: "BUILD-MAX-HEAP", l: "5" },
     { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS, },
     { n: "Connected-Components og Same-Component", l: "9", sim: SimConnComp, d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen mengder når en kant forbinder ulike representanter. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: CC_CODE, },
   ] },
@@ -536,7 +488,7 @@ export function AlgPage({ slug }) {
   const next = ALG_NAV_ORDER[index + 1]?.it;
   const meta = metaOf(it);
   const Sim = simOf(it);
-  const Figur = it.figur;
+  const Figur = ALGORITHMS[it.n]?.Figure ?? it.figur;
   const pseudo = pseudoOf(it);
   const { summary, problem, idea, requirements = [], runtimes, variables, correctness, properties } = factsOf(it);
   const rader = kjoretidRader(runtimes);

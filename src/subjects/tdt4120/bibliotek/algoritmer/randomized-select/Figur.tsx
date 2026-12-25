@@ -1,5 +1,5 @@
-import { VARIABLE_COLOUR } from "../../sortering/brikkefarger";
-import { IndexChip, Label, ValueChip } from "../../sortering/Brikker";
+import { chip, EMPTY_CHIP, VARIABLE_COLOUR } from "../../sortering/brikkefarger";
+import { IndexChip, Label, ValueChip } from "../../visninger/Brikker";
 import type { SelectView } from "./steg";
 
 const left = (pos: number) => 120 + (pos - 1) * 104;
@@ -23,10 +23,10 @@ export function RandomizedSelectFigure({ view: f }: { view: SelectView }) {
     <div style={{ position: "absolute", left: 0, top: 0, width: 700, height: 300 }}>
       {/* The rank, to the left */}
       <Label x={0} y={22} text="Søker etter" col="var(--muted)" fs={13} w={120} align="left" />
-      <IndexChip x={22} y={58} w={72} h={34} role="i" text={"i = " + f.i} fs={15} />
+      <IndexChip x={22} y={58} w={72} h={34} look={chip("i")} text={"i = " + f.i} fs={15} />
       {/* p and r over the cells */}
-      {p !== undefined && <IndexChip x={left(p) + 4} y={44} w={48} h={26} role="p" text={"p"} fs={14} />}
-      {r !== undefined && <IndexChip x={left(r) + 4} y={44} w={48} h={26} role="r" text={"r"} fs={14} />}
+      {p !== undefined && <IndexChip x={left(p) + 4} y={44} w={48} h={26} look={chip("p")} text={"p"} fs={14} />}
+      {r !== undefined && <IndexChip x={left(r) + 4} y={44} w={48} h={26} look={chip("r")} text={"r"} fs={14} />}
       {p !== undefined && <Label x={left(p) + 28} y={18} text={"p = " + p} col={VARIABLE_COLOUR.p} fs={13} />}
       {/* A frame around A[p : r] */}
       {p !== undefined && r !== undefined && (
@@ -37,9 +37,9 @@ export function RandomizedSelectFigure({ view: f }: { view: SelectView }) {
         const role = cellRole(pos);
         const dropped = isDropped(pos);
         const key = ROLE_KEY[role];
-        const look: { role?: string; bg?: string; bd?: string; col?: string } = dropped ? { bg: "transparent", bd: "#94a3b8", col: "#94a3b8" } : key ? { role: key } : { bg: "transparent", bd: "#94a3b8", col: "var(--muted)" };
+        const look = dropped ? EMPTY_CHIP : key ? chip(key) : { ...EMPTY_CHIP, color: "var(--muted)" };
         return (
-          <ValueChip key={"c" + pos} x={left(pos)} y={88} w={56} h={56} {...look} text={v} dashed={dropped} opacity={dropped ? 0.45 : 1} />
+          <ValueChip key={"c" + pos} x={left(pos)} y={88} w={56} h={56} look={look} text={v} dashed={dropped} opacity={dropped ? 0.45 : 1} />
         );
       })}
       {arr.map((_, idx) => {
@@ -47,7 +47,7 @@ export function RandomizedSelectFigure({ view: f }: { view: SelectView }) {
         const dropped = isDropped(pos);
         // The index under a cell has the colour of the pointer or role there, as in the explanation.
         const pr = pos === r ? "r" : pos === p ? "p" : pos === f.pivot ? "x" : pos === f.j ? "j" : "b";
-        return <IndexChip key={"ip" + pos} x={left(pos) + 11} y={152} w={34} h={26} role={dropped ? undefined : pr} col={dropped ? "#94a3b8" : undefined} text={pos} fs={14} opacity={dropped ? 0.5 : 1} />;
+        return <IndexChip key={"ip" + pos} x={left(pos) + 11} y={152} w={34} h={26} look={dropped ? { ...EMPTY_CHIP, background: "var(--surface)" } : chip(pr)} text={pos} fs={14} opacity={dropped ? 0.5 : 1} />;
       })}
       {dropSide.length > 0 && <Label x={left(dropSide[0]) + 28 + (dropSide.length - 1) * 52} y={194} text="forkastet" col="#64748b" fs={13} w={160} />}
       {swap && (
