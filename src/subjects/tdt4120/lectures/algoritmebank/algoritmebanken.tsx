@@ -10,12 +10,6 @@ import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
-import { CC_CODE, SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
-import { GEN_CODE, DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
-import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
-import { GrafNabo } from "../forelesning-08/lec8-figurer";
-import { VCODE8 } from "../forelesning-08/lec8-farger";
-import { colorCode } from "../../../../components/lesson/PseudocodeWindow/colorCode";
 import { BU_CODE, MEMO_CODE as ROD_MEMO_CODE, PRINT_CODE as ROD_PRINT_CODE, REC_CODE as ROD_RC_CODE, SimRodBottomUp, SimRodMemo, SimRodPrint, SimRodRecursion } from "../forelesning-06/lec6-rod";
 import { LCS_CODE, LCS_PRINT_CODE, SimLCSLength, SimPrintLCS } from "../forelesning-06/lec6-lcs";
 import { KN_CODE, KN_REC_CODE, KN_TRACE_CODE, SimKnapsackFill, SimKnapsackTrace } from "../forelesning-06/lec6-ryggsekk";
@@ -42,7 +36,6 @@ export function algSlug(name) {
 // Simuleringer: gjenbruker de samme komponentene som forelesningene
 
 // Pseudokode for algoritmer som ikke har egen simulering ennå. Format som i forelesningene: {n, t, m}.
-export const GENMST_CODE = [{ hdr: true, t: "Generic-MST(G, w)" }, ...GEN_CODE];
 // Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
 const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
 // Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
@@ -92,22 +85,22 @@ export const ALG_BANK = [
     { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5" },
     { n: "MAX-HEAPIFY", l: "5" },
     { n: "BUILD-MAX-HEAP", l: "5" },
-    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS, },
-    { n: "Connected-Components og Same-Component", l: "9", sim: SimConnComp, d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen mengder når en kant forbinder ulike representanter. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: CC_CODE, },
+    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9" },
+    { n: "Connected-Components og Same-Component", l: "9" },
   ] },
   { cat: "Traversering i grafer", items: [
-    { n: "Grafrepresentasjoner", l: "8", d: "Samme graf lagret som nabolister og nabomatrise.", figur: GrafNabo },
-    { n: "BFS (bredde-først-søk)", pal: VCODE8, l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS, },
-    { n: "Print-Path (BFS)", l: "8", d: "Skriver en korteste sti i antall kanter fra BFS-treet.", pseudo: slideCode("Print-Path(G, s, v)", PRINT_BFS_LINES), simRef: () => SimPrintPath },
-    { n: "DFS og DFS-Visit (dybde-først-søk)", pal: VCODE8, l: "8", d: "Går så dypt som mulig før den går tilbake. Gir tidsstempler og kantklassifisering.", pseudo: () => DFS_CODE, simRef: () => SimDFS, },
-    { n: "Generell graftraversering (prioritetskø)", l: "8", d: "Besøker alle noder som kan nås fra start. Uttaksregelen bestemmer besøksrekkefølgen.", pseudo: H9_CODE, sim: SimH9, },
-    { n: "Topological-Sort", pal: VCODE8, l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopo, },
-    { n: "Strongly-Connected-Components", pal: VCODE8, l: "8", d: "Finner grupper av noder der alle kan nå hverandre i rettet graf.", pseudo: SCC_CODE, simRef: () => SimSCC, }
+    { n: "Grafrepresentasjoner", l: "8" },
+    { n: "BFS (bredde-først-søk)", l: "8" },
+    { n: "Print-Path (BFS)", l: "8" },
+    { n: "DFS og DFS-Visit (dybde-først-søk)", l: "8" },
+    { n: "Generell graftraversering (prioritetskø)", l: "8" },
+    { n: "Topological-Sort", l: "8" },
+    { n: "Strongly-Connected-Components", l: "8" }
   ] },
   { cat: "Minimale spenntrær", items: [
-    { n: "Generic-MST", l: "9", d: "Den generelle metoden som Kruskal og Prim bygger på. Legger til trygge kanter.", pseudo: GENMST_CODE, simRef: () => SimCutLight, },
-    { n: "MST-Kruskal", l: "9", d: "Legger til den letteste kanten som ikke lager en sykel.", pseudo: () => KR_CODE, simRef: () => SimKruskal, },
-    { n: "MST-Prim", l: "9", d: "Vokser ett tre fra en startnode ved å legge til den letteste kanten ut av treet.", pseudo: () => PR_CODE, simRef: () => SimPrim, }
+    { n: "Generic-MST", l: "9" },
+    { n: "MST-Kruskal", l: "9" },
+    { n: "MST-Prim", l: "9" }
   ] },
   { cat: "Korteste vei fra én node", items: [
     { n: "Dijkstra", l: "10" },
@@ -257,7 +250,7 @@ export function AlgPseudo({ it }) {
         return (
           <div key={k} className="alg-pseudo-linje">
             <span className="alg-pseudo-nr">{l.ln || n}</span>
-            <span>{it.pal ? colorCode(l.t, it.pal) : colorPseudo(l.t)}</span>
+            <span>{colorPseudo(l.t)}</span>
           </div>
         );
       })}

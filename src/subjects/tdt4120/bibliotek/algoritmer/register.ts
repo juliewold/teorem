@@ -3,6 +3,12 @@ import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/co
 import { BELLMAN_FORD_FACTS } from "./bellman-ford/fakta";
 import { BELLMAN_FORD_CODE } from "./bellman-ford/pseudokode";
 import { BellmanFordSimulation } from "./bellman-ford/Simulering";
+import { BFS_PRINT_PATH_FACTS } from "./bfs-print-path/fakta";
+import { BFS_PRINT_PATH_CODE } from "./bfs-print-path/pseudokode";
+import { BfsPrintPathSimulation } from "./bfs-print-path/Simulering";
+import { BFS_FACTS } from "./bfs/fakta";
+import { BFS_CODE } from "./bfs/pseudokode";
+import { BfsSimulation } from "./bfs/Simulering";
 import { BISECT_FACTS } from "./binary-search/fakta";
 import { BISECT_CODE } from "./binary-search/pseudokode";
 import { BinarySearchSimulation } from "./binary-search/Simulering";
@@ -14,15 +20,24 @@ import { BucketSortSimulation } from "./bucket-sort/Simulering";
 import { BUILD_MAX_HEAP_FACTS } from "./build-max-heap/fakta";
 import { BUILD_MAX_HEAP_CODE } from "./build-max-heap/pseudokode";
 import { BuildMaxHeapSimulation } from "./build-max-heap/Simulering";
+import { CONNECTED_COMPONENTS_FACTS } from "./connected-components/fakta";
+import { CONNECTED_COMPONENTS_CODE } from "./connected-components/pseudokode";
+import { ConnectedComponentsSimulation } from "./connected-components/Simulering";
 import { COUNTING_SORT_FACTS } from "./counting-sort/fakta";
 import { COUNTING_SORT_CODE } from "./counting-sort/pseudokode";
 import { CountingSortSimulation } from "./counting-sort/Simulering";
 import { DAG_FACTS } from "./dag-shortest-paths/fakta";
 import { DAG_CODE } from "./dag-shortest-paths/pseudokode";
 import { DagSimulation } from "./dag-shortest-paths/Simulering";
+import { DFS_FACTS } from "./dfs/fakta";
+import { DFS_CODE } from "./dfs/pseudokode";
+import { DfsSimulation } from "./dfs/Simulering";
 import { DIJKSTRA_FACTS } from "./dijkstra/fakta";
 import { DIJKSTRA_CODE } from "./dijkstra/pseudokode";
 import { DijkstraSimulation } from "./dijkstra/Simulering";
+import { DISJOINT_SETS_FACTS } from "./disjoint-sets/fakta";
+import { DISJOINT_SETS_CODE } from "./disjoint-sets/pseudokode";
+import { DisjointSetsSimulation } from "./disjoint-sets/Simulering";
 import { EDMONDS_KARP_FACTS } from "./edmonds-karp/fakta";
 import { EdmondsKarpSimulation } from "./edmonds-karp/Simulering";
 import type { AlgorithmFacts } from "./fakta";
@@ -32,6 +47,11 @@ import { FloydSimulation } from "./floyd-warshall/Simulering";
 import { FORD_FULKERSON_FACTS } from "./ford-fulkerson/fakta";
 import { FORD_FULKERSON_CODE } from "./ford-fulkerson/pseudokode";
 import { FordFulkersonSimulation } from "./ford-fulkerson/Simulering";
+import { GENERIC_MST_FACTS } from "./generic-mst/fakta";
+import { GENERIC_MST_CODE } from "./generic-mst/pseudokode";
+import { GenericMstSimulation } from "./generic-mst/Simulering";
+import { GRAPH_REPRESENTATIONS_FACTS } from "./graph-representations/fakta";
+import { GraphRepresentations } from "./graph-representations/Figur";
 import { PRIORITY_QUEUE_FACTS } from "./heap-priority-queue/fakta";
 import { PRIORITY_QUEUE_CODE } from "./heap-priority-queue/pseudokode";
 import { PriorityQueueSimulation } from "./heap-priority-queue/Simulering";
@@ -46,6 +66,9 @@ import { InorderSimulation } from "./inorder-tree-walk/Simulering";
 import { INSERTION_SORT_FACTS } from "./insertion-sort/fakta";
 import { INSERTION_SORT_CODE } from "./insertion-sort/pseudokode";
 import { InsertionSortSimulation } from "./insertion-sort/Simulering";
+import { KRUSKAL_FACTS } from "./kruskal/fakta";
+import { KRUSKAL_CODE } from "./kruskal/pseudokode";
+import { KruskalSimulation } from "./kruskal/Simulering";
 import { MAX_HEAPIFY_FACTS } from "./max-heapify/fakta";
 import { MAX_HEAPIFY_CODE } from "./max-heapify/pseudokode";
 import { MaxHeapifySimulation } from "./max-heapify/Simulering";
@@ -54,12 +77,18 @@ import { MERGE_SORT_CODE } from "./merge-sort/pseudokode";
 import { MergeSortSimulation } from "./merge-sort/Simulering";
 import { MINIMUM_CUT_FACTS } from "./minimum-cut/fakta";
 import { MinimumCutSimulation } from "./minimum-cut/Simulering";
+import { PRIM_FACTS } from "./prim/fakta";
+import { PRIM_CODE } from "./prim/pseudokode";
+import { PrimSimulation } from "./prim/Simulering";
 import { PRINT_ALL_PAIRS_FACTS } from "./print-all-pairs/fakta";
 import { PRINT_ALL_PAIRS_CODE } from "./print-all-pairs/pseudokode";
 import { PrintAllPairsSimulation } from "./print-all-pairs/Simulering";
 import { PRINT_PATH_FACTS } from "./print-path/fakta";
 import { PRINT_PATH_CODE } from "./print-path/pseudokode";
 import { PrintPathSimulation } from "./print-path/Simulering";
+import { PRIORITY_TRAVERSAL_FACTS } from "./priority-traversal/fakta";
+import { PRIORITY_TRAVERSAL_CODE } from "./priority-traversal/pseudokode";
+import { PriorityTraversalSimulation } from "./priority-traversal/Simulering";
 import { QUICKSORT_FACTS } from "./quicksort/fakta";
 import { QUICKSORT_CODE } from "./quicksort/pseudokode";
 import { QuicksortSimulation } from "./quicksort/Simulering";
@@ -81,6 +110,12 @@ import { ROOTED_TREES_FACTS } from "./rooted-trees/fakta";
 import { FirstChildNextSibling } from "./rooted-trees/Figur";
 import { SELECT_FACTS } from "./select/fakta";
 import { SELECT_CODE } from "./select/pseudokode";
+import { SCC_FACTS } from "./strongly-connected-components/fakta";
+import { SCC_CODE } from "./strongly-connected-components/pseudokode";
+import { SccSimulation } from "./strongly-connected-components/Simulering";
+import { TOPOLOGICAL_SORT_FACTS } from "./topological-sort/fakta";
+import { TOPOLOGICAL_SORT_CODE } from "./topological-sort/pseudokode";
+import { TopologicalSortSimulation } from "./topological-sort/Simulering";
 import { TRANSITIVE_FACTS } from "./transitive-closure/fakta";
 import { TRANSITIVE_CODE } from "./transitive-closure/pseudokode";
 import { TransitiveSimulation } from "./transitive-closure/Simulering";
@@ -121,6 +156,18 @@ export const ALGORITHMS: Readonly<Record<string, LibraryAlgorithm | undefined>> 
   "Tree-Insert": { facts: TREE_INSERT_FACTS, code: TREE_INSERT_CODE, Simulation: TreeInsertSimulation },
   "Tree-Delete og Transplant": { facts: TREE_DELETE_FACTS, code: TREE_DELETE_CODE },
   "Rotfestede trær": { facts: ROOTED_TREES_FACTS, Figure: FirstChildNextSibling },
+  "Grafrepresentasjoner": { facts: GRAPH_REPRESENTATIONS_FACTS, Figure: GraphRepresentations },
+  "BFS (bredde-først-søk)": { facts: BFS_FACTS, code: BFS_CODE, Simulation: BfsSimulation },
+  "Print-Path (BFS)": { facts: BFS_PRINT_PATH_FACTS, code: BFS_PRINT_PATH_CODE, Simulation: BfsPrintPathSimulation },
+  "DFS og DFS-Visit (dybde-først-søk)": { facts: DFS_FACTS, code: DFS_CODE, Simulation: DfsSimulation },
+  "Generell graftraversering (prioritetskø)": { facts: PRIORITY_TRAVERSAL_FACTS, code: PRIORITY_TRAVERSAL_CODE, Simulation: PriorityTraversalSimulation },
+  "Topological-Sort": { facts: TOPOLOGICAL_SORT_FACTS, code: TOPOLOGICAL_SORT_CODE, Simulation: TopologicalSortSimulation },
+  "Strongly-Connected-Components": { facts: SCC_FACTS, code: SCC_CODE, Simulation: SccSimulation },
+  "Disjunkte mengder: Make-Set, Find-Set og Union": { facts: DISJOINT_SETS_FACTS, code: DISJOINT_SETS_CODE, Simulation: DisjointSetsSimulation },
+  "Connected-Components og Same-Component": { facts: CONNECTED_COMPONENTS_FACTS, code: CONNECTED_COMPONENTS_CODE, Simulation: ConnectedComponentsSimulation },
+  "Generic-MST": { facts: GENERIC_MST_FACTS, code: GENERIC_MST_CODE, Simulation: GenericMstSimulation },
+  "MST-Kruskal": { facts: KRUSKAL_FACTS, code: KRUSKAL_CODE, Simulation: KruskalSimulation },
+  "MST-Prim": { facts: PRIM_FACTS, code: PRIM_CODE, Simulation: PrimSimulation },
   "Dijkstra": { facts: DIJKSTRA_FACTS, code: DIJKSTRA_CODE, Simulation: DijkstraSimulation },
   "Bellman-Ford": { facts: BELLMAN_FORD_FACTS, code: BELLMAN_FORD_CODE, Simulation: BellmanFordSimulation },
   "DAG-Shortest-Paths": { facts: DAG_FACTS, code: DAG_CODE, Simulation: DagSimulation },

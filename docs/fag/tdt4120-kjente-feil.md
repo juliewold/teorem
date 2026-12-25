@@ -11,6 +11,14 @@ De skal vise til linje 2, 3 og 4 i HEAPSORT. Teksten, figuren og resultatet er r
 
 **Forslag til retting.** Bruk `H2`, `H3` og `H4` i `bibliotek/algoritmer/heapsort/steg.ts`.
 
+## Usynlig tall i Strongly-Connected-Components i mørkt tema
+
+Raden «Rekkefølge etter synkende ferdigtid» viser den aktive roten i en lys boks. I mørkt tema arver nodenummeret den lyse tekstfargen, så
+det nesten ikke synes. Ferdigtiden under er også svak. Lyst tema er riktig.
+
+**Forslag til retting.** Bruk hele rollefargen til `u`, også tekstfargen, i `RootOrder` i
+`bibliotek/algoritmer/strongly-connected-components/Figur.tsx`.
+
 ## Svak kontrast på farget bakgrunn
 
 Målt i startvisningen i alle temaene, 25. desember 2026. Laveste kontrast er 3,8:1, i ett tall i figuren i `f3/3`. Ellers gjelder det
@@ -19,3 +27,11 @@ enkelte tall og bokstaver på en lys flate i samme farge, i `f1/4`, `f1/5`, `f2a
 
 Bokstaven `L` over tabellen i Merge-Sort har kontrast 3,7:1. Den er stor nok til at kravet er 3:1, og er beholdt fordi en mørkere
 turkis blir lik fargen til `q`.
+
+## Til den avsluttende kvalitetssjekken
+
+Ikke feil, men punkter som skal vurderes når alle algoritmene er flyttet til fagbiblioteket.
+
+- **To versjoner av TREE-SUCCESSOR.** Algoritmebanken og kortene viser `TREE_NEIGHBOURS_CODE`, der TREE-SUCCESSOR har åtte linjer og en
+  egen `else`. Simuleringen viser `TREE_SUCCESSOR_CODE`, som har sju linjer uten `else`. Begge står i
+  `bibliotek/algoritmer/tree-neighbours/pseudokode.ts`. Undersøk om forskjellen har en pedagogisk grunn. Hvis ikke, behold én versjon.

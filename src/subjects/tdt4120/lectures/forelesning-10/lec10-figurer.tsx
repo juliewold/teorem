@@ -7,7 +7,7 @@ import { FigureBox } from "../../bibliotek/korteste-vei/Begrepsfigurer";
 import { GraphFigure } from "../../bibliotek/korteste-vei/GrafFigur";
 import { markedText, showNumber } from "../../bibliotek/korteste-vei/tekst";
 import { pathText } from "../../bibliotek/korteste-vei/formler";
-import { EX_V, EX_POS, EX_E, EX_W, EX_ADJ } from "../forelesning-09/lec9-felles";
+import { EXAMPLE_GRAPH, EXAMPLE_NODES } from "../../bibliotek/spenntraer/eksempelgraf";
 import { rt } from "../shared/felles-komponenter";
 
 // ---------- 5. Bellman-Ford: én kant lenger per runde ----------
@@ -42,8 +42,8 @@ export function BfRundeFig() {
 const SP_EDGES = new Set(["A>B", "B>C", "B>D", "C>E"]);
 const MST_EDGES = new Set(["A>B", "B>C", "C>D", "D>E"]);
 function ex9(kindOf) {
-  const nodes = EX_V.map(v => ({ id: v, x: EX_POS[v][0], y: EX_POS[v][1], st: "w" }));
-  const edges = EX_E.map(([a, b, w]) => {
+  const nodes = EXAMPLE_NODES.map(node => ({ ...node, st: "w" }));
+  const edges = EXAMPLE_GRAPH.edges.map(([a, b, w]) => {
     const k = kindOf(a, b);
     return { u: a, v: b, w, kind: k === "cand" ? "plain" : k };
   });

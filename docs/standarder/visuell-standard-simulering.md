@@ -83,11 +83,11 @@ Hver rolle har én brikke (`chip7`), og figur, pseudokode, variabelpanel og gul 
 (endelig resultat), `bad` rød (falsk sammenligning eller tap) og `dim` grå (inaktivt). Ord direkte på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene,
 drinkpriser) bruker `--t7-*` i `lec7.css`, som er lysere i mørk modus. Den gule boksen og brikkene har egen lys bakgrunn.
 
-**Forelesning 8** (2026-11-29, `forelesning-08/lec8-farger.tsx`, `VCOL8`): `u` blå (`--v-i`), `v` cyan (`--v-L`), `Q` oliven (`--v-C`),
-`S` rose (`--v-R`), `d` oransje (`--v-j`), `f` fiolett (`--v-key`), `π` brun (`--v-p`), `time` fuchsia (`--v-k`), `s` grønnturkis
-(`--v-A`), `p` skiferblå (`--v-z`) og resultatlisten grønn (`--v-r`). Kodevinduet bruker de mørke variantene av samme tokens (`WIN8`),
-som i forelesning 7. Nodenes tilstand (hvit, grå, svart) er fyll på nodene, og er ikke en variabelfarge. Kantene klassifiseres med egne
-farger: trekant grønn, bakoverkant rød, forover-kant cyan, kryss-kant lime, og aktiv kant gul.
+**Forelesning 8** (`bibliotek/graftraversering/farger.ts`, `ROLE_COLOURS`): `u` blå, `v` cyan, `Q` oliven, `S` rosa, `d` oransje,
+`f` lilla, `π` brun, `time` fuchsia, `s` grønnturkis, `p` gull og resultatlisten indigo. Kodevinduet bruker lysere varianter av de samme
+fargene (`CODE_WINDOW`), som i forelesning 7. Nodenes tilstand (hvit, grå, svart) er fyll på nodene, og er ikke en variabelfarge.
+Kantene klassifiseres med egne farger: trekant grønn, bakoverkant rød og stiplet, forover-kant fiolett, kryss-kant gulbrun, og aktiv kant
+guloransje. De sterke komponentene har egne farger, som ikke brukes til variabler.
 
 ### Regler for farger
 
