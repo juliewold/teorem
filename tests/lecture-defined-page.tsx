@@ -10,7 +10,6 @@ import type { DefinedLecture } from '../src/components/lecture/LectureDefinition
 import { LECTURES } from '../src/subjects/tdt4109/lectures/lectureList.ts';
 import { ForelesningerPage } from '../src/pages/subjects/ForelesningerPage/ForelesningerPage';
 import { courseLectureApp } from '../src/components/lecture/LectureCourse/LectureCourseApp.ts';
-import '../src/subjects/tdt4109/lectures/tdt4109.css';
 
 const results = document.querySelector('#results')!;
 const report = (ok: boolean, text: string) => { results.textContent += `${ok ? 'PASS' : 'FAIL'}: ${text}\n`; };

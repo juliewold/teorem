@@ -46,7 +46,14 @@ forelesninger.
 
    export const tdt4xyz: SubjectModule = {
      settings: { lectureModule: true },
-     lectures: lectureCourse({ subjectId: "tdt4xyz", lectures: LECTURES, pages: PAGES }),
+     lectures: lectureCourse({
+       subjectId: "tdt4xyz",
+       lectures: LECTURES,
+       pages: PAGES,
+       // Faget egne stilark. De lastes sammen med forelesningssidene, og må være importert her,
+       // ellers vises kodeblokker, tabeller og illustrasjoner uten stil.
+       styles: () => import("./lectures/tdt4xyz.css"),
+     }),
    };
    ```
 
