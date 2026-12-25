@@ -5,8 +5,11 @@ import { createServer } from "vite";
 
 const dir = new URL("../src/subjects/tdt4120/lectures/algoritmebank/", import.meta.url);
 
+// The bank loads the Supabase client. It gets test values, never the settings on this machine.
+process.env.VITE_SUPABASE_URL = "https://supabase.example";
+process.env.VITE_SUPABASE_ANON_KEY = "public-test-key";
 const server = await createServer({
-  configFile: false, appType: "custom", logLevel: "error",
+  configFile: false, envDir: false, appType: "custom", logLevel: "error",
   server: { middlewareMode: true, watch: null, hmr: false, ws: false },
   optimizeDeps: { noDiscovery: true },
 });
