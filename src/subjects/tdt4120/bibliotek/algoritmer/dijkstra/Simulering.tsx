@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StepPlayer } from "../../../../../components/lesson/StepPlayer/StepPlayer";
 import { EXPLANATION_COLORS } from "../../korteste-vei/farger";
-import { VariablePanel } from "../../korteste-vei/Paneler";
+import { EstimateTable, VariablePanel } from "../../korteste-vei/Paneler";
 import { markedText, relaxVariables } from "../../korteste-vei/tekst";
 import { DIJKSTRA_EXAMPLE, type DijkstraExample } from "./eksempler";
 import { DijkstraFigure, DijkstraSets } from "./Figur";
@@ -12,8 +12,9 @@ import { DijkstraCode } from "./Kodevindu";
 function explanation(step: DijkstraStep, example: DijkstraExample) {
   const { heading, text } = explainStep(step, example);
   return {
-    heading: <>{step.action === "done" && <span className="dijkstra-finished" style={{ color: EXPLANATION_COLORS.ok }}>Ferdig!</span>}{markedText(heading, EXPLANATION_COLORS)}</>,
+    heading: markedText(heading, EXPLANATION_COLORS),
     text: markedText(text, EXPLANATION_COLORS),
+    finished: step.action === "done",
   };
 }
 
@@ -28,6 +29,7 @@ export function DijkstraSimulation({ example = DIJKSTRA_EXAMPLE }: { example?: D
       columns="even"
       phase={phaseOf}
       figure={step => <DijkstraFigure step={step} graph={graph} />}
+      besideFigure={({ d, pi, u, relaxed }) => <EstimateTable nodes={graph.V} d={d} pi={pi} marked={[u, relaxed?.v]} />}
       belowFigure={step => <DijkstraSets step={step} finished={!hasNegativeEdge(example)} />}
       code={step => <DijkstraCode active={step.lines} />}
       variables={step => step.relaxed && <VariablePanel vars={relaxVariables(step.relaxed)} />}

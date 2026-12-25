@@ -3,7 +3,6 @@
 // Verdier, tall og variabler er ren farget tekst, uten bokser. Noder er sirkler (rollenoder har tint, nøytrale noder
 // følger temaet). Mørk side bruker de lysere variantene (dark) der bakgrunnen er mørk. Gul boks er alltid lys.
 // Blå brukes ikke i denne forelesningen. Turkis er bare kilden s. Oransje er bare forøkende sti (o).
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { medNotasjon } from "../../../../components/lesson/notation";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { formulaColour } from "../../../../components/common/MathText/texToHtml";
@@ -69,17 +68,6 @@ export function VarsPanel12({ vars }: { vars: readonly Var12[] }) {
           <span style={{ fontSize: 16, fontWeight: 600, color: pageCol(key), fontVariantNumeric: "tabular-nums" }}>{val}</span>
         </span>
       ))}
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Begge kan være JSX.
-// final: siste steg. «Ferdig!» står først i overskriften. Grønt er ikke brukt, fordi grønn er restkapasitet (cf).
-export function YellowBox12({ eq, txt, minH = 96, final = false }: { eq: ReactNode; txt: ReactNode; minH?: number; final?: boolean }) {
-  return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: "#1c1917", fontWeight: 600, marginRight: 8 }}>✓ Ferdig!</span>}{eq}</div>}
-      {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{txt}</div>}
     </div>
   );
 }

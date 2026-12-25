@@ -1,21 +1,12 @@
 import { PATH_COLORS } from "../../korteste-vei/farger";
 import { ShortestPathFigure, type DrawnGraph } from "../../korteste-vei/GrafFigur";
-import { Chips, EstimateTable } from "../../korteste-vei/Paneler";
+import { Chips } from "../../korteste-vei/Paneler";
 import { showNumber } from "../../korteste-vei/tekst";
 import type { DijkstraStep } from "./kjoring";
 import "./dijkstra.css";
 
-/** The graph, next to a table with d and π for every node. */
-export function DijkstraFigure({ step, graph }: { step: DijkstraStep; graph: DrawnGraph }) {
-  const { d, pi, S, u, relaxed } = step;
-  return (
-    <div className="dijkstra-figure">
-      <div>
-        <ShortestPathFigure graph={graph} d={d} pi={pi} finished={S} u={u} v={relaxed?.v} />
-        <EstimateTable nodes={graph.V} d={d} pi={pi} marked={[u, relaxed?.v]} />
-      </div>
-    </div>
-  );
+export function DijkstraFigure({ step: { d, pi, S, u, relaxed }, graph }: { step: DijkstraStep; graph: DrawnGraph }) {
+  return <ShortestPathFigure graph={graph} d={d} pi={pi} finished={S} u={u} v={relaxed?.v} />;
 }
 
 /** Q with the lowest d first, so the first node is the next one out, and S in the order the nodes were extracted. */

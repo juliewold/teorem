@@ -2,12 +2,13 @@
 // Venstre: figuren, skalert så den får plass i kolonnen (ingenting kuttes).
 // Høyre: knapper, mørkt Mac-kodevindu med original pseudokode, variabelpanel, gul forklaringsboks og tellere.
 // Variabelfargene er faste i hele forelesningen (V4), og de brukes i figur, variabelpanel, utregninger og forklaring.
-import { useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useContext, type CSSProperties, type ReactNode } from "react";
 import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
 import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
 import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 import { mixWhite } from "../shared/felles-farger";
@@ -161,26 +162,6 @@ function YellowBox({ st }: { st: Pick<Step4<unknown>, "eq" | "txt" | "cond" | "f
       {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{autoEq(st.eq)}</div>}
       {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{richTxt(st.txt)}</div>}
       {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {st.cond}</div>}
-    </div>
-  );
-}
-
-// Figuren skaleres så hele bredden brukes, og så den ikke kuttes. Maks 1,25 på brede skjermer.
-export function FitFig({ w, h, maxScale = 1.25, children }: { w: number; h: number; maxScale?: number; children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [S, setS] = useState(1);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(() => setS(Math.min(maxScale, Math.max(0.35, el.clientWidth / w))));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [w, maxScale]);
-  return (
-    <div ref={ref} style={{ width: "100%", height: h * S, position: "relative", overflow: "hidden" }}>
-      <div style={{ position: "absolute", left: 0, top: 0, width: w, height: h, transform: `scale(${S})`, transformOrigin: "top left" }}>
-        {children}
-      </div>
     </div>
   );
 }

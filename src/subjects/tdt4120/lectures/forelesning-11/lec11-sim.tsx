@@ -137,6 +137,7 @@ const FW_FINAL: FwStep = {
   what: <span>{dS(1, 2)} = {vd(FW.D[1][2])} er den korteste avstanden fra <Nd v={1} /> til <Nd v={2} />, via <Nd v={5} />, <Nd v={4} /> og <Nd v={3} />. Diagonalen er {vd(0)}, så det finnes ingen negativ sykel.</span>,
   s: null
 };
+const FW_ALL = [...FW_STEPS, FW_FINAL];
 
 // Fargede ringer for i, j og k rundt nodene og på indeksene i matrisen.
 function addRoles(roles: Roles, rowRole: IndexRoles, colRole: IndexRoles, { i, j, k }: { i: number; j: number; k: number }) {
@@ -174,14 +175,13 @@ function fwFig({ s }: FwStep) {
 export function SimFloyd() {
   return (
     <Sim11
-      steps={[...FW_STEPS, FW_FINAL]}
+      steps={FW_ALL}
       code={FW_CODE}
       title="Floyd-Warshall på grafen i lysark s. 407 (5 noder, to negative kanter)"
       macTitle="FLOYD-WARSHALL'(W, n)"
       figure={fwFig}
       figW={560}
       figH={506}
-      roundLabel="k"
     />
   );
 }
@@ -254,6 +254,7 @@ const PR_FINAL: PrintStep = {
   banner: <span>Stien er skrevet ut</span>,
   what: <span>Utskriften {PR.out.map((v, k) => <span key={k}><Nd v={v} />{k < PR.out.length - 1 ? " " : ""}</span>)} er stien fra <Nd v={1} /> til <Nd v={2} />. Den er skrevet ut forfra, selv om <BVar c="pi">Π</BVar> ble fulgt baklengs.</span>
 };
+const PR_ALL = [...PR_STEPS, PR_FINAL];
 
 function printFig(st: PrintStep) {
   const s = st.s;
@@ -288,14 +289,13 @@ function printFig(st: PrintStep) {
 export function SimFwPath() {
   return (
     <Sim11
-      steps={[...PR_STEPS, PR_FINAL]}
+      steps={PR_ALL}
       code={PRINT_CODE}
       title="Skriv ut stien fra 1 til 2 med Π (lysark s. 433)"
       macTitle="PRINT-ALL-PAIRS-SHORTEST-PATH(Π, i, j)"
       figure={printFig}
       figW={560}
       figH={506}
-      roundLabel="kall"
     />
   );
 }
@@ -340,6 +340,7 @@ const TC_FINAL: TcStep = {
   what: <span>{vt(1)} betyr at det finnes en vei fra raden til kolonnen, og {vt(0)} betyr at det ikke finnes noen vei.</span>,
   s: null
 };
+const TC_ALL = [...TC_STEPS, TC_FINAL];
 
 function tcFig({ s }: TcStep) {
   const roles: Roles = {};
@@ -365,14 +366,13 @@ function tcFig({ s }: TcStep) {
 export function SimTransClosure() {
   return (
     <Sim11
-      steps={[...TC_STEPS, TC_FINAL]}
+      steps={TC_ALL}
       code={TCP_CODE}
       title="Transitiv lukning på grafen i lysark s. 65 (5 noder, 7 kanter)"
       macTitle="TRANSITIVE-CLOSURE'(G, n)"
       figure={tcFig}
       figW={560}
       figH={506}
-      roundLabel="k"
     />
   );
 }

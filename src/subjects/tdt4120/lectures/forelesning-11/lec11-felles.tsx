@@ -1,17 +1,12 @@
-// Forelesning 11: felles ramme, graf, matrise og kodevindu. Samme oppbygging som Sim10 i forelesning 10:
-// figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
-// Under 820 px skjermbredde legges delene under hverandre.
-import { Fragment, useContext, type CSSProperties, type ReactNode } from "react";
-import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
+// Forelesning 11: graf, matrise og stegene i simuleringene. Alle bruker den felles avspilleren.
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { medNotasjon } from "../../../../components/lesson/notation";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { FitFig } from "../forelesning-04/lec4-felles";
-import { VarsPanel11, YellowBox11, WIN11, VCOL11, EDGE11, CELL11, fmt, type Var11 } from "./lec11-farger";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
+import { VarsPanel11, WIN11, VCOL11, EDGE11, CELL11, fmt, type Var11 } from "./lec11-farger";
 import type { WeightedEdge } from "./lec11-algoritmer";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
 
 type Point = readonly [x: number, y: number];
 export type Layout = Record<string, Point>;
@@ -121,56 +116,23 @@ function colorCode11(text: string) {
 }
 const CODE_MAP: Record<string, string> = { i: "var(--c11-i)", j: "var(--c11-j)", k: "var(--c11-k)", d: "var(--c11-d)", w: "var(--c11-w)", π: "var(--c11-pi)", t: "var(--c11-t)" };
 
-// Felles ramme for simuleringene i forelesning 11.
-// steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st, cur) gir SVG.
+// steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st) gir SVG.
 export type Step11 = { lines: string[]; phase?: string; roundStart: boolean; vars: Var11[]; banner: ReactNode; what: ReactNode };
 type Sim11Props<S extends Step11> = {
-  steps: readonly S[]; code: readonly CodeLine[]; title: string; macTitle: string; figure: (step: S) => ReactNode;
-  figW: number; figH: number; roundLabel: string;
+  steps: readonly S[]; code: readonly CodeLine[]; title: string; macTitle: string; figure: (step: S) => ReactNode; figW: number; figH: number;
 };
-export function Sim11<S extends Step11>({ steps, code, title, macTitle, figure, figW, figH, roundLabel }: Sim11Props<S>) {
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
-  const roundIdx = steps.map((x, k) => (x.roundStart ? k : -1)).filter(k => k >= 0);
-  const nextRound = roundIdx.find(k => k > cur) ?? null;
-  const prevRound = [...roundIdx].reverse().find(k => k < cur) ?? 0;
+export function Sim11<S extends Step11>({ steps, code, title, macTitle, figure, figW, figH }: Sim11Props<S>) {
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <style>{`.sim11-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:14px;align-items:start}@media (max-width:820px){.sim11-grid{grid-template-columns:minmax(0,1fr)}}`}</style>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
-        <b style={{ fontSize: 16 }}>{title}</b>
-        <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
-      </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
-      <div className="sim11-grid" style={{ marginTop: 6 }}>
-        <div style={{ minWidth: 0 }}>
-          <FitFig w={figW} h={figH} maxScale={1.1}>{figure(st)}</FitFig>
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-            <button onClick={S.reset} style={btn}>⏮ Start</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-          </div>
-          {roundIdx.length > 0 && (
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center", marginTop: 5 }}>
-              <button onClick={() => S.go(prevRound)} disabled={cur === 0} style={btn}>⤺ Forrige {roundLabel}-runde</button>
-              <button onClick={() => nextRound !== null && S.go(nextRound)} disabled={nextRound === null} style={btn}>Neste {roundLabel}-runde ⤻</button>
-            </div>
-          )}
-          {showCode && <div style={{ marginTop: 6 }}>
-            <PseudocodeWindow lines={code} active={st.lines} title={macTitle} colorVars={WIN11} colorLine={colorCode11} fontSize="clamp(12px, 2.4vw, 15px)" />
-          </div>}
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel11 vars={s.vars} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox11 eq={s.banner} txt={s.what} final={steps.indexOf(s) === steps.length - 1} />} />}
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      rounds={{ startsAt: step => step.roundStart, label: "k-runde" }}
+      phase={steps[0].phase ? step => step.phase : undefined}
+      figure={step => <FitFig w={figW} h={figH} maxScale={1.1}>{figure(step)}</FitFig>}
+      code={step => <PseudocodeWindow lines={code} active={step.lines} title={macTitle} colorVars={WIN11} colorLine={colorCode11} />}
+      variables={step => <VarsPanel11 vars={step.vars} />}
+      explanation={step => ({ heading: step.banner, text: step.what, finished: step === steps.at(-1) })}
+    />
   );
 }
 

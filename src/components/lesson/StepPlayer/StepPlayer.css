@@ -8,15 +8,36 @@
 .step-player-figure { display: flex; flex: 1 0 auto; align-items: center; justify-content: center; min-width: 0; padding: 8px 0; overflow: hidden; }
 /* What stands below the figure follows it, so the figure does not fill the column. */
 .step-player-figure:not(:last-child) { flex: none; }
-.step-player-side { flex: 0 1 340px; min-width: min(100%, 280px); }
+/* Beside the figure when there is room for both, and below it otherwise. */
+.step-player-figure:has(> .step-player-beside) { flex-wrap: wrap; gap: 8px 12px; }
+.step-player-drawing { flex: 1 1 340px; min-width: 0; }
+.step-player-beside { flex: none; max-width: 100%; overflow-x: auto; }
+.step-player-side { flex: 0 1 clamp(340px, 39%, 440px); min-width: min(100%, 280px); }
 .is-even .step-player-main { flex-grow: 1.4; }
-.is-even .step-player-side { flex-grow: 1; }
+.is-even .step-player-side { flex: 1 1 340px; }
+/* A wide figure has the code and the explanation side by side below it. With plenty of room they stand on the right. */
+.is-wide { container-type: inline-size; }
+.is-wide .step-player-figure { align-items: flex-start; }
+.is-wide .step-player-main, .is-wide .step-player-side { flex: 1 1 100%; }
+@container (min-width: 641px) and (max-width: 1000px) {
+  .is-wide .has-code { display: grid; grid-template-rows: repeat(5, auto) 1fr; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; }
+  .is-wide .has-code > * { grid-column: 1; }
+  .is-wide .has-code > .step-player-code { grid-row: 1 / -1; grid-column: 2; }
+  .is-wide .step-player-code .pseudocode-window { margin-top: 0; }
+}
+@container (min-width: 1001px) {
+  .is-wide .step-player-main { flex-basis: 560px; }
+  .is-wide .step-player-side { flex-basis: 420px; flex-grow: 0; }
+}
 .step-player-controls { display: flex; flex-wrap: wrap; gap: 5px; }
+.step-player-controls + .step-player-controls { margin-top: 5px; }
 .fl-root .step-player-controls button { min-height: 30px; padding: 4px 9px; font-size: 14px; }
 .step-player-side .pseudocode-window { margin-top: 8px; }
 .step-player-explanation { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--explanation-border); border-radius: 10px; background: var(--explanation-surface); color: var(--explanation-text); }
 .step-player-heading { font-size: 17px; font-weight: var(--weight-semibold); }
+.step-player-finished { margin-right: 8px; color: var(--explanation-success); }
 .step-player-text { margin-top: 2px; font-size: 15px; line-height: 1.4; }
+.step-player-note { margin-top: 4px; font-size: 14px; }
 .fl-root .step-player-counters { min-height: 20px; margin: 6px 0 0; gap: 0 10px; font-size: 13px; }
 /* Variables as plain lines, "name = value", in the colour of the variable. */
 .step-player-values { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 16px; font-weight: var(--weight-semibold); }

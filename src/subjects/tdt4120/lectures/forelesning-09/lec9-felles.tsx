@@ -1,14 +1,10 @@
-// Forelesning 9: felles ramme og grafkomponent. Samme oppbygning som Sim8 i forelesning 8:
-// figur til venstre, og høyre kolonne med knapper, Mac-kodevindu, variabelpanel og gul forklaringsboks.
-import { useContext, type ReactNode } from "react";
-import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
+// Forelesning 9: grafkomponenten og stegene i simuleringene. Alle bruker den felles avspilleren.
+import type { ReactNode } from "react";
 import type { CodeLine, NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { FitFig } from "../forelesning-04/lec4-felles";
-import { VarsPanel9, YellowBox9, VCODE9, WIN9, EDGE9, COMP9, CHIP9, Pill9, tint9, lt9, type Var9 } from "./lec9-farger";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
+import { VarsPanel9, VCODE9, WIN9, EDGE9, COMP9, CHIP9, Pill9, tint9, lt9, type Var9 } from "./lec9-farger";
 
 // Den lille vektede grafen som brukes gjennom hele forelesningen (Kruskal, Prim, snitt og sammenligning).
 // 5 noder, 7 kanter, alle vekter ulike. Minimalt spenntre har kantene AB, BC, CD, DE, med vekt 2 + 3 + 4 + 7 = 16.
@@ -128,7 +124,6 @@ export function G9({ nodes, edges, W = 340, H = 280, cutPath }: GraphProps) {
   );
 }
 
-// Felles ramme for simuleringene i forelesning 9.
 /** Ett steg: aktive linjer i pseudokoden, variabler, og teksten i den gule boksen. nxt er linjen en test hopper til. */
 export type Step9 = {
   line: readonly string[]; banner: string; what: string; why?: string; vars: readonly Var9[]; phase?: string; final?: boolean; nxt?: readonly NextLine[];
@@ -138,45 +133,23 @@ type Sim9Props<S extends Step9> = {
   figW?: number; figH?: number; extra?: (step: S) => ReactNode; nodeValues?: (step: S) => ReactNode;
 };
 export function Sim9<S extends Step9>({ steps, code, title, macTitle, figure, figW = 380, figH = 280, extra, nodeValues }: Sim9Props<S>) {
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
   return (
-    <section data-sim="1" style={{ containerType: "inline-size", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <style>{`.sim9-grid,.sim9-figure-values{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}.sim9-figure-values{align-items:center}@container (min-width:700px){.sim9-grid{grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr)}}@container (min-width:900px){.sim9-figure-values{grid-template-columns:minmax(0,1fr) auto}}`}</style>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, justifyContent: "space-between", alignItems: "baseline" }}>
-        <b style={{ fontSize: 16 }}>{title}</b>
-        <span style={{ fontSize: 14, color: "var(--muted)" }}>Steg {cur + 1}/{steps.length}</span>
-      </div>
-      {st.phase && <div style={{ margin: "6px 0 0", padding: "3px 10px", borderRadius: 10, background: "var(--line)", fontWeight: 600, fontSize: 14, display: "inline-block" }}>{st.phase}</div>}
-      <div className="sim9-grid" style={{ marginTop: 6 }}>
-        <div style={{ minWidth: 0 }}>
-          <div className={nodeValues ? "sim9-figure-values" : undefined}>
-            <FitFig w={figW} h={figH} maxScale={1.2}>{figure(st)}</FitFig>
-            {nodeValues?.(st)}
-          </div>
-          {extra && <div style={{ marginTop: 6 }}>{extra(st)}</div>}
-        </div>
-        <div style={{ minWidth: 0 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-            <button onClick={S.reset} style={btn}>⏮ Start</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-          </div>
-          {showCode && <ReservertHoyde steg={steps} st={st} aktiv={[...st.line]} vis={(s, a) => (
-            <div style={{ marginTop: 6 }}>
-              <PseudocodeWindow lines={code} active={a} next={s.nxt} title={macTitle} colors={VCODE9} colorVars={WIN9} fontSize="clamp(12px, 2.4vw, 15px)" />
-            </div>
-          )} />}
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel9 vars={s.vars} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox9 eq={s.banner} txt={s.what} final={s.final} minH={110} extra={s.why && <div style={{ fontSize: 14, marginTop: 4, color: "#57534e" }}>{lt9(s.why)}</div>} />} />}
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      phase={steps[0].phase ? step => step.phase : undefined}
+      figure={step => <FitFig w={figW} h={figH} maxScale={1.2}>{figure(step)}</FitFig>}
+      besideFigure={nodeValues}
+      belowFigure={extra}
+      code={step => <PseudocodeWindow lines={code} active={step.line} next={step.nxt} title={macTitle} colors={VCODE9} colorVars={WIN9} />}
+      variables={step => <VarsPanel9 vars={step.vars} />}
+      explanation={step => ({
+        heading: lt9(step.banner),
+        text: lt9(step.what),
+        extra: step.why && <div className="step-player-note">{lt9(step.why)}</div>,
+        finished: step.final,
+      })}
+    />
   );
 }
 

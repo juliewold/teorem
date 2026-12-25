@@ -32,19 +32,25 @@ Tegninger som flere algoritmer deler, ligger i `bibliotek/visninger/` (`ValueBox
 
 Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. `bibliotek/korteste-vei/` har Relax, fargene, tekstene, panelene
 og grafen som er felles for RELAX, Bellman-Ford, DAG-Shortest-Paths og Dijkstra. De tre første har fortsatt sine egne
-kjøringer og den eldre rammen `Sim10` i forelesning 10. De henter resten herfra.
+kjøringer i forelesning 10. De henter resten herfra.
 
 ## Felles byggeklosser
 
 - **`StepPlayer`** eier knappene, plasseringen, telleren og den stabile høyden. Den som bruker den, tegner hver del av steget:
-  `phase`, `figure`, `belowFigure`, `code`, `variables`, `question`, `explanation` og `footer`. Den skal ikke ha valg som bare gjelder én algoritme.
+  `phase`, `figure`, `besideFigure`, `belowFigure`, `code`, `variables`, `question`, `explanation` og `footer`. Den skal ikke ha valg som bare gjelder én algoritme.
   - `columns="even"` deler bredden jevnere, når figuren er kompakt og forklaringene er lange. Ellers får figuren all ekstra plass.
+    `columns="wide"` er for brede figurer, som to nettverk side om side. De får hele bredden, med resten under, når det er trangt.
+  - `rounds` gir knapper som hopper mellom runder. `startsAt` sier hvilke steg som starter en runde, og `label` hva en runde heter («k-runde»).
+    Knappene vises bare når simuleringen har runder.
   - `phase` er delen av kjøringen steget hører til, for algoritmer som gjentar de samme stegene for hver node eller runde.
+  - `besideFigure` er verdier som hører til figuren, for eksempel d og π for hver node. De står under figuren når det er trangt.
   - `belowFigure` er det algoritmen holder på ved siden av figuren, for eksempel en kø. Høyden er reservert.
   - `question` er et spørsmål steget svarer på. Det står rett over forklaringen, i samme felt.
   - `explanation` gir overskrift og tekst. Avspilleren eier utseendet, så forklaringene er like i alle algoritmer.
+    `finished` setter «Ferdig!» først i siste steg.
 - **`StepCounters`** viser det algoritmen har telt, i `footer`. Klassen `step-player-values` gir et enkelt variabelpanel («navn = verdi»),
   og `step-player-fixed-figure` er for figurer tegnet i faste piksler. De rulles sidelengs når skjermen er smalere.
+- **`FitFig`** skalerer en figur tegnet i faste piksler, så den fyller bredden og aldri kuttes.
 - **`PseudocodeWindow`** viser pseudokode i alle forelesningene i TDT4120. `colors` gir variabelfargene, og `colorLine` erstatter
   fargeleggingen når notasjonen krever det (F11 og F12). Lange linjer brytes, og fortsettelsen
   står to tegn lenger inn enn linjen den hører til.

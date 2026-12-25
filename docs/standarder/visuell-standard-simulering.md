@@ -288,8 +288,8 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 ## 22. Layout: kompakt, med graf, kode og forklaring samtidig
 
 - **Figuren til venstre** med begge panelene side om side. Kontrollknappene står øverst i høyre kolonne.
-- **Kodevinduet, variabelpanelet og den gule boksen til høyre** (`grid-template-columns: minmax(0,1fr) minmax(340px,420px)`, `sim12-main`). Det gir hele simuleringen på en Mac-skjerm uten scrolling.
-- **Under 1000 px simuleringsbredde** legges kodevinduet og forklaringen ved siden av hverandre under figuren. Under 640 px stables alt. Bruddpunktene er container queries på `sim12-box`, ikke viewport-bredder.
+- **Kodevinduet, variabelpanelet og den gule boksen til høyre** (`columns="wide"` i `StepPlayer`). Det gir hele simuleringen på en Mac-skjerm uten scrolling.
+- **Under 1000 px simuleringsbredde** legges kodevinduet og forklaringen ved siden av hverandre under figuren. Under 640 px stables alt. Bruddpunktene er container queries i `StepPlayer.css`, ikke viewport-bredder.
 - **Grafene skal ikke bli små.** Panelene skaleres med `FitFig`, med maks 1,2 ganger. Under 375 px blir figuren mindre enn en halv skjerm, og det er en kjent begrensning.
 
 ## 25. Delt løsning for gul forklaringsboks og aktiv kodelinje

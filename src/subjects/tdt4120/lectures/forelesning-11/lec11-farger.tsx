@@ -6,7 +6,6 @@
 // Variabler i simuleringene (samme farge i graf, matrise, pseudokode, brikker, gul boks og formler):
 //   i  blå, j  rosa, k  violett, d  grønn, π  brungull, w  skifer, t  lime.
 // Negative vekter og negative avstander er røde. Det er ikke en variabel.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import type { CSSProperties, ReactNode } from "react";
 import { formulaColour } from "../../../../components/common/MathText/texToHtml";
 import { mixWhite } from "../shared/felles-farger";
@@ -159,17 +158,6 @@ export function VarsPanel11({ vars }: { vars: readonly Var11[] }) {
           </span>
         );
       })}
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen: overskrift (eq) og én kort forklaring (txt). Begge kan være JSX.
-// final: siste steg. Overskriften starter med «Ferdig!» i grønt (visuell standard, avsnitt 31).
-export function YellowBox11({ eq, txt, minH = 96, final = false }: { eq: ReactNode; txt: ReactNode; minH?: number; final?: boolean }) {
-  return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{final && <span style={{ color: OK11, fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{eq}</div>}
-      {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{txt}</div>}
     </div>
   );
 }
