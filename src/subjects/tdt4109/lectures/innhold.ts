@@ -1,6 +1,4 @@
 import type { ComponentType, JSX } from "react";
-import { OversiktF1 } from "./forelesning-01/oversikt";
-import { TEMAER_F1 } from "./forelesning-01/temaer";
 import { OversiktF2 } from "./forelesning-02/oversikt";
 import { TEMAER_F2 } from "./forelesning-02/temaer";
 import { OversiktF3 } from "./forelesning-03/oversikt";
@@ -29,7 +27,6 @@ export type Tema = { id: number; label: string; title: string; C: () => JSX.Elem
 export type LectureContent = { themes: Tema[]; Oversikt: ComponentType };
 
 export const CONTENT: Record<string, LectureContent> = {
-  f1: { themes: TEMAER_F1, Oversikt: OversiktF1 },
   f2: { themes: TEMAER_F2, Oversikt: OversiktF2 },
   f3: { themes: TEMAER_F3, Oversikt: OversiktF3 },
   f4: { themes: TEMAER_F4, Oversikt: OversiktF4 },
