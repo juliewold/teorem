@@ -104,8 +104,6 @@ function searchSteps(A: number[], v: number): Step[] {
   }
 }
 
-const BS_STEPS = searchSteps(BS_A, BS_V);
-
 // Plassene i figuren
 const CELL = 84;   // størrelse på tallboksen
 const GAP = 14;    // luft mellom boksene
@@ -133,7 +131,7 @@ function rb(s: string): ReactNode {
 }
 
 // Figuren: én rad. Søkeområdet er tydelig, og elementene utenfor dimmes. Pilen peker fra v til midten.
-function BsFigure({ st, A }: { st: Step; A: number[] }) {
+function BsFigure({ st, A, v }: { st: Step; A: number[]; v: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [S, setS] = useState(1);
   useLayoutEffect(() => {
@@ -171,7 +169,7 @@ function BsFigure({ st, A }: { st: Step; A: number[] }) {
         {/* Søkeverdien v som en farget tallboks */}
           <div style={{ position: "absolute", left: 0, top: 0, display: "flex", alignItems: "center", gap: 10 }}>
             <span style={{ fontWeight: 600, fontSize: 22, color: "var(--v-B)" }}>v</span>
-            <span style={{ width: 62, height: 50, boxSizing: "border-box", border: "3px solid var(--v-B)", borderRadius: 10, background: BS_SOFT.v, color: "var(--v-B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 24 }}>{BS_V}</span>
+            <span style={{ width: 62, height: 50, boxSizing: "border-box", border: "3px solid var(--v-B)", borderRadius: 10, background: BS_SOFT.v, color: "var(--v-B)", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 600, fontSize: 24 }}>{v}</span>
             <span style={{ fontSize: 14, color: "var(--muted)" }}>søkeverdi</span>
           </div>
         {/* Søkeområdet: en tynn bøyle over de aktive elementene */}
@@ -246,11 +244,8 @@ function VarsB({ vars }: { vars: Variable[] }) {
 }
 
 export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
-  const steps = useMemo(() => {
-    if (!example) return BS_STEPS;
-    const target = example === "first" ? BS_A[Math.floor((BS_A.length - 1) / 2)] : BS_A[BS_A.length - 1];
-    return searchSteps(BS_A, target);
-  }, [example]);
+  const target = example === "first" ? BS_A[Math.floor((BS_A.length - 1) / 2)] : example === "last" ? BS_A[BS_A.length - 1] : BS_V;
+  const steps = useMemo(() => searchSteps(BS_A, target), [target]);
   const { showCode, showExplanation } = useContext(SimulationPresentation);
   const S = useSteps(steps.length);
   const cur = Math.min(S.i, steps.length - 1);
@@ -261,7 +256,7 @@ export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
       <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 4px" }}>
         <div style={{ width: "100%", maxWidth: FIG_W + 40 }}>
-          <ReservertHoyde steg={steps} st={st} vis={x => <BsFigure st={x} A={BS_A} />} />
+          <ReservertHoyde steg={steps} st={st} vis={x => <BsFigure st={x} A={BS_A} v={target} />} />
         </div>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>

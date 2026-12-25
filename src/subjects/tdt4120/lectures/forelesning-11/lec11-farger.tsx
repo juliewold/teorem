@@ -16,7 +16,7 @@ import { mixWhite } from "../shared/felles-farger";
 // i mørk modus). Hver rolle har én tonefamilie, og rollene er holdt tydelig fra hverandre (i, j, k, d og π).
 export const ROLLE11 = {
   i:   { light: "#1d4ed8", dark: "#93c5fd" },  // blå: rad og indeks i
-  j:   { light: "#db2777", dark: "#f9a8d4" },  // rosa: kolonne og indeks j
+  j:   { light: "#be185d", dark: "#f9a8d4" },  // rosa: kolonne og indeks j
   k:   { light: "#7c3aed", dark: "#c4b5fd" },  // violett: mellomnoden k
   d:   { light: "#15803d", dark: "#86efac" },  // grønn: avstand d
   pi:  { light: "#854d0e", dark: "#e9c46a" },  // brungull: forgjenger π

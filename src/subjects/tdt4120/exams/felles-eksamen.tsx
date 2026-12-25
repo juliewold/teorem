@@ -3,6 +3,7 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 import * as React from "react";
 import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
+import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { ExamTask, ExamTaskSolution, ExamTaskText, type ExamOrigin } from "../../../components/lesson/ExamTask/ExamTask";
 import { AsymFig, type AsymFigProps } from "../lectures/shared/felles-asymptotisk-figur";
 import { examQuestionNumber, type ExamBankCard } from "../../../services/exams/examBank/examBankModel";
@@ -34,11 +35,13 @@ const errorMessage = (error: unknown) => error instanceof Error ? error.message 
 // Løsningsforslaget kommer fra databasen. Klientkoden har ikke løsningsfeltene.
 export function SolutionBlock({ solution, shared = false }: { solution: BankSolutionData; shared?: boolean }) {
   const s = solution;
+  const code = s.code && <PseudocodeWindow title="Python" lines={s.code.split("\n").map((t, k) => ({ n: String(k + 1), ln: k + 1, t }))} />;
   if (shared) {
     return (
       <ExamTaskSolution note={s.note} written={s.answer} thinking={s.thinking}
         figure={<><VisBlock vis={s.vis as Vis} />{s.fig ? <AsymFig {...(s.fig as AsymFigProps)} /> : null}</>}
         steps={((s.steps ?? []) as SolutionLine[]).map(step => typeof step === "string" ? step : rt(step.m))}
+        code={code}
         mistakes={s.traps?.map(({ t, why }) => ({ answer: t, why }))} />
     );
   }
@@ -50,6 +53,7 @@ export function SolutionBlock({ solution, shared = false }: { solution: BankSolu
       {s.fig ? <AsymFig {...(s.fig as AsymFigProps)} /> : null}
       <h4>Steg for steg</h4>
       <Steps steps={(s.steps ?? []) as SolutionLine[]} />
+      {code && <><h4>Ferdig kode</h4>{code}</>}
       {s.thinking && s.thinking.length > 0 && (
         <>
           <h4>Slik tenker du</h4>

@@ -8,6 +8,8 @@ export type BankCheck = { correct: boolean; correctChoices: number[] };
 export type BankSolution = {
   note?: string;
   steps?: unknown[];
+  /** Ferdig Python-kode, for oppgaver der studenten skal skrive et program. */
+  code?: string;
   thinking?: string[];
   traps?: { t: string; why: string }[];
   answer?: string;

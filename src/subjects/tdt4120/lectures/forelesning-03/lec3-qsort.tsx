@@ -6,7 +6,7 @@
 // Resultatraden står nederst. Tidligere rader dempes når de ikke er aktive.
 // Fargeregel: én rolle, én farge. i blå, j oransje, x rosa (pivot), > x fiolett, ferdig grønn,
 // ikke undersøkt grå stiplet. Samme farge brukes i tallboksene, buepilene, variabelpanelet og forklaringen.
-import { Fragment, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { PART_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
 import { GUL_BOKS } from "../shared/felles-gul-boks";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
@@ -381,17 +381,27 @@ function qsRich(s: string): ReactNode {
   });
 }
 
+/** How wide the tree is in its widest step, with frames and markers. A row can be wider than W, and the scale must be the same in every step. */
+function treeWidth(steps: Step[]): number {
+  const half = steps.flatMap(({ nodes, marks }) => Object.values(nodes).map(({ id, cx, len }) => {
+    const row = ((len - 1) * CSP + CELL) / 2 + 8;
+    const leftMarker = marks.some(({ node, idx }) => node === id && idx < 0) ? 28 : 0;
+    return Math.abs(cx - W / 2) + row + leftMarker;
+  }));
+  return Math.max(W, 2 * Math.max(...half));
+}
+
 // Tegningen. data-chk merker elementer som testes for overlapp og kutting.
-function QsTree({ st }: { st: Step }) {
+function QsTree({ st, width }: { st: Step; width: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const [S, setS] = useState(1);
   useLayoutEffect(() => {
     const el = ref.current;
     if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(() => setS(Math.min(1, Math.max(0.4, el.clientWidth / W))));
+    const ro = new ResizeObserver(() => setS(Math.min(1, Math.max(0.4, el.clientWidth / width))));
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [width]);
   const nodes = st.nodes;
   const list = Object.values(nodes);
   const maxRow = list.length ? Math.max(...list.map(n => n.row)) : 0;
@@ -488,7 +498,7 @@ function QsTree({ st }: { st: Step }) {
               {badges}
               {cells}
               {markerEls}
-              {node.kind === "res" && <div data-chk="label" style={{ position: "absolute", left: 0, top: top + CELL / 2 - 8, fontSize: 12, fontWeight: 600, color: "var(--green)" }}>resultat</div>}
+              {node.kind === "res" && <div data-chk="label" style={{ position: "absolute", left: 0, ...(cellX(node, 0) - CELL / 2 >= 52 ? { top: top + CELL / 2 - 8 } : { top: top + CELL + 22, width: W, textAlign: "center" }), fontSize: 12, fontWeight: 600, color: "var(--green)" }}>resultat</div>}
             </div>
           );
         })}
@@ -536,6 +546,7 @@ export function SimPartition({ showCode = true, showExplanation = true }: {
 
 function QsSim({ steps, code, title, showCode = true, showExplanation = true }: { steps: Step[]; code: CodeLine[]; title: string; showCode?: boolean; showExplanation?: boolean }) {
   const S = useSteps(steps.length);
+  const width = useMemo(() => treeWidth(steps), [steps]);
   const cur = Math.min(S.i, steps.length - 1);
   const st = steps[cur];
   const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
@@ -543,7 +554,7 @@ function QsSim({ steps, code, title, showCode = true, showExplanation = true }: 
     <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
         <div style={{ flex: "1 1 420px", minWidth: 0 }}>
-          <ReservertHoyde steg={steps} st={st} vis={s => <QsTree st={s} />} />
+          <ReservertHoyde steg={steps} st={st} vis={s => <QsTree st={s} width={width} />} />
         </div>
         <div style={{ flex: "0 1 400px", minWidth: "min(100%, 300px)" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
