@@ -22,7 +22,7 @@ test("pages take teaching content from the library, not from a lecture", () => {
 });
 
 // The lectures whose algorithms have moved to the library. The rest follow one group at a time.
-const moved = /^src\/subjects\/tdt4120\/lectures\/forelesning-(?:0[3-9]|1[012])\//;
+const moved = /^src\/subjects\/tdt4120\/lectures\/forelesning-(?:02a|0[3-9]|1[012])\//;
 test("the algorithm bank, the flashcards and the curriculum summary do not take content from a lecture that has moved", () => {
   const consumers = /^src\/subjects\/tdt4120\/(?:flashcards\/|lessons\/|lectures\/(?:algoritmebank\/|laeringsmal|oversikt))/;
   assert.ok(modules.filter(name => consumers.test(name)).length > 10);

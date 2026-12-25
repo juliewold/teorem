@@ -26,6 +26,18 @@ test("the algorithm bank has unique entry names", () => {
   assert.equal(new Set(bankNames).size, bankNames.length);
 });
 
+// The file has no type check, so a constant that is missing is first found when the page is opened.
+test("the algorithm bank can be opened, and every entry finds its simulation and code", async () => {
+  const { ALG_BANK, pseudoOf, simOf } = await load("lectures/algoritmebank/algoritmebanken.tsx");
+  const entries = ALG_BANK.flatMap(({ items }) => items);
+  assert.deepEqual(entries.map(entry => entry.n).sort(), [...bankNames].sort());
+  for (const entry of entries) {
+    simOf(entry);
+    const code = pseudoOf(entry);
+    if (code) assert.ok(code.length > 0, entry.n);
+  }
+});
+
 test("every runtime, variable and explanation key names an entry in the bank", () => {
   const names = new Set(bankNames);
   for (const key of Object.keys(VARIABLER)) assert.ok(names.has(key), `VARIABLER: ukjent oppføring «${key}»`);

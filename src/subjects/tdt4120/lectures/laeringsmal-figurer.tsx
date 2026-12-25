@@ -3,7 +3,10 @@
 // Figuren lastes først når læringsmålet åpnes. Mål uten egen figur har formler, tabeller eller eksempler i forklaringen.
 import * as React from "react";
 import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
-import { SimDynV, SimHashV, SimListV, SimStackV } from "./forelesning-02a/lec2a-sim";
+import { ChainedHashSimulation } from "../bibliotek/algoritmer/chained-hash/Simulering";
+import { ListDeleteSimulation } from "../bibliotek/algoritmer/list-delete/Simulering";
+import { StackSimulation } from "../bibliotek/algoritmer/stack/Simulering";
+import { TableInsertSimulation } from "../bibliotek/algoritmer/table-insert/Simulering";
 import { SimReduction } from "./forelesning-02b/lec2b-reduksjon-sim";
 import { MergeSortSimulation } from "../bibliotek/algoritmer/merge-sort/Simulering";
 import { QuicksortSimulation } from "../bibliotek/algoritmer/quicksort/Simulering";
@@ -56,10 +59,10 @@ import { N14ChainFig, N14CycleCompareFig, N14DomFig, N14SubsetTable, N14ThreeCnf
 
 export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "A8": InsertionSortSimulation,
-  "B1": SimStackV,
-  "B2": SimListV,
-  "B3": SimHashV,
-  "B5": SimDynV,
+  "B1": StackSimulation,
+  "B2": ListDeleteSimulation,
+  "B3": ChainedHashSimulation,
+  "B5": TableInsertSimulation,
   "B7": SimReduction,
   "C3": BinarySearchSimulation,
   "C4": MergeSortSimulation,

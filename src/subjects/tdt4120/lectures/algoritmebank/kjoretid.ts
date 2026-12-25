@@ -19,33 +19,6 @@ const RANG: Record<string, number> = { "Beste": 1, "Alle tilfeller": 2, "Forvent
 const FARGE: Record<string, string> = { "Beste": "green", "Alle tilfeller": "blue", "Forventet": "teal", "Gjennomsnittlig": "purple", "Amortisert": "orange", "Verste": "red" };
 
 export const KT: Record<string, string[][]> = {
-  "Stakk: PUSH og POP": [
-    ["Alle tilfeller", "$\\Theta(1)$", "ingen løkke, fast antall steg"]],
-  "Kø: ENQUEUE og DEQUEUE": [
-    ["Alle tilfeller", "$\\Theta(1)$", "ingen løkke, fast antall steg"]],
-  "Lenket liste: LIST-PREPEND og LIST-INSERT": [
-    ["Alle tilfeller", "$\\Theta(1)$", "endrer et fast antall pekere"]],
-  "Lenket liste: LIST-SEARCH og LIST-DELETE": [
-    ["LIST-SEARCH, verste", "$\\Theta(n)$", "Et treff bakerst eller et mislykket søk krever at alle $n$ noder sjekkes."],
-    ["LIST-DELETE, dobbel", "$\\Theta(1)$", "har pekeren $x$ og $x.prev$"],
-    ["LIST-DELETE, enkel, verste", "$\\Theta(n)$", "Må finne forgjengeren fra listens start hvis bare noden som skal slettes er gitt."]],
-  "Hashtabell med kjeding: CHAINED-HASH-INSERT": [
-    ["Insert", "$\\Theta(1)$", "Hash i konstant tid og sett noden først uten duplikatsjekk."],
-    ["Søk, forventet", "$\\Theta(1+\\alpha)$", "Med uniform hashing, også over uniformt valgte lagrede nøkler ved vellykket søk. Hashingen tar konstant tid."],
-    ["Søk, verste", "$\\Theta(n)$", "Alle nøklene kan ligge i samme bøtte."],
-    ["Delete", "$\\Theta(1)$", "Med konstant tid for hashing, gitt node og dobbeltlenket kjede."]],
-  "Perfekt hashing": [
-    ["Verste", "$O(1)$", "for et fast sett nøkler: to oppslag"]],
-  "Tabell og matrise: adressering": [
-    ["Alle tilfeller", "$\\Theta(1)$", "én formel for adressen"]],
-  "Direkte adressering": [
-    ["Alle tilfeller", "$\\Theta(1)$", "ett oppslag i tabellen"]],
-  "Tabelldobling: TABLE-INSERT": [
-    ["Amortisert", "$\\Theta(1)$", "per innsetting, over en følge av innsettinger"],
-    ["Verste", "$\\Theta(n)$", "innsettingen som dobler tabellen kopierer alle elementene"]],
-  "MULTIPOP (aggregert analyse)": [
-    ["Ett kall", "$\\Theta(1+\\min(k,s))$", "Løkka stopper etter $k$ uttak eller når den er tom."],
-    ["Amortisert per stakkoperasjon", "$O(1)$", "Fra tom stakk kan hver Push belastes for høyst én senere fjerning. Dette gjelder en sekvens av Push, Pop og Multipop."]],
   "Reduksjoner (Karp, Cook og Levin)": [
     ["Ikke en algoritme", "Ingen kjøretid", "en reduksjon må være polynomisk, og det er det som gjør beviset gyldig"]],
   "CIRCUIT-SAT": [
@@ -89,16 +62,12 @@ export const KT: Record<string, string[][]> = {
 
 // Variabler i kjøretidsuttrykkene. Vises under tabellen på detaljsiden.
 export const VARIABLER: Record<string, string> = {
-  "Hashtabell med kjeding: CHAINED-HASH-INSERT": "$n$ = antall nøkler, $m$ = antall bøtter, $\\alpha = n/m$ er lastfaktoren",
-  "Tabelldobling: TABLE-INSERT": "$n$ = antall innsettinger",
-  "MULTIPOP (aggregert analyse)": "$k$ = maksimalt antall uttak, $s$ = antall elementer på stakken før kallet.",
   "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $E$ = antall kanter, $T$ = tid per beslutningskall",
   "VERIFY-SHORT-PATH": "$n$ = antall noder i stien",
   "VERIFY-LONG-PATH": "$n$ = antall noder i stien",
   "CLIQUE (klikk)": "$k$ = størrelsen på klikken",
   "SUBSET-SUM": "$n$ = antall tall, $t$ = summen vi leter etter",
   "VERTEX-COVER": "$k$ = størrelsen på dekket, $E$ = antall kanter",
-  "Lenket liste: LIST-SEARCH og LIST-DELETE": "$n$ = antall noder i listen",
   "HAM-CYCLE": "$V$ = antall noder",
   "TSP": "$V$ = antall noder",
   "Binært ryggsekkproblem": "$n$ = antall gjenstander, $W$ = kapasiteten"

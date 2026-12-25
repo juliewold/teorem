@@ -9,7 +9,6 @@ import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
 import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
 import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAS_SHORT, N13_VERIFY_LONG, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { colorPseudo, rt } from "../shared/felles-komponenter";
@@ -33,8 +32,6 @@ export function algSlug(name) {
 const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
 // Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
 const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
-const DIRECT_CODE = multiCode([["DIRECT-ADDRESS-SEARCH(T, k)", ["return T[k]"]], ["DIRECT-ADDRESS-INSERT(T, x)", ["T[x.key] = x"]], ["DIRECT-ADDRESS-DELETE(T, x)", ["T[x.key] = NIL"]]]);
-const MULTIPOP_CODE = multiCode([["MULTIPOP(S, k)", ["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]]]);
 
 // Simulering og pseudokode kommer fra fagbiblioteket. Oppføringene som ikke er flyttet ennå, har dem her.
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
@@ -64,16 +61,16 @@ export const ALG_BANK = [
     { n: "Tree-Delete og Transplant", l: "5" }
   ] },
   { cat: "Datastrukturer", items: [
-    { n: "Tabell og matrise: adressering", l: "2a", d: "Tabeller ligger i sammenhengende minne, så et element finnes ved å regne ut adressen: adresse(A[i]) = a + b·(i − s), der a er startadressen, b er størrelsen per element og s er startindeksen. Oppslag er O(1)." },
-    { n: "Direkte adressering", l: "2a", d: "Nøkkelen er indeksen i tabellen, så søk, innsetting og sletting er ett oppslag.", pseudo: DIRECT_CODE, },
-    { n: "Stakk: PUSH og POP", l: "2a", d: "Legger inn og tar ut elementer øverst i en stakk (LIFO).", sim: SimStackV, pseudo: ST_CODE_V, },
-    { n: "Kø: ENQUEUE og DEQUEUE", l: "2a", d: "Legger inn bakerst og tar ut først (FIFO), i en sirkulær tabell.", sim: SimQueueV, pseudo: QU_CODE_V, },
-    { n: "Lenket liste: LIST-PREPEND og LIST-INSERT", l: "2a", d: "Innsetting først, eller etter en node vi allerede har en peker til. Pekerne endres i en bestemt rekkefølge.", sim: SimListInsV, pseudo: LI_INS_CODE_V, },
-    { n: "Lenket liste: LIST-SEARCH og LIST-DELETE", l: "2a", d: "Søk etter nøkkelen, og sletting av noden vi har en peker til.", sim: SimListV, pseudo: LI_CODE_V, },
-    { n: "Hashtabell med kjeding: CHAINED-HASH-INSERT", l: "2a", d: "Hashfunksjon velger bøtte, og kollisjoner legges i en kjede i bøtta.", sim: SimHashV, pseudo: HA_CODE_V, },
-    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1) i verste tilfelle." },
-    { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDynV, pseudo: DY_CODE_V, },
-    { n: "MULTIPOP (aggregert analyse)", l: "2a", d: "Fjerner de $k$ øverste elementene fra en stakk, eller alle hvis det er færre.", pseudo: MULTIPOP_CODE, },
+    { n: "Tabell og matrise: adressering", l: "2a" },
+    { n: "Direkte adressering", l: "2a" },
+    { n: "Stakk: PUSH og POP", l: "2a" },
+    { n: "Kø: ENQUEUE og DEQUEUE", l: "2a" },
+    { n: "Lenket liste: LIST-PREPEND og LIST-INSERT", l: "2a" },
+    { n: "Lenket liste: LIST-SEARCH og LIST-DELETE", l: "2a" },
+    { n: "Hashtabell med kjeding: CHAINED-HASH-INSERT", l: "2a" },
+    { n: "Perfekt hashing", l: "2a" },
+    { n: "Tabelldobling: TABLE-INSERT", l: "2a" },
+    { n: "MULTIPOP (aggregert analyse)", l: "2a" },
     { n: "Rotfestede trær", l: "5" },
     { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5" },
     { n: "MAX-HEAPIFY", l: "5" },
