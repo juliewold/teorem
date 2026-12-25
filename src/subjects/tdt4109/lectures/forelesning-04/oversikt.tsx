@@ -34,14 +34,14 @@ export function OversiktF4() {
           <p>Å endre selve listen mens du går gjennom den, kommer i forelesning 6.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Løkker er med i de fleste oppgavene, både der du skal følge ferdig kode og der du skal skrive egne funksjoner. Vanlige feller er grensen i <code>range</code>, <code>return</code> på feil innrykk og løkker som aldri stopper. Tema 4.10 har oppgaver av samme type som på eksamen.</p>
+          <p>Løkker er med i de fleste oppgavene, både der du skal følge ferdig kode og der du skal skrive egne funksjoner. Vanlige feller er grensen i <code>range</code>, <code>return</code> på feil innrykk og løkker som aldri stopper. Tema 4.10 har oppgaver der løkker er en del av løsningen.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
           <ul>
             {mal.map((m, i) => <li key={i}>{m.kode} {m.tekst} <span className="itgk-merk">{m.kilder.join(", ")}</span></li>)}
           </ul>
-          <p className="lec-ov-small">Koder som F-1 og H-8 er pensumnotatbøkene. ØF er øvingsforelesning.</p>
+          <p className="lec-ov-small">Kodene F-1 til F-10, FP og H-8 er pensumnotatbøkene for uke 35 og 37. ØF er øvingsforelesning.</p>
         </LectureOverviewSection>
       </LectureOverviewSections>
     </div>
