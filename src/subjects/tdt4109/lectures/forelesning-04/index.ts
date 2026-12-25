@@ -17,7 +17,7 @@ export const LECTURE_F4 = defineLecture({
     { id: 7, label: "4.7", title: "Avbryt en løkke" },
     { id: 8, label: "4.8", title: "Løkker i løkker" },
     { id: 9, label: "4.9", title: "Løkker du bør kjenne igjen" },
-    { id: 10, label: "4.10", title: "Oppgaver på eksamensnivå" },
+    { id: 10, label: "4.10", title: "Oppgaver med løkker" },
     { id: 11, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),

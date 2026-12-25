@@ -23,7 +23,7 @@ export function TemaFor() {
 
       <h3>Velg hva som skal skje med hver verdi</h3>
       <KodeMedUtskrift kode={PROGRAM.medIf} />
-      <p>Løkken går gjennom alle fire. <code>if</code> avgjør hvilke som gir utskrift. Denne kombinasjonen, en løkke med en betingelse inni, går igjen i nesten alle eksamensoppgaver.</p>
+      <p>Løkken går gjennom alle fire. <code>if</code> avgjør hvilke som gir utskrift. Denne kombinasjonen, en løkke med en betingelse inni, går igjen i mange oppgaver.</p>
 
       <h3>Hva skjer med variabelen?</h3>
       <p>Den er en vanlig variabel, og den finnes fortsatt når løkken er ferdig. Da har den den siste verdien:</p>

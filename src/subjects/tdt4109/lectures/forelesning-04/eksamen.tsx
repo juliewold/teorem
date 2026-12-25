@@ -6,11 +6,11 @@ import { Runder } from "../shared/lokker";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
 
-// Tema 4.10: oppgaver på eksamensnivå.
+// Tema 4.10: oppgaver med løkker.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Løkker er sjelden en egen oppgave på eksamen. De er med i nesten alle oppgavene: du skal følge dem, fylle dem ut, finne feil i dem og skrive dem selv.</p>
+      <p>Løkker står sjelden alene i en oppgave. De er med i mange av oppgavene: du skal følge dem, fylle dem ut, finne feil i dem og skrive dem selv.</p>
 
       <h3>Oppgave 1: Hvor mange verdier?</h3>
       <p>Hvor mange verdier gir hver <code>range</code>?</p>
@@ -37,7 +37,7 @@ export function TemaEksamen() {
       </>}>
         <p>Prøv alltid tre spørsmål: Blir betingelsen sann i det hele tatt? Endrer <code>x</code> seg? Kan utregningen feile?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «Fyll inn 2» i 2023. Funksjonen er en annen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Fyll inn det som mangler</h3>
       <p>Funksjonen <code>skjul(tekst)</code> skal returnere teksten der alle sifre er byttet ut med <code>#</code>.</p>
@@ -56,7 +56,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hva skal stå på de fem plassene?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som oppgavene med tomme felt i 2023 og 2024. Oppgaven er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 4: Hvilket forslag er riktig?</h3>
       <p><code>stigende(t)</code> skal returnere <code>True</code> hvis hver verdi i listen er større enn den forrige. <code>t[i]</code> er verdien på plass <code>i</code>, slik som i en tekst.</p>
@@ -69,14 +69,14 @@ export function TemaEksamen() {
       <ProvSelv svar={<>
         <p><b>Forslag 1</b> går en runde for langt. I siste runde finnes ikke <code>t[i + 1]</code>.</p>
         <Testtabell kode={PROGRAM.stigende1} tester={TESTER.stigende} />
-        <p><b>Forslag 2</b> har <code>return True</code> inne i løkken. Den sjekker bare de to første verdiene.</p>
+        <p><b>Forslag 2</b> har <code>return True</code> står inne i løkken, så funksjonen svarer etter den første sammenligningen. Den sjekker bare det første paret.</p>
         <Testtabell kode={PROGRAM.stigende2} tester={TESTER.stigende} />
         <p><b>Forslag 3</b> er riktig. Det starter på 1 og ser bakover, så begge plassene finnes alltid.</p>
         <Testtabell kode={PROGRAM.stigende3} tester={TESTER.stigende} />
       </>}>
         <p>Prøv forslagene med <code>[1, 4, 9]</code>, <code>[1, 9, 4]</code> og <code>[5, 5]</code>. Forslag 1 gir riktig svar for to av dem. Hvorfor er det likevel feil?</p>
       </ProvSelv>
-      <p className="itgk-merk">Sammenligning av naboer i en liste var tema både høsten 2025 og i august 2026. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 5: Følg koden</h3>
       <p>Hva skrives ut?</p>
