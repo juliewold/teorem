@@ -23,7 +23,7 @@ export function TemaTilNoeSkjer() {
       <h3><code>while True</code> og <code>break</code></h3>
       <p>Du kan også la løkken gå evig og hoppe ut når du er ferdig. <code>break</code> avslutter løkken med en gang:</p>
       <KodeMedUtskrift kode={PROGRAM.whileTrue} svar={SVAR.whileTrue} />
-      <p>Nå står <code>input</code> bare ett sted. Sjekken må komme mellom innlesingen og summeringen. Begge formene er vanlige på eksamen, så du må kunne lese begge.</p>
+      <p>Nå står <code>input</code> bare ett sted. Sjekken må komme mellom innlesingen og summeringen. Du må kunne lese begge formene, for du møter begge i kode.</p>
       <Husk>Fortsett så lenge svaret er galt: Betingelsen i <code>while</code> er det motsatte av målet ditt.</Husk>
 
       <h3>Et lite spill</h3>
