@@ -51,9 +51,9 @@ Interne lenker bruker `FL_BASE`, for eksempel `href={FL_BASE + "/f3/2"}`. Ikke s
   Typene for steg, figurer og kodelinjer ligger i `felles-typer.ts`. Bruk dem i nye simuleringer.
   Alle temaene er flyttet til de felles undervisningskomponentene, og er typesjekket. Figurene og simuleringene i forelesning 3 til 9
   og 11 til 14 er også typesjekket. I de andre har de fortsatt `// @ts-nocheck`.
-- **Avspillere.** Alle steg-for-steg-visninger i faget bruker `StepPlayer`. `Sim4` til `Sim13` er bare koblingen fra stegene i forelesningen til
+- **Avspillere.** Alle steg-for-steg-visninger i faget bruker `StepPlayer`. `Sim13` og de andre i forelesningene kobler bare stegene til
   feltene i avspilleren. `tests/step-player.test.mjs` feiler hvis en fil i faget lager egne avspillerknapper eller egen avspilling.
-- **Store filer.** `shared/felles-simuleringer-clrs.tsx` og flere forelesninger er over 1000 linjer. Del dem
+- **Store filer.** Noen filer i forelesningene er over 700 linjer. Del dem
   i mindre komponenter når en forelesning skal kvalitetssikres.
 - **Lint.** Noen React- og stilregler er slått av for `src/subjects/tdt4120/lectures/**` i `eslint.config.js`.
 - **Matematikk.** Forelesningsmodulen bruker KaTeX. `\textcolor[rgb]{…}` er

@@ -10,7 +10,7 @@ import {
 } from "../../../components/lecture/LectureOverview/LectureOverview";
 import { BruteFigur } from "./forelesning-01/lec1-intro";
 import { DirectFig } from "./forelesning-02a/lec2a-sim";
-import { StabilFig } from "./forelesning-04/lec4-figurer";
+import { StableSortFigure } from "../bibliotek/sortering/StabilFigur";
 import { DelinstansFig } from "./forelesning-06/lec6-figurer";
 import { CoinFig } from "./forelesning-07/lec7-figurer";
 import { SpenntreFig } from "./forelesning-09/lec9-sim";
@@ -122,7 +122,7 @@ export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", 
 const OVERVIEW_FIGURE = {
   "1": BruteFigur,
   "2a": DirectFig,
-  "4": StabilFig,
+  "4": StableSortFigure,
   "6": DelinstansFig,
   "7": CoinFig,
   "9": SpenntreFig,

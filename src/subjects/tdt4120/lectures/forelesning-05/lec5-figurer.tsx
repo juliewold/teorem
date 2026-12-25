@@ -3,7 +3,7 @@
 // Hver plass og hver node har en rolle (cellRole og pillRole i lec5-farger.tsx), og brikken får samme farge som i
 // variabelpanelet og den gule boksen.
 import type { ReactNode } from "react";
-import { Tag } from "../forelesning-04/lec4-felles";
+import { Label } from "../../bibliotek/sortering/Brikker";
 import { BST_SHAPE, type BstView, type Shape } from "./lec5-bst-steg";
 import { VCOL, chip5, cellRole, pillRole } from "./lec5-farger";
 import type { HeapView } from "./lec5-heap-steg";
@@ -105,7 +105,7 @@ export function HeapFig({ f }: { f: HeapView }) {
     const x1 = cellX(a, n), x2 = cellX(b, n);
     const mid = (x1 + x2) / 2;
     swapArc = <path d={`M ${x1} ${ROW_Y + CW + 34} Q ${mid} ${ROW_Y + CW + 80} ${x2} ${ROW_Y + CW + 34}`} fill="none" stroke={VCOL.bytt} strokeWidth={2.5} markerEnd="url(#hp-arrow)" />;
-    swapLabel = <Tag key="swl" x={mid} y={ROW_Y + CW + 62} text="bytt" col="var(--fg)" fs={14} w={80} />;
+    swapLabel = <Label key="swl" x={mid} y={ROW_Y + CW + 62} text="bytt" col="var(--fg)" fs={14} w={80} />;
   }
   const sortedFrame = f.sorted !== null && f.sorted <= n ? (
     <div key="sf" style={{ position: "absolute", left: cellX(f.sorted, n) - CW / 2 - 6, top: ROW_Y - 8, width: cellX(n, n) - cellX(f.sorted, n) + CW + 12, height: CW + 16, boxSizing: "border-box", border: "2px solid " + VCOL.ok, borderRadius: 12 }} />
@@ -113,7 +113,7 @@ export function HeapFig({ f }: { f: HeapView }) {
   // Returnert verdi (uttak): vises for seg, til høyre for heapen, slik at den ikke forveksles med heapen.
   const ret = f.ret !== undefined ? (
     <>
-      <Tag x={638} y={120} text="returnert" col="var(--fg)" fs={13} w={100} />
+      <Label x={638} y={120} text="returnert" col="var(--fg)" fs={13} w={100} />
       <Sq x={610} y={148} w={CW} h={CW} role="ok" text={String(f.ret)} fs={24} />
     </>
   ) : null;
@@ -135,8 +135,8 @@ export function HeapFig({ f }: { f: HeapView }) {
       {swapLabel}
       {trees}
       {ret}
-      <Tag x={4} y={ROW_Y + 10} text={"A"} col="var(--muted)" fs={13} w={24} align="left" />
-      <Tag x={4} y={TREE_Y + 4} text={"Heap"} col="var(--muted)" fs={13} w={60} align="left" />
+      <Label x={4} y={ROW_Y + 10} text={"A"} col="var(--muted)" fs={13} w={24} align="left" />
+      <Label x={4} y={TREE_Y + 4} text={"Heap"} col="var(--muted)" fs={13} w={60} align="left" />
     </div>
   );
 }
@@ -221,7 +221,7 @@ function HeightTree({ SH, x0, w, y0, path, title }: { SH: Shape; x0: number; w: 
   });
   return (
     <div style={{ position: "absolute", left: 0, top: 0, width: w, height: 400 }}>
-      <Tag x={x0 + w / 2} y={y0 - 36} text={title} col="var(--muted)" fs={14} w={w} />
+      <Label x={x0 + w / 2} y={y0 - 36} text={title} col="var(--muted)" fs={14} w={w} />
       <svg width={w} height={400} style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }}>{edges}</svg>
       {nodes}
     </div>

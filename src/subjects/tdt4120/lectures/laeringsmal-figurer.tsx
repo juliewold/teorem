@@ -5,11 +5,15 @@ import * as React from "react";
 import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
 import { SimDynV, SimHashV, SimListV, SimStackV } from "./forelesning-02a/lec2a-sim";
 import { SimReduction } from "./forelesning-02b/lec2b-reduksjon-sim";
-import { SimMergeNew } from "./forelesning-03/lec3-msort";
-import { SimQuick } from "./forelesning-03/lec3-qsort";
-import { SimBinary } from "./forelesning-03/lec3-bsok";
-import { SelectFig, StabilFig } from "./forelesning-04/lec4-figurer";
-import { SimBucket, SimCounting, SimRadix, SimRandSelect } from "./forelesning-04/lec4-simuleringer";
+import { MergeSortSimulation } from "../bibliotek/algoritmer/merge-sort/Simulering";
+import { QuicksortSimulation } from "../bibliotek/algoritmer/quicksort/Simulering";
+import { BinarySearchSimulation } from "../bibliotek/algoritmer/binary-search/Simulering";
+import { SelectFigure } from "../bibliotek/algoritmer/select/Figur";
+import { StableSortFigure } from "../bibliotek/sortering/StabilFigur";
+import { BucketSortSimulation } from "../bibliotek/algoritmer/bucket-sort/Simulering";
+import { CountingSortSimulation } from "../bibliotek/algoritmer/counting-sort/Simulering";
+import { RadixSortSimulation } from "../bibliotek/algoritmer/radix-sort/Simulering";
+import { RandomizedSelectSimulation } from "../bibliotek/algoritmer/randomized-select/Simulering";
 import { SimBSTInsert, SimHeapsort, SimHeight, SimMaxHeapify } from "./forelesning-05/lec5-simuleringer";
 import { TreeConcepts } from "./forelesning-05/lec5-trebegreper";
 import { DelinstansFig, OptDelFig } from "./forelesning-06/lec6-figurer";
@@ -44,15 +48,15 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "B3": SimHashV,
   "B5": SimDynV,
   "B7": SimReduction,
-  "C3": SimBinary,
-  "C4": SimMergeNew,
-  "C5": SimQuick,
-  "D2": StabilFig,
-  "D3": SimCounting,
-  "D4": SimRadix,
-  "D5": SimBucket,
-  "D6": SimRandSelect,
-  "D7": SelectFig,
+  "C3": BinarySearchSimulation,
+  "C4": MergeSortSimulation,
+  "C5": QuicksortSimulation,
+  "D2": StableSortFigure,
+  "D3": CountingSortSimulation,
+  "D4": RadixSortSimulation,
+  "D5": BucketSortSimulation,
+  "D6": RandomizedSelectSimulation,
+  "D7": SelectFigure,
   "E1": SimMaxHeapify,
   "E2": SimHeapsort,
   "E3": TreeConcepts,

@@ -24,9 +24,9 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     label: "Binærsøk: simulering",
     description: "Steg for steg-simulering av Bisect med tallboksene og pseudokoden",
     editableInput: true,
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-bsok").then(module => ({
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/binary-search/Simulering").then(module => ({
       default: function BinarySearch() {
-        return <module.SimBinary />;
+        return <module.BinarySearchSimulation />;
       },
     }))),
   },
@@ -42,32 +42,36 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "Merge sort: simulering",
     description: "Steg for steg-simulering av Merge-Sort med tallene og pseudokoden",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-msort").then(module => ({ default: module.SimMergeNew }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/merge-sort/Simulering").then(module => ({ default: module.MergeSortSimulation }))),
   },
   {
     id: "tdt4120-partition",
     subjectId: "tdt4120",
     label: "Partition: simulering",
     description: "Steg for steg-simulering av PARTITION med tallene og pseudokoden",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-qsort").then(module => ({
-      default: function Partition() {
-        return <module.SimPartition />;
-      },
-    }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/quicksort/Simulering").then(module => ({ default: module.PartitionSimulation }))),
   },
   {
     id: "tdt4120-quicksort-tre",
     subjectId: "tdt4120",
     label: "Quicksort: simulering",
     description: "Steg for steg-simulering av Quicksort med trestrukturen",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-qsort").then(module => ({ default: module.SimQuick }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/quicksort/Simulering").then(module => ({
+      default: function Quicksort() {
+        return <module.QuicksortSimulation />;
+      },
+    }))),
   },
   {
     id: "tdt4120-randomized-quicksort",
     subjectId: "tdt4120",
     label: "Randomized-Quicksort: simulering",
     description: "Steg for steg-simulering av Randomized-Quicksort",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-qsort").then(module => ({ default: module.SimRandQuick }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/randomized-quicksort/Simulering").then(module => ({
+      default: function RandomizedQuicksort() {
+        return <module.RandomizedQuicksortSimulation />;
+      },
+    }))),
   },
   {
     id: "tdt4120-eksamensoppgaver",
