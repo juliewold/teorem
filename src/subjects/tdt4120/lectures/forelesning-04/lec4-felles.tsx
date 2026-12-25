@@ -7,7 +7,7 @@ import { activeLines, type CodeLine } from "../../../../components/lesson/Pseudo
 import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
 import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
 import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
-import { mixWhite } from "../shared/felles-farger";
+import { mixWhite } from "../../bibliotek/visninger/farger";
 import type { Step4, Var4 } from "./lec4-steg";
 
 // Fargene i siden (lys og mørk modus, via CSS-variablene i forelesninger.css).

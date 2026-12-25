@@ -1,13 +1,8 @@
 import { PATH_COLORS } from "../../korteste-vei/farger";
-import { ShortestPathFigure, type DrawnGraph } from "../../korteste-vei/GrafFigur";
 import { Chips } from "../../korteste-vei/Paneler";
 import { showNumber } from "../../korteste-vei/tekst";
 import type { DijkstraStep } from "./kjoring";
 import "./dijkstra.css";
-
-export function DijkstraFigure({ step: { d, pi, S, u, relaxed }, graph }: { step: DijkstraStep; graph: DrawnGraph }) {
-  return <ShortestPathFigure graph={graph} d={d} pi={pi} finished={S} u={u} v={relaxed?.v} />;
-}
 
 /** Q with the lowest d first, so the first node is the next one out, and S in the order the nodes were extracted. */
 export function DijkstraSets({ step: { Q, S, d }, finished = true }: { step: DijkstraStep; finished?: boolean }) {

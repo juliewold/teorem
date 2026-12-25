@@ -2,7 +2,7 @@
 // Hver rolle har én brikke (chip7). Brikken gir tekstfarge, kantfarge og bakgrunn, og brukes likt i figur, pseudokode,
 // variabelpanel og gul boks. Brikkene er ugjennomsiktige og like i lys og mørk modus.
 import type { CSSProperties, ReactNode } from "react";
-import { mixWhite } from "../shared/felles-farger";
+import { mixWhite } from "../../bibliotek/visninger/farger";
 
 // Rolle -> farge. Variabler har egen farge. Gjenstander og flasker i fraksjonell ryggsekk og drink heter g1, g2, g3.
 // ok er ferdig resultat (grønt), dim er inaktivt eller fjernet, og t er et vanlig tall uten variabel (nøytral).

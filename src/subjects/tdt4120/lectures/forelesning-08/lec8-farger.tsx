@@ -6,7 +6,7 @@
 import { rt, mathSplit } from "../../../../components/lesson/teachingText";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
 import "./lec8.css";
-import { mixWhite } from "../shared/felles-farger";
+import { mixWhite } from "../../bibliotek/visninger/farger";
 
 // Rolle -> farge. Variabler, verdier, kanttyper og komponenter har hver sin farge.
 // ok er bekreftet sant eller ferdig resultat (grønn), bad er falsk eller tap (rød), dim er inaktiv, t er nøytral (node og tall uten variabel).

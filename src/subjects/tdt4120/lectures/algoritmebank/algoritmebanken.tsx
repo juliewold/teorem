@@ -4,6 +4,7 @@ import { isOrdinaryExamCard } from "../../../../services/exams/examBank/examBank
 import { LVL } from "./levels";
 import { kjoretidRader } from "./kjoretid";
 import { factsOf } from "./fakta";
+import { ALGORITHMS } from "../../bibliotek/algoritmer/register";
 import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
@@ -12,8 +13,6 @@ import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringe
 import { SimBinary } from "../forelesning-03/lec3-bsok";
 import { SimMergeNew } from "../forelesning-03/lec3-msort";
 import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
-import { INSERTION_SORT_CODE } from "../../bibliotek/algoritmer/insertion-sort/pseudokode";
-import { InsertionSortSimulation } from "../../bibliotek/algoritmer/insertion-sort/Simulering";
 import { SimQuick, SimRandQuick } from "../forelesning-03/lec3-qsort";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
 import { SELECT_CODE } from "../forelesning-04/lec4-steg";
@@ -26,11 +25,6 @@ import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, S
 import { GrafNabo } from "../forelesning-08/lec8-figurer";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
 import { colorCode } from "../../../../components/lesson/PseudocodeWindow/colorCode";
-import { INIT_CODE, BF_CODE, DAG_CODE, PATH_CODE, SimBellmanFord, SimDag, SimPathRebuild } from "../forelesning-10/lec10-sim";
-import { DIJKSTRA_CODE } from "../../bibliotek/algoritmer/dijkstra/pseudokode";
-import { DijkstraSimulation } from "../../bibliotek/algoritmer/dijkstra/Simulering";
-import { RELAX_CODE, SimRelax } from "../forelesning-10/lec10-relax-sim";
-import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
 import { FF_CODE, SimBipMatch, SimEdmondsKarp, SimFF, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, MEMO_CODE as ROD_MEMO_CODE, PRINT_CODE as ROD_PRINT_CODE, REC_CODE as ROD_RC_CODE, SimRodBottomUp, SimRodMemo, SimRodPrint, SimRodRecursion } from "../forelesning-06/lec6-rod";
 import { LCS_CODE, LCS_PRINT_CODE, SimLCSLength, SimPrintLCS } from "../forelesning-06/lec6-lcs";
@@ -86,9 +80,10 @@ const DIRECT_CODE = multiCode([["DIRECT-ADDRESS-SEARCH(T, k)", ["return T[k]"]],
 const MULTIPOP_CODE = multiCode([["MULTIPOP(S, k)", ["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]]]);
 const INORDER_CODE = multiCode([["INORDER-TREE-WALK(x)", ["if x ≠ NIL", "  INORDER-TREE-WALK(x.left)", "  print x.key", "  INORDER-TREE-WALK(x.right)"]]]);
 
+// Simulering og pseudokode kommer fra fagbiblioteket. Oppføringene som ikke er flyttet ennå, har dem her.
 // Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
-export function simOf(it) { return it.sim || (it.simRef ? it.simRef() : null); }
-export function pseudoOf(it) { const p = it.pseudo; return typeof p === "function" ? p() : p; }
+export function simOf(it) { return ALGORITHMS[it.n]?.Simulation || it.sim || (it.simRef ? it.simRef() : null); }
+export function pseudoOf(it) { const p = ALGORITHMS[it.n]?.code ?? it.pseudo; return typeof p === "function" ? p() : p; }
 
 
 // CLRS 4. utgave, 12.3: TRANSPLANT og TREE-DELETE. Linjenumrene er CLRS sine.
@@ -118,7 +113,7 @@ export const TD_CODE = [
 
 export const ALG_BANK = [
   { cat: "Sortering", items: [
-    { n: "Insertion-Sort", l: "1", sim: InsertionSortSimulation, pseudo: INSERTION_SORT_CODE, },
+    { n: "Insertion-Sort", l: "1" },
     { n: "Merge-Sort", l: "3", d: "Deler tabellen i to, sorterer hver halvdel og flettes sammen.", sim: SimMergeNew, pseudo: MS_CODE, },
     { n: "Quicksort", l: "3", d: "Sorterer en tabell ved å dele den rundt en pivot, og sortere de to delene hver for seg.", sim: SimQuick, pseudo: QS_CODE, },
     { n: "Randomized-Quicksort", l: "3", d: "Samme som Quicksort, men pivoten velges tilfeldig.", sim: SimRandQuick, pseudo: RQ_CODE, },
@@ -170,17 +165,17 @@ export const ALG_BANK = [
     { n: "MST-Prim", l: "9", d: "Vokser ett tre fra en startnode ved å legge til den letteste kanten ut av treet.", pseudo: () => PR_CODE, simRef: () => SimPrim, }
   ] },
   { cat: "Korteste vei fra én node", items: [
-    { n: "Dijkstra", l: "10", sim: DijkstraSimulation, pseudo: DIJKSTRA_CODE },
-    { n: "Bellman-Ford", l: "10", d: "Korteste vei fra én node, også med negative kantvekter. Går gjennom alle kantene |V| − 1 ganger, og sjekker en ekstra runde for negative sykler.", pseudo: () => BF_CODE, simRef: () => SimBellmanFord, },
-    { n: "DAG-Shortest-Paths", l: "10", d: "Korteste vei i en rettet asyklisk graf, ved å gå gjennom noder i topologisk rekkefølge. Hver kant behandles bare én gang.", pseudo: () => DAG_CODE, simRef: () => SimDag, },
-    { n: "Initialize-Single-Source", l: "10", d: "Setter startverdiene for avstander og forgjengere.", pseudo: () => INIT_CODE },
-    { n: "RELAX", l: "10", d: "Sjekker én kant u → v, og oppdaterer d[v] og π[v] hvis det finnes en kortere vei. Alle algoritmene bruker den.", pseudo: () => RELAX_CODE, simRef: () => SimRelax, },
-    { n: "PRINT-PATH (sti fra π)", l: "10", d: "Skriver ut korteste vei fra s til v ved å følge forgjengerne π bakover, og snu rekkefølgen.", pseudo: () => PATH_CODE, simRef: () => SimPathRebuild, }
+    { n: "Dijkstra", l: "10" },
+    { n: "Bellman-Ford", l: "10" },
+    { n: "DAG-Shortest-Paths", l: "10" },
+    { n: "Initialize-Single-Source", l: "10" },
+    { n: "RELAX", l: "10" },
+    { n: "PRINT-PATH (sti fra π)", l: "10" }
   ] },
   { cat: "Korteste vei mellom alle par", items: [
-    { n: "Floyd-Warshall", l: "11", d: "Korteste vei mellom alle par med dynamisk programmering over mellomnoder. Tallet $d^{(k)}_{ij}$ er lengden på korteste vei fra $i$ til $j$ der bare nodene $1$ til $k$ kan være mellomnoder.", pseudo: () => FW_CODE, simRef: () => SimFloyd },
-    { n: "PRINT-ALL-PAIRS-SHORTEST-PATH", l: "11", d: "Skriver ut korteste vei mellom to noder ved å følge forgjengermatrisen π bakover fra j til i.", pseudo: () => PRINT_CODE, simRef: () => SimFwPath },
-    { n: "Transitive-Closure", l: "11", d: "Finner om det finnes en vei mellom hvert par med noder: 1 eller 0 i matrisen, ikke lengden.", pseudo: () => TCP_CODE, simRef: () => SimTransClosure }
+    { n: "Floyd-Warshall", l: "11" },
+    { n: "PRINT-ALL-PAIRS-SHORTEST-PATH", l: "11" },
+    { n: "Transitive-Closure", l: "11" }
   ] },
   { cat: "Maksimal flyt", items: [
     { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12", d: "Finner maksimal flyt ved å øke flyten langs forøkende stier i restnettet. Stiene kan velges fritt.", pseudo: () => FF_CODE, simRef: () => SimFF },

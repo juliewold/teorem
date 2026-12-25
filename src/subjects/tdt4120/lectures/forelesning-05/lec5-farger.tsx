@@ -3,7 +3,7 @@
 // Hver rolle har én brikke (chip5). Fargene er mørke varianter som gir minst 4,5:1 mot lys bakgrunn, og brikkene er
 // ugjennomsiktige i både lys og mørk modus. Blå og turkis brukes ikke i samme simulering.
 import type { CSSProperties, ReactNode } from "react";
-import { mixWhite } from "../shared/felles-farger";
+import { mixWhite } from "../../bibliotek/visninger/farger";
 import type { Var5 } from "./lec5-steg";
 
 // Rolle -> brikkefarge. Variabler har egen farge. «ok» er et ferdig resultat, «bytt» er et element som flyttes,

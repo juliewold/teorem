@@ -1,4 +1,4 @@
-// Lecture 10 and Dijkstra in the TDT4120 library: the runs, and how the simulation is played.
+// Shortest paths from one node in the TDT4120 library: the runs, and how the simulation of Dijkstra is played.
 import assert from "node:assert/strict";
 import { after, test } from "node:test";
 import { createElement } from "react";
@@ -13,76 +13,85 @@ const server = await createServer({
 after(() => server.close());
 const load = path => server.ssrLoadModule("/src/subjects/tdt4120/" + path);
 
-const {
-  GRAPH_A, BF_ORDER_A, GRAPH_NEG, BF_ORDER_NEG, GRAPH_DAG, GRAPH_R, RELAX_ORDER, traceBF, traceDAG, traceRelax,
-} = await load("lectures/forelesning-10/lec10-algoritmer.ts");
+const algorithm = (name, ...files) => Promise.all(files.map(file => load(`bibliotek/algoritmer/${name}/${file}.ts`))).then(parts => Object.assign({}, ...parts));
+const { runRelaxations, RELAX_EXAMPLE } = await algorithm("relax", "kjoring", "eksempler");
+const { runBellmanFord, BELLMAN_FORD_EXAMPLE, NEGATIVE_CYCLE_EXAMPLE } = await algorithm("bellman-ford", "kjoring", "eksempler");
+const { runDagShortestPaths, DAG_EXAMPLE } = await algorithm("dag-shortest-paths", "kjoring", "eksempler");
+const { runPrintPath } = await algorithm("print-path", "kjoring");
 const dijkstra = Object.assign({}, ...await Promise.all(
   ["kjoring.ts", "forklaring.ts", "eksempler.ts", "pseudokode.ts", "Simulering.tsx"].map(file => load("bibliotek/algoritmer/dijkstra/" + file))));
 const { DIJKSTRA_CODE, DIJKSTRA_EXAMPLE, NEGATIVE_EDGE_EXAMPLE, DijkstraSimulation, explainStep, runDijkstra } = dijkstra;
 
 function checkRelaxations(steps) {
-  for (const [index, step] of steps.entries()) {
-    if (step.v === undefined) continue;
-    const before = steps[index - 1];
-    assert.equal(step.du, before.d[step.u]);
-    assert.equal(step.dv, before.d[step.v]);
-    assert.equal(step.sum, step.du + step.w);
-    assert.equal(step.updated, step.dv > step.sum);
-    const changed = step.updated && !step.check;
-    for (const node of Object.keys(step.d)) {
-      assert.equal(step.d[node], changed && node === step.v ? step.sum : before.d[node]);
-      assert.equal(step.pi[node], changed && node === step.v ? step.u : before.pi[node]);
-    }
+  for (const [index, { d, pi, relaxed, action }] of steps.entries()) {
+    if (!relaxed) continue;
+    const { u, v, w, du, dv, sum, updated } = relaxed, before = steps[index - 1];
+    assert.equal(du, before.d[u]);
+    assert.equal(dv, before.d[v]);
+    assert.equal(sum, du + w);
+    assert.equal(updated, dv > sum);
+    const changed = updated && action !== "check" && action !== "return-false";
+    assert.deepEqual(d, changed ? { ...before.d, [v]: sum } : before.d);
+    assert.deepEqual(pi, changed ? { ...before.pi, [v]: u } : before.pi);
   }
 }
 
 test("RELAX changes only its target and leaves equal and worse routes intact", () => {
-  const steps = traceRelax(GRAPH_R, RELAX_ORDER, "s");
+  const steps = runRelaxations(RELAX_EXAMPLE.graph, RELAX_EXAMPLE.source, RELAX_EXAMPLE.order);
   checkRelaxations(steps);
-  assert.deepEqual(Array.from(steps, step => step.d.b), [Infinity, Infinity, 7, 6, 6, 6, 6]);
+  assert.deepEqual(steps.map(step => step.d.b), [Infinity, Infinity, 7, 6, 6, 6, 6]);
   assert.equal(steps.at(-1).pi.c, "b");
 });
 
 test("Bellman-Ford matches the four passes in CLRS Figure 22.4", () => {
-  const steps = traceBF(GRAPH_A, BF_ORDER_A, "s");
+  const { graph, source, order } = BELLMAN_FORD_EXAMPLE;
+  const steps = runBellmanFord(graph, source, order);
   checkRelaxations(steps);
   const checkpoints = [[6, Infinity, 7, Infinity], [6, 4, 7, 2], [2, 4, 7, 2], [2, 4, 7, -2]];
   checkpoints.forEach((distances, index) => {
-    const pass = steps.filter(step => step.pass === index + 1);
-    assert.deepEqual(Array.from(pass, step => [step.u, step.v]), Array.from(BF_ORDER_A, edge => Array.from(edge)));
-    assert.deepEqual(["t", "x", "y", "z"].map(node => pass.at(-1).d[node]), distances);
+    const round = steps.filter(step => step.round === index + 1);
+    assert.deepEqual(round.map(({ relaxed }) => [relaxed.u, relaxed.v]), order);
+    assert.deepEqual(["t", "x", "y", "z"].map(node => round.at(-1).d[node]), distances);
   });
-  assert.equal(steps.at(-1).result, true);
+  assert.equal(steps.at(-1).action, "return-true");
 });
 
 test("Bellman-Ford's final scan detects only reachable negative cycles and changes no estimates", () => {
-  const steps = traceBF(GRAPH_NEG, BF_ORDER_NEG, "s");
+  const { graph, source, order } = NEGATIVE_CYCLE_EXAMPLE;
+  const steps = runBellmanFord(graph, source, order);
   checkRelaxations(steps);
-  assert.equal(steps.at(-1).result, false);
-  const graph = { ...GRAPH_NEG, E: GRAPH_NEG.E.slice(1) };
-  const disconnected = traceBF(graph, BF_ORDER_NEG.slice(1), "s");
+  assert.equal(steps.at(-1).action, "return-false");
+  const disconnected = runBellmanFord({ ...graph, E: graph.E.slice(1) }, source);
   checkRelaxations(disconnected);
-  assert.equal(disconnected.at(-1).result, true);
+  assert.equal(disconnected.at(-1).action, "return-true");
   assert.equal(disconnected.at(-1).d.b, Infinity);
 });
 
 test("DAG shortest paths sort before initialization and relax each outgoing edge once", () => {
-  const steps = traceDAG(GRAPH_DAG, "s");
-  const { topo } = steps[0];
+  const { graph, source } = DAG_EXAMPLE;
+  const steps = runDagShortestPaths(graph, source);
+  const { order } = steps[0];
   assert.equal(steps[0].d.s, undefined);
   assert.equal(steps[1].d.s, 0);
   checkRelaxations(steps);
-  for (const [u, v] of GRAPH_DAG.E) {
-    assert.ok(topo.indexOf(u) < topo.indexOf(v));
-    assert.equal(steps.filter(step => step.u === u && step.v === v).length, 1);
+  for (const [u, v] of graph.E) {
+    assert.ok(order.indexOf(u) < order.indexOf(v));
+    assert.equal(steps.filter(({ relaxed }) => relaxed?.u === u && relaxed.v === v).length, 1);
   }
   assert.deepEqual(Object.values(steps.at(-1).d), [Infinity, 0, 2, 6, 5, 3]);
+});
+
+test("PRINT-PATH follows π back and prints forwards, and says when there is no path", () => {
+  const pi = { s: null, a: "s", b: "a", x: null };
+  assert.deepEqual(runPrintPath(pi, "s", "b").at(-1).output, ["s", "a", "b"]);
+  assert.deepEqual(runPrintPath(pi, "s", "s").at(-1).output, ["s"]);
+  assert.deepEqual(runPrintPath(pi, "s", "x").map(step => step.action), ["missing"]);
 });
 
 test("Dijkstra extracts the minimum and highlights a key decrease only for elements still in Q", () => {
   for (const { graph, source } of [DIJKSTRA_EXAMPLE, NEGATIVE_EDGE_EXAMPLE]) {
     const steps = runDijkstra(graph, source);
-    checkRelaxations(steps.map(({ d, pi, relaxed }) => ({ d, pi, ...relaxed })));
+    checkRelaxations(steps);
     for (const [index, step] of steps.entries()) {
       if (step.action === "extract-min") {
         const { Q, d } = steps[index - 1];

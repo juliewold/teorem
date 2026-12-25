@@ -3,19 +3,23 @@
 // Temarekkefølgen er lysarkenes (agendaen på lysark 21): problemet, RELAX, DAG-Shortest-Paths, Bellman-Ford, Dijkstra, sammenligning.
 // Tema-ID-ene følger rekkefølgen (1–8). DAG har ID 3 og Bellman-Ford ID 4, men progresjon er lagret under de gamle nøklene
 // (DAG 4, Bellman-Ford 3), så de beholdes som progressId. Læringsmål og eksamenskort bruker de nye ID-ene.
-// Pseudokodene følger lysarkene for forelesning 10. Tidslinjene genereres fra algoritmene i lec10-algoritmer.ts.
+// Pseudokodene følger lysarkene for forelesning 10. Algoritmene og simuleringene ligger i fagbiblioteket.
 // Samme moteksempel for negative kanter i Dijkstra gjennom hele forelesningen: s → a (3), s → b (2), a → b (−2), b → c (1).
 import { DijkstraTopic } from "./lec10-dijkstra";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { INIT_CODE, SimBellmanFord, SimBFNeg, SimDag } from "./lec10-sim";
-import { SimRelax } from "./lec10-relax-sim";
-import { RaskesteVeiFig, NegKantFig, NegSyklerFig, KorresTreFig, DpKoblingFig, BfRundeFig, PrimDijkstraGrafFig, MstSpFig, BfsDjFig, DecisionFig, TopoFig, BensinFig } from "./lec10-figurer";
+import { NegKantFig, BfRundeFig, PrimDijkstraGrafFig, MstSpFig, BfsDjFig, DecisionFig, TopoFig, BensinFig } from "./lec10-figurer";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { LessonFormulas } from "../../../../components/lesson/LessonFormula/LessonFormula";
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
+import { NEGATIVE_CYCLE_EXAMPLE } from "../../bibliotek/algoritmer/bellman-ford/eksempler";
+import { BellmanFordSimulation } from "../../bibliotek/algoritmer/bellman-ford/Simulering";
+import { DagSimulation } from "../../bibliotek/algoritmer/dag-shortest-paths/Simulering";
 import { DIJKSTRA_FACTS } from "../../bibliotek/algoritmer/dijkstra/fakta";
+import { INITIALIZE_CODE } from "../../bibliotek/algoritmer/initialize-single-source/pseudokode";
+import { RelaxSimulation } from "../../bibliotek/algoritmer/relax/Simulering";
+import { FastestWayFigure, MinimumFigure, NegativeCyclesFigure, ShortestPathTreeFigure } from "../../bibliotek/korteste-vei/Begrepsfigurer";
 import { pathText } from "../../bibliotek/korteste-vei/formler";
 import { markedText } from "../../bibliotek/korteste-vei/tekst";
 import { Problem, TopicGoal } from "../shared/TopicIntro";
@@ -30,7 +34,7 @@ export const LECTURE10 = {
           <div>
             <TopicGoal goal={pathText("forklare korteste vei, avstanden $\\delta(s, v)$ og de fire variantene av problemet (J1, J2). Forklare korteste-vei-tre (J5), og når negative kanter eller sykler gjør problemet vanskelig (J3, J4).")} why={pathText("Algoritmene i forelesningen løser samme problem. På eksamen avgjøres valget av algoritme ofte av forutsetningene.")} />
             <Problem problem={markedText("Finn korteste vei fra én startnode s til alle andre noder i en rettet graf med vekter.")} input={markedText("En rettet graf G = (V, E), vekter w og startnoden s. Eksemplet er raskeste vei fra hjem (s) til skolen (t).")} result={markedText("For hver node v: avstanden δ(s, v) og forgjengeren v.π. Forgjengerne danner et korteste-vei-tre.")} />
-            <RaskesteVeiFig />
+            <FastestWayFigure />
             <p><b>Avstand:</b> {pathText("$\\delta(s, v)$ er summen av kantvektene på den letteste veien fra $s$ til $v$. Det er vekt som teller, ikke antall kanter.")}</p>
             <h3>Varianter av problemet (J1)</h3>
             <LessonTable label="Varianter av korteste vei-problemet" rowNames columns={["Variant", "Spørsmål", "Hvor i forelesningen"]} rows={[
@@ -42,14 +46,14 @@ export const LECTURE10 = {
             <h3>Negative kanter og sykler (J3, J4)</h3>
             <NegKantFig />
             <p><b>En negativ kant alene gir ikke −∞.</b> {pathText("Avstanden er endelig så lenge ingen negativ sykel kan nås fra $s$ og derfra nå målet.")}</p>
-            <NegSyklerFig />
+            <NegativeCyclesFigure />
             <p><b>Nåbar negativ sykel:</b> {pathText("$\\delta(s, v) = -\\infty$ for noder som kan nås fra $s$ via sykelen. Unåbare noder har $\\delta(s, v) = \\infty$.")}</p>
             <p><b>Korteste enkel vei (J3):</b> {pathText("Kan finnes selv om grafen har en negativ sykel, for eksempel når sykelen ikke ligger på en sti til målet. Generelt er problemet NP-hardt.")}</p>
             <p><b>Reduksjon (J4):</b> {pathText("Gang alle vekter med $-1$. De enkle stiene er de samme, men rekkefølgen etter vekt snus. En korteste enkel sti blir en lengste enkel sti.")}</p>
             <p><b>Optimal delstruktur:</b> {pathText("En delsti av en korteste vei er selv korteste. Dette gjelder når korteste vei er definert, altså når ingen nåbar negativ sykel finnes.")}</p>
             <h3>Korteste-vei-tre (J5, Z8)</h3>
             <p>{pathText("$v.\\pi$ er forelderen til $v$. Når algoritmen er ferdig, danner $\\pi$-pilene et tre over nodene som kan nås fra $s$. Grafen lagres med nabolister, og $d$ og $\\pi$ er attributter på hver node.")}</p>
-            <KorresTreFig />
+            <ShortestPathTreeFigure />
             <Reminder>{pathText("Korteste-vei-treet er ikke minimalt spenntre. Det minimerer avstander fra $s$, ikke total vekt.")}</Reminder>
           </div>
         );
@@ -63,11 +67,11 @@ export const LECTURE10 = {
             <p><b>Bensinpriser:</b> {pathText("$d$ er billigste pris vi kjenner så langt, og $w$ er transportkostnaden langs en kant. Kan vi komme billigere til $v$ via $u$, bytter vi.")}</p>
             <BensinFig />
             <p><b>Initialize-Single-Source:</b> {pathText("Sett alle $d$ til $\\infty$ og alle $\\pi$ til NIL, og sett så $s.d = 0$.")}</p>
-            <PseudocodeWindow lines={INIT_CODE} title="Initialize-Single-Source (CLRS, kap. 22 innledning)" />
+            <PseudocodeWindow lines={INITIALIZE_CODE} title="Initialize-Single-Source (CLRS, kap. 22 innledning)" />
             <p className="small muted">Initialisering tar Θ(V). Ett RELAX-kall tar konstant tid.</p>
             <p>{pathText("Tallet i noden er $d$. Tallet ved pilen er kantvekten. $\\pi$ er forelderen.")}</p>
             <p><b>Regnestykke:</b> {pathText("$u.d = 3$, $w(u, v) = 3$ og $v.d = 7$. Den nye veien gir $3 + 3 = 6$. Siden $6 < 7$, blir $v.d = 6$ og $v.\\pi = u$. Hadde $v.d$ vært 5, ville ingenting endret seg.")}</p>
-            <SimRelax />
+            <RelaxSimulation />
             <Reminder>{pathText("RELAX spør: gir veien via $u$ en kortere vei til $v$? Hvis ja, bytt. Hvis nei, skjer ingenting.")}</Reminder>
             <h3>Egenskaper ved korteste veier (J7)</h3>
             <ul className="plain">
@@ -94,10 +98,10 @@ export const LECTURE10 = {
             <TopicGoal goal={pathText("forklare hvordan topologisk rekkefølge gjør at hver kant relakseres én gang, etter at $u.d$ er riktig (J9). Koble algoritmen til dynamisk programmering (J10).")} why={pathText("Når rekkefølgen er kjent, trenger vi ingen kø og ingen gjentak. Det er dynamisk programmering der delproblemene er nodene.")} />
             <TopoFig />
             <p><b>Topologisk sortering</b> (forelesning 8): {pathText("Alle kanter peker framover i rekkefølgen. Da er alle inn-kanter til en node behandlet før noden selv.")}</p>
-            <DpKoblingFig />
+            <MinimumFigure />
             <p><b>DP-koblingen (J10):</b> {pathText("For $v \\ne s$ er $\\delta(s, v) = \\min\\{\\delta(s, u) + w(u, v)\\}$ over inn-naboene $u$. Topologisk rekkefølge sørger for at alle $\\delta(s, u)$ er kjent når $v$ behandles.")}</p>
             <Problem problem={markedText("Finn korteste vei fra s når grafen er en DAG (ingen sykler).")} input={markedText("En DAG med seks noder i topologisk rekkefølge. Kantene c → d (−1) og d → e (−2) er negative. Noden a kan ikke nås fra s.")} result={markedText("d = δ(s, v) for alle v, og π-pilene viser veiene. Nodene som ikke kan nås, har d = ∞.")} />
-            <SimDag />
+            <DagSimulation />
             <CommonMistake>{pathText("Å relaksere ut-kantene fra $u$ før $u.d$ er riktig. Vent til alle inn-kantene til $u$ er behandlet. Topologisk rekkefølge sikrer det.")}</CommonMistake>
             <p><b>Negative kanter går bra her:</b> {pathText("Hver node behandles én gang, og en DAG har ingen sykler. En negativ kant kan derfor ikke gjøre en ferdig node kortere.")}</p>
             <h3>Kjøretid</h3>
@@ -124,11 +128,11 @@ export const LECTURE10 = {
             <Problem problem={markedText("Finn korteste vei fra s når kantene kan være negative.")} input={markedText("En rettet graf G med vekter, og startnoden s. Eksemplet i CLRS figur 22.4 har tre negative kanter og ingen negativ sykel.")} result={markedText("d = δ(s, v) for alle v, eller svaret FALSE hvis en negativ sykel kan nås fra s.")} />
             <p><b>Idé:</b> {pathText("Runde $i$ relakserer alle kanter. Etter runde $i$ er alle noder med en korteste sti på høyst $i$ kanter riktige.")}</p>
             <BfRundeFig />
-            <SimBellmanFord />
+            <BellmanFordSimulation />
             <p><b>{pathText("Hvorfor $|V| - 1$ runder:")}</b> {pathText("En korteste enkel sti har høyst $|V| - 1$ kanter, og hver runde gir minst én kant til.")}</p>
             <CommonMistake>{pathText("Å stoppe etter første runde. I eksempelet får $z$ riktig verdi først i runde 4.")}</CommonMistake>
             <h3>Negativ sykel som kan nås</h3>
-            <SimBFNeg />
+            <BellmanFordSimulation example={NEGATIVE_CYCLE_EXAMPLE} />
             <p><b>Kontrollrunden:</b> {pathText("Hvis en kant fortsatt kan relakseres etter $|V| - 1$ runder, finnes en nåbar negativ sykel. Algoritmen returnerer FALSE.")}</p>
             <h3>Kjøretid</h3>
             <LessonFormulas formulas={[
