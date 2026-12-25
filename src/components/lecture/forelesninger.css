@@ -10,8 +10,8 @@
   --blue: #2563eb; --blue-soft: #e4edff;
   --purple: #7c3aed; --purple-soft: #f0e9ff;
   --teal: #0b736a; --teal-soft: #dcf7f3;
-  --orange: #ea6a0c; --orange-soft: #ffeedd;
-  --pink: #db2777; --pink-soft: #ffe4f1;
+  --orange: #c2410c; --orange-soft: #ffeedd;
+  --pink: #be185d; --pink-soft: #ffe4f1;
   --green: #15803d; --green-soft: #dcf7e4;
   --red: #c81e1e; --red-soft: #fde2e2;
   --amber: #b45309; --amber-soft: #fff1c7;
@@ -112,10 +112,6 @@
 .fl-root .lecture-step-next { justify-self: end; }
 .fl-root .lecture-step:hover:not(:disabled) { border-color: var(--accent); }
 .fl-root .tex-block { display: block; max-width: 100%; overflow-x: auto; }
-@media (max-width: 1100px){.fl-root .algofit { height: auto !important; min-height: 0 !important; overflow: visible !important; }
-.fl-root .algofit-body { flex-wrap: wrap !important; }
-.fl-root .algofit-body > div { flex: 1 1 100% !important; overflow: visible !important; }
-}
 .fl-root .nav-bottom { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .fl-root .nav-top { margin: 10px 0 14px; }
 .fl-root .navbtn { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; text-decoration: none; color: var(--fg); background: var(--surface); min-height: 42px; display: inline-flex; align-items: center; }
@@ -351,13 +347,13 @@
 .fl-root .vb.r-nb { background: #dbeafe; border-color: #2563eb; color: #1d4ed8; }
 .fl-root .vb.r-no { background: #ffedd5; border-color: #ea580c; color: #c2410c; }
 .fl-root .vb.r-na { background: #fef9c3; border-color: #ca8a04; color: #a16207; }
-.fl-root {
+.fl-root, .fl-root .lys-flate {
   --v-i: #2563eb;   
-  --v-j: #ea580c;   
+  --v-j: #c2410c;   
   --v-k: #a21caf;   
-  --v-n: #db2777;   
+  --v-n: #be185d;   
   --v-R: #be123c;   
-  --v-m: #ca8a04;   
+  --v-m: #a16207;   
   --v-p: #92400e;   
   --v-q: #0e7490;   
   --v-key: #7c3aed; 
@@ -367,15 +363,26 @@
   --v-d: #9b5504;   
   --v-C: #4d7c0f;   
   --v-B: #4f46e5;   
-  --v-ptr: #0284c7; 
-  --v-w: #0891b2;   
-  --v-y: #65a30d;   
+  --v-ptr: #0369a1; 
+  --v-w: #0e7490;   
+  --v-y: #4d7c0f;   
   --v-z: #475569;   
 }
 :root[data-theme="dark"] .fl-root {
   --v-i: #7fb0ff; --v-j: #ffb07a; --v-k: #e879f9; --v-n: #ff8dc2; --v-R: #ff9fb8; --v-m: #facc15;
   --v-p: #e0b07a; --v-q: #67e8f9; --v-key: #c4a7ff; --v-r: #7ee69b; --v-A: #5ee0d2; --v-L: #67d4f7;
   --v-d: #fbbf24; --v-C: #a3e635; --v-B: #a5b4fc; --v-ptr: #7dd3fc; --v-w: #67d4f7; --v-y: #bef264; --v-z: #cbd5e1;
+  /* Bro for rollefarger med egen lys verdi: var(--theme-v-x, <lys farge>). Bare satt i mørk modus, så lys modus er uendret. */
+  --theme-v-i: var(--v-i); --theme-v-L: var(--v-L); --theme-v-A: var(--v-A); --theme-v-B: var(--v-B); --theme-v-C: var(--v-C);
+  --theme-v-key: var(--v-key); --theme-v-p: var(--v-p); --theme-v-m: var(--v-m); --theme-v-r: var(--v-r); --theme-v-R: var(--v-R);
+  --theme-v-y: var(--v-y); --theme-v-n: var(--v-n); --theme-v-ptr: var(--v-ptr); --theme-v-d: var(--v-d);
+  --theme-v-ok: var(--green); --theme-v-bad: var(--red);
+}
+/* Flater som er lyse i begge moduser (den gule boksen). Broen slås av, så teksten beholder de mørke fargene. */
+.fl-root .lys-flate {
+  --theme-text: initial; --theme-v-i: initial; --theme-v-L: initial; --theme-v-A: initial; --theme-v-B: initial; --theme-v-C: initial;
+  --theme-v-key: initial; --theme-v-p: initial; --theme-v-m: initial; --theme-v-r: initial; --theme-v-R: initial;
+  --theme-v-y: initial; --theme-v-n: initial; --theme-v-ptr: initial; --theme-v-d: initial; --theme-v-ok: initial; --theme-v-bad: initial;
 }
 .fl-root .v-i, .fl-root .pseudo .v-i { color: var(--v-i); font-weight: var(--weight-semibold); }
 .fl-root .v-j, .fl-root .pseudo .v-j { color: var(--v-j); font-weight: var(--weight-semibold); }
@@ -463,10 +470,6 @@
 .fl-root .vb.r-y { background: color-mix(in srgb, var(--v-y) 16%, var(--surface)); border-color: var(--v-y); color: var(--v-y); }
 .fl-root .c-vy { color: var(--v-y); font-weight: var(--weight-semibold); }
 .fl-root .c-vz { color: var(--v-z); font-weight: var(--weight-semibold); }
-.fl-root .n13 table.tab {display:table;overflow:visible}
-.fl-root .n13 table.tab th, .fl-root .n13 table.tab td {white-space:normal}
-.fl-root .n14 table.tab {display:table;overflow:visible;width:100%}
-.fl-root .n14 table.tab th, .fl-root .n14 table.tab td {white-space:normal;word-break:break-word;font-size:13px;padding:4px 6px}
 /* Teller for m i nøstede løkker: samme farge som variabelen m (tekst uten boks). */
 .fl-root .c-mcol { color: var(--v-m); font-weight: var(--weight-semibold); }
 /* Forelesning 8: variabelfarger i tekst og i variabelpanelet (nye klasser, påvirker ingen andre forelesninger). */
@@ -481,13 +484,7 @@
 /* Læringsmål-tabellen: lange mål brytes over flere linjer, og ingen kolonne kuttes eller får horisontal scrolling. Gjelder alle forelesninger. */
 .fl-root table.tab.goals { display: table; overflow: visible; table-layout: fixed; width: 100%; }
 .fl-root table.tab.goals th, .fl-root table.tab.goals td { white-space: normal; word-break: normal; overflow-wrap: anywhere; vertical-align: top; }
-/* Forelesning 11: formler med variabelfarger. Ingen bakgrunn bak formler. KaTeX får fargen som fast hex-verdi
-   fra MATH11 i lec11-farger.tsx (én kilde for rollefargene), og formelen står på en lys flate i begge moduser. */
-.c11-math .katex { background: none; }
-/* Forelesning 11: tabeller bryter lange celler over linjer, i stedet for å gå utenfor tabellen. */
-table.c11-tab { width: 100%; }
-.fl-root table.tab.c11-tab td, .fl-root table.tab.c11-tab th { white-space: normal; vertical-align: top; }
-/* Forelesning 12 (maksimal flyt): variabelfarger i fagtekst, fra forelesning-12/lec12-farger.tsx (--c12-*). */
+/* Forelesning 12 (maksimal flyt): variabelfarger i fagtekst, fra bibliotek/maksimal-flyt/farger.ts i TDT4120 (--c12-*). */
 .c-s12 { color: var(--c12-s) !important; font-weight: var(--weight-semibold); }
 .c-t12 { color: var(--c12-t) !important; font-weight: var(--weight-semibold); }
 .c-c12 { color: var(--c12-c) !important; font-weight: var(--weight-semibold); }
@@ -497,14 +494,6 @@ table.c11-tab { width: 100%; }
 .c-d12 { color: var(--c12-d) !important; font-weight: var(--weight-semibold); }
 .c-Q12 { color: var(--c12-Q) !important; font-weight: var(--weight-semibold); }
 .c-back12 { color: var(--c12-back) !important; font-weight: var(--weight-semibold); }
-/* Formler i forelesning 12 har transparent bakgrunn. KaTeX bruker rollefargen (ROLLE12.c) som fast hex, uten CSS-regler som
-   oversetter rgb(…)-verdier (visuell standard, avsnitt 38). */
-.c12-math .katex { background: none; color: inherit; }
-/* Forelesning 2a: aktiv kodelinje i mørk modus. Den lyse gule markeringen gir lys tekst på lys bakgrunn,
-   så linjen får en mørk gul bakgrunn og lys tekst. Lys modus er uendret. */
-:root[data-theme="dark"] .lec2a-code [data-active="1"] { background: rgba(253, 230, 138, 0.22) !important; box-shadow: inset 4px 0 0 #f59e0b; }
-:root[data-theme="dark"] .lec2a-code [data-active="1"],
-:root[data-theme="dark"] .lec2a-code [data-active="1"] * { color: #fef9c3 !important; }
 /* Algoritmebanken: kompakt forside med sammenleggbare kategorier, faste kort og detaljside. */
 .fl-root .alg-filter { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 6px; }
 .fl-root .alg-sok { flex: 1 1 100%; min-height: 42px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--fg); font: inherit; }
@@ -562,6 +551,7 @@ table.c11-tab { width: 100%; }
 .fl-root .fl-group h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .fl-root .fl-support-note { margin: -2px 0 8px; font-size: 0.86rem; color: var(--muted); }
 /* align-items: start gjør at kortene ikke strekkes når ett kort åpnes. */
+.fl-root .fl-merk { color: var(--muted); font-size: 0.9rem; }
 .fl-root .fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 10px; align-items: start; }
 .fl-root .fl-lec { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; }
 .fl-root .fl-group.is-support .fl-lec { border-left-style: dashed; }
@@ -648,23 +638,6 @@ table.c11-tab { width: 100%; }
 .fl-root .pens-tema-lenke { display: inline-block; margin-top: 4px; font-weight: var(--weight-semibold); font-size: 0.9rem; color: var(--c); text-decoration: none; }
 .fl-root .pens-tema-lenke:hover { text-decoration: underline; }
 .fl-root .pens-stotte-hode { margin: 14px 0 4px; }
-/* Tabeller i forelesning 3 (tema 2 og 6): cellene brytes over flere linjer, slik at tabellen får plass på Mac og iPad. */
-.fl-root table.tab.rek3 { display: table; overflow: visible; width: 100%; }
-.fl-root table.tab.rek3 th, .fl-root table.tab.rek3 td { white-space: normal; vertical-align: top; }
-/* Forelesning 6, eksamensrepetisjon: tabellene bryter tekst i cellene, og står innenfor sidebredden. */
-.fl-root table.tab.repet { display: table; overflow: visible; width: 100%; }
-.fl-root table.tab.repet th, .fl-root table.tab.repet td { white-space: normal; vertical-align: top; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(37, 99, 235)"] { color: #7fb0ff !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(220, 38, 38)"] { color: #fca5a5 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(15, 118, 110)"] { color: #5eead4 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(124, 58, 237)"] { color: #c4b5fd !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(161, 98, 7)"] { color: #fbbf24 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(146, 64, 14)"] { color: #f0b27a !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(100, 116, 139)"] { color: #cbd5e1 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(14, 116, 144)"] { color: #67e8f9 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(21, 128, 61)"] { color: #86efac !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(180, 83, 9)"] { color: #fdba74 !important; }
-:root[data-theme="dark"] .fl-lec-3 .katex [style*="rgb(190, 18, 60)"] { color: #fda4af !important; }
 .fl-root .alg-nav-top,
 .fl-root .alg-nav-bottom {
   display: grid;
@@ -702,6 +675,7 @@ table.c11-tab { width: 100%; }
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+.fl-root .alg-nav-top .alg-step { max-width: 100%; }
 .fl-root .alg-nav-top .alg-step:first-child { justify-self: start; }
 .fl-root .alg-nav-top .alg-step:last-child { justify-self: end; }
 .fl-root .alg-picker { min-width: 0; text-align: center; }

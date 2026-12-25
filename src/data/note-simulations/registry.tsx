@@ -24,7 +24,11 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     label: "Binærsøk: simulering",
     description: "Steg for steg-simulering av Bisect med tallboksene og pseudokoden",
     editableInput: true,
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-sim").then(module => ({ default: module.SimBisect }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/binary-search/Simulering").then(module => ({
+      default: function BinarySearch() {
+        return <module.BinarySearchSimulation />;
+      },
+    }))),
   },
   {
     id: "tdt4120-rekursjon-og-iterasjon",
@@ -38,32 +42,36 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "Merge sort: simulering",
     description: "Steg for steg-simulering av Merge-Sort med tallene og pseudokoden",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-sim").then(module => ({ default: module.SimMerge }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/merge-sort/Simulering").then(module => ({ default: module.MergeSortSimulation }))),
   },
   {
     id: "tdt4120-partition",
     subjectId: "tdt4120",
     label: "Partition: simulering",
     description: "Steg for steg-simulering av PARTITION med tallene og pseudokoden",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-qsort").then(module => ({
-      default: function Partition() {
-        return <module.SimPartition />;
-      },
-    }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/quicksort/Simulering").then(module => ({ default: module.PartitionSimulation }))),
   },
   {
     id: "tdt4120-quicksort-tre",
     subjectId: "tdt4120",
     label: "Quicksort: simulering",
     description: "Steg for steg-simulering av Quicksort med trestrukturen",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsTreeSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/quicksort/Simulering").then(module => ({
+      default: function Quicksort() {
+        return <module.QuicksortSimulation />;
+      },
+    }))),
   },
   {
     id: "tdt4120-randomized-quicksort",
     subjectId: "tdt4120",
     label: "Randomized-Quicksort: simulering",
     description: "Steg for steg-simulering av Randomized-Quicksort",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-03/lec3-splitt-og-hersk").then(module => ({ default: module.QsRandSim }))),
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/randomized-quicksort/Simulering").then(module => ({
+      default: function RandomizedQuicksort() {
+        return <module.RandomizedQuicksortSimulation />;
+      },
+    }))),
   },
   {
     id: "tdt4120-eksamensoppgaver",
@@ -159,9 +167,9 @@ export const NOTE_SIMULATIONS: NoteSimulation[] = [
     subjectId: "tdt4120",
     label: "NP: verifisere et sertifikat for korteste sti",
     description: "Sjekk av et sertifikat for en sti med høyst k kanter. Kan vise bare det gyldige forløpet.",
-    Component: lazy(() => import("../../subjects/tdt4120/lectures/forelesning-13/lec13").then(module => ({
+    Component: lazy(() => import("../../subjects/tdt4120/bibliotek/algoritmer/verify-short-path/Simulering").then(module => ({
       default: function NpVerifySim(props: SimulationProps) {
-        return <module.N13VerifySim validOnly={props.validOnly === true} />;
+        return <module.VerifyShortPathSimulation validOnly={props.validOnly === true} />;
       },
     }))),
   },

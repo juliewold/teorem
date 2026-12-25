@@ -17,6 +17,11 @@
 - Keep teaching colours and teaching content sizes separate from the product interface.
 - The limits in `tests/design-debt.test.mjs` may only be lowered.
 
+## Teaching content
+
+- Follow [docs/standarder/undervisningskomponenter.md](docs/standarder/undervisningskomponenter.md) for the names, form and appearance of teaching content in every subject. It takes precedence over the subject standards.
+- Knowledge tags follow the exam format and the permitted aids of the subject. A fold or a deep dive never means that content is outside the curriculum.
+
 ## TDT4160 lecture content
 
 - Follow the pedagogical standard in [docs/standarder/tdt4160-pedagogisk-standard.md](docs/standarder/tdt4160-pedagogisk-standard.md) for every TDT4160 lecture: exam-driven order, the topic structure, the three knowledge types and the reference-card rules.

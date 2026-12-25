@@ -4,6 +4,8 @@ Forelesningsmodulen dekker læringsmålene i TDT4160 Datamaskiner. Hver forelesn
 skal gjøre det mulig å løse eksamensoppgaver selv. Stoffet bygges derfor ut fra
 eksamen, ikke fra lysarkene alene.
 Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
+Navn, form og utseende på undervisningskomponentene står i [undervisningskomponenter](undervisningskomponenter.md), som gjelder foran
+denne siden. Eldre forelesninger har fortsatt gamle former. De rettes når temaet flyttes til de felles komponentene.
 
 ## Arbeidsrekkefølge før hver forelesning
 
@@ -23,12 +25,12 @@ Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](
 Temaet bygges opp rundt eksamensoppgaven, ikke rundt en fast mal. Bruk disse delene
 når de gjør temaet lettere å forstå, og utelat dem når de bare gir mer tekst:
 
-1. **Mål og kunnskapstyper.** Læringsmålet og etiketten for hver del av stoffet.
+1. **Mål og kunnskapsmerker.** Læringsmålet og merket for hver del av stoffet.
 2. **Figur eller simulering først.** Vis det konkrete før teorien.
 3. **Forklaring fra grunnen.** Kort, og bare det som trengs for å løse oppgavene.
-4. **Eksamensoppgaver.** Hver oppgave i et eksamenskort med fire faste deler, se «Eksamenskort».
-5. **Prøv selv.** Korte oppgaver, svaret gjemt bak en knapp.
-6. **Utvidelse.** Dypere stoff i sammenleggbare seksjoner (`<details>`).
+4. **Eksamensoppgaver.** Hver oppgave i en egen, lukket folding, se «Eksamensoppgaver».
+5. **Prøv selv.** Korte oppgaver, der svaret er skjult til studenten åpner det.
+6. **Fordypning.** Dypere stoff i foldinger. En folding betyr ikke at stoffet er utenfor pensum.
 
 ## Visuell standard
 
@@ -59,12 +61,12 @@ Modellen er interaktive læremidler som VisuAlgo og simuleringene i TDT4120.
 - **Automatisk kontroll.** I nettleseren skal ingen tekst være klippet utenfor SVG-en eller overlappe
   annen tekst, i både lys og mørk modus.
 
-Paletten er hentet fra TDT4120 (Algdat), `lec12-farger.tsx` og `forelesninger.css`, og ligger i
+Paletten er hentet fra TDT4120 (Algdat), `bibliotek/maksimal-flyt/farger.ts` og `forelesninger.css`, og ligger i
 `forelesning-03/lec3-farger.ts`. Hver rolle har en pastellbakgrunn med mørk tekst, en sterk farge
 for kanter, og en lysere variant som brukes for tekst og piler på mørk side. Pastellbakgrunnen er den
 samme i lys og mørk modus, som i Algdat. Bruk `rolleStil`, `brikkeStil` og `rolleFarge`. Ikke bruk
 faste fargeverdier i figurer. Alle roller i TDT4160 skal bruke denne paletten, også simulatorer og
-eksamensbokser.
+eksamensoppgaver.
 
 Teknisk: den delte stilen `.fl-root svg text` i `forelesninger.css` overstyrer skriftfarge
 og størrelse på SVG-tekst. Sett `fill` og `fontSize` som inline stil i nye figurer.
@@ -147,9 +149,9 @@ hver konstant i rollefargen (`KodeLinje` i `lec3-sim.tsx`). Den aktive linjen ma
 
 - Ett konsept om gangen, og et konkret eksempel først.
 - Korte forklaringer ligger ved den figuren de forklarer, ikke samlet nederst.
-- Mellomregninger vises som brikker med rollefarge, for eksempel `x3 = x1 (5) + x2 (7) = 12`.
-- Tabeller brukes bare for talldata som skal sammenlignes, ikke for tekst. Erstatt tekstlister med figurer, ikoner eller korte steg.
-- Ikke fjern nødvendige forklaringer for å spare tekst. Flytt dypere stoff til `<details>`.
+- Mellomregninger følger «Stegvis utregning» i den felles standarden. Rollefarge brukes når den knytter en verdi til figuren.
+- Tabeller brukes når noe skal sammenlignes, slås opp eller følges steg for steg. Lange forklaringer står ikke i tabeller.
+- Ikke fjern nødvendige forklaringer for å spare tekst. Dypere stoff kan ligge i en folding.
 
 ### Interaktive simuleringer
 
@@ -157,10 +159,6 @@ hver konstant i rollefargen (`KodeLinje` i `lec3-sim.tsx`). Den aktive linjen ma
 - Vis tydelig hva som endres: registeret, minneordet og PC blir markert.
 - Tidligere steg blir stående, så utregningen kan følges hele veien.
 - Hver simulering må kunne testes med konkrete instruksjoner og forventede verdier.
-
-### Eksamensbokser
-
-Eksamensoppgavene følger eksamenskortet, se «Eksamenskort» under.
 
 ### Eksempel med figur for hver oppgavetype
 
@@ -190,7 +188,7 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
 - **Forklaringer nær det de forklarer.** Etiketter og piler ligger ved det de peker på.
 - **Fast fargebetydning.** Samme begrep har samme rollefarge i hele faget. Bruk `rolleStil` og `ROLLE_FOR`.
 - **Marker det som skal huskes.** Definisjoner, formler, sentrale regler, fremgangsmåter, vanlige feil og eksamensrelevante begreper.
-  Ikke marker alt. Bruk `t4160-nokkel` for det studenten må huske, og gjerne én markering per tema.
+  Ikke marker alt. Bruk «Husk», «Vanlig feil» og rammen for definisjoner fra den felles standarden.
 - **Kompakt layout.** Figuren fyller ikke bredden hvis den er liten, men er sentrert. Små figurer i store bokser unngås.
   Flere små felt står ved siden av hverandre. Enkle regnestykker vises kompakt.
 - **Ingen kutt og ingen overlapp.** Figurer, piler, verdier og etiketter skal ligge innenfor `viewBox` og ikke krysse hverandre.
@@ -244,29 +242,17 @@ Hver oppgavetype som er på eksamen, skal ha en figur som viser utregningen. Ikk
 - **Sticky krever `overflow: visible`.** Simuleringer med klebende knapper må overstyre `overflow` på `.t4160-sim`,
   ellers blir den nærmeste scrollbeholderen den som klebes til. Se datastien i forelesning 4 og 6.
 
-## Eksamenskort
+## Eksamensoppgaver
 
-> **Status: gjelder fra `refactor/tdt4160-visual-learning`, startet med forelesning 1.** Forelesning 1 er mal.
-> Eldre forelesninger bruker fortsatt `Eksamenskort`, og legges om til `Oppgavekort` når de omarbeides.
-> Regelen om at eksamensløsninger skal være åpne som standard er erstattet av regelen under.
+Form, kildenavn, opphav og skjulte løsninger følger [den felles standarden](undervisningskomponenter.md). I TDT4160 gjelder i tillegg:
 
-Hver eksamensoppgave er ett sammenleggbart kort, `Oppgavekort` i `shared/oppgavekort.tsx`:
+- Oppgaveteksten er skrevet om med egne ord, og merkes derfor «Bearbeidet eksamensoppgave».
+- «Må kunne selv» kan stå ved oppgaven når løsningen bygger på noe som ikke står på referansekortet, for eksempel potenser av 2.
+- Løsningsstegene forklarer **hvorfor** steget gjøres.
+- Dekker oppgaven bare en illustrasjon vi har laget selv, er den et eksempel og ikke en eksamensoppgave.
 
-1. **Overskriften** viser kilde (for eksempel «K25 oppgave 4.2»), en kort tittel som sier hva oppgaven handler om, og
-   merket «Parafrasert eksamensoppgave» eller «Illustrasjon, ikke eksamensoppgave». En pil viser om kortet er åpent eller lukket.
-2. **Kortet er lukket som standard.** Studenten åpner det ved å trykke på overskriften. Det finnes ingen egen knapp
-   for å skjule løsningen.
-3. **Åpent kort** viser oppgaveteksten omskrevet med egne ord, og eventuelt «Må kunne selv» (for eksempel potenser av 2).
-   Oppgaveteksten gjentas ikke under en egen «Hva skal vi finne?»-overskrift når spørsmålet allerede er tydelig.
-4. **Løsningen** vises direkte, med figurer, formler og nødvendige mellomregninger. Løsningsstegene er nummererte, med
-   en forklaring på **hvorfor** steget gjøres. Mellomverdier har rollefarge (`Tall`).
-5. **Svaret** står sist i en egen, tydelig markert boks: «Dette kan du skrive på eksamen».
-
-Oppgavekortet har ikke fast firedelt struktur. Deler som ikke trengs, utelates. Kilden og skillet mellom
-eksamensoppgaver og egenutviklede oppgaver skal alltid være synlig.
-
-Eldre `Eksamenskort` i `shared/eksamenskort.tsx` brukes av forelesninger som ikke er omarbeidet ennå. Eldre `EksamenBoks`
-i `shared/eksamen.tsx` bruker det. Illustrasjoner bruker `type="illustrasjon"` og merkes med «Illustrasjon, ikke eksamensoppgave».
+I koden vises oppgavene i dag med `Oppgavekort` (`shared/oppgavekort.tsx`) og eldre `Eksamenskort` (`shared/eksamenskort.tsx`). Begge
+erstattes av den felles komponenten.
 
 Krav til innholdet:
 
@@ -278,13 +264,30 @@ Krav til innholdet:
 - Ord fra senere forelesninger forklares med en enkel setning første gang de brukes.
 - Ikke lag en oppgave for å dekke et mål. Hvis et mål ikke har eksamensrelevans, skriv det ut og gå videre.
 
-## Kunnskapstyper
+### Kilder og kvalitet
 
-Bruk disse etikettene konsekvent i tabeller og på oversiktssider:
+- Skriv kilden helt ut, for eksempel «Kontinuasjonseksamen 2025, oppgave 4.2». Koder som «K25» brukes ikke i undervisningen.
+- Plasser oppgaven der stoffet behandles. En oppgave som krever senere stoff, hører til i den forelesningen.
+  Fullstendige oppgaver om hurtigbuffer hører til i forelesningen om hurtigbuffer. Introduksjonsforelesningen
+  bruker bare en illustrasjon, merket som illustrasjon.
+- Kontroller at hver oppgave og hver løsning faktisk står i kilden før den refereres. Oppgi ikke løsningsmetode
+  som om den var fra eksamen hvis den er laget av oss.
+- Kildeteksten i eksamenskortet skal bruke samme oppgavenummer som PDF-en, for eksempel «August 2021, oppgave 2».
+  Poengsummer tas bare med når de står i kilden.
+- Figurer i oppgaven kontrolleres mot bildet i PDF-en, ikke bare mot tekstlaget. Tekstlaget inneholder ikke kretser.
+- Sensorveiledningens verdier og forklaringer skilles fra vår egen forklaring. Skriv «følger løsningsforslaget»
+  der løsningen står i kilden, og skriv det eksplisitt når forklaringen er vår egen.
+- Avklar publiseringsrettigheter før eksamenstekst legges ut. Oppgavene skrives om med egne ord.
+- Kvalitetssjekk før merge: sammenlign hvert kort med PDF-en for oppgavenummer, poeng, tall, figurer og løsningssteg.
+  Figurer kontrolleres mot bildet i PDF-en. Avvik mellom løsningsforslag og lærebok skrives ut i kortet.
 
-- **Må kunne selv:** må kunne gjengi eller bruke uten hjelpemidler på eksamen.
-- **Kan slå opp:** står på referansearket eller i oppgaven. Leseren må vite hvor.
-- **Grunnforståelse:** trengs for å forstå oppgaven, men testes sjelden direkte.
+## Kunnskapsmerker
+
+Merkene og formen står i [den felles standarden](undervisningskomponenter.md). I TDT4160 er referansekortet hjelpemiddelet:
+
+- **Må kunne selv:** står verken på kortet eller i oppgaven.
+- **Kan slå opp:** står på kortet eller oppgis i oppgaven. Skriv hvor.
+- **Grunnforståelse** og **Ikke pensum** brukes som i de andre fagene.
 
 ## Referansearket
 
@@ -325,25 +328,6 @@ Skill tydelig mellom tre ting:
 Opcode- og funct-verdiene står ikke på kortet, og må ikke presenteres som informasjon fra kortet. Kontroller alle
 henvisninger til kortet mot PDF-en, også hvilke kolonner og formater som finnes.
 
-## Eksamensoppgaver
-
-- Referer til eksamen og oppgavenummer, for eksempel «K25 oppgave 4.2».
-- Plasser oppgaven der stoffet behandles. En oppgave som krever senere stoff, hører til i den forelesningen.
-  Fullstendige oppgaver om hurtigbuffer hører til i forelesningen om hurtigbuffer. Introduksjonsforelesningen
-  bruker bare en illustrasjon, merket som illustrasjon.
-- Kontroller at hver oppgave og hver løsning faktisk står i kilden før den refereres. Oppgi ikke løsningsmetode
-  som om den var fra eksamen hvis den er laget av oss.
-- Kildeteksten i eksamenskortet skal bruke samme oppgavenummer som PDF-en, for eksempel «August 2021, oppgave 2».
-  Poengsummer tas bare med når de står i kilden.
-- Figurer i oppgaven kontrolleres mot bildet i PDF-en, ikke bare mot tekstlaget. Tekstlaget inneholder ikke kretser.
-- Sensorveiledningens verdier og forklaringer skilles fra vår egen forklaring. Skriv «følger løsningsforslaget»
-  der løsningen står i kilden, og skriv det eksplisitt når forklaringen er vår egen.
-- Avklar publiseringsrettigheter før eksamenstekst legges ut. Oppgavene skrives om med egne ord.
-- Merking: eksamensoppgaver merkes «Parafrasert eksamensoppgave». Oppgaver som vi har laget selv, merkes
-  «Egenutviklet», for eksempel under «Prøv selv: egenutviklede spørsmål». Illustrasjoner merkes «Illustrasjon, ikke eksamensoppgave».
-- Kvalitetssjekk før merge: sammenlign hvert kort med PDF-en for oppgavenummer, poeng, tall, figurer og løsningssteg.
-  Figurer kontrolleres mot bildet i PDF-en. Avvik mellom løsningsforslag og lærebok skrives ut i kortet.
-
 ## Kildekontroll av lysark og eksamensfigurer
 
 - Bruk lokale PDF-er fra kursmappen når de finnes der. Søk i mappen og undermappene
@@ -366,8 +350,8 @@ Alle kommende TDT4160-forelesninger skal oppfylle dette. Detaljene står i avsni
 - **Profesjonelt kursspråk** egnet for et kommersielt kurs: korte, presise setninger på bokmål. Se «Språk».
 - **Mange pedagogiske illustrasjoner** i Algdat-paletten, med rollefarger og figurer der studenten trenger dem. Se «Visuell standard».
 - **Figurer integrert direkte i undervisningen**, ved steget de forklarer, og ikke samlet i egen blokk. Se «Figurer integrert i undervisningen».
-- **Minst mulig tekst** uten tap av nødvendig faginnhold. Figurer erstatter tekst og tekstlister der det går. Dypere stoff flyttes til `<details>`. Se «Tekst og forklaringer».
-- **Tydelig struktur for eksamensoppgaver**: oppgave, hva som skal finnes, løsningsmetode og ferdig eksamenssvar, i samme rekkefølge som i «Eksamenskort».
+- **Minst mulig tekst** uten tap av nødvendig faginnhold. Figurer erstatter tekst og tekstlister der det går. Dypere stoff kan ligge i en folding. Se «Tekst og forklaringer».
+- **Tydelig struktur for eksamensoppgaver**: oppgavetekst, opphav og kilde, og løsning som studenten åpner selv. Se «Eksamensoppgaver».
 - **Konkrete henvisninger til referansearket**: hvilken del av kortet det gjelder, for eksempel bit-diagrammet for I-format eller registertabellen. Se «Referansearket».
 - **Kvalitetssikring mot originale eksamensoppgaver og løsningsforslag**: oppgavenummer, poeng, tall og løsningssteg kontrolleres mot PDF-en før kortet skrives. Se «Eksamensoppgaver».
 
@@ -375,7 +359,7 @@ Alle kommende TDT4160-forelesninger skal oppfylle dette. Detaljene står i avsni
 
 - Brukergrensesnittet er på norsk (bokmål). Teksten er skrevet til studenter generelt, ikke til en enkelt leser.
 - Bruk korte, naturlige og pedagogiske formuleringer. Minst mulig tekst, og flest mulig figurer, ikoner og
-  nummererte steg. Tabeller er for talldata.
+  nummererte steg.
 - Ikke skriv interne kommentarer om utvikling, kildegjennomgang eller implementering i undervisningen.
 - Ikke henvis til private Google-disker, lokale mapper, personlige eksamensforberedelser eller lysark med
   sidenummer. Behold faglige kildehenvisninger: pensum (kapittel og figurnummer i læreboken), eksamen og

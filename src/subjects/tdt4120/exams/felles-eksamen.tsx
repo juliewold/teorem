@@ -3,6 +3,8 @@
 // Se docs/fag/tdt4120-forelesninger.md.
 import * as React from "react";
 import { LectureFold } from "../../../components/lecture/LectureContent/LectureContent";
+import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { ExamTask, ExamTaskSolution, ExamTaskText, type ExamOrigin } from "../../../components/lesson/ExamTask/ExamTask";
 import { AsymFig, type AsymFigProps } from "../lectures/shared/felles-asymptotisk-figur";
 import { examQuestionNumber, type ExamBankCard } from "../../../services/exams/examBank/examBankModel";
 import { ExamBankRating } from "../../../components/exams/examBank/examBankProgress";
@@ -23,14 +25,26 @@ export type ExamCardData = ExamBankCard & {
   later?: string;
   temaNummer?: string | number;
   source: { oppg: string; losn: string; oppgUrl?: string };
+  /** Set when the text has been compared with the exam paper. */
+  origin?: ExamOrigin;
 };
-type CardProps = { card: ExamCardData; standalone?: boolean; className?: string; inFold?: boolean; showTopic?: boolean };
+type CardProps = { card: ExamCardData; standalone?: boolean; className?: string; inFold?: boolean; showTopic?: boolean; shared?: boolean };
 
 const errorMessage = (error: unknown) => error instanceof Error ? error.message : "Kunne ikke sjekke svaret. Prøv igjen.";
 
 // Løsningsforslaget kommer fra databasen. Klientkoden har ikke løsningsfeltene.
-export function SolutionBlock({ solution }: { solution: BankSolutionData }) {
+export function SolutionBlock({ solution, shared = false }: { solution: BankSolutionData; shared?: boolean }) {
   const s = solution;
+  const code = s.code && <PseudocodeWindow title="Python" lines={s.code.split("\n").map((t, k) => ({ n: String(k + 1), ln: k + 1, t }))} />;
+  if (shared) {
+    return (
+      <ExamTaskSolution note={s.note} written={s.answer} thinking={s.thinking}
+        figure={<><VisBlock vis={s.vis as Vis} />{s.fig ? <AsymFig {...(s.fig as AsymFigProps)} /> : null}</>}
+        steps={((s.steps ?? []) as SolutionLine[]).map(step => typeof step === "string" ? step : rt(step.m))}
+        code={code}
+        mistakes={s.traps?.map(({ t, why }) => ({ answer: t, why }))} />
+    );
+  }
   return (
     <div className="sol">
       {s.note && <p className="small muted">{rt(s.note)}</p>}
@@ -39,6 +53,7 @@ export function SolutionBlock({ solution }: { solution: BankSolutionData }) {
       {s.fig ? <AsymFig {...(s.fig as AsymFigProps)} /> : null}
       <h4>Steg for steg</h4>
       <Steps steps={(s.steps ?? []) as SolutionLine[]} />
+      {code && <><h4>Ferdig kode</h4>{code}</>}
       {s.thinking && s.thinking.length > 0 && (
         <>
           <h4>Slik tenker du</h4>
@@ -58,7 +73,7 @@ export function SolutionBlock({ solution }: { solution: BankSolutionData }) {
 }
 
 // Henter løsningsforslaget for ett kort når det vises. Feil vises som en kort melding.
-export function BankSolution({ cardId }: { cardId: string }) {
+export function BankSolution({ cardId, shared }: { cardId: string; shared?: boolean }) {
   const [state, setState] = React.useState<
     | { status: "loading" }
     | { status: "ready"; solution: BankSolutionData }
@@ -75,7 +90,7 @@ export function BankSolution({ cardId }: { cardId: string }) {
   }, [cardId]);
   if (state.status === "loading") return <p className="small muted">Laster løsningsforslaget…</p>;
   if (state.status === "error") return <p className="small c-red">{state.message || "Løsningsforslaget kunne ikke lastes. Prøv igjen."}</p>;
-  return <SolutionBlock solution={state.solution} />;
+  return <SolutionBlock solution={state.solution} shared={shared} />;
 }
 
 // Kort med flere riktige svar: avkrysningsbokser, og svaret vises etter "Sjekk svar".
@@ -115,7 +130,42 @@ function ExamHead({ card, inFold, showTopic }: Pick<CardProps, "card" | "inFold"
   return <div className="exam-head">{badges}{showTopic && topic}</div>;
 }
 
-function MultiExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }: CardProps) {
+// The task text and where it comes from, the same for both kinds of card.
+function ExamQuestion({ card, inFold, showTopic, shared }: Pick<CardProps, "card" | "inFold" | "showTopic" | "shared">) {
+  const text = (
+    <>
+      {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
+      {card.figure && <div className="exam-fig" style={{ margin: "8px 0", maxWidth: 420 }}>{card.figure}</div>}
+      {card.code && (
+        <div className="pseudo" style={{ marginTop: 8 }}>
+          {card.code.map((c, k) => <span className="ln" key={k}>{colorPseudo(c)}</span>)}
+        </div>
+      )}
+    </>
+  );
+  if (shared && card.origin) {
+    return (
+      <>
+        <ExamTaskText origin={card.origin} source={<ExamSource source={card.source} />}>{text}</ExamTaskText>
+        {card.ownOptions && <p className="small muted">Svaralternativene er laget av Teorem.</p>}
+      </>
+    );
+  }
+  return (
+    <>
+      <ExamHead card={card} inFold={inFold} showTopic={showTopic} />
+      <div className="orig">
+        <div className="orig-label">Original oppgavetekst</div>
+        {text}
+      </div>
+      <ExamSource source={card.source} />
+      {card.note && <p className="small muted">{rt(noteWithoutOptionOrigin(card))}</p>}
+      {card.ownOptions && !card.multi && <p className="small muted">Svaralternativene er utarbeidet av Teorem og er ikke fra den originale eksamenen. Ett alternativ er riktig.</p>}
+    </>
+  );
+}
+
+function MultiExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false, shared = false }: CardProps) {
   const [sel, setSel] = React.useState<Record<number, boolean>>({});
   const [verdict, setVerdict] = React.useState<BankCheck | null>(null);
   const [checking, setChecking] = React.useState(false);
@@ -136,22 +186,9 @@ function MultiExamCardView({ card, standalone = false, className = "", inFold = 
       setChecking(false);
     }
   };
-  const src = card.source;
   return (
-    <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
-      <ExamHead card={card} inFold={inFold} showTopic={showTopic} />
-      <div className="orig">
-        <div className="orig-label">Original oppgavetekst</div>
-        {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
-        {card.figure && <div className="exam-fig" style={{ margin: "8px 0", maxWidth: 420 }}>{card.figure}</div>}
-        {card.code && (
-          <div className="pseudo" style={{ marginTop: 8 }}>
-            {card.code.map((c, k) => <span className="ln" key={k}>{colorPseudo(c)}</span>)}
-          </div>
-        )}
-      </div>
-      <ExamSource source={src} />
-      {card.note && <p className="small muted">{rt(noteWithoutOptionOrigin(card))}</p>}
+    <article className={[!shared && "card exam", className].filter(Boolean).join(" ")} id={card.id}>
+      <ExamQuestion card={card} inFold={inFold} showTopic={showTopic} shared={shared} />
       <p><strong>Kryss av for alle svar som er riktige:</strong></p>
       <div className="opts">
         {card.options.map((o, k) => {
@@ -180,7 +217,7 @@ function MultiExamCardView({ card, standalone = false, className = "", inFold = 
           <div className={"verdict " + (allOk ? "ok" : "bad")}>
             {allOk ? "Riktig! Alle svarene stemmer." : "Ikke helt. Grønne svar er riktige. Røde er valgt, men feil."}
           </div>
-          <BankSolution cardId={card.id} />
+          <BankSolution cardId={card.id} shared={shared} />
           {!standalone && <ExamBankRating card={card} />}
           <div className="row" style={{ marginTop: 14 }}>
             <button onClick={() => { setSel({}); setVerdict(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
@@ -192,7 +229,7 @@ function MultiExamCardView({ card, standalone = false, className = "", inFold = 
           {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
         </button>
       )}
-      {!checked && showSolution && <BankSolution cardId={card.id} />}
+      {!checked && showSolution && <BankSolution cardId={card.id} shared={shared} />}
     </article>
   );
 }
@@ -215,11 +252,12 @@ export function SingleExamCard(props: CardProps) {
 }
 
 // Eksamenskortet kan åpnes og lukkes. Tittel og kilde vises når det er lukket.
-export function ExamCard({ card, open = false, standalone = false, className = "", showTopic = false }: Omit<CardProps, "inFold"> & { open?: boolean }) {
+export function ExamCard({ card, open = false, standalone = false, className = "", showTopic = false, shared = false }: Omit<CardProps, "inFold"> & { open?: boolean }) {
   const inFold = !standalone;
-  const content = card.multi ? <MultiExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} /> : <SingleExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} />;
+  const content = card.multi ? <MultiExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} shared={shared} /> : <SingleExamCard card={card} standalone={standalone} className={className} inFold={inFold} showTopic={showTopic} shared={shared} />;
   if (standalone) return content;
   const tag = card.practice ? "Øving " + (card.ovNo || "3") + ", spørsmål " + card.oppg : "Eksamen " + card.term + ", oppgave " + examQuestionNumber(card);
+  if (shared) return <ExamTask source={tag} title={card.title}>{content}</ExamTask>;
   return (
     <LectureFold className="exam-fold" tag={tag} title={rt(card.title)} open={open}>{content}</LectureFold>
   );
@@ -232,7 +270,7 @@ export function noteWithoutOptionOrigin(card: Pick<ExamCardData, "ownOptions" | 
   return card.note.replace(/\s*Alternativene er skrevet for denne repetisjonen\.?/g, "").trim() || card.note;
 }
 
-function SingleExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false }: CardProps) {
+function SingleExamCardView({ card, standalone = false, className = "", inFold = false, showTopic = false, shared = false }: CardProps) {
   const [pick, setPick] = React.useState<number | null>(null);
   const [verdict, setVerdict] = React.useState<BankCheck | null>(null);
   const [checking, setChecking] = React.useState(false);
@@ -254,23 +292,9 @@ function SingleExamCardView({ card, standalone = false, className = "", inFold =
       setChecking(false);
     }
   };
-  const src = card.source;
   return (
-    <article className={["card exam", className].filter(Boolean).join(" ")} id={card.id}>
-      <ExamHead card={card} inFold={inFold} showTopic={showTopic} />
-      <div className="orig">
-        <div className="orig-label">Original oppgavetekst</div>
-        {card.text.map((p, k) => <p key={k}>{rt(p)}</p>)}
-        {card.figure && <div className="exam-fig" style={{ margin: "8px 0", maxWidth: 420 }}>{card.figure}</div>}
-        {card.code && (
-          <div className="pseudo" style={{ marginTop: 8 }}>
-            {card.code.map((c, k) => <span className="ln" key={k}>{colorPseudo(c)}</span>)}
-          </div>
-        )}
-      </div>
-      <ExamSource source={src} />
-      {card.note && <p className="small muted">{rt(noteWithoutOptionOrigin(card))}</p>}
-      {card.ownOptions && <p className="small muted">Svaralternativene er utarbeidet av Teorem og er ikke fra den originale eksamenen. Ett alternativ er riktig.</p>}
+    <article className={[!shared && "card exam", className].filter(Boolean).join(" ")} id={card.id}>
+      <ExamQuestion card={card} inFold={inFold} showTopic={showTopic} shared={shared} />
       <p><strong>Velg ett svar:</strong></p>
       <div className="opts">
         {card.options.map((o, k) => {
@@ -289,7 +313,7 @@ function SingleExamCardView({ card, standalone = false, className = "", inFold =
             {ok ? "Riktig!" : "Ikke riktig. Det riktige svaret er markert med grønt."}
           </div>
           {!ok && pick !== null && <p className="small">Du valgte: <span className="c-red">{rt(card.options[pick].t)}</span></p>}
-          <BankSolution cardId={card.id} />
+          <BankSolution cardId={card.id} shared={shared} />
           {!standalone && <ExamBankRating card={card} />}
           <div className="row" style={{ marginTop: 14 }}>
             <button onClick={() => { setPick(null); setVerdict(null); setShowSolution(false); }}>Nullstill og prøv igjen</button>
@@ -301,7 +325,7 @@ function SingleExamCardView({ card, standalone = false, className = "", inFold =
           {showSolution ? "Skjul løsningsforslag" : "Vis løsningsforslag"}
         </button>
       )}
-      {!done && showSolution && <BankSolution cardId={card.id} />}
+      {!done && showSolution && <BankSolution cardId={card.id} shared={shared} />}
     </article>
   );
 }
@@ -311,11 +335,13 @@ export function ExamSection({ ids, title, lecture }: { ids: string[]; title?: Re
   const all = (getExamCards() || []) as ExamCardData[];
   const cards = ids.map(id => all.find(c => c.id === id && (lecture == null || String(c.lecture) === String(lecture)))).filter(c => c !== undefined);
   if (!cards.length) return null;
+  // The shared form is used when every task here has a checked origin, so a list never mixes two forms.
+  const shared = cards.every(card => card.origin);
   return (
     <section aria-label="Eksamensoppgaver">
       <h3>{title || "Eksamensoppgaver til dette temaet"}</h3>
       <p className="muted small">Velg et svar først. Løsningen vises etterpå.</p>
-      {cards.map(c => <ExamCard key={c.id} card={c} />)}
+      {cards.map(c => <ExamCard key={c.id} card={c} shared={shared} />)}
     </section>
   );
 }

@@ -1,25 +1,25 @@
-// @ts-nocheck
 // Forelesning 6, tema 1: dekomponering med trappeeksempel, delinstansgraf (F1), optimal delstruktur (F6)
 // og lengste enkel vei, der samme dekomponering ikke fungerer. Figurene er statiske og bruker lysarkets graf
 // med noder 1 og 2 øverst, 3 og 4 nederst, og kantene 1–2, 1–3, 2–4 og 3–4.
-import * as React from "react";
+import type { ReactNode } from "react";
 import { rt } from "../shared/felles-komponenter";
 import { SVG_STIL } from "../shared/felles-svg";
 
 const FG = "var(--fg)";
 const MUTED = "var(--muted)";
 const SURF = "var(--surface)";
-const BLA = "#2563eb";    // første del av en vei, og ett trinn
-const ORANJE = "#ea580c"; // andre del av en vei, og to trinn
-const RODT = "#dc2626";   // delt delinstans, gjentatt node og sykel
+const BLA = "var(--v-i)";    // første del av en vei, og ett trinn
+const ORANJE = "var(--v-j)"; // andre del av en vei, og to trinn
+const RODT = "var(--theme-v-bad, #dc2626)";   // delt delinstans, gjentatt node og sykel
 const GRA = "#94a3b8";    // grunnkanter og ubrukte piler
-const TURKIS = "#0d9488"; // definisjoner
 
-const PIL_ID = { [BLA]: "t1-bla", [ORANJE]: "t1-oransje", [RODT]: "t1-rod", [GRA]: "t1-gra" };
+type Punkt = readonly [x: number, y: number];
+
+const PIL_ID: Record<string, string> = { [BLA]: "t1-bla", [ORANJE]: "t1-oransje", [RODT]: "t1-rod", [GRA]: "t1-gra" };
 
 // Pilspisser i fargene over. Hver figur har sine egne, men ID-ene peker til samme definisjon.
 function Pilspisser() {
-  const spiss = (id, col) => (
+  const spiss = (id: string, col: string) => (
     <marker id={id} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M0,0 L10,5 L0,10 z" style={{ fill: col }} />
     </marker>
@@ -28,7 +28,7 @@ function Pilspisser() {
 }
 
 // Node med tekst i midten. r er radius, tekst er skriftstørrelse.
-function Nod({ x, y, t, r = 18, col = FG, tekst = 16 }) {
+function Nod({ x, y, t, r = 18, col = FG, tekst = 16 }: { x: number; y: number; t: string; r?: number; col?: string; tekst?: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r={r} style={{ fill: SURF, stroke: col, strokeWidth: 2.4 }} />
@@ -38,7 +38,7 @@ function Nod({ x, y, t, r = 18, col = FG, tekst = 16 }) {
 }
 
 // Rettet pil fra a til b. Pilen starter og slutter utenfor radiusen r.
-function Pil({ a, b, col = GRA, bred = 2.4, r = 20 }) {
+function Pil({ a, b, col, bred = 2.4, r }: { a: Punkt; b: Punkt; col: string; bred?: number; r: number }) {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy);
   const ux = dx / L, uy = dy / L;
   return (
@@ -50,35 +50,26 @@ function Pil({ a, b, col = GRA, bred = 2.4, r = 20 }) {
 }
 
 // Urettet kant, brukt for grafen i lysarkene.
-function Linje({ a, b, col = GRA, bred = 2.4 }) {
-  return <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ stroke: col, strokeWidth: bred }} />;
+function Linje({ a, b }: { a: Punkt; b: Punkt }) {
+  return <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} style={{ stroke: GRA, strokeWidth: 2.4 }} />;
 }
 
 // Én figur med overskrift og kort forklaring i samme boks.
-function Panel({ tittel, forklaring, bredde = 260, children }) {
+function Panel({ tittel, forklaring, bredde = 260, children }: { tittel: string; forklaring: string; bredde?: number; children: ReactNode }) {
   return (
     <figure style={{ margin: 0, width: bredde, maxWidth: "100%", display: "flex", flexDirection: "column", gap: 8 }}>
-      {tittel && <figcaption style={{ fontSize: 17, fontWeight: 600, color: FG, lineHeight: 1.4 }}>{rt(tittel)}</figcaption>}
+      <figcaption style={{ fontSize: 17, fontWeight: 600, color: FG, lineHeight: 1.4 }}>{rt(tittel)}</figcaption>
       {children}
-      {forklaring && <div style={{ fontSize: 17, lineHeight: 1.6, color: FG }}>{rt(forklaring)}</div>}
+      <div style={{ fontSize: 17, lineHeight: 1.6, color: FG }}>{rt(forklaring)}</div>
     </figure>
   );
 }
 
 // Figurer som står ved siden av hverandre på bred skjerm, og under hverandre på smal skjerm.
-function Rad({ children }) {
+function Rad({ children }: { children: ReactNode }) {
   return (
     <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start", justifyContent: "center", margin: "14px 0" }}>
       {children}
-    </div>
-  );
-}
-
-// Definisjon i turkis boks. Brukes for de viktigste begrepene i temaet.
-export function Def({ navn, children }) {
-  return (
-    <div style={{ border: `2px solid ${TURKIS}`, background: "color-mix(in srgb, #14b8a6 10%, transparent)", borderRadius: 10, padding: "10px 14px", margin: "12px 0", fontSize: 17, lineHeight: 1.6, color: FG }}>
-      <b style={{ color: TURKIS }}>{navn}:</b> {rt(children)}
     </div>
   );
 }
@@ -87,8 +78,8 @@ export function Def({ navn, children }) {
 // fra trinn 2 (blå pil) eller to trinn fra trinn 1 (oransje bue).
 export function TrappDelFig() {
   const topp = [220, 165, 110, 55];
-  const x0 = (k) => 30 + k * 100;
-  const sentrum = (k) => [x0(k) + 50, topp[k] - 22];
+  const x0 = (k: number) => 30 + k * 100;
+  const sentrum = (k: number): Punkt => [x0(k) + 50, topp[k] - 22];
   const p = [0, 1, 2, 3].map(sentrum);
   return (
     <Panel
@@ -113,8 +104,8 @@ export function TrappDelFig() {
 
 // Delinstansgrafen for trappen (gyldig, en DAG) og en graf med sykel ved siden av hverandre.
 export function DagFig() {
-  const n3 = [130, 36], n2 = [60, 118], n1 = [200, 118], n0 = [60, 200];
-  const m3 = [130, 36], m2 = [60, 190], m1 = [200, 190];
+  const n3: Punkt = [130, 36], n2: Punkt = [60, 118], n1: Punkt = [200, 118], n0: Punkt = [60, 200];
+  const m3: Punkt = [130, 36], m2: Punkt = [60, 190], m1: Punkt = [200, 190];
   return (
     <Rad>
       <Panel
@@ -155,9 +146,9 @@ export function DagFig() {
 
 // Splitt og hersk gir et tre uten delte delinstanser. Dynamisk programmering gir en DAG der én delinstans er delt.
 export function TreDagFig() {
-  const erBlad = (k) => ["a", "b", "c", "d"].includes(k);
-  const trePos = { rot: [150, 30], v: [75, 110], h: [225, 110], a: [45, 185], b: [105, 185], c: [195, 185], d: [255, 185] };
-  const dag = { 3: [150, 30], 2: [80, 120], 1: [220, 120], 0: [80, 195] };
+  const erBlad = (k: string) => ["a", "b", "c", "d"].includes(k);
+  const trePos: Record<string, Punkt> = { rot: [150, 30], v: [75, 110], h: [225, 110], a: [45, 185], b: [105, 185], c: [195, 185], d: [255, 185] };
+  const dag: Record<number, Punkt> = { 3: [150, 30], 2: [80, 120], 1: [220, 120], 0: [80, 195] };
   return (
     <Rad>
       <Panel
@@ -202,9 +193,9 @@ export function TreDagFig() {
 }
 
 // Grafen fra lysarkene: noder 1 og 2 øverst, 3 og 4 nederst, kantene 1–2, 1–3, 2–4 og 3–4. Alle kanter har lengde 1.
-const MINI = { 1: [40, 40], 2: [200, 40], 3: [40, 150], 4: [200, 150] };
+const MINI: Record<number, Punkt> = { 1: [40, 40], 2: [200, 40], 3: [40, 150], 4: [200, 150] };
 
-function MiniGraf({ overlegg, tekst }) {
+function MiniGraf({ overlegg, tekst }: { overlegg?: ReactNode; tekst: string }) {
   return (
     <svg viewBox="0 0 240 190" width={240} height={190} style={SVG_STIL} role="img" aria-label={tekst}>
       <Pilspisser />
@@ -223,9 +214,9 @@ export function OptDelFig() {
   const blaDel = <Pil a={MINI[1]} b={MINI[2]} col={BLA} bred={4.5} r={18} />;
   const oranjeDel = <Pil a={MINI[2]} b={MINI[4]} col={ORANJE} bred={4.5} r={18} />;
   // Symbolet står i samme gruppe som figuren etter seg, så det aldri blir alene ved linjeskift.
-  const Med = ({ symbol, children }) => (
+  const Med = ({ symbol, children }: { symbol: string; children: ReactNode }) => (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-      {symbol && <span style={{ fontSize: 28, fontWeight: 600, color: FG }}>{symbol}</span>}
+      <span style={{ fontSize: 28, fontWeight: 600, color: FG }}>{symbol}</span>
       {children}
     </div>
   );
@@ -258,8 +249,8 @@ export function OptDelFig() {
 // Lengste enkle vei: to delveier som hver er lengst, og den sammensatte sekvensen med gjentatte noder i rødt.
 export function LengsteEnkelFig() {
   const folge = [1, 3, 4, 2, 1, 3, 4];
-  const x = (i) => 30 + i * 52;
-  const gjentatt = (k) => folge.filter(t => t === folge[k]).length > 1;
+  const x = (i: number) => 30 + i * 52;
+  const gjentatt = (k: number) => folge.filter(t => t === folge[k]).length > 1;
   return (
     <Rad>
       <Panel tittel="Lengste enkle vei 1 → 2" forklaring="1 → 3 → 4 → 2, lengde 3.">

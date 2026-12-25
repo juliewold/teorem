@@ -3,9 +3,9 @@
 Den visuelle standarden for alle simuleringer i TDT4120. Pedagogiske regler står i
 [den pedagogiske standarden](tdt4120-pedagogisk-standard.md).
 
-**Referansen** er Insertion-Sort i forelesning 1, tema 4 (`forelesning-01/lec1-insertion-sim.tsx`). Åpne den på nettsiden før arbeidet
-starter. Hver algoritme får likevel en visualisering som passer den. `Sim6` i `forelesning-06/lec6-felles.tsx` er mønsteret for rammen,
-og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
+**Referansen** er Insertion-Sort i forelesning 1, tema 4 (`bibliotek/algoritmer/insertion-sort/`, se [fagbibliotek](fagbibliotek.md)). Åpne den på nettsiden før arbeidet
+starter. Hver algoritme får likevel en visualisering som passer den. `StepPlayer` i `src/components/lesson/` er rammen,
+og `SHADES` i `bibliotek/maksimal-flyt/farger.ts` er mønsteret for farger.
 
 «F3» betyr at regelen kommer fra forelesning 3. Numrene på avsnittene er faste, fordi koden viser til dem. Derfor mangler noen.
 
@@ -23,8 +23,7 @@ og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 
 - **Hele simuleringen er synlig samtidig**: figur, pseudokode, variabelpanel og gul boks, på Mac 1440 × 900 og liggende iPad 1180 × 820.
   Under 820 px skjermbredde legges delene under hverandre (F6).
-- **Figur til venstre** (bredere). Kodevindu, variabelpanel og gul boks til høyre. I forelesning 6 er dette `.sim6-grid` i
-  `forelesning-06/lec6-felles.tsx`: `minmax(0, 1.5fr)` og `minmax(300px, 1fr)`.
+- **Figur til venstre** (bredere). Kontrollknapper, kodevindu, variabelpanel og gul boks til høyre. `StepPlayer` eier plasseringen.
 - **Hele pseudokoden uten intern scrolling.** Ingen linjer fjernes eller forkortes. Lange linjer brytes, ikke kuttes (F5).
 - **Kontrollknapper** har korte navn: «Start», «Forrige», «Spill av» / «Pause», «Neste», «Siste». De står på én rad, med
   en teller «Steg x/y» (F3, F6).
@@ -40,8 +39,7 @@ og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 - **Mac-kodevindu**: mørkt i begge moduser, tre prikker, linjenumre. Tittelen er algoritmens navn, for eksempel
   `COUNTING-SORT(A, n, k)` (F1, F3).
 - **Den gule linjen er steget som vises.** Linjer som hører sammen, vises i samme steg, med flere aktive linjer (F5).
-- **Komponent:** `Mac5` fra `forelesning-05/lec5-mac.tsx` (F5, F6). Forelesning 1 og 3 bruker `MacKode` fra `lec1-mac-kode.tsx`.
-  Samme prinsipp, begge er mørke.
+- **Komponent:** `PseudocodeWindow` fra `src/components/lesson/PseudocodeWindow/`, i alle forelesninger.
 - **Variabelfarger i koden** følger fargefilen for forelesningen (`VCODE`, `VCODE6`), slik at samme variabel har samme farge
   som i variabelpanelet.
 - **Flere faser** (for eksempel fylling og utskrift) vises med alle linjer, og den gule linjen peker på riktig fase (F6).
@@ -53,8 +51,8 @@ og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 **Én farge per variabel.** Samme variabel har samme farge i pseudokoden, variabelpanelet, figuren, markørene, den gule boksen og
 algoritmeintroduksjonen. Fargene er delte `--v-*`-variabler (`shared/felles-farger.ts`), som også fungerer i mørk modus.
 
-Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.tsx` (`MK`, `mc()`), `forelesning-05/lec5-farger.tsx`
-(`VCOL`) og `forelesning-06/lec6-farger.tsx` (`VCOL6`). En ny variabel får en ledig farge fra `--v-*`, og legges inn i fargefilen.
+Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.tsx` (`MK`, `mc()`), `bibliotek/trestrukturer/farger.ts` (hauger og søketrær)
+og `bibliotek/dynamisk-programmering/farger.ts` (`VARIABLE_COLOURS`). En ny variabel får en ledig farge fra `--v-*`, og legges inn i fargefilen.
 
 ### Variabelfarger på tvers av forelesninger
 
@@ -77,19 +75,19 @@ Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.ts
 
 Forelesning 4 har `n` rosa og `A` turkis, og forelesning 6 har `x` grønnturkis.
 
-**Forelesning 7** (`forelesning-07/lec7-farger.tsx`, `CHIP7`): samme oppbygning som forelesning 5 (avsnitt 32).
-Hver rolle har én brikke (`chip7`), og figur, pseudokode, variabelpanel og gul boks leser fra samme palett. Roller: `i` blå,
+**Forelesning 7** (`bibliotek/gradighet/farger.ts`, `ROLE_COLOURS`): samme oppbygning som forelesning 5 (avsnitt 32).
+Hver rolle har én brikke (`chip`), og figur, pseudokode, variabelpanel og gul boks leser fra samme palett. Roller: `i` blå,
 `m` gull (aktiv aktivitet), `k` fuchsia, `A` grønnturkis (valgte aktiviteter), `s` brun (`s[m]`), `f` lilla (`f[k]`), `n` cyan,
 `Q` skiferblå (køen), `x` rosa (venstre barn, og noden vi står på i decode), `y` lime (høyre barn), `z` oransje (ny node og
 `z.freq`), `C` himmelblå (bit i bitstrengen), `tegn` indigo, `g1`–`g3` (gjenstander og flasker), `verdi` rødrosa, `ok` grønn
 (endelig resultat), `bad` rød (falsk sammenligning eller tap) og `dim` grå (inaktivt). Ord direkte på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene,
-drinkpriser) bruker `--t7-*` i `lec7.css`, som er lysere i mørk modus. Den gule boksen og brikkene har egen lys bakgrunn.
+drinkpriser) bruker `--t7-*` i `bibliotek/gradighet/gradighet.css`, som er lysere i mørk modus. Den gule boksen og brikkene har egen lys bakgrunn.
 
-**Forelesning 8** (2026-11-29, `forelesning-08/lec8-farger.tsx`, `VCOL8`): `u` blå (`--v-i`), `v` cyan (`--v-L`), `Q` oliven (`--v-C`),
-`S` rose (`--v-R`), `d` oransje (`--v-j`), `f` fiolett (`--v-key`), `π` brun (`--v-p`), `time` fuchsia (`--v-k`), `s` grønnturkis
-(`--v-A`), `p` skiferblå (`--v-z`) og resultatlisten grønn (`--v-r`). Kodevinduet bruker de mørke variantene av samme tokens (`WIN8`),
-som i forelesning 7. Nodenes tilstand (hvit, grå, svart) er fyll på nodene, og er ikke en variabelfarge. Kantene klassifiseres med egne
-farger: trekant grønn, bakoverkant rød, forover-kant cyan, kryss-kant lime, og aktiv kant gul.
+**Forelesning 8** (`bibliotek/graftraversering/farger.ts`, `ROLE_COLOURS`): `u` blå, `v` cyan, `Q` oliven, `S` rosa, `d` oransje,
+`f` lilla, `π` brun, `time` fuchsia, `s` grønnturkis, `p` gull og resultatlisten indigo. Kodevinduet bruker lysere varianter av de samme
+fargene (`CODE_WINDOW`), som i forelesning 7. Nodenes tilstand (hvit, grå, svart) er fyll på nodene, og er ikke en variabelfarge.
+Kantene klassifiseres med egne farger: trekant grønn, bakoverkant rød og stiplet, forover-kant fiolett, kryss-kant gulbrun, og aktiv kant
+guloransje. De sterke komponentene har egne farger, som ikke brukes til variabler.
 
 ### Regler for farger
 
@@ -106,7 +104,7 @@ farger: trekant grønn, bakoverkant rød, forover-kant cyan, kryss-kant lime, og
 
 ## 5. Figur: tallbokser, piler og trær
 
-**Tallbokser og indekser** (`shared/felles-tallboks.tsx`): `ValueBox`, `IndexLabel`, `TB_ROLE`. Brukes overalt: figur,
+**Tallbokser og indekser** (`bibliotek/visninger/`): `ValueBox` og `VALUE_ROLES`. Brukes overalt: figur,
 variabelpanel, utregning og gul boks.
 
 - **Verdier er firkanter** (borderRadius 8, ca. 52–56 px). **Indekser er avrundede piller** under cellen.
@@ -114,7 +112,7 @@ variabelpanel, utregning og gul boks.
 - **Trenoder er runde** (sirkler). Arrayelementer er firkanter. Poster med flere pekerfelt er rektangulære (F5).
 - **Tall i tekst** (gule bokser og kallstripen) bruker samme farge og form som i figuren. Markupen varierer mellom
   forelesningene: F3 bruker `[[bi:…]]`, F4 bruker `{{K:verdi}}` for tallbokser og `[[K:tekst]]` for variabler, og F6 bruker
-  `lt6` i `lec6-farger.tsx`. Ny forelesning velger én av disse og bruker den konsekvent.
+  `stepText` i `bibliotek/dynamisk-programmering/tekst.tsx`. Ny forelesning velger én av disse og bruker den konsekvent.
 - **Absolutte indekser** vises under cellene, slik at det er tydelig hvor elementene står i hele arrayet (F3).
 - **Ikke vis tomme datastrukturer før de tas i bruk.** L og R i merge sort vises først når de brukes (F3).
 
@@ -207,14 +205,13 @@ Det er ikke nok at variablene har forskjellige tokens. Man skal kunne skille dem
 - **Oransje og brun ligner på hverandre.** Brun brukes bare for en variabel som ikke er i samme simulering som oransje, eller for en variabel som er mørkere enn den oransje.
 - **Gull og gul ligner på hverandre.** Gul brukes som aktiv kodelinje og aktiv node. Aktiv kant er tekstfarge og tykk strek, ikke gul, slik at den ikke forveksles med π-kanter (gull).
 - **Kontrast mot bakgrunnen** skal være minst 4,5:1 for tekst, både i lys modus (hvit bakgrunn), mørk modus og i det mørke Mac-kodevinduet. Fargene i tabellen under er målt mot hvit og mørk bakgrunn.
-- **Matematikk (KaTeX) kan ikke bruke CSS-variabler**, og mellomtonene der har lav kontrast mot hvit (d 2,8:1, w 2,3:1, u 3,7:1). Det er et kjent avvik i forelesning 10. Fra forelesning 11 skal KaTeX-farger vurderes mot kontrastkravet før bruk.
+- **Matematikk (KaTeX)** får farge med `formulaColour`, som følger temaet (se [design-tokens.md](design-tokens.md)). Forelesning 10 bruker fortsatt faste mellomtoner med lav kontrast. Det er registrert i [kjente feil](../fag/tdt4120-kjente-feil.md).
 - **Fra forelesning 11** brukes tydelig forskjellige variabelfarger fra starten av. Blå og turkis brukes ikke samtidig i samme simulering.
-- **Den gule forklaringsboksen** har lys bakgrunn i begge moduser, så fargene der er mørke varianter av samme tokens (`YBOX10` i forelesning 10).
-- **Matematikk (KaTeX)** kan ikke bruke CSS-variabler. Der brukes mellomtoner som er lesbare på både lys og mørk bakgrunn.
+- **Den gule forklaringsboksen** har lys bakgrunn i begge moduser, så fargene der er mørke varianter av samme tokens (`EXPLANATION_COLORS` i `bibliotek/korteste-vei/farger.ts`).
 - **Farger skal være konsekvente** i graf, pseudokode, variabelpanel, tabeller, datastrukturer, matematikk og forklaringer.
 - **Tilstander i grafen** er ikke variabelfarger. Hvit, grå og svart er nodestatus. Aktiv kant er tekstfarge og tykk strek. Forelderkanter (π) har π-fargen.
 
-**Palett for forelesning 10** (`lec10-farger.tsx`, lys / mørk)
+**Palett for forelesning 10** (`bibliotek/korteste-vei/farger.ts`, lys / mørk)
 
 | Variabel | Familie | Lys | Mørk |
 |---|---|---|---|
@@ -242,12 +239,11 @@ Ved lys bakgrunn (den gule boksen) brukes mørke varianter for kontrast, for eks
 **Matematik i fagteksten har transparent bakgrunn.** Ingen lyse eller mørke bokser rundt formler, tall eller variabler. Kontrasten
 løses med farge, ikke med bakgrunn. Ingen mellomtone i KaTeX kan nå 4,5:1 mot både hvit og mørk bakgrunn, så fargen må byttes med tema.
 
-**Tematilpassede KaTeX-farger, slik det er gjort i forelesning 11:**
+**Tematilpassede KaTeX-farger, slik det er gjort i forelesning 3 og 11:**
 
 1. Lag en fargefil (`lecN-farger.tsx`) med lys og mørk variant for hver variabel, og CSS-tokens (`--cN-*`) for de to modusene.
-2. Bruk en fast mellomtone i KaTeX for hver variabel, for eksempel `\color{#15803d}{d}`. Mellomtonene er definert i `MATHN` i fargefila.
-3. KaTeX skriver fargen som `style="color: rgb(…)"`. Legg en CSS-regel i `forelesninger.css` for hver farge, med attributtvelger og `!important`:
-   `.cN-math .katex [style*="rgb(21, 128, 61)"] { color: var(--cN-d) !important; }`. Gjør `.katex` transparent.
+2. Lag formelfargen med `formulaColour("--cN-d", "#15803d")`, og bruk navnet i `\color{…}{d}`. Hex-verdien er fargen i lys modus.
+3. Ikke legg CSS-regler i `forelesninger.css` for å oversette KaTeX-farger.
 4. Pakk fagteksten i `<span className="cN-math">`. Ingen `\colorbox`: KaTeX feiler på det i matematikkmodus i denne versjonen.
 5. Kontroller i begge moduser at formelen er lesbar, og at KaTeX-feil er null (`.katex-error`).
 
@@ -258,7 +254,7 @@ løses med farge, ikke med bakgrunn. Ingen mellomtone i KaTeX kan nå 4,5:1 mot 
 - **Relevante veier** er stiplede overlegg oppå vanlige kanter, og de har aldri tall. Verdiene står i matrisen og variabelpanelet.
 - **Virtuelle veier** (som i→k, der det ikke finnes kant) bøyes automatisk, med `routeBend`. Buen skal ikke gå gjennom noder, ringer, markører eller vektetiketter.
 - **Vektetiketter** plasseres per kant (`labelOpts`), og ligger ikke på en kant eller en bue. Statiske figurer kan ha egne sider.
-- **Kodevinduet** fargeleg variabler også med indeks (d_ij, π_ij), med `Mac11`-komponenten. `colorWin` gjenkjenner ikke `d_ij`.
+- **Kodevinduet** fargeleg variabler også med indeks (d_ij, π_ij), med `colorCode11` som `colorLine`.
 
 **Overlappkontroll som standard** (kjøres i nettleseren på alle steg, lys og mørk modus, og på alle statiske grafer):
 
@@ -273,7 +269,7 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 
 **Regelen:** En kant er én linje. Når den blir aktiv, endres bare farge. Linjetykkelse, pilhode, posisjon og kurve endres ikke.
 
-- **Samme strek:** alle kanter og baner i en figur har samme strekbredde (`STROKE = 2.2` i `lec12-felles.tsx`). Det er ikke en egen tykk linje oppå kanten.
+- **Samme strek:** alle kanter og baner i en figur har samme strekbredde (`STROKE = 2.2` i `bibliotek/maksimal-flyt/Figur.tsx`). Det er ikke en egen tykk linje oppå kanten.
 - **Samme pilhode:** pilhodene er definert med `markerUnits="userSpaceOnUse"` og fast størrelse (10 × 10 brukerenheter). Når pilspissen var definert i forhold til strekbredden, ble den stor da kanten ble aktiv. Det er rettet.
 - **Ingen nye piler:** en aktiv kant er den eksisterende kanten med ny farge. Den tegnes ikke på nytt.
 - **Farger for kanttyper:** inaktiv flytkant er grå. Framover restkapasitet er grønn. Bakoverkant er rød og stiplet, og den beholder stiplingen når den blir aktiv. Aktiv sti (valgt forøkende sti) er oransje. Snittkanter har tekstfarge (svart i lys modus, hvit i mørk), slik at de ikke forveksles med flyt (fiolett) eller flaskehals (fuchsia). Oransje brukes ikke til andre variabler i forelesning 12.
@@ -283,7 +279,7 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 
 ## 21. Fargematching i gul boks, variabelpanel og fagtekst
 
-- **Samme farge som variabelpanelet.** Tekst i gul boks skrives med markup `{nøkkel:tekst}`, og `vt()` i `lec12-farger.tsx` gir samme variabelfarge (`YBOX12`, mørke varianter på gul bakgrunn). Eksempel: «Flaskehalsen er {D:1}», der `D` er fuchsia som `c_f(p)` i variabelpanelet.
+- **Samme farge som variabelpanelet.** Tekst i gul boks skrives med markup `{nøkkel:tekst}`, og `flowText()` i `bibliotek/maksimal-flyt/tekst.tsx` gir samme variabelfarge (mørke varianter på gul bakgrunn). Eksempel: «Flaskehalsen er {D:1}», der `D` er fuchsia som `c_f(p)` i variabelpanelet.
 - **Kodevinduet følger samme regel.** `c_f(p)` i pseudokoden er fuchsia, som i variabelpanelet. `c_f(u, v)` er grønn, fordi det er restkapasitet.
 - **Matematikk i fagteksten** får variabelfargene med `\color{...}`, og de står i klassen `c12-math`, så formler har transparent bakgrunn. Dette gjelder `f`, `c`, `s`, `t` og `c_f`. Bokstavene i LaTeX-kommandoer (`\frac`, `\sum`, `\cdot`) røres ikke.
 - **Overskrift og forklaring skal bruke samme farge** som tallene i figuren. Hvis tallet er fuchsia i figuren, er tallet fuchsia i den gule boksen.
@@ -291,8 +287,8 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 ## 22. Layout: kompakt, med graf, kode og forklaring samtidig
 
 - **Figuren til venstre** med begge panelene side om side. Kontrollknappene står øverst i høyre kolonne.
-- **Kodevinduet, variabelpanelet og den gule boksen til høyre** (`grid-template-columns: minmax(0,1fr) minmax(340px,420px)`, `sim12-main`). Det gir hele simuleringen på en Mac-skjerm uten scrolling.
-- **Under 1000 px simuleringsbredde** legges kodevinduet og forklaringen ved siden av hverandre under figuren. Under 640 px stables alt. Bruddpunktene er container queries på `sim12-box`, ikke viewport-bredder.
+- **Kodevinduet, variabelpanelet og den gule boksen til høyre** (`columns="wide"` i `StepPlayer`). Det gir hele simuleringen på en Mac-skjerm uten scrolling.
+- **Under 1000 px simuleringsbredde** legges kodevinduet og forklaringen ved siden av hverandre under figuren. Under 640 px stables alt. Bruddpunktene er container queries i `StepPlayer.css`, ikke viewport-bredder.
 - **Grafene skal ikke bli små.** Panelene skaleres med `FitFig`, med maks 1,2 ganger. Under 375 px blir figuren mindre enn en halv skjerm, og det er en kjent begrensning.
 
 ## 25. Delt løsning for gul forklaringsboks og aktiv kodelinje
@@ -300,35 +296,28 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 Gjelder alle simuleringer, også når de vises i Algoritmebanken. Årsaken er at lyse bakgrunner fikk lys tekst i mørk
 modus. Løsningen er delt styling, ikke spesialløsninger per simulering.
 
-**Gul forklaringsbokser.** Bruk `GUL_BOKS` fra `src/subjects/tdt4120/lectures/shared/felles-gul-boks.ts`:
+**Gul forklaringsboks.** `StepPlayer` tegner den, fra `explanation`. Ikke lag egne gule bokser i en simulering.
 
-```tsx
-<div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, minHeight: MIN_EXPL, boxSizing: "border-box", ...GUL_BOKS }}>
-```
+- Bakgrunnen er lys og teksten mørk i begge moduser. Ikke bruk `var(--fg)` i teksten: i mørk modus blir den nesten hvit.
+- Boksen er en `lys-flate`, så variabelfargene (`--v-*`) er de mørke også i mørk modus.
 
-- Bakgrunnen er `#fef3c7` i begge moduser, og teksten er `#1c1917`. Ikke bruk `var(--fg)` i gule bokser: i mørk modus blir teksten nesten hvit.
-- Boksen skal ikke ha egen tekstfarge i tillegg. Da blir den fra `GUL_BOKS` overstyrt.
+**Kodevinduet** (`PseudocodeWindow`) har mørk bakgrunn i begge moduser, og aktiv linje er gul med lys tekst. Det er riktig og skal ikke endres.
 
-**Aktiv kodelinje og neste steg.** `CodePanel` i `shared/felles-simuleringer-clrs.tsx` setter teksten til `#1c1917` når en linje
-er aktiv (`#fde68a`) eller er et neste steg (grønn `#dcfce7` eller rød `#fee2e2`). Forklaringen under linjen bruker `#14532d` og `#7f1d1d`.
-
-**Kodevinduet** (`MacKode`) har mørk bakgrunn i begge moduser, og aktiv linje er gul med lys tekst. Det er riktig og skal ikke endres.
-
-**Kontroll.** For hver ny simulering: åpne den i mørk og lys modus, og kontroller at teksten i gul boks og i aktiv
-kodelinje er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet er lys på mørk bakgrunn.
+**Kontroll.** For hver ny simulering: åpne den i mørk og lys modus, og kontroller at teksten i gul boks
+er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet er lys på mørk bakgrunn.
 
 ## 26. Stabil høyde i simuleringer
 
 Gjelder alle simuleringer, også i Algoritmebanken og pensumoppsummeringen. Layouten skal ikke hoppe når man trykker «Neste»
 eller spiller av. Løsningen er felles, og skal brukes i stedet for å justere hver simulering for seg.
 
-- **Felles komponent:** `ReservertHoyde` i `shared/felles-stabil-hoyde.tsx`. Den tar `steg` (alle stegene), `st` (steget som
-  vises nå) og `vis(s, aktiv)` (tegner feltet for ett steg). Komponenten måler feltet for alle stegene i en skjult kopi med samme
+- **Felles komponent:** `ReservertHoyde` i `src/components/lesson/StepPlayer/`. `StepPlayer` bruker den for alle feltene sine. Den tar `steg` (alle stegene), `st` (steget som
+  vises nå) og `vis(s)` (tegner feltet for ett steg). Komponenten måler feltet for alle stegene i en skjult kopi med samme
   bredde, og gir feltet den høyeste høyden. Målingen gjøres på nytt ved hvert steg, ved endret skjermbredde og når skriftene er lastet.
 - **Hva som reserveres:** figuren, variabelpanelet, den gule forklaringsboksen, kodevinduet (kun linjer med `next`-annotasjon påvirker
   høyden), banner, tellere og tekstbokser som endrer lengde. Knappene står øverst eller på fast plass, så de flytter seg ikke.
 - **Bruk:** Pakk feltet i `ReservertHoyde`, og la `vis` bare avhenge av steget og faste props. Målingen tegnes én gang per
-  steg-liste (`React.memo`), så `vis` må ikke endre seg under avspilling. Bruk `aktiv` for linjehighlight. Den påvirker ikke høyden.
+  steg-liste (`React.memo`), så `vis` må ikke endre seg under avspilling.
 - **Ikke gjør:** ikke en fast høyde på alle simuleringene (det gir tomme felt), og ikke kutt innhold eller lag nye interne scrollområder.
 - **Kontroll:** for hver ny simulering, mål høyden til seksjonen over alle stegene i nettleseren. Den skal være lik i alle steg
   (CUT-ROD i forelesning 6 er referansen). Kontroller også i liggende iPad 1180 × 820 at knappene står stille og at det ikke er vannrett scrolling.
@@ -366,7 +355,7 @@ Gjelder alle steg-for-steg-figurer, både nye og gjenbrukte. En figur som bare e
 
 Gjelder alle simuleringer, også i Algoritmebanken, og alle nye forelesninger. Hele simuleringen skal så langt som mulig være synlig samtidig.
 
-- **To kolonner på Mac og iPad.** Figuren til venstre, med navigasjonsknappene under den og den gule forklaringsboksen. Til høyre pseudokoden og variabelpanelet. Under 820 px skjermbredde legges delene under hverandre. Rammen er `Sim6` i `forelesning-06/lec6-felles.tsx`.
+- **To kolonner på Mac og iPad.** Figuren til venstre. Til høyre knappene, pseudokoden, variabelpanelet og den gule boksen. Når det blir trangt, legges delene under hverandre. Rammen er `StepPlayer`.
 - **Høyde.** Målet er at en simulering er under ca. 600 px høy i den kolonnen som er høyest, på Mac 1440 × 900 og liggende iPad 1180 × 820. Ved større høyde skal figuren gjøres mindre, eller eksemplet mindre (pedagogisk standard, punkt 1 og 2).
 - **Kode.** Kodevinduet bruker `lineHeight` 1.35 og skrifttype 13 px. Bare pseudokoden for algoritmen som kjøres, vises. Det er ikke lov å kutte linjer (avsnitt 2).
 - **Figur.** Figurer skaleres ned til kolonnen, men ikke opp over sin naturlige størrelse. Tekst i figuren skal være lesbar etter skalering.
@@ -378,14 +367,14 @@ Gjelder alle simuleringer, også i Algoritmebanken, og alle nye forelesninger. H
 **Brikker er identiske overalt.** Verdibokser (firkanter) og indekspiller har samme tekstfarge, kantfarge, fyllfarge og form i
 figur, variabelpanel og gul forklaringsboks. Bare størrelsen kan variere. Brikkene skal gjenbrukes, ikke lages som egne varianter.
 
-- Gjenbruk en felles palett per forelesning. Forelesning 4 bruker `CHIP_C` og `chip(rolle)` i `forelesning-04/lec4-felles.tsx`.
-  `Sq` og `Pill` tar `role`, og `VarsPanel`, `markBox` (gul boks) og figuren bruker samme `chip`.
+- Gjenbruk en felles palett per familie. Sorteringene fra forelesning 4 bruker `CHIP_COLOUR` og `chip(rolle)` i `bibliotek/sortering/brikkefarger.ts`.
+  `ValueChip` og `IndexChip` tar `role`, og `VarsPanel`, `markBox` (gul boks) og figuren bruker samme `chip`.
 - Brikkene er ugjennomsiktige og lyse i både lys og mørk modus, slik at de ser like ut uansett tema. Fargene er de mørke
   variantene fra gul boks, med kontrast minst 4,5:1 mot lys bakgrunn.
 - Indeksen under en celle har samme farge som pekeren eller rollen som står der (for eksempel rosa for pivot).
 - Nøytrale elementer er hvite med grå kant (`b`).
 
-**Fargekoding bare for variabler og uttrykk.** Automatisk farging av variabelnavn i formler (`autoEq` i `lec4-felles.tsx`)
+**Fargekoding bare for variabler og uttrykk.** Automatisk farging av variabelnavn i formler (`formula` i `bibliotek/sortering/Avspiller.tsx`)
 gjelder bare bokstaver som står alene som symbol, ved siden av operator, parentes, komma, kolon eller linjeskille. Bokstaver
 som er del av et ord, farges aldri. Eksempel: `p` i «Sorter på enere» og `i` i «settes inn … i bøtte» skal være vanlig tekst.
 Rotårsaken var at `\b` i JavaScript ikke regner æ, ø og å som bokstaver, så «på» ga et treff på `p`. Regex må bruke
@@ -409,16 +398,16 @@ farge og form. Ved avvik er det brikkene som skal rettes, ikke fargene i den ene
 
 ## 32. Felles rollefunksjon (anbefalt for alle nye simuleringer, fra forelesning 5)
 
-Fargene i figur, variabelpanel og gul boks kan ikke avvike hvis alle tre leser fra samme sted. Dette er implementert i forelesning 5 (`lec5-farger.tsx`) og er anbefalt for alle nye og endrede simuleringer.
+Fargene i figur, variabelpanel og gul boks kan ikke avvike hvis alle tre leser fra samme sted. Dette er implementert for hauger og søketrær (`bibliotek/trestrukturer/farger.ts` og `haug.ts`) og er anbefalt for alle nye og endrede simuleringer.
 
-- **Én palett per forelesning.** Hver rolle har én farge (`CHIP5`). Brikken (`chip5(rolle)`) gir tekst, kant og bakgrunn. Variabelpanelet, verdibokser i gul boks og figurens firkanter og piller bruker samme brikke.
+- **Én palett per forelesning.** Hver rolle har én farge. Brikken (`chip(rolle)`) gir tekst, kant og bakgrunn. Variabelpanelet, verdibokser i gul boks og figurens firkanter og piller bruker samme brikke.
 - **Rolle i stedet for farge.** Figuren, teksten og variabelpanelet sender roller, ikke fargekoder. Tilstander (`bytt`, `ok`), fjernede elementer (`dim`), tall uten variabel (`t`) og variabler er roller i samme palett.
-- **Én funksjon for plassene.** `cellRole(p, c)` og `pillRole(p, c)` avgjør rollen til en plass og til indeksen under den. Figuren, teksten og arrayene i den gule boksen bruker de samme funksjonene. Da kan en verdi i teksten ikke få en annen farge enn plassen den viser.
+- **Én funksjon for plassene.** `cellRole(p, view)` og `pillRole(p, view)` avgjør rollen til en plass og til indeksen under den. Figuren, teksten og arrayene i den gule boksen bruker de samme funksjonene. Da kan en verdi i teksten ikke få en annen farge enn plassen den viser.
 - **Prioritet.** Tilstand (`bytt`, `ok`) først, deretter sortert område, deretter en verdi-variabel (for eksempel `x` eller `max`), deretter en indeks (`m`, `l`, `r`, `i`, `y`), og til slutt nøytral (`t`) eller fjernet (`dim`). Indeksen under en plass følger den indeksvariabelen som peker dit, og ikke verdien.
 - **Verdi, indeks og node.** Verdier er firkanter (`{{rolle:verdi}}`), indekser er piller (`{{prolle:indeks}}`), og trenoder er runde. Variabelnavn i tekst er `[[rolle:tekst]]`.
-- **Resultat.** Sluttsteget markerer resultatet med `ok` i figur, variabelpanel og gul boks. Returnert verdi vises i egen boks til høyre for figuren (`fig.ret`), slik at den ikke forveksles med heapen.
+- **Resultat.** Sluttsteget markerer resultatet med `ok` i figur, variabelpanel og gul boks. Returnert verdi vises i egen boks til høyre for figuren (`returned`), slik at den ikke forveksles med heapen.
 - **Bytt beholder sin farge i figur og tekst.** Variabelpanelet viser variabelens egen farge.
-- **Kontroll.** For hvert steg: samme rolle har samme tekst-, kant- og bakgrunnsfarge i figur, variabelpanel og gul boks. Kontrollen leser den innebygde stilen (`style.color`, `style.border`, `style.background`) på alle elementer med `data-chip`, og ikke den beregnede stilen. Beregnet stil er midt i en overgang på 0,2 s og gir falske avvik.
+- **Kontroll.** For hvert steg: samme rolle har samme tekst-, kant- og bakgrunnsfarge i figur, variabelpanel og gul boks. Kontrollen leser den innebygde stilen (`style.color`, `style.border`, `style.background`) på brikkene, og ikke den beregnede stilen. Beregnet stil er midt i en overgang på 0,2 s og gir falske avvik.
 - **Sluttsteg.** Gul boks har «Ferdig!» (`final: true`), en eneste aktiv kodelinje (den siste som ble utført), og det endelige resultatet i grønt.
 
 ## 33. Gul forklaringsboks (gjelder alle forelesninger)
@@ -483,11 +472,11 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
 
 ## 38. Én kilde for rollefarger, og kanter som bare endrer farge (gjelder alle forelesninger, fra forelesning 11)
 
-- **Én felles kilde.** Alle rollefarger i en forelesning står i én liste i fargefilen (`ROLLE11` i `forelesning-11/lec11-farger.tsx`
+- **Én felles kilde.** Alle rollefarger i en forelesning står i én liste i fargefilen (`SHADES` i `bibliotek/korteste-vei-alle-par/farger.ts`
   er mønsteret). Hver rolle har en lys variant (lys flate: gul boks, brikker, KaTeX) og en mørk variant (mørk flate: figur og matrise i
   mørk modus). Figur, matrise, variabelpanel, pseudokode, brikker, gul boks og KaTeX skal lese fra den listen, og ingen steder skal ha
   egne hex-verdier for en rolle.
-- **KaTeX får fargen som fast hex-verdi** fra samme liste. Ingen CSS-regler skal oversette KaTeX-farger ved å matche på `rgb(…)`-verdier.
+- **KaTeX får fargen fra samme liste** med `formulaColour`. Ingen CSS-regler skal oversette KaTeX-farger ved å matche på `rgb(…)`-verdier.
   En slik regel blir stående med gamle verdier når paletten endres, og det ga gul j i formler i forelesning 11.
 - **Ulike roller skal være tydelig forskjellige.** Sjekk minst i, j, k, d og π i både lys og mørk modus. Rød er forbeholdt negative
   tall, og den må ikke ligne på en annen rolle. Oransje ligner for mye på rød, og er ikke brukt for roller i forelesning 11.
@@ -495,7 +484,7 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
   mot en mørk flate krever det.
 - **Markerte kanter endrer bare farge.** En kant eller relevant vei som markeres skal ha samme tykkelse, samme pilspiss, samme form
   (stiplet eller ikke), samme størrelse og samme plassering som en vanlig kant. Bare fargen endres. Kantene i forelesning 11 bruker
-  `EDGE_W` i `lec11-felles.tsx`.
+  `EDGE_WIDTH` i `bibliotek/korteste-vei-alle-par/Figur.tsx`.
 - **Kontroll på den vanlige forelesningssiden.** Fargematching sjekkes i nettleseren, i lys og mørk modus, og ikke bare med
   automatiske tester. Automatisk kontroll kan lese den faktiske fargen på hver rolle i formler, subskript, SVG og brikker, og avdekke
   en rolle som har to farger.
@@ -504,8 +493,8 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
 ## 39. Rollefarger, brikker og utregninger (gjelder alle forelesninger, fra forelesning 12)
 
 **Farger**
-- **Én farge per rolle.** Hver rolle har én hex (`c`) i `ROLLE12` (`lec12-farger.tsx`). Den brukes til tekst, kant, strek og pilhode i figur, variabelpanel, pseudokode og gul boks.
-- **Mørk side.** Tekst på mørk side og kodevinduet bruker `dark` i samme `ROLLE12` (CSS-variabelen `--c12-*`). Det er den eneste forskjellen mellom moduser for rollene. Gule bokser bruker ingen egne varianter.
+- **Én farge per rolle.** Hver rolle har én hex (`light`) i `SHADES` (`bibliotek/maksimal-flyt/farger.ts`). Den brukes til tekst, kant, strek og pilhode i figur, variabelpanel, pseudokode og gul boks.
+- **Mørk side.** Tekst på mørk side og kodevinduet bruker `dark` i samme `SHADES` (CSS-variabelen `--c12-*`). Det er den eneste forskjellen mellom moduser for rollene. Gule bokser bruker ingen egne varianter.
 - **Formler.** Transparente, med fargen `c` på lys side og `dark` på mørk side. Formelen skrives på nytt når temaet byttes. Ingen formel har lys eller hvit bakgrunn i mørk modus.
 - **Kontrast.** Tekst skal være lesbar på sin bakgrunn i begge moduser. Der én farge ikke kan nå 4,5:1 på både lys og mørk side, brukes den mørke varianten på mørk side.
 - **Ingen hvite bakgrunner i mørk modus**, verken på kort, tabeller, formler eller figurer.

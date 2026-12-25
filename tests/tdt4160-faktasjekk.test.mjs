@@ -102,11 +102,14 @@ test("F1 visuell: «varme» står ved pilen med start-forankring, og den gamle s
   assert.ok(!figurer.includes('label="varme ut"'), "den gamle etiketten sentrert over pilen er fjernet");
 });
 
-test("F1 visuell: den pedagogiske standarden beskriver oppgavekortet, ikke åpen-som-standard-regelen", async () => {
-  const doc = await readFile(new URL("../../../../docs/standarder/tdt4160-pedagogisk-standard.md", base), "utf8");
-  assert.ok(doc.includes("Oppgavekort"), "standarden mangler oppgavekortet");
-  assert.ok(doc.includes("lukket som standard"), "standarden sier ikke at oppgaver er lukket som standard");
-  assert.ok(doc.includes("Regelen om at eksamensløsninger skal være åpne som standard er erstattet"), "den gamle regelen er ikke markert som erstattet");
+test("F1 visuell: standarden sier at oppgaver og løsninger er lukket til studenten åpner dem", async () => {
+  const lesStandard = navn => readFile(new URL(`../../../../docs/standarder/${navn}.md`, base), "utf8");
+  const felles = await lesStandard("undervisningskomponenter");
+  assert.ok(felles.includes("Svar og løsninger er lukket fra start"), "den felles standarden sier ikke at løsninger er lukket fra start");
+  assert.ok(felles.includes("Oppgaven ligger i en folding som er lukket fra start"), "den felles standarden sier ikke at eksamensoppgaver er lukket fra start");
+  const fag = await lesStandard("tdt4160-pedagogisk-standard");
+  assert.ok(fag.includes("skjulte løsninger følger [den felles standarden](undervisningskomponenter.md)"), "fagstandarden viser ikke til den felles standarden");
+  assert.ok(fag.includes("Oppgavekort"), "standarden mangler oppgavekortet");
 });
 
 test("F2 T1.3: dynamisk effekt er Effekt ∝ ½·C·V²·f, slik lysark 17 viser", async () => {

@@ -1,13 +1,10 @@
 // Se docs/fag/tdt4120-forelesninger.md.
-// @ts-nocheck: Fjernes når modulen er typesatt.
-import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
+import { SRC_26A } from "./lec1-eksamenskort";
 import { OvWellFig, OvCoinFig } from "../lectures/forelesning-07/lec7-ovingfigurer";
 import { SRC_18A, SRC_19A7, SRC_20N, SRC_22A7, SRC_23D, SRC_24D, SRC_O7 } from "./eksamenKilder";
 
 // Eksamens- og øvingskort for forelesning 7 (grådige algoritmer).
-// Oppgavetekst og fasit er hentet fra eksamenssettene 2023 des., 2024 aug. og des., 2025 des., 2026 aug.
-// (de øvrige settene gir ingen grådige oppgaver) og øving 7 med løsningsforslaget lf-07.
-// Svaralternativene er utarbeidet av Teorem (ownOptions eller tilsvarende). Kjøretider som ikke står i fasiten, er merket som analyse.
+// Oppgavetekstene er kontrollert mot eksamenssettene. Alternativene til eksamensoppgavene er laget av Teorem (ownOptions).
 
 // Eksamenssett 2017 aug., 2018 aug., 2018 des. og 2020 nov. har ingen Drive-lenke i arkivet, så kilden peker til emnesiden.
 const SRC_17A = { oppg: "2017.aug.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat.idi.ntnu.no/", losn: "2017.aug.tdt4120.losn.no.pdf" };
@@ -15,10 +12,9 @@ const SRC_18D = { oppg: "2018.des.tdt4120.oppg.no.pdf", oppgUrl: "https://algdat
 
 export const EXAM_CARDS_PART_6 = [
   {
-    id: "o7-4", lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 4, year: 2026, term: "øving 7", support: false,
+    id: "o7-4", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 4, year: 2026, term: "øving 7", support: false,
     title: "Hvilke problemer kan løses grådig?", source: SRC_O7,
     text: ["Hvilke av problemene under kan løses med en grådig algoritme?"],
-    note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
     options: [
       { t: "Det kontinuerlige ryggsekkproblemet (fractional knapsack)" },
       { t: "Stavkutting (rod-cutting)" },
@@ -28,10 +24,9 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-2", lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 2, year: 2026, term: "øving 7", support: false,
+    id: "o7-2", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 2, year: 2026, term: "øving 7", support: false,
     title: "Egenskaper for grådige algoritmer", source: SRC_O7,
     text: ["Hvilke egenskaper trenger vi for at et problem kan løses av en grådig algoritme?"],
-    note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
     options: [
       { t: "Optimal delstruktur" },
       { t: "Kun én optimal løsning på problemet" },
@@ -40,11 +35,12 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e23d-11", lecture: 7, theme: 3, year: 2023, term: "12. desember 2023", oppg: 11,
+    id: "e23d-11", origin: { kind: "original" }, lecture: 7, theme: 3, year: 2023, term: "12. desember 2023", oppg: 11,
     title: "Konsertserie med én scene", source: SRC_23D,
     text: [
-      "Klokland er ansvarlig for en konsertserie, men har bare én scene. Flere av konsertene kolliderer tidsmessig, og noen må avlyses. Hun vil avlyse så få som mulig. Hun har bare starttidspunktene, og en urettet graf der konsertene er noder og kollisjoner er kanter.",
-      "Konstruer og beskriv en algoritme som løser problemet generelt."
+      "Din venn Klokland er ansvarlig for en konsertserie, men på grunn av budsjettkutt må hun nøye seg med én scene. Flere av konsertene kolliderer tidsmessig, og noen må derfor avlyses. Klokland ønsker å avlyse så få som mulig.",
+      "Det eneste hun har tatt vare på av informasjon er starttidspunktene for alle konsertene, samt en urettet graf med konserter som noder, og kanter mellom dem som kolliderer. Hun ønsker å fjerne så få noder som mulig, slik at alle kantene forsvinner.",
+      "Hun blir litt svett idet hun innser at dette er optimeringsversjonen av VERTEX-COVER, men håper kanskje du har noen gode ideer. Konstruer og beskriv en algoritme som løser problemet generelt."
     ],
     ownOptions: true,
     options: [
@@ -55,10 +51,10 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e19a-9", lecture: 7, theme: 3, year: 2019, term: "august 2019", oppg: 9,
+    id: "e19a-9", origin: { kind: "original" }, lecture: 7, theme: 3, year: 2019, term: "7. august 2019", oppg: 9,
     title: "Videokanaler med aldersintervaller", source: SRC_19A7,
     text: [
-      "Du skal velge ut videokanaler til forsiden på et videonettsted. Hver kanal har en estimert målgruppe, oppgitt som et aldersintervall (f.eks. fra 10 til 25 år). Du skal velge ut flest mulig kanaler, men får ikke velge noen som har overlappende målgrupper.",
+      "Du skal velge ut videokanaler til forsiden på et videonettsted. Du har et sett med kanaler som hver har en estimert målgruppe, oppgitt som et aldersintervall (f.eks. fra 10 til 25 år). Du skal velge ut flest mulig kanaler, men får ikke velge noen som har overlappende målgrupper.",
       "Hvordan vil du gå frem? Forklar kort."
     ],
     ownOptions: true,
@@ -70,7 +66,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-5", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 5, year: 2026, term: "øving 7", support: false,
+    id: "o7-5", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 5, year: 2026, term: "øving 7", support: false,
     title: "Aktivitetsutvelgelse med RECURSIVE-ACTIVITY-SELECTOR", source: SRC_O7,
     text: [
       "Du ønsker å velge ut så mange aktiviteter som mulig fra åtte aktiviteter uten at de overlapper. Starttidene er s = 2, 2, 5, 10, 8, 1, 4, 5, og sluttidene er f = 3, 4, 8, 12, 16, 5, 7, 11.",
@@ -85,11 +81,12 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e23d-4", lecture: 7, theme: 4, year: 2023, term: "12. desember 2023", oppg: 4,
+    id: "e23d-4", origin: { kind: "original" }, lecture: 7, theme: 4, year: 2023, term: "12. desember 2023", oppg: 4,
     title: "Huffman-koden for e", source: SRC_23D,
     text: [
       "Du har oppgitt følgende frekvenser for alfabetet a, …, h: a:1 b:1 c:2 d:3 e:5 f:8 g:13 h:21.",
-      "I en Huffman-kode for disse tegnene, hva er antall siffer for tegnet e? Her er vi ute etter antall binære siffer som trengs for å kode én e, ikke det totale antallet siffer i teksten."
+      "I en Huffman-kode for disse tegnene, hva er antall siffer for tegnet e?",
+      "Her er vi altså ute etter antall binære siffer som trengs for å kode én e med Huffman-koden, ikke det totale antall siffer som brukes på alle e-ene i teksten."
     ],
     ownOptions: true,
     options: [
@@ -100,7 +97,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-13", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 13, year: 2026, term: "øving 7", support: false,
+    id: "o7-13", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 13, year: 2026, term: "øving 7", support: false,
     title: "Huffman-koden for C", source: SRC_O7,
     text: ["Du har en tekstfil som kun bruker bokstavene A, B, C og D, med frekvenser A = 2, B = 2, C = 5 og D = 10. Hva blir koden for C når du bruker Huffman?"],
     ownOptions: true,
@@ -112,7 +109,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-14", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 14, year: 2026, term: "øving 7", support: false,
+    id: "o7-14", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 14, year: 2026, term: "øving 7", support: false,
     title: "Lengden på en Huffman-kodet fil", source: SRC_O7,
     text: ["Du har en tekstfil som bruker bokstavene A til F, med frekvenser A = 86, B = 253, C = 127, D = 53, E = 210 og F = 116. Hva blir lengden på den huffmankodede filen i bit?"],
     ownOptions: true,
@@ -124,11 +121,12 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e26a-19", lecture: 7, theme: 1, year: 2026, term: "3. august 2026", oppg: 19,
+    id: "e26a-19", origin: { kind: "original" }, lecture: 7, theme: 1, year: 2026, term: "3. august 2026", oppg: 19,
     title: "Antenner i en tunnel", source: SRC_26A,
     text: [
-      "I en m meter lang tunnel finnes det n monteringspunkter, x1, x2, …, xn meter fra inngangen. Du skal velge ut k av disse der det skal monteres antenner. Den minste avstanden mellom to antenner skal være så stor som mulig.",
-      "Beskriv en algoritme for problemet med kjøretid Θ(n lg m). Du kan anta at x1, …, xn er sortert, og at xi og m er positive heltall."
+      "I en m meter lang tunnel finnes det n monteringspunkter, x₁, x₂, …, xₙ meter fra inngangen. Du skal velge ut k av disse, der det skal monteres antenner. For å minimere interferens, skal den minste avstanden mellom to antenner være så stor som mulig. Beskriv en algoritme for problemet med kjøretid Θ(n lg m).",
+      "Hint: Betrakt problemet der «så stor som mulig» erstattes med «minst d meter».",
+      "Du kan anta at x₁, …, xₙ er oppgitt i sortert rekkefølge og at xᵢ og m er positive heltall. Det er mulig å bruke dynamisk programmering for å få en kjøretid på Θ(nk), men det er ikke dette vi er ute etter."
     ],
     ownOptions: true,
     options: [
@@ -139,11 +137,12 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e26a-9", lecture: 7, theme: 2, year: 2026, term: "3. august 2026", oppg: 9,
+    id: "e26a-9", origin: { kind: "original" }, lecture: 7, theme: 2, year: 2026, term: "3. august 2026", oppg: 9,
     title: "Kontinuerlig ryggsekk", source: SRC_26A,
     text: [
-      "I en instans av det kontinuerlige ryggsekkproblemet (fractional knapsack) har du tre gjenstander med verdier v = ⟨32, 30, 45⟩ og vekter w = ⟨8, 12, 15⟩. Kapasiteten W er 20.",
-      "Hva blir den optimale totalverdien? Forklar kort."
+      "I en instans av det kontinuerlige ryggsekkproblemet (fractional knapsack) har du tre gjenstander med følgende verdier v[1 : 3] og vekter w[1 : 3]:",
+      "v = ⟨32, 30, 45⟩, w = ⟨8, 12, 15⟩",
+      "Kapasiteten W er 20. Hva blir den optimale totalverdien? Forklar kort."
     ],
     ownOptions: true,
     options: [
@@ -154,7 +153,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-9", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 9, year: 2026, term: "øving 7", support: false,
+    id: "o7-9", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 9, year: 2026, term: "øving 7", support: false,
     title: "Vasking av hotellrom", source: SRC_O7,
     text: [
       "Hotellet vil vaske så mange rom som mulig mens gjestene er ute. Hver gjest er ute til en seneste sluttid, og hvert rom tar en viss tid å vaske. Én ansatt. Hver aktivitet har en tidsfrist (seneste sluttid) og en varighet. Algoritmen er: sorter etter tidsfrist synkende, og sett hvert rom inn på det seneste ledige tidsintervallet før fristen.",
@@ -168,7 +167,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-3", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 3, year: 2026, term: "øving 7", support: false,
+    id: "o7-3", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 3, year: 2026, term: "øving 7", support: false,
     title: "Hva betyr grådighetsegenskapen?", source: SRC_O7,
     text: ["Hva vil det si at et problem har grådighetsegenskapen (the greedy-choice property)?"],
     ownOptions: true,
@@ -181,7 +180,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-6", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 6, year: 2026, term: "øving 7", support: false,
+    id: "o7-6", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 6, year: 2026, term: "øving 7", support: false,
     title: "Hvor mange aktiviteter velges?", source: SRC_O7,
     text: ["Bruk tabellen fra forrige oppgave: aktivitet 1–8 med starttider 2, 2, 5, 10, 8, 1, 4, 5 og sluttider 3, 4, 8, 12, 16, 5, 7, 11. Hvor mange aktiviteter kan man maksimalt velge?"],
     ownOptions: true,
@@ -193,7 +192,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-7", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 7, year: 2026, term: "øving 7", support: false,
+    id: "o7-7", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 7, year: 2026, term: "øving 7", support: false,
     title: "Aktivitetsutvelgelse med verdi", source: SRC_O7,
     text: ["Et hotell leier ut en konferansehall. Hver aktivitet har en verdi, og målet er å maksimere summen av verdiene, ikke antall aktiviteter. Vil RECURSIVE-ACTIVITY-SELECTOR alltid finne en optimal løsning på dette problemet, uten at algoritmen endres?"],
     ownOptions: true,
@@ -203,10 +202,9 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-15", lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 15, year: 2026, term: "øving 7", support: false,
+    id: "o7-15", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, multi: true, ovNo: "7", oppg: 15, year: 2026, term: "øving 7", support: false,
     title: "Hva er sant om Huffman?", source: SRC_O7,
     text: ["Hva er sant om Huffman-koding?"],
-    note: "Flere svar kan være riktige. Kryss av alle du mener er riktige.",
     options: [
       { t: "To tegn som har samme frekvens vil alltid få like lang kode." },
       { t: "Et huffmantre vil alltid ha høyde Θ(lg n), der n er antall tegn." },
@@ -216,11 +214,13 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e17a-5", lecture: 7, theme: 4, year: 2017, term: "9. august 2017", oppg: 5,
+    id: "e17a-5", origin: { kind: "original" }, lecture: 7, theme: 4, year: 2017, term: "9. august 2017", oppg: 5,
     title: "Huffman-kodeordet for b", source: SRC_17A,
     text: [
-      "Du skal konstruere en Huffman-kode for tegnene a–d, med frekvenser: a 4, b 1, c 6, d 2. Hva blir kodeordet for b?",
-      "Merk: venstre barn plukkes ut først, og kanten til venstre barn får verdien 0."
+      "Du skal konstruere en Huffman-kode for tegnene a–d, med frekvenser som angitt nedenfor.",
+      "a: 4, b: 1, c: 6, d: 2",
+      "Hva blir kodeordet for b?",
+      "Merk: Venstre barn plukkes ut først, og kanten til venstre barn får verdien 0."
     ],
     ownOptions: true,
     options: [
@@ -231,10 +231,11 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e18d-2", lecture: 7, theme: 4, year: 2018, term: "10. desember 2018", oppg: 2,
+    id: "e18d-2", origin: { kind: "original" }, lecture: 7, theme: 4, year: 2018, term: "10. desember 2018", oppg: 2,
     title: "Minste og største kodelengde i Huffman", source: SRC_18D,
-    text: ["I en Huffman-kode for et alfabet med n ≥ 1 tegn, hva er den minste og største lengden et kodeord for ett tegn kan ha?"],
-    note: "Merknad: n = 1 er et særtilfelle. Da får ett tegn en tom kode, og oppgaven er upresis. Svaret under gir full uttelling i fasiten.",
+    text: [
+      "I en Huffman-kode for et alfabet med n ≥ 1 tegn, hva er den minste og største lengden et kodeord for ett tegn kan ha?"
+    ],
     ownOptions: true,
     options: [
       { t: "1 og n − 1" },
@@ -244,13 +245,14 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e24d-8", lecture: 7, theme: 4, year: 2024, term: "9. desember 2024", oppg: 8,
+    id: "e24d-8", origin: { kind: "adapted", detail: "Trærne i figur 1 er beskrevet med tekst." }, lecture: 7, theme: 4, year: 2024, term: "9. desember 2024", oppg: 8,
     title: "Hvilke trær er Huffman-trær?", source: SRC_24D,
     text: [
-      "Du har frekvensene a = 8, b = 4, c = 2 og d = 4. Hvilke av trærne 1–5 i figur 1 er korrekte Huffman-trær for disse tegnene, med disse frekvensene?",
-      "Venstre og høyre barn kan bytte plass ved hver sammenslåing. Trærne er: (1) d på dybde 1, c på dybde 2, a og b på dybde 3. (2) fire tegn alle på dybde 2. (3) a på dybde 1, b på dybde 2, c og d på dybde 3. (4) a på dybde 1, d på dybde 2, b og c på dybde 3. (5) d på dybde 1, a på dybde 2, b og c på dybde 3."
+      "Du har oppgitt følgende frekvenser for tegnene a, b, c og d: a.freq = 8, b.freq = 4, c.freq = 2, d.freq = 4.",
+      "Hvilke av trærne 1–5 er korrekte huffmantrær for disse tegnene, med disse frekvensene?",
+      "(1) d på dybde 1, c på dybde 2, a og b på dybde 3. (2) Alle fire tegn på dybde 2. (3) a på dybde 1, b på dybde 2, c og d på dybde 3. (4) a på dybde 1, d på dybde 2, b og c på dybde 3. (5) d på dybde 1, a på dybde 2, b og c på dybde 3.",
+      "Med «huffmantre» menes et tre som kan konstrueres av Huffmans algoritme, hvis det er tilfeldig om en barnenode havner til venstre eller høyre. Det er minst ett korrekt huffmantre, men det kan være flere."
     ],
-    note: "Svar som en liste av tall, for eksempel 1, 2, 3, 4, 5. Det er minst ett korrekt tre.",
     ownOptions: true,
     options: [
       { t: "1, 2" },
@@ -260,9 +262,11 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e18a-4", lecture: 7, theme: 1, year: 2018, term: "15. august 2018", oppg: 4,
+    id: "e18a-4", origin: { kind: "original" }, lecture: 7, theme: 1, year: 2018, term: "15. august 2018", oppg: 4,
     title: "Grådighetsegenskapen er ikke nok", source: SRC_18A,
-    text: ["Om vi viser at grådighetsegenskapen (the greedy-choice property) holder, har vi likevel ikke vist at grådighet er korrekt. Forklar."],
+    text: [
+      "Om vi viser at grådighetsegenskapen (the greedy-choice property) holder har vi likevel ikke vist at grådighet er korrekt. Forklar."
+    ],
     ownOptions: true,
     options: [
       { t: "Feil: grådighetsegenskapen alene viser at grådighet er korrekt." },
@@ -272,10 +276,12 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e20n-1", lecture: 7, theme: 4, year: 2020, term: "november 2020", oppg: 1,
+    id: "e20n-1", origin: { kind: "original" }, lecture: 7, theme: 4, year: 2020, term: "24. november 2020", oppg: 1,
     title: "Forklar Huffman med egne ord", source: SRC_20N,
-    text: ["Forklar Huffmans algoritme med egne ord. Det holder med en beskrivelse av hvilket problem den løser og hvilke trinn den utfører. Du trenger ikke forklare hvorfor den gir korrekt svar eller diskutere kjøretid."],
-    note: "Fritekst-oppgave. Kortet viser de elementene fasiten godtar, og stegene for en full forklaring.",
+    text: [
+      "Forklar Huffmans algoritme (Huffman) med egne ord.",
+      "Det holder med en beskrivelse av hvilket problem den løser og hvilke trinn den utfører; du trenger ikke forklare hvorfor den gir korrekt svar eller diskutere kjøretid."
+    ],
     ownOptions: true,
     multi: true,
     options: [
@@ -287,10 +293,9 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-8", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 8, year: 2026, term: "øving 7", support: false,
+    id: "o7-8", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 8, year: 2026, term: "øving 7", support: false,
     title: "Alternativ aktivitetsutvelgelse: bevis eller motseksempel", source: SRC_O7,
     text: ["Hotellet fra oppgave 7 vil maksimere verdien av de valgte aktivitetene. Bevis at algoritmen alltid finner en optimal løsning, eller finn et eksempel der den ikke gjør det."],
-    note: "Oppgaven rettes ikke automatisk. Kortet viser hva et godt svar gjør.",
     ownOptions: true,
     options: [
       { t: "Finn et motseksempel: ett eksempel der regelen feiler er nok, fordi påstanden gjelder alle instanser." },
@@ -300,10 +305,9 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-10", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 10, year: 2026, term: "øving 7", support: false,
+    id: "o7-10", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 10, year: 2026, term: "øving 7", support: false,
     title: "Rom med tidsfrist: bevis eller motseksempel", source: SRC_O7,
     text: ["Algoritmen i oppgave 9 sorterer rommene synkende etter tidsfrist, og setter hvert rom inn på det seneste ledige tidsintervallet før fristen. Bevis at den gir en optimal løsning, eller kom med et eksempel der den ikke gjør det."],
-    note: "Oppgaven rettes ikke automatisk. Kortet viser motseksemplet fra oppgave 9 og hvorfor et bevis ikke kan holde.",
     ownOptions: true,
     options: [
       { t: "Motseksempel: rom (frist 8, lengde 3), (11, 8), (7, 2) og (4, 3). Algoritmen får 2 rom, men 3 er mulig." },
@@ -313,14 +317,12 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-11", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 11, year: 2026, term: "øving 7", support: false,
+    id: "o7-11", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 11, year: 2026, term: "øving 7", support: false,
     title: "Kode en tekst med en gitt Huffman-tabell", source: SRC_O7,
     text: [
       "Du skal implementere encode(data, encoding). Her er data en tekststreng, og encoding er en ordbok med tegn som nøkler og binære strenger som verdier. Funksjonen returnerer den kodede strengen.",
       "Eksempel: data = \"nabn\" og encoding = {\"n\": \"1\", \"a\": \"00\", \"b\": \"01\"} gir \"100011\"."
     ],
-    code: ["def encode(data, encoding):", "    return \"\".join(encoding[i] for i in data)"],
-    note: "Kodeoppgave i øvingen. Kortet viser ideen, ikke innleveringen.",
     ownOptions: true,
     options: [
       { t: "Gå gjennom data tegn for tegn, slå opp koden i encoding, og sett kodene sammen i rekkefølge." },
@@ -330,21 +332,12 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-12", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 12, year: 2026, term: "øving 7", support: false,
+    id: "o7-12", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 12, year: 2026, term: "øving 7", support: false,
     title: "Hent kodene ut av et Huffman-tre", source: SRC_O7,
     text: [
       "Du får roten i et Huffman-tre. Hver node har left_child og right_child. Bare løvnodene har tegnet i character. Skriv encoding(node), som returnerer en ordbok med tegn som nøkler og kodestrenger som verdier. Kanten til venstre barn er 0, og kanten til høyre barn er 1.",
       "Eksempel: et tre som gir {\"n\": \"00\", \"b\": \"01\", \"a\": \"1\"}."
     ],
-    code: [
-      "def encoding(node, code=\"\"):",
-      "    if node.left_child is None:",
-      "        return {node.character: code}",
-      "    result = encoding(node.left_child, code + \"0\")",
-      "    result.update(encoding(node.right_child, code + \"1\"))",
-      "    return result"
-    ],
-    note: "Kodeoppgave i øvingen. Kortet viser ideen, ikke innleveringen.",
     ownOptions: true,
     options: [
       { t: "Gå rekursivt ned treet. Legg til 0 for venstre barn og 1 for høyre. Når vi treffer et blad, lagres tegnet med koden så langt." },
@@ -354,10 +347,9 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-16", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 16, year: 2026, term: "øving 7", support: false,
+    id: "o7-16", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 16, year: 2026, term: "øving 7", support: false,
     title: "Beslutningstre med sannsynligheter", source: SRC_O7,
     text: ["Du skal bygge et beslutningstre der hver beslutning har en sannsynlighet, og forventet antall spørsmål skal være minst mulig. Eksempel: decisions = [(\"a\", 0.5), (\"b\", 0.25), (\"c\", 0.25)]. Et optimalt tre gir {\"a\": \"0\", \"b\": \"10\", \"c\": \"11\"}."],
-    note: "Oppgaven er en variant av Huffman. Den rettes ikke automatisk.",
     ownOptions: true,
     options: [
       { t: "Bruk Huffman: slå sammen de to minst sannsynlige gjentatte ganger, og merk kantene 0 og 1." },
@@ -367,7 +359,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-17", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 17, year: 2026, term: "øving 7", support: false,
+    id: "o7-17", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 17, year: 2026, term: "øving 7", support: false,
     title: "Myntveksling med mynter 1–100", source: SRC_O7,
     text: ["Du har mynter med verdiene 1, 2, 5, 10, 20, 50 og 100. Du skal betale et beløp med færrest mulig mynter. En grådig algoritme velger stadig den høyeste mynten som ikke er større enn det som gjenstår.", "Vil den alltid finne en optimal løsning?"],
     ownOptions: true,
@@ -377,7 +369,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-18", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 18, year: 2026, term: "øving 7", support: false,
+    id: "o7-18", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 18, year: 2026, term: "øving 7", support: false,
     title: "Myntveksling med mynter 1, 15, 30, 45, 50, 60, 100", source: SRC_O7,
     text: ["Samme grådige algoritme som i oppgave 17, men myntverdiene er 1, 15, 30, 45, 50, 60 og 100. Vil den fortsatt alltid finne optimal løsning?"],
     figure: <OvCoinFig />,
@@ -388,7 +380,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-20", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 20, year: 2026, term: "øving 7", support: false,
+    id: "o7-20", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 20, year: 2026, term: "øving 7", support: false,
     title: "Brønner langs en vei", source: SRC_O7,
     text: ["Langs en hovedvei ligger landsbyer på avstander x1, …, xn fra starten. Brønner skal plasseres langs veien, og hver landsby skal ha en brønn høyst r unna. Finn en grådig algoritme som bruker færrest mulig brønner, og plasserer dem. Kjøretiden bør være o(n²)."],
     figure: <OvWellFig />,
@@ -401,7 +393,7 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "o7-21", lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 21, year: 2026, term: "øving 7", support: false,
+    id: "o7-21", origin: { kind: "exercise" }, lecture: 7, theme: 5, practice: true, ovNo: "7", oppg: 21, year: 2026, term: "øving 7", support: false,
     title: "Minste avstand med k brønner", source: SRC_O7,
     text: ["Du skal løse det samme problemet som i oppgave 20, men har bare ressurser til å bygge k brønner. Finn den minste avstanden d slik at alle landsbyer har en brønn innen d. Du kan anta at landsbyene har heltallig avstand fra starten av veien, og at veien har lengde ℓ."],
     ownOptions: true,
@@ -413,13 +405,15 @@ export const EXAM_CARDS_PART_6 = [
     ]
   },
   {
-    id: "e22a-9", lecture: 7, theme: 3, year: 2022, term: "9. august 2022", oppg: 9,
+    id: "e22a-9", origin: { kind: "original" }, lecture: 7, theme: 3, year: 2022, term: "9. august 2022", oppg: 9,
     title: "E-post med høyst k timer forsinkelse", source: SRC_22A7,
     text: [
-      "I en nettavis legges nyhetssaker ut med ujevne mellomrom. Brukerne skal få e-post om sakene, og hver e-post kan inneholde flere saker. Det skal aldri gå mer enn k timer fra en sak publiseres til den er med i en e-post, og det skal sendes ut så få e-poster som mulig.",
-      "Hvordan løser du problemet når du vet publiseringstidspunktene? Hva om du ikke vet dem? Forklar hvorfor løsningen blir riktig."
+      "I en nettavis legges det ut nyhetssaker med ujevne mellomrom, og planen er at brukerne skal motta e-post om disse, der hver e-post kan inneholde flere nyhetssaker. Kriteriene for utsending er som følger:",
+      "• Det skal aldri gå mer enn k timer fra en nyhetssak publiseres til den inngår i en e-post; og",
+      "• Det skal sendes ut så få e-poster som mulig.",
+      "Hvordan vil du løse problemet hvis du på forhånd vet når sakene skal publiseres? (For enkelhets skyld kan du anta at du har en liste med tidspunkter for alle sakene du trenger bry deg om.) Hva om du ikke vet dette? Forklar hvorfor løsningen din blir riktig.",
+      "Svar relativt grundig (f.eks. ca. 100–200 ord)."
     ],
-    note: "Fritekst-oppgave. Svar relativt grundig (ca. 100–200 ord). Kortet viser de elementene løsningsforslaget godtar.",
     ownOptions: true,
     multi: true,
     options: [

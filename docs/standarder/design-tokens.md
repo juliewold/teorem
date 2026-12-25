@@ -92,6 +92,24 @@ komponenter legges inn i `theme.css`.
   stilark bruker tall eller tyngre vekter.
 - Leksjoner, notatinnhold og eksamensnotater har egne størrelser. De endres ikke som del av grensesnittet.
 
+## Farger i undervisningen
+
+Rollefargene hører til undervisningen og er atskilt fra produktets farger, men de bruker de samme temavariablene. Et fag får ikke et
+eget fargesystem. Velg farge etter flaten teksten står på:
+
+| Flate | Farge |
+|---|---|
+| Siden, et kort eller en tabell (følger temaet) | En variabel som følger temaet: `--fg` og `--muted`, `--v-*`, `--c10-*` til `--c13-*` i TDT4120 og `side` fra `rolleStil` i TDT4160 |
+| Pastellbrikke, gul boks eller hvit brikke (lys i begge temaer) | Fast, mørk farge: `tekst` fra `rolleStil`, `PASTELL_TEKST` for nøytral tekst, eller den lyse varianten av rollefargen |
+| Kodevindu (mørkt i begge temaer) | Den mørke varianten av rollefargen |
+
+- Kravet er 4,5:1 for vanlig tekst og 3:1 for stor tekst, i begge temaer.
+- Har en rolle en egen lys verdi som skal bevares, brukes broen `var(--theme-v-x, <lys farge>)`. Variablene er bare satt i mørkt tema,
+  i `forelesninger.css`. Klassen `lys-flate` slår broen av inne i den gule boksen.
+- Farger i formler lages med `formulaColour(variabel, lys farge)` fra `components/common/MathText/texToHtml`. Formelen følger da temaet
+  uten å tegnes på nytt. Ikke skriv hex rett inn i LaTeX i ny kode.
+- Sett tekstfargen i SVG med `style={{ fill: … }}`. Attributtet `fill` på tekst blir overstyrt av `forelesninger.css`.
+
 ## Avstander
 
 - `margin`, `padding` og `gap` bruker `--space-4`, `-8`, `-12`, `-16`, `-24`, `-32` eller `-48`. Tallet er størrelsen i px.
@@ -158,7 +176,8 @@ posisjon som beregnes i nettleseren. Statisk layout i React skrives som klasser 
 | Flashcards og læringsnotater | `components/common/RichText/RichText` | som `MathText`, pluss `**fet**`, `*kursiv*` og lister. `code` slår på `` `kode` `` |
 | Forelesninger og eksamenskort i TDT4120 | `rt` i `components/lesson/teachingText` | `[[farge:tekst]]`, `{{rolle:verdi}}`, `$…$`, `w_i`, `G^T` |
 | Verdiboks og formel i JSX | `components/lesson/ValueBox` og `TeX` | rollen bestemmer fargen |
-| Pseudokode | `colorPseudo` i `components/lesson/pseudocode` | variabler, nøkkelord og kommentarer får egne klasser |
+| Pseudokode i kodevindu | `PseudocodeWindow` i `components/lesson/PseudocodeWindow` | `--pseudocode-*`, mørkt i begge temaer |
+| Pseudokode i tekst | `colorPseudo` i `components/lesson/pseudocode` | variabler, nøkkelord og kommentarer får egne klasser |
 
 All LaTeX går gjennom `components/common/MathText/texToHtml`. Ikke kall `katex` direkte andre steder, bortsett fra i
 formeldialogen, som trenger feilmeldingen. `tests/text-rendering.test.mjs` låser formatene og HTML-en de gir.
@@ -226,3 +245,15 @@ filer med `@ts-nocheck`, sidestilark brukt av andre sider og komponenter som imp
 Senk grensen når en endring fjerner noe, og hev den aldri for å få testen grønn.
 
 Endringer i stiler sjekkes i lyst og mørkt tema, på desktop og mobil. Beskriv hva som ble sjekket i PR-en.
+
+### Visuell verifisering ved ombygging
+
+Identisk HTML betyr ikke identisk utseende. Stiler ligger i egne filer, og HTML-sammenligning ser ikke dem. Gjelder for hele Teorem, ikke bare ett fag.
+
+- En ombygging som skal bevare design kontrolleres visuelt før og etter, i både lyst og mørkt tema. Velg sider med kodeblokker, tabeller, illustrasjoner og interaktive komponenter.
+- Tester skal sjekke utseende og funksjon, ikke bare identisk HTML. Der det er praktisk: en test som bekrefter at en stil faktisk er lastet og gir regler.
+- Nettlesertester skal ikke importere stilark for hånd når produksjonskoden selv laster dem. Oppsettet skal bruke samme inngang som produksjon, ellers skjuler det feil som bare vises i produksjon.
+- Et stilark som ingen kildefil importerer, er en feil. Fagets egne stilark legges i `styles` i `subject.ts`.
+- Etter deploy: kontroller at produksjonsbygget serverer riktig entry-fil og at stilark-chunkene svarer med forventede regler.
+
+Lærdommen kommer fra ITGK, der produksjonen mistet alle forelesningsstiler etter en ombygging som bare var HTML-kontrollert (PR #420).

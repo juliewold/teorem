@@ -1,13 +1,13 @@
 import { LectureGoalList, LectureOverviewFigure, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../../../../components/lecture/LectureOverview/LectureOverview";
-import { LAERINGSMAL } from "../laeringsmal";
+import { LAERINGSMAL_F6 } from "./laeringsmal";
 import { FL_BASE } from "../routes";
 import { KunnskapsTag } from "../shared/innhold";
 import { Navnefigur } from "../shared/samlinger";
 import { PROGRAM } from "./eksempler";
-import { TEMAER_F6 } from "./temaer";
+import { LECTURE_F6 } from "./index";
 
 const BASE = `${FL_BASE}/f6`;
-const mal = LAERINGSMAL.f6;
+const mal = LAERINGSMAL_F6;
 
 export function OversiktF6() {
   return (
@@ -24,7 +24,7 @@ export function OversiktF6() {
             code: m.kode,
             text: m.tekst,
             note: <><KunnskapsTag type={m.kunnskap} /> {m.merknad}</>,
-            links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: TEMAER_F6.find(t => t.id === id)?.title ?? "" })),
+            links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: LECTURE_F6.topics.find(t => t.id === id)?.title ?? "" })),
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">

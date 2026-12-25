@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 
-// Oppgavekort for eksamensoppgaver og illustrasjoner i TDT4160. Samme prinsipp som i Algdat (`Eks` i `felles-losning.tsx`):
+// Oppgavekort for eksamensoppgaver og illustrasjoner i TDT4160. Samme prinsipp som i Algdat (`LectureFold`):
 // hele oppgaven er sammenleggbar, og den er lukket som standard. Studenten åpner den ved å trykke på overskriften.
 // Det finnes ingen egen knapp for å skjule løsningen, og ingen fast firedelt struktur. Oppgaveteksten og løsningen
 // ligger i samme åpne kort, med figurer, formler og mellomregninger der løsningen trenger dem.

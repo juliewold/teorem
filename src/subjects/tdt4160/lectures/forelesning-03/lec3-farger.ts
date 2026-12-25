@@ -1,10 +1,10 @@
-// Fargene i TDT4160 følger TDT4120 (Algdat): lec12-farger.tsx (ROLLE12), og designvariablene i forelesninger.css.
+// Fargene i TDT4160 følger TDT4120 (Algdat): SHADES i bibliotek/maksimal-flyt/farger.ts, og designvariablene i forelesninger.css.
 // Hver rolle har én fargefamilie:
 //   bg    pastellbakgrunn på brikker og noder. Den samme i lys og mørk modus, som i Algdat.
 //   tekst mørk tekst på pastellbakgrunnen. Algdats farge der den tåler 4,5:1, ellers en mørkere nyanse.
 //   c     sterk farge for kanter på pastell. Samme i begge moduser.
 //   side  tekst og piler direkte på siden. Lys modus bruker c, mørk modus bruker Algdats lysere variant.
-// Verdiene er hentet fra Algdat: ROLLE12 for familiene f, cf, t, s, o, Q og c, og --blue og --amber fra forelesninger.css.
+// Verdiene er hentet fra Algdat: SHADES for familiene f, cf, t, s, o, Q og c, og --blue og --amber fra forelesninger.css.
 
 export type Rolle = "rs1" | "rs2" | "rd" | "imm" | "opcode" | "funct3" | "funct7" | "pc" | "minne";
 
@@ -51,6 +51,10 @@ export function rolleStil(r: Rolle | string) {
   if (!F3_FARGER[k]) return { bg: "var(--surface)", tekst: "var(--fg)", c: "var(--muted)", side: "var(--muted)" };
   return { bg: `var(--f3-${k}-bg)`, tekst: `var(--f3-${k}-tekst)`, c: `var(--f3-${k}-c)`, side: `var(--f3-${k}-side)` };
 }
+
+// Nøytral tekst på pastell. Bakgrunnen er lys i begge moduser, så teksten er mørk i begge.
+export const PASTELL_TEKST = "var(--explanation-text)";
+export const PASTELL_DEMPET = "var(--f3-minne-c)";
 
 // Brikke med pastellbakgrunn, mørk tekst og kant i rollefargen. Brukes i HTML.
 export function brikkeStil(r: Rolle | string) {

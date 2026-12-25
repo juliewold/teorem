@@ -1,45 +1,22 @@
-// @ts-nocheck
 // Statiske figurer for forelesning 7. Begreper uten prosess, så de er ikke simuleringer (standarden, punkt 6).
 // Tallene følger lærebokens og lysarkenes eksempler, eller er valgt av Teorem for å vise én idé (mynter, tidslinjer).
-import * as React from "react";
-import { CL } from "../shared/felles-algoritmefigurer";
-import { chip7, txt7, liq7, TEKST_MORK } from "./lec7-farger";
-import { Sekk as Sekk6, sekkH } from "../forelesning-06/lec6-ryggsekk";
+import type { CSSProperties } from "react";
+import { CL } from "../shared/felles-farger";
+import { DivisibleKnapsack } from "../../bibliotek/gradighet/Delbarsekk";
+import { chip, itemRole } from "../../bibliotek/gradighet/farger";
+import { knapsackHeight } from "../../bibliotek/visninger/ryggsekkmaal";
 
 const frame = { border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: "10px 12px", margin: "10px 0" };
 const rowLbl = { fontSize: 14, fontWeight: 600, marginBottom: 4 };
 
-// Mynter fra Øving 7, spørsmål 18 (1, 15, 30, 45, 50, 60, 100). Beløpet er 65, og det er den minste summen der grådig tar feil.
-// Grådig tar 60 først (størst under 65), og må så ta fem 1-kroner: 6 mynter. Optimalt er 50 og 15: 2 mynter.
-export function CoinFig() {
-  const coin = (v, col) => (
-    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 600, fontSize: 18, background: "var(--surface)" }}>{v}</span>
-  );
-  const row = (label, vals, col, note) => (
-    <div style={{ marginBottom: 12 }}>
-      <div style={{ ...rowLbl, color: col }}>{label}</div>
-      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-        {vals.map((v, i) => <span key={i}>{coin(v, col)}</span>)}
-        <span style={{ marginLeft: 8, fontSize: 15, fontWeight: 600 }}>{note}</span>
-      </div>
-    </div>
-  );
-  return (
-    <div style={frame} role="img" aria-label="Betal 65 kr. Grådig velger 60, 1, 1, 1, 1 og 1: seks mynter. Best er 50 og 15: to mynter.">
-      {row("Grådig: størst mynt først", [60, 1, 1, 1, 1, 1], "var(--t7-i)", "= 65 kr, med 6 mynter")}
-      {row("Best: 50 og 15", [50, 15], "var(--t7-ok)", "= 65 kr, med 2 mynter")}
-    </div>
-  );
-}
-
-// Tidslinjer med rader og barer. Hver bar har start, slutt, etikett og type: ok (valgt), ny (byttet inn), av (ikke valgt).
-function TimeRows({ rows, max }) {
-  const pct = t => (t / max) * 100;
-  const barStyle = kind => {
+type Bar = { s: number; f: number; label: string; kind: "ok" | "ny" | "bort" };
+// Tidslinjer med rader og barer. Hver bar har start, slutt, etikett og type: ok (valgt), ny (byttet inn), bort (ikke valgt).
+function TimeRows({ rows, max }: { rows: { label: string; bars: Bar[] }[]; max: number }) {
+  const pct = (t: number) => (t / max) * 100;
+  const barStyle = (kind: Bar["kind"]): CSSProperties => {
     if (kind === "ny") return { background: CL.cur, border: "2px solid " + CL.cur, color: "#1c1917" };
     if (kind === "ok") return { background: CL.ok, border: "2px solid " + CL.ok, color: "#052e16" };
-    if (kind === "bort") return { background: "transparent", border: "2px dashed #94a3b8", color: "var(--muted)" };
-    return { background: "var(--surface)", border: "2px solid #94a3b8", color: "var(--fg)" };
+    return { background: "transparent", border: "2px dashed #94a3b8", color: "var(--muted)" };
   };
   return (
     <div>
@@ -118,7 +95,7 @@ export function ActCounterFig() {
 
 // Byttet i Huffman-korrekthet. Kostnaden for et tre er summen av frekvens · dybde. Den vanlige F (35) bør stå grunt.
 // Figuren viser to små trær med samme tegn: F øverst og A nederst, eller byttet om.
-function Nivaa({ tegn, dybde, col }) {
+function Nivaa({ tegn, dybde, col }: { tegn: string; dybde: number; col: string }) {
   return (
     <span style={{ display: "inline-flex", alignItems: "center", gap: 4, marginRight: 10 }}>
       <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 40, height: 40, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 600, fontSize: 16 }}>{tegn}</span>
@@ -126,21 +103,22 @@ function Nivaa({ tegn, dybde, col }) {
     </span>
   );
 }
+const RIKTIG = "var(--theme-v-ok, #15803d)", BYTTET = "var(--theme-v-bad, #dc2626)";
 export function HuffBytteFig() {
   return (
     <div style={frame} role="img" aria-label="Den vanlige bokstaven skal stå grunt, og den sjeldne dypt">
       <div style={{ ...rowLbl, marginBottom: 6 }}>Samme tegn, to plasseringer. Kostnad = frekvens · dybde, summert.</div>
       <div style={{ marginBottom: 10 }}>
-        <div style={{ ...rowLbl, color: "#16a34a" }}>Riktig: D (35) grunt, A (5) dypt</div>
+        <div style={{ ...rowLbl, color: RIKTIG }}>Riktig: D (35) grunt, A (5) dypt</div>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-          <Nivaa tegn="D" dybde={1} col="#16a34a" /><Nivaa tegn="A" dybde={3} col="#16a34a" />
+          <Nivaa tegn="D" dybde={1} col={RIKTIG} /><Nivaa tegn="A" dybde={3} col={RIKTIG} />
           <span style={{ fontWeight: 600, fontSize: 16 }}>35 · 1 + 5 · 3 = 50</span>
         </div>
       </div>
       <div>
-        <div style={{ ...rowLbl, color: "#dc2626" }}>Byttet: A (5) grunt, D (35) dypt</div>
+        <div style={{ ...rowLbl, color: BYTTET }}>Byttet: A (5) grunt, D (35) dypt</div>
         <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap" }}>
-          <Nivaa tegn="A" dybde={1} col="#dc2626" /><Nivaa tegn="D" dybde={3} col="#dc2626" />
+          <Nivaa tegn="A" dybde={1} col={BYTTET} /><Nivaa tegn="D" dybde={3} col={BYTTET} />
           <span style={{ fontWeight: 600, fontSize: 16 }}>5 · 1 + 35 · 3 = 110</span>
         </div>
       </div>
@@ -150,11 +128,12 @@ export function HuffBytteFig() {
 
 // Huffman: problemet før algoritmen. Fire tegn med ulik frekvens. Fast lengde gir 2 bit per tegn: 61 · 2 = 122 bit.
 // Variabel lengde gir kort kode til de vanlige tegnene: 101 bit. Bredden på hver del er antall bit (frekvens · kodelengde).
+type Tegn = readonly [tegn: string, frekvens: number, bit: number];
 export function HuffProblemFig() {
-  const tegn = [["A", 5, 3], ["B", 9, 3], ["C", 12, 2], ["D", 35, 1]];
-  const fast = tegn.map(([t, f]) => [t, f, 2]);
+  const tegn: Tegn[] = [["A", 5, 3], ["B", 9, 3], ["C", 12, 2], ["D", 35, 1]];
+  const fast = tegn.map(([t, f]): Tegn => [t, f, 2]);
   const x0 = 40, scale = 4;
-  const deler = (liste) => {
+  const deler = (liste: readonly Tegn[]) => {
     let x = x0;
     return liste.map(([t, f, l]) => {
       const w = f * l * scale;
@@ -185,9 +164,9 @@ export function HuffProblemFig() {
 export function AntenneFig() {
   const punkter = [1, 2, 4, 6, 7, 9];
   const k = 3, m = 10;
-  const x0 = 60, sc = 56;
-  const xOf = (v) => x0 + v * sc;
-  const grådig = (d) => {
+  const x0 = 60, sc = 48;
+  const xOf = (v: number) => x0 + v * sc;
+  const grådig = (d: number) => {
     const valgt = [punkter[0]];
     for (const p of punkter.slice(1)) if (p - valgt[valgt.length - 1] >= d) valgt.push(p);
     return valgt;
@@ -207,7 +186,7 @@ export function AntenneFig() {
               return <circle key={p} cx={xOf(p)} cy={y} r={9} style={{ fill: on ? "var(--surface)" : "transparent", stroke: on ? "var(--fg)" : "var(--muted)", strokeWidth: on ? 3 : 1.6, strokeDasharray: on ? undefined : "4 3" }} />;
             })}
             {punkter.map(p => <text key={"t" + p} x={xOf(p)} y={y + 28} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{p}</text>)}
-            <text x={xOf(m) + 12} y={y + 5} style={{ fontSize: 15, fontWeight: 600, fill: r.ok ? "var(--fg)" : "#b91c1c" }}>{r.valgt.length} antenner: {r.ok ? "ok" : "for få"}</text>
+            <text x={xOf(m) + 12} y={y + 5} style={{ fontSize: 15, fontWeight: 600, fill: r.ok ? "var(--fg)" : "var(--t7-bad)" }}>{r.valgt.length} antenner: {r.ok ? "ok" : "for få"}</text>
           </g>
         );
       })}
@@ -217,27 +196,22 @@ export function AntenneFig() {
 }
 
 // Tre sekker med kapasitet 4 kg, med de samme gjenstandene som i forelesning 6 (vekter 2, 3, 4 og verdier 3, 4, 5), men med W = 4 her.
-// Sekkene er tegnet med Sekk fra forelesning 6, så de har samme håndtak, stropper og stablede gjenstander.
 // Gjenstand 2 vises under som en stripet stripe på 3 kg: 2 kg er med, og 1 kg blir igjen.
-const farge7 = (n) => chip7("g" + n).border;
-const tekst7 = (n) => txt7("g" + n);
-const etikett7 = (d) => (d.del ? [`Gj. ${d.i}`, `${d.w} av ${d.av} kg`] : [`Gj. ${d.i}`, `${d.w} kg`]);
-
 export function RyggsekkForskjellFig() {
   const kolonner = [
-    { tittel: "0–1, grådig", deler: [{ i: 1, w: 2, av: 2 }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
-    { tittel: "0–1, best", deler: [{ i: 3, w: 4, av: 4 }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
-    { tittel: "Fraksjonell, grådig", deler: [{ i: 1, w: 2, av: 2 }, { i: 2, w: 2, av: 3, del: true }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
+    { tittel: "0–1, grådig", deler: [{ item: 1, taken: 2, weight: 2 }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
+    { tittel: "0–1, best", deler: [{ item: 3, taken: 4, weight: 4 }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
+    { tittel: "Fraksjonell, grådig", deler: [{ item: 1, taken: 2, weight: 2 }, { item: 2, taken: 2, weight: 3 }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
   ];
-  const SEKK_X = 34, SEKK_Y = 66, B = SEKK_Y + sekkH(4);
-  const c2 = farge7(2);
+  const SEKK_X = 34, SEKK_Y = 66, B = SEKK_Y + knapsackHeight(4);
+  const c2 = chip(itemRole(2)).border;
   return (
     <div style={frame}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8, justifyItems: "center" }}>
         {kolonner.map((k, ki) => (
           <svg key={ki} viewBox="0 0 200 384" style={{ display: "block", width: "100%", maxWidth: 240, height: "auto", overflow: "visible" }} role="img" aria-label={`${k.tittel}: ${k.verdi}`}>
             <text x={100} y="24" textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>{k.tittel}</text>
-            <Sekk6 x={SEKK_X} y={SEKK_Y} kap={4} deler={k.deler} farge={farge7} tekstFarge={tekst7} etikett={etikett7} enhetTekst=" kg" id={"rf7-" + ki} />
+            <DivisibleKnapsack x={SEKK_X} y={SEKK_Y} capacity={4} items={k.deler} id={"rf7-" + ki} />
             <text x={100} y={B + 62} textAnchor="middle" style={{ fontSize: 18, fontWeight: 600, fill: "var(--fg)" }}>{k.verdi}</text>
             <text x={100} y={B + 84} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{k.merk[0]}</text>
             <text x={100} y={B + 101} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{k.merk[1]}</text>

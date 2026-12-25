@@ -1,31 +1,10 @@
-// Plassering av elementer og klammer (colX, spanX), spiller-tilstand (useSteps) og AlgoBoard.
-// Flyttet hit fra felles-algoritmefigurer.tsx for å bryte importsyklusen med felles-simuleringer-clrs.tsx.
+// Plassering av elementer og klammer (colX, spanX) og AlgoBoard.
 import * as React from "react";
 import { CL } from "./felles-farger";
 import type { BoardArrow, BoardBracket, BoardGroup, BoardItem, BoardRing } from "./felles-typer";
 
 export const colX = (k: number, n: number) => (k + 0.5) / n * 100;           // prosent av bredden: senter i kolonne k (0-basert)
 export const spanX = (p: number, r: number, n: number) => ({ a: (p - 1) / n * 100 + 0.6, b: r / n * 100 - 0.6 }); // klamme over kolonne p…r (1-basert)
-
-// Spiller med tilstand: start, forrige, spill av, neste, til slutt.
-export function useSteps(total: number) {
-  const [i, setI] = React.useState(0);
-  const [play, setPlay] = React.useState(false);
-  const [speed, setSpeed] = React.useState(1300);
-  React.useEffect(() => {
-    if (!play) return;
-    if (i >= total - 1) { setPlay(false); return; }
-    const t = setTimeout(() => setI(x => x + 1), speed);
-    return () => clearTimeout(t);
-  }, [play, i, total, speed]);
-  return {
-    i, total, play, setPlay, speed, setSpeed, go: setI,
-    next: () => setI(x => Math.min(total - 1, x + 1)),
-    prev: () => setI(x => Math.max(0, x - 1)),
-    reset: () => { setPlay(false); setI(0); },
-    end: () => { setPlay(false); setI(total - 1); }
-  };
-}
 
 // Tegneflate: elementer (absolutt posisjonert, i px), piler, klammer og rader.
 export function AlgoBoard({ h, items, arrows, brackets, rows, rings, minW, groups }: {

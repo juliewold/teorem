@@ -2,41 +2,12 @@
 // @ts-nocheck: Fjernes når modulen er typesatt.
 import { isOrdinaryExamCard } from "../../../../services/exams/examBank/examBankModel";
 import { LVL } from "./levels";
-import { kjoretidRader, VARIABLER } from "./kjoretid";
-import { HV } from "./hvordan";
+import { kjoretidRader } from "./kjoretid";
+import { ALGORITHMS } from "../../bibliotek/algoritmer/register";
 import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
-import { SimBisect, SimMerge } from "../forelesning-03/lec3-sim";
-import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
-import { IN_CODE, SimInsertion } from "../forelesning-01/lec1-insertion-sim";
-import { QsRandSim, QsTreeSim } from "../forelesning-03/lec3-splitt-og-hersk";
-import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
-import { SELECT_LINES } from "../forelesning-04/lec4";
-import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
-import { FirstChildNextSibling } from "../forelesning-05/lec5-trebegreper";
-import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
-import { CC_CODE, SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
-import { GEN_CODE, DS_CODE, KR_CODE, PR_CODE, SimCutLight, SimForestDS, SimKruskal, SimPrim } from "../forelesning-09/lec9-sim";
-import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, SimBFS, SimDFS, SimH9, SimSCC, SimTopo, TOPO_CODE } from "../forelesning-08/lec8-slide-sim";
-import { GrafNabo } from "../forelesning-08/lec8";
-import { VCODE8 } from "../forelesning-08/lec8-farger";
-import { colorWin } from "../forelesning-01/lec1-mac-kode";
-import { INIT_CODE, BF_CODE, DAG_CODE, DJ_CODE, PATH_CODE, SimBellmanFord, SimDag, SimDijkstra, SimPathRebuild } from "../forelesning-10/lec10-sim";
-import { RELAX_CODE, SimRelax } from "../forelesning-10/lec10-relax-sim";
-import { FW_CODE, PRINT_CODE, SimFloyd, SimFwPath, SimTransClosure, TCP_CODE } from "../forelesning-11/lec11-sim";
-import { FF_CODE, SimBipMatch, SimEdmondsKarp, SimFF, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
-import { BU_CODE, MEMO_CODE as ROD_MEMO_CODE, PRINT_CODE as ROD_PRINT_CODE, REC_CODE as ROD_RC_CODE, SimRodBottomUp, SimRodMemo, SimRodPrint, SimRodRecursion } from "../forelesning-06/lec6-rod";
-import { LCS_CODE, LCS_PRINT_CODE, SimLCSLength, SimPrintLCS } from "../forelesning-06/lec6-lcs";
-import { KN_CODE, KN_RECURSIVE_LINES, KN_TRACE_CODE, SimKnapsackFill, SimKnapsackTrace } from "../forelesning-06/lec6-ryggsekk";
-import { REC_ACT_CODE } from "../forelesning-07/lec7";
-import { ACT_CODE, HUFF_CODE, SimActivitySelector, SimHuffman } from "../forelesning-07/lec7-slide-sim";
-import { SimReduction } from "../forelesning-02b/lec2b-reduksjon-sim";
-import { SimFraksjonell } from "../forelesning-07/lec7-simuleringer";
-import { SimDecode } from "../forelesning-07/lec7-decode";
-import { N13_FIND_PATH_K, N13_FIND_PATH_REC, N13_FIND_SHORTEST, N13_FIND_WEIGHTED, N13_HAS_SHORT, N13_VERIFY_LONG, N13_VERIFY_SHORT } from "../forelesning-13/lec13";
 import { colorPseudo, rt } from "../shared/felles-komponenter";
 import { ExamCard } from "../../exams/felles-eksamen";
 import { FL_BASE } from "../routes";
@@ -51,175 +22,112 @@ export function algSlug(name) {
   return name.toLowerCase().replace(/ø/g, "o").replace(/å/g, "a").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// Simuleringer: gjenbruker de samme komponentene som forelesningene
-
-// Pseudokode for algoritmer som ikke har egen simulering ennå. Format som i forelesningene: {n, t, m}.
-export const TREE_MIN_CODE = [
-  { hdr: true, t: "TREE-MINIMUM(x)" },
-  { n: 1, ln: 1, t: "while x.left ≠ NIL", m: "" },
-  { n: 2, ln: 2, t: "  x = x.left", m: "" },
-  { n: 3, ln: 3, t: "return x", m: "" },
-  { hdr: true, t: "TREE-SUCCESSOR(x)" },
-  { n: 1, ln: 1, t: "if x.right ≠ NIL", m: "" },
-  { n: 2, ln: 2, t: "  return TREE-MINIMUM(x.right)", m: "" },
-  { n: 3, ln: 3, t: "else", m: "" },
-  { n: 4, ln: 4, t: "  y = x.p", m: "" },
-  { n: 5, ln: 5, t: "  while y ≠ NIL and x == y.right", m: "" },
-  { n: 6, ln: 6, t: "    x = y", m: "" },
-  { n: 7, ln: 7, t: "    y = y.p", m: "" },
-  { n: 8, ln: 8, t: "return y", m: "" },
-  { hdr: true, t: "TREE-MAXIMUM(x)" },
-  { n: 1, ln: 1, t: "while x.right ≠ NIL", m: "" },
-  { n: 2, ln: 2, t: "  x = x.right", m: "" },
-  { n: 3, ln: 3, t: "return x", m: "" }
-];
-export const GENMST_CODE = [{ hdr: true, t: "Generic-MST(G, w)" }, ...GEN_CODE];
-// Pseudokode fra forelesningene (lysark, som i PseudoBlock). Tittelen er en overskrift uten linjenummer, slik som i AlgPseudo.
-const slideCode = (head, lines) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, t, m: "" }))];
-// Decode-PFC fra forelesning 7 (lysark 149–157). Samme linjer som PseudoBlock i temaet.
-const DECODE_PFC_LINES = ["x = T.root", "for i = 1 to n", "  if C[i] == 0", "    x = x.left", "  else x = x.right", "  if x is a leaf", "    print x.key", "    x = T.root"];
-// Flere prosedyrer i samme blokk, med linjenummer per prosedyre (som i læreboka).
-const multiCode = (blocks) => blocks.flatMap(([head, lines]) => [{ hdr: true, n: 0, t: head, m: "" }, ...lines.map((t, i) => ({ n: i + 1, ln: i + 1, t, m: "" }))]);
-const DIRECT_CODE = multiCode([["DIRECT-ADDRESS-SEARCH(T, k)", ["return T[k]"]], ["DIRECT-ADDRESS-INSERT(T, x)", ["T[x.key] = x"]], ["DIRECT-ADDRESS-DELETE(T, x)", ["T[x.key] = NIL"]]]);
-const MULTIPOP_CODE = multiCode([["MULTIPOP(S, k)", ["while not STACK-EMPTY(S) and k > 0", "  POP(S)", "  k = k − 1"]]]);
-const INORDER_CODE = multiCode([["INORDER-TREE-WALK(x)", ["if x ≠ NIL", "  INORDER-TREE-WALK(x.left)", "  print x.key", "  INORDER-TREE-WALK(x.right)"]]]);
-
-// Noen kodekonstanter ligger i filer som lastes etter denne. Derfor slås de opp først når siden vises.
-export function simOf(it) { return it.sim || (it.simRef ? it.simRef() : null); }
-export function pseudoOf(it) { const p = it.pseudo; return typeof p === "function" ? p() : p; }
-
-
-// CLRS 4. utgave, 12.3: TRANSPLANT og TREE-DELETE. Linjenumrene er CLRS sine.
-export const TD_CODE = [
-  { hdr: true, t: "TRANSPLANT(T, u, v)" },
-  { n: "1", ln: 1, t: "if u.p == NIL", m: "" },
-  { n: "2", ln: 2, t: "  T.root = v", m: "" },
-  { n: "3", ln: 3, t: "elseif u == u.p.left", m: "" },
-  { n: "4", ln: 4, t: "  u.p.left = v", m: "" },
-  { n: "5", ln: 5, t: "else u.p.right = v", m: "" },
-  { n: "6", ln: 6, t: "if v ≠ NIL", m: "" },
-  { n: "7", ln: 7, t: "  v.p = u.p", m: "" },
-  { hdr: true, t: "TREE-DELETE(T, z)" },
-  { n: "1", ln: 1, t: "if z.left == NIL", m: "" },
-  { n: "2", ln: 2, t: "  TRANSPLANT(T, z, z.right)", m: "" },
-  { n: "3", ln: 3, t: "elseif z.right == NIL", m: "" },
-  { n: "4", ln: 4, t: "  TRANSPLANT(T, z, z.left)", m: "" },
-  { n: "5", ln: 5, t: "else y = TREE-MINIMUM(z.right)", m: "" },
-  { n: "6", ln: 6, t: "  if y.p ≠ z", m: "" },
-  { n: "7", ln: 7, t: "    TRANSPLANT(T, y, y.right)", m: "" },
-  { n: "8", ln: 8, t: "    y.right = z.right", m: "" },
-  { n: "9", ln: 9, t: "    y.right.p = y", m: "" },
-  { n: "10", ln: 10, t: "  TRANSPLANT(T, z, y)", m: "" },
-  { n: "11", ln: 11, t: "  y.left = z.left", m: "" },
-  { n: "12", ln: 12, t: "  y.left.p = y", m: "" }
-];
-
 export const ALG_BANK = [
   { cat: "Sortering", items: [
-    { n: "Insertion-Sort", l: "1", d: "Sorterer en tabell ved å sette inn ett og ett tall på riktig plass.", sim: SimInsertion, pseudo: IN_CODE, },
-    { n: "Merge-Sort", l: "3", d: "Deler tabellen i to, sorterer hver halvdel og flettes sammen.", sim: SimMerge, pseudo: MS_CODE, },
-    { n: "Quicksort", l: "3", d: "Sorterer en tabell ved å dele den rundt en pivot, og sortere de to delene hver for seg.", sim: QsTreeSim, pseudo: QS_CODE, },
-    { n: "Randomized-Quicksort", l: "3", d: "Samme som Quicksort, men pivoten velges tilfeldig.", sim: QsRandSim, pseudo: RQ_CODE, },
-    { n: "Heapsort", l: "5", d: "Bygger en maks-haug og henter ut største element gang på gang.", sim: SimHeapsort, pseudo: HEAPSORT_CODE, },
-    { n: "Counting-Sort", l: "4", d: "Teller forekomster av hver verdi i et lite verdiområde 0 til k.", sim: SimCounting, pseudo: CS_CODE, },
-    { n: "Radix-Sort", l: "4", d: "Sorterer siffer for siffer med en stabil sortering.", sim: SimRadix, pseudo: RX_CODE, },
-    { n: "Bucket-Sort", l: "4", d: "Fordeler tall i bøtter over intervallet [0, 1) og sorterer hver bøtte.", sim: SimBucket, pseudo: BK_CODE, }
+    { n: "Insertion-Sort", l: "1" },
+    { n: "Merge-Sort", l: "3" },
+    { n: "Quicksort", l: "3" },
+    { n: "Randomized-Quicksort", l: "3" },
+    { n: "Heapsort", l: "5" },
+    { n: "Counting-Sort", l: "4" },
+    { n: "Radix-Sort", l: "4" },
+    { n: "Bucket-Sort", l: "4" }
   ] },
   { cat: "Søk, seleksjon og binære søketrær", items: [
-    { n: "Binærsøk (Bisect)", l: "3", d: "Halverer søkeområdet i en sortert tabell til tallet er funnet.", sim: SimBisect, pseudo: BS_CODE, },
-    { n: "Randomized-Select", l: "4", d: "Finner det k-te minste elementet ved å dele tabellen rundt en tilfeldig pivot.", sim: SimRandSelect, pseudo: RS_CODE, },
-    { n: "Select", l: "4", d: "Finner det k-te minste elementet i lineær tid i verste tilfelle.", pseudo: slideCode("Select(A, p, r, i)", SELECT_LINES), },
-    { n: "Tree-Search (iterativ og rekursiv)", l: "5", d: "Søker etter en nøkkel i et binært søketre ved å gå til venstre eller høyre. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", sim: SimBSTSearch, pseudo: TS_CODE, },
-    { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5", sim: SimTreeSucc, d: "Finner minste og største nøkkel, og nøkkelen som kommer rett etter (Successor) eller rett før (Predecessor) i et binært søketre.", pseudo: TREE_MIN_CODE, },
-    { n: "INORDER-TREE-WALK", l: "5", d: "Skriver ut nøklene i et binært søketre i sortert rekkefølge.", sim: SimInorder, pseudo: INORDER_CODE, },
-    { n: "Tree-Insert", l: "5", d: "Setter inn nøkler i et binært søketre og bevarer søketre-egenskapen.", sim: SimBSTInsert, pseudo: TI_CODE, },
-    { n: "Tree-Delete og Transplant", l: "5", d: "Fjerner en node fra et binært søketre. Søketre-egenskapen bevares ved at noden erstattes av et barn, eller av etterfølgeren når den har to barn.", pseudo: TD_CODE, }
+    { n: "Binærsøk (Bisect)", l: "3" },
+    { n: "Randomized-Select", l: "4" },
+    { n: "Select", l: "4" },
+    { n: "Tree-Search (iterativ og rekursiv)", l: "5" },
+    { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5" },
+    { n: "INORDER-TREE-WALK", l: "5" },
+    { n: "Tree-Insert", l: "5" },
+    { n: "Tree-Delete og Transplant", l: "5" }
   ] },
   { cat: "Datastrukturer", items: [
-    { n: "Tabell og matrise: adressering", l: "2a", d: "Tabeller ligger i sammenhengende minne, så et element finnes ved å regne ut adressen: adresse(A[i]) = a + b·(i − s), der a er startadressen, b er størrelsen per element og s er startindeksen. Oppslag er O(1)." },
-    { n: "Direkte adressering", l: "2a", d: "Nøkkelen er indeksen i tabellen, så søk, innsetting og sletting er ett oppslag.", pseudo: DIRECT_CODE, },
-    { n: "Stakk: PUSH og POP", l: "2a", d: "Legger inn og tar ut elementer øverst i en stakk (LIFO).", sim: SimStackV, pseudo: ST_CODE_V, },
-    { n: "Kø: ENQUEUE og DEQUEUE", l: "2a", d: "Legger inn bakerst og tar ut først (FIFO), i en sirkulær tabell.", sim: SimQueueV, pseudo: QU_CODE_V, },
-    { n: "Lenket liste: LIST-PREPEND og LIST-INSERT", l: "2a", d: "Innsetting først, eller etter en node vi allerede har en peker til. Pekerne endres i en bestemt rekkefølge.", sim: SimListInsV, pseudo: LI_INS_CODE_V, },
-    { n: "Lenket liste: LIST-SEARCH og LIST-DELETE", l: "2a", d: "Søk etter nøkkelen, og sletting av noden vi har en peker til.", sim: SimListV, pseudo: LI_CODE_V, },
-    { n: "Hashtabell med kjeding: CHAINED-HASH-INSERT", l: "2a", d: "Hashfunksjon velger bøtte, og kollisjoner legges i en kjede i bøtta.", sim: SimHashV, pseudo: HA_CODE_V, },
-    { n: "Perfekt hashing", l: "2a", d: "To nivåer med hashing for et fast sett med nøkler, slik at søk alltid tar O(1) i verste tilfelle." },
-    { n: "Tabelldobling: TABLE-INSERT", l: "2a", d: "Dobler tabellen når den er full. Gir amortisert O(1) per innsetting.", sim: SimDynV, pseudo: DY_CODE_V, },
-    { n: "MULTIPOP (aggregert analyse)", l: "2a", d: "Fjerner de $k$ øverste elementene fra en stakk, eller alle hvis det er færre.", pseudo: MULTIPOP_CODE, },
-    { n: "Rotfestede trær", l: "5", d: "Representerer foreldre, barn og søsken med pekere.", figur: FirstChildNextSibling },
-    { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5", d: "Setter inn og henter ut det største elementet i en maks-haug. Min-haug (Build-Min-Heap, Min-Heap-Extract-Min) gjør det samme med omvendt ulikhet.", sim: SimPriorityQueue, pseudo: PQ_CODE, },
-    { n: "MAX-HEAPIFY", l: "5", d: "Flytter en node nedover i heapen til heapegenskapen holder igjen.", sim: SimMaxHeapify, pseudo: HEAPIFY_CODE, },
-    { n: "BUILD-MAX-HEAP", l: "5", d: "Gjør en vilkårlig tabell om til en maks-heap ved å kalle MAX-HEAPIFY fra midten og bakover.", sim: SimBuildHeap, pseudo: BUILD_CODE, },
-    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9", d: "Holder styr på disjunkte mengder. Brukes i Kruskal.", pseudo: () => DS_CODE, simRef: () => SimForestDS, },
-    { n: "Connected-Components og Same-Component", l: "9", sim: SimConnComp, d: "Finner komponentene i en graf: starter med én mengde per node, og slår sammen mengder når en kant forbinder ulike representanter. Same-Component sjekker etterpå om to noder er i samme komponent.", pseudo: CC_CODE, },
+    { n: "Tabell og matrise: adressering", l: "2a" },
+    { n: "Direkte adressering", l: "2a" },
+    { n: "Stakk: PUSH og POP", l: "2a" },
+    { n: "Kø: ENQUEUE og DEQUEUE", l: "2a" },
+    { n: "Lenket liste: LIST-PREPEND og LIST-INSERT", l: "2a" },
+    { n: "Lenket liste: LIST-SEARCH og LIST-DELETE", l: "2a" },
+    { n: "Hashtabell med kjeding: CHAINED-HASH-INSERT", l: "2a" },
+    { n: "Perfekt hashing", l: "2a" },
+    { n: "Tabelldobling: TABLE-INSERT", l: "2a" },
+    { n: "MULTIPOP (aggregert analyse)", l: "2a" },
+    { n: "Rotfestede trær", l: "5" },
+    { n: "Prioritetskø: Max-Heap-Insert og Max-Heap-Extract-Max", l: "5" },
+    { n: "MAX-HEAPIFY", l: "5" },
+    { n: "BUILD-MAX-HEAP", l: "5" },
+    { n: "Disjunkte mengder: Make-Set, Find-Set og Union", l: "9" },
+    { n: "Connected-Components og Same-Component", l: "9" },
   ] },
   { cat: "Traversering i grafer", items: [
-    { n: "Grafrepresentasjoner", l: "8", d: "Samme graf lagret som nabolister og nabomatrise.", figur: GrafNabo },
-    { n: "BFS (bredde-først-søk)", pal: VCODE8, l: "8", d: "Besøker noder lag for lag fra startnoden. Finner korteste vei uten vekter.", pseudo: () => BFS_CODE, simRef: () => SimBFS, },
-    { n: "Print-Path (BFS)", l: "8", d: "Skriver en korteste sti i antall kanter fra BFS-treet.", pseudo: slideCode("Print-Path(G, s, v)", PRINT_BFS_LINES), simRef: () => SimPrintPath },
-    { n: "DFS og DFS-Visit (dybde-først-søk)", pal: VCODE8, l: "8", d: "Går så dypt som mulig før den går tilbake. Gir tidsstempler og kantklassifisering.", pseudo: () => DFS_CODE, simRef: () => SimDFS, },
-    { n: "Generell graftraversering (prioritetskø)", l: "8", d: "Besøker alle noder som kan nås fra start. Uttaksregelen bestemmer besøksrekkefølgen.", pseudo: H9_CODE, sim: SimH9, },
-    { n: "Topological-Sort", pal: VCODE8, l: "8", d: "Ordner noder i en rettet asyklisk graf slik at alle kanter peker fremover.", pseudo: TOPO_CODE, simRef: () => SimTopo, },
-    { n: "Strongly-Connected-Components", pal: VCODE8, l: "8", d: "Finner grupper av noder der alle kan nå hverandre i rettet graf.", pseudo: SCC_CODE, simRef: () => SimSCC, }
+    { n: "Grafrepresentasjoner", l: "8" },
+    { n: "BFS (bredde-først-søk)", l: "8" },
+    { n: "Print-Path (BFS)", l: "8" },
+    { n: "DFS og DFS-Visit (dybde-først-søk)", l: "8" },
+    { n: "Generell graftraversering (prioritetskø)", l: "8" },
+    { n: "Topological-Sort", l: "8" },
+    { n: "Strongly-Connected-Components", l: "8" }
   ] },
   { cat: "Minimale spenntrær", items: [
-    { n: "Generic-MST", l: "9", d: "Den generelle metoden som Kruskal og Prim bygger på. Legger til trygge kanter.", pseudo: GENMST_CODE, simRef: () => SimCutLight, },
-    { n: "MST-Kruskal", l: "9", d: "Legger til den letteste kanten som ikke lager en sykel.", pseudo: () => KR_CODE, simRef: () => SimKruskal, },
-    { n: "MST-Prim", l: "9", d: "Vokser ett tre fra en startnode ved å legge til den letteste kanten ut av treet.", pseudo: () => PR_CODE, simRef: () => SimPrim, }
+    { n: "Generic-MST", l: "9" },
+    { n: "MST-Kruskal", l: "9" },
+    { n: "MST-Prim", l: "9" }
   ] },
   { cat: "Korteste vei fra én node", items: [
-    { n: "Dijkstra", l: "10", d: "Korteste vei fra én node når alle kanter har ikke-negative vekter. Tar ut noden med lavest d fra Q, og relakserer kantene fra den.", pseudo: () => DJ_CODE, simRef: () => SimDijkstra, },
-    { n: "Bellman-Ford", l: "10", d: "Korteste vei fra én node, også med negative kantvekter. Går gjennom alle kantene |V| − 1 ganger, og sjekker en ekstra runde for negative sykler.", pseudo: () => BF_CODE, simRef: () => SimBellmanFord, },
-    { n: "DAG-Shortest-Paths", l: "10", d: "Korteste vei i en rettet asyklisk graf, ved å gå gjennom noder i topologisk rekkefølge. Hver kant behandles bare én gang.", pseudo: () => DAG_CODE, simRef: () => SimDag, },
-    { n: "Initialize-Single-Source", l: "10", d: "Setter startverdiene for avstander og forgjengere.", pseudo: () => INIT_CODE },
-    { n: "RELAX", l: "10", d: "Sjekker én kant u → v, og oppdaterer d[v] og π[v] hvis det finnes en kortere vei. Alle algoritmene bruker den.", pseudo: () => RELAX_CODE, simRef: () => SimRelax, },
-    { n: "PRINT-PATH (sti fra π)", l: "10", d: "Skriver ut korteste vei fra s til v ved å følge forgjengerne π bakover, og snu rekkefølgen.", pseudo: () => PATH_CODE, simRef: () => SimPathRebuild, }
+    { n: "Dijkstra", l: "10" },
+    { n: "Bellman-Ford", l: "10" },
+    { n: "DAG-Shortest-Paths", l: "10" },
+    { n: "Initialize-Single-Source", l: "10" },
+    { n: "RELAX", l: "10" },
+    { n: "PRINT-PATH (sti fra π)", l: "10" }
   ] },
   { cat: "Korteste vei mellom alle par", items: [
-    { n: "Floyd-Warshall", l: "11", d: "Korteste vei mellom alle par med dynamisk programmering over mellomnoder. Tallet $d^{(k)}_{ij}$ er lengden på korteste vei fra $i$ til $j$ der bare nodene $1$ til $k$ kan være mellomnoder.", pseudo: () => FW_CODE, simRef: () => SimFloyd },
-    { n: "PRINT-ALL-PAIRS-SHORTEST-PATH", l: "11", d: "Skriver ut korteste vei mellom to noder ved å følge forgjengermatrisen π bakover fra j til i.", pseudo: () => PRINT_CODE, simRef: () => SimFwPath },
-    { n: "Transitive-Closure", l: "11", d: "Finner om det finnes en vei mellom hvert par med noder: 1 eller 0 i matrisen, ikke lengden.", pseudo: () => TCP_CODE, simRef: () => SimTransClosure }
+    { n: "Floyd-Warshall", l: "11" },
+    { n: "PRINT-ALL-PAIRS-SHORTEST-PATH", l: "11" },
+    { n: "Transitive-Closure", l: "11" }
   ] },
   { cat: "Maksimal flyt", items: [
-    { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12", d: "Finner maksimal flyt ved å øke flyten langs forøkende stier i restnettet. Stiene kan velges fritt.", pseudo: () => FF_CODE, simRef: () => SimFF },
-    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter. Pseudokoden er den samme som Ford-Fulkerson. Forskjellen er at stien velges med BFS.", simRef: () => SimEdmondsKarp },
-    { n: "Restnett og forøkende sti", l: "12", d: "Flytnett og restnett side om side. Bakoverkanter opphever flyt.", simRef: () => SimResidual },
-    { n: "Minimalt snitt (maks-flyt/min-snitt)", l: "12", d: "Snittet med minst kapasitet. Nodene som kan nås fra s i restnettet, gir snittet.", simRef: () => SimMinCut },
-    { n: "Bipartitt matching med maks-flyt", l: "12", d: "Gjør en bipartitt graf om til et flytnett med kapasitet 1. Antall par er maks-flyten.", simRef: () => SimBipMatch }
+    { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12" },
+    { n: "Edmonds-Karp", l: "12" },
+    { n: "Restnett og forøkende sti", l: "12" },
+    { n: "Minimalt snitt (maks-flyt/min-snitt)", l: "12" },
+    { n: "Bipartitt matching med maks-flyt", l: "12" }
   ] },
   { cat: "Dynamisk programmering", items: [
-    { n: "Stavkapping, rekursiv (CUT-ROD)", l: "6", d: "Prøver alle første biter og kaller seg selv på resten. Samme delproblem regnes ut flere ganger.", sim: () => <SimRodRecursion fixed />, pseudo: ROD_RC_CODE, },
-    { n: "Stavkapping med memoisering (CUT-ROD′)", l: "6", d: "Samme rekursjon som Stavkapping, men svaret for hver lengde lagres. Et kall som er i cachen, slås opp.", sim: () => <SimRodMemo fixed />, pseudo: ROD_MEMO_CODE, },
-    { n: "Stavkapping (Rod-Cutting)", l: "6", d: "Deler en stav i biter for å få størst verdi. Tabellen fylles fra venstre.", sim: SimRodBottomUp, pseudo: BU_CODE, },
-    { n: "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", l: "6", d: "Følger s fra n til 0, og finner den første biten i hvert steg.", sim: SimRodPrint, pseudo: ROD_PRINT_CODE, },
-    { n: "LCS-Length (lengste felles delsekvens)", l: "6", d: "Finner lengden på den lengste felles delsekvensen, og lagrer pilene som trengs for å hente ut løsningen.", sim: SimLCSLength, pseudo: LCS_CODE, },
-    { n: "PRINT-LCS", l: "6", d: "Henter ut selve den lengste felles delsekvensen fra pilene b, startende nederst til høyre.", sim: SimPrintLCS, pseudo: LCS_PRINT_CODE, },
-    { n: "Knapsack(n, W), rekursiv", l: "6", d: "Prøver med og uten den siste gjenstanden.", pseudo: slideCode("Knapsack(n, W)", KN_RECURSIVE_LINES), },
-    { n: "0-1 ryggsekk (Knapsack′)", l: "6", d: "Velger gjenstander med størst verdi innenfor en kapasitet, uten å dele gjenstander.", sim: SimKnapsackFill, pseudo: KN_CODE, },
-    { n: "Hent ut gjenstandene (HENT-UT)", l: "6", d: "Følger verditabellen tilbake for å finne én optimal delmengde.", sim: SimKnapsackTrace, pseudo: KN_TRACE_CODE, }
+    { n: "Stavkapping, rekursiv (CUT-ROD)", l: "6" },
+    { n: "Stavkapping med memoisering (CUT-ROD′)", l: "6" },
+    { n: "Stavkapping (Rod-Cutting)", l: "6" },
+    { n: "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)", l: "6" },
+    { n: "LCS-Length (lengste felles delsekvens)", l: "6" },
+    { n: "PRINT-LCS", l: "6" },
+    { n: "Knapsack(n, W), rekursiv", l: "6" },
+    { n: "0-1 ryggsekk (Knapsack′)", l: "6" },
+    { n: "Hent ut gjenstandene (HENT-UT)", l: "6" }
   ] },
   { cat: "Grådige algoritmer", items: [
-    { n: "Aktivitetsutvelgelse", l: "7", d: "Velger flest mulig aktiviteter som ikke overlapper, ved alltid å ta den som slutter tidligst.", sim: SimActivitySelector, pseudo: ACT_CODE, },
-    { n: "Rec-Act-Sel", l: "7", d: "Finner tidligste lovlige aktivitet og løser resten rekursivt.", pseudo: REC_ACT_CODE },
-    { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7", d: "Tar gjenstander etter kilopris, og en brøkdel av den siste, slik at sekken fylles best mulig.", sim: SimFraksjonell, },
-    { n: "Huffman-koding", l: "7", d: "Bygger et optimalt binært prefikskodetre ved å slå sammen de to letteste trærne.", sim: SimHuffman, pseudo: HUFF_CODE, },
-    { n: "Decode-PFC", l: "7", d: "Leser den kodede teksten bit for bit fra roten: venstre ved 0, høyre ved 1. Når vi når et blad, skriver vi ut tegnet og starter på nytt fra roten.", sim: SimDecode, pseudo: slideCode("Decode-PFC(T, C, n)", DECODE_PFC_LINES), },
+    { n: "Aktivitetsutvelgelse", l: "7" },
+    { n: "Rec-Act-Sel", l: "7" },
+    { n: "Fraksjonell ryggsekk (kontinuerlig)", l: "7" },
+    { n: "Huffman-koding", l: "7" },
+    { n: "Decode-PFC", l: "7" },
   ] },
   { cat: "NP-kompletthet og reduksjoner", items: [
-    { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b", d: "Oversetter en instans av ett problem til et annet, slik at svaret blir det samme. Viser retningen av vanskelighet.", sim: SimReduction, },
-    { n: "CIRCUIT-SAT", l: "13", d: "Beslutningsproblemet spør om en boolsk krets har en tilordning som gir utgang 1. NP-kompletthetsbeviset tar utgangspunkt i en vilkårlig NP-verifikator.", },
-    { n: "VERIFY-SHORT-PATH", l: "13", d: "Sjekker et sertifikat: er p en sti fra u til v med høyst k kanter?", pseudo: slideCode("VERIFY-SHORT-PATH(G, u, v, k; p, n)", N13_VERIFY_SHORT), },
-    { n: "VERIFY-LONG-PATH", l: "13", d: "Sjekker et sertifikat: er p en enkel sti fra u til v med minst k kanter? Sjekken for enkel sti er vår utvidelse til lysark 115.", pseudo: slideCode("VERIFY-LONG-PATH(G, u, v, k; p, n)", N13_VERIFY_LONG), },
-    { n: "Søk vha. beslutning (FIND-PATH)", l: "13", d: "Bruker et beslutningsproblem til å finne en sti. Stien bygges én node om gangen, eller korteste lengde finnes ved å prøve k = 0, 1, … (lysark 173–178).", pseudo: multiCode([["HAS-SHORT-PATH(G, u, v, k)", N13_HAS_SHORT], ["FIND-PATH(G, s, t, k)", N13_FIND_PATH_K], ["FIND-SHORTEST-PATH(G, s, t)", N13_FIND_SHORTEST], ["FIND-SHORTEST-WEIGHTED-PATH(G, w, s, t)", N13_FIND_WEIGHTED], ["FIND-PATH rekursivt(G, s, t)", N13_FIND_PATH_REC]]), },
-    { n: "CLIQUE (klikk)", l: "14", d: "Beslutningsproblemet: har grafen en klikk med minst k noder, der alle parene er kanter? Optimeringsproblemet MAX-CLIQUE finner den største klikken.", },
-    { n: "SUBSET-SUM", l: "14", d: "Avgjør om noen delmengde av tallene har en gitt sum.", },
-    { n: "VERTEX-COVER", l: "14", d: "Avgjør om det finnes et nodedekke med k noder.", },
-    { n: "HAM-CYCLE", l: "14", d: "Avgjør om grafen har en sykel som besøker alle nodene.", },
-    { n: "SAT", l: "14", d: "Avgjør om en logisk formel kan gjøres sann.", },
-    { n: "3-CNF-SAT", l: "14", d: "SAT der hvert ledd har nøyaktig tre literaler.", },
-    { n: "TSP", l: "14", d: "Finnes en rundtur som besøker hver node én gang, med total vekt høyst k?", },
-    { n: "Binært ryggsekkproblem", l: "14", d: "Finnes et valg av hele gjenstander med verdi minst k og vekt høyst W?", },
-    { n: "Lengste enkle vei", l: "14", d: "Finnes en enkel sti mellom de oppgitte endepunktene med minst k kanter?", }
+    { n: "Reduksjoner (Karp, Cook og Levin)", l: "2b" },
+    { n: "CIRCUIT-SAT", l: "13" },
+    { n: "VERIFY-SHORT-PATH", l: "13" },
+    { n: "VERIFY-LONG-PATH", l: "13" },
+    { n: "Søk vha. beslutning (FIND-PATH)", l: "13" },
+    { n: "CLIQUE (klikk)", l: "14" },
+    { n: "SUBSET-SUM", l: "14" },
+    { n: "VERTEX-COVER", l: "14" },
+    { n: "HAM-CYCLE", l: "14" },
+    { n: "SAT", l: "14" },
+    { n: "3-CNF-SAT", l: "14" },
+    { n: "TSP", l: "14" },
+    { n: "Binært ryggsekkproblem", l: "14" },
+    { n: "Lengste enkle vei", l: "14" }
   ] }
 ];
 
@@ -304,7 +212,7 @@ export function examMatches(c, kws) {
 }
 // Original pseudokode med linjenummer. Brukes bare når oppføringen ikke har simulering.
 export function AlgPseudo({ it }) {
-  const p = pseudoOf(it);
+  const p = ALGORITHMS[it.n].code;
   if (!p || !p.length) return null;
   let n = 0;
   return (
@@ -315,7 +223,7 @@ export function AlgPseudo({ it }) {
         return (
           <div key={k} className="alg-pseudo-linje">
             <span className="alg-pseudo-nr">{l.ln || n}</span>
-            <span>{it.pal ? colorWin(l.t, it.pal) : colorPseudo(l.t)}</span>
+            <span>{colorPseudo(l.t)}</span>
           </div>
         );
       })}
@@ -401,9 +309,11 @@ function AlgorithmPicker({ entry }) {
   );
 }
 
+const withLabel = ({ label, text }) => (label ? `${label}: ${text}` : text);
+
 // Kjøretid på forsiden: de samme radene som på detaljsiden, uten forklaringen.
-function KortKjoretid({ n }) {
-  const rader = kjoretidRader(n);
+function KortKjoretid({ it }) {
+  const rader = kjoretidRader(ALGORITHMS[it.n].facts.runtimes);
   return (
     <div className="algkort-tid">
       {rader.map((r, k) => (
@@ -420,7 +330,7 @@ function AlgKort({ it }) {
     <Link className="algkort" to={to(it.slug)} state={state} aria-label={it.n + ", forelesning " + it.l + ", " + NIVA_TEKST[m.lvl]}>
       <div className="algkort-fig"><Forhandsvisning name={it.n} /></div>
       <div className="algkort-navn">{it.n}</div>
-      <KortKjoretid n={it.n} />
+      <KortKjoretid it={it} />
       <div className="algkort-bunn">
         <span>Forelesning {it.l} · {typeOf(it)}</span>
         <LvlBadge lvl={m.lvl} />
@@ -543,13 +453,9 @@ export function AlgPage({ slug }) {
   const previous = ALG_NAV_ORDER[index - 1]?.it;
   const next = ALG_NAV_ORDER[index + 1]?.it;
   const meta = metaOf(it);
-  const Sim = simOf(it);
-  const Figur = it.figur;
-  const pseudo = pseudoOf(it);
-  const rader = kjoretidRader(it.n);
-  const forut = (HV[it.n] && HV[it.n].f) || [];
-  const hv = HV[it.n] || {};
-  const variabel = VARIABLER[it.n];
+  const { facts, code: pseudo, Simulation: Sim, Figure: Figur } = ALGORITHMS[it.n];
+  const { summary, problem, idea, requirements = [], runtimes, variables, correctness, properties } = facts;
+  const rader = kjoretidRader(runtimes);
   const cards = (getExamCards() || []).filter(c => (meta.lvl === "stotte" ? !isOrdinaryExamCard(c) : isOrdinaryExamCard(c)) && examMatches(c, meta.kw));
   return (
     <div className="algside">
@@ -560,7 +466,7 @@ export function AlgPage({ slug }) {
       </nav>
       <p className="muted small" style={{ margin: "8px 0 0" }}>Forelesning {it.l}: {LEC_TITLE[it.l]} · {typeOf(it)} · <LvlBadge lvl={meta.lvl} /></p>
       <h1>{it.n}</h1>
-      <p className="alg-kort">{rt(it.d)}</p>
+      <p className="alg-kort">{rt(summary)}</p>
       <h2>{Sim ? "Simulering" : pseudo ? (harForhandsvisning(it.n) ? "Figur og pseudokode" : "Pseudokode") : "Figur"}</h2>
       <div className="algside-sim">
         {Sim ? <Sim /> : (
@@ -585,17 +491,17 @@ export function AlgPage({ slug }) {
             </tbody>
           </table>
         ) : <p className="muted">Ingen kjøretid: dette er ikke en algoritme.</p>}
-        {variabel && <p className="small"><b>Variabler:</b> {rt(variabel)}</p>}
+        {variables && <p className="small"><b>Variabler:</b> {rt(variables)}</p>}
       </div>
-      {(hv.h || hv.p || forut.length > 0 || hv.k || rader.length > 0 || hv.s) && <h2>Faglige forklaringer</h2>}
-      {hv.h && <AlgSeksjon tittel="Hvordan fungerer den?" apen><p>{rt(hv.h)}</p></AlgSeksjon>}
-      {(hv.p || forut.length > 0) && (
+      {(idea || problem || requirements.length > 0 || correctness || rader.length > 0 || properties) && <h2>Faglige forklaringer</h2>}
+      {idea && <AlgSeksjon tittel="Hvordan fungerer den?" apen><p>{rt(idea)}</p></AlgSeksjon>}
+      {(problem || requirements.length > 0) && (
         <AlgSeksjon tittel="Problem og forutsetninger">
-          {hv.p && <p><b>Problem:</b> {rt(hv.p)}</p>}
-          {forut.length > 0 && <p><b>Forutsetninger:</b> {forut.map((f, k) => <span key={k}>{k ? " · " : ""}{rt(f)}</span>)}</p>}
+          {problem && <p><b>Problem:</b> {rt(problem)}</p>}
+          {requirements.length > 0 && <p><b>Forutsetninger:</b> {requirements.map((f, k) => <span key={k}>{k ? " · " : ""}{rt(f)}</span>)}</p>}
         </AlgSeksjon>
       )}
-      {hv.k && <AlgSeksjon tittel="Hvorfor er den riktig?"><p>{rt(hv.k)}</p></AlgSeksjon>}
+      {correctness && <AlgSeksjon tittel="Hvorfor er den riktig?"><p>{rt([correctness.claim, ...(correctness.steps ?? []).map(withLabel)].join(" "))}</p></AlgSeksjon>}
       {rader.length > 0 && (
         <AlgSeksjon tittel="Hvorfor har den kjøretiden?">
           <ul className="plain small">
@@ -603,9 +509,9 @@ export function AlgPage({ slug }) {
           </ul>
         </AlgSeksjon>
       )}
-      {hv.s && (
+      {properties && (
         <AlgSeksjon tittel="Styrker og svakheter">
-          <ul className="plain small">{hv.s.map((s, k) => <li key={k}>{rt(s)}</li>)}</ul>
+          <ul className="plain small">{properties.map((property, k) => <li key={k}>{rt(withLabel(property))}</li>)}</ul>
         </AlgSeksjon>
       )}
       <p className="small"><b>Tilhørende forelesning:</b> <a href={FL_BASE + "/f" + it.l}>Forelesning {it.l}: {LEC_TITLE[it.l]}</a></p>

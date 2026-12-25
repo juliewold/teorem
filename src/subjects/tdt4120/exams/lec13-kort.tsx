@@ -1,18 +1,16 @@
-// @ts-nocheck: nye kort for forelesning 13 (NP-kompletthet). Typesettes senere.
 // Oppgavetekst og løsning er kontrollert mot tidligere eksamener og løsningsforslag (losn) og øving 13.
 // Svaralternativer for eksamenskort som ikke er flervalg på eksamen, er laget for kortet (ownOptions).
-import { SRC_24A, SRC_26A } from "./lec1-eksamenskort";
-import { N13OvingGrafFig, N13K33Fig } from "../lectures/forelesning-13/lec13-figurer";
+import { SRC_24A } from "./lec1-eksamenskort";
+import { N13OvingGrafFig } from "../lectures/forelesning-13/lec13-figurer";
 import { SRC_17A13, SRC_18A13, SRC_19A13, SRC_21A13, SRC_22A13, SRC_23A13, SRC_O13 } from "./eksamenKilder";
 
 
 // ---------- Eksamenskort som er nye i forelesning 13 ----------
 export const EXAM_CARDS_LEC13_NEW = [
   {
-    id: "e22a-8", lecture: 13, theme: 2, year: 2022, term: "august 2022", oppg: 8,
+    id: "e22a-8", origin: { kind: "original" }, lecture: 13, theme: 2, year: 2022, term: "august 2022", oppg: 8,
     title: "Hva er et sertifikat?", source: SRC_22A13,
     text: ["Hva er sertifikater, og hvilken rolle spiller de i definisjonene til NP og co-NP?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen. Løsningsforslaget godtar en kort forklaring, så lenge hovedpoenget kommer frem.",
     ownOptions: true,
     options: [
       { t: "Et sertifikat er et bevis som en verifikasjonsalgoritme kan sjekke raskt sammen med instansen. Ja-svar i NP har sertifikat, og nei-svar i co-NP har sertifikat." },
@@ -22,13 +20,12 @@ export const EXAM_CARDS_LEC13_NEW = [
     ]
   },
   {
-    id: "e21a-9", lecture: 13, theme: 1, year: 2021, term: "august 2021", oppg: 9,
+    id: "e21a-9", origin: { kind: "original" }, lecture: 13, theme: 1, year: 2021, term: "august 2021", oppg: 9,
     title: "Lurviks reduksjon: hvilken vei?", source: SRC_21A13,
     text: [
       "Din venn Lurvik synes reduksjoner er litt forvirrende. Slik han forstår det, kan man redusere fra et problem B til et annet problem A, slik at man bare trenger løse A og så er man ferdig. Dersom man alt har en løsning på A, så er man altså i mål. Han mener det da virker som om A er enklere enn B, siden det ellers ikke er noe poeng i å redusere til A. Det vil si, det er ikke noe poeng i å redusere til noe som er vanskeligere enn det man startet med. Og siden A ikke er vanskeligere enn B, må det være slik at om A er vanskelig, så er B også vanskelig.",
       "Lurvik er ikke helt sikker på om resonnementet hans stemmer, og kunne gjerne tenke seg en presisering enten av hvorfor det er riktig eller hvorfor det er galt. Diskuter Lurviks forståelse av situasjonen. Forklar kort."
     ],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Lurvik har feil retning. Reduksjonen B til A gir: hvis B er vanskelig, må A være vanskelig. Det motsatte følger ikke." },
@@ -38,14 +35,15 @@ export const EXAM_CARDS_LEC13_NEW = [
     ]
   },
   {
-    id: "e24a-ab", lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 18,
+    id: "e24a-ab", origin: { kind: "original" }, lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 18,
     title: "Lurviks reduksjoner A til B og B til A", source: SRC_24A,
     text: [
       "Din venn Lurvik studerer to beslutningsproblemer, A og B, der han har en eksponentiell algoritme for A og en polynomisk algoritme for B. Han har vist at A ikke kan løses raskere enn eksponentielt.",
       "Lurvik har også funnet reduksjoner fra A til B og fra B til A. Hva kan du si om kjøretiden til hver av disse reduksjonene? Forklar kort.",
-      "Om vi ser på A og B som formelle språk, har Lurvik altså funnet to reduksjonsfunksjoner f og g, der x ∈ A hvis og bare hvis f(x) ∈ B, og x ∈ B hvis og bare hvis g(x) ∈ A. I denne oppgaven kan reduksjonsfunksjonene ta mer enn polynomisk tid."
+      "Om vi ser på A og B som formelle språk, har Lurvik altså funnet to reduksjonsfunksjoner f og g, der x ∈ A hvis og bare hvis f(x) ∈ B, og x ∈ B hvis og bare hvis g(x) ∈ A.",
+      "Spørsmålet er hva du kan si om kjøretiden som kreves for å beregne reduksjonsfunksjonene f og g.",
+      "I pensum antas en reduksjon generelt å ha polynomisk kjøretid, men her kan du se bort fra det."
     ],
-    note: "Oppgavenummer 18 er bekreftet i oppgavesettet 2024 aug. Svaralternativene er laget for kortet.",
     ownOptions: true,
     options: [
       { t: "f må ta minst eksponentiell tid. En raskere f ville gitt en raskere løser for A. For g kan vi ikke si noe, fordi det finnes polynomiske reduksjoner fra B til A." },
@@ -55,10 +53,9 @@ export const EXAM_CARDS_LEC13_NEW = [
     ]
   },
   {
-    id: "e23a-6", lecture: 13, theme: 3, year: 2023, term: "august 2023", oppg: 6,
+    id: "e23a-6", origin: { kind: "original" }, lecture: 13, theme: 3, year: 2023, term: "august 2023", oppg: 6,
     title: "Konsekvensen av en polynomisk NPC-løser", source: SRC_23A13,
     text: ["Hva er konsekvensen av å finne en polynomisk algoritme for et problem i NPC?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "P = NP, fordi alle problemer i NP da kan reduseres til problemet og løses i polynomisk tid." },
@@ -68,10 +65,9 @@ export const EXAM_CARDS_LEC13_NEW = [
     ]
   },
   {
-    id: "e19a-gl", lecture: 13, theme: 2, year: 2019, term: "august 2019", oppg: 14,
+    id: "e19a-gl", origin: { kind: "original" }, lecture: 13, theme: 2, year: 2019, term: "august 2019", oppg: 14,
     title: "Verifikasjon av komplementet til HAM-CYCLE", source: SRC_19A13,
     text: ["Din venn Gløgsund mener hun har funnet en verifikasjonsalgoritme med polynomisk kjøretid for komplementet til HAM-CYCLE. Om hun har rett, hvilke konsekvenser har det for forholdet mellom klassene P, NP og co-NP? Forklar."],
-    note: "Oppgavenummer 14 er bekreftet i oppgavesettet 2019 aug. Svaralternativene er laget for kortet.",
     ownOptions: true,
     options: [
       { t: "NP = co-NP. HAM-CYCLE er da i co-NP, og det gir NP ⊆ co-NP og co-NP ⊆ NP." },
@@ -81,10 +77,9 @@ export const EXAM_CARDS_LEC13_NEW = [
     ]
   },
   {
-    id: "e18a-5", lecture: 13, theme: 3, year: 2018, term: "august 2018", oppg: 5,
+    id: "e18a-5", origin: { kind: "original" }, lecture: 13, theme: 3, year: 2018, term: "august 2018", oppg: 5,
     title: "NP-komplett ved én reduksjon", source: SRC_18A13,
     text: ["Betrakt følgende utsagn (der reduksjonene antas å ta polynomisk tid):", "(i) Et problem B i NP er NP-komplett dersom alle problemer i NP kan reduseres til B.", "(ii) For A, B ∈ NP, der A er NP-komplett: Dersom vi kan redusere fra A til B så er B NP-komplett.", "Forklar kort hvorfor (ii) følger av (i)."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Reduksjon er transitiv. Alle problemer i NP reduserer til A, og A reduserer til B. Summen av to polynomiske kjøretider er polynomisk, så alle reduserer til B." },
@@ -94,10 +89,9 @@ export const EXAM_CARDS_LEC13_NEW = [
     ]
   },
   {
-    id: "e17a-10", lecture: 13, theme: 2, year: 2017, term: "9. august 2017", oppg: 10,
+    id: "e17a-10", origin: { kind: "original" }, lecture: 13, theme: 2, year: 2017, term: "9. august 2017", oppg: 10,
     title: "Stemmer det at P ⊆ co-NP?", source: SRC_17A13,
     text: ["Stemmer det at P ⊆ co-NP? Forklar svært kort."],
-    note: "Oppgavenummer 10 er bekreftet i oppgavesettet 2017 aug. Oppgave 9 er flytspørsmålet i forelesning 12 (e17a-9). Svaralternativene er laget for kortet.",
     ownOptions: true,
     options: [
       { t: "Ja. Hvis et språk kan avgjøres i polynomisk tid, kan også komplementet avgjøres i polynomisk tid, og dermed verifiseres med et tomt sertifikat." },
@@ -109,10 +103,10 @@ export const EXAM_CARDS_LEC13_NEW = [
 ];
 
 // ---------- Øving 13 (INGInious). Flervalgsspørsmål som er kortet. Løsning fra løsningsforslaget. ----------
-const OVING_TEMA = { 2: 3, 3: 3, 4: 3, 5: 1, 6: 4, 7: 1, 9: 1, 12: 3, 14: 2, 15: 1, 16: 4, 17: 4, 18: 2, 19: 2, 20: 3, 21: 3 };
+const OVING_TEMA: Record<number, number> = { 2: 3, 3: 3, 4: 3, 5: 1, 6: 4, 7: 1, 9: 1, 12: 3, 14: 2, 15: 1, 16: 4, 17: 4, 18: 2, 19: 2, 20: 3, 21: 3 };
 const OV13_MULTI = [2, 3, 4, 5, 6, 14, 15, 16, 17, 18, 19, 20, 21];
-const ov = (oppg, title, text, options, extra = {}) => ({
-  id: "ov13-" + oppg, lecture: 13, theme: OVING_TEMA[oppg], practice: true, multi: OV13_MULTI.includes(oppg), ovNo: "13", oppg, year: 2026, term: "øving 13", support: false,
+const ov = (oppg: number, title: string, text: string[], options: { t: string }[], extra: object = {}) => ({
+  id: "ov13-" + oppg, origin: { kind: "exercise" }, lecture: 13, theme: OVING_TEMA[oppg], practice: true, multi: OV13_MULTI.includes(oppg), ovNo: "13", oppg, year: 2026, term: "øving 13", support: false,
   title, source: SRC_O13, text, note: "Oppgaven er øving, og den rettes ikke automatisk. Svaralternativene er fra øvingen. Fasit er fra løsningsforslaget.",
   options, ...extra
 });
@@ -170,7 +164,7 @@ export const OVING_KORT_FOR_F13 = [
     { t: "Dynamisk programmering kan ikke beskjære søketreet i verste tilfelle, og kjøretiden blir da lik den naive løsningen, som er O(2^n)." }
   ]),
   {
-    id: "ov13-12", lecture: 13, theme: 3, practice: true, multi: false, ovNo: "13", oppg: 12, year: 2026, term: "øving 13", support: false,
+    id: "ov13-12", origin: { kind: "exercise" }, lecture: 13, theme: 3, practice: true, multi: false, ovNo: "13", oppg: 12, year: 2026, term: "øving 13", support: false,
     title: "Stavkapping med etterspørsel er NP-hardt", source: SRC_O13,
     text: [
       "STAVKAPPING MED ETTERSPØRSEL. Input: en stavlengde n, og tre sekvenser med positive heltall: lengder ℓ1…ℓk, priser p1…pk og etterspørsler e1…ek. Alle lengdene er unike. Output: en sekvens s1…sm med positive heltall der Σ sj = n, som maksimerer Σi pi · min{ei, ni}, der ni er antall tall i sekvensen som er lik ℓi.",

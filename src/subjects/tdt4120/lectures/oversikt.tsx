@@ -9,15 +9,14 @@ import {
   LectureGoalList, LectureOverviewFigure, LectureOverviewHeader, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections,
 } from "../../../components/lecture/LectureOverview/LectureOverview";
 import { BruteFigur } from "./forelesning-01/lec1-intro";
-import { DirectFig } from "./forelesning-02a/lec2a-sim";
-import { StabilFig } from "./forelesning-04/lec4";
-import { DelinstansFig } from "./forelesning-06/lec6-figurer";
-import { CoinFig } from "./forelesning-07/lec7-figurer";
-import { SpenntreFig } from "./forelesning-09/lec9-sim";
-import { RaskesteVeiFig } from "./forelesning-10/lec10-figurer";
-import { GrafMatrisFig } from "./forelesning-11/lec11-figurer";
-import { N13KlasseFig } from "./forelesning-13/lec13-figurer";
-import { N14ChainFig } from "./forelesning-14/lec14";
+import { DirectAddressTable } from "../bibliotek/algoritmer/direct-address/Figur";
+import { StableSortFigure } from "../bibliotek/sortering/StabilFigur";
+import { SubproblemGraph } from "../bibliotek/dynamisk-programmering/Begrepsfigurer";
+import { GreedyCoins } from "../bibliotek/gradighet/Begrepsfigurer";
+import { SpanningTreeExamples } from "../bibliotek/spenntraer/Begrepsfigurer";
+import { FastestWayFigure } from "../bibliotek/korteste-vei/Begrepsfigurer";
+import { WeightMatrixFigure } from "../bibliotek/korteste-vei-alle-par/Begrepsfigurer";
+import { ClassMap, ReductionMap } from "../bibliotek/np-kompletthet/Begrepsfigurer";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
@@ -121,15 +120,15 @@ export const OV_COLORS = ["c-blue", "c-purple", "c-teal", "c-orange", "c-pink", 
 // Figurene gjenbrukes fra temaene (ingen nye figurer).
 const OVERVIEW_FIGURE = {
   "1": BruteFigur,
-  "2a": DirectFig,
-  "4": StabilFig,
-  "6": DelinstansFig,
-  "7": CoinFig,
-  "9": SpenntreFig,
-  "10": RaskesteVeiFig,
-  "11": GrafMatrisFig,
-  "13": N13KlasseFig,
-  "14": N14ChainFig,
+  "2a": DirectAddressTable,
+  "4": StableSortFigure,
+  "6": SubproblemGraph,
+  "7": GreedyCoins,
+  "9": SpanningTreeExamples,
+  "10": FastestWayFigure,
+  "11": WeightMatrixFigure,
+  "13": ClassMap,
+  "14": ReductionMap,
 };
 
 // Standard for oversiktssiden (felles for fagene, se components/lecture/LectureOverview): overskrift, kort introduksjon,
@@ -218,4 +217,3 @@ export function OverviewPage({ lecKey, base, error }) {
     </div>
   );
 }
-

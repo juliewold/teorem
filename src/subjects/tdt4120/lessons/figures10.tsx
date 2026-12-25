@@ -3,6 +3,10 @@
 import { Svg } from "../../../components/lesson/figureKit";
 import { bellmanFordEdges, bellmanFordNodes, dagEdges, dagOrder, dagPositions as dagPos } from "../../../data/exampleGraphs";
 import { shortestPathEdges, shortestPathNodes, shortestPathPositions } from "../../../data/exampleGraphs";
+import { runBellmanFord, type BellmanFordStep } from "../bibliotek/algoritmer/bellman-ford/kjoring";
+import { runDagShortestPaths } from "../bibliotek/algoritmer/dag-shortest-paths/kjoring";
+import { NEGATIVE_EDGE_EXAMPLE } from "../bibliotek/algoritmer/dijkstra/eksempler";
+import { runDijkstra } from "../bibliotek/algoritmer/dijkstra/kjoring";
 
 type Point = { x: number; y: number };
 type Edge = [string, string, number];
@@ -44,42 +48,16 @@ function Lines({ x, y, lines, step = 19 }: { x: number; y: number; lines: [strin
 /** Initial estimates: 0 for the source, infinity for every other node. */
 const initial = (nodes: string[], s: string): Record<string, number> => Object.fromEntries(nodes.map(v => [v, v === s ? 0 : INF]));
 
-/** Dijkstra with a plain array as the queue. Each step records the extracted node and all estimates after its relaxations. */
-function dijkstra(nodes: string[], edges: Edge[], s: string) {
-  const d = initial(nodes, s);
-  const done = new Set<string>();
-  const steps: { u: string; d: Record<string, number> }[] = [];
-  while (done.size < nodes.length) {
-    const open = nodes.filter(v => !done.has(v) && d[v] < INF);
-    if (open.length === 0) break;
-    const u = open.reduce((a, b) => (d[b] < d[a] ? b : a));
-    done.add(u);
-    for (const [a, b, w] of edges) if (a === u && d[u] + w < d[b]) d[b] = d[u] + w;
-    steps.push({ u, d: { ...d } });
-  }
-  return { steps, d };
+/** One row per extracted node: the estimates after the edges out of it are relaxed. */
+function dijkstraRounds(V: readonly string[], E: readonly Edge[], source: string) {
+  const steps = runDijkstra({ V, E }, source);
+  return steps.filter((step, index) => step.u !== null && steps[index + 1].u !== step.u).map(({ u, d }) => ({ u: u!, d }));
 }
 
-/** Bellman-Ford's passes: every edge is relaxed in list order, once per pass. */
-function bellmanFordPasses(nodes: string[], edges: Edge[], s: string, passes: number) {
-  const d = initial(nodes, s);
-  const snapshots: { label: string; d: Record<string, number> }[] = [{ label: "Start", d: { ...d } }];
-  for (let i = 1; i <= passes; i++) {
-    for (const [u, v, w] of edges) if (d[u] + w < d[v]) d[v] = d[u] + w;
-    snapshots.push({ label: `Pass ${i}`, d: { ...d } });
-  }
-  return snapshots;
-}
-
-/** DAG-Shortest-Paths: one pass over the vertices in topological order, relaxing the outgoing edges of each vertex. */
-function dagShortestPaths(order: string[], edges: Edge[], s: string) {
-  const d = initial(order, s);
-  const parent: Record<string, string> = {};
-  for (const u of order) for (const [a, b, w] of edges) if (a === u && d[u] + w < d[b]) {
-    d[b] = d[u] + w;
-    parent[b] = u;
-  }
-  return { d, parent };
+/** Bellman-Ford's estimates at the start and after every pass. */
+function bellmanFordPasses(steps: readonly BellmanFordStep[]) {
+  return steps.filter(({ action, round }, index) => action === "initialize" || (round !== null && steps[index + 1].round !== round))
+    .map(({ round, d }) => ({ label: round ? `Pass ${round}` : "Start", d }));
 }
 
 // Own example of a DAG with a negative edge. The topological order is a, b, c, d, e.
@@ -103,8 +81,8 @@ export function RelaxFigure() {
 }
 
 export function DagFigure() {
-  const { d, parent } = dagShortestPaths(dagOrder, dagEdges, "a");
-  const onTree = (a: string, b: string) => parent[b] === a;
+  const { d, pi } = runDagShortestPaths({ V: dagOrder, E: dagEdges }, "a").at(-1)!;
+  const onTree = (a: string, b: string) => pi[b] === a;
   return <Svg label="DAG-Shortest-Paths på en DAG med en negativ kant: a, b, c, d, e følger topologisk orden, og den korteste veien til hver node er fremhevet" width={700} height={262}>
     {dagEdges.map(([a, b, w]) => <Arrow key={`${a}${b}`} from={dagPos[a]} to={dagPos[b]}
       className={onTree(a, b) ? "lf-line lf-stroke-accent" : "lf-line lf-dashed lf-muted-stroke"} label={sign(w)}
@@ -136,7 +114,7 @@ export function BellmanFordPassFigure() {
   const nodes = bellmanFordNodes;
   const edges = bellmanFordEdges;
 
-  const snapshots = bellmanFordPasses(nodes, edges, "s", 3);
+  const snapshots = bellmanFordPasses(runBellmanFord({ V: nodes, E: edges }, "s"));
   const cell = 100, left = 150, top = 52, row = 32;
   return <Svg label="Bellman-Ford på fire noder: estimatene for a, b og c når riktige verdier etter to gjennomganger" width={700} height={262}>
     <text x="8" y="18" className="lf-text lf-small lf-strong">Kantrekkefølge i hver pass: (s, a), (a, c), (s, b), (b, a), (b, c)</text>
@@ -162,9 +140,9 @@ export function NegativeCycleFigure() {
   const nodes = ["s", "a", "b"];
   // The cycle a → b → a has weight 1 − 3 = −2.
   const edges: Edge[] = [["s", "a", 2], ["a", "b", 1], ["b", "a", -3]];
-  const snapshots = bellmanFordPasses(nodes, edges, "s", nodes.length - 1);
-  const last = snapshots[snapshots.length - 1].d;
-  const violated = edges.find(([u, v, w]) => last[v] > last[u] + w);
+  const steps = runBellmanFord({ V: nodes, E: edges }, "s");
+  const snapshots = bellmanFordPasses(steps);
+  const violated = steps.at(-1)!.relaxed;
   const cell = 100, left = 150, top = 52, row = 32;
   return <Svg label="Bellman-Ford med negativ sykel: etter |V| − 1 passer er estimatene fortsatt for lave, og kontrollen finner en kant som kan slakkes" width={700} height={262}>
     <text x="8" y="18" className="lf-text lf-small lf-strong">Sykel: a → b → a, vekt 1 − 3 = −2</text>
@@ -180,7 +158,7 @@ export function NegativeCycleFigure() {
       })}
     </g>)}
     <text x="8" y={top + snapshots.length * row + 20} className="lf-text lf-small lf-strong">Kontroll</text>
-    <text x={left + cell / 2} y={top + snapshots.length * row + 20} textAnchor="middle" className="lf-text lf-small lf-strong">{violated ? `(${violated[0]}, ${violated[1]}) slakkes` : "ingen"}</text>
+    <text x={left + cell / 2} y={top + snapshots.length * row + 20} textAnchor="middle" className="lf-text lf-small lf-strong">{violated ? `(${violated.u}, ${violated.v}) slakkes` : "ingen"}</text>
     <Lines x={8} y={236} lines={[
       ["Etter pass 2: a = −2, b = 1. Kanten (a, b) kan slakkes: 1 > −2 + 1 = −1.", false],
       ["Bellman-Ford returnerer false: hver runde rundt sykelen senker estimatet med 2.", false],
@@ -192,7 +170,7 @@ export function DijkstraTraceFigure() {
   const nodes = shortestPathNodes;
   const edges = shortestPathEdges;
   const at = shortestPathPositions;
-  const { steps } = dijkstra(nodes, edges, "s");
+  const steps = dijkstraRounds(nodes, edges, "s");
   const start = initial(nodes, "s");
   const rows = [{ label: "Start", u: "", d: start }, ...steps.map((step, k) => ({ label: `${k + 1}.`, u: step.u, d: step.d }))];
   const col = (k: number) => 420 + k * 52;
@@ -219,10 +197,10 @@ export function DijkstraTraceFigure() {
 
 export function DijkstraNegativeFigure() {
   // Samme moteksempel som i simuleringen og teksten i forelesning 10: s → a (3), s → b (2), a → b (−2), b → c (1).
-  const nodes = ["s", "a", "b", "c"];
-  const edges: Edge[] = [["s", "a", 3], ["s", "b", 2], ["a", "b", -2], ["b", "c", 1]];
+  const { graph: { V: nodes, E: edges }, source } = NEGATIVE_EDGE_EXAMPLE;
   const at: Record<string, Point> = { s: { x: 50, y: 130 }, a: { x: 190, y: 60 }, b: { x: 190, y: 200 }, c: { x: 330, y: 130 } };
-  const { steps, d } = dijkstra(nodes, edges, "s");
+  const steps = dijkstraRounds(nodes, edges, source);
+  const { d } = steps[steps.length - 1];
   const order = steps.map(step => step.u).join(", ");
   return <Svg label="Dijkstra med en negativ kant: c får 3, men riktig verdi er 2" width={700} height={262}>
     {edges.map(([a, b, w]) => <Arrow key={`${a}${b}`} from={at[a]} to={at[b]}

@@ -10,10 +10,9 @@ import { SRC_22D, SRC_23D, SRC_25D } from "./eksamenKilder";
 
 export const EXAM_CARDS_PART_9 = [
   {
-    id: "e22d-12", lecture: 12, theme: 3, year: 2022, term: "19. desember 2022", oppg: 12,
+    id: "e22d-12", origin: { kind: "original" }, lecture: 12, theme: 3, year: 2022, term: "19. desember 2022", oppg: 12,
     title: "Heltallsteoremet", source: SRC_22D,
     text: ["Hva sier heltallsteoremet (the integrality theorem)? Forklar kort med egne ord."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Med heltallskapasiteter finnes en maks-flyt der alle flytverdiene er heltall." },
@@ -23,10 +22,11 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e22d-13", lecture: 12, theme: 2, year: 2022, term: "19. desember 2022", oppg: 13,
+    id: "e22d-13", origin: { kind: "original" }, lecture: 12, theme: 2, year: 2022, term: "19. desember 2022", oppg: 13,
     title: "Restkapasitet", source: SRC_22D,
-    text: ["Hva er restkapasitet (residual capacity), og hvordan regner man den ut? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Hva er restkapasitet (residual capacity) og hvordan regner man det ut? Forklar kort."
+    ],
     ownOptions: true,
     options: [
       { t: "cf(u, v) = c(u, v) − f(u, v), og cf(v, u) = f(u, v)." },
@@ -36,23 +36,28 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e25d-8", lecture: 12, theme: 2, year: 2025, term: "15. desember 2025", oppg: 8,
+    id: "e25d-8", origin: { kind: "original" }, lecture: 12, theme: 2, year: 2025, term: "15. desember 2025", oppg: 8,
     title: "Restkapasitet: hva mangler i definisjonen?", source: SRC_25D,
-    text: ["Dette er definisjonen av restkapasiteten cf(u, v) i et flytnett med flyt f: cf(u, v) = c(u, v) − f(u, v) hvis (u, v) ∈ E, f(v, u) hvis (v, u) ∈ E, og 0 ellers.", "Hva er det som mangler? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Dette er definisjonen av restkapasiteten (residual capacity) $c_f(u, v)$ i et flytnett (flow network) med flyt $f$:",
+      "$c_f(u, v) = \\begin{cases} \\boxed{\\;?\\;} & \\text{if } (u, v) \\in E, \\\\ \\boxed{\\;?\\;} & \\text{if } (v, u) \\in E, \\\\ 0 & \\text{otherwise.} \\end{cases}$",
+      "Hva er det som mangler? Forklar kort."
+    ],
     ownOptions: true,
     options: [
-      { t: "En forklaring av de to tilfellene: vi kan øke flyten på (u, v) opp til c(u, v), eller oppheve flyten f(v, u) ved å sende den tilbake." },
-      { t: "Grunntilfellet, der cf(u, v) = ∞ når det ikke finnes noen kant." },
-      { t: "At restkapasiteten alltid må være større enn null." },
-      { t: "En tredje case der cf(u, v) = c(u, v)." }
+      { t: "$c(u, v) - f(u, v)$ i det første tilfellet og $f(v, u)$ i det andre." },
+      { t: "$c(u, v)$ i det første tilfellet og $c(v, u)$ i det andre." },
+      { t: "$c(u, v) - f(u, v)$ i det første tilfellet og $c(v, u) - f(v, u)$ i det andre." },
+      { t: "$f(u, v)$ i det første tilfellet og $c(v, u) - f(v, u)$ i det andre." }
     ]
   },
   {
-    id: "e22d-17", lecture: 12, theme: 4, year: 2022, term: "19. desember 2022", oppg: 17,
+    id: "e22d-17", origin: { kind: "original" }, lecture: 12, theme: 4, year: 2022, term: "19. desember 2022", oppg: 17,
     title: "Ford-Fulkerson med Dijkstra eller Transitive-Closure", source: SRC_22D,
-    text: ["Din venn Gløgsund har laget to versjoner av Ford-Fulkerson-metoden, der hun bruker henholdsvis Dijkstra og Transitive-Closure til å finne forøkende stier. Hvilke av disse to metodene vil garantert finne maks-flyt i polynomisk tid? Forklar kort. Anta at w(u, v) = 1 for alle kanter i restnettet, og at hun vedlikeholder en Π-tabell for å finne de faktiske stiene."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Din venn Gløgsund har laget to versjoner av Ford-Fulkerson-metoden der hun bruker henholdsvis Dijkstra og Transitive-Closure til å finne forøkende stier. Hvilke av disse to metodene vil garantert finne maks-flyt i polynomisk tid? Forklar kort.",
+      "Anta at w(u, v) = 1 for alle kanter (u, v) i restnettet, og at Gløgsund vedlikeholder en Π-tabell med forgjengere i Transitive-Closure for å finne de faktiske stiene."
+    ],
     ownOptions: true,
     options: [
       { t: "Dijkstra. Den finner korteste forøkende sti, så antall iterasjoner blir polynomisk, som i Edmonds-Karp." },
@@ -62,10 +67,12 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e22d-20", lecture: 12, theme: 5, year: 2022, term: "19. desember 2022", oppg: 20,
+    id: "e22d-20", origin: { kind: "original" }, lecture: 12, theme: 5, year: 2022, term: "19. desember 2022", oppg: 20,
     title: "Kongens mur med minimalt snitt", source: SRC_22D,
-    text: ["Et kongerike består av flere regioner. Kongen vil bygge en mur som går rundt én eller flere av regionene, inkludert den som inneholder det kongelige slottet. Byggekostnadene varierer med terrenget, og kongen vil ha den billigste løsningen. Hvordan vil du gå frem? Du kan anta at muren følger regiongrenser."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Et kongerike består av flere regioner. Kongen ønsker å bygge en mur som går rundt én eller flere av regionene, inkludert den som inneholder det kongelige slott. Byggekostnadene varierer med terrenget, og kongen har bedt deg om å finne den billigste løsningen. Hvordan vil du gå frem?",
+      "Du kan anta at muren følger regiongrenser."
+    ],
     ownOptions: true,
     options: [
       { t: "Lag en graf der hver region og utlandet er en node, og hver grense er en kant med kapasitet lik byggekostnaden. Finn minimalt snitt mellom slottet og utlandet med Edmonds-Karp." },
@@ -75,10 +82,16 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e26a-11", lecture: 12, theme: 3, year: 2026, term: "3. august 2026", oppg: 11,
+    id: "e26a-11", origin: { kind: "original" }, lecture: 12, theme: 3, year: 2026, term: "3. august 2026", oppg: 11,
     title: "Heltall i flyt og maks-flyt", source: SRC_26A,
-    text: ["Gløgsund, Klokland og Flinckenhagen diskuterer flyt. De er enige om at i et flytnett med heltallskapasiteter vil den største mulige flytverdien være et heltall. Men Gløgsund mener også at flyten i alle kantene da må være heltall. Klokland mener at det stemmer for løsninger funnet med Ford-Fulkerson, men at det kan finnes andre optimale løsninger der noen av kantene ikke har heltallsflyt. Flinckenhagen mener også at det kan finnes optimale løsninger med ikke-heltallige kanter, men at Ford-Fulkerson også kan ende opp med noen av disse. Hvem har rett? Gi en kort, intuitiv forklaring."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Gløgsund, Klokland og Flinckenhagen diskuterer flyt. De er enige om at i et flytnett (flow network) med heltallskapasiteter så vil den største mulige flytverdien være et heltall. Men:",
+      "Gløgsund mener også at flyten i alle kantene da også må være heltall.",
+      "Klokland mener at det stemmer for løsninger funnet med Ford-Fulkerson-metoden, men at det kan finnes andre optimale løsninger der noen av kantene ikke har heltallsflyt.",
+      "Flinckenhagen mener også at det kan finnes optimale løsninger der noen kanter ikke har heltallsflyt, men hun mener også at Ford-Fulkerson-metoden også kan ende opp med noen av disse.",
+      "Hvem av dem har rett? Gi en kort, intuitiv forklaring.",
+      "Forklaringen trenger ikke være et bevis eller fullstendig argument."
+    ],
     ownOptions: true,
     options: [
       { t: "Klokland har rett: Ford-Fulkerson gir heltallige kanter, men det kan finnes andre optimale løsninger der noen kanter ikke er heltallige." },
@@ -88,10 +101,9 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e26a-12", lecture: 13, theme: 3, year: 2026, term: "3. august 2026", oppg: 12,
+    id: "e26a-12", origin: { kind: "original" }, lecture: 13, theme: 3, year: 2026, term: "3. august 2026", oppg: 12,
     title: "NP-hard og NP-komplett", source: SRC_26A,
-    text: ["Hva er forskjellen mellom NP-hardhet og NP-kompletthet? Forklar kort. Du kan anta at det her bare er snakk om beslutningsproblemer."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: ["Hva er forskjellen mellom NP-hardhet og NP-kompletthet? Forklar kort. Du kan anta at det her kun er snakk om beslutningsproblemer."],
     ownOptions: true,
     options: [
       { t: "NP-komplette problemer er også i NP. NP-harde problemer trenger ikke å være det." },
@@ -101,10 +113,9 @@ export const EXAM_CARDS_PART_9 = [
     ]
   },
   {
-    id: "e24a-9", lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 9,
+    id: "e24a-9", origin: { kind: "original" }, lecture: 13, theme: 1, year: 2024, term: "5. august 2024", oppg: 9,
     title: "Binær ryggsekk er ikke polynomisk", source: SRC_24A,
     text: ["Løsningen på det binære ryggsekkproblemet (0-1 knapsack) har kjøretid Θ(nW), der n er antall gjenstander og W er kapasiteten til ryggsekken. Er dette en polynomisk algoritme? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Nei: W kan være eksponentielt stor i forhold til antall bits i input." },
@@ -119,10 +130,11 @@ export const EXAM_CARDS_PART_9 = [
 // Svaralternativene er laget for kortet (ikke hentet fra eksamen), derfor står note på hvert kort.
 export const EXAM_CARDS_PART_10 = [
   {
-    id: "e24a-12", lecture: 12, theme: 1, year: 2024, term: "5. august 2024", oppg: 12,
+    id: "e24a-12", origin: { kind: "original" }, lecture: 12, theme: 1, year: 2024, term: "5. august 2024", oppg: 12,
     title: "Antiparallelle kanter", source: SRC_24A,
-    text: ["I pensumdefinisjonen av flytnett (flow networks) tillates ikke antiparallelle kanter, altså at vi har en kant både fra v1 til v2 og fra v2 til v1. Dersom vi likevel har slike kanter, hvordan kan vi håndtere det?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "I pensumdefinisjonen av flytnett (flow networks) tillates ikke antiparallelle kanter, altså at vi har en kant både fra v1 til v2 og fra v2 til v1. Dersom vi likevel har slike kanter, hvordan kan vi håndtere det?"
+    ],
     ownOptions: true,
     options: [
       { t: "Vi setter inn en ny node v′ på én av kantene: (v1, v′) og (v′, v2) får samme kapasitet som (v1, v2)." },
@@ -132,10 +144,9 @@ export const EXAM_CARDS_PART_10 = [
     ]
   },
   {
-    id: "e23a-14", lecture: 12, theme: 1, year: 2023, term: "10. august 2023", oppg: 14,
+    id: "e23a-14", origin: { kind: "original" }, lecture: 12, theme: 1, year: 2023, term: "10. august 2023", oppg: 14,
     title: "Hvor stor begrensning er antiparallelle kanter?", source: SRC_23A,
     text: ["Flytnett (flow networks) kan defineres på litt forskjellige vis, men i versjonen i pensum tillates ikke antiparallelle kanter (dvs., at man både har en kant fra u til v og en kant fra v til u). Hvor stor begrensning er dette? Forklar kort."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Ingen egentlig begrensning: vi kan splitte én av kantene i hvert par med en ny node, og få et ekvivalent nettverk." },
@@ -145,10 +156,9 @@ export const EXAM_CARDS_PART_10 = [
     ]
   },
   {
-    id: "e23a-17", lecture: 12, theme: 6, year: 2023, term: "10. august 2023", oppg: 17,
+    id: "e23a-17", origin: { kind: "original" }, lecture: 12, theme: 6, year: 2023, term: "10. august 2023", oppg: 17,
     title: "Fordele ansatte på prosjekter som flyt", source: SRC_23A,
     text: ["Et byggefirma har flere store oppdrag og skal fordele sine ansatte på disse. Hvert prosjekt har et sett med roller (tømrer, elektriker, rørlegger, etc.) og et antall som trengs av hver av disse. Hver ansatt er kompetent til å fylle én eller flere slike roller, men kan maksimalt delta i ett prosjekt, og fyller da nøyaktig én rolle. For å holde reiseavstandene nede kan hver ansatt bare bli tilordnet et prosjekt innenfor en gitt avstand fra hjemstedet.", "Hvordan ville du ha funnet en gyldig fordeling?"],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
     ownOptions: true,
     options: [
       { t: "Lag et flytnett: kilde til hver ansatt (kapasitet 1), ansatt til rolle i prosjekt der vedkommende kan delta (kapasitet 1), rolle til prosjekt (kapasitet lik antall som trengs), prosjekt til sluk (ubegrenset). Løs maks-flyt." },
@@ -158,10 +168,14 @@ export const EXAM_CARDS_PART_10 = [
     ]
   },
   {
-    id: "e23d-6", lecture: 12, theme: 4, year: 2023, term: "12. desember 2023", oppg: 6,
+    id: "e23d-6", origin: { kind: "adapted", detail: "Kilden og sluket er oppgitt i teksten, og eksempelet på svarformatet er tatt ut." }, lecture: 12, theme: 4, year: 2023, term: "12. desember 2023", oppg: 6,
     title: "Edmonds-Karp på et nett med gitt flyt", source: SRC_23D, figure: <FigEksamen2023 />,
-    text: ["Hvilke forøkende stier vil Edmonds-Karp finne i flytnettet i figur 2? Utfør Edmonds-Karp uten å starte fra null flyt, altså fra flyten som er gitt i figuren. Oppgi stiene som sekvenser av noder, én sti per linje, i den rekkefølgen de finnes.", "Kilden er 4 og sluket er 6. Flyt/kapasitet står på kantene i figur 2."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Hvilke forøkende stier vil Edmonds-Karp finne i flytnettet i figur 2?",
+      "Det er altså meningen at du skal utføre Edmonds-Karp på flytnettet, men uten initialiseringen (u, v).f = 0. Oppgi stiene som sekvenser av noder. Skriv én sti per linje, i den rekkefølgen de finnes.",
+      "Kilden er 4 og sluket er 6."
+    ],
+    note: "Figuren er gjenskapt med samme noder og tall som i oppgaven.",
     ownOptions: true,
     options: [
       { t: "4, 5, 3, 6 og deretter 4, 7, 8, 9, 6." },
@@ -171,10 +185,12 @@ export const EXAM_CARDS_PART_10 = [
     ]
   },
   {
-    id: "e25d-17", lecture: 12, theme: 4, year: 2025, term: "15. desember 2025", oppg: 17,
+    id: "e25d-17", origin: { kind: "original" }, lecture: 12, theme: 4, year: 2025, term: "15. desember 2025", oppg: 17,
     title: "Én iterasjon av Edmonds-Karp", source: SRC_25D, figure: <FigEksamen2025 />,
-    text: ["Figur 2 viser et flytnett med flyt. Utfør én iterasjon av Edmonds-Karp for å finne en forøkende sti. Oppgi nodene i den resulterende stien, i rekkefølge. Forklar kort.", "Flyt/kapasitet står på kantene i figur 2."],
-    note: "Svaralternativene er laget for kortet, ikke hentet fra eksamen.",
+    text: [
+      "Figur 2 viser et flytnett (flow network) med flyt. Utfør én iterasjon av Edmonds-Karp på flytnettet for å finne en forøkende sti (augmenting path). Oppgi nodene i den resulterende stien, i rekkefølge. Forklar kort."
+    ],
+    note: "Figuren er gjenskapt med samme noder og tall som i oppgaven.",
     ownOptions: true,
     options: [
       { t: "s, 2, 5, t" },

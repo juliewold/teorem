@@ -1,0 +1,38 @@
+.teaching-table { max-width: 100%; margin: 18px 0 22px; }
+.teaching-table-scroll { overflow-x: auto; overflow-y: hidden; }
+.teaching-table table {
+  width: auto;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.teaching-table :is(th, td) {
+  padding: 9px 24px 9px 0;
+  border-bottom: 1px solid var(--app-border);
+  text-align: left;
+  vertical-align: baseline;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.teaching-table :is(th, td):last-child { padding-right: 0; }
+.teaching-table thead th { color: var(--app-muted); font-size: 0.85rem; font-weight: var(--weight-semibold); }
+.teaching-table tbody th { font-weight: var(--weight-semibold); }
+.teaching-table .katex { white-space: nowrap; }
+.teaching-table code { white-space: pre; }
+.teaching-table .is-text { min-width: 15em; }
+.teaching-table .is-active > * { background: var(--app-accent-soft); }
+.teaching-table.is-dense :is(th, td):not(:last-child) { padding-right: 14px; }
+
+/* The right edge fades out until the reader has reached the end. */
+.teaching-table.has-more > .teaching-table-scroll {
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to right, black calc(100% - 44px), transparent);
+}
+.teaching-table.is-pinned :is(tbody th, thead th:first-child) { position: sticky; left: 0; z-index: 1; background: var(--app-background); }
+.teaching-table .teaching-table-hint { margin: 6px 0 0; color: var(--app-muted); font-size: 0.85rem; }
+
+@media (max-width: 600px) {
+  .teaching-table table { font-size: 0.9rem; }
+  .teaching-table :is(th, td):not(:last-child) { padding-right: 16px; }
+}

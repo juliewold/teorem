@@ -1,0 +1,11 @@
+.teaching-definition {
+  max-width: var(--lec-read-w, 46rem);
+  margin: 20px 0;
+  padding: 14px 18px;
+  border: 1px solid var(--app-border);
+  border-radius: 12px;
+}
+.teaching-definition > .teaching-definition-heading { margin: 0; color: var(--app-muted); }
+.teaching-definition dl { margin: 0; }
+.teaching-definition dt { margin-top: 12px; font-weight: var(--weight-semibold); }
+.teaching-definition dd { margin: 2px 0 0; line-height: 1.6; }

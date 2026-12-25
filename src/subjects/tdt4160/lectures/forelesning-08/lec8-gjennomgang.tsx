@@ -180,7 +180,7 @@ function Avhengigheter({ sim, c, navn, farger }: { sim: Resultat; c: number; nav
   return (
     <div className="t4160-f8-avhengigheter" aria-label="Avhengigheter i denne sykelen">
       {brikker.map((b, n) => (
-        <span key={n} className="t4160-chip" style={{ ...brikkeStil(ROLLE_FOR.verdi), borderColor: b.farge, color: b.farge }}>
+        <span key={n} className="t4160-chip t4160-f8-reg" style={{ ...brikkeStil(ROLLE_FOR.verdi), borderColor: b.farge, color: b.farge }}>
           <span className="t4160-f8-chiptekst"><Tekst tekst={b.tekst} farger={farger} /></span>
         </span>
       ))}
