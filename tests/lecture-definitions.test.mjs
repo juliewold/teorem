@@ -32,7 +32,11 @@ test("a lecture's index.ts loads no components", () => {
 test("the subject module registers the lectures from lectureList.ts, and nothing else", () => {
   const subject = readFileSync(join(root, "src/subjects/tdt4109/subject.ts"), "utf8");
   assert.match(subject, /import \{ LECTURES, PAGES \} from "\.\/lectures\/lectureList\.ts"/);
-  assert.match(subject, /lectureCourse\(\{ subjectId: SUBJECT_ID, rootClass: "itgk", lectures: LECTURES, pages: PAGES \}\)/);
+  assert.match(subject, /lectureCourse\(\{/);
+  assert.match(subject, /subjectId: SUBJECT_ID,/);
+  assert.match(subject, /lectures: LECTURES,/);
+  assert.match(subject, /pages: PAGES,/);
+  assert.match(subject, /styles: \(\) => import\("\.\/lectures\/tdt4109\.css"\),/);
 });
 
 test("topic IDs in a lecture are unique", () => {

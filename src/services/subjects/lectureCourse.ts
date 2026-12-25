@@ -35,6 +35,8 @@ export type LectureCourseConfig = {
   pages?: Readonly<Record<string, () => Promise<{ default: CoursePage }>>>;
   /** Extra class on the page root, which the subject's styles use. */
   rootClass?: string;
+  /** The stylesheets of the subject's lecture pages. They are loaded with the lecture pages, before the first one is shown. */
+  styles?: () => Promise<unknown>;
 };
 
 export function isDefined(lecture: CourseLecture): lecture is DefinedLecture {
@@ -80,7 +82,10 @@ export function coursePensum(config: LectureCourseConfig): PensumGroup[] {
 /** The subject module's lecture part, with its pages and pensum loaded on demand. */
 export function lectureCourse(config: LectureCourseConfig): NonNullable<SubjectModule["lectures"]> {
   return {
-    app: () => import("../../components/lecture/LectureCourse/LectureCourseApp.ts").then(module => module.courseLectureApp(config)),
+    app: () => Promise.all([
+      import("../../components/lecture/LectureCourse/LectureCourseApp.ts"),
+      config.styles?.(),
+    ]).then(([module]) => module.courseLectureApp(config)),
     pensum: () => Promise.resolve(coursePensum(config)),
   };
 }
