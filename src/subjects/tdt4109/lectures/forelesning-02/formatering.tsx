@@ -14,7 +14,7 @@ export function TemaFormatering() {
       <KodeMedUtskrift kode={PROGRAM.utenAvrunding} />
       <p>Forskjellen er <code>:.2f</code>. Kolonet betyr «vis verdien slik», og resten er oppskriften:</p>
       <Deler deler={[{ kode: "sum_kr / 3", navn: "verdien" }, { kode: ":", navn: "vis den slik" }, { kode: ".2", navn: "to desimaler" }, { kode: "f", navn: "som desimaltall" }]} />
-      <p>Tallet foran <code>f</code> er antall desimaler. Python runder av den siste:</p>
+      <p>Tallet før <code>f</code> er antall desimaler. Python runder av til så mange desimaler:</p>
       <Tabell
         kolonner={["Uttrykk", "Tekst", "Forklaring"]}
         rader={[
@@ -46,9 +46,9 @@ export function TemaFormatering() {
       <KodeMedUtskrift kode={PROGRAM.kvittering} />
 
       <h3>Kolonner som står rett</h3>
-      <p>Et tall uten punktum foran er en <b>bredde</b>: hvor mange plasser verdien skal ha. <code>&lt;</code> skyver verdien til venstre, og <code>&gt;</code> skyver den til høyre. Python fyller resten med mellomrom.</p>
+      <p>Tallet i formatkoden etter kolonet er en <b>bredde</b>: hvor mange plasser verdien skal ha. <code>&lt;</code> skyver verdien til venstre, og <code>&gt;</code> skyver den til høyre. Python fyller resten med mellomrom.</p>
       <KodeMedUtskrift kode={PROGRAM.kolonner} />
-      <p>Strekene er tatt med for å vise hvor plassen begynner og slutter. Du trenger å forstå slik kode når du ser den. Kodene for bredde og justering kan du slå opp.</p>
+      <p>Strekene viser hvor plassen begynner og slutter. Du må kunne lese slik kode når du ser den. Kodene for bredde og justering kan du slå opp.</p>
       <VanligFeil><code>.2f</code> virker bare på tall. Er verdien tekst, for eksempel rett fra <code>input()</code>, får du ValueError.</VanligFeil>
 
       <ProvSelv svar={<>
