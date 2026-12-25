@@ -30,7 +30,7 @@ export function TemaRaise() {
           [<code>RuntimeError</code>, "argumentet er greit, men det passer ikke nå"],
         ]}
       />
-      <p>På eksamen står typen i oppgaven. Funksjonen under har to regler og én feiltype til hver:</p>
+      <p>Typen står ofte i oppgaven. Funksjonen under har to regler og én feiltype til hver:</p>
       <Kjor navn="meldPaa" />
       <p>Legg merke til rekkefølgen: <b>Alle sjekkene står først, og endringen kommer til slutt.</b> Er noe galt, er listen urørt.</p>
 
