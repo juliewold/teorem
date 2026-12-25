@@ -11,9 +11,14 @@ import { colorPseudo } from "../../../../components/lesson/pseudocode";
 import { rt } from "../../../../components/lesson/teachingText";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { Problem, TopicGoal } from "../shared/TopicIntro";
-import { DecisionTree, SelectFig, StabilFig } from "./lec4-figurer";
-import { SimBucket, SimCounting, SimRadix, SimRandSelect } from "./lec4-simuleringer";
-import { SELECT_CODE } from "./lec4-steg";
+import { DecisionTree } from "./lec4-beslutningstre";
+import { SelectFigure } from "../../bibliotek/algoritmer/select/Figur";
+import { StableSortFigure } from "../../bibliotek/sortering/StabilFigur";
+import { BucketSortSimulation } from "../../bibliotek/algoritmer/bucket-sort/Simulering";
+import { CountingSortSimulation } from "../../bibliotek/algoritmer/counting-sort/Simulering";
+import { RadixSortSimulation } from "../../bibliotek/algoritmer/radix-sort/Simulering";
+import { RandomizedSelectSimulation } from "../../bibliotek/algoritmer/randomized-select/Simulering";
+import { SELECT_CODE } from "../../bibliotek/algoritmer/select/pseudokode";
 
 function SortingBound() {
   return (
@@ -50,7 +55,7 @@ function SortingBound() {
       <p><b>Overføring til andre problemer:</b> {rt("Kan vi sortere ved hjelp av et annet problem, med bare $o(n\\lg n)$ ekstra arbeid, har det problemet samme nedre grense.")}</p>
       <h3>Stabil sortering</h3>
       <LessonDefinitions definitions={[{ term: "Stabil", text: "Like verdier beholder rekkefølgen de hadde i input." }]} />
-      <StabilFig />
+      <StableSortFigure />
       <ExamSection ids={["e24d-10"]} />
     </div>
   );
@@ -63,7 +68,7 @@ function RandomizedSelect() {
       <Problem problem="Finne det $i$-te minste tallet uten å sortere alt." input="En tabell $A[p..r]$ og et tall $i$." result="Det $i$-te minste tallet i $A[p..r]$." />
       <h3>Ideen</h3>
       <p>{rt("Pivoten er tallet vi deler rundt. Velg den tilfeldig, og del som i Quicksort: mindre eller like tall til venstre, større tall til høyre. Pivoten har nå plassen $q$. Enten er den svaret, eller så ligger svaret i én av delene. Den andre delen kastes.")}</p>
-      <SimRandSelect />
+      <RandomizedSelectSimulation />
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretiden til Randomized-Select" rowNames columns={["Tilfelle", "Kjøretid", "Når"]} rows={[
         ["Beste", "$\\Theta(n)$", "den første pivoten er svaret, men hele tabellen må deles én gang"],
@@ -100,7 +105,7 @@ function Select() {
       <Problem problem="Finne det $i$-te minste tallet i lineær tid, uansett input." input="En tabell $A[p..r]$ og et tall $i$." result="Det $i$-te minste tallet i $A[p..r]$." />
       <h3>Ideen</h3>
       <p>Del tallene i grupper på fem, og bruk medianen av gruppemedianene som pivot. Da vet vi at begge delene blir store nok til at området krymper mye hver gang.</p>
-      <SelectFig />
+      <SelectFigure />
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretiden til Select" rowNames columns={["Tilfelle", "Kjøretid"]} rows={[
         ["Beste", "$O(n)$"],
@@ -116,7 +121,7 @@ function Select() {
         ]} />
       </LectureFold>
       <LectureFold title="Pseudokoden til Select">
-        <PseudocodeWindow title="SELECT(A, p, r, i)" lines={SELECT_CODE} fontSize={14} />
+        <PseudocodeWindow title="SELECT(A, p, r, i)" lines={SELECT_CODE.slice(1)} fontSize={14} />
       </LectureFold>
       <ExamSection ids={["e20a-1"]} />
     </div>
@@ -130,7 +135,7 @@ function CountingSort() {
       <Problem problem="Sortere heltall fra et lite område." input="En tabell $A$ med $n$ heltall mellom $0$ og $k$." result="En ny tabell $B$ med de samme tallene i stigende rekkefølge." />
       <h3>Ideen</h3>
       <p>Tell hvor mange ganger hver verdi finnes. Summer tellingene, så vi vet hvor mange tall som er mindre enn eller lik hver verdi. Da vet vi også plassen til hvert tall, og kan sette det rett inn.</p>
-      <SimCounting />
+      <CountingSortSimulation />
       <h3>Hvorfor er den stabil?</h3>
       <p>{rt("Etter summeringen er $C[v]$ den siste ledige plassen for verdien $v$. Den siste løkken går baklengs gjennom $A$, så det siste av like tall får den siste plassen, og det nest siste plassen foran. Like tall beholder derfor rekkefølgen.")}</p>
       <h3>Kjøretid</h3>
@@ -166,7 +171,7 @@ function RadixSort() {
       <Problem problem="Sortere tall med flere siffer." input="En tabell $A$ med $n$ tall. Hvert tall har $d$ siffer, og hvert siffer har $k$ mulige verdier." result="$A$ i stigende rekkefølge." />
       <h3>Ideen</h3>
       <p>Sorter hele tallene på ett siffer om gangen, fra det minst til det mest signifikante. I 457 er 7 enerne, 5 tierne og 4 hundrerne, så vi starter med 7.</p>
-      <SimRadix />
+      <RadixSortSimulation />
       <h3>Hvorfor må hver runde være stabil?</h3>
       <p>Når to tall har likt siffer i en runde, er det de lavere sifrene som avgjør. De er allerede sortert, og en stabil sortering beholder den rekkefølgen. En ustabil sortering kan ødelegge den.</p>
       <CommonMistake>Å starte med det mest signifikante sifferet. Da overstyrer de lave sifrene de høye til slutt, og svaret blir feil.</CommonMistake>
@@ -201,7 +206,7 @@ function BucketSort() {
       ]} />
       <h3>Ideen</h3>
       <p>{rt("Fordel tallene i $n$ bøtter etter verdi. Sorter hver bøtte, og les ut bøttene i rekkefølge. Er tallene jevnt spredt, blir hver bøtte liten.")}</p>
-      <SimBucket />
+      <BucketSortSimulation />
       <p><b>Stabil?</b> Ja, hvis tallene legges i bøttene i samme rekkefølge som i input, og hver bøtte sorteres stabilt.</p>
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretiden til Bucket-Sort" rowNames columns={["Tilfelle", "Kjøretid", "Når"]} rows={[

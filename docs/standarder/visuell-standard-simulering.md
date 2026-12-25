@@ -367,14 +367,14 @@ Gjelder alle simuleringer, også i Algoritmebanken, og alle nye forelesninger. H
 **Brikker er identiske overalt.** Verdibokser (firkanter) og indekspiller har samme tekstfarge, kantfarge, fyllfarge og form i
 figur, variabelpanel og gul forklaringsboks. Bare størrelsen kan variere. Brikkene skal gjenbrukes, ikke lages som egne varianter.
 
-- Gjenbruk en felles palett per forelesning. Forelesning 4 bruker `CHIP_C` og `chip(rolle)` i `forelesning-04/lec4-felles.tsx`.
-  `Sq` og `Pill` tar `role`, og `VarsPanel`, `markBox` (gul boks) og figuren bruker samme `chip`.
+- Gjenbruk en felles palett per familie. Sorteringene fra forelesning 4 bruker `CHIP_COLOUR` og `chip(rolle)` i `bibliotek/sortering/brikkefarger.ts`.
+  `ValueChip` og `IndexChip` tar `role`, og `VarsPanel`, `markBox` (gul boks) og figuren bruker samme `chip`.
 - Brikkene er ugjennomsiktige og lyse i både lys og mørk modus, slik at de ser like ut uansett tema. Fargene er de mørke
   variantene fra gul boks, med kontrast minst 4,5:1 mot lys bakgrunn.
 - Indeksen under en celle har samme farge som pekeren eller rollen som står der (for eksempel rosa for pivot).
 - Nøytrale elementer er hvite med grå kant (`b`).
 
-**Fargekoding bare for variabler og uttrykk.** Automatisk farging av variabelnavn i formler (`autoEq` i `lec4-felles.tsx`)
+**Fargekoding bare for variabler og uttrykk.** Automatisk farging av variabelnavn i formler (`formula` i `bibliotek/sortering/Avspiller.tsx`)
 gjelder bare bokstaver som står alene som symbol, ved siden av operator, parentes, komma, kolon eller linjeskille. Bokstaver
 som er del av et ord, farges aldri. Eksempel: `p` i «Sorter på enere» og `i` i «settes inn … i bøtte» skal være vanlig tekst.
 Rotårsaken var at `\b` i JavaScript ikke regner æ, ø og å som bokstaver, så «på» ga et treff på `p`. Regex må bruke

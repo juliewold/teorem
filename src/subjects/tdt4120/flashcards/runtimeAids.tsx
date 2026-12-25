@@ -6,11 +6,17 @@ import { InsertionSortCode } from "../bibliotek/algoritmer/insertion-sort/Kodevi
 import { InsertionSortSimulation } from "../bibliotek/algoritmer/insertion-sort/Simulering";
 import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { IS_SORTED_LINES, SORTS_LINES } from "../lectures/forelesning-02b/lec2b";
-import { BISECT_ITERATIVE_CODE, SimBinary } from "../lectures/forelesning-03/lec3-bsok";
-import { SimMergeNew } from "../lectures/forelesning-03/lec3-msort";
-import { PartitionCode, RANDOM_PART_CODE, SimPartition, SimQuickExample, type QuickExample } from "../lectures/forelesning-03/lec3-qsort";
-import { SELECT_CODE } from "../lectures/forelesning-04/lec4-steg";
-import { SimBucket, SimRandSelect } from "../lectures/forelesning-04/lec4-simuleringer";
+import { BISECT_ITERATIVE_CODE } from "../bibliotek/algoritmer/binary-search/pseudokode";
+import { BinarySearchSimulation } from "../bibliotek/algoritmer/binary-search/Simulering";
+import { BucketSortSimulation } from "../bibliotek/algoritmer/bucket-sort/Simulering";
+import { PartitionCode } from "../bibliotek/algoritmer/quicksort/Kodevindu";
+import { QUICKSORT_CODE } from "../bibliotek/algoritmer/quicksort/pseudokode";
+import { PartitionSimulation, QuicksortSimulation } from "../bibliotek/algoritmer/quicksort/Simulering";
+import { RANDOMIZED_QUICKSORT_CODE } from "../bibliotek/algoritmer/randomized-quicksort/pseudokode";
+import { RandomizedPartitionSimulation, RandomizedQuicksortSimulation } from "../bibliotek/algoritmer/randomized-quicksort/Simulering";
+import { RandomizedSelectSimulation } from "../bibliotek/algoritmer/randomized-select/Simulering";
+import { SELECT_CODE } from "../bibliotek/algoritmer/select/pseudokode";
+import { RANDOMIZED_PARTITION_CODE } from "../bibliotek/sortering/partition";
 import { REC_ACT_CODE } from "../lectures/forelesning-07/lec7";
 import { FirstChildNextSibling } from "../lectures/forelesning-05/lec5-trebegreper";
 import { SimTreeSucc } from "../lectures/forelesning-05/lec5-gjennomgang-sim";
@@ -96,10 +102,6 @@ function insertion(values?: readonly number[]): Simulation {
   return simulation(() => <InsertionSortSimulation values={values} />);
 }
 
-function quick(example: QuickExample): Simulation {
-  return simulation(() => <SimQuickExample example={example} />);
-}
-
 // 1 · Analysere algoritmer
 set("insertion-best", { Pseudocode: InsertionSortCode, Simulation: insertion([1, 2, 3, 4]), analysisLines: ["1", "4"] });
 set("insertion-average", { Pseudocode: InsertionSortCode, Simulation: insertion(), analysisLines: ["4", "5", "6"] });
@@ -133,32 +135,28 @@ set("sorts", { Pseudocode: codeWindow(slideCode("SORTS(A, π, n)", SORTS_LINES))
 
 // 3 · Splitt og hersk
 const bisect = "Binærsøk (Bisect)";
-setAlgorithm("bisect", bisect, { example: () => <SimBinary example="last" />, active: ["3", "6", "7"] });
-setAlgorithm("bisect-best", bisect, { example: () => <SimBinary example="first" />, active: ["3", "4", "5"] });
-set("bisect-prime bisect-prime-best", { Pseudocode: codeWindow([{ hdr: true, t: "BISECT′(A, p, r, v)" }, ...BISECT_ITERATIVE_CODE]), analysisLines: ["1", "2", "3"] });
+setAlgorithm("bisect", bisect, { example: () => <BinarySearchSimulation find="last" />, active: ["3", "6", "7"] });
+setAlgorithm("bisect-best", bisect, { example: () => <BinarySearchSimulation find="first" />, active: ["3", "4", "5"] });
+set("bisect-prime bisect-prime-best", { Pseudocode: codeWindow(BISECT_ITERATIVE_CODE), analysisLines: ["1", "2", "3"] });
 setAlgorithm("merge", "Merge-Sort", { procedure: "MERGE", active: ["M1", "M2"] });
-setAlgorithm("merge-sort", "Merge-Sort", { example: SimMergeNew, active: ["4", "5", "6", "M2"] });
-set("partition", { Pseudocode: PartitionCode, Simulation: simulation(SimPartition), analysisLines: ["P3", "P4", "P7"] });
+setAlgorithm("merge-sort", "Merge-Sort", { showSimulation: true, active: ["4", "5", "6", "M2"] });
+set("partition", { Pseudocode: PartitionCode, Simulation: simulation(PartitionSimulation), analysisLines: ["P3", "P4", "P7"] });
 for (const example of ["best", "average", "worst"] as const) {
-  const item = bank.find(entry => entry.n === "Quicksort");
-  if (!item) throw new Error("Unknown Quicksort reference");
-  set(`quicksort-${example}`, { Pseudocode: codeWindow(pseudoOf(item)), Simulation: quick(example), analysisLines: ["QS2", "QS3", "QS4", "P3"] });
+  set(`quicksort-${example}`, { Pseudocode: codeWindow(QUICKSORT_CODE), Simulation: simulation(() => <QuicksortSimulation example={example} />), analysisLines: ["QS2", "QS3", "QS4", "P3"] });
 }
 for (const example of ["expected", "worst"] as const) {
-  const item = bank.find(entry => entry.n === "Randomized-Quicksort");
-  if (!item) throw new Error("Unknown Randomized-Quicksort reference");
-  set(`randomized-quicksort-${example}`, { Pseudocode: codeWindow(pseudoOf(item)), Simulation: quick(`random-${example}`), analysisLines: ["R2", "RP1", "P3"] });
+  set(`randomized-quicksort-${example}`, { Pseudocode: codeWindow(RANDOMIZED_QUICKSORT_CODE), Simulation: simulation(() => <RandomizedQuicksortSimulation example={example} />), analysisLines: ["R2", "RP1", "P3"] });
 }
-set("randomized-partition", { Pseudocode: codeWindow(RANDOM_PART_CODE), Simulation: quick("random-partition"), analysisLines: ["RP1", "RP2", "RP3", "P3"] });
+set("randomized-partition", { Pseudocode: codeWindow(RANDOMIZED_PARTITION_CODE), Simulation: simulation(RandomizedPartitionSimulation), analysisLines: ["RP1", "RP2", "RP3", "P3"] });
 
 // 4 · Rangering i lineær tid
 setAlgorithm("counting-sort", "Counting-Sort", { showSimulation: true, active: ["1", "3", "5", "7"] });
 setAlgorithm("radix-sort", "Radix-Sort", { showSimulation: true, active: ["1", "2"] });
 setAlgorithm("bucket-sort-average", "Bucket-Sort", { showSimulation: true });
-setAlgorithm("bucket-sort-worst", "Bucket-Sort", { example: () => <SimBucket worst /> });
+setAlgorithm("bucket-sort-worst", "Bucket-Sort", { example: () => <BucketSortSimulation example="worst" /> });
 setAlgorithm("randomized-select-expected", "Randomized-Select", { showSimulation: true });
-setAlgorithm("randomized-select-worst", "Randomized-Select", { example: () => <SimRandSelect worst /> });
-set("select", { Pseudocode: codeWindow([{ hdr: true, t: "Select(A, p, r, i)" }, ...SELECT_CODE]), analysisLines: ["10", "12", "13", "18", "19"] });
+setAlgorithm("randomized-select-worst", "Randomized-Select", { example: () => <RandomizedSelectSimulation example="worst" /> });
+set("select", { Pseudocode: codeWindow(SELECT_CODE), analysisLines: ["10", "12", "13", "18", "19"] });
 
 set("select-smallest", {
   Pseudocode: codeWindow(slideCode("K-SMALLEST(A, n, k)", [

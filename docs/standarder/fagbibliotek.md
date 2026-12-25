@@ -12,7 +12,7 @@ Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbibl
 En forelesning beholder figurer og simuleringer som bare den bruker. Figurer til eksamensoppgaver blir hos oppgavene.
 Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hit.
 `tests/subject-library.test.mjs` sjekker retningen. I TDT4120 flyttes algoritmene til biblioteket
-én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 10, 11 og 12 er flyttet.
+én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 3, 4, 10, 11 og 12 er flyttet.
 
 ## En algoritme i biblioteket
 
@@ -25,7 +25,8 @@ påkrevd. Lag de andre når algoritmen trenger dem. Initialize-Single-Source har
 | `pseudokode.ts` | Linjene, likt lysarkene. |
 | `kjoring.ts` | Kjører algoritmen på vilkårlig input (en tabell eller en graf) og gir én tilstand per steg. Bare fakta, ingen tekst eller farger. |
 | `forklaring.ts` | Forklaringen til et steg, og hvilken linje en test hopper til. |
-| `Figur.tsx` | Tegner ett steg. |
+| `steg.ts` | Kjøringen og forklaringen i samme fil, når teksten følger kjøringen steg for steg. Sorteringene bruker denne i stedet for de to over. |
+| `Figur.tsx` | Tegner ett steg. Select har bare en stillestående figur. |
 | `Kodevindu.tsx` | Pseudokoden i det felles kodevinduet, når den også vises utenfor simuleringen. |
 | `eksempler.ts` | Navngitte eksempler, når inputen er mer enn en enkel tabell. Dijkstra har én graf der algoritmen virker, og ett moteksempel. |
 | `Simulering.tsx` | Setter delene inn i `StepPlayer`. En prop velger input (`values` eller `example`). |
@@ -45,6 +46,10 @@ Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Famil
 - `bibliotek/maksimal-flyt/`: flytnett, restnett og snitt, nettverkene i eksemplene, fargene, tekstene, tegningene og avspilleren til
   Ford-Fulkerson, Edmonds-Karp, restnett, minimalt snitt og bipartitt matching. Ford-Fulkerson tar inn en funksjon som velger stien,
   og Edmonds-Karp er den samme kjøringen med BFS.
+- `bibliotek/sortering/`: sortering og søk. `partition.ts` har PARTITION, som Quicksort, Randomized-Quicksort og Randomized-Select kjører.
+  Den stopper ved hver hendelse, og algoritmen velger selv hva som vises og forklares. Resten er utseendet: `farger.ts`, `tekst.tsx` og
+  `Variabelpanel.tsx` til binærsøk, Merge-Sort og Quicksort, og `brikkefarger.ts`, `Brikker.tsx`, `steg.ts` og `Avspiller.tsx` til
+  Counting-Sort, Radix-Sort, Bucket-Sort og Randomized-Select. Figuren av stabil sortering ligger også her.
 
 Figurer til begrepene i familien, som både forelesningen og pensumoppsummeringen viser, står i `Begrepsfigurer.tsx`.
 

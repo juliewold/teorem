@@ -2,84 +2,11 @@
 // h = hovedideen (kort). f = forutsetninger som kjøretiden og korrektheten krever.
 // p = problemet (input og output), k = korrekthet, s = styrker og svakheter. p, k og s vises bare når de finnes.
 export const HV = {
-  "Merge-Sort": {
-    p: "Input er en tabell $A[1 : n]$ med $n$ tall som kan sammenlignes med $\\le$. Output er de samme tallene i stigende rekkefølge.",
-    h: "Deler tabellen i to like halvdeler, sorterer hver halvdel rekursivt, og fletter de to sorterte halvdelene sammen. Flettingen velger alltid det minste av de to hodene.",
-    k: "Induksjon over lengden. Ett element er sortert fra start. Er de to halvdelene sortert, gir MERGE en sortert tabell, fordi den alltid tar det minste av de gjenværende elementene.",
-    s: [
-      "Styrke: $\\Theta(n\\lg n)$ i alle tilfeller, og stabil.",
-      "Svakhet: bruker $\\Theta(n)$ ekstra plass, mens Quicksort sorterer på plass."
-    ],
-    f: ["Stabil: like verdier beholder rekkefølgen.", "Ikke på plass: bruker hjelpetabeller."]
-  },
-  "Quicksort": {
-    p: "Input er en tabell $A[1 : n]$ med tall som kan sammenlignes med $\\le$. Output er de samme tallene i stigende rekkefølge.",
-    h: "Velger en pivot, og PARTITION flytter elementer mindre enn eller lik pivoten til venstre og større elementer til høyre. Pivoten står da på sin endelige plass, og de to delene sorteres rekursivt.",
-    k: "PARTITION plasserer pivoten på sin endelige plass, med elementer mindre enn eller lik pivoten til venstre og større elementer til høyre. Er begge delene sortert, er hele tabellen sortert. Ett element eller en tom del er sortert fra start.",
-    s: [
-      "Styrke: sorterer på plass, og er ofte raskere i praksis enn Merge-Sort.",
-      "Svakhet: $\\Theta(n^2)$ i verste tilfelle, for eksempel på sortert input med siste element som pivot."
-    ],
-    f: ["Ikke stabil.", "For tilfeldig input deler pivoten ofte godt nok."]
-  },
-  "Randomized-Quicksort": {
-    p: "Samme input og output som Quicksort.",
-    h: "Samme som Quicksort, men pivoten velges tilfeldig i hver runde. Med ulike nøkler er alle pivotrangene like sannsynlige.",
-    k: "Samme korrekthet som Quicksort. Den tilfeldige pivoten endrer bare hvilken pivot vi velger, ikke resultatet.",
-    s: [
-      "Styrke: forventet $\\Theta(n\\lg n)$ for alle tabeller med ulike nøkler.",
-      "Svakhet: verste tilfelle er $\\Theta(n^2)$. Med bare like nøkler blir hver deling skjev uansett pivotvalg."
-    ],
-    f: ["Velg pivot uniformt blant elementene i deltabellen."]
-  },
   "Heapsort": {
     p: "Gitt en tabell med $n$ sammenlignbare elementer, ordne de samme elementene stigende i tabellen.",
     h: "Bygg en maks-haug. Bytt roten med siste aktive plass, krymp haugen og reparer roten. Gjenta til én aktiv plass gjenstår.",
     k: "Før hver runde er prefikset en maks-haug, og suffikset inneholder de største nøklene sortert. Roten er størst blant de aktive og flyttes rett foran suffikset. Max-Heapify gjenoppretter haugen. Til slutt står den minste igjen først.",
     s: ["Ingen hjelpetabell. Rekursiv Max-Heapify kan bruke $O(\\lg n)$ stakkplass.", "Ustabil fordi bytter kan snu rekkefølgen mellom like nøkler."]
-  },
-  "Counting-Sort": {
-    p: "Gitt $A[1 : n]$ med heltallsnøkler i $0, \\ldots, k$, returner en ny tabell $B$ med de samme elementene i stigende nøkkelrekkefølge.",
-    h: "Tell forekomstene i $C$. Summer tellingene fra venstre. Les så $A$ fra høyre og legg hvert element på plassen $C[v]$ for nøkkelen $v$. Trekk 1 fra $C[v]$ etter hver plassering.",
-    k: "Etter summeringen er $C[v]$ antallet nøkler $\\le v$. Det avgrenser én blokk per nøkkel i $B$. Under plasseringen peker $C[v]$ på siste ledige plass i blokken så lenge det gjenstår en $v$. Vi fyller bakfra, så like nøkler beholder rekkefølgen.",
-    f: ["$k$ er en kjent øvre grense."],
-    s: ["Lineær når $k = O(n)$. Telletabellen trenger $k+1$ plasser, så en stor øvre grense gjør metoden dyr.", "Direkte oppslag i $C$ gir mer informasjon enn en sammenligning. Et binært sammenligningstre må ha minst $n!$ blader for ulike nøkler. Med høyst $2^h$ blader ved høyde $h$ får vi $h \\ge \\lg(n!) = \\Theta(n\\lg n)$ i verste tilfelle."]
-  },
-  "Radix-Sort": {
-    p: "Gitt $n$ nøkler med $d$ siffer, ordne de samme elementene i stigende nøkkelrekkefølge i $A$.",
-    h: "Sorter hele tabellen på enerne, så tierne og videre til mest signifikante siffer.",
-    k: "Etter pass $i$ er tabellen sortert på de $i$ minst signifikante sifrene. Neste pass ordner ulike nye siffer. For like nye siffer bevarer stabiliteten rekkefølgen fra de tidligere passene. Etter $d$ pass er hele nøkkelen sortert.",
-    f: ["Sifrene må kunne leses i samme posisjoner, med ledende nuller ved behov.", "Hvert pass bruker stabil sortering."],
-    s: ["Counting-Sort per siffer gir små telletabeller selv for store hele nøkler.", "Mange siffer krever mange pass over tabellen."]
-  },
-  "Bucket-Sort": {
-    p: "Gitt $n$ tall i $[0,1)$, returner en liste med de samme tallene i stigende rekkefølge.",
-    h: "Lag $n$ tomme lister. Legg $x$ i liste $B[\\lfloor nx\\rfloor]$. Sorter hver liste med Insertion-Sort, og les dem ut fra $B[0]$ til $B[n-1]$.",
-    k: "Bøtte $b$ inneholder bare tall i $[b/n,(b+1)/n)$. Tall i en tidligere bøtte er mindre, og sorteringen ordner hvert intervall for seg.",
-    f: ["Korrekt for alle verdier i $[0,1)$.", "Uavhengig, uniform trekking gir forventet lineær tid."],
-    s: ["Store bøtter gjør Insertion-Sort dyr. Bevar innsettingsrekkefølgen i hver bøtte og bruk en stabil subrutine hvis resultatet skal være stabilt."]
-  },
-  "Binærsøk (Bisect)": {
-    p: "Input er en sortert tabell $A[1 : n]$ og et tall $v$. Output er en indeks $q$ med $A[q] = v$, eller NIL hvis $v$ ikke finnes.",
-    h: "Sammenligner midtelementet med v og fjerner den halvdelen der v ikke kan være. Gjentas til v er funnet, eller området er tomt. Bisect′ gjør det samme med en løkke i stedet for rekursjon.",
-    k: "Hvis $v$ finnes, ligger den i $A[p : r]$. Initialisering: hele tabellen. Vedlikehold: vi fjerner bare en halvdel der $v$ ikke kan være. Terminering: er $p > r$, er området tomt, så $v$ finnes ikke.",
-    s: [
-      "Styrke: $\\Theta(\\lg n)$ i verste tilfelle, mye raskere enn lineært søk på store tabeller.",
-      "Svakhet: tabellen må være sortert. Hvis ikke, må vi sortere først, og det koster $\\Theta(n\\lg n)$ med Merge-Sort."
-    ],
-    f: ["Tabellen er sortert."]
-  },
-  "Randomized-Select": {
-    p: "Gitt $A[p:r]$ og $1 \\le i \\le r-p+1$, returner verdien som ville stått på plass $i$ i den sorterte deltabellen.",
-    h: "Velg en uniformt tilfeldig pivot og partisjoner. Med pivot på indeks $q$ er rangen $k=q-p+1$. Returner pivoten ved $i=k$. Fortsett til venstre med $i$ ved $i<k$, eller til høyre med $i-k$ ved $i>k$.",
-    k: "Én verdi igjen gir svaret direkte. Etter partisjonering ligger de $k$ minste verdiene til og med pivoten. Derfor kan vi forkaste høyre del ved $i<k$. Ved $i>k$ forkaster vi de første $k$ og trekker $k$ fra rangen. Hvert kall bevarer svaret og søker i et mindre område.",
-    f: ["Analysen av forventet lineær tid forutsetter ulike nøkler med denne partisjoneringen."],
-    s: ["Én del undersøkes videre, så vi sparer arbeidet med full sortering.", "Uheldige pivoter kan gi kvadratisk tid. Select gir en lineær garanti."]
-  },
-  "Select": {
-    p: "Gitt en deltabell og en gyldig rang $i$, returner den $i$-te minste verdien.",
-    h: "Medianen av medianene i femmergrupper gir en pivot som gjør at en fast andel kan forkastes. Pensum krever at du kjenner ideen og garantien om lineær tid.",
-    s: ["Finn de $k$ minste usortert: finn terskelen med Select på rang $k$. Behold alle verdier under terskelen og fyll opp til $k$ med verdier lik terskelen. Ett ekstra gjennomløp gir fortsatt $O(n)$ i verste tilfelle."]
   },
   "Rotfestede trær": {
     h: "T.root peker til roten. I et binærtre har hver node feltene left, right og p. I et tre med vilkårlig antall barn peker left-child til første barn og right-sibling til neste søsken. NIL markerer at en peker mangler.",

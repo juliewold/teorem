@@ -13,11 +13,13 @@ import { colorPseudo } from "../../../../components/lesson/pseudocode";
 import { rt } from "../../../../components/lesson/teachingText";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { Problem, TopicGoal } from "../shared/TopicIntro";
-import { BISECT_ITERATIVE_CODE, SimBinary } from "./lec3-bsok";
+import { BISECT_ITERATIVE_CODE } from "../../bibliotek/algoritmer/binary-search/pseudokode";
+import { BinarySearchSimulation } from "../../bibliotek/algoritmer/binary-search/Simulering";
 import { ExpectedTimeFig, QuicksortCases } from "./lec3-figurer";
 import { MasterTheorem } from "./lec3-masterteoremet";
-import { SimMergeNew } from "./lec3-msort";
-import { SimPartition, SimQuick, SimRandQuick } from "./lec3-qsort";
+import { MergeSortSimulation } from "../../bibliotek/algoritmer/merge-sort/Simulering";
+import { PartitionSimulation, QuicksortSimulation } from "../../bibliotek/algoritmer/quicksort/Simulering";
+import { RandomizedQuicksortSimulation } from "../../bibliotek/algoritmer/randomized-quicksort/Simulering";
 import { RecursionAndIteration } from "./lec3-rekursjon-og-iterasjon";
 import { Recurrences } from "./lec3-rekurrenser";
 import { mc } from "./lec3-splitt-og-hersk-farger";
@@ -67,12 +69,12 @@ function BinarySearch() {
         <li>Er de like, er vi ferdige. Er tallet mindre, ser vi på venstre halvdel. Er det større, ser vi på høyre halvdel.</li>
         <li>Gjenta med halvdelen som er igjen, til tallet er funnet eller området er tomt.</li>
       </ol>
-      <SimBinary />
+      <BinarySearchSimulation />
       <h3>Hvorfor er det riktig?</h3>
       <p>{rt("Vi bruker induksjon over lengden på $A[p..r]$. Er $p > r$, finnes ikke $v$ der, og vi svarer NIL. Ellers er $q$ midten. Er $v = A[q]$, svarer vi $q$. Er $v < A[q]$, kan $v$ bare ligge i $A[p..q-1]$, fordi $A$ er sortert. Ellers kan den bare ligge i $A[q+1..r]$. Det rekursive kallet er riktig etter induksjonshypotesen.")}</p>
       <h3>Iterativ versjon: Bisect′</h3>
       <p>Den samme ideen kan skrives uten rekursjon. Det er vanligvis raskere, fordi vi slipper kostnaden ved funksjonskall.</p>
-      <PseudocodeWindow title="BISECT′(A, p, r, v)" lines={BISECT_ITERATIVE_CODE} fontSize={14} />
+      <PseudocodeWindow title="BISECT′(A, p, r, v)" lines={BISECT_ITERATIVE_CODE.slice(1)} fontSize={14} />
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretiden til Bisect og Bisect′" rowNames columns={["Tilfelle", "Kjøretid", "Når"]} rows={[
         ["Beste", "$\\Theta(1)$", "$v$ står midt i tabellen, så første sjekk treffer"],
@@ -111,7 +113,7 @@ function MergeSort() {
       <Problem problem="Sortere en tabell." input="En tabell $A[p..r]$ med tall som kan sammenlignes." result="De samme tallene i stigende rekkefølge." />
       <h3>Ideen</h3>
       <p>Del i to på midten, sorter hver halvdel rekursivt, og flett de sorterte halvdelene til én. <b>Å flette</b> betyr å slå sammen to sorterte lister ved å ta det minste av de to første tallene hele tiden.</p>
-      <SimMergeNew />
+      <MergeSortSimulation />
       <h3>Merge</h3>
       <p>{rt("Merge krever at $A[p..q]$ og $A[q+1..r]$ er sortert hver for seg. Etterpå er hele $A[p..r]$ sortert.")}</p>
       <p><b>Vaktpost:</b> {rt("$\\infty$ sist i $L$ og $R$ gjør at vi slipper å sjekke om en halvdel er tom. Er den ene tom, står $\\infty$ øverst der, og den andre halvdelen velges.")}</p>
@@ -164,15 +166,15 @@ function Quicksort() {
       <p>Velg et tall, pivoten. Flytt små tall til venstre for den og store tall til høyre. Sorter så hver del på samme måte.</p>
       <h3>Partition</h3>
       <p>{rt("Partition deler $A[p..r]$ rundt pivoten $x$, som er tallet helt til høyre. $i$ er grensen for den lille delen, og $j$ leser gjennom tallene. Til slutt står pivoten på sin endelige plass $q$.")}</p>
-      <SimPartition />
+      <PartitionSimulation />
       <p><b>Løkkeinvarianten i Partition:</b> {rt("Til enhver tid er $A[p..i] \\le x$, $A[i+1..j-1] > x$ og $A[r] = x$. Når løkken er ferdig, står pivoten på plass $q = i + 1$, med alt til venstre $\\le x$ og alt til høyre $> x$ (CLRS 7.1, s. 184–185).")}</p>
       <p><b>Kjøretid:</b> {rt("$\\Theta(n)$. Løkken går gjennom de $n - 1$ andre tallene én gang, og hver runde koster konstant tid. Partition jobber på stedet, med konstant ekstra plass.")}</p>
       <h3>Quicksort</h3>
-      <SimQuick />
+      <QuicksortSimulation />
       <p><b>Hvorfor er det riktig?</b> {rt("Etter Partition står pivoten på sin endelige plass. Quicksort sorterer så begge delene rekursivt, og da er hele $A[p..r]$ sortert.")}</p>
       <h3>Randomized-Quicksort</h3>
       <p>Pivoten er et tilfeldig valgt tall i delen. Det byttes bakerst, og så partisjonerer vi som vanlig. Begrunnelsen for at det er riktig, er derfor den samme.</p>
-      <SimRandQuick />
+      <RandomizedQuicksortSimulation />
       <h3>Kjøretid</h3>
       <QuicksortCases />
       <CommonMistake>{"Å tro at tilfeldig pivot fjerner verste tilfelle. Er alle tallene like, er ingen større enn pivoten. Delene blir $n - 1$ og $0$ uansett hvilket tall som velges, og kjøretiden blir $\\Theta(n^2)$."}</CommonMistake>

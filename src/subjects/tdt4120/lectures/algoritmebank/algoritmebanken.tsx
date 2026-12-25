@@ -9,14 +9,8 @@ import { Forhandsvisning, harForhandsvisning } from "./forhandsvisning";
 import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { BS_CODE, MS_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
-import { SimBinary } from "../forelesning-03/lec3-bsok";
-import { SimMergeNew } from "../forelesning-03/lec3-msort";
 import { DY_CODE_V, HA_CODE_V, LI_CODE_V, LI_INS_CODE_V, QU_CODE_V, SimDynV, SimHashV, SimListInsV, SimListV, SimQueueV, SimStackV, ST_CODE_V } from "../forelesning-02a/lec2a-sim";
-import { SimQuick, SimRandQuick } from "../forelesning-03/lec3-qsort";
 import { BUILD_CODE, HEAPIFY_CODE, HEAPSORT_CODE, PQ_CODE, SimBSTInsert, SimBSTSearch, SimBuildHeap, SimHeapsort, SimMaxHeapify, SimPriorityQueue, TI_CODE, TS_CODE } from "../forelesning-05/lec5-simuleringer";
-import { SELECT_CODE } from "../forelesning-04/lec4-steg";
-import { BK_CODE, CS_CODE, RS_CODE, RX_CODE, SimBucket, SimCounting, SimRadix, SimRandSelect } from "../forelesning-04/lec4-simuleringer";
 import { FirstChildNextSibling } from "../forelesning-05/lec5-trebegreper";
 import { SimInorder, SimTreeSucc } from "../forelesning-05/lec5-gjennomgang-sim";
 import { CC_CODE, SimConnComp } from "../forelesning-09/lec9-conncomp-sim";
@@ -113,18 +107,18 @@ export const TD_CODE = [
 export const ALG_BANK = [
   { cat: "Sortering", items: [
     { n: "Insertion-Sort", l: "1" },
-    { n: "Merge-Sort", l: "3", d: "Deler tabellen i to, sorterer hver halvdel og flettes sammen.", sim: SimMergeNew, pseudo: MS_CODE, },
-    { n: "Quicksort", l: "3", d: "Sorterer en tabell ved å dele den rundt en pivot, og sortere de to delene hver for seg.", sim: SimQuick, pseudo: QS_CODE, },
-    { n: "Randomized-Quicksort", l: "3", d: "Samme som Quicksort, men pivoten velges tilfeldig.", sim: SimRandQuick, pseudo: RQ_CODE, },
+    { n: "Merge-Sort", l: "3" },
+    { n: "Quicksort", l: "3" },
+    { n: "Randomized-Quicksort", l: "3" },
     { n: "Heapsort", l: "5", d: "Bygger en maks-haug og henter ut største element gang på gang.", sim: SimHeapsort, pseudo: HEAPSORT_CODE, },
-    { n: "Counting-Sort", l: "4", d: "Teller forekomster av hver verdi i et lite verdiområde 0 til k.", sim: SimCounting, pseudo: CS_CODE, },
-    { n: "Radix-Sort", l: "4", d: "Sorterer siffer for siffer med en stabil sortering.", sim: SimRadix, pseudo: RX_CODE, },
-    { n: "Bucket-Sort", l: "4", d: "Fordeler tall i bøtter over intervallet [0, 1) og sorterer hver bøtte.", sim: SimBucket, pseudo: BK_CODE, }
+    { n: "Counting-Sort", l: "4" },
+    { n: "Radix-Sort", l: "4" },
+    { n: "Bucket-Sort", l: "4" }
   ] },
   { cat: "Søk, seleksjon og binære søketrær", items: [
-    { n: "Binærsøk (Bisect)", l: "3", d: "Halverer søkeområdet i en sortert tabell til tallet er funnet.", sim: SimBinary, pseudo: BS_CODE, },
-    { n: "Randomized-Select", l: "4", d: "Finner det k-te minste elementet ved å dele tabellen rundt en tilfeldig pivot.", sim: SimRandSelect, pseudo: RS_CODE, },
-    { n: "Select", l: "4", d: "Finner det k-te minste elementet i lineær tid i verste tilfelle.", pseudo: [{ hdr: true, t: "Select(A, p, r, i)" }, ...SELECT_CODE], },
+    { n: "Binærsøk (Bisect)", l: "3" },
+    { n: "Randomized-Select", l: "4" },
+    { n: "Select", l: "4" },
     { n: "Tree-Search (iterativ og rekursiv)", l: "5", d: "Søker etter en nøkkel i et binært søketre ved å gå til venstre eller høyre. Den iterative versjonen bruker en løkke, og den rekursive kaller seg selv på deltreet.", sim: SimBSTSearch, pseudo: TS_CODE, },
     { n: "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor", l: "5", sim: SimTreeSucc, d: "Finner minste og største nøkkel, og nøkkelen som kommer rett etter (Successor) eller rett før (Predecessor) i et binært søketre.", pseudo: TREE_MIN_CODE, },
     { n: "INORDER-TREE-WALK", l: "5", d: "Skriver ut nøklene i et binært søketre i sortert rekkefølge.", sim: SimInorder, pseudo: INORDER_CODE, },

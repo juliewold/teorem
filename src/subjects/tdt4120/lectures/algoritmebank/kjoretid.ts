@@ -19,43 +19,11 @@ const RANG: Record<string, number> = { "Beste": 1, "Alle tilfeller": 2, "Forvent
 const FARGE: Record<string, string> = { "Beste": "green", "Alle tilfeller": "blue", "Forventet": "teal", "Gjennomsnittlig": "purple", "Amortisert": "orange", "Verste": "red" };
 
 export const KT: Record<string, string[][]> = {
-  "Merge-Sort": [
-    ["Alle tilfeller", "$\\Theta(n \\lg n)$", "$\\lg n$ nivåer i rekursjonstreet, og hvert nivå koster $\\Theta(n)$"]],
-  "Quicksort": [
-    ["Beste", "$\\Theta(n \\lg n)$", "pivoten deler tabellen omtrent likt, så det er $\\lg n$ nivåer"],
-    ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "over uniforme permutasjoner av ulike nøkler er forventet antall sammenligninger $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$, samme utregning som Randomized-Quicksort"],
-    ["Verste", "$\\Theta(n^2)$", "sortert input eller bare like nøkler, med siste element som pivot: $n$ nivåer"]],
-  "Randomized-Quicksort": [
-    ["Forventet", "$\\Theta(n \\lg n)$", "for en vilkårlig tabell med ulike nøkler og uniformt tilfeldig pivot. To elementer sammenlignes høyst én gang. Med $k$ som avstand mellom rangene er forventet antall sammenligninger $\\sum_{k=1}^{n-1} \\frac{2(n - k)}{k + 1} = \\Theta(n \\lg n)$"],
-    ["Verste", "$\\Theta(n^2)$", "Med bare like nøkler blir hver deling skjev uansett pivotvalg. Med ulike nøkler kan pivoten tilfeldigvis bli et ytterpunkt i hvert kall."]],
   "Heapsort": [
     ["Beste (ulike nøkler)", "$\\Theta(n \\lg n)$", "CLRS (oppgave 6.4-5): med ulike nøkler er også beste tilfelle $\\Omega(n\\lg n)$. Utvinningsfasen gir fortsatt $n-1$ reparasjoner som hver kan gå flere nivåer ned. Bygging tar $\\Theta(n)$."],
     ["Beste (alle nøkler like)", "$\\Theta(n)$", "Beste tilfelle på lysarket (forelesning 5) er $\\Theta(n)$, og det forutsetter like nøkler. Bygging gjør ingen bytter, og hver Max-Heapify stopper med én sammenligning, siden $A[l] > A[i]$ er falsk."],
     ["Gjennomsnittlig", "$\\Theta(n \\lg n)$", "Øvre grense fra verste tilfelle, og nedre grense $\\Omega(n\\lg n)$ fra sammenligningsargumentet, også i snitt."],
     ["Verste", "$\\Theta(n \\lg n)$", "Bygging tar $\\Theta(n)$, og $n-1$ reparasjoner tar høyst $O(\\lg n)$ hver."],
-  ],
-  "Counting-Sort": [
-    ["Alle tilfeller", "$\\Theta(n + k)$", "Nullstilling og summering går over $k+1$ tellere. Telling og plassering går hver over $n$ elementer."],
-  ],
-  "Radix-Sort": [
-    ["Alle tilfeller", "$\\Theta(d(n + k))$", "$d$ pass med Counting-Sort, hvert med kostnad $\\Theta(n+k)$. Lineær for konstant $d$ og $k=O(n)$."],
-  ],
-  "Bucket-Sort": [
-    ["Beste", "$\\Theta(n)$", "Én verdi per bøtte gir trivielle sorteringer. Fordeling og samling tar lineær tid."],
-    ["Gjennomsnittlig", "$\\Theta(n)$", "For uavhengige, uniformt fordelte verdier i $[0,1)$: Bøtte $i$ med $b_i$ tall koster $O(1+b_i^2)$ å sortere. Hvert av de $\\binom n2$ parene deler bøtte med sannsynlighet $1/n$, så $E[\\sum_i b_i^2]=n+2\\binom n2/n=2n-1$. Fordeling og samling tar $\\Theta(n)$."],
-    ["Verste", "$\\Theta(n^2)$", "Alle tall kan havne i samme bøtte i omvendt rekkefølge. Insertion-Sort der bruker $\\Theta(n^2)$."],
-  ],
-  "Binærsøk (Bisect)": [
-    ["Beste", "$\\Theta(1)$", "tallet står midt i tabellen"],
-    ["Gjennomsnittlig", "$\\Theta(\\lg n)$", "Med ulike nøkler og en uniformt valgt lagret nøkkel ligger de fleste mulige treff på dybde $\\Theta(\\lg n)$ i søketreet."],
-    ["Verste", "$\\Theta(\\lg n)$", "Søkeintervallet halveres i hvert steg. Et treff på dypeste nivå krever logaritmisk mange steg."]],
-  "Randomized-Select": [
-    ["Beste", "$\\Theta(n)$", "Pivoten kan treffe rangen direkte etter én partisjonering."],
-    ["Forventet", "$\\Theta(n)$", "Med ulike nøkler og uniformt pivotvalg er sannsynligheten minst $1/2$ for at høyst $3/4$ av området gjenstår. Det tar i snitt høyst to forsøk per slik reduksjon. Lineært arbeid per deltabell gir en geometrisk sum $O(n)$, og første partisjonering tar $\\Theta(n)$."],
-    ["Verste", "$\\Theta(n^2)$", "Pivoten er alltid det minste elementet, og vi søker etter det største. Da forkastes bare pivoten i hver runde, og partisjoneringene over størrelsene $n,n-1,\\ldots,2$ gir kvadratisk tid."],
-  ],
-  "Select": [
-    ["Verste", "$\\Theta(n)$", "Med ulike nøkler garanterer medianen av medianene at en fast andel kan forkastes. Bruk opprinnelig indeks til å skille like nøkler ved behov. De $k$ minste kan dermed finnes i $O(n)$ tid."],
   ],
   "Rotfestede trær": [
     ["Forelder / første barn / neste søsken", "$\\Theta(1)$", "Les ett felt i noden når representasjonen har den aktuelle pekeren."],
@@ -233,16 +201,7 @@ export const KT: Record<string, string[][]> = {
 
 // Variabler i kjøretidsuttrykkene. Vises under tabellen på detaljsiden.
 export const VARIABLER: Record<string, string> = {
-  "Merge-Sort": "$n$ = antall elementer",
-  "Quicksort": "$n$ = antall elementer",
-  "Randomized-Quicksort": "$n$ = antall elementer",
   "Heapsort": "$n$ = antall elementer",
-  "Counting-Sort": "$n$ = antall elementer, $k$ = største verdi",
-  "Radix-Sort": "$n$ = antall tall, $d$ = antall siffer, $k$ = verdier per siffer",
-  "Bucket-Sort": "$n$ = antall tall i $[0, 1)$",
-  "Binærsøk (Bisect)": "$n$ = antall elementer",
-  "Randomized-Select": "$n$ = antall elementer",
-  "Select": "$n$ = antall elementer",
   "Rotfestede trær": "$d$ = antall barn til noden",
   "Tree-Search (iterativ og rekursiv)": "$h$ = høyden målt i kanter, $n$ = antall noder",
   "Tree-Minimum, Tree-Maximum, Tree-Successor og Tree-Predecessor": "$h$ = høyden målt i kanter, $n$ = antall noder",

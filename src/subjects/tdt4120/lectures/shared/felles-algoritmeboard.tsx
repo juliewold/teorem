@@ -1,5 +1,4 @@
 // Plassering av elementer og klammer (colX, spanX) og AlgoBoard.
-// Flyttet hit fra felles-algoritmefigurer.tsx for å bryte importsyklusen med felles-simuleringer-clrs.tsx.
 import * as React from "react";
 import { CL } from "./felles-farger";
 import type { BoardArrow, BoardBracket, BoardGroup, BoardItem, BoardRing } from "./felles-typer";
