@@ -16,7 +16,7 @@ export const LECTURE_F5 = defineLecture({
     { id: 6, label: "5.6", title: "Funksjoner som bruker hverandre" },
     { id: 7, label: "5.7", title: "Del problemet i funksjoner" },
     { id: 8, label: "5.8", title: "Test funksjonen og finn feilen" },
-    { id: 9, label: "5.9", title: "Oppgaver på eksamensnivå" },
+    { id: 9, label: "5.9", title: "Oppgaver med funksjoner" },
     { id: 10, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
