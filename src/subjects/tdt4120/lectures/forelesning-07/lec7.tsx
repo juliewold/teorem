@@ -9,29 +9,19 @@ import { LessonDefinitions } from "../../../../components/lesson/LessonDefinitio
 import { LessonFormula } from "../../../../components/lesson/LessonFormula/LessonFormula";
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
-import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { rt } from "../../../../components/lesson/teachingText";
+import { ActivitySelectorSimulation } from "../../bibliotek/algoritmer/activity-selector/Simulering";
+import { DecodePfcSimulation } from "../../bibliotek/algoritmer/decode-pfc/Simulering";
+import { FractionalKnapsackSimulation } from "../../bibliotek/algoritmer/fractional-knapsack/Simulering";
+import { HuffmanSimulation } from "../../bibliotek/algoritmer/huffman/Simulering";
+import { RECURSIVE_ACTIVITY_SELECTOR_CODE } from "../../bibliotek/algoritmer/recursive-activity-selector/pseudokode";
+import { GreedyCoins } from "../../bibliotek/gradighet/Begrepsfigurer";
+import { CODE_COLOURS, CODE_WINDOW } from "../../bibliotek/gradighet/farger";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { Problem, TopicGoal } from "../shared/TopicIntro";
-import { SimDecode } from "./lec7-decode";
 import { SimDrink } from "./lec7-drink";
-import { VCODE7, WIN7 } from "./lec7-farger";
-import { ActCounterFig, AntenneFig, CoinFig, ExchangeFig, HuffBytteFig, HuffProblemFig, RyggsekkForskjellFig } from "./lec7-figurer";
-import { SimFraksjonell } from "./lec7-simuleringer";
-import { SimActivitySelector, SimHuffman } from "./lec7-slide-sim";
-
-// Lysarkets pseudokode for Rec-Act-Sel (lysark 90–99).
-export const REC_ACT_CODE: CodeLine[] = [
-  { hdr: true, t: "Rec-Act-Sel(s, f, k, n)" },
-  { n: "1", ln: 1, t: "m = k + 1" },
-  { n: "2", ln: 2, t: "while m ≤ n and s[m] < f[k]" },
-  { n: "3", ln: 3, t: "  m = m + 1" },
-  { n: "4", ln: 4, t: "if m ≤ n" },
-  { n: "5", ln: 5, t: "  S = Rec-Act-Sel(s, f, m, n)" },
-  { n: "6", ln: 6, t: "  return {a_m} ∪ S" },
-  { n: "7", ln: 7, t: "else return ∅" }
-];
+import { ActCounterFig, AntenneFig, ExchangeFig, HuffBytteFig, HuffProblemFig, RyggsekkForskjellFig } from "./lec7-figurer";
 
 function Greedy() {
   return (
@@ -41,7 +31,7 @@ function Greedy() {
       <p>En grådig algoritme gjør <b>ett valg om gangen</b>. Den tar det som ser best ut akkurat nå, og løser resten på samme måte. Den ser aldri tilbake.</p>
       <h3>Lokalt beste og totalt beste</h3>
       <p>Betal 65 kr med så få mynter som mulig. Mynter: 1, 15, 30, 45, 50, 60 og 100 kr, ubegrenset antall av hver.</p>
-      <CoinFig />
+      <GreedyCoins />
       <p>Det lokalt beste valget er 60 kr, fordi det er størst under 65. Da står vi igjen med 5 kr, som krever fem mynter. <b>Det lokalt beste valget var ikke det globalt beste.</b></p>
       <h3>Når fungerer det?</h3>
       <p>Ett motseksempel er nok til å avvise en grådig regel. Grådig fungerer der bevisene holder, for eksempel for fraksjonell ryggsekk (tema 2) og aktivitetsutvelgelse (tema 3).</p>
@@ -90,7 +80,7 @@ function FractionalKnapsack() {
         <li>Ta hele gjenstander til neste ikke får plass.</li>
         <li>Ta akkurat det som får plass, eller stopp hvis alle gjenstander er brukt.</li>
       </ol>
-      <SimFraksjonell />
+      <FractionalKnapsackSimulation />
       <LectureFold title="Fordypning: bytteargumentet formelt">
         <p>{rt("La $g$ ha størst verdi per kilo. Målet er å ta $\\min(w_g,W)$ kilo av den. Start med en optimal sekk: fyll eventuell ledig plass med $g$, og bytt deretter like mye vekt fra andre gjenstander til $g$ til målet er nådd. Ved lik kilopris er byttet også trygt.")}</p>
         <p>Etter valget må resten være optimal for den ledige kapasiteten. Ellers kunne vi byttet inn en bedre rest og økt totalverdien.</p>
@@ -119,7 +109,7 @@ function ActivitySelection() {
     <div>
       <TopicGoal goal="velge flest mulig aktiviteter med Greedy-Activity-Selector, og forklare hvorfor vi tar den som slutter tidligst (G2, G3)." why="Mange eksamensoppgaver er det samme problemet i en ny drakt, for eksempel konserter eller kanaler." />
       <Problem problem="Velge flest mulig aktiviteter uten overlapp. Neste aktivitet kan starte akkurat ved forrige sluttid." input="Aktiviteter med start $s$ og slutt $f > s$." result="En størst mulig mengde aktiviteter der ingen overlapper." />
-      <SimActivitySelector />
+      <ActivitySelectorSimulation />
       <h3>Hvorfor den som slutter tidligst?</h3>
       <p>Den aktiviteten som slutter tidligst, etterlater mest tid til de andre. Når vi har valgt den, står bare aktiviteter som starter etter den igjen.</p>
       <h3>Andre grådige regler feiler</h3>
@@ -130,7 +120,7 @@ function ActivitySelection() {
       <ExchangeFig />
       <LectureFold title="Fordypning: den rekursive versjonen (lysark 90–99)">
         <p>{rt("Rec-Act-Sel velger den første lovlige aktiviteten etter $a_k$, og løser resten rekursivt. Ved start kan $a_k$ være en fiktiv aktivitet som slutter før alle andre starter. Den iterative versjonen tar de samme valgene. I simuleringen velger begge $a_1$, $a_4$, $a_8$ og $a_{11}$.")}</p>
-        <PseudocodeWindow lines={REC_ACT_CODE} title="Rec-Act-Sel(s, f, k, n)" colors={VCODE7} colorVars={WIN7} fontSize="clamp(12px, 2.4vw, 15px)" />
+        <PseudocodeWindow lines={RECURSIVE_ACTIVITY_SELECTOR_CODE} title="Rec-Act-Sel(s, f, k, n)" colors={CODE_COLOURS} colorVars={CODE_WINDOW} fontSize="clamp(12px, 2.4vw, 15px)" />
       </LectureFold>
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretiden til aktivitetsutvelgelse" rowNames columns={["Del", "Kjøretid", "Merknad"]} rows={[
@@ -176,9 +166,9 @@ function HuffmanCodes() {
       <p>Derfor kan bitene leses uten skilletegn. I treet er <b>venstre kant 0</b> og <b>høyre kant 1</b>. Koden for et tegn er bitene fra roten ned til bladet.</p>
       <h3>Bygg treet: slå sammen de to minste</h3>
       <p>Grådig regel: slå sammen de to letteste trærne i køen under en ny node. Den nye noden har summen av frekvensene, og settes tilbake i køen som om den var ett tegn.</p>
-      <SimHuffman />
+      <HuffmanSimulation />
       <h3>Dekoding: les koden fra treet</h3>
-      <SimDecode />
+      <DecodePfcSimulation />
       <h3>Hvor mange bit?</h3>
       <p>Kodelengden er dybden i treet. Antall bit i en fil er summen av frekvens · kodelengde over alle tegn.</p>
       <LessonTable label="Antall bit for hvert tegn" rowNames columns={["Tegn", "Frekvens", "Kode", "Kodelengde", "Bit totalt"]} rows={[

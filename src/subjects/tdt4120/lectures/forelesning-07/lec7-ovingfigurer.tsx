@@ -1,5 +1,6 @@
 // Figurer til øving 7 (kortene i eksamen/lec7-kort.tsx). Fargene er de samme variablene som i resten av forelesning 7.
 import type { CSSProperties } from "react";
+import "../../bibliotek/gradighet/gradighet.css";
 
 // Brønnbygging (oppgave 20): landsbyer på veien og brønnene som greedy setter ut, med r = 2.
 // Landsbyene ligger på 1, 3, 4, 8, 9 og 12. Første brønn settes på 1 + 2 = 3, og dekker [1, 5].

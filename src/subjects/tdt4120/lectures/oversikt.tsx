@@ -11,8 +11,8 @@ import {
 import { BruteFigur } from "./forelesning-01/lec1-intro";
 import { DirectFig } from "./forelesning-02a/lec2a-sim";
 import { StableSortFigure } from "../bibliotek/sortering/StabilFigur";
-import { DelinstansFig } from "./forelesning-06/lec6-figurer";
-import { CoinFig } from "./forelesning-07/lec7-figurer";
+import { SubproblemGraph } from "../bibliotek/dynamisk-programmering/Begrepsfigurer";
+import { GreedyCoins } from "../bibliotek/gradighet/Begrepsfigurer";
 import { SpanningTreeExamples } from "../bibliotek/spenntraer/Begrepsfigurer";
 import { FastestWayFigure } from "../bibliotek/korteste-vei/Begrepsfigurer";
 import { WeightMatrixFigure } from "../bibliotek/korteste-vei-alle-par/Begrepsfigurer";
@@ -123,8 +123,8 @@ const OVERVIEW_FIGURE = {
   "1": BruteFigur,
   "2a": DirectFig,
   "4": StableSortFigure,
-  "6": DelinstansFig,
-  "7": CoinFig,
+  "6": SubproblemGraph,
+  "7": GreedyCoins,
   "9": SpanningTreeExamples,
   "10": FastestWayFigure,
   "11": WeightMatrixFigure,

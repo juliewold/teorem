@@ -19,6 +19,26 @@ det nesten ikke synes. Ferdigtiden under er også svak. Lyst tema er riktig.
 **Forslag til retting.** Bruk hele rollefargen til `u`, også tekstfargen, i `RootOrder` i
 `bibliotek/algoritmer/strongly-connected-components/Figur.tsx`.
 
+## Cachen i CUT-ROD′ viser alle svarene fra første steg
+
+I simuleringen av stavkapping med memoisering viser boksen med lagrede svar alle de fire ferdige svarene allerede i første steg. Den skal
+fylles etter hvert som svarene regnes ut. Treet, tallene og forklaringene er riktige.
+
+**Forslag til retting.** Gi hvert steg en kopi av de lagrede svarene (`{ ...stored }`) i `bibliotek/dynamisk-programmering/kuttrekursjon.ts`.
+
+## Ulik telling i sammenligningen av kalltrærne
+
+I forelesning 6 (stavkapping) sier figuren som sammenligner kalltrærne «8 nye beregninger» med lagring. Simuleringen sier
+«4 utregninger, 3 oppslag». Figuren teller også kallene til grunntilfellet, og simuleringen gjør ikke det.
+
+**Forslag til retting.** Velg én måte å telle på, og bruk den både i `RekMemoFig` i `forelesning-06/lec6-tema2.tsx` og i simuleringen.
+
+## Punktum som desimaltegn i fraksjonell ryggsekk
+
+Figuren og tabellen viser 2.5, mens teksten viser 2,5. Norsk tekst skal ha komma.
+
+**Forslag til retting.** Bruk komma i `oneDecimal` i `bibliotek/algoritmer/fractional-knapsack/Figur.tsx`.
+
 ## Svak kontrast på farget bakgrunn
 
 Målt i startvisningen i alle temaene, 25. desember 2026. Laveste kontrast er 3,8:1, i ett tall i figuren i `f3/3`. Ellers gjelder det

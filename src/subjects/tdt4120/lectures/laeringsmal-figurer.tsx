@@ -19,12 +19,14 @@ import { MaxHeapifySimulation } from "../bibliotek/algoritmer/max-heapify/Simule
 import { TreeInsertSimulation } from "../bibliotek/algoritmer/tree-insert/Simulering";
 import { TreeConcepts } from "../bibliotek/trestrukturer/Begrepsfigurer";
 import { HeightSimulation } from "../bibliotek/trestrukturer/HoydeSimulering";
-import { DelinstansFig, OptDelFig } from "./forelesning-06/lec6-figurer";
-import { OverlappTre } from "./forelesning-06/lec6-intro";
-import { SimLCSLength } from "./forelesning-06/lec6-lcs";
-import { SimRodBottomUp, SimRodMemo, SimRodPrint } from "./forelesning-06/lec6-rod";
-import { SimKnapsackFill } from "./forelesning-06/lec6-ryggsekk";
-import { SimActivitySelector, SimHuffman } from "./forelesning-07/lec7-slide-sim";
+import { ActivitySelectorSimulation } from "../bibliotek/algoritmer/activity-selector/Simulering";
+import { BottomUpCutRodSimulation } from "../bibliotek/algoritmer/bottom-up-cut-rod/Simulering";
+import { HuffmanSimulation } from "../bibliotek/algoritmer/huffman/Simulering";
+import { KnapsackSimulation } from "../bibliotek/algoritmer/knapsack/Simulering";
+import { LcsLengthSimulation } from "../bibliotek/algoritmer/lcs-length/Simulering";
+import { CutRodComparison } from "../bibliotek/algoritmer/memoized-cut-rod/Sammenligning";
+import { PrintCutRodSimulation } from "../bibliotek/algoritmer/print-cut-rod-solution/Simulering";
+import { LongestPathCounterexample, OverlappingCalls, SubproblemGraph } from "../bibliotek/dynamisk-programmering/Begrepsfigurer";
 import { BfsSimulation } from "../bibliotek/algoritmer/bfs/Simulering";
 import { DfsSimulation } from "../bibliotek/algoritmer/dfs/Simulering";
 import { DisjointSetsSimulation } from "../bibliotek/algoritmer/disjoint-sets/Simulering";
@@ -73,16 +75,16 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "E3": TreeConcepts,
   "E4": TreeInsertSimulation,
   "E5": HeightSimulation,
-  "F1": DelinstansFig,
-  "F2": OptDelFig,
-  "F3": SimRodMemo,
-  "F4": SimRodBottomUp,
-  "F5": SimRodPrint,
-  "F7": OverlappTre,
-  "F8": SimLCSLength,
-  "F9": SimKnapsackFill,
-  "G3": SimActivitySelector,
-  "G4": SimHuffman,
+  "F1": SubproblemGraph,
+  "F2": LongestPathCounterexample,
+  "F3": CutRodComparison,
+  "F4": BottomUpCutRodSimulation,
+  "F5": PrintCutRodSimulation,
+  "F7": OverlappingCalls,
+  "F8": LcsLengthSimulation,
+  "F9": KnapsackSimulation,
+  "G3": ActivitySelectorSimulation,
+  "G4": HuffmanSimulation,
   "H2": BfsSimulation,
   "H3": DfsSimulation,
   "H5": TopologicalSortSimulation,
