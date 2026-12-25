@@ -5,22 +5,22 @@ import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER, TILFELDIG } from "./eksempler";
 
-// Tema 6.12: oppgaver på eksamensnivå.
+// Tema 6.12: oppgaver med lister.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Lister går igjen i mange av oppgavene på eksamen. Disse oppgavene dekker typene som har gått igjen de siste årene.</p>
+      <p>Oppgavene bruker lister på de måtene du har lært i denne forelesningen.</p>
 
       <h3>Oppgave 1: Hvilken type?</h3>
       <p>Hvilken type har hvert uttrykk? Velg Error hvis det gir feil. Hvert uttrykk starter med den samme listen:</p>
       <Kode kode="c = [1, 2]" />
       <Kryssoppgave svar="type" uttrykk={EKSAMEN.typer} med="c = [1, 2]" valg={["int", "list", "tuple", "NoneType", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som oppgavene om datatyper og listeoperasjoner høsten 2025 og i august 2026. Uttrykkene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 2: Slicing</h3>
       <Kode kode={'s = "python"'} />
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.utdrag} med="s = 'python'" valg={["'pyt'", "'hon'", "'pto'", "'nohtyp'", "''"]} />
-      <p className="itgk-merk">Samme oppgavetype som «Slicing» høsten 2025, som ga 4 %. Teksten er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Hva er igjen i listene?</h3>
       <Kode kode={PROGRAM.metoder} />
@@ -30,7 +30,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hvilke tre linjer skrives ut?</p>
       </ProvSelv>
-      <p className="itgk-merk">At metodene gir <code>None</code>, var en egen oppgave både høsten 2025 og i august 2026. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 4: Lister i funksjoner</h3>
       <Kode kode={PROGRAM.funksjon} />
@@ -82,7 +82,7 @@ export function TemaEksamen() {
       </>}>
         <p>Rett koden. Må du bytte ut <code>for</code> med <code>while</code>?</p>
       </ProvSelv>
-      <p className="itgk-merk">Trekning av ulike tall har vært med på begge de to siste eksamenene. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 7: Gjennomsnitt per person</h3>
       <p>Hver rad i <code>data</code> er et navn fulgt av minst ett tall, for eksempel <code>["Ali", 4, 6]</code>. Skriv <code>snittliste(data)</code>, som returnerer en liste med tupler på formen <code>(navn, gjennomsnitt)</code>.</p>
@@ -93,7 +93,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hva skal funksjonen returnere for en tom liste?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som den største listeoppgaven høsten 2025, som ga 6,4 %. Oppgaven er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 8: Jevn ut en måling</h3>
       <p><code>glatt(tall)</code> skal returnere en ny liste der hvert tall er byttet ut med gjennomsnittet av seg selv og de to naboene. Det første og det siste tallet skal stå uendret.</p>
@@ -106,7 +106,7 @@ export function TemaEksamen() {
       </>}>
         <p>Regn ut <code>glatt([0, 3, 9, 0])</code> for hånd først. Hvorfor trenger du en kopi?</p>
       </ProvSelv>
-      <p className="itgk-merk">Beregninger med naboer i en liste har vært gitt flere ganger, blant annet i 2024 og høsten 2025. Oppgaven er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
       <Husk>Still tre spørsmål til hver listeoppgave: Trenger jeg verdien eller plassen? Skal listen endres, eller skal jeg lage en ny? Hva skjer med en tom liste?</Husk>
     </div>
   );
