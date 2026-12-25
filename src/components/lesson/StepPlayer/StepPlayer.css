@@ -1,7 +1,10 @@
 /* The figure on the left, with the controls, code, variables and explanation on the right. They stack when there is no room. */
 .fl-root .step-player { margin: 12px 0; padding: 8px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
-.step-player-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.step-player-header { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
 .step-player-header b { font-size: 16px; }
+/* Room for the last step from the start, so the title never wraps in the middle of a run. */
+.step-player-header .counter { flex: none; text-align: right; }
+.fl-root .step-player-intro { max-width: none; margin: 4px 0 2px; font-size: 15px; line-height: 1.45; }
 .step-player-body { display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; margin-top: 6px; }
 .step-player-phase { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 10px; background: var(--line); font-size: 14px; font-weight: var(--weight-semibold); }
 .step-player-main { display: flex; flex: 1 1 360px; flex-direction: column; min-width: 0; }
@@ -12,6 +15,8 @@
 .step-player-figure:has(> .step-player-beside) { flex-wrap: wrap; gap: 8px 12px; }
 .step-player-drawing { flex: 1 1 340px; min-width: 0; }
 .step-player-beside { flex: none; max-width: 100%; overflow-x: auto; }
+/* A figure with a maximum width stays in the middle. */
+.step-player-centered { width: 100%; }
 .step-player-side { flex: 0 1 clamp(340px, 39%, 440px); min-width: min(100%, 280px); }
 .is-even .step-player-main { flex-grow: 1.4; }
 .is-even .step-player-side { flex: 1 1 340px; }
@@ -32,11 +37,16 @@
 .step-player-controls { display: flex; flex-wrap: wrap; gap: 5px; }
 .step-player-controls + .step-player-controls { margin-top: 5px; }
 .fl-root .step-player-controls button { min-height: 30px; padding: 4px 9px; font-size: 14px; }
+/* Play and pause share one button. Both labels take up space, so the buttons after it never move. */
+.step-player-toggle { display: inline-grid; }
+.step-player-toggle > span { grid-area: 1 / 1; text-align: center; }
+.step-player-toggle > [aria-hidden="true"] { visibility: hidden; }
 .step-player-side .pseudocode-window { margin-top: 8px; }
 .step-player-explanation { margin-top: 8px; padding: 6px 10px; border: 1px solid var(--explanation-border); border-radius: 10px; background: var(--explanation-surface); color: var(--explanation-text); }
 .step-player-heading { font-size: 17px; font-weight: var(--weight-semibold); }
 .step-player-finished { margin-right: 8px; color: var(--explanation-success); }
 .step-player-text { margin-top: 2px; font-size: 15px; line-height: 1.4; }
+.step-player-answer { margin-top: 4px; font-size: 14px; font-weight: var(--weight-semibold); }
 .step-player-note { margin-top: 4px; font-size: 14px; }
 .fl-root .step-player-counters { min-height: 20px; margin: 6px 0 0; gap: 0 10px; font-size: 13px; }
 /* Variables as plain lines, "name = value", in the colour of the variable. */

@@ -76,15 +76,16 @@ const ACT_STEPS = actSteps();
 
 // Tidslinjen: hver aktivitet er en bar. Valgte er grønnturkis (A), og grønne når algoritmen er ferdig.
 // Aktiviteten vi vurderer er gull (m), forkastede er stiplet og grå, og f[k] er den lilla streken.
+const rowH = 26;
+const TOP = 18; // plass over radene til etiketten for f[k]
+const TIMELINE_H = ACT_NAMES.length * rowH + 22 + TOP;
 function ActTimeline({ view }: { view: ActView }) {
-  const rowH = 26, labW = 40, maxT = 17;
+  const labW = 40, maxT = 17;
   const pct = (t: number) => (t / maxT) * 100;
-  const TOP = 18; // plass over radene til etiketten for f[k]
-  const H = ACT_NAMES.length * rowH + 22 + TOP;
   // Farger som CSS-variabler (lec7.css): samme roller som før, men mørke, nøytrale bakgrunner i mørk modus.
   const tint = (role: string) => `color-mix(in srgb, var(--t7-${role}) 26%, var(--surface))`;
   return (
-    <div style={{ position: "relative", height: H, margin: "0 0 10px", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", overflow: "hidden" }}>
+    <div style={{ position: "relative", height: TIMELINE_H, boxSizing: "border-box", border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", overflow: "hidden" }}>
       {ACT_NAMES.map((nm, i) => (
         <div key={"l" + i} style={{ position: "absolute", left: 6, top: TOP + i * rowH + 5, fontWeight: 600, fontSize: 13 }}>{nm}</div>
       ))}
@@ -117,10 +118,10 @@ function ActTimeline({ view }: { view: ActView }) {
 
 export function SimActivitySelector() {
   return (
-    <Sim7 title="Greedy-Activity-Selector: elleve aktiviteter (CLRS 15.1)" steps={ACT_STEPS} code={ACT_CODE}
+    <Sim7 title="Greedy-Activity-Selector: elleve aktiviteter (CLRS 15.1)" steps={ACT_STEPS} code={ACT_CODE} codeTitle="Greedy-Activity-Selector"
       desc={ACT_DESC}
       intro={"Vi vil velge flest mulig aktiviteter som ikke overlapper. Aktivitetene er sortert etter sluttid. Den lilla streken viser sluttiden til siste valgte aktivitet (f[k])."}
-      renderFigure={st => <ActTimeline view={st.view} />} figH={312} minYellow={100} morkGul />
+      renderFigure={st => <ActTimeline view={st.view} />} figH={TIMELINE_H} />
   );
 }
 
@@ -333,9 +334,9 @@ function HuffExtra(st: HuffSteg) {
 
 export function SimHuffman() {
   return (
-    <Sim7 title="Huffman: slå sammen de to minste trærne (CLRS 15.3)" steps={HUFF_STEPS} code={HUFF_CODE}
+    <Sim7 title="Huffman: slå sammen de to minste trærne (CLRS 15.3)" steps={HUFF_STEPS} code={HUFF_CODE} codeTitle="Huffman"
       desc={HUFF_DESC}
       intro={"Huffman bygger treet nedenfra: vi slår sammen de to minste trærne. Sjeldne tegn havner dypt, og får lange koder."}
-      renderFigure={st => <HuffFigure st={st} />} extra={HuffExtra} figH={270} extraH={150} minYellow={90} morkGul />
+      renderFigure={st => <HuffFigure st={st} />} extra={HuffExtra} figH={270} />
   );
 }

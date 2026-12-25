@@ -4,8 +4,8 @@
 import * as React from "react";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { rt } from "../shared/felles-komponenter";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 
 const box = (extra = {}) => ({
   border: "2px solid var(--fg)", borderRadius: 8, background: "var(--surface)", color: "var(--fg)",
@@ -60,62 +60,45 @@ export function tellEvents(A) {
 
 const LINE_TILE = { "1": "var(--amber)", "2": "var(--blue)", "3": "var(--teal)", "4": "var(--muted)" };
 
+const TELL_EV = tellEvents(TELL_A);
+const TELL_COL = { i: "var(--blue)", sum: "var(--amber)", n: "var(--pink)" };
+const tellVars = (names, values) => (
+  <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 16px", fontSize: 18, fontWeight: 600, marginTop: 8 }}>
+    {names.map(name => <span key={name} style={{ color: TELL_COL[name] }}>{name} = {values[name] ?? "–"}</span>)}
+  </div>
+);
 export function TellSteg() {
-  const EV = React.useMemo(() => tellEvents(TELL_A), []);
-  const [k, setK] = React.useState(0);
-  const e = EV[k];
   const n = TELL_A.length;
-  const last = k === EV.length - 1;
-  const btn = { minHeight: 32, padding: "4px 10px" };
   return (
-    <section className="viz-wrap" aria-label="Tell operasjoner">
-      <div className="viz-head">
-        <b className="viz-title">Tell hver operasjon</b>
-        <span className="counter">Operasjon {k + 1} av {EV.length}</span>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 8 }}>
-        <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-          <PseudocodeWindow lines={TELL_CODE} active={[e.line]} title="Summer tallene i A" maxHeight={260} />
-        </div>
-        <div style={{ flex: "1 1 300px", minWidth: 0 }}>
-          <div style={{ display: "flex", gap: 6, marginBottom: 6 }}>
-            {TELL_A.map((v, idx) => (
-              <div key={idx} style={{ textAlign: "center" }}>
-                <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{idx + 1}</div>
-                <div style={box({ width: 48, height: 52, fontSize: 22, borderColor: e.cur === idx + 1 ? "var(--teal)" : "var(--fg)", borderWidth: e.cur === idx + 1 ? 4 : 2, color: "var(--fg)" })}>{v}</div>
-              </div>
-            ))}
-            <span style={{ alignSelf: "center", marginLeft: 8, fontWeight: 600, color: "var(--teal)" }}>A</span>
-          </div>
-          <div style={{ display: "flex", gap: 16, fontSize: 20, fontWeight: 600, margin: "6px 0 10px" }}>
-            <span style={{ color: "var(--blue)" }}>i = {e.i === null ? "–" : e.i}</span>
-            <span style={{ color: "var(--amber)" }}>sum = {e.sum}</span>
-            <span style={{ color: "var(--pink)" }}>n = {n}</span>
-          </div>
-          <div style={{ padding: "8px 10px", borderRadius: 10, background: "var(--surface)", border: "1px solid var(--line)", minHeight: 52, fontSize: 17, fontWeight: 600 }} aria-live="polite">
-            {e.txt}
-          </div>
-          <ReservertHoyde steg={EV} st={e} vis={s => (
-            <div style={{ marginTop: 10, display: "flex", flexWrap: "wrap", gap: 4 }} aria-label="Operasjoner så langt">
-              {EV.slice(0, EV.indexOf(s) + 1).map((h, idx) => (
-                <span key={idx} style={box({ width: 30, height: 30, fontSize: 13, borderColor: LINE_TILE[h.line], color: LINE_TILE[h.line], borderWidth: 2 })}>{h.line}</span>
-              ))}
+    <StepPlayer
+      title="Tell hver operasjon"
+      steps={TELL_EV}
+      columns="even"
+      figure={e => (
+        <div style={{ display: "flex", gap: 6 }}>
+          {TELL_A.map((v, idx) => (
+            <div key={idx} style={{ textAlign: "center" }}>
+              <div style={{ fontSize: 12, color: "var(--muted)", fontWeight: 600 }}>{idx + 1}</div>
+              <div style={box({ width: 48, height: 52, fontSize: 22, borderColor: e.cur === idx + 1 ? "var(--teal)" : "var(--fg)", borderWidth: e.cur === idx + 1 ? 4 : 2 })}>{v}</div>
             </div>
-          )} />
-          <div className="row" style={{ marginTop: 10, gap: 6, flexWrap: "wrap" }}>
-            <button style={btn} onClick={() => setK(0)}>⏮ Start</button>
-            <button style={btn} onClick={() => setK(Math.max(0, k - 1))} disabled={k === 0}>◀ Forrige</button>
-            <button style={btn} onClick={() => setK(Math.min(EV.length - 1, k + 1))} disabled={last}>Neste ▶</button>
-            <button style={btn} onClick={() => setK(EV.length - 1)}>⏭ Slutt</button>
-          </div>
-          <ReservertHoyde steg={EV} st={e} vis={s => (EV.indexOf(s) === EV.length - 1 ? (
-            <p style={{ margin: "10px 0 0", fontWeight: 600 }}>
-              {rt(`Totalt ${EV.length} operasjoner. Med $n = ${n}$ blir det $2n + 3 = ${2 * n + 3}$.`)}
-            </p>
-          ) : null)} />
+          ))}
+          <span style={{ alignSelf: "center", marginLeft: 8, fontWeight: 600, color: "var(--teal)" }}>A</span>
         </div>
-      </div>
-    </section>
+      )}
+      belowFigure={e => (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }} aria-label="Operasjoner så langt">
+          {TELL_EV.slice(0, TELL_EV.indexOf(e) + 1).map((h, idx) => (
+            <span key={idx} style={box({ width: 30, height: 30, fontSize: 13, borderColor: LINE_TILE[h.line], color: LINE_TILE[h.line] })}>{h.line}</span>
+          ))}
+        </div>
+      )}
+      code={e => <PseudocodeWindow lines={TELL_CODE} active={[e.line]} title="Summer tallene i A" />}
+      variables={e => tellVars(["i", "sum", "n"], { ...e, n })}
+      explanation={e => ({
+        heading: e.txt,
+        text: e === TELL_EV.at(-1) && rt(`Totalt ${TELL_EV.length} operasjoner. Med $n = ${n}$ blir det $2n + 3 = ${2 * n + 3}$.`),
+      })}
+    />
   );
 }
 
@@ -167,78 +150,57 @@ export function EnLokkeFigur() {
 }
 
 // ---------- 4. Løkker i løkker gir kvadratisk kjøretid ----------
+const LOOP_CODE = ["for i = 1 to n", "  for j = 1 to n", "    m = m + 1"].map((t, k) => ({ n: String(k + 1), t }));
+/** Steg k er etter k operasjoner. */
+const loopSteps = n => Array.from({ length: n * n + 1 }, (_, k) => ({ k, i: k ? Math.ceil(k / n) : null, j: k ? ((k - 1) % n) + 1 : null }));
 export function ToLokkerFigur() {
   const [n, setN] = React.useState(4);
-  const [k, setK] = React.useState(0); // antall utførte indre operasjoner
-  const [play, setPlay] = React.useState(false);
+  const steps = React.useMemo(() => loopSteps(n), [n]);
   const total = n * n;
-  React.useEffect(() => { setK(0); }, [n]);
-  React.useEffect(() => {
-    if (!play) return undefined;
-    if (k >= total) { setPlay(false); return undefined; }
-    const t = setTimeout(() => setK(v => v + 1), 380);
-    return () => clearTimeout(t);
-  }, [play, k, total]);
-  const curI = k === 0 ? null : Math.floor((k - 1) / n) + 1;
-  const curJ = k === 0 ? null : ((k - 1) % n) + 1;
-  const cell = (i, j) => {
-    const idx = (i - 1) * n + (j - 1);
-    const done = idx < k;
-    const now = idx === k - 1;
+  const range = Array.from({ length: n }, (_, r) => r + 1);
+  const cell = (i, j, k) => {
+    const nr = (i - 1) * n + j;
+    const colour = nr === k ? "var(--orange)" : "var(--teal)";
     return (
       <div key={`${i}-${j}`} style={box({
         width: "100%", aspectRatio: "1 / 1", maxWidth: 46, fontSize: 13,
-        background: now ? "var(--orange)" : done ? "var(--teal)" : "var(--surface)",
-        borderColor: now ? "var(--orange)" : done ? "var(--teal)" : "var(--line)",
-        color: done || now ? "var(--surface)" : "var(--muted)"
-      })}>{done || now ? "1" : ""}</div>
+        background: nr <= k ? colour : "var(--surface)", borderColor: nr <= k ? colour : "var(--line)", color: "var(--surface)"
+      })}>{nr <= k ? "1" : ""}</div>
     );
   };
-  const rows = Array.from({ length: n }, (_, r) => r + 1);
-  const cols = Array.from({ length: n }, (_, c) => c + 1);
-  const btn = { minHeight: 32, padding: "4px 10px" };
   return (
-    <section className="viz-wrap" aria-label="Kvadratisk kjøretid">
-      <div className="viz-head">
-        <b className="viz-title">To løkker i hverandre</b>
-        <span className="counter">Operasjoner: {k} av {total}</span>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "flex-start", marginTop: 8 }}>
-        <div style={{ flex: "0 1 auto" }}>
+    <>
+      <StepPlayer
+        key={n}
+        title="To løkker i hverandre"
+        steps={steps}
+        columns="even"
+        interval={380}
+        figure={({ k }) => (
           <div style={{ display: "grid", gridTemplateColumns: `28px repeat(${n}, minmax(28px, 46px))`, gap: 4, alignItems: "center" }}>
             <div />
-            {cols.map(j => <div key={"c" + j} style={{ textAlign: "center", fontWeight: 600, color: "var(--orange)" }}>j={j}</div>)}
-            {rows.map(i => (
+            {range.map(j => <div key={"c" + j} style={{ textAlign: "center", fontWeight: 600, color: "var(--orange)" }}>j={j}</div>)}
+            {range.map(i => (
               <React.Fragment key={"r" + i}>
                 <div style={{ fontWeight: 600, color: "var(--blue)" }}>i={i}</div>
-                {cols.map(j => cell(i, j))}
+                {range.map(j => cell(i, j, k))}
               </React.Fragment>
             ))}
           </div>
-        </div>
-        <div style={{ flex: "1 1 240px", minWidth: 0 }}>
-          <pre style={{ margin: 0, padding: "10px 12px", borderRadius: 10, background: "var(--code-bg)", border: "1px solid var(--line)", fontSize: 15, whiteSpace: "pre-wrap" }}>
-{`for i = 1 to n
-  for j = 1 to n
-    m = m + 1`}
-          </pre>
-          <p style={{ margin: "8px 0", fontWeight: 600 }}>
-            {curI === null ? "Start: ingen operasjoner ennå." : <>Nå: <span style={{ color: "var(--blue)" }}>i = {curI}</span>, <span style={{ color: "var(--orange)" }}>j = {curJ}</span>.</>}
-          </p>
-          <p style={{ margin: "4px 0" }}>{rt(`Den ytre løkken går $n = ${n}$ ganger. For hver av dem går den indre $n = ${n}$ ganger: $${n} \\cdot ${n} = ${total}$.`)}</p>
-          <div className="row" style={{ gap: 6, flexWrap: "wrap", marginTop: 8 }}>
-            <button style={btn} onClick={() => { setPlay(false); setK(0); }}>⏮ Start</button>
-            <button style={btn} onClick={() => setK(Math.min(total, k + 1))} disabled={k >= total}>Neste ▶</button>
-            <button style={btn} onClick={() => setPlay(!play)} disabled={k >= total}><SimPlayLabel playing={play} /></button>
-          </div>
-          <div className="slider" style={{ marginTop: 10 }}>
-            <label htmlFor="to-n">n = <span style={{ color: "var(--pink)", fontWeight: 600 }}>{n}</span></label>
-            <input id="to-n" type="range" min="1" max="7" value={n} onChange={e => { setPlay(false); setN(Number(e.target.value)); }} />
-          </div>
-          <p style={{ margin: "8px 0 0", fontWeight: 600 }}>Dobler vi <span style={{ color: "var(--pink)" }}>n</span>, blir antall operasjoner <b>fire ganger</b> så stort. Det er <b>kvadratisk</b>: Θ(n²).</p>
-        </div>
+        )}
+        code={({ k }) => <PseudocodeWindow lines={LOOP_CODE} active={k ? ["3"] : []} title="To løkker" />}
+        explanation={({ k, i, j }) => ({
+          heading: k ? <>Nå: <span style={{ color: "var(--v-i)" }}>i = {i}</span>, <span style={{ color: "var(--v-j)" }}>j = {j}</span>.</> : "Start: ingen operasjoner ennå.",
+          text: rt(`Den ytre løkken går $n = ${n}$ ganger. For hver av dem går den indre $n = ${n}$ ganger: $${n} \\cdot ${n} = ${total}$.`),
+        })}
+        footer={({ k }) => <StepCounters counters={[["Operasjoner", `${k} av ${total}`]]} />}
+      />
+      <div className="slider">
+        <label htmlFor="to-n">n = <span style={{ color: "var(--pink)", fontWeight: 600 }}>{n}</span></label>
+        <input id="to-n" type="range" min="1" max="7" value={n} onChange={e => setN(Number(e.target.value))} />
       </div>
-    </section>
+      <p style={{ margin: "8px 0 0", fontWeight: 600 }}>Dobler vi <span style={{ color: "var(--pink)" }}>n</span>, blir antall operasjoner <b>fire ganger</b> så stort. Det er <b>kvadratisk</b>: Θ(n²).</p>
+    </>
   );
 }
 

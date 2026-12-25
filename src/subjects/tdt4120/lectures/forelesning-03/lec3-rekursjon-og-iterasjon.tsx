@@ -1,8 +1,8 @@
 // Rekursjon og iterasjon i forelesning 3 (appendiks G). Stakksimuleringen brukes også i notatene.
-import { useState } from "react";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 import { rt } from "../../../../components/lesson/teachingText";
 
 const code = (lines: string[]): CodeLine[] => lines.map((t, k) => ({ n: String(k + 1), ln: k + 1, t }));
@@ -10,25 +10,23 @@ const SUM_CODE = code(["if i > n", "  return s", "return Sum(i + 1, n, s + i)"])
 const FACTORIAL_CODE = code(["S = tom stakk", "while n > 1", "  Push(S, n)", "  n = n − 1", "verdi = 1", "while S ikke er tom", "  verdi = Pop(S) · verdi", "return verdi"]);
 
 const STACK_STEPS = [
-  ["Kall F(3)", "–", "Ingen returverdi ennå"],
-  ["Kall F(2)", "3", "3 venter på å gange med returverdien"],
-  ["Kall F(1)", "3, 2", "2 venter på å gange med returverdien"],
-  ["Treff grunntilfellet", "3, 2", "F(1) returnerer 1"],
-  ["Ta av rammen for 2", "3", "2 · 1 = 2"],
-  ["Ta av rammen for 3", "–", "3 · 2 = 6"],
+  { action: "Kall F(3)", stack: "–", result: "Ingen returverdi ennå" },
+  { action: "Kall F(2)", stack: "3", result: "3 venter på å gange med returverdien" },
+  { action: "Kall F(1)", stack: "3, 2", result: "2 venter på å gange med returverdien" },
+  { action: "Treff grunntilfellet", stack: "3, 2", result: "F(1) returnerer 1" },
+  { action: "Ta av rammen for 2", stack: "3", result: "2 · 1 = 2" },
+  { action: "Ta av rammen for 3", stack: "–", result: "3 · 2 = 6" },
 ];
 
 export function StakkSimulering() {
-  const [step, setStep] = useState(0);
   return (
-    <>
-      <LessonTable label="Kallstakken for F(3)" columns={["Handling for F(3)", "Stakk fra bunn til topp", "Resultat"]} rows={[STACK_STEPS[step]]} />
-      <div aria-label="Steg i kallstakken">
-        <button type="button" className="navbtn" disabled={step === 0} onClick={() => setStep(step - 1)}>← Forrige</button>{" "}
-        <span aria-live="polite">Steg {step + 1} av {STACK_STEPS.length}</span>{" "}
-        <button type="button" className="navbtn" disabled={step === STACK_STEPS.length - 1} onClick={() => setStep(step + 1)}>Neste →</button>
-      </div>
-    </>
+    <StepPlayer
+      title="Kallstakken for F(3)"
+      steps={STACK_STEPS}
+      belowFigure={({ action, stack, result }) => (
+        <LessonTable label="Kallstakken for F(3)" columns={["Handling for F(3)", "Stakk fra bunn til topp", "Resultat"]} rows={[[action, stack, result]]} />
+      )}
+    />
   );
 }
 

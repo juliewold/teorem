@@ -7,15 +7,14 @@
 //   sammenlignede elementer får fargen til pekeren som peker på dem
 //   ferdig skrevne elementer får grønt fyll, og ferdige delarrayer også
 // Indekser vises som runde piller over elementene. Verdier vises som firkanter.
-import { Fragment, useContext, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
-import { GUL_BOKS } from "../shared/felles-gul-boks";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { MS_A, MS_CODE } from "../shared/felles-simuleringer-clrs";
+import { onYellow } from "./lec3-gul-tekst";
 import type { NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 
 const A0 = MS_A.slice();
 const N = A0.length;
@@ -289,15 +288,6 @@ function cellStyle(fill: Fill): CSSProperties {
 function MsTree({ st }: { st: Step }) {
   const H = yOf(2 * D) + CELL + 46 + CELL + 40;
   const wsTop = yOf(2 * D) + CELL + 46;   // L og R ligger rett under det øverste flettede nivået
-  const ref = useRef<HTMLDivElement>(null);
-  const [S, setS] = useState(1);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(() => setS(Math.min(1.25, Math.max(0.4, el.clientWidth / W))));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
   const { nodes, ws } = st;
   const cellX = (node: TreeNode, idx: number) => node.cx + (idx - (node.len - 1) / 2) * CSP;
   const cellY = (node: TreeNode) => yOf(node.row);
@@ -360,8 +350,8 @@ function MsTree({ st }: { st: Step }) {
 
   const focusNode = st.focus ? nodes[st.focus] : null;
   return (
-    <div ref={ref} style={{ width: "100%", height: H * S, overflow: "hidden", display: "flex", justifyContent: "center" }} aria-label="Merge-Sort: trestruktur med oppdeling og flettingen">
-      <div style={{ position: "relative", flex: "0 0 auto", width: W, height: H, transform: `scale(${S})`, transformOrigin: "top center" }}>
+    <FitFig w={W} h={H} maxScale={1.15}>
+      <div style={{ position: "relative", width: W, height: H }} aria-label="Merge-Sort: trestruktur med oppdeling og flettingen">
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
           <defs>
             <marker id="ms-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--muted)" /></marker>
@@ -408,54 +398,24 @@ function MsTree({ st }: { st: Step }) {
         })}
         {markerEls}
       </div>
-    </div>
+    </FitFig>
   );
 }
 
-// Layout: figur til venstre; kodevindu, variabelpanel og gul forklaringsboks til høyre.
 export function SimMergeNew() {
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(MS_STEPS_NEW.length);
-  const cur = Math.min(S.i, MS_STEPS_NEW.length - 1);
-  const st = MS_STEPS_NEW[cur];
-  const btn = { minHeight: 30, padding: "4px 7px", fontSize: 13 };
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 380px", minWidth: 0 }}>
-          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsTree st={s} />} />
-        </div>
-        <div style={{ flex: "0 1 440px", minWidth: "min(100%, 300px)" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-            <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= MS_STEPS_NEW.length - 1} style={btn}>Neste ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-          </div>
-          <span className="counter" style={{ display: "block", textAlign: "right", fontSize: 13, marginTop: 2 }}>Steg {cur + 1}/{MS_STEPS_NEW.length}</span>
-          {showCode && (
-            <div style={{ marginTop: 6 }}>
-              <PseudocodeWindow lines={MS_CODE} active={st.lines} title="MERGE-SORT og MERGE" maxHeight={420} colors={MS_CODE_COL} colorVars={MS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.4} />
-            </div>
-          )}
-          <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => <MsVars vars={s.vars} />} />
-          {showExplanation && (
-            <ReservertHoyde steg={MS_STEPS_NEW} st={st} vis={s => (
-              <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 96, boxSizing: "border-box", color: "#1c1917", ...MS_YELLOW }} aria-live="polite">
-                {s.eq && <div style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.45 }}>{msRich(s.eq)}</div>}
-                {s.txt && <div style={{ fontSize: 16, marginTop: 6, lineHeight: 1.5 }}>{msRich(s.txt)}</div>}
-                {s.note && <div style={{ fontSize: 14, marginTop: 6, lineHeight: 1.45, opacity: 0.9 }}>{msRich(s.note)}</div>}
-                {s.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {s.cond}</div>}
-              </div>
-            )} />
-          )}
-          <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-            {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
-          </div>
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title="Merge-Sort: del, sorter og flett"
+      steps={MS_STEPS_NEW}
+      figure={step => <div className="step-player-centered" style={{ maxWidth: W * 1.15 }}><MsTree st={step} /></div>}
+      code={step => <PseudocodeWindow lines={MS_CODE} active={step.lines} title="MERGE-SORT og MERGE" colors={MS_CODE_COL} colorVars={MS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.35} />}
+      variables={step => <MsVars vars={step.vars} />}
+      explanation={step => ({
+        heading: onYellow(msRich(step.eq)), text: step.txt && onYellow(msRich(step.txt)), answer: step.cond,
+        extra: step.note && <div className="step-player-note">{onYellow(msRich(step.note))}</div>,
+      })}
+      footer={step => <StepCounters counters={step.counters} />}
+    />
   );
 }
 
@@ -479,5 +439,3 @@ function MsVars({ vars }: { vars: Variable[] }) {
 
 const MS_CODE_COL = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(--v-i)", j: "var(--v-j)", k: "var(--v-k)", L: "var(--v-L)", R: "var(--v-R)", A: "var(--v-A)" };
 const MS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-k": "#e879f9", "--v-L": "#67d4f7", "--v-R": "#ff9fb8", "--v-A": "#5ee0d2" } as CSSProperties;
-// Lys variant av variablene for den gule boksen, så de er lesbare på lys bakgrunn i begge moduser.
-const MS_YELLOW = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--green": "#15803d", "--green-soft": "#dcfce7", "--v-p": "#92400e", "--v-q": "#0e7490", "--v-r": "#15803d", "--v-i": "#1d4ed8", "--v-j": "#c2410c", "--v-k": "#a21caf", "--v-L": "#0e7490", "--v-R": "#be123c", "--v-A": "#0f766e" } as CSSProperties;

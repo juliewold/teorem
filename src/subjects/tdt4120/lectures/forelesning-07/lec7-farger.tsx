@@ -1,7 +1,6 @@
 // Forelesning 7: én rollepalett for hele forelesningen, etter samme prinsipp som forelesning 5 (visuell standard, avsnitt 31–32).
 // Hver rolle har én brikke (chip7). Brikken gir tekstfarge, kantfarge og bakgrunn, og brukes likt i figur, pseudokode,
 // variabelpanel og gul boks. Brikkene er ugjennomsiktige og like i lys og mørk modus.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import type { CSSProperties, ReactNode } from "react";
 import { mixWhite } from "../shared/felles-farger";
 
@@ -131,20 +130,3 @@ export function VarsPanel7({ vars, desc }: { vars: readonly Var7[]; desc?: Recor
 
 /** Teksten i den gule boksen. */
 export type Tekst7 = { banner: string; what: string; cond?: string; final?: boolean };
-
-// Den gule forklaringsboksen: banner (én formel- eller overskriftslinje), what (én kort forklaring) og cond (svaret).
-// Siste steg (final) starter med «Ferdig!» i grønt.
-// Med mork (tema 3 og 4) brukes --gul7-*-variablene i lec7.css, og fargede ord bruker CSS-variablene. Resten er den delte boksen.
-export function YellowBox7({ st, minH, mork }: { st: Tekst7; minH: number; mork: boolean }) {
-  // Med mork bruker fargede ord CSS-variablene (lysere i mørk modus), så de er lesbare på den mørke boksen.
-  const stil = mork
-    ? { background: "var(--gul7-bg)", border: "1px solid var(--gul7-border)", color: "var(--gul7-text)" }
-    : GUL_BOKS;
-  return (
-    <div aria-live="polite" className={mork ? "gul7-mork" : undefined} style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...stil, minHeight: minH, boxSizing: "border-box" }}>
-      <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{st.final && <span style={{ color: mork ? "var(--t7-ok)" : "#166534", fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt(st.banner, mork)}</div>
-      {st.what && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.what, mork)}</div>}
-      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>{lt(st.cond, mork)}</div>}
-    </div>
-  );
-}

@@ -287,14 +287,14 @@ const STEG_UTSKRIFT = byggUtskrift();
 
 export function SimLCSLength() {
   return (
-    <Sim6 steps={STEG_LENGDE} code={LCS_CODE} title="LCS-LENGTH" desc={LCS_DESC} figW={BREDDE} figH={FIG_H}
+    <Sim6 steps={STEG_LENGDE} code={LCS_CODE} title="LCS-Length: fyll tabellen rad for rad" codeTitle="LCS-LENGTH" desc={LCS_DESC} figW={BREDDE} figH={FIG_H}
       renderFigure={(st) => <Tabell st={st} />} />
   );
 }
 
 export function SimPrintLCS() {
   return (
-    <Sim6 steps={STEG_UTSKRIFT} code={LCS_PRINT_CODE} title="PRINT-LCS" desc={LCS_DESC} figW={BREDDE} figH={FIG_H + UTSKRIFT_H}
+    <Sim6 steps={STEG_UTSKRIFT} code={LCS_PRINT_CODE} title="Print-LCS: følg pilene tilbake" codeTitle="PRINT-LCS" desc={LCS_DESC} figW={BREDDE} figH={FIG_H + UTSKRIFT_H}
       renderFigure={(st) => <Tabell st={st} />} />
   );
 }

@@ -115,7 +115,7 @@ const IW_STEPS = inorderSteps();
 
 export function SimInorder() {
   return (
-    <Sim5 key="iw" steps={IW_STEPS} code={IW_CODE} title="INORDER-TREE-WALK(x)" minYellow={110} figH={290}
+    <Sim5 key="iw" steps={IW_STEPS} code={IW_CODE} title="Inorder-Tree-Walk: skriv ut i sortert rekkefølge" codeTitle="INORDER-TREE-WALK(x)" figH={290}
       desc={{ x: "noden vi står på nå" }}
       renderFigure={fig => <TreeFig f={fig} />} />
   );
@@ -179,7 +179,7 @@ export function SimTreeSucc({ example }: { example?: "min" | "suc" } = {}) {
           {MS_VARIANTS.map(x => <button key={x.id} aria-pressed={x.id === v} onClick={() => setV(x.id)} style={btn(x.id === v)}>{x.label}</button>)}
         </div>
       )}
-      <Sim5 key={cur.id} steps={cur.steps} code={cur.code} title={cur.title} minYellow={110} figH={290}
+      <Sim5 key={cur.id} steps={cur.steps} code={cur.code} title={cur.label} codeTitle={cur.title} figH={290}
         desc={{ x: "noden vi står på nå", y: "forelderen til x" }}
         renderFigure={fig => <TreeFig f={fig} />} />
       {!example && (

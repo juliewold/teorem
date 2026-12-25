@@ -1,15 +1,14 @@
 // Binærsøk (forelesning 3), etter Insertion-Sort-standarden.
 // Én horisontal rad med tallboksene. Søkeområdet [p..r] er tydelig, og elementene utenfor dimmes.
 // Farger: p brun, q turkis, r grønn, v indigo, A[q] turkis (samme i figur, pseudokode, variabelpanel og gul boks).
-import { Fragment, useContext, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
-import { GUL_BOKS } from "../shared/felles-gul-boks";
+import { Fragment, useMemo, type CSSProperties, type ReactNode } from "react";
 import { BS_A, BS_V, BS_CODE } from "../shared/felles-simuleringer-clrs";
-import type { CodeLine, NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
+import { onYellow } from "./lec3-gul-tekst";
+import { activeLines, type CodeLine, type NextLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 
 // Farger for variablene. I kodevinduet brukes lysere varianter, siden vinduet alltid er mørkt.
 const BS_VARC: Record<string, string> = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", v: "var(--v-B)", A: "var(--v-A)" };
@@ -131,20 +130,8 @@ function rb(s: string): ReactNode {
 }
 
 // Figuren: én rad. Søkeområdet er tydelig, og elementene utenfor dimmes. Pilen peker fra v til midten.
+const FIG_H = 240;
 function BsFigure({ st, A, v }: { st: Step; A: number[]; v: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [S, setS] = useState(1);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    // Skalaen settes med én gang etter første layout, så figuren ikke endrer høyde etter at den er vist.
-    setS(Math.min(1.2, Math.max(0.4, el.clientWidth / FIG_W)));
-    if (typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(() => setS(Math.min(1.2, Math.max(0.4, el.clientWidth / FIG_W))));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-  const H = 240;
   const CT = 84;   // y-posisjon til tallboksene
   const x = (k: number) => k * (CELL + GAP);
   const inRange = (idx: number) => idx >= st.p && idx <= st.r && st.p <= st.r;
@@ -156,9 +143,9 @@ function BsFigure({ st, A, v }: { st: Step; A: number[]; v: number }) {
     pieces.push(<path key="arr" d={`M ${x1} ${y1} Q ${(x1 + x2) / 2} ${Math.min(y1, y2) - 10} ${x2} ${y2}`} fill="none" stroke="var(--v-B)" strokeWidth="3" markerEnd="url(#bs-arr)" />);
   }
   return (
-    <div ref={ref} style={{ width: "100%", height: H * S, overflow: "hidden" }} aria-label="Binærsøk: én rad med tall">
-      <div style={{ position: "relative", width: FIG_W, height: H, transform: `scale(${S})`, transformOrigin: "top left" }}>
-        <svg width={FIG_W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
+    <FitFig w={FIG_W} h={FIG_H} maxScale={1.2}>
+      <div style={{ position: "relative", width: FIG_W, height: FIG_H }} aria-label="Binærsøk: én rad med tall">
+        <svg width={FIG_W} height={FIG_H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
           <defs>
             <marker id="bs-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
               <path d="M0,0 L10,5 L0,10 z" fill="var(--v-B)" />
@@ -210,19 +197,7 @@ function BsFigure({ st, A, v }: { st: Step; A: number[]; v: number }) {
           );
         })}
       </div>
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen, med fargede tall (rb). Den har alltid lys bakgrunn, så tekst og farger er mørke i begge moduser.
-const YELLOW_VARS = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-B": "#4338ca", "--v-q": "#0e7490", "--v-p": "#92400e", "--v-r": "#15803d", "--v-A": "#0f766e", "--green": "#15803d", "--green-soft": "#dcfce7" } as CSSProperties;
-function ExplB({ st }: { st: Step }) {
-  return (
-    <div style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: 120, boxSizing: "border-box", color: "#1c1917", ...YELLOW_VARS }} aria-live="polite">
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.45 }}>{rb(st.eq)}</div>}
-      {st.txt && <div style={{ fontSize: 16, marginTop: 4, lineHeight: 1.5 }}>{rb(st.txt)}</div>}
-      {st.cond && <div style={{ fontSize: 15, marginTop: 4, fontWeight: 600 }}>Svar: {st.cond}</div>}
-    </div>
+    </FitFig>
   );
 }
 
@@ -246,45 +221,16 @@ function VarsB({ vars }: { vars: Variable[] }) {
 export function SimBinary({ example }: { example?: "first" | "last" } = {}) {
   const target = example === "first" ? BS_A[Math.floor((BS_A.length - 1) / 2)] : example === "last" ? BS_A[BS_A.length - 1] : BS_V;
   const steps = useMemo(() => searchSteps(BS_A, target), [target]);
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const active = st.line ? [st.line] : [];
-  const btn = { minHeight: 32, padding: "4px 10px", fontSize: 14 };
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 12, margin: "12px 0" }}>
-      <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 4px" }}>
-        <div style={{ width: "100%", maxWidth: FIG_W + 40 }}>
-          <ReservertHoyde steg={steps} st={st} vis={x => <BsFigure st={x} A={BS_A} v={target} />} />
-        </div>
-      </div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start", marginTop: 6 }}>
-        <div style={{ flex: "1 1 360px", minWidth: 0 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-            <button onClick={S.reset} style={btn}>⏮ Start på nytt</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste steg ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-            <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
-          </div>
-          {showCode && (
-            <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
-              <div style={{ marginTop: 8 }}>
-                <PseudocodeWindow lines={BS_CODE} active={a} next={s.nxt} title="BISECT(A, p, r, v)" maxHeight={300} colors={BS_VARC} colorVars={BS_WIN} fontSize="clamp(11px, 3.1vw, 15px)" />
-              </div>
-            )} />
-          )}
-        </div>
-        <div style={{ flex: "1 1 340px", minWidth: "min(100%, 290px)" }}>
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsB vars={s.vars} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <ExplB st={s} />} />}
-          <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-            {st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
-          </div>
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title="Binærsøk: halver søkeområdet"
+      steps={steps}
+      columns="wide"
+      figure={step => <div className="step-player-centered" style={{ maxWidth: FIG_W * 1.2 }}><BsFigure st={step} A={BS_A} v={target} /></div>}
+      code={step => <PseudocodeWindow lines={BS_CODE} active={activeLines(steps, step)} next={step.nxt} title="BISECT(A, p, r, v)" colors={BS_VARC} colorVars={BS_WIN} fontSize="clamp(11px, 3.1vw, 15px)" />}
+      variables={step => <VarsB vars={step.vars} />}
+      explanation={step => ({ heading: onYellow(rb(step.eq)), text: step.txt && onYellow(rb(step.txt)), answer: step.cond })}
+      footer={step => <StepCounters counters={step.counters} />}
+    />
   );
 }

@@ -1,11 +1,12 @@
 // The parts of the shared player that every algorithm relies on.
 import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { createServer } from "vite";
 
-let server, StepPlayer, roundTargets;
+let server, StepPlayer, roundTargets, activeLines;
 before(async () => {
   server = await createServer({
     configFile: false, appType: "custom", logLevel: "error",
@@ -13,7 +14,7 @@ before(async () => {
     optimizeDeps: { noDiscovery: true },
   });
   const load = file => server.ssrLoadModule(`/src/components/lesson/StepPlayer/${file}`);
-  [{ StepPlayer }, { roundTargets }] = await Promise.all([load("StepPlayer.tsx"), load("rounds.ts")]);
+  [{ StepPlayer }, { roundTargets }, { activeLines }] = await Promise.all([load("StepPlayer.tsx"), load("rounds.ts"), load("../PseudocodeWindow/codeLines.ts")]);
 });
 after(() => server.close());
 
@@ -39,4 +40,25 @@ test("the last step can be marked as finished", () => {
   const explanation = finished => () => ({ heading: "Resultat", text: "", finished });
   assert.match(render({ explanation: explanation(true) }), /step-player-finished">Ferdig!<\/span>Resultat/);
   assert.doesNotMatch(render({ explanation: explanation(false) }), /Ferdig!/);
+});
+
+test("the answer to a test stands in the explanation", () => {
+  const explanation = answer => () => ({ heading: "i > 0?", text: "", answer });
+  assert.match(render({ explanation: explanation("Ja") }), /step-player-answer">Svar: Ja</);
+  assert.doesNotMatch(render({ explanation: explanation("") }), /Svar:/);
+});
+
+test("a last step without its own line keeps the last line that ran", () => {
+  const run = [{ line: ["1", "2"] }, { line: null }, { line: null, final: true }];
+  assert.deepEqual(run.map(step => activeLines(run, step)), [["1", "2"], [], ["2"]]);
+  assert.deepEqual(activeLines([{ line: "4", final: true }], { line: null }), []);
+});
+
+test("TDT4120 has no other step player", async () => {
+  const root = new URL("../src/subjects/tdt4120/", import.meta.url);
+  const files = (await readdir(root, { recursive: true })).filter(name => /\.tsx?$/.test(name));
+  assert.ok(files.length > 100);
+  const own = /useSteps|ReservertHoyde|data-sim=|⏮|⏭|Spill av|(?:◀|←) Forrige|Neste(?: \S+)? (?:▶|→)|setInterval|setTimeout/;
+  const found = await Promise.all(files.map(async name => own.test(await readFile(new URL(name, root), "utf8")) && name));
+  assert.deepEqual(found.filter(Boolean), []);
 });

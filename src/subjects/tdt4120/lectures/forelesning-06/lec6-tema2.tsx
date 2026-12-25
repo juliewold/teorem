@@ -75,7 +75,7 @@ function StavFig({ st }: { st: StavSteg }) {
 
 export function SimStavValg() {
   return (
-    <Sim6 steps={STAV_STEG} figW={680} figH={380}
+    <Sim6 title="Stav på 4 cm: prøv hver første bit" steps={STAV_STEG} figW={680} figH={380}
       renderFigure={(st) => <StavFig st={st} />} />
   );
 }

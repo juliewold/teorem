@@ -1,4 +1,4 @@
-// Forelesning 6: figurene, tegnet i SVG så de skaleres uten å kutte noe (FitFig i forelesning 4).
+// Forelesning 6: figurene, tegnet i SVG så de skaleres uten å kutte noe (FitFig).
 // Her står pilspissene som deles av figurene, og to figurer som brukes i læringsmålene og oversikten.
 import { VCOL6 } from "./lec6-farger";
 

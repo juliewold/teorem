@@ -371,13 +371,14 @@ export const N14_VCHAM_STEPS: Steg14[] = [
 ];
 
 // Widgeten for kanten uv: steg 0 viser bare widgeten. Steg 1–3 viser én av de tre måtene å gå gjennom den.
-export function N14WidgetFig({ step }: StepProps) {
+// tall: samme høyde som eksempelgrafen, så ingenting hopper når simuleringen bytter tegning.
+export function N14WidgetFig({ step, tall = false }: StepProps & { tall?: boolean }) {
   const viaU = step === 1 || step === 3;
   const viaV = step === 2 || step === 3;
   const linje = (on: boolean) => ({ stroke: on ? SOLID.ok : GRA, strokeWidth: on ? 5 : 2, fill: "none" });
   const tekst = step === 0 ? "widgeten uv" : step === 1 ? "velger u" : step === 2 ? "velger v" : "velger u og v";
   return (
-    <svg viewBox="0 0 360 170" width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Widgeten for kanten uv, gjennomgått via u, via v eller via begge sider">
+    <svg viewBox={tall ? "0 -30 360 230" : "0 0 360 170"} width="100%" style={{ display: "block", maxWidth: 380, margin: "0 auto" }} role="img" aria-label="Widgeten for kanten uv, gjennomgått via u, via v eller via begge sider">
       <rect x="115" y="45" width="130" height="50" rx="10" style={{ fill: "var(--surface)", stroke: pageCol("B"), strokeWidth: 2 }} />
       <text data-role="label" x="180" y="75" textAnchor="middle" style={{ fill: pageCol("B"), fontSize: 16, fontWeight: 600 }}>uv</text>
       <line data-role="line" x1="135" y1="27" x2="135" y2="45" style={linje(viaU)} />
@@ -444,7 +445,7 @@ function N14VcHamFig({ step }: StepProps) {
 
 export function N14VcHamStepper() {
   return (
-    <N14Sim title="VERTEX-COVER → HAM-CYCLE" rules={R14_VCHAM} steps={N14_VCHAM_STEPS} fig={i => (i <= 3 ? <N14WidgetFig step={i} /> : <N14VcHamFig step={i} />)} />
+    <N14Sim title="VERTEX-COVER → HAM-CYCLE" rules={R14_VCHAM} steps={N14_VCHAM_STEPS} fig={i => (i <= 3 ? <N14WidgetFig step={i} tall /> : <N14VcHamFig step={i} />)} />
   );
 }
 

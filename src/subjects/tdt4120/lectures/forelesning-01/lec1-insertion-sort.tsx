@@ -1,15 +1,15 @@
 // Forelesning 1, tema 4: Insertion-Sort. Fakta, kjøring og simulering hentes fra fagbiblioteket.
-import { useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { useMemo, type CSSProperties, type ReactNode } from "react";
 import { Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonCalculation } from "../../../../components/lesson/LessonCalculation/LessonCalculation";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 import { rt } from "../../../../components/lesson/teachingText";
 import { INSERTION_SORT_FACTS } from "../../bibliotek/algoritmer/insertion-sort/fakta";
 import { runInsertionSort } from "../../bibliotek/algoritmer/insertion-sort/kjoring";
 import { InsertionSortSimulation } from "../../bibliotek/algoritmer/insertion-sort/Simulering";
 import { ExamSection } from "../../exams/felles-eksamen";
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { TemaPlan, colorPseudo } from "../shared/felles-komponenter";
 
 // Symbolene har samme farge som i simuleringen. Oransje og grønn er blandet litt med tekstfargen, så teksten er lesbar på lys bakgrunn.
@@ -47,33 +47,17 @@ function ArrRow({ values, sortedTo = 0 }: { values: readonly ReactNode[]; sorted
   );
 }
 
+const REVERSED = [4, 3, 2, 1];
 function KortVisning({ start, label, svar }: { start: readonly number[]; label: string; svar: string }) {
-  const startKey = start.join(",");
-  // start er en innlinjert liste fra forelderen og får ny identitet ved hver render. Nøkkelen er innholdet, og det styrer når stegene beregnes.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const steps = useMemo(() => kortSteg(start), [startKey]);
-  const [k, setK] = useState(0);
-  const s = steps[k];
+  const steps = useMemo(() => kortSteg(start), [start]);
   return (
-    <div className="viz-wrap">
-      <div className="viz-head">
-        <b className="viz-title">{label}</b>
-        <span className="counter">Steg {k}/{steps.length - 1}</span>
-      </div>
-      <ArrRow values={s.arr} sortedTo={s.sorted} />
-      <ReservertHoyde steg={steps} st={s} vis={x => (
-        <div style={{ padding: "6px 10px", borderRadius: 10, ...GUL_BOKS, boxSizing: "border-box" }}>
-          <div style={{ fontWeight: 600 }}>{x.tekst}</div>
-          <div style={{ marginTop: 2 }}>Flytt: {x.flytt} &nbsp; While-tester: {x.sjekk}</div>
-          {steps.indexOf(x) === steps.length - 1 && <div style={{ marginTop: 2 }}><b>Kjøretid:</b> {svar}</div>}
-        </div>
-      )} />
-      <div className="row">
-        <button onClick={() => setK(Math.max(0, k - 1))} disabled={k === 0}>◀ Forrige</button>
-        <button onClick={() => setK(0)}>Start på nytt</button>
-        <button onClick={() => setK(Math.min(steps.length - 1, k + 1))} disabled={k >= steps.length - 1}>Neste ▶</button>
-      </div>
-    </div>
+    <StepPlayer
+      title={label}
+      steps={steps}
+      figure={step => <ArrRow values={step.arr} sortedTo={step.sorted} />}
+      explanation={step => ({ heading: step.tekst, text: step === steps.at(-1) && <><b>Kjøretid:</b> {svar}</> })}
+      footer={step => <StepCounters counters={[["Flytt", step.flytt], ["While-tester", step.sjekk]]} />}
+    />
   );
 }
 
@@ -200,7 +184,7 @@ export function Tema4() {
       <InsertionSortSimulation />
       <Reminder><Sym role="i" /> peker på kortet du tar. <Sym role="j" /> går mot venstre. Når <Sym role="j" /> stopper, settes <Sym role="key" /> inn rett til høyre for <Sym role="j" />.</Reminder>
       <h3>Verste tilfelle: snudd</h3>
-      <KortVisning start={[4, 3, 2, 1]} label="Verste: helt snudd" svar="Flytt 6 og 9 while-tester, altså Θ(n²)." />
+      <KortVisning start={REVERSED} label="Verste: helt snudd" svar="Flytt 6 og 9 while-tester, altså Θ(n²)." />
       <Cases />
       <h3>Hvorfor er verste tilfelle Ω(n²)?</h3>
       <N3Figur />

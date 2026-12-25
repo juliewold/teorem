@@ -1,5 +1,5 @@
 // Forelesning 5: simuleringene. Steg i lec5-heap-steg.ts og lec5-bst-steg.ts, figurer i lec5-figurer.tsx.
-// Ramme: lec5-felles.tsx (Sim5). Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
+// Koblingen til avspilleren: lec5-felles.tsx (Sim5). Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
 // Algoritmebanken bruker simuleringene og pseudokoden herfra.
 import { useState } from "react";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
@@ -21,7 +21,7 @@ const HEAP_DESC = { i: "plassen vi jobber med", l: "venstre barn: plass 2i", r: 
 const HEAPIFY_BEST_STEPS = heapifyExample([9, 7, 6, 4, 5]);
 export function SimMaxHeapify({ best = false }: { best?: boolean } = {}) {
   return (
-    <Sim5 key="mh" steps={best ? HEAPIFY_BEST_STEPS : MH_STEPS} code={HEAPIFY_CODE} title="MAX-HEAPIFY(A, i)" minYellow={120} figH={440} maxScale={1.2}
+    <Sim5 key="mh" steps={best ? HEAPIFY_BEST_STEPS : MH_STEPS} code={HEAPIFY_CODE} title="Max-Heapify: la verdien synke til riktig plass" codeTitle="MAX-HEAPIFY(A, i)" figH={440} maxScale={1.2}
       desc={HEAP_DESC}
       renderFigure={fig => <HeapFig f={fig} />} />
   );
@@ -29,7 +29,7 @@ export function SimMaxHeapify({ best = false }: { best?: boolean } = {}) {
 
 export function SimBuildHeap() {
   return (
-    <Sim5 key="bh" steps={HB_STEPS} code={[...BUILD_CODE, ...HEAPIFY_CODE]} title="BUILD-MAX-HEAP(A, n)" minYellow={100} figH={440} maxScale={1.2}
+    <Sim5 key="bh" steps={HB_STEPS} code={[...BUILD_CODE, ...HEAPIFY_CODE]} title="Build-Max-Heap: bygg heapen nedenfra" codeTitle="BUILD-MAX-HEAP(A, n)" figH={440} maxScale={1.2}
       desc={HEAP_DESC}
       renderFigure={fig => <HeapFig f={fig} />} />
   );
@@ -38,7 +38,7 @@ export function SimBuildHeap() {
 const HEAPSORT_BEST_STEPS = heapsortExample([4, 4, 4, 4, 4]);
 export function SimHeapsort({ best = false }: { best?: boolean } = {}) {
   return (
-    <Sim5 key="hs" steps={best ? HEAPSORT_BEST_STEPS : HS_STEPS} code={[...HEAPSORT_CODE, ...HEAPIFY_CODE]} title="HEAPSORT(A, n)" minYellow={120} figH={440} maxScale={1.2}
+    <Sim5 key="hs" steps={best ? HEAPSORT_BEST_STEPS : HS_STEPS} code={[...HEAPSORT_CODE, ...HEAPIFY_CODE]} title="Heapsort: flytt det største bakerst" codeTitle="HEAPSORT(A, n)" figH={440} maxScale={1.2}
       desc={HEAP_DESC}
       renderFigure={fig => <HeapFig f={fig} />} />
   );
@@ -47,10 +47,10 @@ export function SimHeapsort({ best = false }: { best?: boolean } = {}) {
 export function SimPriorityQueue() {
   return (
     <>
-      <Sim5 key="pqi" steps={PQ_INS_STEPS} code={PQ_INS_CODE} title="MAX-HEAP-INSERT og INCREASE-KEY" minYellow={96} figH={440} maxScale={1.2}
+      <Sim5 key="pqi" steps={PQ_INS_STEPS} code={PQ_INS_CODE} title="Max-Heap-Insert: sett inn, og flytt oppover" codeTitle="MAX-HEAP-INSERT og INCREASE-KEY" figH={440} maxScale={1.2}
         desc={HEAP_DESC}
         renderFigure={fig => <HeapFig f={fig} />} />
-      <Sim5 key="pqe" steps={PQ_EXT_STEPS} code={PQ_EXT_CODE} title="MAX-HEAP-EXTRACT-MAX(A)" minYellow={110} figH={440} maxScale={1.2}
+      <Sim5 key="pqe" steps={PQ_EXT_STEPS} code={PQ_EXT_CODE} title="Max-Heap-Extract-Max: ta ut det største" codeTitle="MAX-HEAP-EXTRACT-MAX(A)" figH={440} maxScale={1.2}
         desc={HEAP_DESC}
         renderFigure={fig => <HeapFig f={fig} />} />
     </>
@@ -61,7 +61,7 @@ export function SimPriorityQueue() {
 const BST_DESC = { z: "nøkkelen som settes inn nå", x: "noden vi står på nå", y: "forelderen til x", k: "nøkkelen vi leter etter" };
 export function SimBSTInsert() {
   return (
-    <Sim5 key="bsti" steps={BSTI_STEPS} code={TI_CODE} title="TREE-INSERT(T, z)" minYellow={120} figH={340}
+    <Sim5 key="bsti" steps={BSTI_STEPS} code={TI_CODE} title="Tree-Insert: følg én sti ned, og sett inn" codeTitle="TREE-INSERT(T, z)" figH={340}
       desc={BST_DESC}
       renderFigure={fig => <BstFig f={fig} />} />
   );
@@ -89,7 +89,7 @@ export function SimBSTSearch() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 0" }}>
         {BSTS_VARIANTS.map(x => <button key={x.id} aria-pressed={x.id === v} onClick={() => setV(x.id)} style={btn(x.id === v)}>{x.label}</button>)}
       </div>
-      <Sim5 key={cur.id} steps={cur.steps} code={TS_CODE} title={cur.title} minYellow={120} figH={340}
+      <Sim5 key={cur.id} steps={cur.steps} code={TS_CODE} title={`Tree-Search: ${cur.label.toLowerCase()}`} codeTitle={cur.title} figH={340}
         desc={BST_DESC}
         renderFigure={fig => <BstFig f={fig} />} />
       <LectureFold title="Pseudokoden til rekursiv Tree-Search">
@@ -108,7 +108,7 @@ const HT_STEPS: Step5<HeightView>[] = [
 ];
 export function SimHeight() {
   return (
-    <Sim5 key="ht" steps={HT_STEPS} title="Høyde: sortert mot balansert" minYellow={80} figH={400}
+    <Sim5 key="ht" steps={HT_STEPS} title="Høyde: sortert mot balansert" figH={400}
       desc={{ h: "høyden: antall kanter på lengste vei" }}
       renderFigure={fig => <HeightFig f={fig} />} />
   );

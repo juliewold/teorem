@@ -1,15 +1,11 @@
-// Felles ramme for simuleringene i forelesning 6, etter Insertion-Sort (forelesning 1, tema 4).
-// Figuren til venstre. Til høyre: knapper, pseudokode (bare den som kjøres), variabelpanel og gul forklaringsboks.
-// Under 820 px skjermbredde legges delene under hverandre. Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
-import { useContext, type ReactNode } from "react";
-import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
-import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
+// Forelesning 6: stegene og tabellene i simuleringene, og koblingen fra stegene til den felles avspilleren.
+// Algoritmeintroduksjonen står på temasiden, rett før simuleringen.
+import type { ReactNode } from "react";
+import { activeLines, type CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
 import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
-import { VarsPanel6, YellowBox6, VCODE6, VCOL6, WIN6, type Var6 } from "./lec6-farger";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
+import { VarsPanel6, VCODE6, VCOL6, WIN6, lt6, type Var6 } from "./lec6-farger";
 
 /** Et steg i en simulering. line er linjen i pseudokoden, eq er overskriften i den gule boksen og txt er forklaringen. */
 export type Step6 = { line?: string | number | null; vars: readonly Var6[]; eq: string; txt: string };
@@ -33,43 +29,24 @@ type SimProps<S extends Step6> = {
   steps: readonly S[];
   /** Uten pseudokode vises bare variablene og forklaringen. */
   code?: readonly CodeLine[];
-  title?: string;
+  title: string;
+  /** Kallet, som står over pseudokoden. */
+  codeTitle?: string;
   renderFigure: (st: S) => ReactNode;
   figW: number;
   figH: number;
-  minYellow?: number;
   desc?: Record<string, string>;
 };
-export function Sim6<S extends Step6>({ steps, code, title, renderFigure, figW, figH, minYellow = 80, desc }: SimProps<S>) {
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const active = st.line != null ? [String(st.line)] : [];
-  const btn = { minHeight: 30, padding: "3px 8px", fontSize: 13 };
+export function Sim6<S extends Step6>({ steps, code, title, codeTitle, renderFigure, figW, figH, desc }: SimProps<S>) {
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 8, margin: "10px 0" }}>
-      <style>{`.sim6-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;align-items:start}.sim6-right{min-width:0}.sim6-nav{display:flex;flex-wrap:wrap;gap:4px;align-items:center}@media (max-width:820px){.sim6-grid{grid-template-columns:minmax(0,1fr)}}`}</style>
-      <div className="sim6-grid">
-        <div style={{ minWidth: 0 }}>
-          <FitFig w={figW} h={figH} maxScale={1}>{renderFigure(st)}</FitFig>
-        </div>
-        <div className="sim6-right">
-          <div className="sim6-nav">
-            <button onClick={S.reset} style={btn}>⏮ Start</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-            <span className="counter" style={{ marginLeft: "auto", fontSize: 13 }}>Steg {cur + 1}/{steps.length}</span>
-          </div>
-          {showCode && code && <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(_, a) => (
-            <PseudocodeWindow lines={code} active={a} title={title} colors={VCODE6} colorVars={WIN6} fontSize="13px" lineHeight={1.35} />
-          )} />}
-          <ReservertHoyde steg={steps} st={st} vis={s => <VarsPanel6 vars={s.vars} desc={desc} />} />
-          {showExplanation && <ReservertHoyde steg={steps} st={st} vis={s => <YellowBox6 eq={s.eq} txt={s.txt} minH={minYellow} />} />}
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      columns="even"
+      figure={step => <FitFig w={figW} h={figH} maxScale={1}>{renderFigure(step)}</FitFig>}
+      code={code && (step => <PseudocodeWindow lines={code} active={activeLines(steps, step)} title={codeTitle} colors={VCODE6} colorVars={WIN6} fontSize={13} lineHeight={1.35} />)}
+      variables={step => <VarsPanel6 vars={step.vars} desc={desc} />}
+      explanation={step => ({ heading: lt6(step.eq), text: step.txt && lt6(step.txt) })}
+    />
   );
 }
