@@ -9,7 +9,7 @@ import { PROGRAM, VEIER } from "./eksempler";
 export function TemaIfElse() {
   return (
     <div className="itgk-tema">
-      <p>Til nå har Python kjørt alle linjene. Med <code>if</code> kan den hoppe over noen av dem. Her er samme program med to ulike temperaturer. Linjene Python hopper over, er svake:</p>
+      <p>Til nå har Python kjørt alle linjene. Med <code>if</code> kan den hoppe over noen av dem. Her er samme program med to ulike temperaturer. Linjene Python hopper over, vises svakt:</p>
       <Veier {...VEIER.frost} />
       <p>Les linje 2 som «hvis grader er mindre enn 0». Med −4 er svaret <code>True</code>, og linje 3 kjøres. Med 6 er svaret <code>False</code>, og Python går rett til linje 4.</p>
       <Deler deler={[{ kode: "if", navn: "hvis" }, { kode: "grader < 0", navn: "betingelsen" }, { kode: ":", navn: "her kommer blokken" }]} />

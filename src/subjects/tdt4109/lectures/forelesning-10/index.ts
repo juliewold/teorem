@@ -21,7 +21,7 @@ export const LECTURE_F10 = defineLecture({
     { id: 11, label: "10.11", title: "Spør et API" },
     { id: 12, label: "10.12", title: "Når svaret ikke er som ventet" },
     { id: 13, label: "10.13", title: "Fra nettet til en fil" },
-    { id: 14, label: "10.14", title: "Oppgaver på eksamensnivå" },
+    { id: 14, label: "10.14", title: "Oppgaver med filer og unntak" },
     { id: 15, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
