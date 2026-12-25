@@ -1,12 +1,12 @@
 import { LectureGoalList, LectureOverviewFigure, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../../../../components/lecture/LectureOverview/LectureOverview";
-import { LAERINGSMAL } from "../laeringsmal";
+import { LAERINGSMAL_F1 } from "./laeringsmal";
 import { FL_BASE } from "../routes";
 import { KunnskapsTag } from "../shared/innhold";
 import { Utregning } from "../shared/utregning";
 import { TEMAER_F1 } from "./temaer";
 
 const BASE = `${FL_BASE}/f1`;
-const mal = LAERINGSMAL.f1;
+const mal = LAERINGSMAL_F1;
 
 export function OversiktF1() {
   return (
