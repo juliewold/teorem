@@ -2,10 +2,14 @@
 // øvingsforelesningen og øvingene for 2026. `kilder` viser hvor målet kommer fra, og `temaer` hvor det undervises.
 // Kodene (H-1, I-4 …) er navnene på pensumnotatbøkene. ØF er øvingsforelesning.
 import { LAERINGSMAL_F1 } from "./forelesning-01/laeringsmal.ts";
-import { LAERINGSMAL_F5 } from "./forelesning-05/laeringsmal.ts";
-import { LAERINGSMAL_F4 } from "./forelesning-04/laeringsmal.ts";
-import { LAERINGSMAL_F3 } from "./forelesning-03/laeringsmal.ts";
 import { LAERINGSMAL_F2 } from "./forelesning-02/laeringsmal.ts";
+import { LAERINGSMAL_F3 } from "./forelesning-03/laeringsmal.ts";
+import { LAERINGSMAL_F4 } from "./forelesning-04/laeringsmal.ts";
+import { LAERINGSMAL_F5 } from "./forelesning-05/laeringsmal.ts";
+import { LAERINGSMAL_F6 } from "./forelesning-06/laeringsmal.ts";
+import { LAERINGSMAL_F7 } from "./forelesning-07/laeringsmal.ts";
+import { LAERINGSMAL_F8 } from "./forelesning-08/laeringsmal.ts";
+import { LAERINGSMAL_F9 } from "./forelesning-09/laeringsmal.ts";
 
 export type Laeringsmal = {
   kode: string;
@@ -22,78 +26,10 @@ export const LAERINGSMAL: Record<string, Laeringsmal[]> = {
   f3: LAERINGSMAL_F3,
   f4: LAERINGSMAL_F4,
   f5: LAERINGSMAL_F5,
-  f6: [
-    { kode: "6.1", tekst: "Lage lister og hente verdier med positive og negative plassnumre.", temaer: [1], kilder: ["H-3", "Øving 5"], kunnskap: "maa" },
-    { kode: "6.1", tekst: "Avgjøre hva +, *, in, len, sum, min og max gir med lister.", temaer: [1], kilder: ["H-3", "F-7", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "6.2", tekst: "Endre et element, legge til nye og bygge en liste i en løkke.", temaer: [2], kilder: ["F-7", "Øving 5", "ØF uke 40"], kunnskap: "maa" },
-    { kode: "6.3", tekst: "Forklare hvilke metoder som endrer listen, og hvilke som gir en verdi tilbake.", temaer: [3], kilder: ["F-8", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "6.3", tekst: "Velge mellom append og extend, sort og sorted, og pop og remove.", temaer: [3], kilder: ["F-8", "Øving 5"], kunnskap: "maa", merknad: "Navnene kan slås opp, men ikke forskjellene." },
-    { kode: "6.4", tekst: "Velge mellom å gå gjennom verdiene og å gå gjennom plassene.", temaer: [4], kilder: ["F-9", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "6.4", tekst: "Plukke ut, sammenligne og regne med elementer i en eller to lister.", temaer: [4], kilder: ["F-9", "Øving 5"], kunnskap: "maa" },
-    { kode: "6.4", tekst: "Lese enumerate og list comprehension.", temaer: [4], kilder: ["B-9", "F-9"], kunnskap: "slaa" },
-    { kode: "6.5", tekst: "Hente utdrag av lister, tekst og tupler med start, stopp og steg, også baklengs.", temaer: [5], kilder: ["H-7", "C-2", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "6.5", tekst: "Bytte ut og slette deler av en liste.", temaer: [5], kilder: ["H-7", "F-8"], kunnskap: "slaa" },
-    { kode: "6.6", tekst: "Avgjøre om to navn viser til samme liste, og lage en kopi når det trengs.", temaer: [6], kilder: ["D-1 og D-2", "ØF uke 40"], kunnskap: "maa" },
-    { kode: "6.7", tekst: "Forklare når en funksjon endrer listen den får inn.", temaer: [7], kilder: ["D-3", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "6.7", tekst: "Skrive funksjoner som enten endrer en liste eller returnerer en ny.", temaer: [7], kilder: ["D-3", "Øving 5"], kunnskap: "maa" },
-    { kode: "6.8", tekst: "Fjerne elementer uten å hoppe over noen.", temaer: [8], kilder: ["F-9", "Øving 5"], kunnskap: "maa" },
-    { kode: "6.9", tekst: "Bruke tupler, pakke dem ut, og forklare hvordan de skiller seg fra lister.", temaer: [9], kilder: ["E-6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "6.10", tekst: "Hente verdier fra lister i lister, og gå gjennom dem rad for rad.", temaer: [10], kilder: ["F-9", "Øving 5", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "6.11", tekst: "Trekke tilfeldig fra en liste, med eller uten gjentakelser, og kontrollere at kravene alltid holder.", temaer: [13], kilder: ["C-3 og C-7", "Øving 5", "Tidligere eksamener"], kunnskap: "maa", merknad: "Navnene i random kan slås opp." },
-    { kode: "6.12", tekst: "Løse sammensatte oppgaver med lister, løkker og funksjoner.", temaer: [11], kilder: ["Tidligere eksamener", "Øving 5"], kunnskap: "maa" },
-  ],
-  f7: [
-    { kode: "7.1", tekst: "Hente tegn og utdrag av en tekst, også baklengs.", temaer: [1], kilder: ["C-2", "H-7", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "7.1", tekst: "Forklare at en tekst ikke kan endres, og lage en ny i stedet.", temaer: [1], kilder: ["D-4"], kunnskap: "maa" },
-    { kode: "7.2", tekst: "Bruke linjeskift og andre spesialtegn, og vite at de teller som ett tegn.", temaer: [2], kilder: ["D-4", "Øving 5"], kunnskap: "maa" },
-    { kode: "7.2", tekst: "Tegne mønstre med * og en løkke.", temaer: [2], kilder: ["Øving 5", "ØF uke 40"], kunnskap: "maa" },
-    { kode: "7.3", tekst: "Forklare hva en tekstmetode gir, og ta vare på svaret.", temaer: [3], kilder: ["D-4", "D-5", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "7.3", tekst: "Rense og bytte ut deler av en tekst med strip, replace, upper og lower.", temaer: [3], kilder: ["D-5", "Øving 5"], kunnskap: "maa" },
-    { kode: "7.4", tekst: "Finne plassen til en del av teksten, og klippe ut det som står foran, bak eller mellom.", temaer: [4], kilder: ["D-5", "G-2", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "7.4", tekst: "Velge mellom in, find og index, og håndtere at teksten ikke finnes.", temaer: [4], kilder: ["D-5", "G-3"], kunnskap: "maa" },
-    { kode: "7.5", tekst: "Sjekke om en tekst har riktig innhold, med metodene som starter på is.", temaer: [5], kilder: ["D-5", "Øving 5"], kunnskap: "maa" },
-    { kode: "7.6", tekst: "Telle, ta bort og bytte ut tegn med en løkke som bygger en ny tekst.", temaer: [6], kilder: ["G-2", "Øving 5", "ØF uke 40"], kunnskap: "maa" },
-    { kode: "7.6", tekst: "Regne med tegn ved hjelp av ord og chr.", temaer: [6], kilder: ["C-2", "Øving 5"], kunnskap: "slaa" },
-    { kode: "7.7", tekst: "Finne alle treff og sammenligne to tekster uten ferdige metoder.", temaer: [7], kilder: ["G-3", "Øving 5", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "7.8", tekst: "Dele en tekst med split, og forutsi når listen får tomme tekster.", temaer: [8], kilder: ["D-5", "ØF uke 40", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "7.9", tekst: "Sette sammen en liste til én tekst med join.", temaer: [9], kilder: ["D-5", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "7.10", tekst: "Hente tall ut av en tekst, også når deler mangler.", temaer: [10], kilder: ["G-2", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "7.11", tekst: "Lese, rette og skrive funksjoner som behandler tekst.", temaer: [11], kilder: ["Tidligere eksamener", "Øving 5"], kunnskap: "maa" },
-  ],
-  f8: [
-    { kode: "8.1", tekst: "Forklare forskjellen mellom en liste og en array, og hva + og * gjør med hver av dem.", temaer: [1], kilder: ["H-8", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "8.2", tekst: "Lage arrays med np.array, arange, linspace, zeros og ones.", temaer: [2], kilder: ["H-8", "Øving 6"], kunnskap: "maa" },
-    { kode: "8.3", tekst: "Regne på hele arrays, og bruke NumPy-funksjoner som sum, max og sqrt.", temaer: [3], kilder: ["H-8", "Øving 6"], kunnskap: "maa" },
-    { kode: "8.3", tekst: "Sammenligne en array med et tall, og telle hvor mange elementer som passer.", temaer: [3], kilder: ["H-8"], kunnskap: "slaa" },
-    { kode: "8.4", tekst: "Forklare hva fast lengde og fast type betyr når du legger til eller bytter ut elementer.", temaer: [4], kilder: ["H-8"], kunnskap: "maa" },
-    { kode: "8.5", tekst: "Bruke rad og kolonne til å slå opp i et rutenett, og finne formen.", temaer: [5], kilder: ["H-9", "H-10", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "8.6", tekst: "Hente ut og endre rader, kolonner og blokker med slicing.", temaer: [6], kilder: ["H-9", "H-10", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "8.7", tekst: "Skrive doble løkker som gir ett svar per rad eller per kolonne.", temaer: [7], kilder: ["E-5", "H-7", "Øving 5"], kunnskap: "maa" },
-    { kode: "8.8", tekst: "Søke radvis og kolonnevis i et rutenett, også etter like verdier på rad.", temaer: [8], kilder: ["H-7", "Øving 8", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "8.9", tekst: "Forklare når en endring i et utdrag eller en kopi også endrer originalen.", temaer: [9], kilder: ["H-3", "H-8"], kunnskap: "maa" },
-    { kode: "8.10", tekst: "Skille mellom reshape, resize, tolist og transponering.", temaer: [10], kilder: ["H-9", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "8.11", tekst: "Lese tall fra en fil med loadtxt, og følge en løkke som endrer dem.", temaer: [11], kilder: ["H-11", "Øving 8", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "8.12", tekst: "Tegne grafer av data og funksjoner med tittel, aksenavn og forklaring.", temaer: [12], kilder: ["F-7", "F-8", "Øving 7"], kunnskap: "maa" },
-    { kode: "8.13", tekst: "Velge mellom søylediagram, kakediagram og histogram, og tegne dem.", temaer: [13], kilder: ["F-9", "Øving 7"], kunnskap: "slaa" },
-    { kode: "8.14", tekst: "Lese, rette og skrive kode som bruker arrays og rutenett.", temaer: [14], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
-  ],
-  f9: [
-    { kode: "9.1", tekst: "Forklare hva nøkkel og verdi er, og slå opp i en ordbok.", temaer: [1], kilder: ["C-4", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.2", tekst: "Sette inn, endre og fjerne par, og vite hva som kan være en nøkkel.", temaer: [2], kilder: ["C-4", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.3", tekst: "Slå opp uten feil når nøkkelen kan mangle, med get eller in.", temaer: [3], kilder: ["C-4", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.3", tekst: "Telle og summere med en ordbok.", temaer: [3], kilder: ["C-4", "Øving 6", "ØF uke 41"], kunnskap: "maa" },
-    { kode: "9.4", tekst: "Gå gjennom nøkler, verdier og par, og finne nøkkelen med størst verdi.", temaer: [4], kilder: ["C-4", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.5", tekst: "Slå opp og endre i nøstede ordbøker og i lister med ordbøker.", temaer: [5], kilder: ["C-4", "C-5", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.6", tekst: "Gruppere data, og bygge en ordbok fra en tabell eller en tekst.", temaer: [6], kilder: ["C-4", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.7", tekst: "Bruke mengder til å finne unike verdier, og legge til og fjerne.", temaer: [7], kilder: ["C-1", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.8", tekst: "Finne union, snitt og differanse av mengder.", temaer: [8], kilder: ["C-1", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.9", tekst: "Forklare at JSON er tekst, og gå mellom tekst og data med dumps og loads.", temaer: [9], kilder: ["C-5", "C-6", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.9", tekst: "Si hva som endrer seg når Python-data blir JSON og tilbake.", temaer: [9], kilder: ["C-5", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.10", tekst: "Lese, endre og skrive data i en JSON-fil.", temaer: [10], kilder: ["C-6", "ØF uke 39", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.10", tekst: "Finne ut hvordan ukjente JSON-data er bygget opp, og hente ut det du trenger.", temaer: [10], kilder: ["C-5", "C-6"], kunnskap: "maa" },
-    { kode: "9.11", tekst: "Velge mellom liste, tuppel, mengde, ordbok og array, og begrunne valget.", temaer: [11], kilder: ["C-1", "C-4", "Tidligere eksamener"], kunnskap: "maa" },
-    { kode: "9.12", tekst: "Lese, rette og skrive kode som bruker ordbøker, mengder og JSON.", temaer: [12], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
-  ],
+  f6: LAERINGSMAL_F6,
+  f7: LAERINGSMAL_F7,
+  f8: LAERINGSMAL_F8,
+  f9: LAERINGSMAL_F9,
   f10: [
     { kode: "10.1", tekst: "Åpne en fil med with og lese innholdet som tekst.", temaer: [1], kilder: ["D-6"], kunnskap: "maa" },
     { kode: "10.2", tekst: "Gå gjennom en fil linje for linje, og velge mellom read, readline og readlines.", temaer: [2], kilder: ["D-6", "Tidligere eksamener"], kunnskap: "maa" },
