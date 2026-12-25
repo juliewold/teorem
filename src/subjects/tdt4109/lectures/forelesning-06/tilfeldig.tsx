@@ -80,7 +80,7 @@ export function TemaTilfeldig() {
         <p>Forslag D:</p>
         <Kode kode={utenKall(PROGRAM.loddD)} />
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som høsten 2025 og august 2026, der den ga 4,8 % begge ganger. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
       <LectureFold title="Tilfeldige desimaltall" tag="Kan slå opp" ownTag>
         <p><code>random.random()</code> gir et desimaltall fra og med 0, men aldri 1. <code>random.uniform(2, 5)</code> gir et desimaltall mellom 2 og 5. Skal noe skje med 30 % sannsynlighet, kan du skrive <code>if random.random() &lt; 0.3</code>.</p>
       </LectureFold>
