@@ -1,15 +1,15 @@
-// Browser harness for the lecture pages of TDT4109. It renders the real subject route (ForelesningerApp) and
+// Browser harness for the lecture pages of TDT4109. It renders the real subject route (ForelesningerPage) and
 // DefinedLecturePage directly, for an administrator and for a visitor, and a small example lecture with the standard
 // overview. No user is signed in, so the harness saves no progress.
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { AuthContext } from '../src/context/AuthContext/AuthContext';
 import { DefinedLecturePage } from '../src/components/lecture/LectureDefinition/DefinedLecturePage';
 import type { DefinedLecture } from '../src/components/lecture/LectureDefinition/defineLecture';
-import { DEFINED_LECTURES } from '../src/subjects/tdt4109/lectures/course.ts';
-import { READY_LECTURES } from '../src/subjects/tdt4109/lectures/lectureIndex.ts';
-import { ForelesningerApp } from '../src/subjects/tdt4109/lectures/forside-oppstart';
+import { LECTURES } from '../src/subjects/tdt4109/lectures/lectureList.ts';
+import { ForelesningerPage } from '../src/pages/subjects/ForelesningerPage/ForelesningerPage';
+import { courseLectureApp } from '../src/components/lecture/LectureCourse/LectureCourseApp.ts';
 import '../src/subjects/tdt4109/lectures/tdt4109.css';
 
 const results = document.querySelector('#results')!;
@@ -30,7 +30,7 @@ const broken: DefinedLecture = { ...demo, key: 'broken', loadContent: async () =
 const keep = new URLSearchParams(location.search).has('keep');
 
 // Renders the tree, waits until the check passes or the time runs out, and reports the result.
-async function render(name: string, role: 'admin' | 'user' | null, tree: (value: { role: 'admin' | 'user' }) => JSX.Element, ready: (el: HTMLElement) => boolean, keepOnPage = false) {
+async function render(name: string, role: 'admin' | 'user' | null, tree: (value: { role: 'admin' | 'user' }) => JSX.Element, ready: (el: HTMLElement) => boolean, keepOnPage = false, at = '/') {
   const element = document.createElement('div');
   document.body.append(element);
   const root = createRoot(element);
@@ -38,7 +38,7 @@ async function render(name: string, role: 'admin' | 'user' | null, tree: (value:
   const isAdmin = effectiveRole === 'admin';
   flushSync(() => root.render(
     <AuthContext.Provider value={{ user: null, role: effectiveRole, isAdmin, canEditCourseContent: isAdmin, isLoading: false, signOut: async () => {} }}>
-      <MemoryRouter>{tree({ role: effectiveRole })}</MemoryRouter>
+      <MemoryRouter initialEntries={[at]}>{tree({ role: effectiveRole })}</MemoryRouter>
     </AuthContext.Provider>,
   ));
   let ok = false;
@@ -56,7 +56,7 @@ const lecturePage = (lecture: DefinedLecture, theme: number) => () => (
   </main></div>
 );
 
-const lecture1 = DEFINED_LECTURES.find(item => item.key === 'f1')!;
+const lecture1 = LECTURES.find(item => item.key === 'f1') as DefinedLecture;
 for (const role of ['admin', 'user'] as const) {
   await render(`lecture 1 overview renders (${role})`, role, lecturePage(lecture1, 0),
     el => hasText(el, 'Verdier, typer og variabler') && hasText(el, 'Læringsmål'));
@@ -76,13 +76,23 @@ await render('example lecture: a missing component shows the load error', null, 
   el => hasText(el, 'Kunne ikke laste forelesningen'));
 
 // The real subject route: lecture 1 is defined in its folder, lecture 2 still uses the legacy page.
-const f2Title = READY_LECTURES.find(item => item.key === 'f2')?.title ?? '';
+const f2Title = LECTURES.find(item => item.key === 'f2')?.title ?? '';
+const subjectRoutes = () => <Routes><Route path="/fag/:subjectId/forelesninger/*" element={<ForelesningerPage />} /></Routes>;
 for (const role of ['admin', 'user'] as const) {
-  await render(`route f1 (lecture 1, defined) (${role})`, role, () => <ForelesningerApp path="f1" />,
-    el => hasText(el, 'Verdier, typer og variabler') && el.querySelectorAll('a[href*="/f1/"]').length >= 9);
-  await render(`route f1/1 (${role})`, role, () => <ForelesningerApp path="f1/1" />,
-    el => el.querySelector('.lec-body') !== null && el.querySelector('.lec-body')!.textContent!.length > 50);
-  await render(`route f2 (lecture 2, not migrated) (${role})`, role, () => <ForelesningerApp path="f2" />,
-    el => f2Title !== '' && hasText(el, f2Title));
+  await render(`route f1 (lecture 1, defined) (${role})`, role, subjectRoutes,
+    el => hasText(el, 'Verdier, typer og variabler') && el.querySelectorAll('a[href*="/f1/"]').length >= 9, false, '/fag/tdt4109/forelesninger/f1');
+  await render(`route f1/1 (${role})`, role, subjectRoutes,
+    el => el.querySelector('.lec-body') !== null && el.querySelector('.lec-body')!.textContent!.length > 50, false, '/fag/tdt4109/forelesninger/f1/1');
+  await render(`route f2 (lecture 2, not migrated) (${role})`, role, subjectRoutes,
+    el => f2Title !== '' && hasText(el, f2Title), false, '/fag/tdt4109/forelesninger/f2');
 }
+// A hidden lecture is not listed and does not open; a planned lecture is listed as not yet available.
+const shownApp = courseLectureApp({ subjectId: 'tdt4109', rootClass: 'itgk', lectures: [lecture1,
+  { key: 'f2', heading: 'Forelesning 2', title: 'Skjult forelesning', status: 'hidden' },
+  { key: 'f3', heading: 'Forelesning 3', title: 'Planlagt forelesning', status: 'planned' }] });
+const ShownPage = shownApp.Page;
+await render('hidden lecture is not open or listed', null, () => <ShownPage path="f2" />,
+  el => hasText(el, 'Forelesninger') && !hasText(el, 'Skjult forelesning'));
+await render('planned lecture is listed as not available, and does not open', null, () => <ShownPage path="f3" />,
+  el => hasText(el, 'Planlagt forelesning') && hasText(el, 'Ikke tilgjengelig ennå'));
 results.textContent += 'DONE\n';

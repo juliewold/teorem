@@ -5,7 +5,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { READY_LECTURES } from "../src/subjects/tdt4109/lectures/lectureIndex.ts";
+import { READY_LECTURES } from "../src/subjects/tdt4109/lectures/lectureList.ts";
 import { fasit, INN, kjorProgram, minneFra, PythonFeil, regnUt, repr, UT } from "../src/subjects/tdt4109/lectures/shared/python.ts";
 
 // Lecture 8 uses NumPy. Those programs are compared when the Python in use has it: TDT4109_PYTHON=/path/to/python3 npm test

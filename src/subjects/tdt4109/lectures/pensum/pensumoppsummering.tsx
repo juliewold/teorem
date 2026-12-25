@@ -1,6 +1,6 @@
 import { useEffect, type JSX } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { READY_LECTURES } from "../lectureIndex";
+import { READY_LECTURES } from "../lectureList.ts";
 import { FL_BASE } from "../routes";
 import { Del1, Del2, Del3, Del4, Del5, Del6 } from "./del-1";
 import { Del7, Del8, Del9, Del10, Del11, Del12 } from "./del-2";

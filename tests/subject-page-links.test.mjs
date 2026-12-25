@@ -24,8 +24,10 @@ test("the TDT4160 pages linked from the subject page keep their keys", async () 
 });
 
 test("every lecture module has the summary page the subject page links to", async () => {
-  const forside = await Promise.all(["tdt4109", "tdt4120", "tdt4160"].map(id => read(`subjects/${id}/lectures/forside-oppstart.tsx`)));
+  const forside = await Promise.all(["tdt4120", "tdt4160"].map(id => read(`subjects/${id}/lectures/forside-oppstart.tsx`)));
   for (const source of forside) assert.match(source, /=== (?:"pensum"|PENSUM_KEY)\) (?:page = |return ).*<PensumOppsummering \/>/);
+  // TDT4109 gets its summary page from the shared module, through the pages of its lecture list.
+  assert.match(await read("subjects/tdt4109/lectures/lectureList.ts"), /pensum: \(\) => import\("\.\/pensum\/pensumoppsummering\.tsx"\)/);
   assert.match(await read("subjects/tdt4109/lectures/pensum/pensumoppsummering.tsx"), /export const PENSUM_KEY = "pensum";/);
 });
 

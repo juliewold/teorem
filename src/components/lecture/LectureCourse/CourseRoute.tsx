@@ -1,0 +1,54 @@
+// The route under a subject's lecture address: a lecture that defines itself, a page of a lecture that has not yet,
+// a page of the subject, or the lecture home. The layout and the address rules are the same for every subject.
+import * as React from "react";
+import { DefinedLecturePage } from "../LectureDefinition/DefinedLecturePage";
+import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
+import {
+  coursePageBase, isDefined, openLectures, subjectInfo,
+  type CoursePage, type LectureCourseConfig,
+} from "../../../services/subjects/lectureCourse.ts";
+import { CourseHome } from "./LectureCourseHome";
+
+export function CourseRoute({ config, pages, path }: { config: LectureCourseConfig; pages: Readonly<Record<string, React.LazyExoticComponent<CoursePage>>>; path: string }) {
+  const [key, tema] = path.split("/").filter(Boolean);
+  const subject = subjectInfo(config.subjectId);
+  const subjectHref = `#/fag/${config.subjectId}`;
+  const moduleBase = coursePageBase(config.subjectId);
+  const lecture = config.lectures.find(item => item.key === key);
+  const sidebar = openLectures(config).map(item => ({
+    key: item.key, heading: item.heading, title: item.title, href: `${moduleBase}/${item.key}`,
+  }));
+  const fallback = <LoadingPlaceholder label="Laster forelesningen" />;
+
+  let body: React.ReactNode;
+  if (lecture && lecture.status === "ready" && isDefined(lecture)) {
+    body = (
+      <DefinedLecturePage
+        lecture={lecture}
+        subjectId={config.subjectId}
+        subjectCode={subject.code}
+        subjectHref={subjectHref}
+        base={`${moduleBase}/${lecture.key}`}
+        lectures={sidebar}
+        theme={Number(tema) || 0}
+      />
+    );
+  } else if (lecture && lecture.status === "ready" && pages[key]) {
+    const Page = pages[key];
+    body = (
+      <React.Suspense fallback={fallback}>
+        <Page path={path} lecture={lecture} subjectId={config.subjectId} subjectCode={subject.code} subjectHref={subjectHref} base={`${moduleBase}/${lecture.key}`} lectures={sidebar} />
+      </React.Suspense>
+    );
+  } else if (!lecture && key && pages[key]) {
+    const Page = pages[key];
+    body = (
+      <React.Suspense fallback={fallback}>
+        <Page path={path} subjectId={config.subjectId} subjectCode={subject.code} subjectHref={subjectHref} base={moduleBase} lectures={sidebar} />
+      </React.Suspense>
+    );
+  } else {
+    body = <CourseHome config={config} />;
+  }
+  return <div className="wrap"><main>{body}</main></div>;
+}

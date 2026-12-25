@@ -11,14 +11,17 @@ export type LectureTopic = {
   title: string;
 };
 
+// What the subject needs to list a lecture. Read without loading the content.
 export type LectureMeta = {
   // The address in the URL, for example "f1".
   key: string;
   heading: string;
   title: string;
-  status: "ready" | "planned";
+  // "ready" is shown and open. "planned" is listed as not yet available. "hidden" is neither listed nor open for students.
+  status: "ready" | "planned" | "hidden";
   intro?: string;
-  topics: LectureTopic[];
+  // The topics of a lecture that defines itself. Lectures that have not been migrated take them from the generated outline.
+  topics?: LectureTopic[];
 };
 
 // A learning goal as the topic pages and the standard overview show it.
@@ -38,6 +41,7 @@ export type LectureContent = {
 };
 
 export type DefinedLecture = LectureMeta & {
+  topics: LectureTopic[];
   loadContent: () => Promise<LectureContent>;
 };
 

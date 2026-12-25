@@ -1,9 +1,9 @@
 import { LectureGoalList, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../LectureOverview/LectureOverview";
-import type { LectureGoalData, LectureMeta } from "./defineLecture.ts";
+import type { DefinedLecture, LectureGoalData } from "./defineLecture.ts";
 import "./LectureStandardOverview.css";
 
 // The overview a lecture gets when it has none of its own: an introduction, the topics and the learning goals.
-export function LectureStandardOverview({ base, lecture, goals }: { base: string; lecture: LectureMeta; goals: LectureGoalData[] }) {
+export function LectureStandardOverview({ base, lecture, goals }: { base: string; lecture: DefinedLecture; goals: LectureGoalData[] }) {
   return (
     <>
       {lecture.intro && <LectureOverviewIntro><p>{lecture.intro}</p></LectureOverviewIntro>}
