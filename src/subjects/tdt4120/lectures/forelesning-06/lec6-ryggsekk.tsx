@@ -398,14 +398,14 @@ const STEG_HENT = byggHent();
 
 export function SimKnapsackFill() {
   return (
-    <Sim6 steps={STEG_FYLL} code={KN_CODE} title="Knapsack′" desc={KN_DESC} figW={BREDDE} figH={TAB_H}
+    <Sim6 steps={STEG_FYLL} code={KN_CODE} title="Knapsack: fyll tabellen rad for rad" codeTitle="Knapsack′" desc={KN_DESC} figW={BREDDE} figH={TAB_H}
       renderFigure={(st) => <KnapTabell st={st} />} />
   );
 }
 
 export function SimKnapsackTrace() {
   return (
-    <Sim6 steps={STEG_HENT} code={KN_TRACE_CODE} title="HENT-UT" desc={KN_DESC} figW={BREDDE} figH={HENT_H}
+    <Sim6 steps={STEG_HENT} code={KN_TRACE_CODE} title="Hent ut gjenstandene: gå bakover i tabellen" codeTitle="HENT-UT" desc={KN_DESC} figW={BREDDE} figH={HENT_H}
       renderFigure={(st) => <KnapTabell st={st} ryggsekk />} />
   );
 }

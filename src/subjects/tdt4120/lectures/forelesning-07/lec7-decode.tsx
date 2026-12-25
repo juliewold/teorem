@@ -197,7 +197,7 @@ const DECODE_DESC = { i: "bit nr.", "C[i]": "bit", x: "node", tegn: "skrevet ut"
 export function SimDecode() {
   return (
     <Sim7 title="Decode-PFC: les bitene fra roten, og skriv ut tegnet når du er ved et blad"
-      steps={DECODE_STEPS} code={DECODE_CODE} figW={455} figH={306}
+      steps={DECODE_STEPS} code={DECODE_CODE} codeTitle="Decode-PFC" figW={455} figH={306}
       intro={"Bitstrengen 101000011 er koden for DACB. Figuren viser koden og treet som hører sammen."}
       desc={DECODE_DESC}
       renderFigure={st => <DecodeFig st={st} />} />

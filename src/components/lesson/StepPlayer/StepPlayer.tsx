@@ -1,5 +1,4 @@
 import { useContext, type ReactNode } from "react";
-import { SimPlayLabel } from "../../lecture/LectureContent/LectureContent";
 import { ReservertHoyde } from "./ReservertHoyde";
 import { roundTargets, type Rounds } from "./rounds";
 import { SimulationPresentation } from "./simulationPresentation";
@@ -7,11 +6,13 @@ import { useSteps } from "./useSteps";
 import "./StepPlayer.css";
 
 type Slot<S> = (step: S) => ReactNode;
-/** `finished` puts «Ferdig!» first, for the last step. */
-type Explanation = { heading: ReactNode; text: ReactNode; extra?: ReactNode; finished?: boolean };
+/** `answer` is the result of a test in the step. `finished` puts «Ferdig!» first, for the last step. */
+type Explanation = { heading: ReactNode; text: ReactNode; answer?: ReactNode; extra?: ReactNode; finished?: boolean };
 type Props<S extends object> = {
   title: ReactNode;
   steps: readonly S[];
+  /** What the example is about. It stands above the figure in every step. */
+  intro?: ReactNode;
   /**
    * "figure" gives the figure all the extra width. "even" shares it, for a compact figure with longer explanations.
    * "wide" is for a wide figure. It gets the full width, with the rest below, unless there is plenty of room.
@@ -21,7 +22,8 @@ type Props<S extends object> = {
   rounds?: Rounds<S>;
   /** The part of the run a step belongs to, for algorithms that repeat the same steps for each node or round. */
   phase?: Slot<S>;
-  figure: Slot<S>;
+  /** Its height must be the same in every step. Content that changes height goes in `belowFigure`. */
+  figure?: Slot<S>;
   /** Values that belong to the figure, for example a table of the nodes. They go below the figure when there is no room. */
   besideFigure?: Slot<S>;
   /** What the algorithm keeps next to the figure, for example a queue. */
@@ -32,13 +34,26 @@ type Props<S extends object> = {
   question?: Slot<S>;
   explanation?: (step: S) => Explanation;
   footer?: Slot<S>;
+  /** Milliseconds per step in automatic playback, for simulations with many small steps. */
+  interval?: number;
 };
 
-function ExplanationBox({ heading, text, extra, finished }: Explanation) {
+/** Both labels take up room, so the button keeps its width when it changes. */
+function PlayLabel({ playing }: { playing: boolean }) {
+  return (
+    <span className="step-player-toggle">
+      <span aria-hidden={playing || undefined}>▶ Spill av</span>
+      <span aria-hidden={!playing || undefined}>⏸ Pause</span>
+    </span>
+  );
+}
+
+function ExplanationBox({ heading, text, answer, extra, finished }: Explanation) {
   return (
     <div className="step-player-explanation lys-flate" aria-live="polite">
       <div className="step-player-heading">{finished && <span className="step-player-finished">Ferdig!</span>}{heading}</div>
-      <div className="step-player-text">{text}</div>
+      {text && <div className="step-player-text">{text}</div>}
+      {answer && <div className="step-player-answer">Svar: {answer}</div>}
       {extra}
     </div>
   );
@@ -48,9 +63,9 @@ function ExplanationBox({ heading, text, extra, finished }: Explanation) {
  * Plays any list of steps. The player owns the controls and the layout, and the caller draws each part of a step.
  * It knows nothing about algorithms: put what is special to one of them in its slots.
  */
-export function StepPlayer<S extends object>({ title, steps, columns = "figure", rounds, phase, figure, besideFigure, belowFigure, code, variables, question, explanation, footer }: Props<S>) {
+export function StepPlayer<S extends object>({ title, steps, intro, columns = "figure", rounds, phase, figure, besideFigure, belowFigure, code, variables, question, explanation, footer, interval }: Props<S>) {
   const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const player = useSteps(steps.length);
+  const player = useSteps(steps.length, interval);
   const last = steps.length - 1;
   const current = Math.min(player.i, last);
   const step = steps[current];
@@ -64,26 +79,29 @@ export function StepPlayer<S extends object>({ title, steps, columns = "figure",
     <section data-sim="1" className={`step-player is-${columns}`}>
       <header className="step-player-header">
         <b>{title}</b>
-        <span className="counter">Steg {current + 1}/{steps.length}</span>
+        <span className="counter" style={{ minWidth: `${6 + 2 * String(steps.length).length}ch` }}>Steg {current + 1}/{steps.length}</span>
       </header>
+      {intro}
       {phase && reserved(item => <div className="step-player-phase">{phase(item)}</div>)}
       <div className="step-player-body">
         <div className="step-player-main">
-          <div className="step-player-figure">
-            {besideFigure ? (
-              <>
-                <div className="step-player-drawing">{figure(step)}</div>
-                <div className="step-player-beside">{besideFigure(step)}</div>
-              </>
-            ) : figure(step)}
-          </div>
+          {figure && (
+            <div className="step-player-figure">
+              {besideFigure ? (
+                <>
+                  <div className="step-player-drawing">{figure(step)}</div>
+                  <div className="step-player-beside">{besideFigure(step)}</div>
+                </>
+              ) : figure(step)}
+            </div>
+          )}
           {belowFigure && reserved(belowFigure)}
         </div>
         <div className={`step-player-side${showCode && code ? " has-code" : ""}`}>
           <div className="step-player-controls">
             <button type="button" onClick={player.reset}>⏮ Start</button>
             <button type="button" onClick={player.prev} disabled={current === 0}>◀ Forrige</button>
-            <button type="button" onClick={() => player.setPlay(!player.play)}><SimPlayLabel playing={player.play} /></button>
+            <button type="button" onClick={() => player.setPlay(!player.play)}><PlayLabel playing={player.play} /></button>
             <button type="button" onClick={player.next} disabled={current >= last}>Neste ▶</button>
             <button type="button" onClick={player.end}>⏭ Siste</button>
           </div>

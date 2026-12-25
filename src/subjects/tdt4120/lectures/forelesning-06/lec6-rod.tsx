@@ -474,8 +474,8 @@ function RecMemoSim({ example }: { example?: "rec" | "memo" } = {}) {
           <button onClick={() => setMode("memo")} style={btn(mode === "memo")}>Med lagring (cache)</button>
         </div>
       )}
-      <Sim6 key={mode} steps={steps} code={code} title={mode === "rec" ? "CUT-ROD(p, n)" : "CUT-ROD(p, n) med cache"} renderFigure={(st) => <TreFig st={st} />}
-        figW={mode === "memo" ? 700 : 520} figH={420} minYellow={96} desc={DESC} />
+      <Sim6 key={mode} steps={steps} code={code} title={mode === "rec" ? "Cut-Rod: rekursjon uten lagring" : "Cut-Rod: rekursjon med lagring"} codeTitle={mode === "rec" ? "CUT-ROD(p, n)" : "CUT-ROD(p, n) med cache"} renderFigure={(st) => <TreFig st={st} />}
+        figW={mode === "memo" ? 700 : 520} figH={420} desc={DESC} />
     </div>
   );
 }
@@ -486,16 +486,18 @@ export function SimRodRecursion({ fixed = false }: { fixed?: boolean } = {}) {
 export function SimRodMemo({ fixed = false }: { fixed?: boolean } = {}) {
   return <RecMemoSim example={fixed ? "memo" : undefined} />;
 }
+const BU_STEG = BU.filter(s => s.phase === "bu");
+const PRINT_STEG = BU.filter(s => s.phase === "print");
 export function SimRodBottomUp() {
   return (
-    <Sim6 steps={BU.filter(s => s.phase === "bu")} code={BU_CODE} title="BOTTOM-UP-CUT-ROD(p, n)" renderFigure={(st) => <BuFig st={st} />}
-      figW={700} figH={390} minYellow={96} desc={DESC} />
+    <Sim6 steps={BU_STEG} code={BU_CODE} title="Bottom-Up-Cut-Rod: fra korte til lange staver" codeTitle="BOTTOM-UP-CUT-ROD(p, n)" renderFigure={(st) => <BuFig st={st} />}
+      figW={700} figH={390} desc={DESC} />
   );
 }
 export function SimRodPrint() {
   return (
-    <Sim6 steps={BU.filter(s => s.phase === "print")} code={PRINT_CODE} title="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
-      figW={700} figH={390} minYellow={96} desc={DESC} />
+    <Sim6 steps={PRINT_STEG} code={PRINT_CODE} title="Print-Cut-Rod-Solution: skriv ut bitene" codeTitle="PRINT-CUT-ROD-SOLUTION(p, n)" renderFigure={(st) => <BuFig st={st} />}
+      figW={700} figH={390} desc={DESC} />
   );
 }
 

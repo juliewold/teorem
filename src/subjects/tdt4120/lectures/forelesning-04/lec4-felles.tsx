@@ -1,16 +1,12 @@
-// Felles ramme for simuleringene i forelesning 4, etter Insertion-Sort (forelesning 1) og forelesning 3.
-// Venstre: figuren, skalert så den får plass i kolonnen (ingenting kuttes).
-// Høyre: knapper, mørkt Mac-kodevindu med original pseudokode, variabelpanel, gul forklaringsboks og tellere.
+// Farger, brikker og variabelpanel i forelesning 4, og koblingen fra stegene til den felles avspilleren (Sim4).
 // Variabelfargene er faste i hele forelesningen (V4), og de brukes i figur, variabelpanel, utregninger og forklaring.
 import { useContext, type CSSProperties, type ReactNode } from "react";
 import { SimulationPresentation } from "../../../../components/lesson/StepPlayer/simulationPresentation";
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
+import { activeLines, type CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 import { mixWhite } from "../shared/felles-farger";
 import type { Step4, Var4 } from "./lec4-steg";
 
@@ -120,10 +116,12 @@ const YELLOW_VARS = {
 
 // Variabelpanelet: navn og verdi i farge. Indekser står som piller, verdier som firkanter.
 // Kallstripen: hva algoritmen tar inn, hva variablene betyr, og hva den returnerer.
-// Står øverst i simuleringen, med samme tallbokser som i figuren.
+// Står øverst i simuleringen, med samme tallbokser som i figuren. Den skjules sammen med forklaringen, for eksempel på flashcards.
 export function CallHeader({ call, rows, returns }: { call: string; rows: readonly string[]; returns: string }) {
+  const { showExplanation } = useContext(SimulationPresentation);
+  if (!showExplanation) return null;
   return (
-    <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 12px", marginBottom: 10, background: "var(--surface)" }}>
+    <div style={{ border: "1px solid var(--line)", borderRadius: 12, padding: "8px 12px", margin: "8px 0", background: "var(--surface)" }}>
       <div style={{ fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontWeight: 600, fontSize: 15 }}>{richTxt(call)}</div>
       {rows.map((r, k) => <div key={k} style={{ fontSize: 14, lineHeight: 1.45, marginTop: 3 }}>{richTxt(r)}</div>)}
       <div style={{ fontSize: 15, marginTop: 5, fontWeight: 600, color: "var(--green)" }}>Returnerer: {returns}</div>
@@ -155,16 +153,8 @@ function VarsPanel({ vars, desc }: { vars: readonly Var4[]; desc: Record<string,
   );
 }
 
-// Den gule forklaringsboksen: én formel-linje (eq), én tekst-linje (txt), og et svar (cond).
-function YellowBox({ st }: { st: Pick<Step4<unknown>, "eq" | "txt" | "cond" | "final"> }) {
-  return (
-    <div aria-live="polite" style={{ ...YELLOW_VARS, marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{autoEq(st.eq)}</div>}
-      {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{richTxt(st.txt)}</div>}
-      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {st.cond}</div>}
-    </div>
-  );
-}
+// Teksten i den gule boksen, med brikkefargene.
+const onYellow = (content: ReactNode) => <span style={YELLOW_VARS}>{content}</span>;
 
 // Firkantet verdiboks (verdi) og avrundet indeks-pille, med farge for rollen.
 // role (for eksempel "i") gir brikkens farge, samme som i den gule boksen. Uten role brukes col, bg og bd.
@@ -206,59 +196,27 @@ type SimProps<F> = {
   steps: readonly Step4<F>[];
   code: readonly CodeLine[];
   title: string;
+  /** Kallet, som står over pseudokoden. */
+  codeTitle: string;
   renderFigure: (fig: F) => ReactNode;
   figH: number;
   maxScale?: number;
-  codeMaxH?: number;
   /** Kallstripen over simuleringen. */
   header?: ReactNode;
   /** Hva variablene betyr. */
   desc: Record<string, string>;
 };
-export function Sim4<F>({ steps, code, title, renderFigure, figH, maxScale = 1.25, codeMaxH = 300, header, desc }: SimProps<F>) {
-  const { showCode, showExplanation } = useContext(SimulationPresentation);
-  const S = useSteps(steps.length);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const active = st.line ? [st.line] : [];
-  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
+export function Sim4<F>({ steps, code, title, codeTitle, renderFigure, figH, maxScale = 1.25, header, desc }: SimProps<F>) {
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      {showExplanation && header}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 340px", minWidth: 0 }}>
-          <FitFig w={700} h={figH} maxScale={maxScale}>{renderFigure(st.fig)}</FitFig>
-        </div>
-        <div style={{ flex: "0 1 380px", minWidth: 300 }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-            <button onClick={S.reset} style={btn}>⏮ Start</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-            <span className="counter" style={{ marginLeft: "auto", fontSize: 14 }}>Steg {cur + 1}/{steps.length}</span>
-          </div>
-          {showCode && (
-            <ReservertHoyde steg={steps} st={st} aktiv={active} vis={(s, a) => (
-              <div style={{ marginTop: 6 }}>
-                <PseudocodeWindow lines={code} active={a} next={s.nxt} title={title} maxHeight={codeMaxH} colors={CODE_COL} colorVars={WIN4} fontSize="clamp(11px, 3vw, 15px)" />
-              </div>
-            )} />
-          )}
-          {/* Variabelpanel, gul boks og tellere står i samme reserverte felt, så det ikke blir tomrom mellom dem. */}
-          <ReservertHoyde steg={steps} st={st} vis={s => (
-            <div>
-              <VarsPanel vars={s.vars} desc={desc} />
-              {showExplanation && <YellowBox st={s} />}
-              {s.counters.length > 0 && (
-                <div className="counters" style={{ marginTop: 6, fontSize: 13 }}>
-                  {s.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 12 }}>{name} <b>{val}</b></span>)}
-                </div>
-              )}
-            </div>
-          )} />
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      intro={header}
+      figure={step => <FitFig w={700} h={figH} maxScale={maxScale}>{renderFigure(step.fig)}</FitFig>}
+      code={step => <PseudocodeWindow lines={code} active={activeLines(steps, step)} next={step.nxt} title={codeTitle} colors={CODE_COL} colorVars={WIN4} fontSize="clamp(11px, 3vw, 15px)" />}
+      variables={step => <VarsPanel vars={step.vars} desc={desc} />}
+      explanation={step => ({ heading: onYellow(autoEq(step.eq)), text: step.txt && onYellow(richTxt(step.txt)), answer: step.cond, finished: step.final })}
+      footer={step => <StepCounters counters={step.counters} />}
+    />
   );
 }

@@ -1,7 +1,6 @@
 // Forelesning 6: én fargestandard for variablene, brukt i pseudokode, variabelpanel, figur, gul boks og tekst.
 // Fargene er de delte variablene --v-* (shared/felles-farger.ts). Variabelnavnet bestemmer fargen.
 // Tabellen står i docs/standarder/visuell-standard-simulering.md under «Farger» (avsnitt 4).
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import type { CSSProperties, ReactNode } from "react";
 
 export const VCOL6 = {
@@ -67,7 +66,7 @@ function box6(pill: boolean, name: string, val: string, idx: number) {
     }}>{val}</span>
   );
 }
-function lt6(s: string) {
+export function lt6(s: string) {
   const out: ReactNode[] = [];
   let last = 0, idx = 0;
   let m: RegExpExecArray | null;
@@ -107,16 +106,6 @@ export function VarsPanel6({ vars, desc }: { vars: readonly Var6[]; desc?: Recor
           </span>
         );
       })}
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen: overskrift (eq) med formel og tallbokser, og en kort forklaring (txt).
-export function YellowBox6({ eq, txt, minH }: { eq: string; txt: string; minH: number }) {
-  return (
-    <div aria-live="polite" className="lys-flate" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{lt6(eq)}</div>}
-      {txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt6(txt)}</div>}
     </div>
   );
 }

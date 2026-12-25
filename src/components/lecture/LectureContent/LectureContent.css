@@ -131,11 +131,6 @@ the pipeline diagram keeps its own scroll box. */
   font-weight: var(--weight-semibold);
 }
 /* ---------- Simulation controls ---------- */
-
-/* Play and pause share one button. Both labels take up space, so the buttons after it never move. */
-.lec-sim-toggle { display: inline-grid; }
-.lec-sim-toggle > span { grid-area: 1 / 1; text-align: center; }
-.lec-sim-toggle > [aria-hidden="true"] { visibility: hidden; }
 /* Step counters keep their width while the number changes, also when they sit between two buttons. */
 .fl-root .lec-body :is(.counter,button + span:has(+ button)){ font-variant-numeric: tabular-nums; }
 @media (max-width: 599px){.fl-root details.lec-fold > :not(summary) { padding-left: 0; }

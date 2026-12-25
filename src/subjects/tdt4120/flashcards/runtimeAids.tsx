@@ -7,7 +7,7 @@ import { PseudocodeWindow } from "../../../components/lesson/PseudocodeWindow/Ps
 import { IS_SORTED_LINES, SORTS_LINES } from "../lectures/forelesning-02b/lec2b";
 import { BISECT_ITERATIVE_CODE, SimBinary } from "../lectures/forelesning-03/lec3-bsok";
 import { SimMergeNew } from "../lectures/forelesning-03/lec3-msort";
-import { PartitionCode, RANDOM_PART_CODE, SimPartition, SimQuickExample } from "../lectures/forelesning-03/lec3-qsort";
+import { PartitionCode, RANDOM_PART_CODE, SimPartition, SimQuickExample, type QuickExample } from "../lectures/forelesning-03/lec3-qsort";
 import { SELECT_CODE } from "../lectures/forelesning-04/lec4-steg";
 import { SimBucket, SimRandSelect } from "../lectures/forelesning-04/lec4-simuleringer";
 import { REC_ACT_CODE } from "../lectures/forelesning-07/lec7";
@@ -53,12 +53,6 @@ function simulation(Component: ComponentType, note?: string): Simulation {
   };
 }
 
-function embedded(Component: Simulation): Simulation {
-  return function EmbeddedSimulation({ showCode }) {
-    return <div className="fl-root"><Component showCode={showCode} /></div>;
-  };
-}
-
 function set(slugs: string, value: Aids) {
   for (const slug of slugs.split(" ")) aids.set(`runtime-${slug}`, value);
 }
@@ -94,8 +88,8 @@ function insertion(values?: readonly number[]): Simulation {
   return simulation(() => <InsertionSortSimulation values={values} />);
 }
 
-function quick(example: Parameters<typeof SimQuickExample>[0]["example"]): Simulation {
-  return embedded(({ showCode }) => <SimQuickExample example={example} showCode={showCode} showExplanation={false} />);
+function quick(example: QuickExample): Simulation {
+  return simulation(() => <SimQuickExample example={example} />);
 }
 
 // 1 · Analysere algoritmer
@@ -136,7 +130,7 @@ fromBank("bisect-best", bisect, { example: () => <SimBinary example="first" />, 
 set("bisect-prime bisect-prime-best", { Pseudocode: codeWindow([{ hdr: true, t: "BISECT′(A, p, r, v)" }, ...BISECT_ITERATIVE_CODE]), analysisLines: ["1", "2", "3"] });
 fromBank("merge", "Merge-Sort", { procedure: "MERGE", active: ["M1", "M2"] });
 fromBank("merge-sort", "Merge-Sort", { example: SimMergeNew, active: ["4", "5", "6", "M2"] });
-set("partition", { Pseudocode: PartitionCode, Simulation: embedded(({ showCode }) => <SimPartition showCode={showCode} showExplanation={false} />), analysisLines: ["P3", "P4", "P7"] });
+set("partition", { Pseudocode: PartitionCode, Simulation: simulation(SimPartition), analysisLines: ["P3", "P4", "P7"] });
 for (const example of ["best", "average", "worst"] as const) {
   const item = bank.find(entry => entry.n === "Quicksort");
   if (!item) throw new Error("Unknown Quicksort reference");

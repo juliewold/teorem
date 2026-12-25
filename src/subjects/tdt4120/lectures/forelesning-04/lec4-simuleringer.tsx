@@ -1,4 +1,4 @@
-// Simuleringene i forelesning 4. Steg i lec4-steg.ts, figurer i lec4-figurer.tsx og ramme i lec4-felles.tsx.
+// Simuleringene i forelesning 4. Steg i lec4-steg.ts, figurer i lec4-figurer.tsx, og koblingen til avspilleren i lec4-felles.tsx.
 // Algoritmebanken bruker simuleringene og pseudokoden herfra.
 import { useState } from "react";
 import { Sim4, CallHeader } from "./lec4-felles";
@@ -22,7 +22,7 @@ const RS_HEADER = (
 const RS_DESC = { p: "venstre grense", r: "høyre grense", i: "rang vi vil ha", q: "pivotens plass", k: "pivotens rang i A[p..r]", x: "pivot", j: "løper over A[p..r]" };
 const RS_WORST_STEPS = rsSteps([1, 2, 3, 4, 5], 5, [1, 2, 3, 4]);
 export function SimRandSelect({ worst = false }: { worst?: boolean } = {}) {
-  return <Sim4 key="rs" steps={worst ? RS_WORST_STEPS : RS_STEPS} code={RS_CODE} title="RS(A, p, r, i)" header={worst ? undefined : RS_HEADER} desc={RS_DESC} renderFigure={fig => <RsFig f={fig} />} figH={262} maxScale={1.25} codeMaxH={260} />;
+  return <Sim4 key="rs" steps={worst ? RS_WORST_STEPS : RS_STEPS} code={RS_CODE} title="Randomized-Select: let videre i én side" codeTitle="RS(A, p, r, i)" header={worst ? undefined : RS_HEADER} desc={RS_DESC} renderFigure={fig => <RsFig f={fig} />} figH={262} maxScale={1.25} />;
 }
 
 // 3. Counting-Sort
@@ -37,7 +37,7 @@ const CS_HEADER = (
 );
 const CS_DESC = { n: "antall tall", k: "øvre grense", j: "posisjon i A", C: "teller", B: "resultat" };
 export function SimCounting() {
-  return <Sim4 key="cs" steps={CS_STEPS} code={CS_CODE} title="COUNTING-SORT(A, n, k)" header={CS_HEADER} desc={CS_DESC} renderFigure={fig => <CsFig f={fig} />} figH={350} maxScale={1.2} codeMaxH={300} />;
+  return <Sim4 key="cs" steps={CS_STEPS} code={CS_CODE} title="Counting-Sort: tell, summer og plasser" codeTitle="COUNTING-SORT(A, n, k)" header={CS_HEADER} desc={CS_DESC} renderFigure={fig => <CsFig f={fig} />} figH={350} maxScale={1.2} />;
 }
 
 // 4. Radix-Sort: riktig variant, og de to feilvariantene fra lysarkene
@@ -67,7 +67,7 @@ export function SimRadix() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "10px 0 0" }}>
         {RX_VARIANTS.map(x => <button key={x.id} aria-pressed={x.id === v} onClick={() => setV(x.id)} style={btn(x.id === v)}>{x.label}</button>)}
       </div>
-      <Sim4 key={cur.id} steps={cur.steps} code={cur.code} title={cur.title} header={cur.header} desc={RX_DESC} renderFigure={fig => <RxFig f={fig} />} figH={290} maxScale={1.25} codeMaxH={150} />
+      <Sim4 key={cur.id} steps={cur.steps} code={cur.code} title="Radix-Sort: sorter på ett siffer om gangen" codeTitle={cur.title} header={cur.header} desc={RX_DESC} renderFigure={fig => <RxFig f={fig} />} figH={290} maxScale={1.25} />
     </div>
   );
 }
@@ -85,5 +85,5 @@ const BK_HEADER = (
 const BK_DESC = { n: "antall bøtter", i: "element nummer i", b: "bøttenummer", key: "tall som settes inn" };
 const BK_WORST_STEPS = bkSteps([0.19, 0.18, 0.17, 0.16, 0.15]);
 export function SimBucket({ worst = false }: { worst?: boolean } = {}) {
-  return <Sim4 key="bk" steps={worst ? BK_WORST_STEPS : BK_STEPS} code={BK_CODE} title="BUCKET-SORT(A, n)" header={worst ? undefined : BK_HEADER} desc={BK_DESC} renderFigure={fig => <BkFig f={fig} />} figH={420} maxScale={1.2} codeMaxH={300} />;
+  return <Sim4 key="bk" steps={worst ? BK_WORST_STEPS : BK_STEPS} code={BK_CODE} title="Bucket-Sort: fordel i bøtter, og sorter hver bøtte" codeTitle="BUCKET-SORT(A, n)" header={worst ? undefined : BK_HEADER} desc={BK_DESC} renderFigure={fig => <BkFig f={fig} />} figH={420} maxScale={1.2} />;
 }

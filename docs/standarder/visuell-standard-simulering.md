@@ -4,7 +4,7 @@ Den visuelle standarden for alle simuleringer i TDT4120. Pedagogiske regler stå
 [den pedagogiske standarden](tdt4120-pedagogisk-standard.md).
 
 **Referansen** er Insertion-Sort i forelesning 1, tema 4 (`bibliotek/algoritmer/insertion-sort/`, se [fagbibliotek](fagbibliotek.md)). Åpne den på nettsiden før arbeidet
-starter. Hver algoritme får likevel en visualisering som passer den. `Sim6` i `forelesning-06/lec6-felles.tsx` er mønsteret for rammen,
+starter. Hver algoritme får likevel en visualisering som passer den. `StepPlayer` i `src/components/lesson/` er rammen,
 og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 
 «F3» betyr at regelen kommer fra forelesning 3. Numrene på avsnittene er faste, fordi koden viser til dem. Derfor mangler noen.
@@ -23,8 +23,7 @@ og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
 
 - **Hele simuleringen er synlig samtidig**: figur, pseudokode, variabelpanel og gul boks, på Mac 1440 × 900 og liggende iPad 1180 × 820.
   Under 820 px skjermbredde legges delene under hverandre (F6).
-- **Figur til venstre** (bredere). Kodevindu, variabelpanel og gul boks til høyre. I forelesning 6 er dette `.sim6-grid` i
-  `forelesning-06/lec6-felles.tsx`: `minmax(0, 1.5fr)` og `minmax(300px, 1fr)`.
+- **Figur til venstre** (bredere). Kontrollknapper, kodevindu, variabelpanel og gul boks til høyre. `StepPlayer` eier plasseringen.
 - **Hele pseudokoden uten intern scrolling.** Ingen linjer fjernes eller forkortes. Lange linjer brytes, ikke kuttes (F5).
 - **Kontrollknapper** har korte navn: «Start», «Forrige», «Spill av» / «Pause», «Neste», «Siste». De står på én rad, med
   en teller «Steg x/y» (F3, F6).
@@ -297,22 +296,15 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 Gjelder alle simuleringer, også når de vises i Algoritmebanken. Årsaken er at lyse bakgrunner fikk lys tekst i mørk
 modus. Løsningen er delt styling, ikke spesialløsninger per simulering.
 
-**Gul forklaringsbokser.** Bruk `GUL_BOKS` fra `src/subjects/tdt4120/lectures/shared/felles-gul-boks.ts`:
+**Gul forklaringsboks.** `StepPlayer` tegner den, fra `explanation`. Ikke lag egne gule bokser i en simulering.
 
-```tsx
-<div style={{ marginTop: 8, padding: "6px 10px", borderRadius: 10, minHeight: MIN_EXPL, boxSizing: "border-box", ...GUL_BOKS }}>
-```
-
-- Bakgrunnen er `#fef3c7` i begge moduser, og teksten er `#1c1917`. Ikke bruk `var(--fg)` i gule bokser: i mørk modus blir teksten nesten hvit.
-- Boksen skal ikke ha egen tekstfarge i tillegg. Da blir den fra `GUL_BOKS` overstyrt.
-
-**Aktiv kodelinje og neste steg.** `CodePanel` i `shared/felles-simuleringer-clrs.tsx` setter teksten til `#1c1917` når en linje
-er aktiv (`#fde68a`) eller er et neste steg (grønn `#dcfce7` eller rød `#fee2e2`). Forklaringen under linjen bruker `#14532d` og `#7f1d1d`.
+- Bakgrunnen er lys og teksten mørk i begge moduser. Ikke bruk `var(--fg)` i teksten: i mørk modus blir den nesten hvit.
+- Boksen er en `lys-flate`, så variabelfargene (`--v-*`) er de mørke også i mørk modus.
 
 **Kodevinduet** (`PseudocodeWindow`) har mørk bakgrunn i begge moduser, og aktiv linje er gul med lys tekst. Det er riktig og skal ikke endres.
 
-**Kontroll.** For hver ny simulering: åpne den i mørk og lys modus, og kontroller at teksten i gul boks og i aktiv
-kodelinje er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet er lys på mørk bakgrunn.
+**Kontroll.** For hver ny simulering: åpne den i mørk og lys modus, og kontroller at teksten i gul boks
+er mørk på lys bakgrunn. Kontroller også at teksten i kodevinduet er lys på mørk bakgrunn.
 
 ## 26. Stabil høyde i simuleringer
 
@@ -320,12 +312,12 @@ Gjelder alle simuleringer, også i Algoritmebanken og pensumoppsummeringen. Layo
 eller spiller av. Løsningen er felles, og skal brukes i stedet for å justere hver simulering for seg.
 
 - **Felles komponent:** `ReservertHoyde` i `src/components/lesson/StepPlayer/`. `StepPlayer` bruker den for alle feltene sine. Den tar `steg` (alle stegene), `st` (steget som
-  vises nå) og `vis(s, aktiv)` (tegner feltet for ett steg). Komponenten måler feltet for alle stegene i en skjult kopi med samme
+  vises nå) og `vis(s)` (tegner feltet for ett steg). Komponenten måler feltet for alle stegene i en skjult kopi med samme
   bredde, og gir feltet den høyeste høyden. Målingen gjøres på nytt ved hvert steg, ved endret skjermbredde og når skriftene er lastet.
 - **Hva som reserveres:** figuren, variabelpanelet, den gule forklaringsboksen, kodevinduet (kun linjer med `next`-annotasjon påvirker
   høyden), banner, tellere og tekstbokser som endrer lengde. Knappene står øverst eller på fast plass, så de flytter seg ikke.
 - **Bruk:** Pakk feltet i `ReservertHoyde`, og la `vis` bare avhenge av steget og faste props. Målingen tegnes én gang per
-  steg-liste (`React.memo`), så `vis` må ikke endre seg under avspilling. Bruk `aktiv` for linjehighlight. Den påvirker ikke høyden.
+  steg-liste (`React.memo`), så `vis` må ikke endre seg under avspilling.
 - **Ikke gjør:** ikke en fast høyde på alle simuleringene (det gir tomme felt), og ikke kutt innhold eller lag nye interne scrollområder.
 - **Kontroll:** for hver ny simulering, mål høyden til seksjonen over alle stegene i nettleseren. Den skal være lik i alle steg
   (CUT-ROD i forelesning 6 er referansen). Kontroller også i liggende iPad 1180 × 820 at knappene står stille og at det ikke er vannrett scrolling.
@@ -363,7 +355,7 @@ Gjelder alle steg-for-steg-figurer, både nye og gjenbrukte. En figur som bare e
 
 Gjelder alle simuleringer, også i Algoritmebanken, og alle nye forelesninger. Hele simuleringen skal så langt som mulig være synlig samtidig.
 
-- **To kolonner på Mac og iPad.** Figuren til venstre, med navigasjonsknappene under den og den gule forklaringsboksen. Til høyre pseudokoden og variabelpanelet. Under 820 px skjermbredde legges delene under hverandre. Rammen er `Sim6` i `forelesning-06/lec6-felles.tsx`.
+- **To kolonner på Mac og iPad.** Figuren til venstre. Til høyre knappene, pseudokoden, variabelpanelet og den gule boksen. Når det blir trangt, legges delene under hverandre. Rammen er `StepPlayer`.
 - **Høyde.** Målet er at en simulering er under ca. 600 px høy i den kolonnen som er høyest, på Mac 1440 × 900 og liggende iPad 1180 × 820. Ved større høyde skal figuren gjøres mindre, eller eksemplet mindre (pedagogisk standard, punkt 1 og 2).
 - **Kode.** Kodevinduet bruker `lineHeight` 1.35 og skrifttype 13 px. Bare pseudokoden for algoritmen som kjøres, vises. Det er ikke lov å kutte linjer (avsnitt 2).
 - **Figur.** Figurer skaleres ned til kolonnen, men ikke opp over sin naturlige størrelse. Tekst i figuren skal være lesbar etter skalering.

@@ -1,4 +1,4 @@
-// Figurene for forelesning 4. Hver figur har fast størrelse i piksler og skaleres av FitFig (lec4-felles).
+// Figurene for forelesning 4. Hver figur har fast størrelse i piksler og skaleres av FitFig.
 // Tallene og rollene kommer fra steg-filen (lec4-steg.ts), slik at figur, variabelpanel og gul boks viser samme steg.
 import type { ReactNode } from "react";
 import { V4, Sq, Pill, Tag, chip } from "./lec4-felles";
@@ -369,9 +369,9 @@ export function SelectFig() {
         <span style={{ fontSize: 14, fontWeight: 600, color: "var(--muted)" }}>median av {meds.join(", ")}</span>
       </div>, true)}
       {sec("4. Del rundt pivot: ≤ x til venstre, > x til høyre", <div style={{ display: "flex", gap: 6, alignItems: "center", flexWrap: "wrap" }}>
-        <span style={{ border: "2px solid #2563eb", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{lo.map((v, k) => box(v, "l" + k, "i"))}</span>
+        <span style={{ border: "2px solid #2563eb", borderRadius: 10, padding: 6, display: "flex", flexWrap: "wrap", gap: 5 }}>{lo.map((v, k) => box(v, "l" + k, "i"))}</span>
         {box(pivot, "pp", "g")}
-        <span style={{ border: "2px solid #7c3aed", borderRadius: 10, padding: 6, display: "flex", gap: 5 }}>{hi.map((v, k) => box(v, "h" + k, "key"))}</span>
+        <span style={{ border: "2px solid #7c3aed", borderRadius: 10, padding: 6, display: "flex", flexWrap: "wrap", gap: 5 }}>{hi.map((v, k) => box(v, "h" + k, "key"))}</span>
       </div>)}
       <div style={{ marginTop: 10, fontSize: 14, color: "var(--muted)", fontWeight: 600 }}>
         Pivot har rang 8 av 15, og vi leter etter det 8. minste. Pivot er altså svaret. Ellers fortsetter vi bare i den siden som inneholder det vi leter etter.

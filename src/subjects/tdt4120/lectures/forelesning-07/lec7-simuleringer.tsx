@@ -96,6 +96,6 @@ export function SimFraksjonell() {
       intro={"Hver gjenstand har en verdi og en vekt. Vi vil fylle sekken på 20 kg med størst mulig verdi, og vi kan ta en brøkdel av en gjenstand."}
       desc={{ rest: "ledig plass i sekken (kg)", verdi: "samlet verdi av det vi har tatt med" }}
       renderFigure={st => <FkView st={st} />}
-      side={st => <Tabell st={st} />} sideH={120} />
+      side={st => <Tabell st={st} />} />
   );
 }

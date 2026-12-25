@@ -2,10 +2,9 @@
 // Brikkene (verdibokser og indekspiller) er like overalt: samme tekstfarge, kantfarge, bakgrunn og form. Bare størrelsen kan variere.
 // Hver rolle har én brikke (chip5). Fargene er mørke varianter som gir minst 4,5:1 mot lys bakgrunn, og brikkene er
 // ugjennomsiktige i både lys og mørk modus. Blå og turkis brukes ikke i samme simulering.
-import { GUL_BOKS } from "../shared/felles-gul-boks";
 import type { CSSProperties, ReactNode } from "react";
 import { mixWhite } from "../shared/felles-farger";
-import type { Step5, Var5 } from "./lec5-steg";
+import type { Var5 } from "./lec5-steg";
 
 // Rolle -> brikkefarge. Variabler har egen farge. «ok» er et ferdig resultat, «bytt» er et element som flyttes,
 // «dim» er et fjernet element utenfor heapen, og «t» er et vanlig tall uten variabel.
@@ -102,7 +101,7 @@ function box(pill: boolean, name: string, val: string, idx: number) {
 
 // Tekst med markup. [[navn:tekst]] er variabelnavn i variabelfarge, {{navn:verdi}} er brikker.
 const MARK = /\{\{(p?)([A-Za-z]+):([^}]*)\}\}|\[\[([A-Za-z]+):([^\]]*)\]\]/g;
-function lt(s: string) {
+export function lt5(s: string) {
   const out: ReactNode[] = [];
   let last = 0, m: RegExpExecArray | null, idx = 0;
   MARK.lastIndex = 0;
@@ -147,17 +146,6 @@ export function VarsPanel5({ vars, desc }: { vars: readonly Var5[]; desc: Record
           </span>
         );
       })}
-    </div>
-  );
-}
-
-// Den gule forklaringsboksen: «Ferdig!» i siste steg, én formel-linje (eq), én tekst-linje (txt), og et svar (cond).
-export function YellowBox5({ st, minH }: { st: Pick<Step5<unknown>, "eq" | "txt" | "cond" | "final">; minH: number }) {
-  return (
-    <div aria-live="polite" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, ...GUL_BOKS, minHeight: minH, boxSizing: "border-box", color: "#1c1917" }}>
-      {st.eq && <div style={{ fontSize: 17, fontWeight: 600, lineHeight: 1.4 }}>{st.final && <span style={{ color: "#166534", fontWeight: 600, marginRight: 8 }}>Ferdig!</span>}{lt(st.eq)}</div>}
-      {st.txt && <div style={{ fontSize: 15, marginTop: 4, lineHeight: 1.45 }}>{lt(st.txt)}</div>}
-      {st.cond && <div style={{ fontSize: 14, marginTop: 4, fontWeight: 600 }}>Svar: {st.cond}</div>}
     </div>
   );
 }

@@ -37,7 +37,7 @@ function explanation(step: InsertionSortStep) {
   return {
     heading: withBoxes(heading),
     text: withBoxes(text),
-    extra: step.isTrue !== null && <div className="insertion-sort-answer">Svar: {step.isTrue ? "Ja" : "Nei"}</div>,
+    answer: step.isTrue !== null && (step.isTrue ? "Ja" : "Nei"),
   };
 }
 

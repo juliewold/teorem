@@ -228,6 +228,10 @@
   gap: var(--space-10);
   margin-top: var(--space-16);
 }
+/* A formula cannot break, so two columns make the page wider than a phone. */
+@media (max-width: 600px) {
+  .flashcard-choices:has(.math-text-inline) { grid-template-columns: minmax(0, 1fr); }
+}
 .flashcard-choice {
   display: flex;
   align-items: center;

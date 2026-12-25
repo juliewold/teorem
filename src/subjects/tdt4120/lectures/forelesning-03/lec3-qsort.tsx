@@ -6,14 +6,14 @@
 // Resultatraden står nederst. Tidligere rader dempes når de ikke er aktive.
 // Fargeregel: én rolle, én farge. i blå, j oransje, x rosa (pivot), > x fiolett, ferdig grønn,
 // ikke undersøkt grå stiplet. Samme farge brukes i tallboksene, buepilene, variabelpanelet og forklaringen.
-import { Fragment, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useMemo, type CSSProperties, type ReactNode } from "react";
 import { PART_CODE, QS_CODE, RQ_CODE } from "../shared/felles-simuleringer-clrs";
-import { GUL_BOKS } from "../shared/felles-gul-boks";
+import { onYellow } from "./lec3-gul-tekst";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { useSteps } from "../../../../components/lesson/StepPlayer/useSteps";
-import { ReservertHoyde } from "../../../../components/lesson/StepPlayer/ReservertHoyde";
-import { SimPlayLabel } from "../../../../components/lecture/LectureContent/LectureContent";
+import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
+import { StepCounters } from "../../../../components/lesson/StepPlayer/StepCounters";
+import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
 
 const A0 = [5, 2, 4, 3];
 const W = 440;
@@ -357,7 +357,6 @@ function cellStyle(role: Role | null): CSSProperties {
 const BOXTOK: Record<string, string> = { bi: ROLE.i, bj: ROLE.j, bx: ROLE.x, bb: ROLE.big, bg: ROLE.done, bn: ROLE.n };
 const BOXBG: Record<string, string> = { bi: SOFT.i, bj: SOFT.j, bx: SOFT.x, bb: SOFT.big, bg: SOFT.done, bn: "transparent" };
 // Den gule boksen har lys bakgrunn i begge moduser. Variablene får mørke varianter her, slik at kontrasten er minst 4,5:1.
-const QS_YELLOW = { "--surface": "#ffffff", "--fg": "#1c1917", "--muted": "#57534e", "--v-i": "#1d4ed8", "--v-j": "#c2410c", "--v-n": "#be185d", "--v-p": "#92400e", "--v-q": "#0e7490", "--v-r": "#15803d", "--v-key": "#7c3aed", "--green": "#15803d", "--green-soft": "#dcfce7" } as CSSProperties;
 // Variabelnavn i teksten får samme farge som rollen i figuren, for eksempel [[x:x]] eller [[j:j]].
 const VAR_TXT: Record<string, string> = { p: ROLE.p, q: ROLE.q, r: ROLE.r, i: ROLE.i, j: ROLE.j, x: ROLE.x };
 
@@ -381,31 +380,24 @@ function qsRich(s: string): ReactNode {
   });
 }
 
-/** How wide the tree is in its widest step, with frames and markers. A row can be wider than W, and the scale must be the same in every step. */
-function treeWidth(steps: Step[]): number {
-  const half = steps.flatMap(({ nodes, marks }) => Object.values(nodes).map(({ id, cx, len }) => {
+/** The room the tree needs in its largest step. A row can be wider than W, and the scale and the height must be the same in every step. */
+function treeSize(steps: Step[]) {
+  const nodes = steps.flatMap(({ nodes, marks }) => Object.values(nodes).map(node => ({ node, marks })));
+  const half = nodes.map(({ node: { id, cx, len }, marks }) => {
     const row = ((len - 1) * CSP + CELL) / 2 + 8;
     const leftMarker = marks.some(({ node, idx }) => node === id && idx < 0) ? 28 : 0;
     return Math.abs(cx - W / 2) + row + leftMarker;
-  }));
-  return Math.max(W, 2 * Math.max(...half));
+  });
+  return {
+    width: Math.max(W, 2 * Math.max(...half)),
+    height: TOP + Math.max(...nodes.map(({ node }) => node.row)) * ROWH + CELL + 84,
+  };
 }
 
 // Tegningen. data-chk merker elementer som testes for overlapp og kutting.
-function QsTree({ st, width }: { st: Step; width: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [S, setS] = useState(1);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(() => setS(Math.min(1, Math.max(0.4, el.clientWidth / width))));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [width]);
+function QsTree({ st, width, height: H }: { st: Step; width: number; height: number }) {
   const nodes = st.nodes;
   const list = Object.values(nodes);
-  const maxRow = list.length ? Math.max(...list.map(n => n.row)) : 0;
-  const H = TOP + maxRow * ROWH + CELL + 84;
   const cellX = (node: TreeNode, idx: number) => node.cx + (idx - (node.len - 1) / 2) * CSP;
   const cellY = (node: TreeNode) => TOP + node.row * ROWH;
   // Aktive rader er sterke. Tidligere rader dempes. Når ingen rad er aktiv, står resultatet sterkt og resten dempet.
@@ -435,8 +427,8 @@ function QsTree({ st, width }: { st: Step; width: number }) {
   });
 
   return (
-    <div ref={ref} data-chk="figure" aria-label="Quicksort: kalltre med inputrader, partisjonsrader og resultat" style={{ width: "100%", height: H * S, overflow: "hidden", display: "flex", justifyContent: "center" }}>
-      <div style={{ position: "relative", flex: "0 0 auto", width: W, height: H, transform: `scale(${S})`, transformOrigin: "top center" }}>
+    <FitFig w={width} h={H} maxScale={1}>
+      <div data-chk="figure" aria-label="Quicksort: kalltre med inputrader, partisjonsrader og resultat" style={{ position: "relative", left: (width - W) / 2, width: W, height: H }}>
         <svg width={W} height={H} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
           <defs>
             {["i", "j", "x", "big", "n"].map(k => (
@@ -503,7 +495,7 @@ function QsTree({ st, width }: { st: Step; width: number }) {
           );
         })}
       </div>
-    </div>
+    </FitFig>
   );
 }
 
@@ -528,7 +520,7 @@ const QS_MAC_COL = { p: "var(--v-p)", q: "var(--v-q)", r: "var(--v-r)", i: "var(
 const QS_WIN = { "--v-p": "#e0b07a", "--v-q": "#67e8f9", "--v-r": "#7ee69b", "--v-i": "#7fb0ff", "--v-j": "#ffb07a", "--v-n": "#f9a8d4", "--v-A": "#5ee0d2" } as CSSProperties;
 
 function QuickCode({ code, title, active }: { code: CodeLine[]; title: string; active: string[] }) {
-  return <PseudocodeWindow lines={code} active={active} title={title} maxHeight={440} colors={QS_MAC_COL} colorVars={QS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.4} />;
+  return <PseudocodeWindow lines={code} active={active} title={title} colors={QS_MAC_COL} colorVars={QS_WIN} fontSize="clamp(11px, 2.4vw, 13px)" lineHeight={1.35} />;
 }
 
 export function PartitionCode({ active = [] }: { active?: string[] }) {
@@ -537,62 +529,23 @@ export function PartitionCode({ active = [] }: { active?: string[] }) {
 
 const PARTITION_STEPS = qsSteps("partition");
 
-export function SimPartition({ showCode = true, showExplanation = true }: {
-  showCode?: boolean;
-  showExplanation?: boolean;
-} = {}) {
-  return <QsSim steps={PARTITION_STEPS} code={PART_CODE} title="PARTITION" showCode={showCode} showExplanation={showExplanation} />;
+export function SimPartition() {
+  return <QsSim title="Partition: del rundt pivoten" steps={PARTITION_STEPS} code={PART_CODE} codeTitle="PARTITION" />;
 }
 
-function QsSim({ steps, code, title, showCode = true, showExplanation = true }: { steps: Step[]; code: CodeLine[]; title: string; showCode?: boolean; showExplanation?: boolean }) {
-  const S = useSteps(steps.length);
-  const width = useMemo(() => treeWidth(steps), [steps]);
-  const cur = Math.min(S.i, steps.length - 1);
-  const st = steps[cur];
-  const btn = { minHeight: 32, padding: "4px 9px", fontSize: 14 };
+function QsSim({ title, steps, code, codeTitle }: { title: string; steps: Step[]; code: CodeLine[]; codeTitle: string }) {
+  const size = useMemo(() => treeSize(steps), [steps]);
   return (
-    <section data-sim="1" style={{ border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: 10, margin: "12px 0" }}>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 14, alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 420px", minWidth: 0 }}>
-          <ReservertHoyde steg={steps} st={st} vis={s => <QsTree st={s} width={width} />} />
-        </div>
-        <div style={{ flex: "0 1 400px", minWidth: "min(100%, 300px)" }}>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 5, alignItems: "center" }}>
-            <button onClick={S.reset} style={btn} title="Start på nytt">⏮ Start</button>
-            <button onClick={S.prev} disabled={cur === 0} style={btn}>◀ Forrige</button>
-            <button onClick={() => S.setPlay(!S.play)} style={btn}><SimPlayLabel playing={S.play} /></button>
-            <button onClick={S.next} disabled={cur >= steps.length - 1} style={btn}>Neste ▶</button>
-            <button onClick={S.end} style={btn}>⏭ Siste</button>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, fontSize: 13, marginTop: 4 }}>
-            <span>{st.counters.map(([name, val], k) => <span key={k} style={{ marginRight: 10 }}>{name} <b>{val}</b></span>)}</span>
-            <span className="counter">Steg {cur + 1}/{steps.length}</span>
-          </div>
-          {showCode && (
-            <div style={{ marginTop: 6 }}>
-              <QuickCode code={code} active={st.lines} title={title} />
-            </div>
-          )}
-          <ReservertHoyde steg={steps} st={st} vis={s => <QsVars vars={s.vars} />} />
-          {showExplanation && (
-            <ReservertHoyde steg={steps} st={st} vis={s => (
-              <div data-chk="note" style={{ marginTop: 8, padding: "8px 12px", borderRadius: 12, minHeight: 84, boxSizing: "border-box", ...GUL_BOKS, color: "#1c1917", ...QS_YELLOW }} aria-live="polite">
-                {s.eq && <div style={{ fontSize: 16, fontWeight: 600, lineHeight: 1.45 }}>{qsRich(s.eq)}</div>}
-                {s.txt && <div style={{ fontSize: 15, marginTop: 6, lineHeight: 1.5 }}>{qsRich(s.txt)}</div>}
-              </div>
-            )} />
-          )}
-        </div>
-      </div>
-    </section>
+    <StepPlayer
+      title={title}
+      steps={steps}
+      figure={step => <div className="step-player-centered" style={{ maxWidth: size.width }}><QsTree st={step} {...size} /></div>}
+      code={step => <QuickCode code={code} active={step.lines} title={codeTitle} />}
+      variables={step => <QsVars vars={step.vars} />}
+      explanation={step => ({ heading: onYellow(qsRich(step.eq)), text: step.txt && onYellow(qsRich(step.txt)) })}
+      footer={step => <StepCounters counters={step.counters} />}
+    />
   );
-}
-
-export function SimQuick() {
-  return <QsSim steps={QS_STEPS} code={QS_CODE} title="QUICKSORT og PARTITION" />;
-}
-export function SimRandQuick() {
-  return <QsSim steps={RQ_STEPS} code={RQ_CODE} title="RANDOMIZED-QUICKSORT" />;
 }
 
 const QUICK_BEST_STEPS = qsSteps("qs", [1, 3, 2, 6, 5, 7, 4]);
@@ -601,22 +554,24 @@ const RANDOM_WORST_STEPS = qsSteps("rq", [1, 2, 3, 4, 5], [5, 4, 3, 2]);
 export const RANDOM_PART_CODE = RQ_CODE.slice(RQ_CODE.findIndex(line => line.t.startsWith("RANDOMIZED-PARTITION(")));
 const RANDOM_PART_STEPS = qsSteps("randomized-partition");
 
-export function SimQuickExample({ example, showCode, showExplanation }: {
-  example: "best" | "worst" | "average" | "random-worst" | "random-expected" | "random-partition";
-  showCode: boolean;
-  showExplanation: boolean;
-}) {
-  const steps = {
-    best: QUICK_BEST_STEPS,
-    worst: QUICK_WORST_STEPS,
-    average: QS_STEPS,
-    "random-worst": RANDOM_WORST_STEPS,
-    "random-expected": RQ_STEPS,
-    "random-partition": RANDOM_PART_STEPS,
-  }[example];
-  const random = example.startsWith("random-");
-  const partitionOnly = example === "random-partition";
-  const code = partitionOnly ? RANDOM_PART_CODE : random ? RQ_CODE : QS_CODE;
-  const title = partitionOnly ? "RANDOMIZED-PARTITION" : random ? "RANDOMIZED-QUICKSORT" : "QUICKSORT og PARTITION";
-  return <QsSim steps={steps} code={code} title={title} showCode={showCode} showExplanation={showExplanation} />;
+const QUICK = { title: "Quicksort: del rundt pivoten, og sorter hver side", code: QS_CODE, codeTitle: "QUICKSORT og PARTITION" };
+const RANDOM_QUICK = { title: "Randomized-Quicksort: Quicksort med tilfeldig pivot", code: RQ_CODE, codeTitle: "RANDOMIZED-QUICKSORT" };
+const QUICK_EXAMPLES = {
+  best: { ...QUICK, steps: QUICK_BEST_STEPS },
+  worst: { ...QUICK, steps: QUICK_WORST_STEPS },
+  average: { ...QUICK, steps: QS_STEPS },
+  "random-worst": { ...RANDOM_QUICK, steps: RANDOM_WORST_STEPS },
+  "random-expected": { ...RANDOM_QUICK, steps: RQ_STEPS },
+  "random-partition": { title: "Randomized-Partition: velg pivoten tilfeldig", code: RANDOM_PART_CODE, codeTitle: "RANDOMIZED-PARTITION", steps: RANDOM_PART_STEPS },
+};
+export type QuickExample = keyof typeof QUICK_EXAMPLES;
+
+export function SimQuickExample({ example }: { example: QuickExample }) {
+  return <QsSim {...QUICK_EXAMPLES[example]} />;
+}
+export function SimQuick() {
+  return <SimQuickExample example="average" />;
+}
+export function SimRandQuick() {
+  return <SimQuickExample example="random-expected" />;
 }
