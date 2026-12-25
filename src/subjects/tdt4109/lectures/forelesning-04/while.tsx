@@ -31,7 +31,7 @@ export function TemaWhile() {
       <p>De to programmene har de samme linjene. Bare rekkefølgen på de to siste er byttet:</p>
       <KodeMedUtskrift kode={PROGRAM.utskriftForst} />
       <KodeMedUtskrift kode={PROGRAM.okningForst} />
-      <p>Begge har tre runder. I det første brukes <code>i</code> før den øker, og i det andre etterpå. Når du følger en løkke på eksamen, må du derfor se nøye på hvor i blokken variabelen endres.</p>
+      <p>Begge har tre runder. I det første brukes <code>i</code> før den øker, og i det andre etterpå. Når du følger en løkke, må du derfor se nøye på hvor i blokken variabelen endres.</p>
 
       <h3>Løkker som aldri stopper</h3>
       <p>Noe i blokken må gjøre at betingelsen blir usann til slutt. Her er <code>i</code> alltid 0:</p>
