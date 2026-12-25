@@ -5,24 +5,24 @@ import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
 
-// Tema 3.9: oppgaver på eksamensnivå.
+// Tema 3.9: oppgaver med betingelser.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>De siste eksamenene har hatt egne oppgaver om sammenligninger, om indeksering og om å vurdere en ferdig <code>if</code>-kjede. Her øver du på alle tre.</p>
+      <p>Her øver du på sammenligninger, indeksering og på å vurdere en ferdig <code>if</code>-kjede.</p>
 
       <h3>Oppgave 1: Relasjonsoperatorer</h3>
       <p>Hva gir hvert uttrykk? Velg Error hvis det ikke er lov, enten det er en syntaksfeil eller en kjørefeil.</p>
       <Kode kode={"a = 3\nb = 5"} />
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.relasjoner} med="a = 3; b = 5" valg={["True", "False", "Error"]} />
       <p>Gå frem slik: Se først om tegnene er skrevet riktig. Sjekk så om typene kan sammenlignes. Regn ut til slutt.</p>
-      <p className="itgk-merk">Samme oppgavetype som «Relasjonsoperatorer» høsten 2025 og august 2026, som ga 4,8 %. Verdiene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 2: Indeksering</h3>
       <p>Hva gir hvert uttrykk?</p>
       <Kode kode={'t = "katta"'} />
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.indeksering} med="t = 'katta'" valg={["'k'", "'a'", "'t'", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som «Indeksering av strenger» høsten 2025 og august 2026, som ga 4 %. Teksten er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Hvilke forslag er riktige?</h3>
       <p>Funksjonen <code>g(x)</code> skal returnere −1 når <code>x</code> er negativ, 0 når <code>x</code> er 0, og 1 når <code>x</code> er positiv. Her er fire forslag. For hvilke tilfeller virker hvert av dem?</p>
@@ -46,7 +46,7 @@ export function TemaEksamen() {
       </>}>
         <p>Lag en tabell med ett negativt tall, 0 og ett positivt tall. Følg hvert forslag for alle tre.</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «Heaviside» høsten 2025 og august 2026, som ga 4,8 %. Funksjonen er en annen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 4: Logikk steg for steg</h3>
       <p>Finn verdien til <code>a</code>, <code>b</code> og <code>c</code>. Hvilket tall skrives ut?</p>
@@ -57,7 +57,7 @@ export function TemaEksamen() {
       </>}>
         <p>Skriv opp de tre verdiene før du ser på <code>if</code>-kjeden.</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «Alle linjer teller» i 2023, som ga 2 %. Uttrykkene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 5: Fyll inn det som mangler</h3>
       <p>Et program deler døgnet slik: morgen er fra 6 til og med 11, ettermiddag fra 12 til og med 17, og kveld fra 18 til og med 21. Resten er natt. <code>time</code> er et heltall fra 0 til 23.</p>
@@ -83,7 +83,7 @@ else:
       </>}>
         <p>Hva skal stå på de fire plassene?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «Årstid» i 2025, som ga 1,8 %. Oppgaven er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
       <Husk>Finn grensene først. De fleste feilene i <code>if</code>-kjeder ligger i likhetstegnet, rekkefølgen eller et tilfelle som mangler.</Husk>
     </div>
   );

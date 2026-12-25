@@ -5,11 +5,11 @@ import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, SUMFIL, TESTER } from "./eksempler";
 import { Fil, Kjor } from "./kjor";
 
-// Tema 10.14: oppgaver på eksamensnivå.
+// Tema 10.14: oppgaver med filer og unntak.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Filer og unntak kommer ofte sammen: en funksjon leser en fil, og du skal si hva ulike kall gir. I den lange delen er lesing av en fil gjerne den siste funksjonen. <code>requests</code> er nytt i 2026. Faglærer har sagt at du ikke skal skrive kode som henter fra et API på eksamen, men at det kan komme automatisk rettede spørsmål om grunnleggende <code>requests</code> og JSON.</p>
+      <p>Filer og unntak kommer ofte sammen: en funksjon leser en fil, og du skal si hva ulike kall gir. I den lange delen er lesing av en fil gjerne den siste funksjonen. <code>requests</code> og JSON er nytt i pensum i 2026.</p>
 
       <h3>Oppgave 1: Deler av en linje</h3>
       <Kode kode={"linje = '12;Ada;7.5\\n'"} />
@@ -30,7 +30,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hvilke seks linjer skrives ut?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som oppgaven om å slå opp i en fil høsten 2025 og august 2026. Filen og koden er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 4: Hva er funksjonen til?</h3>
       <Kode kode={PROGRAM.hvaGjor} />
@@ -74,7 +74,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hvilke sjekker hører hjemme i del 1, og hvilke i del 2?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som de to siste funksjonene i den lange delen august 2026. Dataene og koden er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 7: Finn feilene</h3>
       <p><code>sengeplasser(nummer)</code> får et heltall og skal gi antall senger på hytta, eller <code>None</code> når hytta ikke finnes.</p>
