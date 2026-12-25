@@ -12,7 +12,7 @@ Forsiden, algoritmebanken, pensumoppsummeringen og flashcards henter fra fagbibl
 En forelesning beholder figurer og simuleringer som bare den bruker. Figurer til eksamensoppgaver blir hos oppgavene.
 Figurer, kodevinduer og simuleringer beholder dagens utseende når de flyttes hit.
 `tests/subject-library.test.mjs` sjekker retningen. I TDT4120 flyttes algoritmene til biblioteket
-én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 10 og 11 er flyttet.
+én gruppe om gangen. Insertion-Sort og algoritmene i forelesning 10, 11 og 12 er flyttet.
 
 ## En algoritme i biblioteket
 
@@ -36,12 +36,15 @@ Algoritmebanken og flashcards slår opp der.
 
 Tegninger som flere algoritmer deler, ligger i `bibliotek/visninger/` (`ValueBox`).
 
-Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Familiene i korteste vei er:
+Deler en familie av algoritmer mer enn tegninger, får den sin egen mappe. Familiene er:
 
 - `bibliotek/korteste-vei/` (fra én node): Relax, fargene, tekstene, panelene, grafen og avspilleren til RELAX, Bellman-Ford,
   DAG-Shortest-Paths, Dijkstra og PRINT-PATH.
 - `bibliotek/korteste-vei-alle-par/` (fra alle til alle): matrisene, fargene, brikkene, tegningene og avspilleren til Floyd-Warshall,
   Transitive-Closure og PRINT-ALL-PAIRS-SHORTEST-PATH.
+- `bibliotek/maksimal-flyt/`: flytnett, restnett og snitt, nettverkene i eksemplene, fargene, tekstene, tegningene og avspilleren til
+  Ford-Fulkerson, Edmonds-Karp, restnett, minimalt snitt og bipartitt matching. Ford-Fulkerson tar inn en funksjon som velger stien,
+  og Edmonds-Karp er den samme kjøringen med BFS.
 
 Figurer til begrepene i familien, som både forelesningen og pensumoppsummeringen viser, står i `Begrepsfigurer.tsx`.
 

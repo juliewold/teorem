@@ -28,7 +28,12 @@ import { FloydSimulation } from "../bibliotek/algoritmer/floyd-warshall/Simuleri
 import { PrintAllPairsSimulation } from "../bibliotek/algoritmer/print-all-pairs/Simulering";
 import { RelaxSimulation } from "../bibliotek/algoritmer/relax/Simulering";
 import { TransitiveSimulation } from "../bibliotek/algoritmer/transitive-closure/Simulering";
-import { SimBipMatch, SimEdmondsKarp, SimFF, SimFlowBasics, SimMinCut, SimResidual } from "./forelesning-12/lec12-sim";
+import { BipartiteMatchingSimulation } from "../bibliotek/algoritmer/bipartite-matching/Simulering";
+import { EdmondsKarpSimulation } from "../bibliotek/algoritmer/edmonds-karp/Simulering";
+import { FordFulkersonSimulation } from "../bibliotek/algoritmer/ford-fulkerson/Simulering";
+import { MinimumCutSimulation } from "../bibliotek/algoritmer/minimum-cut/Simulering";
+import { ResidualNetworkSimulation } from "../bibliotek/algoritmer/residual-network/Simulering";
+import { FlowSimulation } from "../bibliotek/maksimal-flyt/FlytSimulering";
 import { N13BevisFig, N13BitsFig, N13CertFig, N13CircuitFig, N13EncodingFig, N13RetningFig, N13TypesFig, N13KlasseFig } from "./forelesning-13/lec13-figurer";
 import { N14ChainFig, N14CycleCompareFig, N14DomFig, N14SubsetTable, N14ThreeCnfFig } from "./forelesning-14/lec14-figurer";
 
@@ -84,12 +89,12 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "K1": PrintAllPairsSimulation,
   "K2": FloydSimulation,
   "K3": TransitiveSimulation,
-  "L1": SimFlowBasics,
-  "L3": SimResidual,
-  "L8": SimFF,
-  "L9": SimEdmondsKarp,
-  "L10": SimMinCut,
-  "L11": SimBipMatch,
+  "L1": FlowSimulation,
+  "L3": ResidualNetworkSimulation,
+  "L8": FordFulkersonSimulation,
+  "L9": EdmondsKarpSimulation,
+  "L10": MinimumCutSimulation,
+  "L11": BipartiteMatchingSimulation,
   "M1": N13EncodingFig,
   "M2": N13BitsFig,
   "M3": N13TypesFig,

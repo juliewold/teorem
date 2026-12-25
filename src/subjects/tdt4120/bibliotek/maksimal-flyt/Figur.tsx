@@ -1,39 +1,8 @@
-// Forelesning 12: nettverkstegning, kodefarger, tallbokser og stegene i simuleringene. Alle bruker den felles avspilleren.
-//
-// Kanter: hver kant er én sti med fast strekbredde og fast pilhode. Når en kant blir aktiv, endres bare fargen
-// (visuell standard, avsnitt 20). Pilhodene har fast størrelse i brukerenheter, slik at de ikke vokser med strek.
-import { Fragment, type ReactNode } from "react";
-import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
-import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
-import { medNotasjon } from "../../../../components/lesson/notation";
-import { FitFig } from "../../../../components/lesson/StepPlayer/FitFig";
-import { StepPlayer } from "../../../../components/lesson/StepPlayer/StepPlayer";
-import { VarsPanel12, ROLLE12, vt, pageCol, type Rolle12, type Var12 } from "./lec12-farger";
-
-type Point = readonly [x: number, y: number];
-export type Layout = Record<string, Point>;
-/** En bit av en etikett, i rollefargen. Uten rolle får den tekstfargen. */
-export type Token = { t: string; c?: Rolle12 };
-type Kind = "flow" | "active" | "cut" | "cf" | "back" | "match";
-/** En kant i figuren, med etikett og type. */
-export type NetItem = { from: string; to: string; tokens?: Token[]; kind?: Kind; dash?: string };
-type NodeLook = { fill?: string; ring?: string; label?: Token[] };
-export type NodeLooks = Record<string, NodeLook>;
-
-// ---------- Nodeplasseringer (fast i hver simulering) ----------
-// Tittelbåndet øverst er TOP piksler, slik at tittelen aldri kolliderer med noder eller etiketter.
-export const TOP = 26;
-export const PW = 340, PH = 220 + TOP;
-// Nettverk A: fire noder.
-export const POS_A: Layout = { s: [36, 110], a: [150, 44], b: [150, 176], t: [304, 110] };
-// Nettverk B (CLRS 24.1): seks noder, uten kryssende kanter.
-export const POS_B: Layout = { s: [30, 110], v1: [120, 40], v2: [120, 180], v3: [230, 40], v4: [230, 180], t: [318, 110] };
-// Ett enkelt rør for tema 2.
-export const POS_ONE: Layout = { u: [70, 110], v: [270, 110] };
-// Bipartitt graf: L2, L1, L3 øverst til nederst og R1–R3 til høyre, uten kryssende kanter.
-export const POS_BIP: Layout = { L2: [60, 40], L1: [60, 110], L3: [60, 180], R1: [240, 40], R2: [240, 110], R3: [240, 180] };
-// Reduksjon til flyt: s til venstre, t til høyre.
-export const POS_BIPFLOW: Layout = { s: [28, 110], L2: [110, 40], L1: [110, 110], L3: [110, 180], R1: [210, 40], R2: [210, 110], R3: [210, 180], t: [300, 110] };
+// Nettverkene i maksimal flyt. Hver kant er én sti med fast strekbredde og fast pilhode. Når en kant blir aktiv, endres
+// bare fargen (visuell standard, avsnitt 20).
+import type { ReactNode } from "react";
+import { roleColour, SHADES } from "./farger";
+import { GAP, PANEL, TOP, type EdgeKind, type Layout, type NetItem, type NodeLooks, type Point, type Token } from "./tegning";
 
 const R = 17;
 const BEND = 14;
@@ -42,15 +11,15 @@ const STROKE = 2.2;
 
 // Kanttyper: hver type har én farge, og pilhodet får samme farge. Oransje er bare for valgt sti.
 // Kantfarger er rollefargen (samme hex i alle moduser). Aktiv kant er oransje med samme strek som andre kanter.
-const KIND_COL: Record<Kind, string> = {
-  flow: ROLLE12.edge.c,
-  active: ROLLE12.o.c,
+const KIND_COL: Record<EdgeKind, string> = {
+  flow: SHADES.edge.light,
+  active: SHADES.o.light,
   cut: "var(--fg)",
-  cf: ROLLE12.cf.c,
-  back: ROLLE12.back.c,
-  match: ROLLE12.f.c
+  cf: SHADES.cf.light,
+  back: SHADES.back.light,
+  match: SHADES.f.light
 };
-const KIND_MK: Record<Kind, string> = { flow: "n", active: "o", cut: "k", cf: "g", back: "r", match: "f" };
+const KIND_MK: Record<EdgeKind, string> = { flow: "n", active: "o", cut: "k", cf: "g", back: "r", match: "f" };
 
 // Avstand fra et punkt til et linjestykke.
 function segDist(px: number, py: number, ax: number, ay: number, bx: number, by: number) {
@@ -73,17 +42,17 @@ function renderTokens(tokens: readonly Token[], cx: number, cy: number, key: str
   const out: ReactNode[] = [];
   tokens.forEach((tk, i) => {
     const w = tokW(tk);
-    out.push(<text key={key + "t" + i} x={x} y={cy + 5.5} fontSize="15" fontWeight="600" style={{ fill: tk.c ? pageCol(tk.c) : "var(--fg)" }}>{tk.t}</text>);
+    out.push(<text key={key + "t" + i} x={x} y={cy + 5.5} fontSize="15" fontWeight="600" style={{ fill: tk.c ? roleColour(tk.c) : "var(--fg)" }}>{tk.t}</text>);
     x += w;
   });
   return out;
 }
 
-// Tegner ett panel i en gruppe. Items er kanter: { from, to, tokens: [{t, c}], kind, dash, side }.
+// Tegner ett panel i en gruppe. Items er kanter: NetItem.
 // kind velger farge og pilhode: flow (grå), active (oransje, valgt sti), cut (snitt, tekstfarge), cf (grønn), back (rød),
 // match (fiolett, matchet kant). Antiparallelle kanter bøyes fra hverandre. Etiketter velges blant kandidatposisjoner:
 // den med størst avstand til kurver, noder, andre etiketter og tittelbåndet vinner (samme regel som overlappskontrollen).
-export function NetGroup12({ id, ox = 0, pos, items, nodes = {}, title, w = PW, h = PH }: {
+export function NetworkGroup({ id, ox = 0, pos, items, nodes = {}, title, w = PANEL.width, h = PANEL.height }: {
   id: string; ox?: number; pos: Layout; items: readonly NetItem[]; nodes?: NodeLooks; title?: readonly Token[]; w?: number; h?: number;
 }) {
   const P = (n: string): Point => [pos[n][0] + ox, pos[n][1] + TOP];
@@ -146,10 +115,10 @@ export function NetGroup12({ id, ox = 0, pos, items, nodes = {}, title, w = PW, 
     if (ring) nodeEls.push(<circle key={"ring" + name} cx={x} cy={y} r={R + 5} style={{ fill: "none", stroke: ring, strokeWidth: 2.6 }} />);
     // s og t er sirkler med rollens brikke (samme som i gul boks). Andre noder er nøytrale: hvite med mørk kant, i begge moduser.
     const role = name === "s" || name === "t" ? name : null;
-    const brikke = role ? ROLLE12[role] : null;
+    const brikke = role ? SHADES[role] : null;
     // Rollenoder er brikker med rollens tint. Nøytrale noder følger temaet: bakgrunn og kant i tekstfarge.
-    const fillDef = brikke ? brikke.bg : "var(--surface)";
-    const line = brikke ? brikke.c : "var(--fg)";
+    const fillDef = brikke ? brikke.tint : "var(--surface)";
+    const line = brikke ? brikke.light : "var(--fg)";
     nodeEls.push(<circle key={"c" + name} cx={x} cy={y} r={R} style={{ fill: st.fill || fillDef, stroke: line, strokeWidth: role ? 2.6 : 1.6 }} />);
     nodeEls.push(<text key={"t" + name} x={x} y={y + 5.5} textAnchor="middle" fontSize="16" fontWeight="600" style={{ fill: line }}>{name}</text>);
     if (st.label) {
@@ -173,7 +142,7 @@ export function NetGroup12({ id, ox = 0, pos, items, nodes = {}, title, w = PW, 
       labels.push(...renderTokens(lab, best.px, best.py, "l" + name));
     }
   });
-    return (
+  return (
     <g>
       <defs>
         {marker("n", KIND_COL.flow)}
@@ -185,7 +154,7 @@ export function NetGroup12({ id, ox = 0, pos, items, nodes = {}, title, w = PW, 
       </defs>
       {title && (
         <text x={ox + 4} y={17} fontSize="14" fontWeight="600" style={{ fill: "var(--fg)" }}>
-          {title.map((tk, k) => <tspan key={k} style={{ fill: tk.c ? pageCol(tk.c) : "var(--fg)" }}>{tk.t}</tspan>)}
+          {title.map((tk, k) => <tspan key={k} style={{ fill: tk.c ? roleColour(tk.c) : "var(--fg)" }}>{tk.t}</tspan>)}
         </text>
       )}
       {paths}
@@ -197,74 +166,24 @@ export function NetGroup12({ id, ox = 0, pos, items, nodes = {}, title, w = PW, 
 
 // To paneler side om side.
 type Panel = { pos: Layout; items: readonly NetItem[]; nodes?: NodeLooks; title: readonly Token[] };
-export function PairSvg12({ id, left, right }: { id: string; left: Panel; right: Panel }) {
-  const W = PW * 2 + 16, H = PH;
+export function NetworkPair({ id, left, right }: { id: string; left: Panel; right: Panel }) {
+  const W = PANEL.width * 2 + GAP, H = PANEL.height;
   return (
     <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}>
-      <rect x="0" y="0" width={PW} height={H} rx="10" style={{ fill: "none", stroke: "var(--line)", strokeWidth: 1 }} />
-      <rect x={PW + 16} y="0" width={PW} height={H} rx="10" style={{ fill: "none", stroke: "var(--line)", strokeWidth: 1 }} />
-      <NetGroup12 id={id + "L"} {...left} />
-      <NetGroup12 id={id + "R"} ox={PW + 16} {...right} />
+      <rect x="0" y="0" width={PANEL.width} height={H} rx="10" style={{ fill: "none", stroke: "var(--line)", strokeWidth: 1 }} />
+      <rect x={PANEL.width + GAP} y="0" width={PANEL.width} height={H} rx="10" style={{ fill: "none", stroke: "var(--line)", strokeWidth: 1 }} />
+      <NetworkGroup id={id + "L"} {...left} />
+      <NetworkGroup id={id + "R"} ox={PANEL.width + GAP} {...right} />
     </svg>
   );
 }
 
 // Ett panel alene (for eksempel ett rør, eller nettverk B med snitt).
-export function SingleSvg12({ id, ...panel }: { id: string } & Panel) {
+export function NetworkFigure({ id, ...panel }: { id: string } & Panel) {
   return (
-    <svg viewBox={`0 0 ${PW} ${PH}`} width={PW} height={PH} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}>
-      <rect x="0" y="0" width={PW} height={PH} rx="10" style={{ fill: "none", stroke: "var(--line)", strokeWidth: 1 }} />
-      <NetGroup12 id={id} {...panel} />
+    <svg viewBox={`0 0 ${PANEL.width} ${PANEL.height}`} width={PANEL.width} height={PANEL.height} role="img" style={{ display: "block", maxWidth: "100%", height: "auto" }}>
+      <rect x="0" y="0" width={PANEL.width} height={PANEL.height} rx="10" style={{ fill: "none", stroke: "var(--line)", strokeWidth: 1 }} />
+      <NetworkGroup id={id} {...panel} />
     </svg>
-  );
-}
-
-// ---------- Kodevindu (Mac) ----------
-const CODE_KEYWORDS = new Set(["if", "else", "for", "to", "return", "while", "each", "in", "then", "or", "and", "do", "with"]);
-// Rolle i koden: samme brikke som i variabelpanelet (p er forøkende sti o).
-const CODE_KEY: Record<string, Rolle12 | undefined> = { s: "s", t: "t", c: "c", f: "f", p: "o", cf: "cf", D: "D", d: "d", Q: "Q", back: "back" };
-// Kodevinduet er alltid mørkt, så rollen bruker den mørke varianten. Ren farget tekst, uten boks.
-// Kodefarger i kodevinduet (alltid mørkt): de mørke variantene av rollene, og lys tekst.
-const codeChip = (k: Rolle12) => ({ color: ROLLE12[k].dark, fontWeight: 600 });
-export function colorCode12(text: string) {
-  // c_f(p) er flaskehalsen (fuchsia, som i variabelpanelet). c_f(u, v) er restkapasiteten (grønn). G_f er ikke flyt.
-  const farge = (symbol: string, helt = symbol) => {
-    const rolle = helt === "c_f" ? "cf" : CODE_KEY[helt] ?? CODE_KEY[symbol];
-    return rolle && codeChip(rolle);
-  };
-  const ord = (tekst: string, key: string | number) => (
-    <Fragment key={key}>{(tekst.match(/[A-Za-z]+|\s+|[^A-Za-z\s]/g) || []).map((p, k) => {
-      if (CODE_KEYWORDS.has(p)) return <span key={k} style={{ fontWeight: 600, color: "#e2e8f0" }}>{p}</span>;
-      return <span key={k} style={farge(p)}>{p}</span>;
-    })}</Fragment>
-  );
-  return text.split(/(c_f\(p\))/).map((del, k) => (del === "c_f(p)"
-    ? <span key={k} style={codeChip("D")}>{medNotasjon(del)}</span>
-    : <Fragment key={k}>{medNotasjon(del, ord, farge)}</Fragment>));
-}
-
-// Avspilleren skriver «Ferdig!» i grønt, men her er grønn restkapasitet (cf). Derfor har forelesningen sin egen, i tekstfargen.
-const finished = <span style={{ marginRight: 8 }}>✓ Ferdig!</span>;
-
-// steps: [{ lines, phase, roundStart, vars: [[navn, verdi, nøkkel]], banner, what }]. figure(st) gir SVG.
-// Figurene er brede (ofte to nettverk side om side), så de får hele bredden når det er trangt.
-export type Step12 = { lines?: string[]; phase?: string; roundStart?: boolean; vars: Var12[]; banner: string; what: string };
-type Sim12Props<S extends Step12> = {
-  steps: readonly S[]; code?: readonly CodeLine[]; title: string; macTitle?: string; figure: (step: S) => ReactNode;
-  figW: number; figH: number; maxScale: number;
-};
-export function Sim12<S extends Step12>({ steps, code, title, macTitle, figure, figW, figH, maxScale }: Sim12Props<S>) {
-  return (
-    <StepPlayer
-      title={title}
-      steps={steps}
-      columns="wide"
-      rounds={{ startsAt: step => Boolean(step.roundStart) }}
-      phase={steps.some(step => step.phase) ? step => step.phase : undefined}
-      figure={step => <FitFig w={figW} h={figH} maxScale={maxScale}>{figure(step)}</FitFig>}
-      code={code && (step => <PseudocodeWindow lines={code} active={step.lines} title={macTitle} colorLine={colorCode12} fontSize={14} />)}
-      variables={step => <VarsPanel12 vars={step.vars} />}
-      explanation={step => ({ heading: <>{step === steps.at(-1) && finished}{vt(step.banner)}</>, text: vt(step.what) })}
-    />
   );
 }

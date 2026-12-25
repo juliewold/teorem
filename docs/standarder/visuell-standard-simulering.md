@@ -5,7 +5,7 @@ Den visuelle standarden for alle simuleringer i TDT4120. Pedagogiske regler stå
 
 **Referansen** er Insertion-Sort i forelesning 1, tema 4 (`bibliotek/algoritmer/insertion-sort/`, se [fagbibliotek](fagbibliotek.md)). Åpne den på nettsiden før arbeidet
 starter. Hver algoritme får likevel en visualisering som passer den. `StepPlayer` i `src/components/lesson/` er rammen,
-og `ROLLE12` i `forelesning-12/lec12-farger.tsx` er mønsteret for farger.
+og `SHADES` i `bibliotek/maksimal-flyt/farger.ts` er mønsteret for farger.
 
 «F3» betyr at regelen kommer fra forelesning 3. Numrene på avsnittene er faste, fordi koden viser til dem. Derfor mangler noen.
 
@@ -269,7 +269,7 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 
 **Regelen:** En kant er én linje. Når den blir aktiv, endres bare farge. Linjetykkelse, pilhode, posisjon og kurve endres ikke.
 
-- **Samme strek:** alle kanter og baner i en figur har samme strekbredde (`STROKE = 2.2` i `lec12-felles.tsx`). Det er ikke en egen tykk linje oppå kanten.
+- **Samme strek:** alle kanter og baner i en figur har samme strekbredde (`STROKE = 2.2` i `bibliotek/maksimal-flyt/Figur.tsx`). Det er ikke en egen tykk linje oppå kanten.
 - **Samme pilhode:** pilhodene er definert med `markerUnits="userSpaceOnUse"` og fast størrelse (10 × 10 brukerenheter). Når pilspissen var definert i forhold til strekbredden, ble den stor da kanten ble aktiv. Det er rettet.
 - **Ingen nye piler:** en aktiv kant er den eksisterende kanten med ny farge. Den tegnes ikke på nytt.
 - **Farger for kanttyper:** inaktiv flytkant er grå. Framover restkapasitet er grønn. Bakoverkant er rød og stiplet, og den beholder stiplingen når den blir aktiv. Aktiv sti (valgt forøkende sti) er oransje. Snittkanter har tekstfarge (svart i lys modus, hvit i mørk), slik at de ikke forveksles med flyt (fiolett) eller flaskehals (fuchsia). Oransje brukes ikke til andre variabler i forelesning 12.
@@ -279,7 +279,7 @@ Det er kontroll per steg, ikke bare stikkprøver. Skriptet ligger ikke i repoet.
 
 ## 21. Fargematching i gul boks, variabelpanel og fagtekst
 
-- **Samme farge som variabelpanelet.** Tekst i gul boks skrives med markup `{nøkkel:tekst}`, og `vt()` i `lec12-farger.tsx` gir samme variabelfarge (`YBOX12`, mørke varianter på gul bakgrunn). Eksempel: «Flaskehalsen er {D:1}», der `D` er fuchsia som `c_f(p)` i variabelpanelet.
+- **Samme farge som variabelpanelet.** Tekst i gul boks skrives med markup `{nøkkel:tekst}`, og `flowText()` i `bibliotek/maksimal-flyt/tekst.tsx` gir samme variabelfarge (mørke varianter på gul bakgrunn). Eksempel: «Flaskehalsen er {D:1}», der `D` er fuchsia som `c_f(p)` i variabelpanelet.
 - **Kodevinduet følger samme regel.** `c_f(p)` i pseudokoden er fuchsia, som i variabelpanelet. `c_f(u, v)` er grønn, fordi det er restkapasitet.
 - **Matematikk i fagteksten** får variabelfargene med `\color{...}`, og de står i klassen `c12-math`, så formler har transparent bakgrunn. Dette gjelder `f`, `c`, `s`, `t` og `c_f`. Bokstavene i LaTeX-kommandoer (`\frac`, `\sum`, `\cdot`) røres ikke.
 - **Overskrift og forklaring skal bruke samme farge** som tallene i figuren. Hvis tallet er fuchsia i figuren, er tallet fuchsia i den gule boksen.
@@ -493,8 +493,8 @@ Disse kravene gjelder alle nye og endrede figurer og simuleringer.
 ## 39. Rollefarger, brikker og utregninger (gjelder alle forelesninger, fra forelesning 12)
 
 **Farger**
-- **Én farge per rolle.** Hver rolle har én hex (`c`) i `ROLLE12` (`lec12-farger.tsx`). Den brukes til tekst, kant, strek og pilhode i figur, variabelpanel, pseudokode og gul boks.
-- **Mørk side.** Tekst på mørk side og kodevinduet bruker `dark` i samme `ROLLE12` (CSS-variabelen `--c12-*`). Det er den eneste forskjellen mellom moduser for rollene. Gule bokser bruker ingen egne varianter.
+- **Én farge per rolle.** Hver rolle har én hex (`light`) i `SHADES` (`bibliotek/maksimal-flyt/farger.ts`). Den brukes til tekst, kant, strek og pilhode i figur, variabelpanel, pseudokode og gul boks.
+- **Mørk side.** Tekst på mørk side og kodevinduet bruker `dark` i samme `SHADES` (CSS-variabelen `--c12-*`). Det er den eneste forskjellen mellom moduser for rollene. Gule bokser bruker ingen egne varianter.
 - **Formler.** Transparente, med fargen `c` på lys side og `dark` på mørk side. Formelen skrives på nytt når temaet byttes. Ingen formel har lys eller hvit bakgrunn i mørk modus.
 - **Kontrast.** Tekst skal være lesbar på sin bakgrunn i begge moduser. Der én farge ikke kan nå 4,5:1 på både lys og mørk side, brukes den mørke varianten på mørk side.
 - **Ingen hvite bakgrunner i mørk modus**, verken på kort, tabeller, formler eller figurer.

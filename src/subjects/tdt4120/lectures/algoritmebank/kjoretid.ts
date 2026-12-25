@@ -154,16 +154,6 @@ export const KT: Record<string, string[][]> = {
   "MST-Prim": [
     ["Binær haug", "$O(E \\lg V)$", "Nabolister, konstant tid for medlemskap i $Q$ og en sammenhengende graf: $V$ uttak og høyst $E$ nøkkelreduksjoner, hver i $O(\\lg V)$."],
     ["Fibonacci-haug", "$O(E + V \\lg V)$", "$V$ uttak i amortisert $O(\\lg V)$ og høyst $E$ nøkkelreduksjoner i amortisert $O(1)$."]],
-  "Ford-Fulkerson-Method og Ford-Fulkerson": [
-    ["Heltallskapasiteter", "$O(E \\cdot |f^*|)$", "Med nabolister koster hvert søk og hver oppdatering $O(V+E)$. Heltall gir høyst $|f^*|$ økninger, pluss siste søk. Når $V=O(E)$ og $|f^*|\\ge 1$, blir grensen $O(E|f^*|)$. Med irrasjonale kapasiteter terminerer metoden ikke nødvendigvis."]],
-  "Edmonds-Karp": [
-    ["Alle tilfeller", "$O(VE^2)$", "Hver runde metter minst én restkant. Samme rettede kant kan bli kritisk $O(V)$ ganger fordi BFS-avstanden til starten må øke med minst 2 mellom gangene. Det gir $O(VE)$ runder. Hver BFS tar $O(V+E)=O(E)$ når $V=O(E)$."]],
-  "Restnett og forøkende sti": [
-    ["Finne en forøkende sti", "$O(E)$", "Ett BFS- eller DFS-søk i restnettet, som har høyst $2E$ kanter. $O(V+E)=O(E)$ når alle noder ligger på en vei fra $s$ til $t$."]],
-  "Minimalt snitt (maks-flyt/min-snitt)": [
-    ["Etter maks-flyt", "$O(E)$", "Ett søk fra $s$ i restnettet finner nodene i $S$. Restnettet har høyst $2E$ kanter, og $E\\ge V-1$ når alle noder ligger på en sti fra $s$ til $t$ (CLRS sin antakelse)."]],
-  "Bipartitt matching med maks-flyt": [
-    ["Alle tilfeller", "$O(VE)$", "I det reduserte nettet er $V=O(E)$. En enhet per runde og høyst $V$ par gir $O(VE)$ totalt."]],
   "Stavkapping, rekursiv (CUT-ROD)": [
     ["Alle tilfeller", "$\\Theta(2^n)$", "Antall kall er $C(0)=1$ og $C(n)=1+\\sum_{j=0}^{n-1}C(j)=2C(n-1)$. Hver løkkerunde gir én kant i kalltreet, så totalt arbeid er proporsjonalt med antall kall."]],
   "Stavkapping med memoisering (CUT-ROD′)": [
@@ -275,11 +265,6 @@ export const VARIABLER: Record<string, string> = {
   "Strongly-Connected-Components": "$V$ = antall noder, $E$ = antall kanter",
   "MST-Kruskal": "$E$ = antall kanter, $V$ = antall noder",
   "MST-Prim": "$V$ = antall noder, $E$ = antall kanter",
-  "Ford-Fulkerson-Method og Ford-Fulkerson": "$V$ = antall noder, $E$ = antall kanter, $f^*$ = maks-flyten",
-  "Edmonds-Karp": "$V$ = antall noder, $E$ = antall kanter",
-  "Restnett og forøkende sti": "$V$ = antall noder, $E$ = antall kanter",
-  "Minimalt snitt (maks-flyt/min-snitt)": "$V$ = antall noder, $E$ = antall kanter",
-  "Bipartitt matching med maks-flyt": "$V$ = antall noder, $E$ = antall kanter",
   "Stavkapping, rekursiv (CUT-ROD)": "$n$ = lengden på stangen",
   "Stavkapping med memoisering (CUT-ROD′)": "$n$ = lengden på stangen",
   "Stavkapping (Rod-Cutting)": "$n$ = lengden på stangen",

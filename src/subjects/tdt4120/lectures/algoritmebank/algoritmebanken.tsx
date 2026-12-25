@@ -25,7 +25,6 @@ import { BFS_CODE, DFS_CODE, H9_CODE, PRINT_BFS_LINES, SimPrintPath, SCC_CODE, S
 import { GrafNabo } from "../forelesning-08/lec8-figurer";
 import { VCODE8 } from "../forelesning-08/lec8-farger";
 import { colorCode } from "../../../../components/lesson/PseudocodeWindow/colorCode";
-import { FF_CODE, SimBipMatch, SimEdmondsKarp, SimFF, SimMinCut, SimResidual } from "../forelesning-12/lec12-sim";
 import { BU_CODE, MEMO_CODE as ROD_MEMO_CODE, PRINT_CODE as ROD_PRINT_CODE, REC_CODE as ROD_RC_CODE, SimRodBottomUp, SimRodMemo, SimRodPrint, SimRodRecursion } from "../forelesning-06/lec6-rod";
 import { LCS_CODE, LCS_PRINT_CODE, SimLCSLength, SimPrintLCS } from "../forelesning-06/lec6-lcs";
 import { KN_CODE, KN_REC_CODE, KN_TRACE_CODE, SimKnapsackFill, SimKnapsackTrace } from "../forelesning-06/lec6-ryggsekk";
@@ -178,11 +177,11 @@ export const ALG_BANK = [
     { n: "Transitive-Closure", l: "11" }
   ] },
   { cat: "Maksimal flyt", items: [
-    { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12", d: "Finner maksimal flyt ved å øke flyten langs forøkende stier i restnettet. Stiene kan velges fritt.", pseudo: () => FF_CODE, simRef: () => SimFF },
-    { n: "Edmonds-Karp", l: "12", d: "Ford-Fulkerson der forøkende stier velges med BFS, altså færrest kanter. Pseudokoden er den samme som Ford-Fulkerson. Forskjellen er at stien velges med BFS.", simRef: () => SimEdmondsKarp },
-    { n: "Restnett og forøkende sti", l: "12", d: "Flytnett og restnett side om side. Bakoverkanter opphever flyt.", simRef: () => SimResidual },
-    { n: "Minimalt snitt (maks-flyt/min-snitt)", l: "12", d: "Snittet med minst kapasitet. Nodene som kan nås fra s i restnettet, gir snittet.", simRef: () => SimMinCut },
-    { n: "Bipartitt matching med maks-flyt", l: "12", d: "Gjør en bipartitt graf om til et flytnett med kapasitet 1. Antall par er maks-flyten.", simRef: () => SimBipMatch }
+    { n: "Ford-Fulkerson-Method og Ford-Fulkerson", l: "12" },
+    { n: "Edmonds-Karp", l: "12" },
+    { n: "Restnett og forøkende sti", l: "12" },
+    { n: "Minimalt snitt (maks-flyt/min-snitt)", l: "12" },
+    { n: "Bipartitt matching med maks-flyt", l: "12" }
   ] },
   { cat: "Dynamisk programmering", items: [
     { n: "Stavkapping, rekursiv (CUT-ROD)", l: "6", d: "Prøver alle første biter og kaller seg selv på resten. Samme delproblem regnes ut flere ganger.", sim: () => <SimRodRecursion fixed />, pseudo: ROD_RC_CODE, },
