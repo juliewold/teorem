@@ -2,34 +2,12 @@
 // Tallene følger lærebokens og lysarkenes eksempler, eller er valgt av Teorem for å vise én idé (mynter, tidslinjer).
 import type { CSSProperties } from "react";
 import { CL } from "../shared/felles-farger";
-import { chip7, txt7 } from "./lec7-farger";
-import { Sekk as Sekk6, sekkH, type SekkDel } from "../forelesning-06/lec6-ryggsekk";
+import { DivisibleKnapsack } from "../../bibliotek/gradighet/Delbarsekk";
+import { chip, itemRole } from "../../bibliotek/gradighet/farger";
+import { knapsackHeight } from "../../bibliotek/visninger/ryggsekkmaal";
 
 const frame = { border: "1px solid var(--line)", borderRadius: 14, background: "var(--surface)", padding: "10px 12px", margin: "10px 0" };
 const rowLbl = { fontSize: 14, fontWeight: 600, marginBottom: 4 };
-
-// Mynter fra Øving 7, spørsmål 18 (1, 15, 30, 45, 50, 60, 100). Beløpet er 65, og det er den minste summen der grådig tar feil.
-// Grådig tar 60 først (størst under 65), og må så ta fem 1-kroner: 6 mynter. Optimalt er 50 og 15: 2 mynter.
-export function CoinFig() {
-  const coin = (v: number, col: string) => (
-    <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 46, height: 46, borderRadius: "50%", border: "3px solid " + col, color: col, fontWeight: 600, fontSize: 18, background: "var(--surface)" }}>{v}</span>
-  );
-  const row = (label: string, vals: number[], col: string, note: string) => (
-    <div style={{ marginBottom: 12 }}>
-      <div style={{ ...rowLbl, color: col }}>{label}</div>
-      <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-        {vals.map((v, i) => <span key={i}>{coin(v, col)}</span>)}
-        <span style={{ marginLeft: 8, fontSize: 15, fontWeight: 600 }}>{note}</span>
-      </div>
-    </div>
-  );
-  return (
-    <div style={frame} role="img" aria-label="Betal 65 kr. Grådig velger 60, 1, 1, 1, 1 og 1: seks mynter. Best er 50 og 15: to mynter.">
-      {row("Grådig: størst mynt først", [60, 1, 1, 1, 1, 1], "var(--t7-i)", "= 65 kr, med 6 mynter")}
-      {row("Best: 50 og 15", [50, 15], "var(--t7-ok)", "= 65 kr, med 2 mynter")}
-    </div>
-  );
-}
 
 type Bar = { s: number; f: number; label: string; kind: "ok" | "ny" | "bort" };
 // Tidslinjer med rader og barer. Hver bar har start, slutt, etikett og type: ok (valgt), ny (byttet inn), bort (ikke valgt).
@@ -218,27 +196,22 @@ export function AntenneFig() {
 }
 
 // Tre sekker med kapasitet 4 kg, med de samme gjenstandene som i forelesning 6 (vekter 2, 3, 4 og verdier 3, 4, 5), men med W = 4 her.
-// Sekkene er tegnet med Sekk fra forelesning 6, så de har samme håndtak, stropper og stablede gjenstander.
 // Gjenstand 2 vises under som en stripet stripe på 3 kg: 2 kg er med, og 1 kg blir igjen.
-const farge7 = (n: number) => chip7("g" + n).border;
-const tekst7 = (n: number) => txt7("g" + n);
-const etikett7 = (d: SekkDel) => (d.del ? [`Gj. ${d.i}`, `${d.w} av ${d.av} kg`] : [`Gj. ${d.i}`, `${d.w} kg`]);
-
 export function RyggsekkForskjellFig() {
   const kolonner = [
-    { tittel: "0–1, grådig", deler: [{ i: 1, w: 2, av: 2 }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
-    { tittel: "0–1, best", deler: [{ i: 3, w: 4, av: 4 }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
-    { tittel: "Fraksjonell, grådig", deler: [{ i: 1, w: 2, av: 2 }, { i: 2, w: 2, av: 3, del: true }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
+    { tittel: "0–1, grådig", deler: [{ item: 1, taken: 2, weight: 2 }], verdi: "3 kr", merk: ["Gjenstand 2 og 3", "får ikke plass"] },
+    { tittel: "0–1, best", deler: [{ item: 3, taken: 4, weight: 4 }], verdi: "5 kr", merk: ["Tar bare", "gjenstand 3"] },
+    { tittel: "Fraksjonell, grådig", deler: [{ item: 1, taken: 2, weight: 2 }, { item: 2, taken: 2, weight: 3 }], verdi: "5,67 kr", merk: ["Gjenstand 2:", "2 av 3 kg"] },
   ];
-  const SEKK_X = 34, SEKK_Y = 66, B = SEKK_Y + sekkH(4);
-  const c2 = farge7(2);
+  const SEKK_X = 34, SEKK_Y = 66, B = SEKK_Y + knapsackHeight(4);
+  const c2 = chip(itemRole(2)).border;
   return (
     <div style={frame}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 8, justifyItems: "center" }}>
         {kolonner.map((k, ki) => (
           <svg key={ki} viewBox="0 0 200 384" style={{ display: "block", width: "100%", maxWidth: 240, height: "auto", overflow: "visible" }} role="img" aria-label={`${k.tittel}: ${k.verdi}`}>
             <text x={100} y="24" textAnchor="middle" style={{ fontSize: 15, fontWeight: 600, fill: "var(--fg)" }}>{k.tittel}</text>
-            <Sekk6 x={SEKK_X} y={SEKK_Y} kap={4} deler={k.deler} farge={farge7} tekstFarge={tekst7} etikett={etikett7} enhetTekst=" kg" id={"rf7-" + ki} />
+            <DivisibleKnapsack x={SEKK_X} y={SEKK_Y} capacity={4} items={k.deler} id={"rf7-" + ki} />
             <text x={100} y={B + 62} textAnchor="middle" style={{ fontSize: 18, fontWeight: 600, fill: "var(--fg)" }}>{k.verdi}</text>
             <text x={100} y={B + 84} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{k.merk[0]}</text>
             <text x={100} y={B + 101} textAnchor="middle" style={{ fontSize: 13, fontWeight: 600, fill: "var(--muted)" }}>{k.merk[1]}</text>

@@ -1,5 +1,8 @@
 import type { ComponentType } from "react";
 import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
+import { ACTIVITY_SELECTOR_FACTS } from "./activity-selector/fakta";
+import { ACTIVITY_SELECTOR_CODE } from "./activity-selector/pseudokode";
+import { ActivitySelectorSimulation } from "./activity-selector/Simulering";
 import { BELLMAN_FORD_FACTS } from "./bellman-ford/fakta";
 import { BELLMAN_FORD_CODE } from "./bellman-ford/pseudokode";
 import { BellmanFordSimulation } from "./bellman-ford/Simulering";
@@ -14,6 +17,9 @@ import { BISECT_CODE } from "./binary-search/pseudokode";
 import { BinarySearchSimulation } from "./binary-search/Simulering";
 import { BIPARTITE_MATCHING_FACTS } from "./bipartite-matching/fakta";
 import { BipartiteMatchingSimulation } from "./bipartite-matching/Simulering";
+import { BOTTOM_UP_CUT_ROD_FACTS } from "./bottom-up-cut-rod/fakta";
+import { BOTTOM_UP_CUT_ROD_CODE } from "./bottom-up-cut-rod/pseudokode";
+import { BottomUpCutRodSimulation } from "./bottom-up-cut-rod/Simulering";
 import { BUCKET_SORT_FACTS } from "./bucket-sort/fakta";
 import { BUCKET_SORT_CODE } from "./bucket-sort/pseudokode";
 import { BucketSortSimulation } from "./bucket-sort/Simulering";
@@ -26,9 +32,15 @@ import { ConnectedComponentsSimulation } from "./connected-components/Simulering
 import { COUNTING_SORT_FACTS } from "./counting-sort/fakta";
 import { COUNTING_SORT_CODE } from "./counting-sort/pseudokode";
 import { CountingSortSimulation } from "./counting-sort/Simulering";
+import { CUT_ROD_FACTS } from "./cut-rod/fakta";
+import { CUT_ROD_CODE } from "./cut-rod/pseudokode";
+import { CutRodSimulation } from "./cut-rod/Simulering";
 import { DAG_FACTS } from "./dag-shortest-paths/fakta";
 import { DAG_CODE } from "./dag-shortest-paths/pseudokode";
 import { DagSimulation } from "./dag-shortest-paths/Simulering";
+import { DECODE_PFC_FACTS } from "./decode-pfc/fakta";
+import { DECODE_PFC_CODE } from "./decode-pfc/pseudokode";
+import { DecodePfcSimulation } from "./decode-pfc/Simulering";
 import { DFS_FACTS } from "./dfs/fakta";
 import { DFS_CODE } from "./dfs/pseudokode";
 import { DfsSimulation } from "./dfs/Simulering";
@@ -47,6 +59,8 @@ import { FloydSimulation } from "./floyd-warshall/Simulering";
 import { FORD_FULKERSON_FACTS } from "./ford-fulkerson/fakta";
 import { FORD_FULKERSON_CODE } from "./ford-fulkerson/pseudokode";
 import { FordFulkersonSimulation } from "./ford-fulkerson/Simulering";
+import { FRACTIONAL_KNAPSACK_FACTS } from "./fractional-knapsack/fakta";
+import { FractionalKnapsackSimulation } from "./fractional-knapsack/Simulering";
 import { GENERIC_MST_FACTS } from "./generic-mst/fakta";
 import { GENERIC_MST_CODE } from "./generic-mst/pseudokode";
 import { GenericMstSimulation } from "./generic-mst/Simulering";
@@ -58,6 +72,9 @@ import { PriorityQueueSimulation } from "./heap-priority-queue/Simulering";
 import { HEAPSORT_FACTS } from "./heapsort/fakta";
 import { HEAPSORT_CODE } from "./heapsort/pseudokode";
 import { HeapsortSimulation } from "./heapsort/Simulering";
+import { HUFFMAN_FACTS } from "./huffman/fakta";
+import { HUFFMAN_CODE } from "./huffman/pseudokode";
+import { HuffmanSimulation } from "./huffman/Simulering";
 import { INITIALIZE_FACTS } from "./initialize-single-source/fakta";
 import { INITIALIZE_CODE } from "./initialize-single-source/pseudokode";
 import { INORDER_FACTS } from "./inorder-tree-walk/fakta";
@@ -66,12 +83,26 @@ import { InorderSimulation } from "./inorder-tree-walk/Simulering";
 import { INSERTION_SORT_FACTS } from "./insertion-sort/fakta";
 import { INSERTION_SORT_CODE } from "./insertion-sort/pseudokode";
 import { InsertionSortSimulation } from "./insertion-sort/Simulering";
+import { KNAPSACK_FACTS } from "./knapsack/fakta";
+import { KNAPSACK_CODE } from "./knapsack/pseudokode";
+import { KnapsackSimulation } from "./knapsack/Simulering";
+import { KNAPSACK_ITEMS_FACTS } from "./knapsack-items/fakta";
+import { KNAPSACK_ITEMS_CODE } from "./knapsack-items/pseudokode";
+import { KnapsackItemsSimulation } from "./knapsack-items/Simulering";
+import { RECURSIVE_KNAPSACK_FACTS } from "./knapsack-recursive/fakta";
+import { RECURSIVE_KNAPSACK_CODE } from "./knapsack-recursive/pseudokode";
 import { KRUSKAL_FACTS } from "./kruskal/fakta";
 import { KRUSKAL_CODE } from "./kruskal/pseudokode";
 import { KruskalSimulation } from "./kruskal/Simulering";
+import { LCS_LENGTH_FACTS } from "./lcs-length/fakta";
+import { LCS_LENGTH_CODE } from "./lcs-length/pseudokode";
+import { LcsLengthSimulation } from "./lcs-length/Simulering";
 import { MAX_HEAPIFY_FACTS } from "./max-heapify/fakta";
 import { MAX_HEAPIFY_CODE } from "./max-heapify/pseudokode";
 import { MaxHeapifySimulation } from "./max-heapify/Simulering";
+import { MEMOIZED_CUT_ROD_FACTS } from "./memoized-cut-rod/fakta";
+import { MEMOIZED_CUT_ROD_CODE } from "./memoized-cut-rod/pseudokode";
+import { MemoizedCutRodSimulation } from "./memoized-cut-rod/Simulering";
 import { MERGE_SORT_FACTS } from "./merge-sort/fakta";
 import { MERGE_SORT_CODE } from "./merge-sort/pseudokode";
 import { MergeSortSimulation } from "./merge-sort/Simulering";
@@ -83,6 +114,12 @@ import { PrimSimulation } from "./prim/Simulering";
 import { PRINT_ALL_PAIRS_FACTS } from "./print-all-pairs/fakta";
 import { PRINT_ALL_PAIRS_CODE } from "./print-all-pairs/pseudokode";
 import { PrintAllPairsSimulation } from "./print-all-pairs/Simulering";
+import { PRINT_CUT_ROD_FACTS } from "./print-cut-rod-solution/fakta";
+import { PRINT_CUT_ROD_CODE } from "./print-cut-rod-solution/pseudokode";
+import { PrintCutRodSimulation } from "./print-cut-rod-solution/Simulering";
+import { PRINT_LCS_FACTS } from "./print-lcs/fakta";
+import { PRINT_LCS_CODE } from "./print-lcs/pseudokode";
+import { PrintLcsSimulation } from "./print-lcs/Simulering";
 import { PRINT_PATH_FACTS } from "./print-path/fakta";
 import { PRINT_PATH_CODE } from "./print-path/pseudokode";
 import { PrintPathSimulation } from "./print-path/Simulering";
@@ -101,6 +138,8 @@ import { RandomizedQuicksortSimulation } from "./randomized-quicksort/Simulering
 import { RANDOMIZED_SELECT_FACTS } from "./randomized-select/fakta";
 import { RANDOMIZED_SELECT_CODE } from "./randomized-select/pseudokode";
 import { RandomizedSelectSimulation } from "./randomized-select/Simulering";
+import { RECURSIVE_ACTIVITY_SELECTOR_FACTS } from "./recursive-activity-selector/fakta";
+import { RECURSIVE_ACTIVITY_SELECTOR_CODE } from "./recursive-activity-selector/pseudokode";
 import { RELAX_FACTS } from "./relax/fakta";
 import { RELAX_CODE } from "./relax/pseudokode";
 import { RelaxSimulation } from "./relax/Simulering";
@@ -182,4 +221,18 @@ export const ALGORITHMS: Readonly<Record<string, LibraryAlgorithm | undefined>> 
   "Restnett og forøkende sti": { facts: RESIDUAL_NETWORK_FACTS, Simulation: ResidualNetworkSimulation },
   "Minimalt snitt (maks-flyt/min-snitt)": { facts: MINIMUM_CUT_FACTS, Simulation: MinimumCutSimulation },
   "Bipartitt matching med maks-flyt": { facts: BIPARTITE_MATCHING_FACTS, Simulation: BipartiteMatchingSimulation },
+  "Stavkapping, rekursiv (CUT-ROD)": { facts: CUT_ROD_FACTS, code: CUT_ROD_CODE, Simulation: CutRodSimulation },
+  "Stavkapping med memoisering (CUT-ROD′)": { facts: MEMOIZED_CUT_ROD_FACTS, code: MEMOIZED_CUT_ROD_CODE, Simulation: MemoizedCutRodSimulation },
+  "Stavkapping (Rod-Cutting)": { facts: BOTTOM_UP_CUT_ROD_FACTS, code: BOTTOM_UP_CUT_ROD_CODE, Simulation: BottomUpCutRodSimulation },
+  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": { facts: PRINT_CUT_ROD_FACTS, code: PRINT_CUT_ROD_CODE, Simulation: PrintCutRodSimulation },
+  "LCS-Length (lengste felles delsekvens)": { facts: LCS_LENGTH_FACTS, code: LCS_LENGTH_CODE, Simulation: LcsLengthSimulation },
+  "PRINT-LCS": { facts: PRINT_LCS_FACTS, code: PRINT_LCS_CODE, Simulation: PrintLcsSimulation },
+  "Knapsack(n, W), rekursiv": { facts: RECURSIVE_KNAPSACK_FACTS, code: RECURSIVE_KNAPSACK_CODE },
+  "0-1 ryggsekk (Knapsack′)": { facts: KNAPSACK_FACTS, code: KNAPSACK_CODE, Simulation: KnapsackSimulation },
+  "Hent ut gjenstandene (HENT-UT)": { facts: KNAPSACK_ITEMS_FACTS, code: KNAPSACK_ITEMS_CODE, Simulation: KnapsackItemsSimulation },
+  "Aktivitetsutvelgelse": { facts: ACTIVITY_SELECTOR_FACTS, code: ACTIVITY_SELECTOR_CODE, Simulation: ActivitySelectorSimulation },
+  "Rec-Act-Sel": { facts: RECURSIVE_ACTIVITY_SELECTOR_FACTS, code: RECURSIVE_ACTIVITY_SELECTOR_CODE },
+  "Fraksjonell ryggsekk (kontinuerlig)": { facts: FRACTIONAL_KNAPSACK_FACTS, Simulation: FractionalKnapsackSimulation },
+  "Huffman-koding": { facts: HUFFMAN_FACTS, code: HUFFMAN_CODE, Simulation: HuffmanSimulation },
+  "Decode-PFC": { facts: DECODE_PFC_FACTS, code: DECODE_PFC_CODE, Simulation: DecodePfcSimulation },
 };

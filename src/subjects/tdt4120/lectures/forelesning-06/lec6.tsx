@@ -9,18 +9,24 @@ import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNot
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { PseudocodeWindow } from "../../../../components/lesson/PseudocodeWindow/PseudocodeWindow";
 import { rt } from "../../../../components/lesson/teachingText";
+import { BottomUpCutRodSimulation } from "../../bibliotek/algoritmer/bottom-up-cut-rod/Simulering";
+import { KnapsackItemsSimulation } from "../../bibliotek/algoritmer/knapsack-items/Simulering";
+import { RECURSIVE_KNAPSACK_CODE } from "../../bibliotek/algoritmer/knapsack-recursive/pseudokode";
+import { KnapsackSimulation } from "../../bibliotek/algoritmer/knapsack/Simulering";
+import { LcsLengthSimulation } from "../../bibliotek/algoritmer/lcs-length/Simulering";
+import { CutRodComparison } from "../../bibliotek/algoritmer/memoized-cut-rod/Sammenligning";
+import { EXTENDED_BOTTOM_UP_CUT_ROD_CODE } from "../../bibliotek/algoritmer/print-cut-rod-solution/pseudokode";
+import { PrintCutRodSimulation } from "../../bibliotek/algoritmer/print-cut-rod-solution/Simulering";
+import { PrintLcsSimulation } from "../../bibliotek/algoritmer/print-lcs/Simulering";
+import { CODE_WINDOW, VARIABLE_COLOURS } from "../../bibliotek/dynamisk-programmering/farger";
 import { ExamSection } from "../../exams/felles-eksamen";
 import { Problem, TopicGoal } from "../shared/TopicIntro";
-import { VCODE6, WIN6 } from "./lec6-farger";
 import { TrappFire } from "./lec6-intro";
-import { DelsekvensFig, SimLCSLength, SimPrintLCS } from "./lec6-lcs";
-import { RyggsekkProblemFig } from "./lec6-problem";
-import { EXTENDED_CODE, RekMemoFig, SimRodBottomUp, SimRodPrint, SimRodRecursion } from "./lec6-rod";
-import { KN_REC_CODE, RyggsekkBitsFig, RyggsekkGradigFig, SimKnapsackFill, SimKnapsackTrace, TaEllerLaFig } from "./lec6-ryggsekk";
 import { DagFig, LengsteEnkelFig, OptDelFig, TrappDelFig, TreDagFig } from "./lec6-tema1";
-import { DelgrafStavFig, SimStavValg } from "./lec6-tema2";
+import { DelgrafStavFig, RekMemoFig, SimStavValg } from "./lec6-tema2";
 import { TopDownBottomUpT3, TreOgDag } from "./lec6-tema3";
-import { LcsRegelFig, LcsStrengFig } from "./lec6-tema4";
+import { DelsekvensFig, LcsRegelFig, LcsStrengFig } from "./lec6-tema4";
+import { RyggsekkBitsFig, RyggsekkGradigFig, RyggsekkProblemFig, TaEllerLaFig } from "./lec6-tema5";
 
 const STAV = "r[n] = \\max_{1 \\le i \\le n}\\bigl(p[i] + r[n - i]\\bigr)";
 const LCS = "c[i,j] = \\begin{cases} 0 & \\text{hvis } i = 0 \\text{ eller } j = 0 \\\\ c[i-1,j-1] + 1 & \\text{hvis } x_i = y_j \\\\ \\max\\{c[i-1,j],\\, c[i,j-1]\\} & \\text{hvis } x_i \\ne y_j \\end{cases}";
@@ -93,17 +99,17 @@ function RodCutting() {
       <p>Vanlig rekursjon regner samme lengde flere ganger. Memoisering lagrer svaret første gang, og slår det opp senere.</p>
       <RekMemoFig />
       <p>Velg algoritme under, og følg steg for steg.</p>
-      <SimRodRecursion />
+      <CutRodComparison />
       <p><b>Kjøretid, vanlig rekursjon:</b> {rt("$\\Theta(2^n)$. Hvert kall gjør ett kall per kuttlengde, så antall kall dobles for hver cm. For $n = 4$ blir det $2^4 = 16$ kall.")}</p>
       <p><b>Kjøretid, memoisering:</b> {rt("$\\Theta(n^2)$. Hver av de $n + 1$ lengdene regnes ut én gang, med opptil $n$ steg.")}</p>
       <h3>Bottom-up</h3>
       <p>{rt("Fyll $r$ fra lengde 1 og oppover. Hver celle bruker bare celler som allerede er fylt ut.")}</p>
-      <SimRodBottomUp />
+      <BottomUpCutRodSimulation />
       <p><b>Kjøretid:</b> {rt("$\\Theta(n^2)$. Den indre løkken kjører $j$ ganger for hver $j$, så arbeidet er $1 + 2 + \\cdots + n = n(n+1)/2$.")}</p>
       <h3>Rekonstruksjon (F5)</h3>
       <p>{rt("$r[j]$ er en pris. $s[j]$ er første bit i en beste løsning for $j$ cm. Følg $s$ fra $n$ ned til 0 for å finne kuttene.")}</p>
-      <PseudocodeWindow lines={EXTENDED_CODE} title="EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" colors={VCODE6} colorVars={WIN6} fontSize="clamp(12px, 2.4vw, 15px)" />
-      <SimRodPrint />
+      <PseudocodeWindow lines={EXTENDED_BOTTOM_UP_CUT_ROD_CODE} title="EXTENDED-BOTTOM-UP-CUT-ROD(p, n)" colors={VARIABLE_COLOURS} colorVars={CODE_WINDOW} fontSize="clamp(12px, 2.4vw, 15px)" />
+      <PrintCutRodSimulation />
       <h3>Metodene sammenlignet</h3>
       <LessonTable label="Metodene for stavkapping" rowNames columns={["Metode", "Kjøretid", "Hvert delproblem"]} rows={[
         ["Vanlig rekursjon", "$\\Theta(2^n)$", "Regnes ut flere ganger"],
@@ -175,10 +181,10 @@ function LongestCommonSubsequence() {
       </LectureFold>
       <h3>Tabellen</h3>
       <p><b>LCS-LENGTH</b> fyller c og b rad for rad. Lengden står til slutt i c[m, n].</p>
-      <SimLCSLength />
+      <LcsLengthSimulation />
       <h3>Hent ut løsningen</h3>
       <p><b>PRINT-LCS</b> følger pilene b fra nederst til høyre. Hver ↖ gir et tegn i løsningen.</p>
-      <SimPrintLCS />
+      <PrintLcsSimulation />
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretidene for LCS" rowNames columns={["Algoritme", "Kjøretid"]} rows={[
         ["LCS-LENGTH", "$\\Theta(mn)$"],
@@ -207,12 +213,12 @@ function Knapsack() {
       </LectureFold>
       <h3>Den rekursive formuleringen</h3>
       <p>{rt("Knapsack(n, W) regner ut de samme delinstansene rekursivt, og mange av dem regnes om igjen og igjen. Knapsack′ går i stedet gjennom alle delinstansene rad for rad, og lagrer svarene i $K$.")}</p>
-      <PseudocodeWindow lines={KN_REC_CODE} title="Knapsack(n, W)" colors={VCODE6} colorVars={WIN6} fontSize="clamp(12px, 2.4vw, 15px)" />
+      <PseudocodeWindow lines={RECURSIVE_KNAPSACK_CODE} title="Knapsack(n, W)" colors={VARIABLE_COLOURS} colorVars={CODE_WINDOW} fontSize="clamp(12px, 2.4vw, 15px)" />
       <h3>Tabellen</h3>
-      <SimKnapsackFill />
+      <KnapsackSimulation />
       <h3>Hent ut gjenstandene (F5)</h3>
       <p>{rt("Start nederst til høyre. Er verdien lik raden over, er gjenstanden ikke med. Ellers er den med, og vi går til kapasitet $j - w_i$. Pensum lagrer valgene underveis, som pilene i LCS. HENT-UT er vår egen prosedyre.")}</p>
-      <SimKnapsackTrace />
+      <KnapsackItemsSimulation />
       <h3>Kjøretid</h3>
       <LessonTable label="Kjøretidene for ryggsekk" rowNames columns={["Algoritme", "Kjøretid", "Det den gjør"]} rows={[
         ["Knapsack, uten lagring", "eksponentiell", "to kall per gjenstand, og like kall gjentas"],

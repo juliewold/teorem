@@ -46,42 +46,6 @@ export const KT: Record<string, string[][]> = {
   "MULTIPOP (aggregert analyse)": [
     ["Ett kall", "$\\Theta(1+\\min(k,s))$", "Løkka stopper etter $k$ uttak eller når den er tom."],
     ["Amortisert per stakkoperasjon", "$O(1)$", "Fra tom stakk kan hver Push belastes for høyst én senere fjerning. Dette gjelder en sekvens av Push, Pop og Multipop."]],
-  "Stavkapping, rekursiv (CUT-ROD)": [
-    ["Alle tilfeller", "$\\Theta(2^n)$", "Antall kall er $C(0)=1$ og $C(n)=1+\\sum_{j=0}^{n-1}C(j)=2C(n-1)$. Hver løkkerunde gir én kant i kalltreet, så totalt arbeid er proporsjonalt med antall kall."]],
-  "Stavkapping med memoisering (CUT-ROD′)": [
-    ["Alle tilfeller", "$\\Theta(n^2)$", "Første beregning av lengde $j$ prøver $j$ biter. Alle lengder nås, så vi får $1+2+\\cdots+n=n(n+1)/2$ kandidater, inkludert cache-oppslag."]],
-  "Stavkapping (Rod-Cutting)": [
-    ["Alle tilfeller", "$\\Theta(n^2)$", "Lengde $j$ prøver $j$ kandidater med konstant tid per oppslag. Summen er $n(n+1)/2$."]],
-  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": [
-    ["Hele prosedyren", "$\\Theta(n^2)$", "Beregningen av verdier og valg prøver $n(n+1)/2$ første biter."],
-    ["Bare utskrift, verste", "$\\Theta(n)$", "Én iterasjon per bit. Øvre grense nås hvis alle bitene har lengde 1."]],
-  "LCS-Length (lengste felles delsekvens)": [
-    ["Alle tilfeller", "$\\Theta(mn)$", "Konstant arbeid per indre celle, pluss $m+n+1$ grunntilfeller. $\\Theta(mn)$ for positive lengder."]],
-  "PRINT-LCS": [
-    ["Alle tilfeller", "$O(m + n)$", "hvert kall går ett steg mot øverst til venstre"]],
-  "Knapsack(n, W), rekursiv": [
-    ["Verste", "$\\Theta(2^n)$", "Pseudokoden her, uten memoisering. Hvis alle får plass, gir hvert valg to kall helt ned til tomt utvalg."],
-    ["Med memoisering", "$O(nW)$", "En annen variant enn pseudokoden: hvert par $(i,j)$ løses høyst én gang. Pensumheftet (appendiks E) skriver $\\Theta(nW)$, som gjelder når alle delinstansene løses."]],
-  "0-1 ryggsekk (Knapsack′)": [
-    ["Alle tilfeller", "$\\Theta(nW)$", "For positive $n,W$ dominerer de $n(W+1)$ cellene med to eller færre oppslag per celle. Analysen teller tabelloperasjoner med konstant kostnad."],
-  ],
-  "Hent ut gjenstandene (HENT-UT)": [
-    ["Med ferdig tabell", "$\\Theta(n)$", "Sjekker én gjenstand per rad fra $n$ ned til 1."],
-  ],
-  "Aktivitetsutvelgelse": [
-    ["Med sortering", "$O(n \\lg n)$", "Sorteringen etter sluttid dominerer utvalget."],
-    ["Etter sortering", "$\\Theta(n)$", "Pseudokoden forutsetter sortert input: $n-1$ kompatibilitetstester og høyst én innsetting per aktivitet."]],
-  "Rec-Act-Sel": [
-    ["Etter sortering", "$\\Theta(n)$", "Hvert kall fortsetter der det forrige stoppet, så hver aktivitet undersøkes én gang."],
-  ],
-  "Fraksjonell ryggsekk (kontinuerlig)": [
-    ["Med sortering", "$O(n \\lg n)$", "Beregn $n$ kilopriser, sorter dem og gå gjennom listen én gang."]],
-  "Huffman-koding": [
-    ["Øvre grense", "$O(n \\lg n)$", "Bygg min-haugen i $\\Theta(n)$. Hver av de $n-1$ sammenslåingene gjør to uttak og én innsetting, hver i høyst $O(\\lg n)$."],
-  ],
-  "Decode-PFC": [
-    ["Med gitt tre", "$\\Theta(n)$", "For en gyldig bitstreng med ikke-tomme kodeord: én peker per bit og høyst én utskrift per bit."],
-  ],
   "Reduksjoner (Karp, Cook og Levin)": [
     ["Ikke en algoritme", "Ingen kjøretid", "en reduksjon må være polynomisk, og det er det som gjør beviset gyldig"]],
   "CIRCUIT-SAT": [
@@ -128,20 +92,6 @@ export const VARIABLER: Record<string, string> = {
   "Hashtabell med kjeding: CHAINED-HASH-INSERT": "$n$ = antall nøkler, $m$ = antall bøtter, $\\alpha = n/m$ er lastfaktoren",
   "Tabelldobling: TABLE-INSERT": "$n$ = antall innsettinger",
   "MULTIPOP (aggregert analyse)": "$k$ = maksimalt antall uttak, $s$ = antall elementer på stakken før kallet.",
-  "Stavkapping, rekursiv (CUT-ROD)": "$n$ = lengden på stangen",
-  "Stavkapping med memoisering (CUT-ROD′)": "$n$ = lengden på stangen",
-  "Stavkapping (Rod-Cutting)": "$n$ = lengden på stangen",
-  "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)": "$n$ = lengden på stangen",
-  "LCS-Length (lengste felles delsekvens)": "$m$, $n$ = lengdene på de to sekvensene",
-  "PRINT-LCS": "$m$, $n$ = lengdene på de to sekvensene",
-  "Knapsack(n, W), rekursiv": "$n$ = antall gjenstander, $W$ = kapasiteten",
-  "Hent ut gjenstandene (HENT-UT)": "$n$ = antall gjenstander",
-  "0-1 ryggsekk (Knapsack′)": "$n$ = antall gjenstander, $W$ = kapasiteten",
-  "Aktivitetsutvelgelse": "$n$ = antall aktiviteter",
-  "Fraksjonell ryggsekk (kontinuerlig)": "$n$ = antall gjenstander",
-  "Rec-Act-Sel": "$n$ = antall aktiviteter",
-  "Huffman-koding": "$n$ = antall ulike symboler i alfabetet",
-  "Decode-PFC": "$n$ = antall bit i den kodede teksten",
   "Søk vha. beslutning (FIND-PATH)": "$V$ = antall noder, $E$ = antall kanter, $T$ = tid per beslutningskall",
   "VERIFY-SHORT-PATH": "$n$ = antall noder i stien",
   "VERIFY-LONG-PATH": "$n$ = antall noder i stien",

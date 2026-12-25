@@ -52,7 +52,7 @@ og `SHADES` i `bibliotek/maksimal-flyt/farger.ts` er mønsteret for farger.
 algoritmeintroduksjonen. Fargene er delte `--v-*`-variabler (`shared/felles-farger.ts`), som også fungerer i mørk modus.
 
 Hver forelesning har en fargefil: `forelesning-03/lec3-splitt-og-hersk-farger.tsx` (`MK`, `mc()`), `bibliotek/trestrukturer/farger.ts` (hauger og søketrær)
-og `forelesning-06/lec6-farger.tsx` (`VCOL6`). En ny variabel får en ledig farge fra `--v-*`, og legges inn i fargefilen.
+og `bibliotek/dynamisk-programmering/farger.ts` (`VARIABLE_COLOURS`). En ny variabel får en ledig farge fra `--v-*`, og legges inn i fargefilen.
 
 ### Variabelfarger på tvers av forelesninger
 
@@ -75,13 +75,13 @@ og `forelesning-06/lec6-farger.tsx` (`VCOL6`). En ny variabel får en ledig farg
 
 Forelesning 4 har `n` rosa og `A` turkis, og forelesning 6 har `x` grønnturkis.
 
-**Forelesning 7** (`forelesning-07/lec7-farger.tsx`, `CHIP7`): samme oppbygning som forelesning 5 (avsnitt 32).
-Hver rolle har én brikke (`chip7`), og figur, pseudokode, variabelpanel og gul boks leser fra samme palett. Roller: `i` blå,
+**Forelesning 7** (`bibliotek/gradighet/farger.ts`, `ROLE_COLOURS`): samme oppbygning som forelesning 5 (avsnitt 32).
+Hver rolle har én brikke (`chip`), og figur, pseudokode, variabelpanel og gul boks leser fra samme palett. Roller: `i` blå,
 `m` gull (aktiv aktivitet), `k` fuchsia, `A` grønnturkis (valgte aktiviteter), `s` brun (`s[m]`), `f` lilla (`f[k]`), `n` cyan,
 `Q` skiferblå (køen), `x` rosa (venstre barn, og noden vi står på i decode), `y` lime (høyre barn), `z` oransje (ny node og
 `z.freq`), `C` himmelblå (bit i bitstrengen), `tegn` indigo, `g1`–`g3` (gjenstander og flasker), `verdi` rødrosa, `ok` grønn
 (endelig resultat), `bad` rød (falsk sammenligning eller tap) og `dim` grå (inaktivt). Ord direkte på sidens bakgrunn (variabelnavn i panelet, bokstaver under bladene,
-drinkpriser) bruker `--t7-*` i `lec7.css`, som er lysere i mørk modus. Den gule boksen og brikkene har egen lys bakgrunn.
+drinkpriser) bruker `--t7-*` i `bibliotek/gradighet/gradighet.css`, som er lysere i mørk modus. Den gule boksen og brikkene har egen lys bakgrunn.
 
 **Forelesning 8** (`bibliotek/graftraversering/farger.ts`, `ROLE_COLOURS`): `u` blå, `v` cyan, `Q` oliven, `S` rosa, `d` oransje,
 `f` lilla, `π` brun, `time` fuchsia, `s` grønnturkis, `p` gull og resultatlisten indigo. Kodevinduet bruker lysere varianter av de samme
@@ -112,7 +112,7 @@ variabelpanel, utregning og gul boks.
 - **Trenoder er runde** (sirkler). Arrayelementer er firkanter. Poster med flere pekerfelt er rektangulære (F5).
 - **Tall i tekst** (gule bokser og kallstripen) bruker samme farge og form som i figuren. Markupen varierer mellom
   forelesningene: F3 bruker `[[bi:…]]`, F4 bruker `{{K:verdi}}` for tallbokser og `[[K:tekst]]` for variabler, og F6 bruker
-  `lt6` i `lec6-farger.tsx`. Ny forelesning velger én av disse og bruker den konsekvent.
+  `stepText` i `bibliotek/dynamisk-programmering/tekst.tsx`. Ny forelesning velger én av disse og bruker den konsekvent.
 - **Absolutte indekser** vises under cellene, slik at det er tydelig hvor elementene står i hele arrayet (F3).
 - **Ikke vis tomme datastrukturer før de tas i bruk.** L og R i merge sort vises først når de brukes (F3).
 

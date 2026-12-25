@@ -13,7 +13,7 @@ const topics = [
   "forelesning-03/lec3.tsx", "forelesning-03/lec3-rekurrenser.tsx", "forelesning-03/lec3-masterteoremet.tsx",
   "forelesning-04/lec4.tsx", "forelesning-05/lec5.tsx",
   "forelesning-06/lec6.tsx", "forelesning-06/lec6-intro.tsx", "forelesning-06/lec6-tema1.tsx", "forelesning-06/lec6-tema2.tsx",
-  "forelesning-06/lec6-tema3.tsx", "forelesning-06/lec6-tema4.tsx",
+  "forelesning-06/lec6-tema3.tsx", "forelesning-06/lec6-tema4.tsx", "forelesning-06/lec6-tema5.tsx",
   "forelesning-07/lec7.tsx", "forelesning-07/lec7-figurer.tsx",
   "forelesning-08/lec8.tsx", "forelesning-08/lec8-figurer.tsx", "forelesning-09/lec9.tsx", "forelesning-09/lec9-figurer.tsx",
   "forelesning-10/lec10.tsx", "forelesning-10/lec10-dijkstra.tsx",

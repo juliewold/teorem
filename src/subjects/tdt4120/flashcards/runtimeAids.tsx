@@ -20,10 +20,9 @@ import { PartitionSimulation, QuicksortSimulation } from "../bibliotek/algoritme
 import { RANDOMIZED_QUICKSORT_CODE } from "../bibliotek/algoritmer/randomized-quicksort/pseudokode";
 import { RandomizedPartitionSimulation, RandomizedQuicksortSimulation } from "../bibliotek/algoritmer/randomized-quicksort/Simulering";
 import { RandomizedSelectSimulation } from "../bibliotek/algoritmer/randomized-select/Simulering";
+import { RECURSIVE_ACTIVITY_SELECTOR_CODE } from "../bibliotek/algoritmer/recursive-activity-selector/pseudokode";
 import { SELECT_CODE } from "../bibliotek/algoritmer/select/pseudokode";
 import { RANDOMIZED_PARTITION_CODE } from "../bibliotek/sortering/partition";
-import { REC_ACT_CODE } from "../lectures/forelesning-07/lec7";
-import { SimRodMemo, SimRodRecursion } from "../lectures/forelesning-06/lec6-rod";
 import { N13VerifySim, N13_VERIFY_LONG } from "../lectures/forelesning-13/lec13";
 import { SimulationPresentation } from "../../../components/lesson/StepPlayer/simulationPresentation";
 
@@ -191,8 +190,8 @@ setAlgorithm("transplant", "Tree-Delete og Transplant", { procedure: "TRANSPLANT
 setAlgorithm("tree-delete", "Tree-Delete og Transplant", { procedure: "TREE-DELETE" });
 
 // 6 og 7 · Dynamisk programmering og grådighet
-setAlgorithm("cut-rod", "Stavkapping, rekursiv (CUT-ROD)", { example: () => <SimRodRecursion fixed /> });
-setAlgorithm("memoized-cut-rod", "Stavkapping med memoisering (CUT-ROD′)", { example: () => <SimRodMemo fixed /> });
+setAlgorithm("cut-rod", "Stavkapping, rekursiv (CUT-ROD)", { showSimulation: true });
+setAlgorithm("memoized-cut-rod", "Stavkapping med memoisering (CUT-ROD′)", { showSimulation: true });
 setAlgorithm("bottom-up-cut-rod", "Stavkapping (Rod-Cutting)", { showSimulation: true });
 setAlgorithm("print-cut-rod-solution rod-reconstruction", "Hent ut oppdelingen (PRINT-CUT-ROD-SOLUTION)");
 setAlgorithm("lcs-length", "LCS-Length (lengste felles delsekvens)", { showSimulation: true });
@@ -224,7 +223,7 @@ setAlgorithm("knapsack-reconstruct", "Hent ut gjenstandene (HENT-UT)", {
 });
 setAlgorithm("greedy-activity-selector", "Aktivitetsutvelgelse", { showSimulation: true });
 setAlgorithm("activity-sort", "Aktivitetsutvelgelse");
-set("recursive-activity-selector", { Pseudocode: codeWindow(REC_ACT_CODE), analysisLines: ["1", "2", "5"] });
+set("recursive-activity-selector", { Pseudocode: codeWindow(RECURSIVE_ACTIVITY_SELECTOR_CODE), analysisLines: ["1", "2", "5"] });
 setAlgorithm("huffman", "Huffman-koding", { showSimulation: true });
 setAlgorithm("decode-pfc", "Decode-PFC", { showSimulation: true });
 
