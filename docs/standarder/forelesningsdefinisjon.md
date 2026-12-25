@@ -29,7 +29,7 @@ En liten forelesning kan være én `content.tsx`-fil med alt innholdet. Store fo
 2. Skriv `index.ts` med `defineLecture({ key, heading, title, status: "ready", topics, loadContent })`.
 3. Skriv `content.tsx` med `content: LectureContent`.
 4. Legg definisjonen til i `LECTURES` i `lectures/lectureList.ts` for faget.
-5. Kjør `npm test`.
+5. Kjør `npm test`. Hvis forelesningen endrer utseende, gjør visuell kontroll etter [Visuell kontroll](#visuell-kontroll).
 
 Pensum og innholdsfortegnelse oppdateres automatisk. Fagets forside og forelesningssiden trenger ingen endring.
 
@@ -69,3 +69,7 @@ Deretter legges `LECTURE_F1` til i `lectures/lectureList.ts`, og fagets `subject
 
 Fagbiblioteket er valgfritt. Bruk det bare når en algoritme eller et begrep trengs av flere forelesninger, oversikter eller
 flashcards. Innhold som bare brukes i én forelesning skrives direkte i forelesningsmappen.
+
+## Visuell kontroll
+
+Visuell verifisering gjelder hele Teorem og er beskrevet i [designtokens og stiler](design-tokens.md#visuell-verifisering-ved-ombygging). For forelesninger betyr det: kontroller minst én side per forelesning med kodeblokker, tabell, illustrasjon og interaktive oppgaver, i lyst og mørkt tema, og kontroller at `styles` i `subject.ts` er med.

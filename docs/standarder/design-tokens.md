@@ -245,3 +245,15 @@ filer med `@ts-nocheck`, sidestilark brukt av andre sider og komponenter som imp
 Senk grensen når en endring fjerner noe, og hev den aldri for å få testen grønn.
 
 Endringer i stiler sjekkes i lyst og mørkt tema, på desktop og mobil. Beskriv hva som ble sjekket i PR-en.
+
+### Visuell verifisering ved ombygging
+
+Identisk HTML betyr ikke identisk utseende. Stiler ligger i egne filer, og HTML-sammenligning ser ikke dem. Gjelder for hele Teorem, ikke bare ett fag.
+
+- En ombygging som skal bevare design kontrolleres visuelt før og etter, i både lyst og mørkt tema. Velg sider med kodeblokker, tabeller, illustrasjoner og interaktive komponenter.
+- Tester skal sjekke utseende og funksjon, ikke bare identisk HTML. Der det er praktisk: en test som bekrefter at en stil faktisk er lastet og gir regler.
+- Nettlesertester skal ikke importere stilark for hånd når produksjonskoden selv laster dem. Oppsettet skal bruke samme inngang som produksjon, ellers skjuler det feil som bare vises i produksjon.
+- Et stilark som ingen kildefil importerer, er en feil. Fagets egne stilark legges i `styles` i `subject.ts`.
+- Etter deploy: kontroller at produksjonsbygget serverer riktig entry-fil og at stilark-chunkene svarer med forventede regler.
+
+Lærdommen kommer fra ITGK, der produksjonen mistet alle forelesningsstiler etter en ombygging som bare var HTML-kontrollert (PR #420).
