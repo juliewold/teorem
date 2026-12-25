@@ -7,7 +7,7 @@ import { PROGRAM, TESTER } from "./eksempler";
 export function TemaDelOpp() {
   return (
     <div className="itgk-tema">
-      <p>Oppgaver på eksamen er ofte beskrevet med noen setninger. Ta denne:</p>
+      <p>Oppgaver er ofte beskrevet med noen setninger. Ta denne:</p>
       <p><i>En budtjeneste tar 60 kroner for pakker på opptil 5 kilo. Hvert påbegynte kilo over det koster 12 kroner ekstra, men ingen pakke koster mer enn 150 kroner. Skriv ut en linje med navn og pris for hver pakke.</i></p>
       <p>Det går an å skrive alt etter hverandre:</p>
       <KodeMedUtskrift kode={PROGRAM.altIEtt} />
