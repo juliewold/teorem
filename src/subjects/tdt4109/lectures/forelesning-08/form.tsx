@@ -18,6 +18,7 @@ export function TemaForm() {
       <KodeMedUtskrift kode={PROGRAM.resize} />
       <p>Er det for mange tall, blir resten kuttet:</p>
       <KodeMedUtskrift kode={PROGRAM.resizeMindre} />
+      <p>Kurset bruker NumPy 2.2.6. I nyere versjoner, testet med NumPy 2.5 og Python 3.14, kan <code>resize</code> nekte med en <code>ValueError</code> når arrayen kan være brukt andre steder. Da må du bruke <code>reshape</code> i stedet, som alltid virker.</p>
       <Tabell
         kolonner={["", <code>a.reshape(2, 3)</code>, <code>a.resize((2, 3))</code>]}
         rader={[["Gir tilbake", "en array med ny form", "None"], ["Endrer a", "nei", "ja"], ["For få tall", "ValueError", "fyller på med 0"], ["For mange tall", "ValueError", "kutter resten"]]}
