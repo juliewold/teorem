@@ -16,8 +16,7 @@ import { GreedyCoins } from "../bibliotek/gradighet/Begrepsfigurer";
 import { SpanningTreeExamples } from "../bibliotek/spenntraer/Begrepsfigurer";
 import { FastestWayFigure } from "../bibliotek/korteste-vei/Begrepsfigurer";
 import { WeightMatrixFigure } from "../bibliotek/korteste-vei-alle-par/Begrepsfigurer";
-import { N13KlasseFig } from "./forelesning-13/lec13-figurer";
-import { N14ChainFig } from "./forelesning-14/lec14-figurer";
+import { ClassMap, ReductionMap } from "../bibliotek/np-kompletthet/Begrepsfigurer";
 
 // ---------- Oversiktssider: første side i hver forelesning (etter mønster fra Oversikt.pdf) ----------
 // Hver forelesning har: hva den handler om, spørsmålet den svarer på, og en tabell med begrepene.
@@ -128,8 +127,8 @@ const OVERVIEW_FIGURE = {
   "9": SpanningTreeExamples,
   "10": FastestWayFigure,
   "11": WeightMatrixFigure,
-  "13": N13KlasseFig,
-  "14": N14ChainFig,
+  "13": ClassMap,
+  "14": ReductionMap,
 };
 
 // Standard for oversiktssiden (felles for fagene, se components/lecture/LectureOverview): overskrift, kort introduksjon,

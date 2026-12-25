@@ -7,7 +7,7 @@ import { ChainedHashSimulation } from "../bibliotek/algoritmer/chained-hash/Simu
 import { ListDeleteSimulation } from "../bibliotek/algoritmer/list-delete/Simulering";
 import { StackSimulation } from "../bibliotek/algoritmer/stack/Simulering";
 import { TableInsertSimulation } from "../bibliotek/algoritmer/table-insert/Simulering";
-import { SimReduction } from "./forelesning-02b/lec2b-reduksjon-sim";
+import { ReductionSimulation } from "../bibliotek/algoritmer/reductions/Simulering";
 import { MergeSortSimulation } from "../bibliotek/algoritmer/merge-sort/Simulering";
 import { QuicksortSimulation } from "../bibliotek/algoritmer/quicksort/Simulering";
 import { BinarySearchSimulation } from "../bibliotek/algoritmer/binary-search/Simulering";
@@ -54,8 +54,11 @@ import { FordFulkersonSimulation } from "../bibliotek/algoritmer/ford-fulkerson/
 import { MinimumCutSimulation } from "../bibliotek/algoritmer/minimum-cut/Simulering";
 import { ResidualNetworkSimulation } from "../bibliotek/algoritmer/residual-network/Simulering";
 import { FlowSimulation } from "../bibliotek/maksimal-flyt/FlytSimulering";
-import { N13BevisFig, N13BitsFig, N13CertFig, N13CircuitFig, N13EncodingFig, N13RetningFig, N13TypesFig, N13KlasseFig } from "./forelesning-13/lec13-figurer";
-import { N14ChainFig, N14CycleCompareFig, N14DomFig, N14SubsetTable, N14ThreeCnfFig } from "./forelesning-14/lec14-figurer";
+import { CircuitFigure } from "../bibliotek/algoritmer/circuit-sat/Figur";
+import { CycleComparison } from "../bibliotek/algoritmer/ham-cycle/Figur";
+import { SubsetTable } from "../bibliotek/algoritmer/subset-sum/Figur";
+import { ThreeCnfFormula } from "../bibliotek/algoritmer/three-cnf-sat/Figur";
+import { CertificateFigure, ClassMap, GraphEncoding, NumberInBits, ProblemTypes, ProofSteps, ReductionDirectionFigure, ReductionMap, TriangleFigure } from "../bibliotek/np-kompletthet/Begrepsfigurer";
 
 export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "A8": InsertionSortSimulation,
@@ -63,7 +66,7 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "B2": ListDeleteSimulation,
   "B3": ChainedHashSimulation,
   "B5": TableInsertSimulation,
-  "B7": SimReduction,
+  "B7": ReductionSimulation,
   "C3": BinarySearchSimulation,
   "C4": MergeSortSimulation,
   "C5": QuicksortSimulation,
@@ -115,17 +118,17 @@ export const FIGUR_FOR_MAL: Record<string, React.ComponentType> = {
   "L9": EdmondsKarpSimulation,
   "L10": MinimumCutSimulation,
   "L11": BipartiteMatchingSimulation,
-  "M1": N13EncodingFig,
-  "M2": N13BitsFig,
-  "M3": N13TypesFig,
-  "M5": N13CertFig,
-  "M9": N13KlasseFig,
-  "M6": N13RetningFig,
-  "M7": N13BevisFig,
-  "M12": N13CircuitFig,
-  "N1": N14ChainFig,
-  "N2": N14DomFig,
-  "N3": N14ThreeCnfFig,
-  "N4": N14SubsetTable,
-  "N5": N14CycleCompareFig,
+  "M1": GraphEncoding,
+  "M2": NumberInBits,
+  "M3": ProblemTypes,
+  "M5": CertificateFigure,
+  "M9": ClassMap,
+  "M6": ReductionDirectionFigure,
+  "M7": ProofSteps,
+  "M12": CircuitFigure,
+  "N1": ReductionMap,
+  "N2": TriangleFigure,
+  "N3": ThreeCnfFormula,
+  "N4": SubsetTable,
+  "N5": CycleComparison,
 };

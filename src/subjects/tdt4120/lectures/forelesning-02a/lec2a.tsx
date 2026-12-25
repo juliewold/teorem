@@ -1,6 +1,5 @@
 // Forelesning 2a: Datastrukturer (støttestoff). Følger docs/standarder/tdt4120-pedagogisk-standard.md.
 import { useState } from "react";
-import type { CodeLine } from "../../../../components/lesson/PseudocodeWindow/codeLines";
 import { LessonCalculation } from "../../../../components/lesson/LessonCalculation/LessonCalculation";
 import { LessonFormula } from "../../../../components/lesson/LessonFormula/LessonFormula";
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
@@ -19,7 +18,7 @@ import { TableInsertSimulation } from "../../bibliotek/algoritmer/table-insert/S
 import { ExamSection } from "../../exams/felles-eksamen";
 import { LECTURE1_THEMES } from "../forelesning-01/lec1-temaer";
 import { StaticArr, VizLegend } from "../shared/felles-algoritmevisualisering";
-import { PseudoBlock, VB, colorPseudo } from "../shared/felles-komponenter";
+import { Procedures, VB, colorPseudo } from "../shared/felles-komponenter";
 
 // ---------- Forelesning 2a: Datastrukturer (støttestoff) ----------
 // Pensumheftet 2026 (side 12): læringsmål B1–B5. Støttelitteratur: CLRS 10 (innledning, 10.1, 10.2), 11 (til 11.3.1) og 16 (s. 460–463).
@@ -57,12 +56,6 @@ function MatrixLinear() {
       <VizLegend items={ROW_COLOURS.map((colour, row) => [colour, `Rad ${row + 1}`])} />
     </div>
   );
-}
-
-// Pseudokoden fra fagbiblioteket, med hver prosedyre for seg.
-function Procedures({ code }: { code: readonly CodeLine[] }) {
-  const starts = code.flatMap((line, i) => (line.hdr ? [i] : []));
-  return starts.map((start, k) => <PseudoBlock key={start} title={code[start].t} lines={code.slice(start + 1, starts[k + 1]).map(line => line.t)} />);
 }
 
 // Tema 1: Tabeller og matriser (B1)

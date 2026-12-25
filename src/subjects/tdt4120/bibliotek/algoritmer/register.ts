@@ -30,6 +30,8 @@ import { BuildMaxHeapSimulation } from "./build-max-heap/Simulering";
 import { CHAINED_HASH_FACTS } from "./chained-hash/fakta";
 import { CHAINED_HASH_CODE } from "./chained-hash/pseudokode";
 import { ChainedHashSimulation } from "./chained-hash/Simulering";
+import { CIRCUIT_SAT_FACTS } from "./circuit-sat/fakta";
+import { CLIQUE_FACTS } from "./clique/fakta";
 import { CONNECTED_COMPONENTS_FACTS } from "./connected-components/fakta";
 import { CONNECTED_COMPONENTS_CODE } from "./connected-components/pseudokode";
 import { ConnectedComponentsSimulation } from "./connected-components/Simulering";
@@ -59,6 +61,8 @@ import { DisjointSetsSimulation } from "./disjoint-sets/Simulering";
 import { EDMONDS_KARP_FACTS } from "./edmonds-karp/fakta";
 import { EdmondsKarpSimulation } from "./edmonds-karp/Simulering";
 import type { AlgorithmFacts } from "./fakta";
+import { FIND_PATH_FACTS } from "./find-path/fakta";
+import { FIND_PATH_CODE } from "./find-path/pseudokode";
 import { FLOYD_FACTS } from "./floyd-warshall/fakta";
 import { FLOYD_CODE } from "./floyd-warshall/pseudokode";
 import { FloydSimulation } from "./floyd-warshall/Simulering";
@@ -72,6 +76,7 @@ import { GENERIC_MST_CODE } from "./generic-mst/pseudokode";
 import { GenericMstSimulation } from "./generic-mst/Simulering";
 import { GRAPH_REPRESENTATIONS_FACTS } from "./graph-representations/fakta";
 import { GraphRepresentations } from "./graph-representations/Figur";
+import { HAM_CYCLE_FACTS } from "./ham-cycle/fakta";
 import { PRIORITY_QUEUE_FACTS } from "./heap-priority-queue/fakta";
 import { PRIORITY_QUEUE_CODE } from "./heap-priority-queue/pseudokode";
 import { PriorityQueueSimulation } from "./heap-priority-queue/Simulering";
@@ -92,6 +97,7 @@ import { InsertionSortSimulation } from "./insertion-sort/Simulering";
 import { KNAPSACK_FACTS } from "./knapsack/fakta";
 import { KNAPSACK_CODE } from "./knapsack/pseudokode";
 import { KnapsackSimulation } from "./knapsack/Simulering";
+import { KNAPSACK_DECISION_FACTS } from "./knapsack-decision/fakta";
 import { KNAPSACK_ITEMS_FACTS } from "./knapsack-items/fakta";
 import { KNAPSACK_ITEMS_CODE } from "./knapsack-items/pseudokode";
 import { KnapsackItemsSimulation } from "./knapsack-items/Simulering";
@@ -109,6 +115,7 @@ import { ListDeleteSimulation } from "./list-delete/Simulering";
 import { LIST_INSERT_FACTS } from "./list-insert/fakta";
 import { LIST_INSERT_CODE } from "./list-insert/pseudokode";
 import { ListInsertSimulation } from "./list-insert/Simulering";
+import { LONGEST_PATH_FACTS } from "./longest-path/fakta";
 import { MAX_HEAPIFY_FACTS } from "./max-heapify/fakta";
 import { MAX_HEAPIFY_CODE } from "./max-heapify/pseudokode";
 import { MaxHeapifySimulation } from "./max-heapify/Simulering";
@@ -158,6 +165,8 @@ import { RANDOMIZED_SELECT_CODE } from "./randomized-select/pseudokode";
 import { RandomizedSelectSimulation } from "./randomized-select/Simulering";
 import { RECURSIVE_ACTIVITY_SELECTOR_FACTS } from "./recursive-activity-selector/fakta";
 import { RECURSIVE_ACTIVITY_SELECTOR_CODE } from "./recursive-activity-selector/pseudokode";
+import { REDUCTIONS_FACTS } from "./reductions/fakta";
+import { ReductionSimulation } from "./reductions/Simulering";
 import { RELAX_FACTS } from "./relax/fakta";
 import { RELAX_CODE } from "./relax/pseudokode";
 import { RelaxSimulation } from "./relax/Simulering";
@@ -165,6 +174,7 @@ import { RESIDUAL_NETWORK_FACTS } from "./residual-network/fakta";
 import { ResidualNetworkSimulation } from "./residual-network/Simulering";
 import { ROOTED_TREES_FACTS } from "./rooted-trees/fakta";
 import { FirstChildNextSibling } from "./rooted-trees/Figur";
+import { SAT_FACTS } from "./sat/fakta";
 import { SELECT_FACTS } from "./select/fakta";
 import { SELECT_CODE } from "./select/pseudokode";
 import { STACK_FACTS } from "./stack/fakta";
@@ -173,9 +183,11 @@ import { StackSimulation } from "./stack/Simulering";
 import { SCC_FACTS } from "./strongly-connected-components/fakta";
 import { SCC_CODE } from "./strongly-connected-components/pseudokode";
 import { SccSimulation } from "./strongly-connected-components/Simulering";
+import { SUBSET_SUM_FACTS } from "./subset-sum/fakta";
 import { TABLE_INSERT_FACTS } from "./table-insert/fakta";
 import { TABLE_INSERT_CODE } from "./table-insert/pseudokode";
 import { TableInsertSimulation } from "./table-insert/Simulering";
+import { THREE_CNF_SAT_FACTS } from "./three-cnf-sat/fakta";
 import { TOPOLOGICAL_SORT_FACTS } from "./topological-sort/fakta";
 import { TOPOLOGICAL_SORT_CODE } from "./topological-sort/pseudokode";
 import { TopologicalSortSimulation } from "./topological-sort/Simulering";
@@ -193,6 +205,12 @@ import { TreeNeighboursSimulation } from "./tree-neighbours/Simulering";
 import { TREE_SEARCH_FACTS } from "./tree-search/fakta";
 import { ITERATIVE_TREE_SEARCH_CODE } from "./tree-search/pseudokode";
 import { TreeSearchSimulation } from "./tree-search/Simulering";
+import { TSP_FACTS } from "./tsp/fakta";
+import { VERIFY_LONG_PATH_FACTS } from "./verify-long-path/fakta";
+import { VERIFY_LONG_PATH_CODE } from "./verify-long-path/pseudokode";
+import { VERIFY_SHORT_PATH_FACTS } from "./verify-short-path/fakta";
+import { VERIFY_SHORT_PATH_CODE } from "./verify-short-path/pseudokode";
+import { VERTEX_COVER_FACTS } from "./vertex-cover/fakta";
 
 /** What the library knows about an algorithm. Some have no simulation, and some have no code of their own. `Figure` is shown when there is neither. */
 export type LibraryAlgorithm = { facts: AlgorithmFacts; code?: readonly CodeLine[]; Simulation?: ComponentType; Figure?: ComponentType };
@@ -269,4 +287,19 @@ export const ALGORITHMS: Readonly<Record<string, LibraryAlgorithm | undefined>> 
   "Perfekt hashing": { facts: PERFECT_HASHING_FACTS },
   "Tabelldobling: TABLE-INSERT": { facts: TABLE_INSERT_FACTS, code: TABLE_INSERT_CODE, Simulation: TableInsertSimulation },
   "MULTIPOP (aggregert analyse)": { facts: MULTIPOP_FACTS, code: MULTIPOP_CODE },
+  "Reduksjoner (Karp, Cook og Levin)": { facts: REDUCTIONS_FACTS, Simulation: ReductionSimulation },
+  "CIRCUIT-SAT": { facts: CIRCUIT_SAT_FACTS },
+  // The lecture and the flashcards have a simulation too. The bank only shows the code.
+  "VERIFY-SHORT-PATH": { facts: VERIFY_SHORT_PATH_FACTS, code: VERIFY_SHORT_PATH_CODE },
+  "VERIFY-LONG-PATH": { facts: VERIFY_LONG_PATH_FACTS, code: VERIFY_LONG_PATH_CODE },
+  "Søk vha. beslutning (FIND-PATH)": { facts: FIND_PATH_FACTS, code: FIND_PATH_CODE },
+  "CLIQUE (klikk)": { facts: CLIQUE_FACTS },
+  "SUBSET-SUM": { facts: SUBSET_SUM_FACTS },
+  "VERTEX-COVER": { facts: VERTEX_COVER_FACTS },
+  "HAM-CYCLE": { facts: HAM_CYCLE_FACTS },
+  "SAT": { facts: SAT_FACTS },
+  "3-CNF-SAT": { facts: THREE_CNF_SAT_FACTS },
+  "TSP": { facts: TSP_FACTS },
+  "Binært ryggsekkproblem": { facts: KNAPSACK_DECISION_FACTS },
+  "Lengste enkle vei": { facts: LONGEST_PATH_FACTS },
 };

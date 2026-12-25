@@ -1,15 +1,16 @@
 // Animasjonene følger foreleserens lysark steg for steg:
 //   skattekistene (lysark 17–23), universalnøkkelen (lysark 120–125 og 156–165),
 //   matching til hamiltonsykel (lysark 74–83) og terskling med binærsøk (lysark 172–176).
-// Alle bruker samme oppsett som Insertion-Sort (Sim13 i lec13-sim.tsx). Rollefarger står i lec13-farger.tsx.
+// Alle bruker samme oppsett som Insertion-Sort (NpPlayer i bibliotek/np-kompletthet). Rollefargene står i farger.ts samme sted.
 // Elementer med data-role brukes av den geometriske kontrollen: label = tekst, line = linje eller bane, arrow = pil, lid = kistelokk, key = nøkkel, band = intervall.
-import { Sim13, TallLinje13, type Steg13 } from "./lec13-sim";
-import { pageCol, type Rolle13, type Var13 } from "./lec13-farger";
+import { NpPlayer } from "../../bibliotek/np-kompletthet/Avspiller";
+import { pageColour, ROLE_COLOURS, type Role } from "../../bibliotek/np-kompletthet/farger";
+import type { NpStep, Variable } from "../../bibliotek/np-kompletthet/steg";
 
 // ====================================================================
 // 1. Skattekistene (lysark 17–23)
 // ====================================================================
-type KisteSteg = Steg13 & { a: boolean; b: boolean; nokkel: "A" | "B" | "midt" | null; pil: boolean; topp: string };
+type KisteSteg = NpStep & { a: boolean; b: boolean; nokkel: "A" | "B" | "midt" | null; pil: boolean; topp: string };
 const KISTE_STEG: KisteSteg[] = [
   { eq: "To låste kister, A og B", txt: "Vi vet ikke hvor vanskelig det er å åpne dem. Vi sammenligner dem i stedet for å løse dem hver for seg.", a: false, b: false, nokkel: null, pil: false, topp: "" },
   { eq: "Nøkkelen til A ligger inne i B", txt: "[[A:A]] ≤P [[B:B]]: å åpne B er nok til å åpne A. Dette er en reduksjon.", a: false, b: false, nokkel: "B", pil: true, topp: "B inneholder nøkkelen til A" },
@@ -45,8 +46,8 @@ function N13KisteFig({ st }: { st: KisteSteg }) {
           <marker id="n13kp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="var(--fg)" /></marker>
         </defs>
         <text data-role="label" x="180" y="24" textAnchor="middle" style={{ fill: "var(--fg)", fontSize: 14, fontWeight: 600 }}>{st.topp}</text>
-        {kiste(20, "A", pageCol("A"), st.a)}
-        {kiste(230, "B", pageCol("B"), st.b)}
+        {kiste(20, "A", pageColour("A"), st.a)}
+        {kiste(230, "B", pageColour("B"), st.b)}
         {st.pil && <line data-role="arrow" x1="226" y1="130" x2="138" y2="130" style={{ stroke: "var(--fg)", strokeWidth: 2, strokeDasharray: "6 4" }} markerEnd="url(#n13kp)" />}
         {pos && nokkel(pos[0], pos[1])}
       </svg>
@@ -55,13 +56,13 @@ function N13KisteFig({ st }: { st: KisteSteg }) {
 }
 
 export function N13KisteSim() {
-  return <Sim13 title="Skattekistene: å åpne B gir nøkkelen til A" steps={KISTE_STEG} render={st => <N13KisteFig st={st} />} />;
+  return <NpPlayer title="Skattekistene: å åpne B gir nøkkelen til A" steps={KISTE_STEG} render={st => <N13KisteFig st={st} />} />;
 }
 
 // ====================================================================
 // 2. Universalnøkkelen (lysark 120–125 og 156–165)
 // ====================================================================
-type UniversalSteg = Steg13 & { s: number };
+type UniversalSteg = NpStep & { s: number };
 const UNIVERSAL_STEG: UniversalSteg[] = [
   { eq: "Et univers av problemer i NP", txt: "Alle X i NP er bokser med lås. Vi kan ikke åpne dem alle hver for seg, så vi trenger én nøkkel.", s: 0 },
   { eq: "C er en universalnøkkel", txt: "Nøkkelen i C åpner alle X i NP: X ≤P C for alle X. Vi kjenner C som et NP-komplett problem.", s: 1 },
@@ -125,7 +126,7 @@ function N13UniversalFig({ st }: { st: UniversalSteg }) {
 }
 
 export function N13UniversalSim() {
-  return <Sim13 title="Universalnøkkelen: én reduksjon smitter videre" steps={UNIVERSAL_STEG} render={st => <N13UniversalFig st={st} />} />;
+  return <NpPlayer title="Universalnøkkelen: én reduksjon smitter videre" steps={UNIVERSAL_STEG} render={st => <N13UniversalFig st={st} />} />;
 }
 
 // ====================================================================
@@ -136,10 +137,10 @@ const MATCH_KANTER = [[1, 1], [1, 2], [2, 1], [2, 2], [2, 3], [3, 2], [3, 6], [4
 // Den perfekte matchingen som vises på lysark 82: venstre hjørne -> høyre hjørne.
 const MATCH_M: Record<number, number> = { 1: 2, 2: 3, 3: 6, 4: 4, 5: 5, 6: 1 };
 // Hvert venstre hjørne har sin egen rolle (m1–m6). Ingen av dem er rød eller grønn, fordi de betyr ja/nei.
-const MATCH_ROLLER: Rolle13[] = ["m1", "m2", "m3", "m4", "m5", "m6"];
-const MATCH_FARGE = MATCH_ROLLER.map(pageCol);
+const MATCH_ROLLER: Role[] = ["m1", "m2", "m3", "m4", "m5", "m6"];
+const MATCH_FARGE = MATCH_ROLLER.map(pageColour);
 
-type MatchSteg = Steg13 & { lvl: number };
+type MatchSteg = NpStep & { lvl: number };
 const MATCH_STEG: MatchSteg[] = [
   { eq: "MATCH: finnes en perfekt matching?", txt: "Hvert venstre hjørne (L) skal paires med ett høyre hjørne (R). Kantene er de tillatte parene.", lvl: 0 },
   { eq: "Hvert hjørne får en egen rad", txt: "Hvert hjørne blir en kjede av små noder. Radene gjør at hamiltonsykelen må innom alle hjørnene.", lvl: 1 },
@@ -205,7 +206,7 @@ function N13MatchFig({ st }: { st: MatchSteg }) {
 }
 
 export function N13MatchSim() {
-  return <Sim13 title="Matching til hamiltonsykel" steps={MATCH_STEG} render={st => <N13MatchFig st={st} />} />;
+  return <NpPlayer title="Matching til hamiltonsykel" steps={MATCH_STEG} render={st => <N13MatchFig st={st} />} />;
 }
 
 // ====================================================================
@@ -214,14 +215,14 @@ export function N13MatchSim() {
 // Eksempel: den korteste stien har vekt 7. Vi starter med p, som har vekt 20.
 // Ja: hi = k. Nei: lo = k + 1. k = ⌊(lo + hi)/2⌋ (lysark 176).
 // Variablene i panelet: lo, hi, k og p. k vises først når den er regnet ut.
-const tv = (lo: number, hi: number, k: number | null, p: number | null): Var13[] => [
+const tv = (lo: number, hi: number, k: number | null, p: number | null): Variable[] => [
   { n: "lo", role: "lo", v: lo },
   { n: "hi", role: "hi", v: hi },
   { n: "k", role: "k", v: k === null ? "–" : k },
   { n: "p", role: "p", v: p === null ? "–" : "vekt " + p, wide: true }
 ];
 
-type TerskSteg = Steg13 & { lo: number; hi: number; k: number | null; p: number; svar: string | null; ferdig?: boolean };
+type TerskSteg = NpStep & { lo: number; hi: number; k: number | null; p: number; svar: string | null; ferdig?: boolean };
 const TERSK_STEG: TerskSteg[] = [
   { line: "2", eq: "lo, hi = 0, w(p) = 0, 20", txt: "Den korteste stien har vekt mellom [[lo:0]] og [[hi:20]]. Vi har en sti [[p:p]] med vekt 20.", vars: tv(0, 20, null, 20), lo: 0, hi: 20, k: null, p: 20, svar: null },
   { line: ["3", "4"], q: "lo < hi?", cond: "Ja", eq: "0 < 20: Ja. [[k:k]] = ⌊(0 + 20)/2⌋ = {{k:10}}", txt: "Vi spør: finnes det en sti med vekt ≤ [[k:10]]?", vars: tv(0, 20, 10, 20), lo: 0, hi: 20, k: 10, p: 20, svar: null },
@@ -240,10 +241,66 @@ const TERSK_STEG: TerskSteg[] = [
 
 export function N13TersklingSim() {
   return (
-    <Sim13
+    <NpPlayer
       title="Optimering vha. terskling: binærsøk"
       steps={TERSK_STEG}
       render={st => <TallLinje13 lo={st.lo} hi={st.hi} k={st.k} p={st.p} svar={st.svar} ferdig={!!st.ferdig} aria={"Binærsøk på verdiområdet 0 til 20. lo er " + st.lo + ", hi er " + st.hi + "."} />}
     />
+  );
+}
+
+// ---------- Tallinje for binærsøk ----------
+// Verdiene 0 til 20 ligger på en tallinje. lo, hi og k har hver sin rolle og sitt tegn, og ja/nei vises ved k.
+function TallLinje13({ lo, hi, k, p, svar, ferdig = false, aria = "" }: { lo: number; hi: number; k: number | null; p: number | null; svar: string | null; ferdig?: boolean; aria?: string }) {
+  const X = (v: number) => 40 + v * 14;
+  const yAks = 104;
+  return (
+    <svg viewBox="0 0 360 200" width="100%" style={{ display: "block", maxWidth: 520, margin: "0 auto" }} role="img" aria-label={aria}>
+      {/* Tittel med verdiene i sine farger */}
+      <text x="180" y="22" textAnchor="middle" style={{ fontSize: 15, fontWeight: 600 }}>
+        <tspan style={{ fill: pageColour("lo") }}>{"lo = " + lo}</tspan>
+        <tspan style={{ fill: "var(--fg)" }}>{"   "}</tspan>
+        <tspan style={{ fill: pageColour("hi") }}>{"hi = " + hi}</tspan>
+        {k !== null && <tspan style={{ fill: "var(--fg)" }}>{"   "}</tspan>}
+        {k !== null && <tspan style={{ fill: pageColour("k") }}>{"k = " + k}</tspan>}
+      </text>
+      {/* Verdiområdet mellom lo og hi */}
+      <rect x={X(lo)} y={yAks - 8} width={X(hi) - X(lo)} height="16" rx="6" style={{ fill: "var(--muted)", opacity: 0.25 }} />
+      <line x1={X(0)} y1={yAks} x2={X(20)} y2={yAks} style={{ stroke: "var(--muted)", strokeWidth: 1.5 }} />
+      {[0, 5, 10, 15, 20].map(v => (
+        <text key={v} x={X(v)} y={yAks + 18} textAnchor="middle" style={{ fill: "var(--muted)", fontSize: 11 }}>{v}</text>
+      ))}
+      {/* k: stiplet linje og ja/nei-merke */}
+      {k !== null && <line x1={X(k)} y1={62} x2={X(k)} y2={yAks} style={{ stroke: pageColour("k"), strokeWidth: 2, strokeDasharray: "5 4" }} />}
+      {k !== null && <text x={X(k)} y={56} textAnchor="middle" style={{ fill: pageColour("k"), fontSize: 14, fontWeight: 600 }}>{"k"}</text>}
+      {svar && k !== null && (
+        <g>
+          <rect x={X(k) + 8} y={38} width={44} height={20} rx={8} style={{ fill: svar === "Ja" ? ROLE_COLOURS.ok.c : ROLE_COLOURS.bad.c }} />
+          <text x={X(k) + 30} y={52} textAnchor="middle" style={{ fill: "#fff", fontSize: 13, fontWeight: 600 }}>{svar}</text>
+        </g>
+      )}
+      {/* lo og hi: markører under aksen. Er de like, står bare én etikett. */}
+      {lo === hi ? (
+        <g>
+          <circle cx={X(lo)} cy={yAks} r={7} style={{ fill: pageColour("hi") }} />
+          <text x={X(lo)} y={yAks - 14} textAnchor="middle" style={{ fill: pageColour("lo"), fontSize: 13, fontWeight: 600 }}>{"lo = hi"}</text>
+        </g>
+      ) : (
+        <g>
+          <circle cx={X(lo)} cy={yAks} r={6} style={{ fill: pageColour("lo") }} />
+          <circle cx={X(hi)} cy={yAks} r={6} style={{ fill: pageColour("hi") }} />
+          <text x={X(lo)} y={yAks - 14} textAnchor="middle" style={{ fill: pageColour("lo"), fontSize: 13, fontWeight: 600 }}>lo</text>
+          <text x={X(hi)} y={yAks - 14} textAnchor="middle" style={{ fill: pageColour("hi"), fontSize: 13, fontWeight: 600 }}>hi</text>
+        </g>
+      )}
+      {/* p: vekten til stien vi har funnet, orange, under aksen */}
+      {p !== null && (
+        <g>
+          <circle cx={X(p)} cy={150} r={5} style={{ fill: pageColour("p") }} />
+          <text x={X(p)} y={170} textAnchor="middle" style={{ fill: pageColour("p"), fontSize: 13, fontWeight: 600 }}>{"p = " + p}</text>
+        </g>
+      )}
+      {ferdig && <text x="180" y="190" textAnchor="middle" style={{ fill: pageColour("ok"), fontSize: 14, fontWeight: 600 }}>{"Korteste vekt er " + lo}</text>}
+    </svg>
   );
 }
