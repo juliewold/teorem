@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Ordbokfigur } from "../shared/ordboker";
 import { FILER, PROGRAM } from "./eksempler";
+import { POENG_PER_NAVN } from "./oppgaver";
 
 const fil = (navn: keyof typeof FILER) => Object.values(FILER[navn] ?? {})[0];
 
@@ -43,6 +45,8 @@ export function TemaJsonfil() {
       <p>Data fra nettsider kommer ofte i det samme formatet. Hvordan du henter dem med <code>requests</code>, lærer du i forelesning 10.</p>
       <VanligFeil><code>json.load("lager.json")</code> virker ikke. <code>load</code> trenger en åpnet fil, ikke filnavnet. Og <code>dump</code> tar dataene først, så filen.</VanligFeil>
       <Husk>Les filen, endre dataene, skriv filen.</Husk>
+
+      <KodeOppgave oppgave={POENG_PER_NAVN} />
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov10} filer={FILER.prov10} />

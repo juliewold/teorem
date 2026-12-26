@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { TELL_BOKSTAVER } from "./oppgaver";
 
 // Tema 9.3: get, in og telling.
 export function TemaMangler() {
@@ -26,6 +28,13 @@ export function TemaMangler() {
       />
       <VanligFeil><code>d.get(k, 0) + 1</code> alene endrer ingenting. Du må lagre svaret: <code>d[k] = d.get(k, 0) + 1</code>.</VanligFeil>
       <Husk>Telle: <code>d[k] = d.get(k, 0) + 1</code>. Skriv den til den sitter.</Husk>
+
+      <h3>Start alle nøklene med samme verdi</h3>
+      <p>Vil du ha en nøkkel for hvert element før du teller, kan du bruke <code>dict.fromkeys(nøkler, startverdi)</code>:</p>
+      <KodeMedUtskrift kode={PROGRAM.fromkeys} />
+      <VanligFeil>Startverdien er det samme objektet for alle nøklene. Med tall og tekst går det bra, for de kan ikke endres. Med en liste får alle nøklene den samme listen, og <code>append</code> legger til i alle sammen.</VanligFeil>
+
+      <KodeOppgave oppgave={TELL_BOKSTAVER} />
 
       <ProvSelv svar={<>
         <Runder kode={PROGRAM.prov3} linje={2} variabler={["ordet", "d"]} />
