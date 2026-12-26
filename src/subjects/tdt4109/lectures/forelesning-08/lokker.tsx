@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Rutenett } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { KOLONNESUMMER } from "./oppgaver";
 
 const M = "np.array([[3, 8, 1], [7, 2, 9]])";
 
@@ -28,6 +30,9 @@ export function TemaLokker() {
         rader={[["rad", <code>for r in range(len(m))</code>, <code>for k in range(len(m[0]))</code>], ["kolonne", <code>for k in range(len(m[0]))</code>, <code>for r in range(len(m))</code>]]}
       />
 
+      <h3>Skriv selv</h3>
+      <p>Her er kolonnene den ytre løkken. Summen skal nullstilles for hver kolonne.</p>
+      <KodeOppgave oppgave={KOLONNESUMMER} />
       <h3>Bygg et nytt rutenett</h3>
       <p>Lag en tom rad i den ytre løkken, fyll den i den indre, og legg den ferdige raden til. Her er en gangetabell:</p>
       <KodeMedUtskrift kode={PROGRAM.gange} />

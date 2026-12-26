@@ -1,9 +1,11 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Rutenett } from "../shared/arrays";
 import { Husk, ProvSelv } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, FILER, PROGRAM, TESTER } from "./eksempler";
+import { BESTE_DAG } from "./oppgaver";
 
 // Tema 8.14: oppgaver med NumPy.
 export function TemaEksamen() {
@@ -79,13 +81,7 @@ export function TemaEksamen() {
 
       <h3>Oppgave 7: Den beste dagen</h3>
       <p><code>salg</code> har én rad per butikk og én kolonne per dag. Skriv <code>beste_dag(salg)</code>, som gir nummeret på dagen med høyest samlet salg. Er to dager like, velges den første. Tallene kan være negative.</p>
-      <ProvSelv svar={<>
-        <Kode kode={PROGRAM.beste} />
-        <Testtabell kode={PROGRAM.beste} tester={TESTER.beste} />
-        <p><code>k == 0</code> gjør at den første dagen alltid blir det første svaret. Uten den ville startverdien 0 vært høyere enn alle negative summer. <code>&gt;</code> og ikke <code>&gt;=</code> gjør at den første dagen vinner når to er like.</p>
-      </>}>
-        <p>Du trenger ett svar per dag. Hvilken løkke skal stå ytterst?</p>
-      </ProvSelv>
+      <KodeOppgave oppgave={BESTE_DAG} />
       <Husk>Tre spørsmål til hver oppgave: Liste eller array? Rad eller kolonne? Gir metoden et svar, eller endrer den dataene?</Husk>
     </div>
   );
