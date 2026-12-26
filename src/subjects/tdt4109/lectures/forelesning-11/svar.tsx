@@ -26,7 +26,7 @@ export function TemaSvar() {
       <Kodesporing kode={PROGRAM.fakSpor} />
 
       <h3>Samme tabell for hånd</h3>
-      <p>På eksamen skal du ofte finne ut hva en rekursiv funksjon gir. Skriv ett kall på hver linje, slik:</p>
+      <p>Oppgaver ber ofte om å finne ut hva en rekursiv funksjon gir. Skriv ett kall på hver linje, slik:</p>
       <KodeMedUtskrift kode={PROGRAM.potens} />
       <Rekursjon kode={PROGRAM.potens} />
       <p>2<sup>3</sup> er 2 · 2<sup>2</sup>. Grunntilfellet er 2<sup>0</sup> = 1. Bare <code>n</code> endrer seg fra kall til kall, og <code>a</code> sendes videre som den er.</p>

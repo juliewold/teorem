@@ -21,7 +21,7 @@ export const LECTURE_F11 = defineLecture({
     { id: 11, label: "11.11", title: "Funksjon som parameter" },
     { id: 12, label: "11.12", title: "Undersøk en funksjon punkt for punkt" },
     { id: 13, label: "11.13", title: "lambda og key" },
-    { id: 14, label: "11.14", title: "Oppgaver på eksamensnivå" },
+    { id: 14, label: "11.14", title: "Oppgaver med algoritmer og rekursjon" },
     { id: 15, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),

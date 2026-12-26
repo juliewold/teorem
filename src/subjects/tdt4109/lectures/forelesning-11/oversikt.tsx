@@ -34,7 +34,7 @@ export function OversiktF11() {
           <p><KunnskapsTag type="utenfor" /> Å regne ut kjøretid, og å gjøre kode raskere.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Rekursjon har vært med på flere av eksamenene siden 2023, oftest som kode du skal lese eller fullføre, og i august 2025 som en funksjon du måtte skrive. Funksjon som parameter var med høsten 2025 og august 2026. Tema 11.14 har åtte oppgaver av begge typer.</p>
+          <p>Oppgavene i tema 11.14 øver på rekursjon, søk, sortering, funksjoner som parameter og lambda. Rekursjon kan være kode du skal lese eller fullføre, eller en funksjon du skal skrive selv.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>

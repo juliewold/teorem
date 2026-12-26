@@ -7,7 +7,7 @@ import { PROGRAM } from "./eksempler";
 export function TemaUndersok() {
   return (
     <div className="itgk-tema">
-      <p>På eksamen brukes funksjoner som parameter ofte til matematikk: Du får en funksjon <code>f</code> og en liste med x-verdier, og skal svare på noe om <code>f</code>. Du trenger ikke vite formelen. Du kan bare regne ut <code>f(x)</code> i punktene.</p>
+      <p>Funksjoner som parameter brukes ofte til matematikk: Du får en funksjon <code>f</code> og en liste med x-verdier, og skal svare på noe om <code>f</code>. Du trenger ikke vite formelen. Du kan bare regne ut <code>f(x)</code> i punktene.</p>
       <KodeMedUtskrift kode={PROGRAM.tabell} />
       <p>Verdiene går ned til −4 og så opp igjen. Hvordan kan en funksjon finne ut det?</p>
 
