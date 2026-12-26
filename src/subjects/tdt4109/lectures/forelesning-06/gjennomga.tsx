@@ -1,7 +1,7 @@
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { Husk, KunnskapsTag, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
-import { PROGRAM } from "./eksempler";
+import { GENERATOR, PROGRAM } from "./eksempler";
 
 // Tema 6.4: løkker over lister, med verdi eller plass.
 export function TemaGjennomga() {
@@ -73,6 +73,11 @@ export function TemaGjennomga() {
       />
       <p>Les den bakfra. Først hvor verdiene kommer fra (<code>for a in alder</code>), så om de skal med (<code>if</code>), og til slutt hva som legges i listen (uttrykket først). Det er den samme løkken som før, bare skrevet kort.</p>
       <VanligFeil>Uttrykket skrives først, ikke etter <code>for</code>. <code>[for a in alder]</code> er ikke gyldig Python.</VanligFeil>
+
+      <h3>Uten klammer: sum over en generator</h3>
+      <p>Skriver du uttrykket direkte inne i parentesen til <code>sum</code>, uten klammer rundt, får du en <b>generator</b>. Den gir de samme verdiene som listen, men lager ingen liste. <KunnskapsTag type="grunn" /></p>
+      <Kode kode={GENERATOR} />
+      <p>Det gir <code>32</code> og <code>1</code>. Den første linjen legger sammen det dobbelte av de positive tallene. Den andre teller nullene: hver treff gir <code>1</code>, og <code>sum</code> legger dem sammen. Det er et vanlig mønster i eksamenskode der du skal telle rader som oppfyller et krav.</p>
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.lengder} />
         <p>Bare <code>python</code> (6 bokstaver) og <code>kode</code> (4 bokstaver) har minst fire bokstaver, så svaret er <code>[6, 4]</code>.</p>

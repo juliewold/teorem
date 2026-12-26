@@ -1,3 +1,4 @@
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, KunnskapsTag, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { KLASSE, PROGRAM } from "./eksempler";
@@ -22,11 +23,12 @@ export function TemaObjekter() {
       />
       <p>Derfor finnes <code>sort</code> for lister og ikke for tekster. Metoden hører til klassen.</p>
 
-      <h3>Slik ser en egen klasse ut</h3>
-      <p>Du kan lage klasser selv. Det skal du ikke gjøre i dette emnet, men det er nyttig å kjenne igjen når du leser kode fra andre:</p>
-      <Kode kode={KLASSE} />
-      <p><code>tur = Tur("Varden", 12)</code> lager et objekt. Da kjøres <code>__init__</code>, som tar vare på navnet og lengden. <code>self</code> er objektet selv. Etterpå er <code>tur.navn</code> lik <code>"Varden"</code>, og <code>tur.er_lang()</code> gir <code>True</code>, fordi 12 er større enn 10.</p>
-      <p>Den samme turen kunne vært en ordbok: <code>{'{"navn": "Varden", "km": 12}'}</code>. Forskjellen er at klassen også har med seg funksjonene. I store programmer holder det data og regler samlet. I oppgavene i dette emnet er ordbøker enklere.</p>
+      <LectureFold title="Å skrive egne klasser" tag="Ikke pensum" ownTag>
+        <p>Du kan lage klasser selv. Det er ikke pensum i dette emnet, og du skal ikke skrive klasser på eksamen. Eksemplet er her for at du skal kjenne igjen koden når du leser den fra andre:</p>
+        <Kode kode={KLASSE} />
+        <p><code>tur = Tur("Varden", 12)</code> lager et objekt. Da kjøres <code>__init__</code>, som tar vare på navnet og lengden. <code>self</code> er objektet selv. Etterpå er <code>tur.navn</code> lik <code>"Varden"</code>, og <code>tur.er_lang()</code> gir <code>True</code>, fordi 12 er større enn 10.</p>
+        <p>Den samme turen kunne vært en ordbok: <code>{'{"navn": "Varden", "km": 12}'}</code>. Forskjellen er at klassen også har med seg funksjonene. Oppgavene i dette emnet løses med ordbøker.</p>
+      </LectureFold>
       <Husk>Klassen er oppskriften. Objektet er tingen. Metoden kalles med punktum.</Husk>
 
       <ProvSelv svar={<>

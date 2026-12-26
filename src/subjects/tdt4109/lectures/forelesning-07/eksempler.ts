@@ -260,6 +260,9 @@ tall = []
 for bit in linje.split(","):
     tall.append(int(bit))
 print(tall, sum(tall))`,
+  mapProv: `tid = "08:30"
+timer, minutter = map(int, tid.split(":"))
+print(timer * 60 + minutter)`,
   mapTall: `skjerm = "60x120"
 bredde, hoyde = map(int, skjerm.split("x"))
 print(bredde * hoyde)`,

@@ -43,6 +43,14 @@ export function TemaSplitt() {
       <p>Kommer det et fast antall tall, kan de gå rett i hver sin variabel. <code>map(int, liste)</code> bruker <code>int</code> på hvert element, og så pakkes svarene ut:</p>
       <KodeMedUtskrift kode={PROGRAM.mapTall} />
       <p>Skriv <code>int</code> uten parenteser. Du skal gi fra deg selve funksjonen, og <code>map</code> kaller den. Vil du ha en liste, skriver du <code>list(map(int, deler))</code>. Løkken over gjør det samme, så bruk den du husker.</p>
+      <p>Tider og datoer har samme form: to eller tre tall med et skilletegn mellom. Pakk dem ut med <code>map</code> på samme måte:</p>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.mapProv} />
+        <p><code>tid.split(":")</code> gir <code>['08', '30']</code>, og <code>map(int, ...)</code> gjør dem om til tallene 8 og 30. Da er det <code>8 · 60 + 30</code>, altså 510 minutter.</p>
+      </>}>
+        <p>Hva skrives ut?</p>
+        <Kode kode={PROGRAM.mapProv} />
+      </ProvSelv>
 
       <h3>Først linjer, så deler</h3>
       <p>Har du flere linjer, deler du to ganger. Først på linjeskift, og så hver linje på skilletegnet. Slik leses de fleste datafiler, og du møter det igjen i forelesning 10.</p>

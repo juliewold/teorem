@@ -16,6 +16,7 @@ export const LAERINGSMAL_F7: Laeringsmal[] = [
   { kode: "7.6", tekst: "Regne med tegn ved hjelp av ord og chr.", temaer: [6], kilder: ["C-2", "Øving 5"], kunnskap: "slaa" },
   { kode: "7.7", tekst: "Finne alle treff og sammenligne to tekster uten ferdige metoder.", temaer: [7], kilder: ["G-3", "Øving 5", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "7.8", tekst: "Dele en tekst med split, og forutsi når listen får tomme tekster.", temaer: [8], kilder: ["D-5", "Tidligere eksamener"], kunnskap: "maa" },
+  { kode: "7.8", tekst: "Gjøre et fast antall tall i en tekst om til tall med map(int, ...), og pakke dem ut i variabler.", temaer: [8], kilder: ["Tidligere eksamener", "ØF uke 47"], kunnskap: "maa" },
   { kode: "7.9", tekst: "Sette sammen en liste til én tekst med join.", temaer: [9], kilder: ["D-5", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "7.10", tekst: "Hente tall ut av en tekst, også når deler mangler.", temaer: [10], kilder: ["G-2", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "7.11", tekst: "Lese, rette og skrive funksjoner som behandler tekst.", temaer: [11], kilder: ["Tidligere eksamener", "Øving 5"], kunnskap: "maa" },
