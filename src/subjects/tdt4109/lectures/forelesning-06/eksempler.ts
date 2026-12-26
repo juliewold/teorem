@@ -551,3 +551,8 @@ export const EKSAMEN = {
     { vis: "s[3:100]" },
   ],
 };
+
+/** Generatoruttrykk i sum() vises som kode og kjøres ikke: tolken i kurset kjenner ikke denne skrivemåten ennå. */
+export const GENERATOR = `tall = [4, -2, 7, 0, 5]
+print(sum(t * 2 for t in tall if t > 0))
+print(sum(1 for t in tall if t == 0))`;
