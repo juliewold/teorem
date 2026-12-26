@@ -21,6 +21,10 @@ export function TemaLeseInn() {
       <p><code>input</code> husker ikke svaret av seg selv. Uten en variabel som tar imot det, er svaret borte:</p>
       <KodeMedUtskrift kode={PROGRAM.inputGlemt} svar={SVAR.inputGlemt} />
       <p>Brukeren skrev «rev», men ingen variabel tok imot det. Å spørre på nytt hjelper ikke, for da må brukeren skrive det en gang til.</p>
+      <p>Du kan sende <code>input</code> rett inn i en <code>print</code>, men da er svaret borte etter den linjen. Her må brukeren svare to ganger:</p>
+      <KodeMedUtskrift kode={PROGRAM.inputInlinje} svar={SVAR.inputInlinje} />
+      <p>Lagres svaret i <code>navn</code>, kan du bruke det så mange ganger du vil:</p>
+      <KodeMedUtskrift kode={PROGRAM.inputNavn} svar={SVAR.inputNavn} />
 
       <h3>Svaret er alltid tekst</h3>
       <p>Programmet skal doble et tall. Brukeren skriver 7:</p>

@@ -29,6 +29,11 @@ print("Slutt")`,
 print("Hei,", navn)`,
   inputGlemt: `input("Favorittdyr? ")
 print("Ferdig")`,
+  inputInlinje: `print("Hyggelig å møte deg,", input("Hva heter du? "))
+print("Ha en fin dag,", input("Hva heter du? "))`,
+  inputNavn: `navn = input("Hva heter du? ")
+print("Hyggelig å møte deg,", navn)
+print("Ha en fin dag,", navn)`,
   inputTekst: `tall = input("Skriv et tall: ")
 print(tall * 2)`,
   inputPluss: `tall = input("Skriv et tall: ")
@@ -335,6 +340,8 @@ print(f"Hver betaler {belop:.2f} kr")`,
 export const SVAR: Partial<Record<keyof typeof PROGRAM, string[]>> = {
   forsteInput: ["Mia"],
   inputGlemt: ["rev"],
+  inputInlinje: ["Mia", "Mia"],
+  inputNavn: ["Mia"],
   inputTekst: ["7"],
   inputPluss: ["7"],
   inputInt: ["7"],
