@@ -345,6 +345,13 @@
 .fl-root .itgk-utskrift { padding: 6px 14px 8px 2.6rem; }
 .fl-root .itgk-utskrift-tittel { margin-bottom: 0; }
 .fl-root .itgk-linje.is-endret { background: var(--itgk-kode-endret); box-shadow: inset 3px 0 0 var(--itgk-kode-tall); }
+/* Sporing: koden og sporingstabellen står ved siden av hverandre når containeren er bred nok. Under det stables de. */
+.fl-root .itgk-sporing { container-type: inline-size; }
+@container (min-width: 46rem) {
+  .fl-root .itgk-sporing-rad.har-kode { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 28px; align-items: start; }
+  .fl-root .itgk-sporing-rad.har-kode > .itgk-kode { margin-top: 16px; }
+  .fl-root .itgk-sporing-rad.har-kode > .itgk-tabell { margin-top: 16px; }
+}
 @media (max-width: 600px) { .fl-root .itgk-kode.is-side { grid-template-columns: minmax(0, 1fr); } }
 
 /* Stegvis: knappene står på samme plass i alle steg, og tellingen har fast bredde. */

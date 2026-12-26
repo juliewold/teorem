@@ -124,7 +124,7 @@ export function TemaKonvertering() {
         typer={["int", "float", "str", "bool", "feil"]}
         rader={[
           { kode: "int(9.99)", riktig: "int", forklaring: <>Desimalene kuttes, og du får et heltall: 9.</> },
-          { kode: 'float("9")', riktig: "float", forklaring: <>Teksten <code>"9"</code> er et heltall, men <code>float()</code> gir alltid float.</> },
+          { kode: 'float("9")', riktig: "float", forklaring: <>Teksten <code>"9"</code> er tekst. <code>float()</code> gjør den om til flyttallet <code>9.0</code>.</> },
           { kode: 'bool("")', riktig: "bool", forklaring: <>Svaret er <code>False</code>, altså en sannhetsverdi.</> },
           { kode: 'int("9.5")', riktig: "feil", forklaring: <>Teksten har punktum og er ikke et heltall. Det gir <code>ValueError</code>.</> },
           { kode: "str(False)", riktig: "str", forklaring: <>Svaret er teksten <code>"False"</code>. Den har fem tegn, og er ikke lenger en sannhetsverdi.</> },

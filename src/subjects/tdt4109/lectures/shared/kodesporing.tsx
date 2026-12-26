@@ -53,6 +53,7 @@ export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: 
   const kall = steg.some(s => s.ramme);
   return (
     <div className="itgk-sporing">
+      <div className={utenKode ? "itgk-sporing-rad" : "itgk-sporing-rad har-kode"}>
       {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} filer={filer} />}
       <div className="itgk-tabell">
         <table>
@@ -74,6 +75,7 @@ export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: 
           </tbody>
         </table>
       </div>
+      </div>
     </div>
   );
 }
@@ -86,7 +88,7 @@ export function Kodesporing({ kode, svar, filer }: { kode: string; svar?: string
   const variabler = Math.max(1, ...steg.map(s => s.minne.length));
   return (
     <section className="itgk-kjor" aria-label="Kjør koden linje for linje">
-      <Kode kode={kode} aktiv={na?.linje} ferdig={na?.linje ?? 0} feilLinje={na?.feil ? na.linje : undefined}
+      <Kode kode={kode} side aktiv={na?.linje} ferdig={na?.linje ?? 0} feilLinje={na?.feil ? na.linje : undefined}
         utskrift={<Utskrift linjer={na?.utskrift ?? []} feil={na?.feil} reserver={utskrift.length + (steg.some(s => s.feil) ? 1 : 0)} />} />
       <div className="itgk-knapper">
         <button type="button" disabled={nr === 0} onClick={() => setNr(nr - 1)}>Forrige</button>

@@ -70,12 +70,12 @@ export function TemaTyper() {
         <article className="itgk-sammenlign-kort is-tall">
           <p className="itgk-sammenlign-uttrykk"><code>7 * 3</code></p>
           <p className="itgk-sammenlign-svar"><Svar uttrykk="7 * 3" /></p>
-          <p>Heltall ganger heltall gir et heltall.</p>
+          <p>Begge tallene er heltall, så svaret er et heltall.</p>
         </article>
         <article className="itgk-sammenlign-kort is-tall">
           <p className="itgk-sammenlign-uttrykk"><code>7.0 * 3</code></p>
           <p className="itgk-sammenlign-svar"><Svar uttrykk="7.0 * 3" /></p>
-          <p>Et flyttall gir et flyttall, også når svaret er et heltall.</p>
+          <p>Her er <code>7.0</code> et flyttall, så svaret er float. Det gjelder også når svaret er et heltall.</p>
         </article>
         <article className="itgk-sammenlign-kort is-tekst">
           <p className="itgk-sammenlign-uttrykk"><code>"7" * 3</code></p>
@@ -125,7 +125,7 @@ export function TemaTyper() {
         sporsmal="1. Hvilken type har hver verdi?"
         typer={["int", "float", "str", "bool"]}
         rader={[
-          { kode: "42", riktig: "int", forklaring: <>Ingen punktum og ingen anførselstegn gir et heltall.</> },
+          { kode: "42", riktig: "int", forklaring: <><code>42</code> har verken punktum eller anførselstegn, så det er et heltall.</> },
           { kode: "3.0", riktig: "float", forklaring: <>Punktum gjør det til et flyttall, også når desimalen er 0.</> },
           { kode: '"42"', riktig: "str", forklaring: <>Anførselstegn gjør det til tekst, selv om innholdet bare er sifre.</> },
           { kode: "False", riktig: "bool", forklaring: <>Stor forbokstav og uten anførselstegn gir en sannhetsverdi.</> },

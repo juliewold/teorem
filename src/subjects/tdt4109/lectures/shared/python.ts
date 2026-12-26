@@ -1346,7 +1346,7 @@ function sisteOperasjon({ op, v, h }: Extract<Node, { slag: "bin" }>): string {
   if (typer.includes("bool")) return "True teller som 1, og False teller som 0.";
   if (op === "//") return "Hvor mange hele ganger det går opp.";
   if (op === "%") return "Resten som blir til overs.";
-  return "To heltall gir et heltall.";
+  return "Begge tallene er heltall, så svaret er et heltall.";
 }
 
 function kallGrunn({ navn, args }: Extract<Node, { slag: "kall" }>): string {

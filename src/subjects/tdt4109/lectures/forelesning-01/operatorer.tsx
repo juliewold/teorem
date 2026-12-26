@@ -26,11 +26,11 @@ export function TemaOperatorer() {
   return (
     <div className="itgk-tema">
       <p>Et regnetegn i Python kalles en <b>operator</b>. De tre første virker som du er vant til:</p>
-      <Tabell kolonner={["Uttrykk", "Svar", "Betydning"]} rader={[rad("9 + 4", "Pluss"), rad("9 - 4", "Minus"), rad("9 * 4", "Gange")]} />
+      <Tabell kolonner={["Uttrykk", "Svar", "Betydning"]} rader={[rad("9 + 4", "Addisjon (pluss)"), rad("9 - 4", "Subtraksjon (minus)"), rad("9 * 4", "Multiplikasjon (gange)")]} />
 
       <h3>Deling gir alltid flyttall</h3>
       <Tabell kolonner={["Uttrykk", "Svar", ""]} rader={[rad("9 / 4", "Går ikke opp"), rad("8 / 4", "Går opp, men svaret er likevel float")]} />
-      <p>Python velger float for all deling med <code>/</code>. Da slipper typen å avhenge av om akkurat disse tallene går opp i hverandre.</p>
+      <p>Python velger float for all divisjon med <code>/</code>. Da slipper typen å avhenge av om akkurat disse tallene går opp i hverandre.</p>
 
       <h3>Hele grupper og rest</h3>
       <p>Du har 17 boller og poser med plass til 5. Hvor mange poser blir fulle, og hvor mange boller blir til overs?</p>
@@ -51,7 +51,7 @@ export function TemaOperatorer() {
       ]} />
 
       <h3>Potens</h3>
-      <p>To gangetegn betyr «opphøyd i». <code>2 ** 3</code> er 2 · 2 · 2, som er <Svar uttrykk="2 ** 3" />.</p>
+      <p><b>Potens</b> skrives med to gangetegn, og betyr «opphøyd i». <code>2 ** 3</code> er 2 · 2 · 2, som er <Svar uttrykk="2 ** 3" />. Potens grupperes fra høyre, se tema 1.4.</p>
 
       <h3>Hvilken type får svaret?</h3>
       <p>Still to spørsmål når begge sidene er tall:</p>
@@ -87,9 +87,9 @@ export function TemaOperatorer() {
         sporsmal="1. Hvilken type har svaret?"
         typer={["int", "float"]}
         rader={[
-          { kode: "23 // 4", riktig: "int", forklaring: <>Begge tallene er int, og <code>//</code> gir int når de er det.</> },
+          { kode: "23 // 4", riktig: "int", forklaring: <>Begge tallene er int, så svaret er int.</> },
           { kode: "12 / 3", riktig: "float", forklaring: <>Deling med <code>/</code> gir alltid float, også når svaret går opp.</> },
-          { kode: "23 % 4", riktig: "int", forklaring: <>Resten av to heltall er et heltall.</> },
+          { kode: "23 % 4", riktig: "int", forklaring: <>23 og 4 er heltall, så resten er et heltall.</> },
           { kode: "7.0 // 2", riktig: "float", forklaring: <>7.0 er float, så svaret er float, selv om det er et helt tall.</> },
         ]}
       />

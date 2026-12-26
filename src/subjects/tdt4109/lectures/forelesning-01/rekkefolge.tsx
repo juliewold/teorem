@@ -7,10 +7,10 @@ import { EgetUttrykk, Utregning } from "../shared/utregning";
 // Nivåene som vises i trappen. Den øverste regnes ut først.
 const NIVAA: { nr: number; operator: string; merk: ReactNode }[] = [
   { nr: 1, operator: "( )", merk: "Innerste parentes først" },
-  { nr: 2, operator: "**", merk: "Potens" },
+  { nr: 2, operator: "**", merk: <>Potens, grupperes <b>fra høyre</b></> },
   { nr: 3, operator: "-x", merk: "Minustegn foran en verdi" },
-  { nr: 4, operator: "* / // %", merk: "Fra venstre mot høyre" },
-  { nr: 5, operator: "+ -", merk: "Fra venstre mot høyre" },
+  { nr: 4, operator: "* / // %", merk: <>Multiplikasjon, divisjon og rest. Fra venstre mot høyre</> },
+  { nr: 5, operator: "+ -", merk: <>Addisjon og subtraksjon. Fra venstre mot høyre</> },
   { nr: 6, operator: "== != < > <= >=", merk: <>Sammenligning, se <span className="itgk-merk">tema 1.6</span></> },
 ];
 
@@ -34,13 +34,13 @@ export function TemaRekkefolge() {
     <div className="itgk-tema">
       <p>Et <b>uttrykk</b> er noe Python kan regne ut til én verdi. Med flere operatorer regner Python ut én om gangen. Den understrekede delen regnes ut, og svaret settes inn på neste linje:</p>
       <Utregning uttrykk="2 + 3 * 4" />
-      <p>Gange går før pluss, som i matematikk. Skriv det på samme måte når du regner for hånd: én operasjon på hver linje.</p>
+      <p>Multiplikasjon (gange) går før addisjon (pluss), som i matematikk. Skriv det på samme måte når du regner for hånd: én operasjon på hver linje.</p>
 
       <h3>Parenteser går først</h3>
       <Utregning uttrykk="(2 + 3) * 4" />
 
       <h3>På samme nivå går du fra venstre</h3>
-      <p>Gange og deling er på samme nivå. Da går den som står lengst til venstre, først.</p>
+      <p>Multiplikasjon og divisjon er på samme nivå. Da går den som står lengst til venstre, først. Potens er et unntak. Den grupperes fra høyre, se under.</p>
       <Utregning uttrykk="12 / 2 * 3" />
       <VanligFeil>Mange regner ut <code>2 * 3</code> først, og får <code>12 / 6</code>, som er 2. Gange går ikke foran deling. Riktig er <code>12 / 2</code>, og så <code>6 * 3</code>.</VanligFeil>
 
@@ -52,6 +52,11 @@ export function TemaRekkefolge() {
       <Utregning uttrykk="-3 ** 2" />
       <p>Python regner ut <code>3 ** 2</code> og setter minus foran etterpå. Mener du «minus tre, opphøyd i to», må du skrive <code>(-3) ** 2</code>:</p>
       <Utregning uttrykk="(-3) ** 2" />
+
+      <h3>Potens grupperes fra høyre</h3>
+      <p>Når to potenser står etter hverandre, regnes den til høyre ut først. Det er et unntak fra regelen om å gå fra venstre.</p>
+      <Utregning uttrykk="2 ** 3 ** 2" />
+      <p>Her blir <code>3 ** 2</code> regnet ut først, altså 9, og så <code>2 ** 9</code>, som er 512. Med parenteser, <code>(2 ** 3) ** 2</code>, er svaret 64. Skriv parentesen når du mener den andre rekkefølgen.</p>
 
       <h3>Parenteser i parenteser</h3>
       <p>Innerste parentes regnes ut først. Så fortsetter Python utover:</p>
