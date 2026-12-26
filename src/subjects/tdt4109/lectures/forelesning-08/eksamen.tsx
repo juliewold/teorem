@@ -5,7 +5,7 @@ import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, FILER, PROGRAM, TESTER } from "./eksempler";
 
-// Tema 8.14: oppgaver på eksamensnivå.
+// Tema 8.14: oppgaver med NumPy.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
@@ -14,7 +14,7 @@ export function TemaEksamen() {
       <h3>Oppgave 1: Liste eller array?</h3>
       <Kode kode={"a = [1, 2, 3]\nb = np.array([1, 2, 3])"} />
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.operatorer} med="a = [1, 2, 3]; b = np.array([1, 2, 3])" valg={["[1, 2, 3, 1, 2, 3]", "array([2, 4, 6])", "array([0, 1, 2])", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som oppgaven om operatorer på lister og arrays høsten 2025 og i august 2026, som ga 4,8 %. Uttrykkene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 2: Rader og kolonner</h3>
       <Kode kode={"m = np.array([[4, 7, 2],\n              [5, 1, 8]])"} />
@@ -28,7 +28,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hva skrives ut? Ville <code>b.append([7, 8])</code> ha virket?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som oppgaven om <code>reshape</code>, <code>resize</code> og <code>tolist</code> høsten 2025. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 4: Data fra fil</h3>
       <p>Filen <code>tall.txt</code> inneholder:</p>
@@ -40,7 +40,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hvordan ser <code>data</code> ut når programmet er ferdig?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som oppgaven der en løkke endrer data fra <code>loadtxt</code>, høsten 2025 og i august 2026. Den ga 4,8 %. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 5: Hvilket forslag er riktig?</h3>
       <p><code>har_kolonne(m, verdi)</code> skal gi <code>True</code> når minst én hel <i>kolonne</i> bare inneholder <code>verdi</code>.</p>
@@ -65,7 +65,7 @@ export function TemaEksamen() {
       </>}>
         <p>Se på to ting: Hvilken løkke står ytterst, og hvor settes <code>lik = True</code>?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «2D-søk» høsten 2025 og i august 2026, som ga 4 %. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 6: Speil et bilde</h3>
       <p>Et bilde er en liste med rader. Skriv <code>speil(m)</code>, som gir et <i>nytt</i> rutenett der hver rad er snudd. Originalen skal ikke endres.</p>
