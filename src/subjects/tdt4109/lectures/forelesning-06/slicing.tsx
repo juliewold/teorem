@@ -44,7 +44,7 @@ export function TemaSlicing() {
           [<code>[1, 2, 3][2:1]</code>, <Svar uttrykk="[1, 2, 3][2:1]" utenType />, "Starten er etter stoppen, og steget er +1"],
           [<code>[1, 2, 3][0:3:-1]</code>, <Svar uttrykk="[1, 2, 3][0:3:-1]" utenType />, "Steget går feil vei"],
           [<code>[1, 2, 3][5:]</code>, <Svar uttrykk="[1, 2, 3][5:]" utenType />, "Ingenting etter plass 5"],
-          [<code>[1, 2, 3][::0]</code>, <Svar uttrykk="[1, 2, 3][::0]" utenType />, "Et steg på 0 kommer aldri videre"],
+          [<code>[1, 2, 3][::0]</code>, <Svar uttrykk="[1, 2, 3][::0]" utenType />, "Steget kan ikke være 0. Python gir ValueError"],
         ]}
       />
 
