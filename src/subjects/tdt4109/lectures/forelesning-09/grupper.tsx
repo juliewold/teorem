@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { Ordbokfigur } from "../shared/ordboker";
 import { DICT_KOMP, PROGRAM } from "./eksempler";
+import { ORD_ETTER_LENGDE } from "./oppgaver";
 
 // Tema 9.6: bygg ordbøker fra andre data.
 export function TemaGrupper() {
@@ -39,6 +41,8 @@ export function TemaGrupper() {
       <p>Det samme som list comprehension, bare med nøkkel og verdi, og krøllparenteser rundt. Du trenger ikke å skrive den selv, men du må kunne lese den, for den dukker opp i eksamenskode:</p>
       <Kode kode={DICT_KOMP} />
       <p>Den gir <code>{"{'brød': 60, 'melk': 40, 'ost': 150}"}</code>. Les den slik: for hvert par <code>vare, pris</code> i <code>priser.items()</code>, lag paret <code>vare: pris * 2</code>. Hvert par blir ett element i den nye ordboken. Den gamle ordboken endres ikke.</p>
+
+      <KodeOppgave oppgave={ORD_ETTER_LENGDE} />
 
       <ProvSelv svar={<>
         <Runder kode={PROGRAM.prov6} linje={3} variabler={["o", "d"]} />

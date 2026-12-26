@@ -86,6 +86,14 @@ for ordet in "ja nei ja kanskje ja".split():
     d[ordet] = d.get(ordet, 0) + 1
 print(d["ja"], d.get("vet ikke", 0), len(d))`,
 
+  fromkeys: `ant = dict.fromkeys(["eple", "kiwi"], 0)
+ant["eple"] += 2
+print(ant)
+
+lister = dict.fromkeys(["eple", "kiwi"], [])
+lister["eple"].append("Ada")
+print(lister)`,
+
   // 9.4
   forNokkel: `rom = {"Ada": 214, "Bo": 108}
 for navn in rom:

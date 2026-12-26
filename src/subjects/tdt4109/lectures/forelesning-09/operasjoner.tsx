@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { Mengdefigur } from "../shared/ordboker";
 import { PROGRAM } from "./eksempler";
+import { FELLES_VENNER } from "./oppgaver";
 
 // Tema 9.8: union, snitt og differanse.
 export function TemaOperasjoner() {
@@ -39,6 +41,8 @@ export function TemaOperasjoner() {
       <p>For union er det omvendt. Der er <code>set()</code> riktig start, som 0 er det for en sum.</p>
       <VanligFeil><code>a + b</code> gir TypeError for mengder. Bruk <code>|</code>.</VanligFeil>
       <Husk><code>|</code> er «eller», <code>&amp;</code> er «og», <code>-</code> er «men ikke».</Husk>
+
+      <KodeOppgave oppgave={FELLES_VENNER} />
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov8} />

@@ -13,7 +13,7 @@ export function OppsummeringF9() {
         <li><code>d.get(k, 0)</code> gir 0 når nøkkelen mangler.</li>
         <li>Telle: <code>d[k] = d.get(k, 0) + 1</code>. Gruppere: lag en tom liste første gang, og bruk <code>append</code>.</li>
         <li><code>for k in d</code> gir nøklene. <code>for k, v in d.items()</code> gir begge deler.</li>
-        <li>Nøkler og verdier i en mengde kan ikke være lister. En tuppel går fint.</li>
+        <li>Elementene i en mengde og nøklene i en ordbok kan ikke være lister. En tuppel går fint.</li>
         <li>En mengde har ingen like verdier og ingen plassnumre.</li>
         <li>JSON er tekst. <code>loads</code> og <code>dumps</code> gjelder tekst, <code>load</code> og <code>dump</code> gjelder filer.</li>
         <li>I JSON er nøkler alltid tekst, og tupler blir til lister.</li>
