@@ -72,7 +72,7 @@ export function TemaLogikk() {
       <h3>Er verdien None?</h3>
       <p>En funksjon kan returnere <code>None</code> når den ikke finner svaret. Sjekk det med <code>is None</code> før du bruker verdien:</p>
       <KodeMedUtskrift kode={PROGRAM.sjekkNone} />
-      <p><code>is</code> spør om verdien er akkurat <code>None</code>. Ved <code>None</code> er <code>is</code> den vanlige skrivemåten.</p>
+      <p><code>is</code> sjekker at verdien er akkurat <code>None</code>. Bruk <code>is</code> her, ikke <code>==</code>.</p>
       <VanligFeil>Bruker du verdien før sjekken, som <code>pris * 2</code>, får du en feil når den er <code>None</code>. Sjekken må stå først.</VanligFeil>
 
       <ProvSelv svar={<>

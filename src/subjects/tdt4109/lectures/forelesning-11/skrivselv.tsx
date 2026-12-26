@@ -50,7 +50,7 @@ export function TemaSkrivSelv() {
       <KodeMedUtskrift kode={PROGRAM.tellBokstaver} />
       <p>Grunntilfellet er en tom tekst: der er det ikke mer å telle, og svaret er den ordboken som er fylt opp. Hvert kall tar første bokstav, legger den inn i <code>teller</code>, og gir resten videre.</p>
       <p><b>Det er én ordbok</b> som alle kallene bruker. Hvert kall endrer den, og det er derfor du ikke trenger å lage en ny i hver runde.</p>
-      <VanligFeil>Å skrive <code>teller = {}</code> inne i funksjonen. Da starter hvert kall med en tom ordbok, og tellingen forsvinner.</VanligFeil>
+      <VanligFeil>Å skrive <code>teller = {"{}"}</code> inne i funksjonen. Da starter hvert kall med en tom ordbok, og tellingen forsvinner.</VanligFeil>
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.tellProv} />
