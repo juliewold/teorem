@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Utdrag } from "../shared/samlinger";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { ER_PALINDROM } from "./oppgaver";
 
 // Tema 6.5: utdrag med start, stopp og steg.
 export function TemaSlicing() {
@@ -59,6 +61,9 @@ export function TemaSlicing() {
         <p>Hva skrives ut? Skriv plassnumrene over bokstavene først.</p>
         <Kode kode={PROGRAM.prov5} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Et utdrag med steg −1 snur teksten. Bruk det til å sjekke om en tekst er lik begge veier.</p>
+      <KodeOppgave oppgave={ER_PALINDROM} />
     </div>
   );
 }

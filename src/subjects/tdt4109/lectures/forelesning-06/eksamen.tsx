@@ -1,9 +1,11 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Kodesporing, Sporing } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER, TILFELDIG } from "./eksempler";
+import { SNITTLISTE } from "./oppgaver";
 
 // Tema 6.12: oppgaver med lister.
 export function TemaEksamen() {
@@ -37,10 +39,10 @@ export function TemaEksamen() {
       <ProvSelv svar={<>
         <Sporing kode={PROGRAM.funksjon} />
         <p><code>a.append(4)</code> endrer listen <code>x</code>. <code>b = b + [5]</code> lager en ny liste og flytter bare det lokale navnet, så <code>y</code> er urørt.</p>
+        <p>Med <code>b += [5]</code> ville også <code>y</code> blitt <code>[2, 5]</code>.</p>
       </>}>
         <p>Hva skrives ut? Hva ville skjedd med <code>b += [5]</code>?</p>
       </ProvSelv>
-      <p>Med <code>b += [5]</code> ville også <code>y</code> blitt <code>[2, 5]</code>.</p>
 
       <h3>Oppgave 5: Hvilket forslag er riktig?</h3>
       <p><code>topp(tall, n)</code> skal returnere de <code>n</code> største tallene, med det største først. Listen som sendes inn, skal ikke endres.</p>
@@ -86,13 +88,9 @@ export function TemaEksamen() {
 
       <h3>Oppgave 7: Gjennomsnitt per person</h3>
       <p>Hver rad i <code>data</code> er et navn fulgt av minst ett tall, for eksempel <code>["Ali", 4, 6]</code>. Skriv <code>snittliste(data)</code>, som returnerer en liste med tupler på formen <code>(navn, gjennomsnitt)</code>.</p>
-      <ProvSelv svar={<>
-        <Kode kode={PROGRAM.snittliste} />
-        <Testtabell kode={PROGRAM.snittliste} tester={TESTER.snittliste} />
-        <p>Tre ting gir ofte trekk: å ta med navnet i summen, å glemme de doble parentesene i <code>append</code>, og å rykke <code>return</code> for langt inn.</p>
-      </>}>
-        <p>Hva skal funksjonen returnere for en tom liste?</p>
-      </ProvSelv>
+      <p>Vanlige feil: å ta med navnet i summen, å glemme de doble parentesene i <code>append</code>, og å rykke <code>return</code> for langt inn.</p>
+      <h3>Skriv selv</h3>
+      <KodeOppgave oppgave={SNITTLISTE} />
       <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 8: Jevn ut en måling</h3>

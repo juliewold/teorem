@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { RAD_SUMMER } from "./oppgaver";
 
 // Tema 6.10: lister som inneholder lister.
 export function TemaListerILister() {
@@ -52,6 +54,9 @@ export function TemaListerILister() {
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov10} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Her er hvert element en rad, og radene er lister. Gå gjennom radene, og regn ut summen av hver.</p>
+      <KodeOppgave oppgave={RAD_SUMMER} />
     </div>
   );
 }

@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { FJERN_ALLE } from "./oppgaver";
 
 // Tema 6.8: fjerne elementer uten å hoppe over noen.
 export function TemaFjern() {
@@ -50,6 +52,9 @@ export function TemaFjern() {
         <p>Funksjonen skal fjerne partallene. Hva skrives ut egentlig?</p>
         <Kode kode={PROGRAM.prov8} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Nå skal du fjerne elementer selv, uten å hoppe over noen. Testene viser om du gjør det riktig.</p>
+      <KodeOppgave oppgave={FJERN_ALLE} />
     </div>
   );
 }
