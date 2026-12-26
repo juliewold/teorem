@@ -1,5 +1,8 @@
-/** Ett testkall: uttrykket som kjøres, og uttrykket for svaret som er ventet. */
-export type Kodetest = { kall: string; forventet: string };
+/**
+ * Ett testkall: uttrykket som kjøres, og uttrykket for svaret som er ventet.
+ * Med `beskrivelse` vises en forklaring til studenten i stedet for uttrykket.
+ */
+export type Kodetest = { kall: string; forventet: string; beskrivelse?: string };
 
 /** Forhåndsdefinert svar for `requests.get(adresse)`. Enten ren tekst, eller et JSON-objekt som gjøres om til tekst. */
 export type Nettsvar = { status?: number } & ({ tekst: string } | { json: unknown });

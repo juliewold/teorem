@@ -110,9 +110,9 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
                   <tr><th scope="col">Kall</th><th scope="col">Skal gi</th><th scope="col">Gir</th><th scope="col">Riktig?</th></tr>
                 </thead>
                 <tbody>
-                  {ferdig.tester.map(t => (
+                  {ferdig.tester.map((t, i) => (
                     <tr key={t.kall}>
-                      <td><code>{t.kall}</code></td>
+                      <td>{oppgave.tester[i]?.beskrivelse ?? <code>{t.kall}</code>}</td>
                       <td><code>{t.forventet ?? "–"}</code></td>
                       <td>{t.feil ? <code className="is-feil">{t.feil.type}</code> : <code>{t.fikk}</code>}</td>
                       <td><Status ok={t.ok} /></td>
