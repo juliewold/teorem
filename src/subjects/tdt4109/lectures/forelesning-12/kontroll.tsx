@@ -8,7 +8,7 @@ import { PROGRAM, TESTER } from "./eksempler";
 export function TemaKontroll() {
   return (
     <div className="itgk-tema">
-      <p>På eksamen kan du ikke kjøre koden. Du må være Python selv. Det trenger ikke ta lang tid, hvis du leser koden tre ganger og ser etter én ting hver gang.</p>
+      <p>I den delen av eksamen der du skriver egen kode, kan du ikke kjøre koden. Du må være Python selv. Det trenger ikke ta lang tid, hvis du leser koden tre ganger og ser etter én ting hver gang.</p>
 
       <h3>Første gang: bare formen</h3>
       <p>Les uten å tenke på om svaret er riktig:</p>
