@@ -1,7 +1,8 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import SyntaxHighlighter from "react-syntax-highlighter/dist/esm/prism-light";
 import python from "react-syntax-highlighter/dist/esm/languages/prism/python";
 import { INN, kjorProgram, UT } from "./python";
+import { useSvarKontekst } from "./svar";
 
 // Kodevinduet i ITGK: mørk bakgrunn, linjenummer og utskriften i samme vindu. Biblioteket og fargetemaet (One Dark) er det
 // samme som på programmeringssidene. Her lastes bare Python, og fargene ligger som variabler i tdt4109.css.
@@ -47,13 +48,29 @@ export function Kode({ kode, aktiv, ferdig, feilLinje, hoppet, utskrift, side, e
   /** Linjer som er endret i en retting, talt fra 1. */
   endret?: number[];
 }) {
+  const svar = useSvarKontekst();
+  const registrer = svar?.registrer;
+  useEffect(() => {
+    if (registrer && svar && !svar.svarDel) registrer(kode);
+    // Bare kodeteksten betyr noe for registreringen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [kode, registrer]);
+
+  // Svardelen viser en kode som står i oppgaven en gang til. Den hoppes over, og utskriften kommer i oppgavens kodeblokk.
+  if (svar?.svarDel && svar.kjente.includes(kode)) return null;
+  const visUtskrift = svar && !svar.svarDel && svar.vis && svar.kjente.includes(kode) && utskrift === undefined;
+  const kjort = visUtskrift ? kjorProgram(kode) : null;
+  const utskriftNode = visUtskrift
+    ? (kjort && (kjort.utskrift.length > 0 || kjort.feil) ? <Utskrift linjer={kjort.utskrift} feil={kjort.feil} /> : undefined)
+    : utskrift;
+
   return (
     <div className={side ? "itgk-kode is-side" : "itgk-kode"}>
       <SyntaxHighlighter language="python" useInlineStyles={false} wrapLines
         renderer={({ rows }) => <Linjer rows={rows as KodeNode[]} aktiv={aktiv} ferdig={ferdig} feilLinje={feilLinje} hoppet={hoppet} endret={endret} />}>
         {kode}
       </SyntaxHighlighter>
-      {utskrift}
+      {utskriftNode}
     </div>
   );
 }
@@ -89,6 +106,9 @@ export function KodeMedUtskrift({ kode, svar, filer, kjent, side, endret }: {
   side?: boolean;
   endret?: number[];
 }) {
+  const kontekst = useSvarKontekst();
+  // Samme kode som i oppgaven, uten egne svar eller filer: utskriften vises i oppgavens kodeblokk i stedet.
+  if (kontekst?.svarDel && !svar && !filer && kontekst.kjente.includes(kode)) return null;
   const { utskrift, feil } = kjorProgram(kode, svar, filer);
   const vist = (kjent ?? []).reduce((k, bit) => k.replace(bit, ""), kode).trim().replace(/\n{3,}/g, "\n\n");
   // Feil i en kjent bit har ikke noe linjenummer her. Da markeres den siste linjen, som er kallet som ga feilen.

@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
+import { SvarKontekstCtx, useSvarTilstand } from "./svar";
 
 // Byggeklossene for teksten i forelesningene. De har ingen rammer eller bakgrunner: kodevinduet er den eneste flaten.
 
@@ -25,11 +26,15 @@ export function Tabell({ kolonner, rader }: { kolonner: ReactNode[]; rader: Reac
 
 /** Oppgave med svaret i en lukket del, slik at leseren kan svare først. */
 export function ProvSelv({ children, svar }: { children: ReactNode; svar: ReactNode }) {
+  const [vis, setVis] = useState(false);
+  const { oppgave, svar: svarDel } = useSvarTilstand(vis);
   return (
     <section>
       <h3>Prøv selv</h3>
-      {children}
-      <LectureFold title="Vis svaret">{svar}</LectureFold>
+      <SvarKontekstCtx.Provider value={oppgave}>{children}</SvarKontekstCtx.Provider>
+      <LectureFold title="Svaret" open={vis} onToggle={setVis} reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
+        <SvarKontekstCtx.Provider value={svarDel}>{svar}</SvarKontekstCtx.Provider>
+      </LectureFold>
     </section>
   );
 }

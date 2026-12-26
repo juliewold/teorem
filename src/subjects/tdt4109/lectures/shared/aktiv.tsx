@@ -13,6 +13,7 @@ const BOKSTAV = "ABCDEFGH";
 export function Flervalg({ sporsmal, kode, valg }: { sporsmal: ReactNode; kode?: ReactNode; valg: Alternativ[] }) {
   const [valgt, setValgt] = useState<number | undefined>(undefined);
   const id = useId();
+  const svar = valgt === undefined ? undefined : valg[valgt];
   return (
     <section className="itgk-aktiv">
       <fieldset>
@@ -28,17 +29,22 @@ export function Flervalg({ sporsmal, kode, valg }: { sporsmal: ReactNode; kode?:
                   <span className="itgk-bokstav" aria-hidden="true">{BOKSTAV[i]}</span>
                   <span className="itgk-alt-tekst">{alt.tekst}</span>
                 </label>
-                {erValgt && (
-                  <p className="itgk-tilbake" role="status">
-                    <span className="itgk-tilbake-ikon" aria-hidden="true">{alt.riktig ? "✓" : "✕"}</span>
-                    <span><strong>{alt.riktig ? "Riktig." : "Ikke riktig."}</strong> {alt.forklaring}</span>
-                  </p>
-                )}
               </li>
             );
           })}
         </ul>
       </fieldset>
+      {/* Tilbakemeldingen har sin egen plass under alle alternativene. Alternativene flytter seg aldri når den vises. */}
+      <div className="itgk-tilbake-plass" role="status" aria-live="polite">
+        {svar ? (
+          <p className={`itgk-tilbake ${svar.riktig ? "is-riktig" : "is-galt"}`}>
+            <span className="itgk-tilbake-ikon" aria-hidden="true">{svar.riktig ? "✓" : "✕"}</span>
+            <span><strong>{svar.riktig ? "Riktig." : "Ikke riktig."}</strong> {svar.forklaring}</span>
+          </p>
+        ) : (
+          <p className="itgk-tilbake-tom">Velg et svar for å se om det stemmer.</p>
+        )}
+      </div>
     </section>
   );
 }

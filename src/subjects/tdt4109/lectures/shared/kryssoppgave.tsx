@@ -5,6 +5,7 @@ import { FeilTekst } from "./verdier";
 
 // Oppgave i samme form som på eksamen: hvert uttrykk skal ha ett kryss. Fasiten regnes ut av tolken, så den kan ikke
 // komme i utakt med uttrykkene. `svar` sier om det spørres etter verdien eller typen.
+// Radene står stille når svarene sjekkes. Merket for riktig og galt har fast plass, og forklaringene samles under alle radene.
 
 /** Utregningen når uttrykket er lov Python, ellers forklaringen på syntaksfeilen. */
 function Forklaring({ uttrykk, med }: { uttrykk: string; med?: string }) {
@@ -29,23 +30,23 @@ export function Kryssoppgave({ intro, svar, uttrykk, med, valg }: { intro?: Reac
       {intro}
       {uttrykk.map((u, i) => {
         const riktig = fasit(u.regn ?? u.vis, svar, med);
-        const ok = kryss[i] === riktig;
         return (
           <fieldset key={u.vis}>
             <legend><code>{u.vis}</code></legend>
             <div className="itgk-kryss-valg">
-              {valg.map(v => (
-                <label key={v} className={[kryss[i] === v && "is-valgt", sjekket && v === riktig && "is-riktig", sjekket && kryss[i] === v && !ok && "is-galt"].filter(Boolean).join(" ") || undefined}>
-                  <input type="radio" name={`${id}-${i}`} value={v} checked={kryss[i] === v} disabled={sjekket} onChange={() => setKryss({ ...kryss, [i]: v })} />
-                  <code>{v}</code>{sjekket && v === riktig && <span aria-label="riktig">✓</span>}{sjekket && kryss[i] === v && !ok && <span aria-label="galt">✗</span>}
-                </label>
-              ))}
+              {valg.map(v => {
+                const merke = !sjekket ? null : v === riktig ? "riktig" : kryss[i] === v ? "galt" : null;
+                return (
+                  <label key={v} className={[kryss[i] === v && "is-valgt", merke === "riktig" && "is-riktig", merke === "galt" && "is-galt"].filter(Boolean).join(" ") || undefined}>
+                    <input type="radio" name={`${id}-${i}`} value={v} checked={kryss[i] === v} disabled={sjekket} onChange={() => setKryss({ ...kryss, [i]: v })} />
+                    <code>{v}</code>
+                    {/* Plassen er alltid der, så valgene ikke flytter seg når merket kommer. */}
+                    <span className="itgk-kryss-merke" aria-hidden="true">{merke === "riktig" ? "✓" : merke === "galt" ? "✕" : ""}</span>
+                    {merke && <span className="itgk-skjult">{merke === "riktig" ? "Riktig" : "Galt"}</span>}
+                  </label>
+                );
+              })}
             </div>
-            {sjekket && (
-              <div className="itgk-kryss-svar">
-                <Forklaring uttrykk={u.regn ?? u.vis} med={med} />
-              </div>
-            )}
           </fieldset>
         );
       })}
@@ -55,6 +56,18 @@ export function Kryssoppgave({ intro, svar, uttrykk, med, valg }: { intro?: Reac
           : <button type="button" className="primary" disabled={!alle} onClick={() => setSjekket(true)}>Sjekk svarene</button>}
         <span role="status">{sjekket ? `${riktige} av ${uttrykk.length} riktige` : alle ? "" : `${Object.keys(kryss).length} av ${uttrykk.length} besvart`}</span>
       </div>
+      {sjekket && (
+        <div className="itgk-kryss-forklaring">
+          {uttrykk.map(u => (
+            <div key={u.vis} className="itgk-kryss-forklaring-rad">
+              <code>{u.vis}</code>
+              <div className="itgk-kryss-svar">
+                <Forklaring uttrykk={u.regn ?? u.vis} med={med} />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

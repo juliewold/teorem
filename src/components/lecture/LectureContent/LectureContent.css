@@ -90,6 +90,21 @@ the pipeline diagram keeps its own scroll box. */
 .fl-root details.lec-fold[open] > summary::before { transform: rotate(45deg); }
 .fl-root details.lec-fold > summary::after { content: none; }
 .fl-root details.lec-fold > summary:hover { color: var(--accent); }
+/* Svar: knappen erstatter pilen. Teksten bytter mellom «Vis svar» og «Skjul svar», så det er tydelig hva den gjør. */
+.fl-root details.lec-fold.is-knapp > summary::before { content: none; }
+.fl-root .lec-fold-knapp {
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: var(--weight-semibold);
+  white-space: nowrap;
+}
+.fl-root details.lec-fold > summary:hover .lec-fold-knapp { background: var(--accent-soft); }
+.fl-root details.lec-fold[open] > summary .lec-fold-knapp-vis,
+.fl-root details.lec-fold:not([open]) > summary .lec-fold-knapp-skjul { display: none; }
 .fl-root details.lec-fold > summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
