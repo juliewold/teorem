@@ -1,7 +1,9 @@
 import { Husk, KunnskapsTag, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { GENERATOR, PROGRAM } from "./eksempler";
+import { LANGE_ORD } from "./oppgaver";
 
 // Tema 6.4: løkker over lister, med verdi eller plass.
 export function TemaGjennomga() {
@@ -84,6 +86,10 @@ export function TemaGjennomga() {
       </>}>
         <p>Skriv én setning som gir lengden av hvert ord i <code>ordene</code>, men bare for ord med minst fire bokstaver. Hva blir resultatet for <code>["hei", "python", "kode", "ost"]</code>?</p>
       </ProvSelv>
+
+      <h3>Skriv en funksjon og test den</h3>
+      <p>Nå skal du skrive en funksjon selv. Testene under sjekker svaret ditt. Kjør koden og les feilmeldingen hvis den kommer. Bruk hintene om du står fast, og åpne løsningsforslaget bare når du har prøvd selv.</p>
+      <KodeOppgave oppgave={LANGE_ORD} />
     </div>
   );
 }

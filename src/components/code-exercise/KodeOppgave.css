@@ -1,0 +1,76 @@
+.kodeoppgave {
+  display: grid;
+  gap: var(--space-12);
+  margin: var(--space-16) 0 var(--space-24);
+}
+
+.kodeoppgave-knapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.kodeoppgave-hint {
+  margin: 0;
+  padding-left: var(--space-24);
+  display: grid;
+  gap: var(--space-6);
+  color: var(--app-muted);
+}
+
+.kodeoppgave-resultat {
+  display: grid;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.kodeoppgave-resultat h4 {
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+}
+
+.kodeoppgave-utskrift {
+  margin: 0;
+  padding: var(--space-12);
+  border: 1px solid var(--app-border);
+  border-radius: var(--radius-8);
+  background: var(--app-surface-raised);
+  font-family: var(--exam-mono, ui-monospace, monospace);
+  font-size: var(--text-13);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.kodeoppgave-feil {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-12) var(--space-16);
+  border-left: 3px solid var(--app-danger-text);
+  border-radius: var(--radius-8);
+  background: var(--app-danger-surface);
+  font-size: var(--text-14);
+}
+
+.kodeoppgave-feil p {
+  margin: 0;
+}
+
+.kodeoppgave-feil code {
+  overflow-wrap: anywhere;
+}
+
+.kodeoppgave .itgk-tabell {
+  margin: 0;
+  overflow-x: auto;
+}
+
+.kodeoppgave .itgk-tabell td > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Eksamensfeltet har 320 px minstehøyde for lange svar. En kodeoppgave trenger mindre plass. */
+.kodeoppgave .exam-editor-area {
+  min-height: 12rem;
+}

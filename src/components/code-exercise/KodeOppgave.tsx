@@ -1,0 +1,127 @@
+import { useState } from "react";
+import { Alert } from "../ui/Alert/Alert";
+import { Button } from "../ui/Button/Button";
+import { LectureFold } from "../lecture/LectureContent/LectureContent";
+import { CodeEditor } from "../exams/examSet/CodeEditor";
+import { PythonCode } from "../exams/examSet/PythonCode";
+import "../exams/examSet/examSet.css";
+import { forklarFeil } from "./feilforklaring";
+import { kjorPython, TIDSGRENSE_KJORING_MS, type Kjoring } from "./pythonRunner";
+import type { Feil, Kodeoppgave } from "./types";
+import "./KodeOppgave.css";
+
+const HINT_OPPGAVE = "Tab gir innrykk. Trykk Esc og så Tab for å gå videre. Kjør koden for å se svaret og testene.";
+
+/**
+ * En kodeoppgave der studenten skriver, kjører og får tilbakemelding fra testene.
+ * Koden kjøres i en egen worker, med tidsgrense. Oppgaven er et objekt, så nye oppgaver trenger ingen ny kode.
+ */
+export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
+  const [kode, setKode] = useState(oppgave.startkode);
+  const [kjorer, setKjorer] = useState(false);
+  const [resultat, setResultat] = useState<Kjoring | null>(null);
+  const [synligeHint, setSynligeHint] = useState(0);
+
+  async function kjor() {
+    setKjorer(true);
+    setResultat(null);
+    const svar = await kjorPython(kode, oppgave.tester);
+    setResultat(svar);
+    setKjorer(false);
+  }
+
+  function tilbakestill() {
+    setKode(oppgave.startkode);
+    setResultat(null);
+  }
+
+  const ferdig = resultat?.status === "ferdig" ? resultat : null;
+  const bestatt = ferdig ? ferdig.tester.filter(t => t.ok).length : 0;
+  const alleBestatt = !!ferdig && !ferdig.feil && ferdig.tester.length > 0 && bestatt === ferdig.tester.length;
+  const forsteTestfeil = ferdig?.tester.find(t => t.feil)?.feil ?? null;
+
+  return (
+    <section className="kodeoppgave exam-set" aria-label={oppgave.tittel}>
+      <CodeEditor label={`Kode for ${oppgave.tittel}`} value={kode} disabled={kjorer} onChange={setKode} hint={HINT_OPPGAVE} />
+
+      <div className="kodeoppgave-knapper">
+        <Button variant="primary" onClick={kjor} disabled={kjorer}>{kjorer ? "Kjører …" : "Kjør koden"}</Button>
+        <Button variant="quiet" onClick={tilbakestill} disabled={kjorer}>Tilbakestill</Button>
+        {synligeHint < oppgave.hint.length && (
+          <Button variant="quiet" onClick={() => setSynligeHint(n => n + 1)} disabled={kjorer}>
+            Vis hint {synligeHint + 1} av {oppgave.hint.length}
+          </Button>
+        )}
+      </div>
+
+      {synligeHint > 0 && (
+        <ol className="kodeoppgave-hint">
+          {oppgave.hint.slice(0, synligeHint).map((tekst, i) => <li key={i}>{tekst}</li>)}
+        </ol>
+      )}
+
+      <div className="kodeoppgave-resultat" aria-live="polite">
+        {kjorer && <p className="attempt-muted">Kjører koden. Det kan ta noen sekunder første gang.</p>}
+
+        {resultat?.status === "stoppet" && (
+          <Alert tone="danger">
+            Koden brukte mer enn {TIDSGRENSE_KJORING_MS / 1000} sekunder og ble stoppet. Har den en løkke som aldri blir ferdig?
+          </Alert>
+        )}
+
+        {resultat?.status === "lastefeil" && <Alert tone="danger">{resultat.melding}</Alert>}
+
+        {ferdig?.feil && <FeilBlokk feil={ferdig.feil} />}
+
+        {ferdig && ferdig.utskrift && (
+          <>
+            <h4>Utskrift</h4>
+            <pre className="kodeoppgave-utskrift">{ferdig.utskrift}</pre>
+          </>
+        )}
+
+        {ferdig && !ferdig.feil && ferdig.tester.length > 0 && (
+          <>
+            <Alert tone={alleBestatt ? "success" : "warning"}>
+              {alleBestatt
+                ? `Alle ${ferdig.tester.length} testene består.`
+                : `${bestatt} av ${ferdig.tester.length} testene består.`}
+            </Alert>
+            <div className="itgk-tabell">
+              <table>
+                <thead>
+                  <tr><th scope="col">Kall</th><th scope="col">Skal gi</th><th scope="col">Gir</th><th scope="col">Riktig?</th></tr>
+                </thead>
+                <tbody>
+                  {ferdig.tester.map(t => (
+                    <tr key={t.kall}>
+                      <td><code>{t.kall}</code></td>
+                      <td><code>{t.forventet}</code></td>
+                      <td>{t.feil ? <code className="is-feil">{t.feil.type}</code> : <code>{t.fikk}</code>}</td>
+                      <td>{t.ok ? "Ja" : <strong className="itgk-nei">Nei</strong>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {forsteTestfeil && <FeilBlokk feil={forsteTestfeil} />}
+          </>
+        )}
+      </div>
+
+      <LectureFold title="Vis løsningsforslag">
+        <PythonCode code={oppgave.losning} />
+      </LectureFold>
+    </section>
+  );
+}
+
+function FeilBlokk({ feil }: { feil: Feil }) {
+  return (
+    <div className="kodeoppgave-feil">
+      <p><strong>{feil.type}</strong>{feil.linje != null ? `, linje ${feil.linje}` : ""}</p>
+      <p>{forklarFeil(feil.type, feil.melding)}</p>
+      <p className="attempt-muted"><code>{feil.melding || feil.type}</code></p>
+    </div>
+  );
+}

@@ -2,15 +2,19 @@ import { useRef, type KeyboardEvent } from "react";
 import { PythonCode } from "./PythonCode";
 import { backspaceEdit, newLineEdit, tabEdit, type Edit } from "./examSetModel";
 
+const HINT_EKSAMEN = "Koden kan ikke kjøres, akkurat som på eksamen. Tab gir innrykk. Trykk Esc og så Tab for å gå videre.";
+
 /**
  * Kodefeltet på eksamen: linjenummer, farger og innrykk, men ingen kjøring. Tekstfeltet ligger gjennomsiktig over den
  * fargelagte koden, så markering, angre og skjermleser virker som i et vanlig tekstfelt.
  */
-export function CodeEditor({ label, value, disabled, onChange }: {
+export function CodeEditor({ label, value, disabled, onChange, hint = HINT_EKSAMEN }: {
   label: string;
   value: string;
   disabled: boolean;
   onChange: (value: string) => void;
+  /** Teksten under feltet. Eksamensfeltet kan ikke kjøre kode, og det sier teksten. */
+  hint?: string;
 }) {
   // Etter Escape flytter Tab til neste element, så tastaturet aldri blir låst i feltet.
   const leaving = useRef(false);
@@ -54,7 +58,7 @@ export function CodeEditor({ label, value, disabled, onChange }: {
             onChange={event => onChange(event.target.value.replace(/\t/g, "    "))} />
         </div>
       </div>
-      <p className="attempt-muted exam-editor-hint">Koden kan ikke kjøres, akkurat som på eksamen. Tab gir innrykk. Trykk Esc og så Tab for å gå videre.</p>
+      <p className="attempt-muted exam-editor-hint">{hint}</p>
     </div>
   );
 }
