@@ -11,7 +11,7 @@ export type Nettsvar = { status?: number } & ({ tekst: string } | { json: unknow
 export type Kodeoppgave = {
   id: string;
   tittel: string;
-  /** Oppgaveteksten, som står over kodefeltet. */
+  /** Oppgaveteksten, som står over kodefeltet. Kode skrives mellom bakhermer, for eksempel `minst`. */
   oppgave: string;
   startkode: string;
   tester: readonly Kodetest[];

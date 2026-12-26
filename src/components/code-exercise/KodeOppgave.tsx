@@ -46,7 +46,7 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
     <section className="kodeoppgave exam-set" aria-label={oppgave.tittel}>
       <div className="kodeoppgave-oppgave">
         <h4>Oppgave</h4>
-        <p>{oppgave.oppgave}</p>
+        <p>{tekstMedKode(oppgave.oppgave)}</p>
       </div>
 
       <CodeEditor label={`Kode for ${oppgave.tittel}`} value={kode} disabled={kjorer} onChange={setKode} hint={HINT_OPPGAVE} />
@@ -58,7 +58,7 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
         <Button variant="quiet" onClick={tilbakestill} disabled={kjorer}>Tilbakestill</Button>
         {synligeHint < oppgave.hint.length && (
           <Button variant="quiet" onClick={() => setSynligeHint(n => n + 1)} disabled={kjorer}>
-            Vis hint {synligeHint + 1} av {oppgave.hint.length}
+            {synligeHint === 0 ? "Vis hint" : "Vis neste hint"}
           </Button>
         )}
       </div>
@@ -115,7 +115,7 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
                       <td><code>{t.kall}</code></td>
                       <td><code>{t.forventet ?? "–"}</code></td>
                       <td>{t.feil ? <code className="is-feil">{t.feil.type}</code> : <code>{t.fikk}</code>}</td>
-                      <td>{t.ok ? "Ja" : <strong className="itgk-nei">Nei</strong>}</td>
+                      <td><Status ok={t.ok} /></td>
                     </tr>
                   ))}
                 </tbody>
@@ -130,6 +130,32 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
         <PythonCode code={oppgave.losning} />
       </LectureFold>
     </section>
+  );
+}
+
+/** Tekst med kode mellom bakhermer, som `minst`, vises med kodeformatering. */
+function tekstMedKode(tekst: string) {
+  return tekst.split(/(`[^`]+`)/).map((del, i) =>
+    del.startsWith("`") ? <code key={i}>{del.slice(1, -1)}</code> : del,
+  );
+}
+
+/** Diskret statusikon for en test. Ikonet er skjult for skjermlesere, som leser teksten i stedet. */
+function Status({ ok }: { ok: boolean }) {
+  return (
+    <span className={`kodeoppgave-status ${ok ? "is-ok" : "is-feil"}`}>
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" focusable="false">
+        <path
+          d={ok ? "M3.5 8.5l3 3 6-7" : "M4.5 4.5l7 7M11.5 4.5l-7 7"}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span className="kodeoppgave-skjult">{ok ? "Riktig" : "Feil"}</span>
+    </span>
   );
 }
 

@@ -7,6 +7,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { LANGE_ORD } from "../src/subjects/tdt4109/lectures/forelesning-06/oppgaver.ts";
 
 const SETUP = fileURLToPath(new URL("../src/components/code-exercise/kjoremiljo.py", import.meta.url));
 // KODEOPPGAVE_PYTHON kan peke på en annen Python-tolk, for eksempel en med NumPy.
@@ -148,4 +149,22 @@ print(json.dumps({"resultat": resultat, "linjer": teller["n"]}))
   const out = JSON.parse(r.stdout.trim().split("\n").pop());
   assert.equal(out.resultat, "grense");
   assert.equal(out.linjer, 3, "linjene etter grensen sendes ikke videre");
+});
+
+test("lange_ord-oppgaven: riktig løsning består, og en løsning som endrer listen feiler", { skip: !python }, () => {
+  const riktig = LANGE_ORD.losning;
+  const endrer = `def lange_ord(ordliste, minst):
+    resultat = [o for o in ordliste if len(o) >= minst]
+    ordliste.clear()
+    return resultat
+`;
+  const kjorAlle = (kode) => kjorScenario(TOM, `
+kode = ${JSON.stringify(kode)}
+tester = ${JSON.stringify(LANGE_ORD.tester)}
+out["t"] = [g["_kjor_test"](kode, t["kall"], t["forventet"])["ok"] for t in tester]
+`).t;
+  assert.deepEqual(kjorAlle(riktig), [true, true, true, true, true]);
+  const mutert = kjorAlle(endrer);
+  assert.equal(mutert[4], false, "testen med lag må feile når listen endres");
+  assert.equal(mutert.slice(0, 4).every(Boolean), true, "de andre testene gjelder bare returverdien");
 });
