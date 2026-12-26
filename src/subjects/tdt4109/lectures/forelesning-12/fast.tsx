@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
 
@@ -24,21 +24,17 @@ export function TemaFast() {
       <Kode kode={PROGRAM.halvveis} />
 
       <h3>Fordel tiden</h3>
-      <p>Eksamen varer i fire timer, altså 240 minutter. Én prosent av oppgavene tilsvarer da omtrent to og et halvt minutt:</p>
-      <Tabell
-        kolonner={["Oppgaven teller", "Bruk omtrent"]}
-        rader={[["2 %", "5 minutter"], ["4 %", "10 minutter"], ["7 %", "17 minutter"], ["hele programmeringsdelen, 30–35 %", "75–85 minutter"]]}
-      />
+      <p>Sett av tid etter hvor mye oppgaven teller. En stor oppgave fortjener mer tid enn en liten.</p>
       <p>Er tiden brukt opp uten at du er i mål, så marker oppgaven og gå videre. En ny oppgave gir nesten alltid flere poeng enn de siste minuttene på en du står fast i.</p>
       <ul>
         <li>Les hele oppgavesettet om de felles dataene før du skriver noe. Da ser du hvilke funksjoner som henger sammen.</li>
         <li>Korte kommentarer er bra når de hjelper den som retter. Lange forklaringer koster tid og gir lite.</li>
-        <li>Lever bare én løsning på hver oppgave. Faglærer har skrevet at flere løsninger på samme oppgave gir gjennomsnittet av poengene.</li>
+        <li>Lever bare én løsning på hver oppgave.</li>
         <li>Svar på alt i de automatisk rettede oppgavene. Feil svar gir ikke minuspoeng.</li>
         <li>Les om du skal finne det som er riktig, eller det som er <i>galt</i>. Begge deler forekommer.</li>
         <li>Lim gjerne inn oppgaveteksten på kladdearket, så du ser den mens du skriver.</li>
         <li>Du har dokumentasjonen til Python og et ark med funksjoner. Slå opp navn du er usikker på.</li>
-        <li>Spar minst et kvarter til slutt. Bruk det på de tre lesingene fra tema 12.7.</li>
+        <li>Sett av noen minutter til slutt. Bruk det på de tre lesingene fra tema 12.7.</li>
       </ul>
       <VanligFeil>Å slette halvferdig kode når tiden nesten er ute. Noen riktige linjer kan gi poeng. Et tomt felt gir ingen.</VanligFeil>
       <Husk>Et skjelett er bedre enn ingenting. Neste oppgave er bedre enn fem minutter til.</Husk>

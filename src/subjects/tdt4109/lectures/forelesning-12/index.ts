@@ -21,7 +21,7 @@ export const LECTURE_F12 = defineLecture({
     { id: 12, label: "12.11", title: "Samle og finn den beste" },
     { id: 13, label: "12.12", title: "Fra fil til helt program" },
     { id: 14, label: "12.13", title: "Når du står fast" },
-    { id: 15, label: "12.14", title: "Et oppgavesett på eksamensnivå" },
+    { id: 15, label: "12.14", title: "Et oppgavesett om felles data" },
     { id: 17, label: "12.15", title: "Ta vare på koden med Git" },
     { id: 18, label: "12.16", title: "Objekter og klasser" },
     { id: 19, label: "12.17", title: "KI som hjelpemiddel" },
