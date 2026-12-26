@@ -27,7 +27,7 @@ export function TemaObjekter() {
         <p>Emneplanen nevner kjennskap til objektorientert programmering og bruk av objektorienterte biblioteker. Å skrive egne klasser er ikke nevnt der. Eksemplet er her for at du skal kjenne igjen koden når du leser den fra andre:</p>
         <Kode kode={KLASSE} />
         <p><code>tur = Tur("Varden", 12)</code> lager et objekt. Da kjøres <code>__init__</code>, som tar vare på navnet og lengden. <code>self</code> er objektet selv. Etterpå er <code>tur.navn</code> lik <code>"Varden"</code>, og <code>tur.er_lang()</code> gir <code>True</code>, fordi 12 er større enn 10.</p>
-        <p>Den samme turen kunne vært en ordbok: <code>{'{"navn": "Varden", "km": 12}'}</code>. Forskjellen er at klassen også har med seg funksjonene. Oppgavene i dette emnet løses med ordbøker.</p>
+        <p>Den samme turen kunne vært en ordbok: <code>{'{"navn": "Varden", "km": 12}'}</code>. Forskjellen er at klassen også har med seg funksjonene. Oppgavene i forelesning 12 løses med ordbøker og lister, ikke med egne klasser.</p>
       </LectureFold>
       <Husk>Klassen er oppskriften. Objektet er tingen. Metoden kalles med punktum.</Husk>
 
