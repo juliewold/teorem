@@ -32,7 +32,7 @@ export function TemaForm() {
         ]}
       />
       <VanligFeil><code>a = a.resize((2, 3))</code> gjør <code>a</code> til <code>None</code>. Det er samme felle som <code>liste = liste.sort()</code>.</VanligFeil>
-      <p><code>a.resize()</code> endrer bare <code>a</code> når ingen annen array deler tallene med den. Har du laget <code>b = a.reshape(…)</code> først, gir <code>a.resize()</code> <code>ValueError</code>. Bruk da <code>np.resize</code>, som lager en ny array og lar <code>a</code> være.</p>
+      <p><code>a.resize()</code> endrer <code>a</code> bare når ingen andre navn peker på arrayen. Beholder du <code>b = a</code> eller et utdrag <code>b = a.reshape(…)</code>, gir <code>a.resize()</code> <code>ValueError</code>. Da bruker du <code>np.resize</code>, som lager en ny array og lar <code>a</code> være.</p>
 
       <h3>Fra array til liste</h3>
       <KodeMedUtskrift kode={PROGRAM.tolist} />
