@@ -19,7 +19,7 @@ export const LECTURE_F9 = defineLecture({
     { id: 9, label: "9.9", title: "JSON er tekst" },
     { id: 10, label: "9.10", title: "JSON i filer" },
     { id: 11, label: "9.11", title: "Velg riktig samling" },
-    { id: 12, label: "9.12", title: "Oppgaver på eksamensnivå" },
+    { id: 12, label: "9.12", title: "Oppgaver med ordbøker og JSON" },
     { id: 13, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
