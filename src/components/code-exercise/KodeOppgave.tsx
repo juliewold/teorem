@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Alert } from "../ui/Alert/Alert";
 import { Button } from "../ui/Button/Button";
-import { LectureFold } from "../lecture/LectureContent/LectureContent";
 import { CodeEditor } from "../exams/examSet/CodeEditor";
 import { PythonCode } from "../exams/examSet/PythonCode";
 import "../exams/examSet/examSet.css";
@@ -22,6 +21,9 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
   const [fase, setFase] = useState<Fase | null>(null);
   const [resultat, setResultat] = useState<Kjoring | null>(null);
   const [synligeHint, setSynligeHint] = useState(0);
+  // Løsningsforslaget ligger i en fane i samme kodevindu. Det vises først når studenten velger fanen.
+  const [fane, setFane] = useState<"din" | "losning">("din");
+  const id = useId();
   const kjorer = fase !== null;
 
   async function kjor() {
@@ -49,7 +51,34 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
         <p>{tekstMedKode(oppgave.oppgave)}</p>
       </div>
 
-      <CodeEditor label={`Kode for ${oppgave.tittel}`} value={kode} disabled={kjorer} onChange={setKode} hint={HINT_OPPGAVE} />
+      <div className="kodeoppgave-vindu">
+        <div className="kodeoppgave-faner" role="tablist" aria-label={`Kode for ${oppgave.tittel}`}>
+          <button type="button" role="tab" id={`${id}-din`} aria-selected={fane === "din"} aria-controls={`${id}-din-panel`}
+            className="kodeoppgave-fane" onClick={() => setFane("din")}>Din kode</button>
+          <button type="button" role="tab" id={`${id}-losning`} aria-selected={fane === "losning"} aria-controls={`${id}-losning-panel`}
+            className="kodeoppgave-fane" onClick={() => setFane("losning")}>Løsningsforslag</button>
+        </div>
+
+        {/* Begge panelene er i DOM-en, så det studenten har skrevet, er der når hen bytter tilbake. */}
+        <div role="tabpanel" id={`${id}-din-panel`} aria-labelledby={`${id}-din`} hidden={fane !== "din"} className="kodeoppgave-panel">
+          <CodeEditor label={`Kode for ${oppgave.tittel}`} value={kode} disabled={kjorer} onChange={setKode} hint={HINT_OPPGAVE} />
+        </div>
+
+        <div role="tabpanel" id={`${id}-losning-panel`} aria-labelledby={`${id}-losning`} hidden={fane !== "losning"} className="kodeoppgave-panel">
+          {fane === "losning" && (
+            <div className="exam-code exam-editor-scroll">
+              <PythonCode code={oppgave.losning} />
+            </div>
+          )}
+        </div>
+
+        {ferdig && ferdig.utskrift && fane === "din" && (
+          <div className="kodeoppgave-vindu-utskrift">
+            <span>Utskrift</span>
+            <pre>{ferdig.utskrift}</pre>
+          </div>
+        )}
+      </div>
 
       <div className="kodeoppgave-knapper">
         <Button variant="primary" onClick={kjor} disabled={kjorer}>
@@ -94,13 +123,6 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
 
         {ferdig?.feil && <FeilBlokk feil={ferdig.feil} />}
 
-        {ferdig && ferdig.utskrift && (
-          <>
-            <h4>Utskrift</h4>
-            <pre className="kodeoppgave-utskrift">{ferdig.utskrift}</pre>
-          </>
-        )}
-
         {ferdig && !ferdig.feil && antall > 0 && (
           <>
             <Alert tone={alleBestatt ? "success" : "warning"}>{`${bestatt} av ${antall} tester bestått`}</Alert>
@@ -125,10 +147,6 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
           </>
         )}
       </div>
-
-      <LectureFold title="Vis løsningsforslag">
-        <PythonCode code={oppgave.losning} />
-      </LectureFold>
     </section>
   );
 }

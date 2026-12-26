@@ -30,12 +30,77 @@
   font-weight: var(--weight-semibold);
 }
 
-.kodeoppgave-utskrift {
-  margin: 0;
-  padding: var(--space-12);
+/* Ett kodevindu med faner: «Din kode» og «Løsningsforslag». Utskriften står nederst i samme vindu, ikke i en egen boks. */
+.kodeoppgave-vindu {
+  min-width: 0;
   border: 1px solid var(--app-border);
   border-radius: var(--radius-8);
+  overflow: hidden;
+}
+
+.kodeoppgave-faner {
+  display: flex;
+  gap: var(--space-4);
+  padding: 0 var(--space-8);
+  border-bottom: 1px solid var(--app-border);
   background: var(--app-surface-raised);
+}
+
+.kodeoppgave .kodeoppgave-fane {
+  margin-bottom: -1px;
+  padding: var(--space-8) var(--space-12);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--app-muted);
+  font: inherit;
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  cursor: pointer;
+}
+
+.kodeoppgave .kodeoppgave-fane:hover {
+  color: var(--app-text);
+}
+
+.kodeoppgave .kodeoppgave-fane[aria-selected="true"] {
+  border-bottom-color: var(--app-accent);
+  color: var(--app-text);
+}
+
+.kodeoppgave .kodeoppgave-fane:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: -2px;
+}
+
+.kodeoppgave-panel[hidden] {
+  display: none;
+}
+
+.kodeoppgave-panel {
+  min-width: 0;
+  padding: var(--space-12);
+}
+
+.kodeoppgave-vindu .exam-editor,
+.kodeoppgave-vindu .exam-code {
+  border: 0;
+}
+
+.kodeoppgave-vindu-utskrift {
+  padding: var(--space-8) var(--space-12) var(--space-12);
+  border-top: 1px solid var(--app-border);
+  background: var(--app-surface-raised);
+}
+
+.kodeoppgave-vindu-utskrift > span {
+  display: block;
+  color: var(--app-muted);
+  font-size: var(--text-13);
+}
+
+.kodeoppgave-vindu-utskrift pre {
+  margin: 0;
   font-family: var(--exam-mono, ui-monospace, monospace);
   font-size: var(--text-13);
   white-space: pre-wrap;

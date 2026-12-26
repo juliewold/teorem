@@ -5,7 +5,7 @@ export function Flytskjema({ bokser, piler, ord, bredde, hoyde, tittel }: {
   bokser: Boks[]; piler: [number, number][][]; ord: { x: number; y: number; tekst: string }[]; bredde: number; hoyde: number; tittel: string;
 }) {
   return (
-    <figure className="itgk-kalltre itgk-flyt">
+    <figure className="itgk-kalltre itgk-flytskjema">
       <svg viewBox={`0 0 ${bredde} ${hoyde}`} style={{ width: bredde }} role="img" aria-label={tittel}>
         {piler.map((punkter, i) => {
           const [[x0, y0], [x, y]] = punkter.slice(-2);

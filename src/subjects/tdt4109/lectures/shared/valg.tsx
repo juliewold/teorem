@@ -94,7 +94,7 @@ export function Testtabell({ kode, tester, filer }: { kode: string; filer?: Reco
                 <td><code>{kall}</code></td>
                 <td>{feil ? <code className="is-feil">{ventet}</code> : <VerdiTekst verdi={regnUt(ventet).svar as Verdi} utenType />}</td>
                 <td>{"type" in s ? <VerdiTekst verdi={s} utenType /> : <FeilTekst feil={s} />}</td>
-                <td>{ok ? "Ja" : <strong className="itgk-nei">Nei</strong>}</td>
+                <td>{ok ? <span className="itgk-ja"><span aria-hidden="true">✓ </span>Ja</span> : <span className="itgk-nei"><span aria-hidden="true">✕ </span>Nei</span>}</td>
               </tr>
             );
           })}
