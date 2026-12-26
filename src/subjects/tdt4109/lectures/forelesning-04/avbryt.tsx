@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Testtabell } from "../shared/valg";
 import { EVIG, PROGRAM, TESTER } from "./eksempler";
+import { FINN_INDEKS } from "./oppgaver";
 
 // Tema 4.7: break, continue og return i en løkke, og å avgjøre noe om alle verdiene.
 export function TemaAvbryt() {
@@ -53,6 +55,9 @@ export function TemaAvbryt() {
       </>}>
         <p>Skriv funksjonen <code>har_siffer(tekst)</code>. Den skal returnere <code>True</code> hvis minst ett tegn er et siffer. Metoden <code>tegn.isdigit()</code> forteller om et tegn er det.</p>
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Her skal return avslutte funksjonen med en gang svaret er funnet. Sjekk også hva som skjer når tegnet ikke finnes.</p>
+      <KodeOppgave oppgave={FINN_INDEKS} />
     </div>
   );
 }

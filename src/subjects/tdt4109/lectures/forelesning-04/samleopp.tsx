@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { SUMMER_ODDETALL } from "./oppgaver";
 
 // Tema 4.5: variabler som husker noe fra runde til runde.
 export function TemaSamleOpp() {
@@ -79,6 +81,9 @@ export function TemaSamleOpp() {
             total += 1
         return total`} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Her må løkken huske en sum, og bare legge til noen av verdiene. Testene inneholder også negative tall og en tom liste.</p>
+      <KodeOppgave oppgave={SUMMER_ODDETALL} />
     </div>
   );
 }
