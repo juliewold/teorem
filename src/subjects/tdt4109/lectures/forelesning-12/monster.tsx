@@ -6,7 +6,7 @@ import { PROGRAM } from "./eksempler";
 export function TemaMonster() {
   return (
     <div className="itgk-tema">
-      <p>Du har løst mange oppgaver i dette kurset, men få av dem trengte en helt ny idé. Nesten alle løkker på eksamen er en av disse seks. Kjenner du igjen mønsteret, vet du hva som skal stå før, i og etter løkken.</p>
+      <p>Du har løst mange oppgaver i dette kurset, men få av dem trengte en helt ny idé. Mange løkker er en av disse seks. Kjenner du igjen mønsteret, vet du hva som skal stå før, i og etter løkken.</p>
       <Tabell
         kolonner={["Teksten spør", "Mønster", "Før løkken", "Etter løkken"]}
         rader={[

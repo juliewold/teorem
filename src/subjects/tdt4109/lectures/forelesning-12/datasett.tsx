@@ -7,11 +7,11 @@ import { DATA, PROGRAM } from "./eksempler";
 export function TemaDatasett() {
   return (
     <div className="itgk-tema">
-      <p>Den siste delen av eksamen er åtte eller ni små funksjoner om <i>de samme dataene</i>. Den teller omtrent en tredel. I de neste temaene løser vi et slikt sett sammen, fra den første funksjonen til et helt program.</p>
+      <p>Den siste delen av eksamen er flere små funksjoner om <i>de samme dataene</i>. Den teller omtrent en tredel. I de neste temaene løser vi et slikt sett sammen, fra den første funksjonen til et helt program.</p>
       <p><i>En forening låner ut turutstyr. <code>utstyr</code> sier hvor mange de har av hver ting, og prisen per dag. <code>utlaan</code> er en liste med alle utlån. <code>fra</code> og <code>til</code> er dagnumre, og <code>til</code> er None så lenge tingen ikke er levert tilbake.</i></p>
       <Kode kode={DATA} />
 
-      <h3>Bruk fem minutter på dataene</h3>
+      <h3>Bruk noen minutter på dataene</h3>
       <p>Ikke begynn på første funksjon ennå. Finn ut hvordan du kommer fra ytterst til innerst. <code>utstyr</code> er en ordbok med ordbøker:</p>
       <Ordbokfigur uttrykk="{'telt': {'antall': 2, 'pris': 80}, 'kajakk': {'antall': 1, 'pris': 200}, 'primus': {'antall': 5, 'pris': 30}}" sti={["'telt'", "'pris'"]} nokler="Ting" verdier="Opplysninger" />
       <p><code>utlaan</code> er en <i>liste</i> med ordbøker. Der må du ha et plassnummer først:</p>

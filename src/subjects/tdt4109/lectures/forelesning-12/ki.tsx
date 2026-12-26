@@ -28,7 +28,7 @@ export function TemaKi() {
       <p>Ikke lim inn passord, nøkler eller opplysninger om andre personer. Du vet ikke alltid hvor teksten blir lagret.</p>
 
       <h3>Slik lærer du av det</h3>
-      <p>Får du hele løsningen, har du øvd på å lese, men ikke på å skrive. På eksamen må du skrive selv. Be derfor om hjelp til neste steg:</p>
+      <p>Får du hele løsningen, har du øvd på å lese, men ikke på å skrive. Du må kunne skrive selv. Be derfor om hjelp til neste steg:</p>
       <Tabell
         kolonner={["I stedet for", "Spør heller"]}
         rader={[
