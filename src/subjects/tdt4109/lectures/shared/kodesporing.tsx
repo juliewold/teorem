@@ -103,3 +103,29 @@ export function Kodesporing({ kode, svar, filer }: { kode: string; svar?: string
     </section>
   );
 }
+
+/**
+ * Programmet kjøres én linje om gangen. Den aktive linjen er markert, og utskriften vokser med steget. Brukes når programmet
+ * skal gjennomgås, uten variabler. Har programmet variabler, er `Sporing` eller `Kodesporing` riktigere.
+ */
+export function Stegvis({ kode, filer }: { kode: string; filer?: Record<string, string> }) {
+  const [nr, setNr] = useState(0);
+  const { steg, utskrift } = kjorProgram(kode, [], filer);
+  const na: ProgramSteg | undefined = steg[nr - 1];
+  const ferdig = nr >= steg.length;
+  return (
+    <section className="itgk-kjor" aria-label="Gå gjennom programmet linje for linje">
+      <Kode kode={kode} side aktiv={na?.linje} ferdig={na?.linje ?? 0} feilLinje={na?.feil ? na.linje : undefined}
+        utskrift={<Utskrift linjer={na?.utskrift ?? []} feil={na?.feil} reserver={utskrift.length + (steg.some(s => s.feil) ? 1 : 0)} />} />
+      <div className="itgk-stegkontroll">
+        <button type="button" disabled={nr === 0} onClick={() => setNr(nr - 1)}>Forrige</button>
+        <button type="button" className="primary" disabled={ferdig} onClick={() => setNr(nr + 1)}>Neste</button>
+        <button type="button" disabled={nr === 0} onClick={() => setNr(0)}>Start på nytt</button>
+        <span className="itgk-stegteller" aria-live="polite">{nr === 0 ? "Ikke startet" : ferdig ? "Ferdig" : `Linje ${nr} av ${steg.length}`}</span>
+      </div>
+      <p className="itgk-stegforklaring" aria-live="polite">
+        {na ? <>Linje {na.linje}: {forklar(na)}</> : "Trykk på «Neste» for å kjøre første linje."}
+      </p>
+    </section>
+  );
+}

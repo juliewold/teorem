@@ -7,23 +7,39 @@ export const PROGRAM = {
   rekkefolge: `print("Kok vann")
 print("Hell i kaffen")
 print("Drikk")`,
-  regning: `print(3 + 4)
-print("3 + 4")`,
+  regningUttrykk: `print(3 + 4)`,
+  regningTekst: `print("3 + 4")`,
   utenPrint: `3 + 4
 print("Ferdig")`,
   komma: `print("Summen er", 3 + 4)`,
   kommentar: `# Minutter i ett døgn
 print(24 * 60)  # 24 timer`,
-  syntaksfeil: `print("Starter")
-print("Ferdig"`,
-  kjorefeil: `print("Starter")
-print(10 / 0)
+  feilSyntaks: `print("Starter")
+print("Ferdig"
+print("Slutt")`,
+  feilKjore: `print("Starter")
+print(Hei)
 print("Ferdig")`,
-  logiskFeil: `print("Snittet er", 4 + 6 / 2)`,
+  feilLogisk: `print("Starter")
+print("Sum:", 4 * 6)
+print("Ferdig")`,
+  rettSyntaks: `print("Starter")
+print("Ferdig")
+print("Slutt")`,
+  rettKjore: `print("Starter")
+print("Hei")
+print("Ferdig")`,
+  rettLogisk: `print("Starter")
+print("Sum:", 4 + 6)
+print("Ferdig")`,
   prov1: `print("Start")
 print("2 + 2")
 print(2 + 2)
 # print("Slutt")`,
+  feilValg: `print("Sum:", 4 * 6)`,
+  stopp: `print("Start")
+print(8 / 0)
+print("Slutt")`,
   // 1.2
   tall: `print(42)
 print(42.0)`,
@@ -40,6 +56,11 @@ print(type("42"))
 print(type(True))`,
   anforsel: `print("Det er 'nesten' sant")
 print('Hun sa "hei"')`,
+  flerlinjet: `tekst = """Hei,
+du er her."""
+print(tekst)
+print('''Han sa "hei", og hun sa 'hei' tilbake.''')`,
+  tegnGjentatt: `print("4" * 2)`,
   // 1.3
   film: `print(200 // 60)
 print(200 % 60)`,
@@ -89,6 +110,10 @@ print(banan_pris + melk_pris)`,
 y = x
 x = 9
 print(x, y)`,
+  prov2: `a = 7
+b = a
+b = b + 3
+print(a, b)`,
   // 1.7
   tekstsum: `print("12" + "30")
 print(int("12") + int("30"))`,
