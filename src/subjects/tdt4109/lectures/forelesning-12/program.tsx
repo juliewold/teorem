@@ -7,7 +7,7 @@ import { FILER, LES, PROGRAM } from "./eksempler";
 export function TemaProgram() {
   return (
     <div className="itgk-tema">
-      <p>Hittil har dataene stått i koden. I virkeligheten ligger de i en fil, og på eksamen er en av funksjonene ofte å lese den. Etterpå har du alle delene til et helt program.</p>
+      <p>Hittil har dataene stått i koden. I virkeligheten ligger de i en fil, og i oppgavesettene er en av funksjonene ofte å lese den. Etterpå har du alle delene til et helt program.</p>
 
       <h3>Les utlånene</h3>
       <p><i>Skriv <code>les_utlaan(filnavn)</code>. Hver linje har navn, ting, fra og til, skilt med semikolon. Er tingen ikke levert, står det ingenting etter det siste semikolonet. Returner en liste på samme form som <code>utlaan</code>.</i></p>

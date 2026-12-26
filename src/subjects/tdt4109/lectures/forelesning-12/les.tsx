@@ -5,7 +5,7 @@ import { Oppgavetekst } from "../shared/oppgave";
 export function TemaLes() {
   return (
     <div className="itgk-tema">
-      <p>Du kan nå alt Python du trenger. Det som ofte er vanskeligst, er å komme fra en tekst til den første linjen med kode. I de tre første temaene tar vi én oppgave hele veien, i samme rekkefølge som du kan bruke på eksamen.</p>
+      <p>Du kan nå alt Python du trenger. Det som ofte er vanskeligst, er å komme fra en tekst til den første linjen med kode. I de tre første temaene tar vi én oppgave hele veien, i den rekkefølgen du kan bruke selv.</p>
       <p>Les teksten én gang uten å tenke på kode. Les den så en gang til, og marker det som må bli til noe i koden:</p>
       <Oppgavetekst
         tekst="Skriv funksjonen {dager_over(forbruk, grense)}, der {forbruk er en ordbok} med dager som nøkler og strømforbruk i kWh som verdier. Funksjonen skal {returnere en liste} med dagene der forbruket var {høyere enn grensen}. {Er forbruket None, ble det ikke målt}, og dagen skal ikke være med."
