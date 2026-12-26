@@ -46,10 +46,19 @@ function validerTest(verdi: unknown): Testsvar | null {
   };
 }
 
-/** Gjør en melding fra iframen om til en kjent type. Ukjente eller ugyldige meldinger gir null. */
-export function validerUt(data: unknown): Ut | null {
+/**
+ * Gjør en melding fra iframen om til en kjent type. Ukjente eller ugyldige meldinger gir null.
+ * Før oppsettet er sendt, er `token` null, og bare `klar` og `lastefeil` godtas. Etterpå må hver melding
+ * bære den tilfeldige tokenen for kjøringen. Elevkoden kan ikke lese tokenen, så den kan ikke forfalske svar.
+ */
+export function validerUt(data: unknown, token: string | null): Ut | null {
   if (!data || typeof data !== "object") return null;
   const d = data as Record<string, unknown>;
+  if (token === null) {
+    if (d.type !== "klar" && d.type !== "lastefeil") return null;
+  } else if (d.token !== token) {
+    return null;
+  }
   switch (d.type) {
     case "klar":
     case "oppsett-klar":
@@ -75,7 +84,7 @@ export function validerUt(data: unknown): Ut | null {
 
 /** Finner pakker som koden importerer. Bare pakker i PAKKER lastes, og bare når koden trenger dem. */
 export function finnPakker(kode: string): string[] {
-  return PAKKER.filter(pakke => new RegExp(`\\b(import\\s+${pakke}|from\\s+${pakke}\\b)`).test(kode));
+  return PAKKER.filter(pakke => new RegExp(`\\b(import\\s+${pakke}|from\\s+${pakke})\\b`).test(kode));
 }
 
 export type Oppsett = { pakker: string[]; konfig: string };

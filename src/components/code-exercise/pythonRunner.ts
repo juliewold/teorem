@@ -39,17 +39,25 @@ let harLastetPython = false;
 type Kanal = {
   vent(typer: readonly Ut["type"][], ms: number): Promise<Ut>;
   send(melding: object): void;
+  settToken(token: string): void;
   lukk(): void;
 };
 
-/** Lytter bare på meldinger fra iframen vi opprettet, og gir dem ut i den rekkefølgen de kommer. */
+/** Ny tilfeldig token for hver kjøring. Den sendes i oppsettet, og må følge med alle svar fra iframen. */
+function lagToken(): string {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("");
+}
+
+/** Lytter bare på meldinger fra iframen vi opprettet, med riktig token, og gir dem ut i den rekkefølgen de kommer. */
 function lagKanal(frame: HTMLIFrameElement): Kanal {
   const mottatt: Ut[] = [];
   let venter: { typer: readonly Ut["type"][]; løs: (u: Ut) => void } | null = null;
+  let token: string | null = null;
 
   const onMelding = (e: MessageEvent) => {
     if (e.source !== frame.contentWindow) return;
-    const u = validerUt(e.data);
+    const u = validerUt(e.data, token);
     if (!u) return;
     const v = venter;
     if (v && v.typer.includes(u.type)) {
@@ -75,6 +83,9 @@ function lagKanal(frame: HTMLIFrameElement): Kanal {
     },
     send(melding) {
       frame.contentWindow?.postMessage(melding, "*");
+    },
+    settToken(ny) {
+      token = ny;
     },
     lukk() {
       window.removeEventListener("message", onMelding);
@@ -117,7 +128,9 @@ export async function kjorPython(
     }
     harLastetPython = true;
 
-    kanal.send({ type: "oppsett", pakker: oppsett.pakker, python: KJOREMILJO_PY, konfig: oppsett.konfig });
+    const token = lagToken();
+    kanal.settToken(token);
+    kanal.send({ type: "oppsett", token, pakker: oppsett.pakker, python: KJOREMILJO_PY, konfig: oppsett.konfig });
     const klarOppsett = await kanal.vent(["oppsett-klar", "lastefeil"], TIDSGRENSE_LASTING_MS);
     if (klarOppsett.type === "lastefeil") {
       return { status: "lastefeil", melding: "Tilleggspakkene kunne ikke lastes. Prøv igjen." };

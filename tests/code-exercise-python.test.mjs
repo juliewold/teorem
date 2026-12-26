@@ -9,7 +9,9 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const SETUP = fileURLToPath(new URL("../src/components/code-exercise/kjoremiljo.py", import.meta.url));
-const python = spawnSync("python3", ["--version"]).status === 0 ? "python3" : null;
+// KODEOPPGAVE_PYTHON kan peke på en annen Python-tolk, for eksempel en med NumPy.
+const PY = process.env.KODEOPPGAVE_PYTHON || "python3";
+const python = spawnSync(PY, ["--version"]).status === 0 ? PY : null;
 
 // Kjører et scenario i en ny Python-prosess, i en tom mappe. Scenarioet skriver ut JSON.
 function kjorScenario(konfig, scenario) {
@@ -23,7 +25,7 @@ ${scenario}
 print(json.dumps(out, ensure_ascii=False))
 `;
   const cwd = mkdtempSync(join(tmpdir(), "kjoring-"));
-  const r = spawnSync("python3", ["-c", driver, SETUP, JSON.stringify(konfig)], { cwd, encoding: "utf-8" });
+  const r = spawnSync(PY, ["-c", driver, SETUP, JSON.stringify(konfig)], { cwd, encoding: "utf-8" });
   assert.equal(r.status, 0, r.stderr);
   return JSON.parse(r.stdout.trim().split("\n").pop());
 }
@@ -113,4 +115,37 @@ out["a"] = g["_kjor_visning"](kode)
 `);
   assert.equal(out.a.type, "SyntaxError");
   assert.equal(out.a.linje, 1);
+});
+
+const harNumpy = python && spawnSync(PY, ["-c", "import numpy"]).status === 0;
+
+test("NumPy fungerer i testene når pakken er installert", { skip: !harNumpy }, () => {
+  const kode = "import numpy as np\ndef snitt(tall):\n    return float(np.mean(tall))\n";
+  const out = kjorScenario(TOM, `
+kode = ${JSON.stringify(kode)}
+out["a"] = g["_kjor_test"](kode, "snitt([1, 2, 3])", "2.0")
+`);
+  assert.equal(out.a.ok, true, JSON.stringify(out.a));
+});
+
+test("utskriftsgrensen stopper koden med en gang og gir 'grense'", { skip: !python }, () => {
+  // Kjøres med en egen driver: _skriv_js godtar bare de to første linjene, og svarer False etter det.
+  const driver = `
+import json, sys
+teller = {"n": 0}
+def skriv(linje):
+    teller["n"] += 1
+    return teller["n"] <= 2
+g = {"_konfig_json": sys.argv[2], "_skriv_js": skriv}
+exec(compile(open(sys.argv[1], encoding="utf-8").read(), "setup", "exec"), g)
+resultat = g["_kjor_visning"]("for i in range(100):\\n    print('hei')\\nprint('etter')\\n")
+sys.stdout = sys.__stdout__
+print(json.dumps({"resultat": resultat, "linjer": teller["n"]}))
+`;
+  const cwd = mkdtempSync(join(tmpdir(), "kjoring-"));
+  const r = spawnSync(PY, ["-c", driver, SETUP, JSON.stringify(TOM)], { cwd, encoding: "utf-8" });
+  assert.equal(r.status, 0, r.stderr);
+  const out = JSON.parse(r.stdout.trim().split("\n").pop());
+  assert.equal(out.resultat, "grense");
+  assert.equal(out.linjer, 3, "linjene etter grensen sendes ikke videre");
 });

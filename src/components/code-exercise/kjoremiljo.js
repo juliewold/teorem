@@ -12,7 +12,11 @@ let utskriftTegn = 0;
 let stum = false;
 let grenseNådd = false;
 
-const send = (melding) => parent.postMessage(melding, "*");
+// Tilfeldig token for denne kjøringen, satt fra oppsett-meldingen. Den finnes bare i denne modulen,
+// så elevkoden i Python kan ikke lese den.
+let token = null;
+
+const send = (melding) => parent.postMessage({ ...melding, token }, "*");
 
 // Returnerer false når grensen er nådd, slik at Python-siden stopper koden med en gang.
 function skriv(linje) {
@@ -47,6 +51,7 @@ function sendFeil(e) {
 }
 
 async function oppsett(d) {
+  token = typeof d.token === "string" ? d.token : null;
   await klar;
   if (!py) return;
   if (Array.isArray(d.pakker) && d.pakker.length > 0) await py.loadPackage(d.pakker);
