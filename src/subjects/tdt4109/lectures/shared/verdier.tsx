@@ -7,7 +7,7 @@ import { minneFra, PythonFeil, regnUt, vis, type Feil, type TypeNavn, type Verdi
 export function VerdiTekst({ verdi, utenType }: { verdi: Verdi; utenType?: boolean }) {
   return (
     <span className="itgk-verdi">
-      <code className={verdi.type === "str" ? "is-tekst" : ["int", "float", "bool"].includes(verdi.type) ? "is-tall" : undefined}>{vis(verdi)}</code>
+      <code className={verdi.type === "str" ? "is-tekst" : verdi.type === "bool" ? "is-bool" : ["int", "float"].includes(verdi.type) ? "is-tall" : undefined}>{vis(verdi)}</code>
       {!utenType && verdi.type !== "type" && verdi.type !== "NoneType" && <small>{verdi.type}</small>}
     </span>
   );
@@ -36,7 +36,7 @@ export function Deler({ deler }: { deler: { kode: string; navn: string; type?: T
     <figure className="itgk-deler">
       {deler.map((del, i) => (
         <span key={i} className="itgk-del">
-          <code className={del.type === "str" ? "is-tekst" : del.type ? "is-tall" : undefined}>{del.kode}</code>
+          <code className={del.type === "str" ? "is-tekst" : del.type === "bool" ? "is-bool" : del.type ? "is-tall" : undefined}>{del.kode}</code>
           <span>{del.navn}</span>
         </span>
       ))}

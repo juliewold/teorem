@@ -219,7 +219,7 @@ const MONSTRE: [Token["slag"], RegExp][] = [
   ["mellomrom", /^\s+/],
   ["kommentar", /^#.*/],
   ["tall", /^(?:\d[\d_]*\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/],
-  ["tekst", /^(?:""".*?"""|[fFrR]?'(?:\\.|[^'\\])*'|[fFrR]?"(?:\\.|[^"\\])*")/],
+  ["tekst", /^(?:"""[\s\S]*?"""|'''[\s\S]*?'''|[fFrR]?'(?:\\.|[^'\\])*'|[fFrR]?"(?:\\.|[^"\\])*")/],
   ["navn", /^[\p{L}_][\p{L}\p{N}_]*/u],
   ["op", /^(?:\*\*=|\/\/=|\*\*|\/\/|==|!=|<=|>=|\+=|-=|\*=|\/=|%=|\|=|&=|[-+*/%<>=(),:[\]{}.|&^])/],
 ];
@@ -569,7 +569,7 @@ class Parser {
     if (token.slag === "tekst") {
       if (/^f/i.test(token.tekst)) return lesFstreng(token.tekst);
       if (/^r/i.test(token.tekst)) return { slag: "verdi", kilde: token.tekst, verdi: { type: "str", v: token.tekst.slice(2, -1) } };
-      const n = token.tekst.startsWith('"""') ? 3 : 1;
+      const n = /^("""|''')/.test(token.tekst) ? 3 : 1;
       return { slag: "verdi", kilde: token.tekst, verdi: { type: "str", v: avkod(token.tekst.slice(n, -n)) } };
     }
     if (token.slag === "navn") {
@@ -1346,7 +1346,7 @@ function sisteOperasjon({ op, v, h }: Extract<Node, { slag: "bin" }>): string {
   if (typer.includes("bool")) return "True teller som 1, og False teller som 0.";
   if (op === "//") return "Hvor mange hele ganger det går opp.";
   if (op === "%") return "Resten som blir til overs.";
-  return "To heltall gir et heltall.";
+  return "Begge tallene er heltall, så svaret er et heltall.";
 }
 
 function kallGrunn({ navn, args }: Extract<Node, { slag: "kall" }>): string {
@@ -1652,7 +1652,8 @@ export type Kjoring = { steg: ProgramSteg[]; utskrift: string[]; raa: string; fe
 export const INN = "\u0002";
 export const UT = "\u0003";
 
-type Linje = { nr: number; innrykk: number; kilde: string };
+/** `raa` er linjen slik den står i programmet. Den trengs inne i en tekst med tre anførselstegn, der innrykket er en del av teksten. */
+type Linje = { nr: number; innrykk: number; kilde: string; raa?: string };
 class Lesefeil extends Error {
   readonly feil: Feil & { linje: number };
   constructor(feil: Feil, linje: number) {
@@ -1668,14 +1669,21 @@ function samleLinjer(linjer: Linje[]): Linje[] {
   for (let i = 0; i < linjer.length; i++) {
     let kilde = linjer[i].kilde;
     let j = i;
-    while (dybde(kilde) > 0 && j + 1 < linjer.length) kilde += ` ${linjer[++j].kilde}`;
-    // Blir parentesen aldri lukket, er det en feil på linjen den ble åpnet.
-    const lukket = dybde(kilde) <= 0;
+    // Inne i en tekst med tre anførselstegn er linjeskiftet en del av teksten, og innrykket står i den rå linjen.
+    while ((dybde(kilde) > 0 || aapenTrippel(kilde)) && j + 1 < linjer.length) {
+      const neste = linjer[++j];
+      kilde += aapenTrippel(kilde) ? `\n${neste.raa ?? neste.kilde}` : ` ${neste.kilde}`;
+    }
+    // Blir parentesen eller teksten aldri lukket, er det en feil på linjen den ble åpnet.
+    const lukket = dybde(kilde) <= 0 && !aapenTrippel(kilde);
     ut.push(lukket ? { ...linjer[i], kilde } : linjer[i]);
     if (lukket) i = j;
   }
   return ut;
 }
+
+/** Er det en tekst med tre anførselstegn som ikke er lukket ennå? Antall forekomster er oddetall når den er åpen. */
+const aapenTrippel = (kilde: string) => ['"""', "'''"].some(q => kilde.split(q).length % 2 === 0);
 
 const dybde = (kilde: string) => tokens(kilde).reduce((d, t) => d + (t.slag !== "op" ? 0 : "([{".includes(t.tekst) ? 1 : ")]}".includes(t.tekst) ? -1 : 0), 0);
 
@@ -1697,7 +1705,7 @@ class Programleser {
   private i = 0;
   private readonly linjer: Linje[];
   constructor(kilde: string) {
-    this.linjer = samleLinjer(kilde.split("\n").map((l, i) => ({ nr: i + 1, innrykk: l.length - l.trimStart().length, kilde: l.trim() })))
+    this.linjer = samleLinjer(kilde.split("\n").map((l, i) => ({ nr: i + 1, innrykk: l.length - l.trimStart().length, kilde: l.trim(), raa: l })))
       .filter(l => tokens(l.kilde).some(t => t.slag !== "mellomrom" && t.slag !== "kommentar"));
   }
 
@@ -2362,4 +2370,10 @@ export function kjorProgram(kilde: string, svar: string[] = [], filer: Record<st
     return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa, feil: e.feil, filer: Object.fromEntries(kjorer.filer) };
   }
   return { steg: kjorer.steg, utskrift: kjorer.linjer(), raa: kjorer.raa, filer: Object.fromEntries(kjorer.filer) };
+}
+
+/** Linjene som er forskjellige i to versjoner av et program, talt fra 1. Brukes til å markere retting i koden. */
+export function endretLinjer(foer: string, etter: string): number[] {
+  const a = foer.split("\n"), b = etter.split("\n");
+  return a.map((linje, i) => (linje !== b[i] ? i + 1 : 0)).filter(Boolean);
 }
