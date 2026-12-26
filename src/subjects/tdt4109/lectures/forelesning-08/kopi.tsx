@@ -35,10 +35,11 @@ export function TemaKopi() {
           [<code>b = a[:]</code>, "ny ytre liste, felles rader", "samme tall"],
           [<code>b = a.copy()</code>, "ny ytre liste, felles rader", "helt egen kopi"],
           [<code>b = copy.deepcopy(a)</code>, "helt egen kopi", "helt egen kopi"],
+          [<code>b = a.reshape(…)</code>, "gjelder ikke", "ny form, samme tall"],
         ]}
       />
       <VanligFeil><code>[[0] * 3] * 2</code> gir to navn på den samme raden, som i forelesning 6. <code>np.zeros((2, 3))</code> har ikke det problemet.</VanligFeil>
-      <Husk>Utdrag av liste: kopi. Utdrag av array: samme tall. Er du i tvil, bruk <code>.copy()</code>.</Husk>
+      <Husk>Utdrag av liste: kopi. Utdrag og reshape av array: samme tall. Er du i tvil, bruk <code>.copy()</code>.</Husk>
 
       <ProvSelv svar={<KodeMedUtskrift kode={PROGRAM.prov9} />}>
         <p>Hvilke av navnene deler tall med <code>m</code>? Hva skrives ut?</p>
