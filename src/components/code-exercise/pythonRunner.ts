@@ -13,6 +13,7 @@ export const TIDSGRENSE_LASTING_MS = 60000;
 const CSP = [
   "default-src 'none'",
   "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
+  "worker-src blob:",
   "connect-src https://cdn.jsdelivr.net",
   "style-src 'unsafe-inline'",
   "img-src 'none'",
@@ -20,9 +21,19 @@ const CSP = [
   "form-action 'none'",
 ].join("; ");
 
+// Iframen starter workeren fra en blob-URL og videresender meldinger mellom forelderen og workeren.
+// Workeren kjører på egen tråd, så en endeløs løkke ikke blokkerer siden, også i Safari.
+const WORKER_SOM_TEKST = JSON.stringify(KJOREMILJO_JS).replace(/</g, "\\u003c");
 const SIDE = `<!doctype html><html lang="nb"><head><meta charset="utf-8">` +
   `<meta http-equiv="Content-Security-Policy" content="${CSP}"></head>` +
-  `<body><script type="module">${KJOREMILJO_JS}</script></body></html>`;
+  `<body><script type="module">` +
+  `try {` +
+  `const arbeider = new Worker(URL.createObjectURL(new Blob([${WORKER_SOM_TEKST}], { type: "text/javascript" })));` +
+  `arbeider.onmessage = (e) => parent.postMessage(e.data, "*");` +
+  `arbeider.onerror = () => parent.postMessage({ type: "lastefeil" }, "*");` +
+  `window.addEventListener("message", (e) => { if (e.source === parent) arbeider.postMessage(e.data); });` +
+  `} catch (e) { parent.postMessage({ type: "lastefeil", melding: String(e) }, "*"); }` +
+  `</script></body></html>`;
 
 export type Kjoring =
   | { status: "ferdig"; utskrift: string; feil: Feil | null; tester: Testsvar[] }
@@ -119,6 +130,8 @@ export async function kjorPython(
   frame.srcdoc = SIDE;
   const kanal = lagKanal(frame);
   document.body.appendChild(frame);
+  // Hvilken del av kjøringen som pågår, så en tidsgrense gir riktig melding.
+  let del: "lasting" | "oppsett" | "kjoring" = "lasting";
 
   try {
     onFase?.(harLastetPython ? "laster" : "laster-forste");
@@ -127,6 +140,7 @@ export async function kjorPython(
       return { status: "lastefeil", melding: "Python kunne ikke lastes. Sjekk nettforbindelsen og prøv igjen." };
     }
     harLastetPython = true;
+    del = "oppsett";
 
     const token = lagToken();
     kanal.settToken(token);
@@ -137,6 +151,7 @@ export async function kjorPython(
     }
 
     onFase?.("kjorer");
+    del = "kjoring";
     kanal.send({
       type: "kjor",
       kode,
@@ -150,6 +165,12 @@ export async function kjorPython(
     return { status: "stoppet" };
   } catch {
     // Tidsgrensen er nådd. Iframen fjernes under, og det stopper alt som kjører der.
+    if (del === "lasting") {
+      return { status: "lastefeil", melding: "Python kunne ikke lastes. Sjekk nettforbindelsen og prøv igjen." };
+    }
+    if (del === "oppsett") {
+      return { status: "lastefeil", melding: "Tilleggspakkene kunne ikke lastes. Prøv igjen." };
+    }
     return { status: "stoppet" };
   } finally {
     kanal.lukk();

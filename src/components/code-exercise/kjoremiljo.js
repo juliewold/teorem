@@ -1,9 +1,12 @@
-// Kjøremiljøet for kodeoppgaver. Dette skriptet kjører i en iframe med sandbox="allow-scripts" og uten
-// same-origin. Iframen har derfor egen opprinnelse uten tilgang til Teorems innlogging, cookies, lagring eller
-// API-er. Forelderen styrer tidsgrensen og fjerner iframen når en kjøring er ferdig. Her skjer bare kjøringen.
-// Meldinger tas bare imot fra forelderen, og bare kjente typer behandles.
+// Kjøremiljøet for kodeoppgaver. Dette er en Web Worker, som iframen starter for hver kjøring.
+// Iframen har egen opprinnelse (sandbox="allow-scripts" uten same-origin), så den har ingen tilgang til Teorems
+// innlogging, cookies, lagring eller API-er. Workeren kjører på egen tråd. Da blokkerer en endeløs løkke ikke
+// siden, og tidsgrensen i forelderen virker også i Safari, der iframen ellers deler hovedtråden med siden.
+// Iframen videresender meldinger mellom forelderen og workeren. Svar får tokenen fra workeren selv.
 
-const PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.mjs";
+// Klassisk skript, lastet med importScripts. En ES-modul-import fra CDN i en modul-arbeider feilet i Chromium
+// under CSP. Med importScripts fungerer lasting i Chromium og WebKit.
+const PYODIDE_JS_URL = "https://cdn.jsdelivr.net/pyodide/v0.28.0/full/pyodide.js";
 // Må være lik UTSKRIFTSGRENSE_TEGN i kjoremiljoProtokoll.ts.
 const UTSKRIFTSGRENSE = 4000;
 
@@ -16,7 +19,7 @@ let grenseNådd = false;
 // så elevkoden i Python kan ikke lese den.
 let token = null;
 
-const send = (melding) => parent.postMessage({ ...melding, token }, "*");
+const send = (melding) => self.postMessage({ ...melding, token });
 
 // Returnerer false når grensen er nådd, slik at Python-siden stopper koden med en gang.
 function skriv(linje) {
@@ -33,7 +36,8 @@ function skriv(linje) {
 
 let py = null;
 const klar = (async () => {
-  const { loadPyodide } = await import(PYODIDE_URL);
+  importScripts(PYODIDE_JS_URL);
+  const { loadPyodide } = self;
   py = await loadPyodide({ stdout: skriv, stderr: skriv });
   send({ type: "klar" });
 })().catch((e) => send({ type: "lastefeil", melding: String(e) }));
@@ -94,8 +98,8 @@ async function kjor(d) {
 }
 
 let kø = Promise.resolve();
-window.addEventListener("message", (e) => {
-  if (e.source !== parent) return;
+// Workeren får bare meldinger fra iframen, og iframen er den eneste som har en referanse til den.
+self.addEventListener("message", (e) => {
   const d = e.data;
   if (!d || typeof d !== "object") return;
   if (d.type === "oppsett") kø = kø.then(() => oppsett(d)).catch(sendFeil);
