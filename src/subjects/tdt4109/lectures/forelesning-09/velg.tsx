@@ -55,7 +55,7 @@ export function TemaVelg() {
       </ProvSelv>
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.gjester} />
-        <p>Navnet er nøkkelen, for det er det du slår opp på. Allergiene er en liste, for noen har ingen og noen har flere. Antallet per rett telles i en ordbok, og allergiene samles i en mengde fordi hver skal nevnes én gang.</p>
+        <p>Den ytre ordboken har navnet som nøkkel, så du kan slå opp en gjest. Hver gjest er en ordbok med maten og en liste over allergiene, for noen har ingen og noen har flere. Antallet per rett telles i en egen ordbok. Alle allergiene samles i en mengde fordi hver skal nevnes én gang.</p>
       </>}>
         <p>Gjester svarer på hvilken mat de vil ha, og hvilke allergier de har. Du skal kunne slå opp en gjest, telle hvor mange som vil ha hver rett, og lage en liste over alle allergiene uten gjentakelser. Hvordan lagrer du svarene?</p>
       </ProvSelv>
