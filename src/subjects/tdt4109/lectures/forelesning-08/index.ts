@@ -21,7 +21,7 @@ export const LECTURE_F8 = defineLecture({
     { id: 11, label: "8.11", title: "Tall fra en fil" },
     { id: 12, label: "8.12", title: "Tegn grafer" },
     { id: 13, label: "8.13", title: "Søyler, kaker og histogram" },
-    { id: 14, label: "8.14", title: "Oppgaver på eksamensnivå" },
+    { id: 14, label: "8.14", title: "Oppgaver med NumPy" },
     { id: 15, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),

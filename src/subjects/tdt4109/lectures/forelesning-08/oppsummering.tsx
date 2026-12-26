@@ -15,7 +15,7 @@ export function OppsummeringF8() {
         <li><code>len(m)</code> er antall rader, og <code>len(m[0])</code> er antall kolonner.</li>
         <li>Det du vil ha ett svar per, står i den ytre løkken.</li>
         <li>Et utdrag av en array viser de samme tallene. Bruk <code>.copy()</code> for en egen utgave.</li>
-        <li><code>reshape</code> gir en array tilbake. <code>resize</code> endrer arrayen og gir <code>None</code>.</li>
+        <li><code>reshape</code> gir en ny form av de samme tallene, og deler dem med den gamle arrayen. <code>a.resize</code> endrer <code>a</code> og gir <code>None</code>. <code>np.resize</code> gir en ny array.</li>
         <li>Graf: x med <code>linspace</code>, y med formelen, <code>ax.plot(x, y)</code> og <code>plt.show()</code>.</li>
       </ul>
 
