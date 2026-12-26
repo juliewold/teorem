@@ -1,7 +1,7 @@
 import { Rutenett } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { PROGRAM } from "./eksempler";
+import { NP_RESIZE, PROGRAM } from "./eksempler";
 
 // Tema 8.10: reshape, resize, tolist og transponering.
 export function TemaForm() {
@@ -12,17 +12,27 @@ export function TemaForm() {
       <p>Tallene fylles inn rad for rad. <code>a</code> har fortsatt formen sin, for <code>reshape</code> gir svaret tilbake.</p>
       <p>Alle plassene må fylles. To rader med fire krever åtte tall:</p>
       <KodeMedUtskrift kode={PROGRAM.reshapeFeil} />
+      <p><code>reshape</code> lager et nytt array-objekt, men det deler tallene med <code>a</code>. Endrer du et tall i <code>b</code>, endres også <code>a</code>:</p>
+      <KodeMedUtskrift kode={PROGRAM.reshapeDeler} />
 
       <h3>resize endrer arrayen selv</h3>
       <p>Navnet ligner, men metoden gjør noe annet. <code>resize</code> endrer arrayen og gir <code>None</code>. Mangler det tall, fyller den på med nuller:</p>
       <KodeMedUtskrift kode={PROGRAM.resize} />
       <p>Er det for mange tall, blir resten kuttet:</p>
       <KodeMedUtskrift kode={PROGRAM.resizeMindre} />
+      <p><code>np.resize</code> er en funksjon, ikke en metode. Den lager en ny array og gjentar tallene fra starten når det mangler. Her blir første utskrift <code>[[0 1 2 3] [4 5 0 1]]</code>, mens <code>a</code> er uendret:</p>
+      <Kode kode={NP_RESIZE} />
       <Tabell
-        kolonner={["", <code>a.reshape(2, 3)</code>, <code>a.resize((2, 3))</code>]}
-        rader={[["Gir tilbake", "en array med ny form", "None"], ["Endrer a", "nei", "ja"], ["For få tall", "ValueError", "fyller på med 0"], ["For mange tall", "ValueError", "kutter resten"]]}
+        kolonner={["", <code>a.reshape(2, 3)</code>, <code>a.resize((2, 3))</code>, <code>np.resize(a, (2, 3))</code>]}
+        rader={[
+          ["Gir tilbake", "ny array med ny form", "None", "ny array med ny form"],
+          ["Endrer a", "nei", "ja", "nei"],
+          ["For få tall", "ValueError", "fyller på med 0", "gjentar tallene"],
+          ["For mange tall", "ValueError", "kutter resten", "kutter resten"],
+        ]}
       />
       <VanligFeil><code>a = a.resize((2, 3))</code> gjør <code>a</code> til <code>None</code>. Det er samme felle som <code>liste = liste.sort()</code>.</VanligFeil>
+      <p>Kurset bruker NumPy 2.2.6. I NumPy 2.5 med Python 3.14 kan <code>a.resize()</code> gi <code>ValueError</code> i eksemplene over. Får du den feilen, er det versjonsforskjell og ikke feil i koden din. <code>reshape</code> og <code>np.resize</code> gir ikke denne feilen.</p>
 
       <h3>Fra array til liste</h3>
       <KodeMedUtskrift kode={PROGRAM.tolist} />
@@ -34,7 +44,7 @@ export function TemaForm() {
       <Rutenett navn="m" uttrykk="np.array([[1, 2, 3], [4, 5, 6]])" valg={["m[0]"]} utenSvar />
       <Rutenett navn="m" uttrykk="np.array([[1, 4], [2, 5], [3, 6]])" valg={["m[:, 0]"]} utenSvar />
       <p>Raden øverst er blitt kolonnen til venstre. Formen går fra (2, 3) til (3, 2).</p>
-      <Husk><code>reshape</code> gir tilbake. <code>resize</code> endrer.</Husk>
+      <Husk><code>reshape</code> gir en ny form av de samme tallene. <code>a.resize</code> endrer <code>a</code>. <code>np.resize</code> gir en ny array.</Husk>
 
       <ProvSelv svar={<KodeMedUtskrift kode={PROGRAM.prov10} />}>
         <p>Hvilken av metodene endrer <code>a</code>? Hva skrives ut?</p>
