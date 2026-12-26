@@ -28,7 +28,7 @@ export function TemaLokale() {
       <h3>Hvert kall starter på nytt</h3>
       <KodeMedUtskrift kode={PROGRAM.hvertKall} />
       <p>Funksjonen kalles tre ganger, men svaret er 1. Hver gang lages en ny <code>antall</code> som starter på 0. Skal noe huskes mellom kallene, må det sendes inn som argument og returneres.</p>
-      <VanligFeil>På eksamen er det lett å blande sammen variabler med samme navn. Skriv navnet på funksjonen foran i sporingen din, for eksempel «f: a = 5» og «hoved: a = 1».</VanligFeil>
+      <VanligFeil>Det er lett å blande sammen variabler med samme navn. Skriv navnet på funksjonen foran i sporingen din, for eksempel «f: a = 5» og «hoved: a = 1».</VanligFeil>
 
       <ProvSelv svar={<>
         <Sporing kode={PROGRAM.prov1} />

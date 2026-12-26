@@ -34,7 +34,7 @@ export function OversiktF6() {
           <p>Kolonner og regning med hele tabeller kommer i forelesning 8.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Lister går igjen i mange av oppgavene. Høsten 2025 var slicing (4 %), listemetoder, listeoperasjoner og en liste med tupler (6,4 %) egne oppgaver, og de fleste funksjonene du skal skrive selv, får inn en liste. Tema 6.12 har åtte oppgaver av samme type.</p>
+          <p>Lister er med i mange av oppgavene. De fleste funksjonene du skal skrive selv, får inn en liste. Tema 6.12 øver på oppgaver der lister, løkker og funksjoner brukes sammen.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
