@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Metoder, Plasser, Utdrag } from "../shared/samlinger";
 import { METODER, PROGRAM } from "./eksempler";
+import { DOMENE } from "./oppgaver";
 
 // Tema 7.4: find, rfind, index og count, og klipping ut fra et treff.
 export function TemaLet() {
@@ -42,6 +44,9 @@ export function TemaLet() {
       <VanligFeil><code>if s.find("@"):</code> er feil sjekk. −1 regnes som sant, og et treff på plass 0 regnes som usant. Skriv <code>if s.find("@") != -1:</code> eller <code>if "@" in s:</code>.</VanligFeil>
       <Husk><code>s[:i]</code> er det foran plass i. <code>s[i + 1:]</code> er det bak.</Husk>
 
+      <h3>Skriv selv</h3>
+      <p>Klipp ut domenet etter @-tegnet. Husk at find gir −1 når tegnet mangler.</p>
+      <KodeOppgave oppgave={DOMENE} />
       <ProvSelv svar={<>
         <Plasser uttrykk="'to og to er 4'" />
         <KodeMedUtskrift kode={PROGRAM.prov4} />

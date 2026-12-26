@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Splitt } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { SUM_KOMMA } from "./oppgaver";
 
 const rad = (uttrykk: string, regel: string) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} utenType />, regel];
 
@@ -52,6 +54,9 @@ export function TemaSplitt() {
         <Kode kode={PROGRAM.mapProv} />
       </ProvSelv>
 
+      <h3>Skriv selv</h3>
+      <p>Del linjen, gjør hvert element om til et tall, og legg sammen.</p>
+      <KodeOppgave oppgave={SUM_KOMMA} />
       <h3>Først linjer, så deler</h3>
       <p>Har du flere linjer, deler du to ganger. Først på linjeskift, og så hver linje på skilletegnet. Slik leses de fleste datafiler, og du møter det igjen i forelesning 10.</p>
       <KodeMedUtskrift kode={PROGRAM.linjer} />

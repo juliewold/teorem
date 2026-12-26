@@ -1,9 +1,11 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { Kodesporing } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
+import { KOMPRIMER } from "./oppgaver";
 
 // Tema 7.11: oppgaver med tekst.
 export function TemaEksamen() {
@@ -99,13 +101,8 @@ export function TemaEksamen() {
 
       <h3>Oppgave 8: Tell like tegn på rad</h3>
       <p><code>komprimer("aaabcc")</code> skal gi <code>"a3b1c2"</code>: hvert tegn, fulgt av hvor mange ganger det kommer på rad.</p>
-      <ProvSelv svar={<>
-        <Kode kode={PROGRAM.komprimer} />
-        <Testtabell kode={PROGRAM.komprimer} tester={TESTER.komprimer} />
-        <p>Den ytre løkken hopper til starten av neste rekke. Den indre teller hvor lang rekken er. <code>i + antall &lt; len(s)</code> står først, slik at koden ikke leser utenfor teksten.</p>
-      </>}>
-        <p>Hvorfor passer <code>while</code> bedre enn <code>for</code> her?</p>
-      </ProvSelv>
+      <p>Hvorfor passer <code>while</code> bedre enn <code>for</code> her? Tenk over det før du skriver.</p>
+      <KodeOppgave oppgave={KOMPRIMER} />
       <Husk>Spør deg selv: Skal svaret være tekst, tall eller liste? Er noe tomt, eller mangler noe? Har jeg tatt vare på svaret fra metoden?</Husk>
     </div>
   );

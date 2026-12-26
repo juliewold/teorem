@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Splitt } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Utregning } from "../shared/utregning";
 import { PROGRAM } from "./eksempler";
+import { SUM_AV_TALL } from "./oppgaver";
 
 // Tema 7.10: hent tall ut av tekst.
 export function TemaTall() {
@@ -50,6 +52,9 @@ export function TemaTall() {
       <VanligFeil><code>"3" * 60</code> gjentar teksten 60 ganger. Gjør om til tall <i>før</i> du regner: <code>int("3") * 60</code>.</VanligFeil>
       <Husk>Prøv alltid funksjonen med en vanlig verdi, en med ett siffer og en der noe mangler.</Husk>
 
+      <h3>Skriv selv</h3>
+      <p>Finn tallene i teksten, og ignorer ordene som ikke er tall.</p>
+      <KodeOppgave oppgave={SUM_AV_TALL} />
       <ProvSelv svar={<KodeMedUtskrift kode={PROGRAM.prov10} />}>
         <p>Følg hver av de to tekstene gjennom funksjonen. Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov10} />

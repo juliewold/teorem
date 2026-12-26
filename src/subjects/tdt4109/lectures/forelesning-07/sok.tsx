@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { Plasser, Utdrag } from "../shared/samlinger";
 import { PROGRAM } from "./eksempler";
+import { ANTALL_TREFF } from "./oppgaver";
 
 // Tema 7.7: søk og sammenligning med egne løkker.
 export function TemaSok() {
@@ -22,6 +24,9 @@ export function TemaSok() {
 
       <h3>Sammenlign to tekster tegn for tegn</h3>
       <p>Hvor er den første forskjellen? Løkken må stoppe når den korteste teksten er slutt:</p>
+      <h3>Skriv selv</h3>
+      <p>Tell treffene selv, også når de overlapper. Vinduet fra eksempelet over er nøkkelen.</p>
+      <KodeOppgave oppgave={ANTALL_TREFF} />
       <KodeMedUtskrift kode={PROGRAM.forskjell} />
       <Tabell
         kolonner={["Situasjon", "Svar"]}
