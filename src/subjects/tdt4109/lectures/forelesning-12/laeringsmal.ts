@@ -17,7 +17,7 @@ export const LAERINGSMAL_F12: Laeringsmal[] = [
   { kode: "12.12", tekst: "Lese et datasett fra fil og sette funksjonene sammen til et program.", temaer: [13], kilder: ["Øving 7", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "12.13", tekst: "Bruke tiden på eksamen godt og få poeng også når du står fast.", temaer: [14], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
   { kode: "12.14", tekst: "Løse et helt oppgavesett om ett datasett.", temaer: [15], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
-  { kode: "12.15", tekst: "Forklare hva Git gjør, og kjenne igjen de vanligste kommandoene.", temaer: [17], kilder: ["Emneplanen", "Git-øving 1", "Git-øving 2", "Tidligere eksamener"], kunnskap: "grunn", merknad: "Git har vært spurt om på eksamen i 2023 og 2024." },
+  { kode: "12.15", tekst: "Forklare hva Git gjør, og kjenne igjen de vanligste kommandoene.", temaer: [17], kilder: ["Emneplanen", "Git-øving 1", "Git-øving 2", "Tidligere eksamener"], kunnskap: "grunn", merknad: "Git er spurt om på eksamen i 2023." },
   { kode: "12.16", tekst: "Forklare hva en klasse og et objekt er, og kjenne igjen et metodekall.", temaer: [18], kilder: ["Emneplanen"], kunnskap: "grunn", merknad: "Du skal kjenne til ideen. Å skrive egne klasser er ikke pensum." },
   { kode: "12.17", tekst: "Bruke KI til å lære, og kontrollere koden du får.", temaer: [19], kilder: ["Emneplanen"], kunnskap: "grunn" },
 ];

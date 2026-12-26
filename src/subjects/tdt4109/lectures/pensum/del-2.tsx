@@ -202,7 +202,7 @@ export function Del12() {
           ["KI", "bruk bare kode du kan forklare og har testet"],
         ]}
       />
-      <p>Løkkene du trenger, står under <a href={`${FL_BASE}/pensum#monstre`}>Mønstre på eksamen</a>. Tren på et helt sett i tema <Tema nr="12.14" />.</p>
+      <p>Løkkene du trenger, står under <a href={`${FL_BASE}/pensum#monstre`}>Vanlige mønstre</a>. Tren på et helt sett i tema <Tema nr="12.14" />.</p>
       <LesMer temaer={["12.1", "12.4", "12.6", "12.7", "12.15"]} />
     </>
   );

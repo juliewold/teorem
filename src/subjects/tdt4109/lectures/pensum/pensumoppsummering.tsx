@@ -22,7 +22,7 @@ const PA_TVERS: Del[] = [
   { id: "operatorer", tittel: "Samme tegn, ulik betydning", C: Operatorer },
   { id: "endrer", tittel: "Endrer den, eller gir den noe nytt?", C: EndrerEllerNytt },
   { id: "forveksles", tittel: "Lett å blande", C: Forveksles },
-  { id: "monstre", tittel: "Mønstre på eksamen", C: Monstre },
+  { id: "monstre", tittel: "Vanlige mønstre", C: Monstre },
   { id: "feilmeldinger", tittel: "Feilmeldinger", C: Feilmeldinger },
   { id: "sjekk", tittel: "Siste sjekk", C: SisteSjekk },
 ];
