@@ -1,5 +1,6 @@
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { Kalltre } from "../shared/kall";
 import { Sporing } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 
@@ -22,7 +23,9 @@ export function TemaKallrekkefolge() {
 
       <h3>En funksjon kan kalle en annen</h3>
       <Sporing kode={PROGRAM.kallerAnnen} />
-      <p>Den som ble kalt sist, blir ferdig først. <code>volum</code> må vente på <code>grunnflate</code>, og <code>print</code> må vente på <code>volum</code>. Slik kan du løse en stor oppgave med flere små funksjoner.</p>
+      <p>Den som ble kalt sist, blir ferdig først. <code>volum</code> må vente på <code>grunnflate</code>, og <code>print</code> må vente på <code>volum</code>. Figuren viser hvem som kaller hvem:</p>
+      <Kalltre kode={PROGRAM.kallerAnnen} tittel="Hovedprogrammet kaller volum, som kaller grunnflate" />
+      <p>Slik kan du løse en stor oppgave med flere små funksjoner.</p>
       <p>Det spiller ingen rolle hvilken av de to funksjonene som er skrevet først i koden. Begge må bare være definert før linjen som setter det hele i gang.</p>
 
       <h3>Kall inni kall</h3>

@@ -112,6 +112,17 @@ export function TemaEksamen() {
       </>}>
         <p>Regn ut et enkelt eksempel for hånd først, så du vet hva svaret skal bli.</p>
       </ProvSelv>
+      <h3>Oppgave 7: Les eksemplene</h3>
+      <p>Skriv funksjonen <code>gjennomsnitt(a, b, c)</code> slik at eksemplene under stemmer. Den skal returnere svaret og ikke skrive det ut.</p>
+      <Kode kode={">>> gjennomsnitt(4, 5, 6)\n5.0\n>>> gjennomsnitt(1, 2, 2)\n1.6666666666666667"} />
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.gjennomsnittEks} />
+        <p>Eksemplene er de samme som utskriftene av programmet, så du kan kontrollere svaret med dem. Funksjonen gir et desimaltall fordi <code>/</code> alltid gir float.</p>
+      </>}>
+        <p>Regn ut det første eksemplet for hånd før du skriver koden: (4 + 5 + 6) / 3.</p>
+      </ProvSelv>
+      <p className="itgk-merk">Laget av Teorem.</p>
+
       <Husk>Se etter tre ting i oppgaveteksten: hva funksjonen heter, hvilke parametre den har, og om den skal returnere eller skrive ut.</Husk>
     </div>
   );

@@ -13,6 +13,9 @@ print("Plass" + 12)`,
 print()
 print("Melk")`,
   linjeskift: `print("Melk\\nBrød\\nEpler")`,
+  flerlinjet: `tekst = """Hei,
+du er her."""
+print(tekst)`,
   sep: `print(24, 12, 2026, sep=".")
 print("T", "R", "D", sep="")`,
   end: `print("Laster", end="...")
@@ -26,6 +29,11 @@ print("Slutt")`,
 print("Hei,", navn)`,
   inputGlemt: `input("Favorittdyr? ")
 print("Ferdig")`,
+  inputInlinje: `print("Hyggelig å møte deg,", input("Hva heter du? "))
+print("Ha en fin dag,", input("Hva heter du? "))`,
+  inputNavn: `navn = input("Hva heter du? ")
+print("Hyggelig å møte deg,", navn)
+print("Ha en fin dag,", navn)`,
   inputTekst: `tall = input("Skriv et tall: ")
 print(tall * 2)`,
   inputPluss: `tall = input("Skriv et tall: ")
@@ -130,12 +138,6 @@ print(math.pi)`,
 
 radius = sqrt(16)
 print(pi * radius ** 2)`,
-  floorCeil: `import math
-
-elever = 50
-plasser = 12
-print(math.ceil(elever / plasser))
-print(math.floor(elever / plasser))`,
   prov5: `import math
 
 a = 6
@@ -204,6 +206,11 @@ print(svar)`,
     print(x ** 2)
 
 print(kvadrat(4) + 1)`,
+  snittRetur: `def snitt(a, b):
+    return (a + b) / 2
+
+print("Målt:", snitt(18, 20))
+print(f"Prognose: {snitt(15, 21):.1f} grader")`,
   svarBorte: `def kvadrat(x):
     return x ** 2
 
@@ -313,6 +320,11 @@ print(f"Turen koster {pris} kr")`,
 km = float(input("Hvor langt? "))
 pris = bensin(km) * 22
 print(f"Turen koster {pris:.2f} kr")`,
+  gjennomsnittEks: `def gjennomsnitt(a, b, c):
+    return (a + b + c) / 3
+
+print(gjennomsnitt(4, 5, 6))
+print(gjennomsnitt(1, 2, 2))`,
   skrivSelv: `def per_person(total, tips, antall):
     med_tips = total * (1 + tips / 100)
     return med_tips / antall
@@ -328,6 +340,8 @@ print(f"Hver betaler {belop:.2f} kr")`,
 export const SVAR: Partial<Record<keyof typeof PROGRAM, string[]>> = {
   forsteInput: ["Mia"],
   inputGlemt: ["rev"],
+  inputInlinje: ["Mia", "Mia"],
+  inputNavn: ["Mia"],
   inputTekst: ["7"],
   inputPluss: ["7"],
   inputInt: ["7"],
