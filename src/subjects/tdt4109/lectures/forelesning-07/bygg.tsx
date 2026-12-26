@@ -1,9 +1,11 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Kodesporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { Utregning } from "../shared/utregning";
 import { PROGRAM } from "./eksempler";
+import { BARE_BOKSTAVER } from "./oppgaver";
 
 // Tema 7.6: gå gjennom en tekst og bygg en ny.
 export function TemaBygg() {
@@ -34,6 +36,9 @@ export function TemaBygg() {
       <VanligFeil>Å glemme <code>ny = ""</code> før løkken, eller å skrive den inne i løkken. Da starter den på nytt i hver runde.</VanligFeil>
       <Husk>Tom tekst før løkken, legg til i løkken, bruk resultatet etter løkken.</Husk>
 
+      <h3>Skriv selv</h3>
+      <p>Bygg en ny tekst tegn for tegn, og velg hvilke tegn som skal med.</p>
+      <KodeOppgave oppgave={BARE_BOKSTAVER} />
       <ProvSelv svar={<Kodesporing kode={PROGRAM.prov6} />}>
         <p>Lag en tabell med <code>i</code> og <code>ny</code>. Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov6} />

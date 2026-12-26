@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Deler, Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { OMVEND_ORD } from "./oppgaver";
 
 const rad = (uttrykk: string, regel: string) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} utenType />, regel];
 
@@ -42,6 +44,9 @@ export function TemaSett() {
       <VanligFeil><code>navn.join(", ")</code> gir AttributeError når <code>navn</code> er en liste. <code>join</code> hører til limet.</VanligFeil>
       <Husk><code>tekst.split(skille)</code> gir en liste. <code>lim.join(liste)</code> gir en tekst.</Husk>
 
+      <h3>Skriv selv</h3>
+      <p>Del opp, snu delene, og sett sammen igjen med et mellomrom mellom hvert ord.</p>
+      <KodeOppgave oppgave={OMVEND_ORD} />
       <ProvSelv svar={<KodeMedUtskrift kode={PROGRAM.prov9} />}>
         <p>Hva skrives ut? Husk hva <code>reverse</code> gjør med listen.</p>
         <Kode kode={PROGRAM.prov9} />
