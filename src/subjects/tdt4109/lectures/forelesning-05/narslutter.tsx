@@ -35,6 +35,12 @@ export function TemaNarSlutter() {
       <Husk>Skal svaret bygge på alle verdiene, må <code>return</code> stå etter løkken, på samme innrykk som <code>for</code>.</Husk>
       <VanligFeil>De to første versjonene gir riktig svar for noen av testene. Én vellykket prøve er derfor ikke nok til å si at en funksjon er riktig.</VanligFeil>
 
+      <h3>Returner svaret, skriv det ikke ut</h3>
+      <p>En funksjon som regner ut noe, bør returnere svaret. Da kan den som kaller funksjonen bruke svaret videre, skrive det ut, eller teste det. En funksjon som bare skriver ut, gir ingenting tilbake:</p>
+      <KodeMedUtskrift kode={PROGRAM.skrivUt} />
+      <p>Tallet 8 blir skrevet ut, men <code>svar</code> blir <code>None</code>. Da kan du ikke regne videre med det. Skriv ut der funksjonen kalles, for der vet du hva som skal vises.</p>
+      <Husk>En funksjon som regner ut noe, skal returnere det. Bare en funksjon som skal skrive ut noe, skal skrive det ut.</Husk>
+
       <h3>Returner betingelsen direkte</h3>
       <p>Skal funksjonen svare ja eller nei, kan du ofte klare deg uten <code>if</code>:</p>
       <Kode kode={PROGRAM.omvei} />

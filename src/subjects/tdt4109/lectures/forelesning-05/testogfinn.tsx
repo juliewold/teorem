@@ -31,7 +31,7 @@ export function TemaTestOgFinn() {
       <KodeMedUtskrift kode={PROGRAM.feilsok} />
       <p>Når du har Python tilgjengelig, kan du sette inn en <code>print</code> i løkken og se på verdiene underveis:</p>
       <KodeMedUtskrift kode={PROGRAM.feilsokPrint} />
-      <p><code>total</code> skulle vært 4, 10 og 18. I stedet blir den byttet ut i hver runde. Linje 4 mangler et plusstegn: <code>total += t</code>. For hånd er det sporingstabellen som gir deg det samme bildet.</p>
+      <p><code>total</code> skulle vært 4, 10 og 18. I stedet blir den byttet ut i hver runde. Linje 4 skriver over <code>total</code> i stedet for å legge til: det skal stå <code>total += t</code>, ikke <code>total = t</code>. For hånd er det sporingstabellen som gir deg det samme bildet.</p>
 
       <h3>Stopp programmet underveis</h3>
       <p>Med en <b>debugger</b> slipper du å skrive ekstra <code>print</code>. Programmet stopper der du vil, og du ser verdien til alle variablene. Det er sporingstabellen igjen, men nå fyller datamaskinen den ut:</p>

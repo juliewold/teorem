@@ -201,6 +201,11 @@ print(f(1, c=10))
 print(f(c=1, a=4))`,
 
   // 5.5
+  skrivUt: `def dobbel(x):
+    print(x * 2)
+
+svar = dobbel(4)
+print(svar)`,
   tidlig: `def snittfart(km, timer):
     if timer <= 0:
         return None
