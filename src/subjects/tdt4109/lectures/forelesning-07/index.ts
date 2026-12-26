@@ -18,7 +18,7 @@ export const LECTURE_F7 = defineLecture({
     { id: 8, label: "7.8", title: "Del en tekst med split" },
     { id: 9, label: "7.9", title: "Sett sammen med join" },
     { id: 10, label: "7.10", title: "Fra tekst til tall" },
-    { id: 11, label: "7.11", title: "Oppgaver på eksamensnivå" },
+    { id: 11, label: "7.11", title: "Oppgaver med tekst" },
     { id: 12, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),

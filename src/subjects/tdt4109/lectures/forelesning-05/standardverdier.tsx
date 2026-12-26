@@ -33,7 +33,7 @@ export function TemaStandardverdier() {
       <p>Ellers kunne ikke Python vite om <code>hils("Ada")</code> mente navnet eller hilsenen. I kallet gjelder det samme: Argumenter uten navn må stå før dem med navn.</p>
 
       <h3>En bryter som slås på ved behov</h3>
-      <p>På eksamen brukes ofte en parameter som er <code>False</code> til vanlig, og som endrer oppførselen når den er <code>True</code>:</p>
+      <p>Ofte brukes en parameter som er <code>False</code> til vanlig, og som endrer oppførselen når den er <code>True</code>:</p>
       <KodeMedUtskrift kode={PROGRAM.bryter} />
       <p>Betingelsen på linje 4 krever begge deler: Bryteren må være på, <i>og</i> tallet må være negativt.</p>
 
