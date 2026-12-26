@@ -61,7 +61,7 @@ export function TemaArgumenter() {
       <MutasjonOgTilordning />
 
       <h3>Slik tømmer du listen</h3>
-      <p>For å tømme listen må du endre selve listen:</p>
+      <p>Når <code>kurv = []</code> bare flytter navnet, er <code>handel</code> uendret. For å tømme listen må du endre selve listen:</p>
       <KodeMedUtskrift kode={PROGRAM.tommer} />
       <Husk>Spør deg selv: Står parameteren alene til venstre for <code>=</code>? Da merkes det ikke utenfor. Endres listen med en metode eller en plass? Da merkes det.</Husk>
 
