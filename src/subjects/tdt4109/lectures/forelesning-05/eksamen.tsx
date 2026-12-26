@@ -4,11 +4,11 @@ import { Kodesporing, Sporing } from "../shared/kodesporing";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
 
-// Tema 5.9: oppgaver på eksamensnivå.
+// Tema 5.9: oppgaver med funksjoner.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Eksamen prøver om du vet hvilken variabel som er hvilken, i hvilken rekkefølge linjene kjøres, og om du kan skrive en funksjon ut fra en beskrivelse.</p>
+      <p>Oppgavene øver på å se hvilken variabel som er hvilken, i hvilken rekkefølge linjene kjøres, og på å skrive en funksjon ut fra en beskrivelse.</p>
 
       <h3>Oppgave 1: Hvilke verdier har variablene?</h3>
       <Kode kode={PROGRAM.omfang} />
@@ -18,7 +18,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hva skrives ut?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som «Kodeforståelse 1» i 2023. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 2: I hvilken rekkefølge?</h3>
       <Kode kode={PROGRAM.sekvens} />
@@ -28,7 +28,7 @@ export function TemaEksamen() {
       </>}>
         <p>Skriv ned alle linjene som skrives ut, i riktig rekkefølge.</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som oppgavene om rekkefølge og funksjonskall høsten 2025. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Riktig eller galt?</h3>
       <Tabell
@@ -76,7 +76,7 @@ print(a, s)`} />
       </>}>
         <p>Hva skal stå på de fem plassene, og hva skrives ut?</p>
       </ProvSelv>
-      <p className="itgk-merk">Standardverdier og flere returverdier var med i oppgavene høsten 2025 og i august 2026. Oppgaven er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 5: Skriv to funksjoner</h3>
       <p>a) Skriv <code>snitt(tall)</code>, som returnerer gjennomsnittet av en liste med minst ett tall.</p>

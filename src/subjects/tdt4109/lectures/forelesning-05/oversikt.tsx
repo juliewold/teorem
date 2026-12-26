@@ -30,11 +30,11 @@ export function OversiktF5() {
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
           <p><KunnskapsTag type="maa" /> Lokale og globale variabler, flere returverdier, standardverdier, <code>return</code> på riktig sted og å bruke én funksjon i en annen.</p>
           <p><KunnskapsTag type="slaa" /> Hvilke parametre de ferdige funksjonene har, for eksempel <code>reverse</code> i <code>sorted</code>.</p>
-          <p><KunnskapsTag type="grunn" /> Hva en debugger gjør. Den er pensum som arbeidsverktøy, men spørres ikke om på eksamen.</p>
+          <p><KunnskapsTag type="grunn" /> Hva en debugger gjør. Den er et arbeidsverktøy, og du trenger den ikke for å løse oppgavene.</p>
           <p>Å sende en funksjon inn som argument, og funksjoner som kaller seg selv, kommer i forelesning 11. Hva som skjer når argumentet er en liste, kommer i forelesning 6.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Omtrent en tredel av poengene kommer fra kode du skriver selv, og den skal nesten alltid være en funksjon. I de automatisk rettede oppgavene må du kunne følge kall mellom funksjoner og skille lokale variabler fra globale. Tema 5.9 har oppgaver av begge typer.</p>
+          <p>Omtrent en tredel av poengene kommer fra kode du skriver selv. I de automatisk rettede oppgavene må du kunne følge kall mellom funksjoner og skille lokale variabler fra globale. Tema 5.9 har oppgaver av begge typer.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>

@@ -8,7 +8,7 @@ import { PROGRAM } from "./eksempler";
 export function TemaSamarbeid() {
   return (
     <div className="itgk-tema">
-      <p>En funksjon du har skrevet, kan brukes som byggekloss i den neste. På eksamen er det vanlig at del a ber om en funksjon, og at del b skal bruke den.</p>
+      <p>En funksjon du har skrevet, kan brukes som byggekloss i den neste. Ofte ber en oppgave om en funksjon i del a, og i del b skal du bruke den.</p>
 
       <h3>Byggeklossen: største felles faktor</h3>
       <p>Hva er det største tallet som går opp i både 48 og 36? Euklids metode er over to tusen år gammel. Bytt ut paret (a, b) med (b, resten av a delt på b), til resten er 0:</p>
