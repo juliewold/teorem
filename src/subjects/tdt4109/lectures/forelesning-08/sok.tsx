@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Rutenett } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
+import { POS_MAKS } from "./oppgaver";
 
 const M = "np.array([[1, 0, 1], [1, 0, 0]])";
 
@@ -38,6 +40,9 @@ export function TemaSok() {
       <VanligFeil>Å glemme sjekken for negative tall. <code>m[-1][0]</code> gir ingen feil, men henter den nederste raden.</VanligFeil>
       <Husk>«Finnes»: <code>return True</code> inne i løkkene, <code>return False</code> helt til slutt.</Husk>
 
+      <h3>Skriv selv</h3>
+      <p>Gå gjennom rutenettet, og husk både verdien og plassen den står på.</p>
+      <KodeOppgave oppgave={POS_MAKS} />
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov8} />
         <p>Funksjonen finner den første kolonnen med sum over 10, og gir −1 når ingen har det.</p>

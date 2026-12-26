@@ -1,9 +1,11 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Elementvis } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Utregning } from "../shared/utregning";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { ANTALL_OVER } from "./oppgaver";
 
 // Tema 8.3: regning på hele arrays.
 export function TemaRegn() {
@@ -56,6 +58,9 @@ export function TemaRegn() {
       <VanligFeil>Å skrive en løkke for å gange alle elementene i en array. <code>a * 3</code> gjør jobben.</VanligFeil>
       <Husk>Array med array: plass for plass. Array med tall: tallet på alle.</Husk>
 
+      <h3>Skriv selv</h3>
+      <p>Skriv en funksjon som sammenligner hele arrayen med et tall, og teller svarene. Ingen løkke trengs.</p>
+      <KodeOppgave oppgave={ANTALL_OVER} />
       <ProvSelv svar={<KodeMedUtskrift kode={PROGRAM.prov3} />}>
         <p>Regn ut <code>y</code> for hånd først. Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov3} />
