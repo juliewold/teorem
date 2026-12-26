@@ -1,100 +1,144 @@
-// Klienten til Python-workeren. Hver kjøring får sin egen worker, som stoppes når kjøringen er ferdig.
-// Da kan ingen endring av moduler, innebygde funksjoner eller globale variabler påvirke neste kjøring eller testene.
-// Tidsgrensen stopper workeren hvis studentens kode kjører for lenge, så en uendelig løkke aldri låser siden.
-import type { Feil, Kodetest, Testsvar } from "./types";
+// Kjører studentens kode i en ny, sandboxet iframe for hver kjøring. Iframen har egen opprinnelse, så koden
+// får ikke tilgang til Teorems innlogging, lagring eller API-er. Forelderen styrer tidsgrensene og fjerner iframen
+// når kjøringen er ferdig, uansett om den lyktes. Da kan ingen tilstand fra én kjøring påvirke en annen.
+import KJOREMILJO_JS from "./kjoremiljo.js?raw";
+import KJOREMILJO_PY from "./kjoremiljo.py?raw";
+import { byggOppsett, validerUt, type Ut } from "./kjoremiljoProtokoll";
+import type { Feil, Kodeoppgave, Testsvar } from "./types";
 
 export const TIDSGRENSE_KJORING_MS = 4000;
-const TIDSGRENSE_LASTING_MS = 60000;
+export const TIDSGRENSE_LASTING_MS = 60000;
+
+/** Innholdspolicyen for iframen. Den tillater bare Pyodide fra jsDelivr, og ingen annen nettverkstilgang. */
+const CSP = [
+  "default-src 'none'",
+  "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
+  "connect-src https://cdn.jsdelivr.net",
+  "style-src 'unsafe-inline'",
+  "img-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
+
+const SIDE = `<!doctype html><html lang="nb"><head><meta charset="utf-8">` +
+  `<meta http-equiv="Content-Security-Policy" content="${CSP}"></head>` +
+  `<body><script type="module">${KJOREMILJO_JS}</script></body></html>`;
 
 export type Kjoring =
   | { status: "ferdig"; utskrift: string; feil: Feil | null; tester: Testsvar[] }
   | { status: "stoppet" }
+  | { status: "utskriftsgrense" }
+  | { status: "ugyldig"; melding: string }
   | { status: "lastefeil"; melding: string };
 
-/**
- * Fasen som vises mens kjøringen pågår. `laster-forste` er første lasting i denne siden, som tar lengst tid,
- * fordi Python hentes over nettet. Senere lastinger bruker nettleserens mellomlagring.
- */
+/** Fasen som vises mens kjøringen pågår. `laster-forste` er første lasting i denne siden. */
 export type Fase = "laster-forste" | "laster" | "kjorer";
 
 let harLastetPython = false;
 
-type Ut =
-  | { type: "klar" }
-  | { type: "lastefeil"; melding: string }
-  | { type: "resultat"; utskrift: string; feil: Feil | null; tester: Testsvar[] };
-
-type Aktiv = {
-  worker: Worker;
-  klar: Promise<void>;
-  venter: ((svar: Kjoring) => void) | null;
+type Kanal = {
+  vent(typer: readonly Ut["type"][], ms: number): Promise<Ut>;
+  send(melding: object): void;
+  lukk(): void;
 };
 
-function start(): Aktiv {
-  const worker = new Worker(new URL("./pythonWorker.ts", import.meta.url), { type: "module" });
-  let klarRes: () => void = () => {};
-  let klarFeil: (e: Error) => void = () => {};
-  const klar = new Promise<void>((res, rej) => { klarRes = res; klarFeil = rej; });
-  klar.catch(() => {});
-  const a: Aktiv = { worker, klar, venter: null };
+/** Lytter bare på meldinger fra iframen vi opprettet, og gir dem ut i den rekkefølgen de kommer. */
+function lagKanal(frame: HTMLIFrameElement): Kanal {
+  const mottatt: Ut[] = [];
+  let venter: { typer: readonly Ut["type"][]; løs: (u: Ut) => void } | null = null;
 
-  worker.onmessage = (e: MessageEvent<Ut>) => {
-    const d = e.data;
-    if (d.type === "klar") { harLastetPython = true; klarRes(); }
-    else if (d.type === "lastefeil") klarFeil(new Error(d.melding));
-    else if (d.type === "resultat") {
-      const venter = a.venter;
-      a.venter = null;
-      venter?.({ status: "ferdig", utskrift: d.utskrift, feil: d.feil, tester: d.tester });
+  const onMelding = (e: MessageEvent) => {
+    if (e.source !== frame.contentWindow) return;
+    const u = validerUt(e.data);
+    if (!u) return;
+    const v = venter;
+    if (v && v.typer.includes(u.type)) {
+      venter = null;
+      v.løs(u);
+    } else {
+      mottatt.push(u);
     }
   };
-  worker.onerror = () => {
-    klarFeil(new Error("Workeren stoppet uventet."));
-    a.venter?.({ status: "stoppet" });
-    a.venter = null;
+  window.addEventListener("message", onMelding);
+
+  return {
+    vent(typer, ms) {
+      const i = mottatt.findIndex(u => typer.includes(u.type));
+      if (i >= 0) return Promise.resolve(mottatt.splice(i, 1)[0]);
+      return new Promise<Ut>((løs, avvis) => {
+        const timer = setTimeout(() => {
+          venter = null;
+          avvis(new Error("tidsgrense"));
+        }, ms);
+        venter = { typer, løs: (u) => { clearTimeout(timer); løs(u); } };
+      });
+    },
+    send(melding) {
+      frame.contentWindow?.postMessage(melding, "*");
+    },
+    lukk() {
+      window.removeEventListener("message", onMelding);
+      frame.remove();
+    },
   };
-  return a;
-}
-
-function stopp(a: Aktiv): void {
-  a.worker.terminate();
-  a.venter?.({ status: "stoppet" });
-  a.venter = null;
-}
-
-function medFrist<T>(løfte: Promise<T>, ms: number, timeout: () => T): Promise<T> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const frist = new Promise<T>(resolve => { timer = setTimeout(() => resolve(timeout()), ms); });
-  return Promise.race([løfte, frist]).finally(() => clearTimeout(timer));
 }
 
 /**
- * Kjører studentens kode og testkallene i en ny worker. Gir `stoppet` hvis kjøringen tar for lang tid.
- * `onFase` får vite når Python lastes, og når selve kjøringen starter.
+ * Kjører kode og tester for en oppgave. Gir `stoppet` hvis kjøringen tar for lang tid, og `utskriftsgrense`
+ * hvis koden skriver ut for mye. Iframen fjernes alltid til slutt.
  */
 export async function kjorPython(
+  oppgave: Kodeoppgave,
   kode: string,
-  tester: readonly Kodetest[],
   onFase?: (fase: Fase) => void,
 ): Promise<Kjoring> {
-  const a = start();
-  onFase?.(harLastetPython ? "laster" : "laster-forste");
+  let oppsett: { pakker: string[]; konfig: string };
   try {
-    await medFrist(a.klar, TIDSGRENSE_LASTING_MS, () => { throw new Error("Tidsgrense ved lasting."); });
-  } catch {
-    stopp(a);
-    return { status: "lastefeil", melding: "Python kunne ikke lastes. Sjekk nettforbindelsen og prøv igjen." };
+    oppsett = byggOppsett(oppgave, kode);
+  } catch (e) {
+    return { status: "ugyldig", melding: e instanceof Error ? e.message : String(e) };
   }
 
-  onFase?.("kjorer");
-  const svar = new Promise<Kjoring>(resolve => {
-    a.venter = resolve;
-    a.worker.postMessage({ type: "kjor", kode, tester });
-  });
+  const frame = document.createElement("iframe");
+  frame.setAttribute("sandbox", "allow-scripts");
+  frame.setAttribute("title", "Kjøring av kode");
+  frame.setAttribute("aria-hidden", "true");
+  frame.tabIndex = -1;
+  frame.style.display = "none";
+  frame.srcdoc = SIDE;
+  const kanal = lagKanal(frame);
+  document.body.appendChild(frame);
+
   try {
-    return await medFrist(svar, TIDSGRENSE_KJORING_MS, (): Kjoring => ({ status: "stoppet" }));
+    onFase?.(harLastetPython ? "laster" : "laster-forste");
+    const klar = await kanal.vent(["klar", "lastefeil"], TIDSGRENSE_LASTING_MS);
+    if (klar.type === "lastefeil") {
+      return { status: "lastefeil", melding: "Python kunne ikke lastes. Sjekk nettforbindelsen og prøv igjen." };
+    }
+    harLastetPython = true;
+
+    kanal.send({ type: "oppsett", pakker: oppsett.pakker, python: KJOREMILJO_PY, konfig: oppsett.konfig });
+    const klarOppsett = await kanal.vent(["oppsett-klar", "lastefeil"], TIDSGRENSE_LASTING_MS);
+    if (klarOppsett.type === "lastefeil") {
+      return { status: "lastefeil", melding: "Tilleggspakkene kunne ikke lastes. Prøv igjen." };
+    }
+
+    onFase?.("kjorer");
+    kanal.send({
+      type: "kjor",
+      kode,
+      tester: oppgave.tester.map(t => ({ kall: t.kall, forventet: t.forventet })),
+    });
+    const svar = await kanal.vent(["resultat", "utskriftsgrense"], TIDSGRENSE_KJORING_MS);
+    if (svar.type === "utskriftsgrense") return { status: "utskriftsgrense" };
+    if (svar.type === "resultat") {
+      return { status: "ferdig", utskrift: svar.utskrift, feil: svar.feil, tester: svar.tester };
+    }
+    return { status: "stoppet" };
+  } catch {
+    // Tidsgrensen er nådd. Iframen fjernes under, og det stopper alt som kjører der.
+    return { status: "stoppet" };
   } finally {
-    // Workeren brukes bare til én kjøring. Den stoppes uansett utfall.
-    stopp(a);
+    kanal.lukk();
   }
 }

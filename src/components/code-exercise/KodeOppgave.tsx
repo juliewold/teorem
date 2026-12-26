@@ -7,6 +7,7 @@ import { PythonCode } from "../exams/examSet/PythonCode";
 import "../exams/examSet/examSet.css";
 import { forklarFeil } from "./feilforklaring";
 import { kjorPython, TIDSGRENSE_KJORING_MS, type Fase, type Kjoring } from "./pythonRunner";
+import { UTSKRIFTSGRENSE_TEGN } from "./kjoremiljoProtokoll";
 import type { Feil, Kodeoppgave } from "./types";
 import "./KodeOppgave.css";
 
@@ -25,7 +26,7 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
 
   async function kjor() {
     setResultat(null);
-    const svar = await kjorPython(kode, oppgave.tester, setFase);
+    const svar = await kjorPython(oppgave, kode, setFase);
     setResultat(svar);
     setFase(null);
   }
@@ -83,6 +84,14 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
 
         {resultat?.status === "lastefeil" && <Alert tone="danger">{resultat.melding}</Alert>}
 
+        {resultat?.status === "ugyldig" && <Alert tone="danger">{resultat.melding}</Alert>}
+
+        {resultat?.status === "utskriftsgrense" && (
+          <Alert tone="danger">
+            Koden skrev ut mer enn {UTSKRIFTSGRENSE_TEGN} tegn og ble stoppet. Sjekk om en løkke skriver ut for mye.
+          </Alert>
+        )}
+
         {ferdig?.feil && <FeilBlokk feil={ferdig.feil} />}
 
         {ferdig && ferdig.utskrift && (
@@ -125,11 +134,14 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
 }
 
 function FeilBlokk({ feil }: { feil: Feil }) {
+  const forklaring = forklarFeil(feil.type, feil.melding);
   return (
     <div className="kodeoppgave-feil">
       <p><strong>{feil.type}</strong>{feil.linje != null ? `, linje ${feil.linje}` : ""}</p>
-      <p>{forklarFeil(feil.type, feil.melding)}</p>
-      <p className="attempt-muted"><code>{feil.melding || feil.type}</code></p>
+      <p>{forklaring}</p>
+      {feil.melding && feil.melding !== forklaring && (
+        <p className="attempt-muted"><code>{feil.melding}</code></p>
+      )}
     </div>
   );
 }

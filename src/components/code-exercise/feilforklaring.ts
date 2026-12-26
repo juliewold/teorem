@@ -16,6 +16,9 @@ const FORKLARINGER: Record<string, (melding: string) => string> = {
   ZeroDivisionError: () => "Du deler på null.",
   AttributeError: () => "Objektet har ikke metoden eller egenskapen du prøver å bruke.",
   RecursionError: () => "Funksjonen kaller seg selv uendelig mange ganger. Mangler den en stoppbetingelse?",
+  EOFError: () => "Programmet ba om mer input enn det oppgaven har forhåndsdefinert.",
+  ConnectionError: () => "Programmet prøvde å hente noe fra nettet. I denne oppgaven finnes bare adressene oppgaven har definert.",
+  HTTPError: () => "Svaret fra adressen har en feilstatus.",
   ImportError: () => "Modulen kan ikke brukes i denne oppgaven.",
   ModuleNotFoundError: () => "Modulen kan ikke brukes i denne oppgaven.",
 };
