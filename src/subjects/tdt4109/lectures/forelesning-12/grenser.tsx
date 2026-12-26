@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
+import { SISTE_POSITIVE } from "./oppgaver";
 
 // Tema 12.6: grensetilfeller.
 export function TemaGrenser() {
@@ -44,6 +46,8 @@ export function TemaGrenser() {
       <p>Går rekken helt til slutten av teksten, blir den aldri brutt, og da er den heller aldri lagret. En linje til etter løkken retter både det og den tomme teksten:</p>
       <Kode kode={PROGRAM.rekkerRiktig} />
       <Testtabell kode={PROGRAM.rekkerRiktig} tester={TESTER.rekker} />
+      <KodeOppgave oppgave={SISTE_POSITIVE} />
+
       <VanligFeil>Å legge til sjekker for alt mulig. Står det «du kan anta at listen ikke er tom», trenger du ingen sjekk for det.</VanligFeil>
       <Husk>Tom, én, ingen, siste, like. Prøv alle fem.</Husk>
 

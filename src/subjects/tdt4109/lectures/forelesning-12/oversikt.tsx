@@ -31,9 +31,9 @@ export function OversiktF12() {
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
           <p><KunnskapsTag type="maa" /> Skrive funksjoner ut fra en tekst, bruke funksjoner fra tidligere oppgaver, håndtere grensetilfeller, og finne feil ved å lese.</p>
-          <p><KunnskapsTag type="grunn" /> Git, objekter og klasser, og fornuftig bruk av KI (tema 12.15 til 12.17). Alle tre står i emneplanen.</p>
+          <p><KunnskapsTag type="grunn" /> Git, objekter og fornuftig bruk av KI (tema 12.15 til 12.17). Emneplanen nevner git, objektorientert programmering og KI.</p>
           <p><KunnskapsTag type="slaa" /> Navn på metoder og funksjoner. Du har dokumentasjonen til Python og funksjonsarket til rådighet.</p>
-          <p><KunnskapsTag type="utenfor" /> Å skrive egne klasser og automatiske tester. Korte kommentarer er velkomne i svarene, men gir ikke egne poeng.</p>
+          <p><KunnskapsTag type="utenfor" /> Å implementere egne klasser. Emneplanen nevner kjennskap til objektorientert programmering og bruk av objektorienterte biblioteker, ikke å skrive egne klasser. Korte kommentarer kan hjelpe den som retter, men lange forklaringer tar tid.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
           <p>Den siste delen av eksamen består av flere funksjoner om et felles datasett, og teller omtrent en tredel. Senere funksjoner bygger på de tidligere, og du kan bruke dem selv om du ikke har løst dem.</p>
