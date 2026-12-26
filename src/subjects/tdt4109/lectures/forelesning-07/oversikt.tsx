@@ -28,11 +28,11 @@ export function OversiktF7() {
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
           <p><KunnskapsTag type="maa" /> Plasser og slicing, at tekst ikke kan endres, <code>upper</code>, <code>lower</code>, <code>strip</code>, <code>replace</code>, <code>find</code>, <code>split</code> og <code>join</code>, og løkker som går gjennom eller bygger tekst.</p>
-          <p><KunnskapsTag type="slaa" /> Navnene på de andre metodene. Mange av dem står på hjelpearket til eksamen, men bare med en kort forklaring på engelsk.</p>
+          <p><KunnskapsTag type="slaa" /> Navnene på de andre metodene. Mange av dem kan du slå opp, men du må vite hva de gjør.</p>
           <p><KunnskapsTag type="utenfor" /> Regulære uttrykk og hvordan tegnene er lagret i filer.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Høsten 2025 var indeksering av tekst (4 %), slicing (4 %) og tall fra en del av en tekst (3,2 %) egne oppgaver. De samme typene kom igjen i august 2026. I de lange oppgavene er <code>split</code> ofte det første steget. Tema 7.11 har åtte oppgaver av samme type.</p>
+          <p>Oppgavene i tema 7.11 øver på indeksering, slicing, tall fra en del av en tekst, split, join og løkker som bygger tekst. I de lange oppgavene er <code>split</code> ofte det første steget.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
