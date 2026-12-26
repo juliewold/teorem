@@ -51,6 +51,15 @@ export function TemaNettfeil() {
       <p>Resten av programmet trenger ikke vite noe om nettet. Det kaller funksjonen og spør <code>if data is None</code>.</p>
       <p>Skill mellom <code>None</code> og en tom liste. En tom liste er et gyldig svar som sier at ingenting passet:</p>
       <Kjor navn="tomListe" />
+      <h3>Samme tre slags feil i fil og på nett</h3>
+      <p>Fil og nett kan gi de samme slagene feil. Forskjellen er hvordan de meldes. En fil som mangler gir et unntak. Et nett som sier nei gir en statuskode, og et unntak bare når det ikke kommer noe svar:</p>
+      <Tabell
+        kolonner={["Kilde", "Mangler", "Innholdet er feil", "Svarer ikke"]}
+        rader={[
+          ["Fil", "FileNotFoundError", "ValueError eller IndexError på en linje", "ikke aktuelt"],
+          ["Nett", "404, uten unntak: sjekk status_code", "json() gir ValueError", "RequestException"],
+        ]}
+      />
       <VanligFeil>Å tro at <code>try</code> fanger 404. En statuskode er bare et tall i svaret. Sjekk den med <code>if</code>.</VanligFeil>
       <Husk>Ikke noe svar: unntak. Dårlig svar: statuskode.</Husk>
 
