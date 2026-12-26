@@ -44,11 +44,19 @@ _b.input = _ikke_input
 const TESTHJELP = `
 def _kjor_test(kall, forventet):
     try:
-        fikk = eval(kall)
         forventet_verdi = eval(forventet)
-        return {"feil": None, "fikk": repr(fikk), "forventet": repr(forventet_verdi), "ok": bool(fikk == forventet_verdi)}
+        forventet_tekst = repr(forventet_verdi)
     except Exception as e:
-        return {"feil": {"type": type(e).__name__, "melding": str(e), "linje": None}, "fikk": None, "forventet": None, "ok": False}
+        return {"feil": {"type": "TestFeil", "melding": "Det ventede svaret kan ikke regnes ut: " + str(e), "linje": None}, "fikk": None, "forventet": None, "ok": False}
+    try:
+        fikk = eval(kall)
+    except Exception as e:
+        return {"feil": {"type": type(e).__name__, "melding": str(e), "linje": None}, "fikk": None, "forventet": forventet_tekst, "ok": False}
+    try:
+        ok = bool(fikk == forventet_verdi)
+    except Exception:
+        ok = False
+    return {"feil": None, "fikk": repr(fikk), "forventet": forventet_tekst, "ok": ok}
 `;
 
 const ctx = self as unknown as { postMessage(melding: Ut): void; onmessage: ((e: MessageEvent<Inn>) => void) | null };

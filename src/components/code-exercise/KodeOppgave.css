@@ -74,3 +74,32 @@
 .kodeoppgave .exam-editor-area {
   min-height: 12rem;
 }
+
+.kodeoppgave-oppgave {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.kodeoppgave-oppgave h4 {
+  margin: 0;
+  font-size: var(--text-14);
+  font-weight: var(--weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--app-muted);
+}
+
+.kodeoppgave-oppgave p {
+  margin: 0;
+  font-size: var(--text-16);
+  line-height: 1.6;
+}
+
+.kodeoppgave-lasting {
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-8);
+  background: var(--app-accent-soft);
+  color: var(--app-accent);
+  font-size: var(--text-14);
+}

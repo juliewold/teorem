@@ -8,6 +8,8 @@ export type Kodetest = { kall: string; forventet: string };
 export type Kodeoppgave = {
   id: string;
   tittel: string;
+  /** Oppgaveteksten, som står over kodefeltet. */
+  oppgave: string;
   startkode: string;
   tester: readonly Kodetest[];
   hint: readonly string[];

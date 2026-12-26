@@ -4,6 +4,7 @@ import type { Kodeoppgave } from "../../../../components/code-exercise/types";
 export const LANGE_ORD: Kodeoppgave = {
   id: "f6-lange-ord",
   tittel: "Lange ord",
+  oppgave: "Skriv funksjonen lange_ord(ordliste, minst). Den skal returnere en ny liste med ordene fra ordliste som har minst så mange bokstaver som minst sier. Ordene skal være i samme rekkefølge som i ordliste. Listen ordliste skal ikke endres.",
   startkode: `def lange_ord(ordliste, minst):
     # Skriv koden din her.
     return []`,

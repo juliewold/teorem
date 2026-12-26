@@ -6,7 +6,7 @@ import { CodeEditor } from "../exams/examSet/CodeEditor";
 import { PythonCode } from "../exams/examSet/PythonCode";
 import "../exams/examSet/examSet.css";
 import { forklarFeil } from "./feilforklaring";
-import { kjorPython, TIDSGRENSE_KJORING_MS, type Kjoring } from "./pythonRunner";
+import { kjorPython, TIDSGRENSE_KJORING_MS, type Fase, type Kjoring } from "./pythonRunner";
 import type { Feil, Kodeoppgave } from "./types";
 import "./KodeOppgave.css";
 
@@ -14,20 +14,20 @@ const HINT_OPPGAVE = "Tab gir innrykk. Trykk Esc og så Tab for å gå videre. K
 
 /**
  * En kodeoppgave der studenten skriver, kjører og får tilbakemelding fra testene.
- * Koden kjøres i en egen worker, med tidsgrense. Oppgaven er et objekt, så nye oppgaver trenger ingen ny kode.
+ * Hver kjøring skjer i en ny worker, med tidsgrense. Oppgaven er et objekt, så nye oppgaver trenger ingen ny kode.
  */
 export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
   const [kode, setKode] = useState(oppgave.startkode);
-  const [kjorer, setKjorer] = useState(false);
+  const [fase, setFase] = useState<Fase | null>(null);
   const [resultat, setResultat] = useState<Kjoring | null>(null);
   const [synligeHint, setSynligeHint] = useState(0);
+  const kjorer = fase !== null;
 
   async function kjor() {
-    setKjorer(true);
     setResultat(null);
-    const svar = await kjorPython(kode, oppgave.tester);
+    const svar = await kjorPython(kode, oppgave.tester, setFase);
     setResultat(svar);
-    setKjorer(false);
+    setFase(null);
   }
 
   function tilbakestill() {
@@ -36,16 +36,24 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
   }
 
   const ferdig = resultat?.status === "ferdig" ? resultat : null;
+  const antall = ferdig?.tester.length ?? 0;
   const bestatt = ferdig ? ferdig.tester.filter(t => t.ok).length : 0;
-  const alleBestatt = !!ferdig && !ferdig.feil && ferdig.tester.length > 0 && bestatt === ferdig.tester.length;
+  const alleBestatt = !!ferdig && !ferdig.feil && antall > 0 && bestatt === antall;
   const forsteTestfeil = ferdig?.tester.find(t => t.feil)?.feil ?? null;
 
   return (
     <section className="kodeoppgave exam-set" aria-label={oppgave.tittel}>
+      <div className="kodeoppgave-oppgave">
+        <h4>Oppgave</h4>
+        <p>{oppgave.oppgave}</p>
+      </div>
+
       <CodeEditor label={`Kode for ${oppgave.tittel}`} value={kode} disabled={kjorer} onChange={setKode} hint={HINT_OPPGAVE} />
 
       <div className="kodeoppgave-knapper">
-        <Button variant="primary" onClick={kjor} disabled={kjorer}>{kjorer ? "Kjører …" : "Kjør koden"}</Button>
+        <Button variant="primary" onClick={kjor} disabled={kjorer}>
+          {fase === "kjorer" ? "Kjører …" : fase ? "Laster Python …" : "Kjør koden"}
+        </Button>
         <Button variant="quiet" onClick={tilbakestill} disabled={kjorer}>Tilbakestill</Button>
         {synligeHint < oppgave.hint.length && (
           <Button variant="quiet" onClick={() => setSynligeHint(n => n + 1)} disabled={kjorer}>
@@ -54,6 +62,12 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
         )}
       </div>
 
+      {fase === "laster-forste" && (
+        <p className="kodeoppgave-lasting" role="status">
+          Laster Python. Første gang kan det ta noen sekunder, fordi Python hentes over nettet.
+        </p>
+      )}
+
       {synligeHint > 0 && (
         <ol className="kodeoppgave-hint">
           {oppgave.hint.slice(0, synligeHint).map((tekst, i) => <li key={i}>{tekst}</li>)}
@@ -61,8 +75,6 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
       )}
 
       <div className="kodeoppgave-resultat" aria-live="polite">
-        {kjorer && <p className="attempt-muted">Kjører koden. Det kan ta noen sekunder første gang.</p>}
-
         {resultat?.status === "stoppet" && (
           <Alert tone="danger">
             Koden brukte mer enn {TIDSGRENSE_KJORING_MS / 1000} sekunder og ble stoppet. Har den en løkke som aldri blir ferdig?
@@ -80,13 +92,9 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
           </>
         )}
 
-        {ferdig && !ferdig.feil && ferdig.tester.length > 0 && (
+        {ferdig && !ferdig.feil && antall > 0 && (
           <>
-            <Alert tone={alleBestatt ? "success" : "warning"}>
-              {alleBestatt
-                ? `Alle ${ferdig.tester.length} testene består.`
-                : `${bestatt} av ${ferdig.tester.length} testene består.`}
-            </Alert>
+            <Alert tone={alleBestatt ? "success" : "warning"}>{`${bestatt} av ${antall} tester bestått`}</Alert>
             <div className="itgk-tabell">
               <table>
                 <thead>
@@ -96,7 +104,7 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
                   {ferdig.tester.map(t => (
                     <tr key={t.kall}>
                       <td><code>{t.kall}</code></td>
-                      <td><code>{t.forventet}</code></td>
+                      <td><code>{t.forventet ?? "–"}</code></td>
                       <td>{t.feil ? <code className="is-feil">{t.feil.type}</code> : <code>{t.fikk}</code>}</td>
                       <td>{t.ok ? "Ja" : <strong className="itgk-nei">Nei</strong>}</td>
                     </tr>
