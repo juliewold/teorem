@@ -7,7 +7,7 @@ import { PROGRAM, TESTER } from "./eksempler";
 export function TemaTestOgFinn() {
   return (
     <div className="itgk-tema">
-      <p>En funksjon er lett å prøve: Kall den med verdier der du vet svaret. På eksamen gjør du det samme i hodet. Spørsmålet er hvilke verdier du skal velge.</p>
+      <p>En funksjon er lett å prøve: Kall den med verdier der du vet svaret. Du kan gjøre det samme i hodet. Spørsmålet er hvilke verdier du skal velge.</p>
       <Tabell
         kolonner={["Slags verdi", "For prisen på en pakke", "Avslører"]}
         rader={[
@@ -42,7 +42,7 @@ export function TemaTestOgFinn() {
           ["se verdiene", "View → Variables", "feltet Variables til venstre"],
         ]}
       />
-      <p>Prøv det på <code>snitt</code>. Etter to runder er <code>total</code> 6 og ikke 10, og da vet du hvilken linje du skal lete på. <KunnskapsTag type="grunn" /> Dette er et arbeidsverktøy, og det spørres ikke om på eksamen.</p>
+      <p>Prøv det på <code>snitt</code>. Etter to runder er <code>total</code> 6 og ikke 10, og da vet du hvilken linje du skal lete på. <KunnskapsTag type="grunn" /> Dette er et arbeidsverktøy. Du trenger ikke debuggeren for å løse oppgavene.</p>
 
       <h3>Les feilmeldingen</h3>
       <p>Den nederste linjen i en feilmelding sier hva som er galt. Linjen over sier hvor. Disse er vanlige når du skriver funksjoner:</p>
