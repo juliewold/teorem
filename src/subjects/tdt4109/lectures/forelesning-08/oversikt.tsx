@@ -32,7 +32,7 @@ export function OversiktF8() {
           <p><KunnskapsTag type="utenfor" /> Mer enn to dimensjoner, hvordan arrays ligger i minnet, og hvor raske de er.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Høsten 2025 var liste mot array (4,8 %), <code>reshape</code> og <code>resize</code> (2,4 %), data fra <code>loadtxt</code> (4,8 %) og søk i to dimensjoner (4 %) egne oppgaver. De samme typene kom igjen i august 2026. Tema 8.14 har sju oppgaver av samme type.</p>
+          <p>Oppgavene i tema 8.14 øver på liste mot array, rader og kolonner, reshape, resize, data fra fil og søk i et rutenett. Mange av oppgavene kombinerer flere av dem.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
