@@ -9,6 +9,7 @@ export function TemaLokale() {
     <div className="itgk-tema">
       <p>En variabel som får verdi inne i en funksjon, er <b>lokal</b>. Den finnes bare der:</p>
       <KodeMedUtskrift kode={PROGRAM.lokal} />
+      <p>Navnene i parentesen på <code>def</code>-linjen, <code>b</code> og <code>h</code>, kalles <b>parametre</b>. Verdiene du skriver i kallet, her 3 og 4, kalles <b>argumenter</b>. Hver parameter får verdien av argumentet på samme plass.</p>
       <p>Kallet gikk fint, og vi fikk verdien 12 ut. Men <i>navnet</i> <code>svar</code> hører til funksjonen. Når funksjonen er ferdig, forsvinner navnet, og siste linje gir <code>NameError</code>.</p>
       <p>Tenk på en funksjon som et eget rom med en tavle. Alt som skrives på tavlen, viskes ut når funksjonen er ferdig. Det eneste som kommer ut av rommet, er verdien etter <code>return</code>.</p>
 
