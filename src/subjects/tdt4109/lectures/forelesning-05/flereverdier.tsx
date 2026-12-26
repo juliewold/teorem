@@ -1,7 +1,9 @@
-import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
-import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
+import { Husk, VanligFeil } from "../shared/innhold";
+import { KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
+import { GRENSER } from "./oppgaver";
 
 // Tema 5.3: returnere flere verdier og pakke dem ut.
 export function TemaFlereVerdier() {
@@ -33,16 +35,9 @@ export function TemaFlereVerdier() {
       <p>Etter linje 3 er 3-tallet borte. Da må du enten lagre det i en egen variabel først, eller bytte på én linje.</p>
       <VanligFeil>Du kan ikke regne med hele svaret når det er et tuppel. <code>timer_og_min(135) + 1</code> gir <code>TypeError</code>. Pakk ut verdiene først.</VanligFeil>
 
-      <ProvSelv svar={<>
-        <KodeMedUtskrift kode={PROGRAM.prov3} />
-        <p>De to <code>if</code>-ene er uavhengige, for den første verdien kan være både lavest og høyest. Begge svarene finnes i samme løkke.</p>
-      </>}>
-        <p>Skriv <code>grenser(tall)</code>, som returnerer både det laveste og det høyeste tallet i en liste. Bruk én løkke, og ikke <code>min</code> og <code>max</code>. Bruk så funksjonen til å skrive ut forskjellen i <code>[12, 4, 31, 9]</code>.</p>
-        <Kode kode={`def grenser(tall):
-    lavest = tall[0]
-    hoyest = tall[0]
-    ...`} />
-      </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Nå skriver du funksjonen selv. Den skal returnere to verdier på en gang, og én løkke kan finne dem begge. Testene under sjekker svaret ditt.</p>
+      <KodeOppgave oppgave={GRENSER} />
     </div>
   );
 }

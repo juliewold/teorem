@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, KunnskapsTag, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
+import { FINN_FEILEN } from "./oppgaver";
 
 // Tema 5.8: test en funksjon, og finn feilen når svaret er galt.
 export function TemaTestOgFinn() {
@@ -66,6 +68,9 @@ export function TemaTestOgFinn() {
         <p>Funksjonen skal returnere det lengste ordet. Kallet <code>lengst(["bil", "trikk", "buss"])</code> gir riktig svar. Finn en liste med to ord som avslører feilen.</p>
         <Kode kode={PROGRAM.lengstFeil} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Funksjonen er skrevet, men den er feil. Kjør testene, les hva de viser, og rett koden. Du skal ikke skrive funksjonen på nytt.</p>
+      <KodeOppgave oppgave={FINN_FEILEN} />
     </div>
   );
 }

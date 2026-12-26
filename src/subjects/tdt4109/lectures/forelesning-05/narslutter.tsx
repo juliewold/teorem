@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
+import { FORSTE_LANGE } from "./oppgaver";
 
 // Tema 5.5: tidlig return, return i løkker og grener uten return.
 export function TemaNarSlutter() {
@@ -56,6 +58,9 @@ export function TemaNarSlutter() {
         <p>Hvilke tre linjer skrives ut?</p>
         <Kode kode={PROGRAM.prov5} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Her skal return avslutte funksjonen midt i løkken. Tenk også på hva som skjer når ingen ord passer. Bruk hintene om du står fast.</p>
+      <KodeOppgave oppgave={FORSTE_LANGE} />
     </div>
   );
 }

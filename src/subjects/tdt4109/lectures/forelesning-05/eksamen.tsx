@@ -1,8 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Kodesporing, Sporing } from "../shared/kodesporing";
-import { Testtabell } from "../shared/valg";
-import { PROGRAM, TESTER } from "./eksempler";
+import { PROGRAM } from "./eksempler";
+import { SNITT_OG_DYRE_TIMER } from "./oppgaver";
 
 // Tema 5.9: oppgaver med funksjoner.
 export function TemaEksamen() {
@@ -81,13 +82,9 @@ print(a, s)`} />
       <h3>Oppgave 5: Skriv to funksjoner</h3>
       <p>a) Skriv <code>snitt(tall)</code>, som returnerer gjennomsnittet av en liste med minst ett tall.</p>
       <p>b) Skriv <code>dyre_timer(priser)</code>. Den får en liste med strømpriser, én for hver time. Den skal bruke <code>snitt</code> og returnere to verdier: gjennomsnittet, og hvor mange timer som var dyrere enn gjennomsnittet.</p>
-      <ProvSelv svar={<>
-        <Kode kode={PROGRAM.strom} />
-        <Testtabell kode={PROGRAM.strom} tester={TESTER.strom} />
-        <p><code>snitt</code> kalles én gang, før løkken, og svaret lagres. Står kallet inne i løkken, blir svaret det samme, men gjennomsnittet regnes ut på nytt for hver eneste pris.</p>
-      </>}>
-        <p>Regn først ut svaret for <code>[2, 4, 9]</code> for hånd.</p>
-      </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Dette er en oppgave som på eksamen: to funksjoner, der den ene brukes i den andre. Skriv begge, og test dem på egen hånd.</p>
+      <KodeOppgave oppgave={SNITT_OG_DYRE_TIMER} />
       <Husk>Les beskrivelsen to ganger og strek under tre ting: hva funksjonen heter, hva den får inn, og om den skal <i>returnere</i> eller <i>skrive ut</i>.</Husk>
     </div>
   );

@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
+import { PRIS_PAKKE } from "./oppgaver";
 
 // Tema 5.7: del et problem i funksjoner.
 export function TemaDelOpp() {
@@ -43,6 +45,9 @@ export function TemaDelOpp() {
       <p>Alt som kan variere fra kall til kall, skal inn som parameter. Lag ikke <code>gram = 3200</code> inne i funksjonen, og spør ikke med <code>input</code> der, med mindre oppgaven ber om det. Da ville funksjonen bare virket for én situasjon.</p>
       <VanligFeil>Når oppgaven sier «funksjonen tar inn vekten», kommer verdien fra kallet. Skriver du <code>gram = 3200</code> på første linje i funksjonen, overskriver du argumentet, og alle får samme svar.</VanligFeil>
 
+      <h3>Skriv selv</h3>
+      <p>Bruk startede_kilo, som er gitt. Skriv prisfunksjonen selv, og legg særlig merke til grensene: 5000 gram, 5001 gram og de tunge pakkene.</p>
+      <KodeOppgave oppgave={PRIS_PAKKE} />
       <ProvSelv svar={<>
         <Tabell
           kolonner={["Funksjon", "Inn", "Ut"]}
