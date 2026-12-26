@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { VOKSER } from "./oppgaver";
 
 // Tema 11.12: undersøk en matematisk funksjon i en liste med x-verdier.
 export function TemaUndersok() {
@@ -22,6 +24,8 @@ export function TemaUndersok() {
       <Runder kode={PROGRAM.synkerSpor} linje={5} variabler={["i", "naa", "neste", "synker"]} utenKode />
       <p>Med fire punkter er det tre sammenligninger. Derfor <code>range(len(x_verdier) - 1)</code>. Uten <code>- 1</code> prøver den siste runden å hente et punkt som ikke finnes:</p>
       <KodeMedUtskrift kode={PROGRAM.synkerFeil} />
+
+      <KodeOppgave oppgave={VOKSER} />
 
       <h3>Tell krysninger</h3>
       <p>To grafer krysser hverandre når <code>f</code> er størst i ett punkt og ikke i det neste, eller omvendt. Spørsmålet «er <code>f</code> størst?» skal altså få <i>ulikt</i> svar i de to punktene:</p>

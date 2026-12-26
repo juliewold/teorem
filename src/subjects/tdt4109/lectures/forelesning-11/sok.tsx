@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Halvering } from "../shared/algoritmer";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { KodeMedUtskrift } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
+import { BINAER_SOK } from "./oppgaver";
 
 const SOK = { liste: "tall", maal: "maal", lav: "lav", hoy: "hoy", midt: "midt" };
 
@@ -43,6 +45,8 @@ export function TemaSok() {
       <p>Tallet 8 står på plass 4, men funksjonen sier −1. Den midterste er 40, så søket går til venstre, og 8 ligger til høyre. Python gir ingen feilmelding, for koden er lov. Svaret er bare galt.</p>
       <VanligFeil>Å skrive <code>lav = midt</code> uten <code>+ 1</code>. Med ett eller to tall igjen flytter området seg ikke, og løkken stopper aldri.</VanligFeil>
       <Husk>Usortert liste: se på alle. Sortert liste: halver.</Husk>
+
+      <KodeOppgave oppgave={BINAER_SOK} />
 
       <ProvSelv svar={<>
         <Halvering kode={PROGRAM.prov2} {...SOK} />

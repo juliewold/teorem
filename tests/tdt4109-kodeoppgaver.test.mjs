@@ -14,12 +14,13 @@ import * as f7 from "../src/subjects/tdt4109/lectures/forelesning-07/oppgaver.ts
 import * as f8 from "../src/subjects/tdt4109/lectures/forelesning-08/oppgaver.ts";
 import * as f9 from "../src/subjects/tdt4109/lectures/forelesning-09/oppgaver.ts";
 import * as f10 from "../src/subjects/tdt4109/lectures/forelesning-10/oppgaver.ts";
+import * as f11 from "../src/subjects/tdt4109/lectures/forelesning-11/oppgaver.ts";
 
 const PYTHON = process.env.TDT4109_PYTHON ?? "python3";
 
 const oppgaver = [
   ...Object.values(f4), ...Object.values(f5), ...Object.values(f6), ...Object.values(f7),
-  ...Object.values(f8), ...Object.values(f9), ...Object.values(f10),
+  ...Object.values(f8), ...Object.values(f9), ...Object.values(f10), ...Object.values(f11),
 ];
 
 /** Et lite stand-in for requests, som bare svarer med de forhåndsdefinerte svarene. Samme idé som kjøremiljøet i nettleseren. */
@@ -60,8 +61,8 @@ def get(url, params=None, timeout=None):
 `;
 }
 
-test("interactive exercises in forelesning 4 to 10 pass their own tests in Python", () => {
-  assert.ok(oppgaver.length >= 21, "forelesning 4 to 10 should have their exercises");
+test("interactive exercises in forelesning 4 to 11 pass their own tests in Python", () => {
+  assert.ok(oppgaver.length >= 25, "forelesning 4 to 11 should have their exercises");
   // Lecture 8 uses NumPy. Those exercises are checked when the Python in use has it, as in tdt4109-python.test.mjs.
   const harNumpy = spawnSync(PYTHON, ["-I", "-c", "import numpy"], { encoding: "utf8" }).status === 0;
   for (const oppgave of oppgaver) {

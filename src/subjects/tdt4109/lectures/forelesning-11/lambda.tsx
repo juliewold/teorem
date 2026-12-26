@@ -38,7 +38,7 @@ export function TemaLambda() {
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov13} />
-        <p><code>a</code> er sortert etter pris, og is er billigst. <code>b</code> er sortert etter lengden på navnet. <code>te</code> og <code>is</code> er like lange, og te sto først. <code>c</code> er varen med minst negativ pris, altså den dyreste.</p>
+        <p><code>a</code> er sortert etter pris, og is er billigst. <code>b</code> er sortert etter lengden på navnet. <code>te</code> og <code>is</code> er like lange, og te sto først. <code>c</code> sammenligner minus prisen. Den minste av de negative prisene er den største prisen, altså kaffe.</p>
       </>}>
         <p>Hva er det sammenlignes på i hver av de tre linjene? Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov13} />

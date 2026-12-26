@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Rekursjon } from "../shared/kall";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
+import { SUMMER } from "./oppgaver";
 
 // Tema 11.6: skriv en rekursiv funksjon, med lister og tekst.
 export function TemaSkrivSelv() {
@@ -17,6 +19,8 @@ export function TemaSkrivSelv() {
       <KodeMedUtskrift kode={PROGRAM.sumListe} />
       <p>Det tredje spørsmålet er det viktigste. Når du svarer på det, <b>later du som om funksjonen allerede virker</b>. Får du summen av <code>[7, 2]</code> servert, trenger du bare å legge til 4. Du skal ikke følge alle kallene i hodet mens du skriver.</p>
       <Rekursjon kode={PROGRAM.sumListe} />
+
+      <KodeOppgave oppgave={SUMMER} />
 
       <h3>Den første, og resten</h3>
       <p>Lister og tekst deles nesten alltid slik:</p>
