@@ -291,7 +291,7 @@ print("9" > "10")`,
   uavhengige: `total = 640
 medlem = True
 frakt = 79
-if total >= 500:
+if total > 500:
     frakt = 0
 if medlem:
     total = total * 0.9
