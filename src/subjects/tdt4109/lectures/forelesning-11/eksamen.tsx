@@ -5,7 +5,7 @@ import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { DAL, EKSAMEN, PROGRAM, TESTER } from "./eksempler";
 
-// Tema 11.14: oppgaver på eksamensnivå.
+// Tema 11.14: oppgaver med algoritmer og rekursjon.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
@@ -43,7 +43,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hvilken feil gir et kall med <code>[2, 3, 4]</code>? Hvilke to linjer mangler, og hvilken verdi skal de gi?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som oppgaven om en rekursiv funksjon som stopper med feil høsten 2024. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 5: Skriv en rekursiv funksjon</h3>
       <p>Et palindrom er likt forfra og bakfra, som «regninger». Skriv <code>er_palindrom(tekst)</code> med rekursjon. Den skal gi True eller False. Tom tekst er et palindrom.</p>
@@ -54,7 +54,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hva kan du si med en gang? Hva er den mindre teksten?</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som den rekursive tekstfunksjonen august 2025. Oppgaven er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 6: Hvilket forslag er riktig?</h3>
       <p><code>bunner(f, x_verdier)</code> skal telle hvor mange punkter som er lavere enn begge naboene. Første og siste punkt har bare én nabo og teller ikke.</p>
@@ -75,7 +75,7 @@ export function TemaEksamen() {
       </>}>
         <p>Se på hvor løkken starter og stopper, og på hva som sammenlignes.</p>
       </ProvSelv>
-      <p className="itgk-merk">Samme oppgavetype som oppgavene med funksjon som parameter høsten 2025 og august 2026. Oppgaven er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 7: Hvor dypt?</h3>
       <Kode kode={PROGRAM.tellNostet} />

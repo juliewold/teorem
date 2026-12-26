@@ -36,7 +36,7 @@ export function TemaSok() {
       <h3>Hvor mye raskere?</h3>
       <p>Hver runde halverer det som er igjen. Hvor mange runder går det før det er tomt?</p>
       <KodeMedUtskrift kode={PROGRAM.runder} />
-      <p>En million tall trenger 20 runder. Lineært søk kan trenge en million. Du må ikke regne ut kjøretid på eksamen, men du bør kunne forklare hvorfor halvering er raskt.</p>
+      <p>En million tall trenger 20 runder. Lineært søk kan trenge en million. Du trenger ikke regne ut kjøretid, men du bør kunne forklare hvorfor halvering er raskt.</p>
 
       <h3>Listen må være sortert</h3>
       <KodeMedUtskrift kode={PROGRAM.usortert} />
