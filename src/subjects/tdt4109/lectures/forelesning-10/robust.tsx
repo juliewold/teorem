@@ -1,6 +1,8 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { Runder } from "../shared/lokker";
+import { LES_POENG } from "./oppgaver";
 import { FILER, PROGRAM } from "./eksempler";
 import { Fil, Kjor } from "./kjor";
 
@@ -33,10 +35,12 @@ export function TemaRobust() {
       <p>Du kan ikke behandle én linje for seg. Samle opplysningene i en ordbok, og lagre den når turen er ferdig:</p>
       <Kjor navn="blokker" />
       <Runder kode={PROGRAM.blokker} filer={FILER.blokker} linje={5} variabler={["linje", "tur", "turer"]} utenKode />
-      <p>Se på linje 13. Etter den siste turen kommer det ingen tom linje, så løkken lagrer den aldri. Uten <code>turer.append(tur)</code> etter løkken mangler Senja:</p>
+      <p>Den siste turen, Senja, lagres aldri. Etter den kommer det ingen tom linje, så løkken lagrer den ikke. Linje 13 gir listen tilbake uten Senja, for <code>turer.append(tur)</code> mangler etter løkken:</p>
       <Kjor navn="blokkerFeil" />
       <VanligFeil>Å glemme den siste gruppen. Når noe lagres «når den neste starter», må den siste lagres etter løkken.</VanligFeil>
       <Husk>Dårlig linje: <code>try</code> i løkken. Manglende fil: <code>try</code> rundt <code>with</code>.</Husk>
+
+      <KodeOppgave oppgave={LES_POENG} />
 
       <ProvSelv svar={<>
         <Kjor navn="prov9" />

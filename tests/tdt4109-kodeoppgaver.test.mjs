@@ -13,23 +13,69 @@ import * as f6 from "../src/subjects/tdt4109/lectures/forelesning-06/oppgaver.ts
 import * as f7 from "../src/subjects/tdt4109/lectures/forelesning-07/oppgaver.ts";
 import * as f8 from "../src/subjects/tdt4109/lectures/forelesning-08/oppgaver.ts";
 import * as f9 from "../src/subjects/tdt4109/lectures/forelesning-09/oppgaver.ts";
+import * as f10 from "../src/subjects/tdt4109/lectures/forelesning-10/oppgaver.ts";
 
 const PYTHON = process.env.TDT4109_PYTHON ?? "python3";
 
-const oppgaver = [...Object.values(f4), ...Object.values(f5), ...Object.values(f6), ...Object.values(f7), ...Object.values(f8), ...Object.values(f9)];
+const oppgaver = [
+  ...Object.values(f4), ...Object.values(f5), ...Object.values(f6), ...Object.values(f7),
+  ...Object.values(f8), ...Object.values(f9), ...Object.values(f10),
+];
 
-test("interactive exercises in forelesning 4 to 9 pass their own tests in Python", () => {
-  assert.ok(oppgaver.length >= 17, "forelesning 4 to 9 should have their exercises");
+/** Et lite stand-in for requests, som bare svarer med de forhåndsdefinerte svarene. Samme idé som kjøremiljøet i nettleseren. */
+function requestsStub(nettsvar) {
+  const svarer = Object.fromEntries(Object.entries(nettsvar).map(([url, svar]) => [
+    url,
+    { status: svar.status ?? 200, tekst: "tekst" in svar ? svar.tekst : JSON.stringify(svar.json) },
+  ]));
+  return `import json
+from types import SimpleNamespace
+
+class RequestException(Exception):
+    pass
+
+class ConnectionError(RequestException):
+    pass
+
+class HTTPError(RequestException):
+    pass
+
+exceptions = SimpleNamespace(RequestException=RequestException, ConnectionError=ConnectionError, HTTPError=HTTPError)
+
+class Response:
+    def __init__(self, status_code, text):
+        self.status_code = status_code
+        self.text = text
+
+    def json(self):
+        return json.loads(self.text)
+
+SVARER = json.loads(${JSON.stringify(JSON.stringify(svarer))})
+
+def get(url, params=None, timeout=None):
+    if url not in SVARER:
+        raise ConnectionError("ingen svar")
+    svar = SVARER[url]
+    return Response(svar["status"], svar["tekst"])
+`;
+}
+
+test("interactive exercises in forelesning 4 to 10 pass their own tests in Python", () => {
+  assert.ok(oppgaver.length >= 21, "forelesning 4 to 10 should have their exercises");
   // Lecture 8 uses NumPy. Those exercises are checked when the Python in use has it, as in tdt4109-python.test.mjs.
   const harNumpy = spawnSync(PYTHON, ["-I", "-c", "import numpy"], { encoding: "utf8" }).status === 0;
   for (const oppgave of oppgaver) {
     if (oppgave.losning.includes("numpy") && !harNumpy) continue;
-    // Some exercises read files. The files are written to a folder of their own, and the solution runs in that folder.
+    // Each solution runs in a folder of its own, with the exercise's files, and a stand-in for requests when it uses the network.
     const mappe = mkdtempSync(join(tmpdir(), "teorem-oppgave-"));
     try {
-      for (const [navn, innhold] of Object.entries(oppgave.filer ?? {})) writeFileSync(join(mappe, navn), innhold, "utf8");
+      if (oppgave.nettsvar) writeFileSync(join(mappe, "requests.py"), requestsStub(oppgave.nettsvar), "utf8");
       for (const { kall, forventet } of oppgave.tester) {
-        const kode = `${oppgave.losning}
+        // Every test starts from the exercise's own files, as the browser runner does.
+        for (const [navn, innhold] of Object.entries(oppgave.filer ?? {})) writeFileSync(join(mappe, navn), innhold, "utf8");
+        const kode = `import sys
+sys.path.insert(0, ${JSON.stringify(mappe)})
+${oppgave.losning}
 res = (${kall})
 exp = (${forventet})
 assert res == exp, f"{res!r} er ikke {exp!r}"

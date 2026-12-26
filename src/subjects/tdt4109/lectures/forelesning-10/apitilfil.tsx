@@ -37,7 +37,7 @@ export function TemaApiTilFil() {
       <ProvSelv svar={<>
         <Kode kode={SNITT} />
         <Testtabell kode={SNITT} tester={[['snitt_senger([{"senger": 12}, {"senger": 24}])', "18.0"], ["snitt_senger([])", "None"], ["snitt_senger(None)", "None"]]} />
-        <p>Den første linjen tar begge spesialtilfellene. Rekkefølgen betyr noe: <code>len(None)</code> er en feil, men <code>or</code> stopper før den når <code>hytter is None</code> er sant.</p>
+        <p>Den første linjen tar begge spesialtilfellene. Rekkefølgen betyr noe: <code>hytter is None</code> må stå først. Da stopper <code>or</code> før <code>len(None)</code>, som ellers ville gitt TypeError.</p>
       </>}>
         <p>Skriv <code>snitt_senger(hytter)</code>, som gir gjennomsnittlig antall senger. Den skal gi <code>None</code> når listen er tom, og når <code>hytter</code> er <code>None</code> fordi hentingen gikk galt.</p>
       </ProvSelv>

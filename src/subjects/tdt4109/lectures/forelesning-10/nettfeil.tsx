@@ -1,6 +1,8 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
+import { HENT_NAVN } from "./oppgaver";
 import { Kjor } from "./kjor";
 
 // Tema 10.12: statuskoder, unntak fra requests og en trygg funksjon.
@@ -62,6 +64,8 @@ export function TemaNettfeil() {
       />
       <VanligFeil>Å tro at <code>try</code> fanger 404. En statuskode er bare et tall i svaret. Sjekk den med <code>if</code>.</VanligFeil>
       <Husk>Ikke noe svar: unntak. Dårlig svar: statuskode.</Husk>
+
+      <KodeOppgave oppgave={HENT_NAVN} />
 
       <ProvSelv svar={<>
         <Kjor navn="prov12" />
