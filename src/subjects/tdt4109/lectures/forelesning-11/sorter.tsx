@@ -31,7 +31,7 @@ export function TemaSorter() {
       <h3>Begge endrer listen</h3>
       <p>Funksjonene bytter om i listen de får inn, og har ingen <code>return</code>. De virker altså som <code>a.sort()</code>:</p>
       <KodeMedUtskrift kode={PROGRAM.giNone} />
-      <LectureFold title="Er disse raske? (ikke pensum)">
+      <LectureFold title="Er disse raske?" tag="Ikke pensum" ownTag>
         <p>Nei. Dobler du antall tall, blir det omtrent fire ganger så mange sammenligninger, for det er to løkker inni hverandre. Pythons egen sortering er mye raskere. I tema 11.8 ser du ideen bak en raskere metode.</p>
       </LectureFold>
       <VanligFeil><code>b = sorter(a)</code> når funksjonen endrer listen. Da er <code>b</code> None, og svaret ligger i <code>a</code>.</VanligFeil>

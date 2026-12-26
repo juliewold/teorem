@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { KodeMedUtskrift } from "../shared/kode";
 import { Husk, KunnskapsTag, Tabell, VanligFeil } from "../shared/innhold";
@@ -8,6 +9,7 @@ import { PythonFeil, regnUt } from "../shared/python";
 import { Utregning } from "../shared/utregning";
 import { Kjede, Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { PRIS_MED_MVA } from "./oppgaver";
 
 const rad = (uttrykk: string, forklaring: ReactNode) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} />, forklaring];
 
@@ -149,6 +151,10 @@ export function TemaKonvertering() {
           { tekst: <code>8.99</code>, riktig: false, forklaring: <>Det er ikke float lenger, men et heltall. <code>int()</code> gir alltid int.</> },
         ]}
       />
+
+      <h3>Skriv selv</h3>
+      <p>Prisen står som tekst i oppgaven. Gjør den om før du regner, og husk at svaret skal være et tall.</p>
+      <KodeOppgave oppgave={PRIS_MED_MVA} />
 
       <LectureFold title="Hvorfor blir 0.1 + 0.2 ikke nøyaktig 0.3?" tag="Grunnforståelse" ownTag>
         <Utregning uttrykk="0.1 + 0.2" />

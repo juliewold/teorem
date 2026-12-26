@@ -41,7 +41,7 @@ export function TemaGjennomga() {
           ["neste element også", <code>for i in range(len(liste) - 1)</code>],
         ]}
       />
-      <VanligFeil>Bland ikke plass og verdi. I <code>for i in tall</code> er <code>i</code> en verdi fra listen. <code>tall[i]</code> gir da et tilfeldig annet element, eller <code>IndexError</code>.</VanligFeil>
+      <VanligFeil>Bland ikke plass og verdi. I <code>for i in tall</code> er <code>i</code> en verdi fra listen. <code>tall[i]</code> gir da et annet element, eller <code>IndexError</code>.</VanligFeil>
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov4} />

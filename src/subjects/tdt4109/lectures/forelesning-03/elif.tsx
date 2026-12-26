@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Betingelser } from "../shared/valg";
 import { PROGRAM, VEIER } from "./eksempler";
+import { KARAKTER } from "./oppgaver";
 
 // Tema 3.3: flere alternativer, og hvorfor rekkefølgen betyr noe.
 export function TemaElif() {
@@ -50,6 +52,9 @@ export function TemaElif() {
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov3} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Samme oppskrift som for vindstyrken, men nå med karakterer. Testene sjekker tallene på begge sider av hver grense.</p>
+      <KodeOppgave oppgave={KARAKTER} />
     </div>
   );
 }
