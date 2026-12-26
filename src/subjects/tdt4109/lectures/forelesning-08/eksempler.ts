@@ -1,6 +1,13 @@
 // Programmene og oppgavene i forelesning 8. De ligger samlet her, slik at tests/tdt4109-python.test.mjs kan kjøre dem i
 // ekte Python og sammenligne utskrift, typer og feil med det forelesningen viser. Eksemplene er laget for Teorem.
 
+// Vises som kode uten kjøring: tolken i Teorem kjenner ikke funksjonen np.resize.
+export const NP_RESIZE = `import numpy as np
+
+a = np.arange(6)
+print(np.resize(a, (2, 4)))
+print(a)`;
+
 export const PROGRAM = {
   // 8.1
   utenArray: `priser = [100, 250, 80]
@@ -414,6 +421,12 @@ print(a)`,
 
 a = np.arange(6)
 a.resize((2, 2))
+print(a)`,
+  reshapeDeler: `import numpy as np
+
+a = np.arange(6)
+b = a.reshape(2, 3)
+b[0, 0] = 99
 print(a)`,
   tolist: `import numpy as np
 
