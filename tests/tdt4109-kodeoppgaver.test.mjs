@@ -7,6 +7,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
+import * as f1 from "../src/subjects/tdt4109/lectures/forelesning-01/oppgaver.ts";
+import * as f2 from "../src/subjects/tdt4109/lectures/forelesning-02/oppgaver.ts";
+import * as f3 from "../src/subjects/tdt4109/lectures/forelesning-03/oppgaver.ts";
 import * as f4 from "../src/subjects/tdt4109/lectures/forelesning-04/oppgaver.ts";
 import * as f5 from "../src/subjects/tdt4109/lectures/forelesning-05/oppgaver.ts";
 import * as f6 from "../src/subjects/tdt4109/lectures/forelesning-06/oppgaver.ts";
@@ -20,6 +23,7 @@ import * as f12 from "../src/subjects/tdt4109/lectures/forelesning-12/oppgaver.t
 const PYTHON = process.env.TDT4109_PYTHON ?? "python3";
 
 const oppgaver = [
+  ...Object.values(f1), ...Object.values(f2), ...Object.values(f3),
   ...Object.values(f4), ...Object.values(f5), ...Object.values(f6), ...Object.values(f7),
   ...Object.values(f8), ...Object.values(f9), ...Object.values(f10), ...Object.values(f11), ...Object.values(f12),
 ];
@@ -62,8 +66,8 @@ def get(url, params=None, timeout=None):
 `;
 }
 
-test("interactive exercises in forelesning 4 to 12 pass their own tests in Python", () => {
-  assert.ok(oppgaver.length >= 27, "forelesning 4 to 12 should have their exercises");
+test("interactive exercises in forelesning 1 to 12 pass their own tests in Python", () => {
+  assert.ok(oppgaver.length >= 30, "forelesning 1 to 12 should have their exercises");
   // Lecture 8 uses NumPy. Those exercises are checked when the Python in use has it, as in tdt4109-python.test.mjs.
   const harNumpy = spawnSync(PYTHON, ["-I", "-c", "import numpy"], { encoding: "utf8" }).status === 0;
   for (const oppgave of oppgaver) {

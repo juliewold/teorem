@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Deler, Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { KVITTERINGSLINJE } from "./oppgaver";
 
 const rad = (uttrykk: string, forklaring: string) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} utenType />, forklaring];
 
@@ -58,6 +60,10 @@ export function TemaFormatering() {
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov4} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Her skal du bruke f-strenger med to desimaler og et regnestykke inni krøllparentesene.</p>
+      <KodeOppgave oppgave={KVITTERINGSLINJE} />
+
       <LectureFold title="Flere formatkoder" tag="Kan slå opp" ownTag>
         <Tabell
           kolonner={["Uttrykk", "Tekst", "Forklaring"]}
