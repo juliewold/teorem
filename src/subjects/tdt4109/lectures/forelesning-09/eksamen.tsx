@@ -7,11 +7,11 @@ import { EKSAMEN, FILER, PROGRAM, TESTER } from "./eksempler";
 
 const fil = (navn: keyof typeof FILER) => Object.values(FILER[navn] ?? {})[0];
 
-// Tema 9.12: oppgaver på eksamensnivå.
+// Tema 9.12: oppgaver med ordbøker og JSON.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Ordbøker kommer både i korte oppgaver og som datastruktur i den lange delen. JSON er nytt i pensum i 2026, så de eldre eksamenene har få slike oppgaver. Tren derfor ekstra på oppgave 3, 7 og 8.</p>
+      <p>Ordbøker kommer både i korte oppgaver og som datastruktur i den lange delen. JSON er nytt i pensum i 2026.</p>
 
       <h3>Oppgave 1: Oppslag i en ordbok</h3>
       <Kode kode={'d = {"a": 2, "b": 7}'} />
@@ -20,7 +20,7 @@ export function TemaEksamen() {
       <h3>Oppgave 2: Mengder</h3>
       <Kode kode={"a = {1, 2, 3}\nb = {3, 4}"} />
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.mengder} med="a = {1, 2, 3}; b = {3, 4}" valg={["{3}", "{1, 2}", "{1, 2, 3, 4}", "{1, 2, 4}", "2", "[3, 4]", "None", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som oppgavene om mengder og ordbøker høsten 2023, høsten 2025 og august 2026. Uttrykkene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Hvilken type gir uttrykket?</h3>
       <p><code>json</code> er importert.</p>
@@ -69,7 +69,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hva er nøkkelen, og hva er verdien, i den ytre ordboken?</p>
       </ProvSelv>
-      <p className="itgk-merk">Nøstede ordbøker var datastrukturen i den lange delen høsten 2025. Dataene og koden er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 7: Fra JSON-fil til JSON-fil</h3>
       <p>Filen <code>studenter.json</code> inneholder:</p>

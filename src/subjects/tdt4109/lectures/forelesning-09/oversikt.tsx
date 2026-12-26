@@ -32,7 +32,7 @@ export function OversiktF9() {
           <p><KunnskapsTag type="utenfor" /> Hvordan ordbøker er lagret i minnet, og måling av hvor raske de er.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">
-          <p>Ordbøker og mengder har vært med hver høst siden 2023, og en nøstet ordbok var datastrukturen i den lange delen høsten 2025. JSON er nytt i pensum i 2026 og har vært gitt lite før. Derfor bygger tema 9.9 og 9.10 på emnematerialet fra 2026. Tema 9.12 har åtte oppgaver, og tre av dem handler om JSON.</p>
+          <p>Oppgavene i tema 9.12 øver på ordbøker, mengder, nøstede data og JSON. JSON er nytt i pensum i 2026, og tema 9.9 og 9.10 bygger på emnematerialet fra 2026.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
