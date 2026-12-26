@@ -53,9 +53,6 @@ export function TemaFerdige() {
       <KodeMedUtskrift kode={PROGRAM.fraMath} />
       <p>Skriv importene øverst i programmet. Da er de klare før noen linje trenger dem, og leseren ser hva programmet bygger på.</p>
 
-      <h3>Rund alltid opp, eller alltid ned</h3>
-      <p>50 elever skal fordeles på biler med 12 plasser. 50 / 12 er litt over 4, og <code>round</code> ville gitt 4 biler. Da står to elever igjen. <code>math.ceil</code> runder alltid opp, og <code>math.floor</code> alltid ned:</p>
-      <KodeMedUtskrift kode={PROGRAM.floorCeil} />
       <Husk>Argumentene går inn, returverdien kommer ut og tar plassen til kallet.</Husk>
       <VanligFeil>Glemmer du parentesene, blir funksjonen ikke kalt. <code>print(len)</code> viser informasjon om selve funksjonen, ikke en lengde.</VanligFeil>
 
