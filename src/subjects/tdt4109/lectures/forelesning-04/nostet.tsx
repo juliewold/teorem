@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { ANTALL_PAR } from "./oppgaver";
 
 // Tema 4.8: en løkke inni en annen.
 export function TemaNostedeLokker() {
@@ -44,6 +46,9 @@ export function TemaNostedeLokker() {
         <p>Hva skrives ut? Lag en tabell med kolonnene <code>i</code>, <code>j</code> og <code>x</code>.</p>
         <Kode kode={PROGRAM.prov8} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Nå har du to løkker, den ene inni den andre. Tenk gjennom hva den indre løkken gjør i hver runde av den ytre, før du kjører koden.</p>
+      <KodeOppgave oppgave={ANTALL_PAR} />
     </div>
   );
 }

@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { KodeMedUtskrift } from "../shared/kode";
 import { Rangelinje, Runder } from "../shared/lokker";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { SUM_KVADRATER } from "./oppgaver";
 
 // Tema 4.4: rekker av heltall med range, og plassnummer i en tekst.
 export function TemaRange() {
@@ -68,6 +70,9 @@ export function TemaRange() {
       </>}>
         <p>Skriv en <code>range</code> som gir a) 3, 6, 9, 12, b) 10, 6, 2 og c) −2, −1, 0, 1, 2.</p>
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Nå bruker du range til å lage tallene selv. Husk at grensen ikke er med, og prøv hintene før du åpner løsningen.</p>
+      <KodeOppgave oppgave={SUM_KVADRATER} />
     </div>
   );
 }

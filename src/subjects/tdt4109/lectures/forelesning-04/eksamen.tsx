@@ -1,3 +1,4 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { Kryssoppgave } from "../shared/kryssoppgave";
@@ -5,6 +6,7 @@ import { Kodesporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
+import { DOBBEL_BOKSTAVER } from "./oppgaver";
 
 // Tema 4.10: oppgaver med løkker.
 export function TemaEksamen() {
@@ -101,6 +103,9 @@ export function TemaEksamen() {
       </>}>
         <p>Regn først ut <code>dager(20, 5, 1)</code> for hånd: 5, 11, 18, 26. Skriv så løkken som gjør det samme.</p>
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Den siste oppgaven i forelesningen ligner på eksamen. Du må sammenligne hvert tegn med neste tegn, uten å gå utenfor teksten. Prøv selv først.</p>
+      <KodeOppgave oppgave={DOBBEL_BOKSTAVER} />
       <Husk>Sjekk alltid tre steder i en løkke: startverdien, første runde og siste runde. Nesten alle feil ligger der.</Husk>
     </div>
   );

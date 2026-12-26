@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { EVIG, PROGRAM } from "./eksempler";
+import { SUMMER_TIL } from "./oppgaver";
 
 // Tema 4.2: while, når betingelsen sjekkes, og løkker som aldri stopper.
 export function TemaWhile() {
@@ -58,6 +60,9 @@ export function TemaWhile() {
         <p>Hva skrives ut? Lag en tabell med én rad per runde.</p>
         <Kode kode={PROGRAM.prov2} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Nå skriver du løkken selv. Testene sjekker svaret ditt. Bruk hintene om du står fast, og åpne løsningsforslaget først når du har prøvd selv.</p>
+      <KodeOppgave oppgave={SUMMER_TIL} />
     </div>
   );
 }

@@ -1,9 +1,11 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { Deler } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
+import { ANTALL_VOKALER } from "./oppgaver";
 
 // Tema 4.3: gå gjennom verdiene i en tekst eller en liste.
 export function TemaFor() {
@@ -44,6 +46,9 @@ export function TemaFor() {
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov3} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Her skal du gå gjennom tegnene i en tekst og telle. Kjør koden for å se hvilke tester som feiler, og les feilmeldingen hvis den kommer.</p>
+      <KodeOppgave oppgave={ANTALL_VOKALER} />
     </div>
   );
 }
