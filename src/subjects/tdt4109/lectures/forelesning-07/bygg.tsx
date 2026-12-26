@@ -20,7 +20,7 @@ export function TemaBygg() {
       <h3>Rekkefølgen avgjør</h3>
       <p>Setter du det nye tegnet <i>foran</i>, blir teksten snudd:</p>
       <Runder kode={PROGRAM.snu} linje={3} variabler={["tegn", "ny"]} />
-      <p><code>ordet[::-1]</code> gir det samme. Du skal kunne begge, for på eksamen kan det stå at slicing ikke er lov.</p>
+      <p><code>ordet[::-1]</code> gir det samme. Du må kunne begge, for en oppgave kan be deg løse det uten slicing.</p>
 
       <h3>Når plassen betyr noe</h3>
       <p>Alle sifrene i et kortnummer skal skjules, bortsett fra de fire siste. Da må du vite hvor du er, og bruker <code>range(len(…))</code>:</p>

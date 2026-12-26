@@ -5,21 +5,21 @@ import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
 
-// Tema 7.11: oppgaver på eksamensnivå.
+// Tema 7.11: oppgaver med tekst.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Tekst er med på hver eksamen, både i de korte oppgavene og som første steg i de lange. Ta tiden: En oppgave på 4 % er omtrent ti minutter.</p>
+      <p>Tekst er med i mange oppgaver, både i de korte og som første steg i de lange. Øv på å lese en tekstkode raskt og sikkert.</p>
 
       <h3>Oppgave 1: Plasser og utdrag</h3>
       <Kode kode={'s = "skogen"'} />
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.utdrag} med="s = 'skogen'" valg={["'o'", "'en'", "'kog'", "'egok'", "'sg'", "''", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som «Indeksering av strenger» og «Slicing» høsten 2025, som ga 4 % hver. Teksten er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 2: Hvilken type gir uttrykket?</h3>
       <Kode kode={'s = "12:30"'} />
       <Kryssoppgave svar="type" uttrykk={EKSAMEN.typer} med="s = '12:30'" valg={["int", "str", "list", "bool", "Error"]} />
-      <p className="itgk-merk">Samme oppgavetype som oppgaven om typekonvertering høsten 2025 og i august 2026. Uttrykkene er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Hva gjør koden?</h3>
       <Kode kode={PROGRAM.lesKode} />
@@ -66,7 +66,7 @@ export function TemaEksamen() {
       </>}>
         <p>Hva gir <code>"45t".split("t")</code>? Skriv opp det først.</p>
       </ProvSelv>
-      <p className="itgk-merk">Å hente tall ut av tekst med manglende deler ble gitt høsten 2025 og i august 2026 og ga 3,2 %. Formatet og koden er våre egne.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 6: Finn de tre feilene</h3>
       <p><code>unike_ord(tekst)</code> skal returnere en liste med hvert ord én gang, med små bokstaver og uten skilletegn.</p>
@@ -85,7 +85,7 @@ export function TemaEksamen() {
       </>}>
         <p>Prøv koden for hånd med <code>"Sol, sol og regn!"</code>.</p>
       </ProvSelv>
-      <p className="itgk-merk">Å dele tekst i ord uten skilletegn har vært gitt flere ganger. Koden er vår egen.</p>
+      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 7: Navneliste med «og»</h3>
       <p><code>liste_med_og(navn)</code> skal gjøre <code>["Ada", "Bo", "Cam"]</code> om til <code>"Ada, Bo og Cam"</code>. Den skal også virke for to navn, ett navn og en tom liste.</p>
