@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kalltre } from "../shared/kall";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
+import { STORST_NOSTET } from "./oppgaver";
 
 // Tema 11.8: flere rekursive kall, og lister inni lister.
 export function TemaTrer() {
@@ -22,6 +24,8 @@ export function TemaTrer() {
       <KodeMedUtskrift kode={PROGRAM.nostet} />
       <Kalltre kode={PROGRAM.nostet} tittel="Ett kall for hver liste. Svaret fra den indre listen legges til i den ytre." />
       <p><code>isinstance(x, list)</code> er sant når <code>x</code> er en liste. Her finnes grunntilfellet, selv om det ikke er en egen linje: En liste uten indre lister gir ingen nye kall. Hvert kall har sin egen <code>total</code>, og den starter på 0.</p>
+
+      <KodeOppgave oppgave={STORST_NOSTET} />
 
       <h3>Del i to, og sett sammen</h3>
       <p>Den samme tankegangen gir en rask måte å sortere på. Del listen i to, sorter hver halvdel, og flett dem sammen:</p>

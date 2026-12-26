@@ -66,7 +66,7 @@ export function TemaEksamen() {
       <Kode kode={PROGRAM.bunner3} />
       <ProvSelv svar={<>
         <p>Testene bruker <code>dal</code>, som gir verdiene 5, 2, 4, 1, 3 for x fra 0 til 4.</p>
-        <p><b>Forslag 1</b> går helt til endene. Siste punkt spør etter en nabo som ikke finnes. Og <code>x_verdier[-1]</code> er ingen feil, men det <i>siste</i> punktet:</p>
+        <p><b>Forslag 1</b> går helt til endene. Første punkt sammenlignes med <code>x_verdier[-1]</code>, det siste punktet, fordi Python teller negative indekser bakfra. Det gir ingen feilmelding, men svaret blir galt. Siste punkt spør etter en nabo som ikke finnes, og gir IndexError:</p>
         <Testtabell kode={`${DAL}\n${PROGRAM.bunner1}`} tester={TESTER.bunner} />
         <p><b>Forslag 2</b> er riktig. Det regner ut alle funksjonsverdiene først, og da er resten lett å lese:</p>
         <Testtabell kode={`${DAL}\n${PROGRAM.bunner2}`} tester={TESTER.bunner} />
