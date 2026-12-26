@@ -267,6 +267,30 @@ print(antall("abba", "b"))`,
     return beste_av_resten
 
 print(storst([4, 9, 2]))`,
+  tellBokstaver: `def tell_bokstaver(tekst, teller):
+    if tekst == "":
+        return teller
+    bokstav = tekst[0]
+    if bokstav in teller:
+        teller[bokstav] += 1
+    else:
+        teller[bokstav] = 1
+    return tell_bokstaver(tekst[1:], teller)
+
+print(tell_bokstaver("bananas", {}))`,
+  tellProv: `def tell_bokstaver(tekst, teller):
+    if tekst == "":
+        return teller
+    bokstav = tekst[0]
+    if bokstav in teller:
+        teller[bokstav] += 1
+    else:
+        teller[bokstav] = 1
+    return tell_bokstaver(tekst[1:], teller)
+
+minst = {}
+print(tell_bokstaver("aa", minst))
+print(minst)`,
   prov6: `def bare_positive(tall):
     if len(tall) == 0:
         return []

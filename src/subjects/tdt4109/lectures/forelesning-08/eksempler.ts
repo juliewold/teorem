@@ -10,6 +10,20 @@ print(a)`;
 
 export const PROGRAM = {
   // 8.1
+  diagonal: `m = [[1, 2, 3], [4, 5, 6], [7, 8, 0]]
+hoved = 0
+bak = 0
+for i in range(len(m)):
+    hoved += m[i][i]
+    bak += m[i][len(m) - 1 - i]
+print(hoved, bak)`,
+  diagonalProv: `m = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+hoved = 0
+bak = 0
+for i in range(len(m)):
+    hoved += m[i][i]
+    bak += m[i][len(m) - 1 - i]
+print(hoved, bak)`,
   utenArray: `priser = [100, 250, 80]
 nye = []
 for p in priser:

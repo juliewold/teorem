@@ -10,6 +10,7 @@ export const LAERINGSMAL_F9: Laeringsmal[] = [
   { kode: "9.4", tekst: "Gå gjennom nøkler, verdier og par, og finne nøkkelen med størst verdi.", temaer: [4], kilder: ["C-4", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "9.5", tekst: "Slå opp og endre i nøstede ordbøker og i lister med ordbøker.", temaer: [5], kilder: ["C-4", "C-5", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "9.6", tekst: "Gruppere data, og bygge en ordbok fra en tabell eller en tekst.", temaer: [6], kilder: ["C-4", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
+  { kode: "9.6", tekst: "Lese en ordbok-comprehension som {nøkkel: verdi for ... in ...}, og si hva den gir.", temaer: [6], kilder: ["Tidligere eksamener"], kunnskap: "grunn" },
   { kode: "9.7", tekst: "Bruke mengder til å finne unike verdier, og legge til og fjerne.", temaer: [7], kilder: ["C-1", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "9.8", tekst: "Finne union, snitt og differanse av mengder.", temaer: [8], kilder: ["C-1", "Øving 6", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "9.9", tekst: "Forklare at JSON er tekst, og gå mellom tekst og data med dumps og loads.", temaer: [9], kilder: ["C-5", "C-6", "Tidligere eksamener"], kunnskap: "maa" },

@@ -107,6 +107,15 @@ export function TemaEksamen() {
         <p>Regn ut <code>glatt([0, 3, 9, 0])</code> for hånd først. Hvorfor trenger du en kopi?</p>
       </ProvSelv>
       <p className="itgk-merk">Laget av Teorem.</p>
+      <h3>Oppgave 9: Hvor er de høye?</h3>
+      <p><code>hoye_plasser(tall, grense)</code> skal returnere plassene der tallet er større enn <code>grense</code>, i stigende rekkefølge. Verdiene skal ikke endres. Skriv funksjonen uten å kjøre den først.</p>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.hoyePlasser} />
+        <p>Løkken går over både plassen og verdien med <code>enumerate</code>. Plassen legges i <code>ut</code>, ikke verdien. Testen er <code>&gt;</code>, ikke <code>&gt;=</code>, fordi grensen ikke skal være med.</p>
+      </>}>
+        <p>Hva er forskjellen mellom å legge til <code>i</code> og å legge til <code>t</code>? Hva blir svaret for <code>[4, 9, 2, 7]</code> med grense 5?</p>
+      </ProvSelv>
+      <p className="itgk-merk">Laget av Teorem.</p>
       <Husk>Still tre spørsmål til hver listeoppgave: Trenger jeg verdien eller plassen? Skal listen endres, eller skal jeg lage en ny? Hva skjer med en tom liste?</Husk>
     </div>
   );

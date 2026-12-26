@@ -11,6 +11,7 @@ export const LAERINGSMAL_F3: Laeringsmal[] = [
   { kode: "3.4", tekst: "Regne ut uttrykk med and, or og not i riktig rekkefølge.", temaer: [4], kilder: ["G-7 og G-8", "Øving 2"], kunnskap: "maa" },
   { kode: "3.4", tekst: "Forklare når Python lar være å regne ut høyre side.", temaer: [4], kilder: ["C-8"], kunnskap: "maa" },
   { kode: "3.4", tekst: "Skrive om en betingelse uten å endre meningen.", temaer: [4], kilder: ["G-9"], kunnskap: "grunn" },
+  { kode: "3.4", tekst: "Sjekke om en verdi er None med is, og gjøre sjekken før verdien brukes.", temaer: [4], kilder: ["B-5", "Øving 7"], kunnskap: "maa" },
   { kode: "3.5", tekst: "Følge og skrive nøstede betingelser.", temaer: [5], kilder: ["G-5", "Øving 2"], kunnskap: "maa" },
   { kode: "3.5", tekst: "Bruke betingelser i funksjoner, slik at alle tilfeller får en returverdi.", temaer: [5], kilder: ["G-6", "ØF2"], kunnskap: "maa" },
   { kode: "3.6", tekst: "Hente ut ett tegn med positiv eller negativ indeks, og se når det gir feil.", temaer: [6], kilder: ["G-2 og G-3", "Tidligere eksamener"], kunnskap: "maa", merknad: "Mer om tekst kommer i forelesning 7." },

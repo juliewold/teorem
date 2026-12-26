@@ -10,7 +10,7 @@ export const LAERINGSMAL_F6: Laeringsmal[] = [
   { kode: "6.3", tekst: "Velge mellom append og extend, sort og sorted, og pop og remove.", temaer: [3], kilder: ["F-8", "Øving 5"], kunnskap: "maa", merknad: "Navnene kan slås opp, men ikke forskjellene." },
   { kode: "6.4", tekst: "Velge mellom å gå gjennom verdiene og å gå gjennom plassene.", temaer: [4], kilder: ["F-9", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "6.4", tekst: "Plukke ut, sammenligne og regne med elementer i en eller to lister.", temaer: [4], kilder: ["F-9", "Øving 5"], kunnskap: "maa" },
-  { kode: "6.4", tekst: "Lese enumerate og list comprehension.", temaer: [4], kilder: ["B-9", "F-9"], kunnskap: "slaa" },
+  { kode: "6.4", tekst: "Lese og skrive enumerate og list comprehension, og gjøre om en løkke som bygger en liste til én setning.", temaer: [4], kilder: ["B-9", "F-9", "Øving 6"], kunnskap: "maa" },
   { kode: "6.5", tekst: "Hente utdrag av lister, tekst og tupler med start, stopp og steg, også baklengs.", temaer: [5], kilder: ["H-7", "C-2", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "6.5", tekst: "Bytte ut og slette deler av en liste.", temaer: [5], kilder: ["H-7", "F-8"], kunnskap: "slaa" },
   { kode: "6.6", tekst: "Avgjøre om to navn viser til samme liste, og lage en kopi når det trengs.", temaer: [6], kilder: ["D-1 og D-2", "ØF uke 40"], kunnskap: "maa" },

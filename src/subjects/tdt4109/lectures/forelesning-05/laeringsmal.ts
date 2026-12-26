@@ -10,6 +10,7 @@ export const LAERINGSMAL_F5: Laeringsmal[] = [
   { kode: "5.3", tekst: "Bytte om verdiene til to variabler.", temaer: [3], kilder: ["Øving 4"], kunnskap: "maa" },
   { kode: "5.4", tekst: "Lage parametre med standardverdi, og kalle med navngitte argumenter.", temaer: [4], kilder: ["H-4", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "5.4", tekst: "Finne hvilken parameter hvert argument havner i.", temaer: [4], kilder: ["H-4"], kunnskap: "maa" },
+  { kode: "5.4", tekst: "Lese typehint i funksjonshodet, for eksempel tall: list og -> int, og vite at Python ikke sjekker dem.", temaer: [4], kilder: ["Øving 7", "Tidligere eksamener"], kunnskap: "grunn" },
   { kode: "5.5", tekst: "Plassere return riktig i løkker og betingelser.", temaer: [5], kilder: ["H-5", "Øving 4", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "5.5", tekst: "Forklare når en funksjon gir None.", temaer: [5], kilder: ["H-5"], kunnskap: "maa" },
   { kode: "5.6", tekst: "Bruke en funksjon inne i en annen, og følge kallene.", temaer: [6], kilder: ["H-6", "Øving 4", "ØF uke 40"], kunnskap: "maa" },

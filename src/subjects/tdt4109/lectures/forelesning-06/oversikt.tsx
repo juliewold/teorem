@@ -28,8 +28,8 @@ export function OversiktF6() {
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
-          <p><KunnskapsTag type="maa" /> Å lage, lese og endre lister, slicing, hvilke metoder som gir <code>None</code>, to navn på samme liste, lister som argumenter, tupler, lister i lister og å trekke tilfeldig etter bestemte krav.</p>
-          <p><KunnskapsTag type="slaa" /> Navnene på metodene, <code>enumerate</code>, list comprehension og funksjonene i <code>random</code>.</p>
+          <p><KunnskapsTag type="maa" /> Å lage, lese og endre lister, slicing, hvilke metoder som gir <code>None</code>, to navn på samme liste, lister som argumenter, tupler, lister i lister, <code>enumerate</code>, list comprehension og å trekke tilfeldig etter bestemte krav.</p>
+          <p><KunnskapsTag type="slaa" /> Navnene på metodene og funksjonene i <code>random</code>.</p>
           <p><KunnskapsTag type="utenfor" /> Minneadresser, minnebruk og hvor raske de ulike operasjonene er.</p>
           <p>Kolonner og regning med hele tabeller kommer i forelesning 8.</p>
         </LectureOverviewSection>

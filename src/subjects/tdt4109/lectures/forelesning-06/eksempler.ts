@@ -108,6 +108,20 @@ print(endring)`,
   kortform: `alder = [15, 22, 17, 40]
 print([a + 1 for a in alder])
 print([a for a in alder if a >= 18])`,
+  enumerateProv: `poeng = [12, 7, 30]
+for i, p in enumerate(poeng):
+    if p > 10:
+        print(i)`,
+  lengder: `ordene = ["hei", "python", "kode", "ost"]
+print([len(o) for o in ordene if len(o) >= 4])`,
+  hoyePlasser: `def hoye_plasser(tall, grense):
+    ut = []
+    for i, t in enumerate(tall):
+        if t > grense:
+            ut.append(i)
+    return ut
+
+print(hoye_plasser([4, 9, 2, 7], 5))`,
   prov4: `def over_snitt(tall):
     snitt = sum(tall) / len(tall)
     ut = []

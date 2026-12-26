@@ -433,6 +433,37 @@ for navn in poeng:
     for kode in fag:
         fag[kode] = sum(fag[kode]) / len(fag[kode])
     return fag`,
+  ukjent: `def mystisk(tall):
+    ut = []
+    for i in range(len(tall)):
+        if tall[i] not in tall[:i]:
+            ut.append(tall[i])
+    return ut
+
+print(mystisk([3, 1, 3, 2, 1]))`,
+  ukjentProv: `def mystisk(tall):
+    ut = []
+    for i in range(len(tall)):
+        if tall[i] not in tall[:i]:
+            ut.append(tall[i])
+    return ut
+
+print(mystisk([2, 2, 2]))
+print(mystisk([]))`,
+  besteElev: `def beste_elev(filnavn):
+    poeng = {}
+    try:
+        with open(filnavn, encoding="utf-8") as f:
+            for linje in f:
+                deler = linje.strip().split(",")
+                if len(deler) < 2:
+                    continue
+                poeng[deler[0]] = sum([int(p) for p in deler[1:]])
+    except FileNotFoundError:
+        return None
+    if not poeng:
+        return None
+    return sorted(poeng, key=lambda navn: (-poeng[navn], navn))[0]`,
   prov8: `def fjern_korte(ordliste, minst):
     for o in ordliste:
         if len(o) < minst:

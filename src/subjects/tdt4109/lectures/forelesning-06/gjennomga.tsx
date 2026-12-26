@@ -1,6 +1,5 @@
-import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
-import { KodeMedUtskrift } from "../shared/kode";
+import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
 
@@ -48,14 +47,38 @@ export function TemaGjennomga() {
       </>}>
         <p>Skriv <code>over_snitt(tall)</code>, som returnerer en ny liste med tallene som er større enn gjennomsnittet. Hva blir svaret for <code>[2, 9, 4, 5]</code>?</p>
       </ProvSelv>
-      <LectureFold title="Plass og verdi samtidig med enumerate" tag="Kan slå opp" ownTag>
-        <KodeMedUtskrift kode={PROGRAM.medEnumerate} />
-        <p><code>enumerate</code> gir både plassen og verdien i hver runde. Du kan alltid bruke <code>range(len(…))</code> i stedet.</p>
-      </LectureFold>
-      <LectureFold title="Lag en liste på én linje" tag="Kan slå opp" ownTag>
-        <KodeMedUtskrift kode={PROGRAM.kortform} />
-        <p>Dette kalles <b>list comprehension</b>. Les den bakfra: For hver <code>a</code> i <code>alder</code>, og eventuelt bare hvis betingelsen er sann, legg uttrykket foran i en ny liste. Den gjør det samme som en løkke med <code>append</code>. Du må kunne lese den, men du trenger ikke skrive den selv.</p>
-      </LectureFold>
+      <h3>Plass og verdi samtidig</h3>
+      <p>Skal du både vite plassen og verdien, er <code>enumerate</code> den korteste veien. Hver runde gir den et par: plassen først og verdien etterpå.</p>
+      <KodeMedUtskrift kode={PROGRAM.medEnumerate} />
+      <p>Det samme kan skrives med <code>range(len(ko))</code> og <code>ko[i]</code>. Begge gir riktig svar, men <code>enumerate</code> er lettere å lese, og du slipper å skrive listen to ganger.</p>
+      <Husk><code>for i, verdi in enumerate(liste)</code>. Plassen kommer først, verdien etter.</Husk>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.enumerateProv} />
+        <p>Plass 0 har 12 og plass 2 har 30. Plass 1 har 7 og er ikke med, så det er 0 og 2 som skrives ut.</p>
+      </>}>
+        <p>Hva skrives ut?</p>
+        <Kode kode={PROGRAM.enumerateProv} />
+      </ProvSelv>
+
+      <h3>Lag en liste i én setning</h3>
+      <p>En løkke som bare bygger en ny liste, kan skrives som én setning. Det kalles <b>list comprehension</b>:</p>
+      <KodeMedUtskrift kode={PROGRAM.kortform} />
+      <Tabell
+        kolonner={["Løkken gjør", "Skriv"]}
+        rader={[
+          ["en ny verdi av hver", <code>[uttrykk for a in liste]</code>],
+          ["bare noen av verdiene", <code>[a for a in liste if betingelse]</code>],
+          ["begge deler", <code>[uttrykk for a in liste if betingelse]</code>],
+        ]}
+      />
+      <p>Les den bakfra. Først hvor verdiene kommer fra (<code>for a in alder</code>), så om de skal med (<code>if</code>), og til slutt hva som legges i listen (uttrykket først). Det er den samme løkken som før, bare skrevet kort.</p>
+      <VanligFeil>Uttrykket skrives først, ikke etter <code>for</code>. <code>[for a in alder]</code> er ikke gyldig Python.</VanligFeil>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.lengder} />
+        <p>Bare <code>python</code> (6 bokstaver) og <code>kode</code> (4 bokstaver) har minst fire bokstaver, så svaret er <code>[6, 4]</code>.</p>
+      </>}>
+        <p>Skriv én setning som gir lengden av hvert ord i <code>ordene</code>, men bare for ord med minst fire bokstaver. Hva blir resultatet for <code>["hei", "python", "kode", "ost"]</code>?</p>
+      </ProvSelv>
     </div>
   );
 }

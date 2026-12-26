@@ -152,6 +152,16 @@ else:
   utenVern: `antall = 0
 if 100 / antall > 20 and antall > 0:
     print("Mye per person")`,
+  sjekkNone: `def finn_pris(vare, priser):
+    if vare in priser:
+        return priser[vare]
+    return None
+
+pris = finn_pris("brød", {"brød": 30})
+if pris is None:
+    print("Finnes ikke")
+else:
+    print(pris * 2)`,
   prov4: `a = True
 b = False
 c = not a or b

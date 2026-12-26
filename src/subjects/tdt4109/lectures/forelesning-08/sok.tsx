@@ -45,6 +45,18 @@ export function TemaSok() {
         <p>Går den ytre løkken over rader eller kolonner? Hva gjør funksjonen?</p>
         <Kode kode={PROGRAM.prov8} />
       </ProvSelv>
+      <h3>Diagonaler</h3>
+      <p>En diagonal følger både rad og kolonne samtidig. Den øverste til venstre er på plass <code>[i][i]</code>. Den andre diagonalen går motsatt vei, og der er kolonnen <code>len(m) - 1 - i</code>:</p>
+      <KodeMedUtskrift kode={PROGRAM.diagonal} />
+      <p>Bare én løkke trengs. Den tar én rad per runde, og kolonnene følger av samme <code>i</code>.</p>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.diagonalProv} />
+        <p>Den nederste høyre er ikke med i den andre diagonalen, bare i den første. Derfor endres bare <code>hoved</code>: 1 + 5 + 9 gir 15. <code>bak</code> er fortsatt 3 + 5 + 7 = 15.</p>
+      </>}>
+        <p>Hva skrives ut når nederste høyre hjørne er 9 i stedet for 0?</p>
+        <Kode kode={PROGRAM.diagonalProv} />
+      </ProvSelv>
+      <Husk>Diagonaler er en løkke over <code>i</code>, med én rad og én kolonne per runde. Det er ikke to løkker.</Husk>
     </div>
   );
 }
