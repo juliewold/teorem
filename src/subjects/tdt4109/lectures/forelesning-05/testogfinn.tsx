@@ -1,7 +1,9 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, KunnskapsTag, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
+import { FINN_FEILEN } from "./oppgaver";
 
 // Tema 5.8: test en funksjon, og finn feilen når svaret er galt.
 export function TemaTestOgFinn() {
@@ -29,7 +31,7 @@ export function TemaTestOgFinn() {
       <KodeMedUtskrift kode={PROGRAM.feilsok} />
       <p>Når du har Python tilgjengelig, kan du sette inn en <code>print</code> i løkken og se på verdiene underveis:</p>
       <KodeMedUtskrift kode={PROGRAM.feilsokPrint} />
-      <p><code>total</code> skulle vært 4, 10 og 18. I stedet blir den byttet ut i hver runde. Linje 4 mangler et plusstegn: <code>total += t</code>. For hånd er det sporingstabellen som gir deg det samme bildet.</p>
+      <p><code>total</code> skulle vært 4, 10 og 18. I stedet blir den byttet ut i hver runde. Linje 4 skriver over <code>total</code> i stedet for å legge til: det skal stå <code>total += t</code>, ikke <code>total = t</code>. For hånd er det sporingstabellen som gir deg det samme bildet.</p>
 
       <h3>Stopp programmet underveis</h3>
       <p>Med en <b>debugger</b> slipper du å skrive ekstra <code>print</code>. Programmet stopper der du vil, og du ser verdien til alle variablene. Det er sporingstabellen igjen, men nå fyller datamaskinen den ut:</p>
@@ -66,6 +68,9 @@ export function TemaTestOgFinn() {
         <p>Funksjonen skal returnere det lengste ordet. Kallet <code>lengst(["bil", "trikk", "buss"])</code> gir riktig svar. Finn en liste med to ord som avslører feilen.</p>
         <Kode kode={PROGRAM.lengstFeil} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Funksjonen er skrevet, men den er feil. Kjør testene, les hva de viser, og rett koden. Du skal ikke skrive funksjonen på nytt.</p>
+      <KodeOppgave oppgave={FINN_FEILEN} />
     </div>
   );
 }

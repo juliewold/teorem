@@ -1,8 +1,10 @@
-import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
-import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
+import { Husk, VanligFeil } from "../shared/innhold";
+import { KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { LEGG_SAMMEN } from "./oppgaver";
 
 // Tema 5.6: funksjoner som bruker hverandre.
 export function TemaSamarbeid() {
@@ -29,13 +31,9 @@ export function TemaSamarbeid() {
       <Husk>Er en funksjon gitt i oppgaven, eller har du skrevet den i del a, så kall den. Ikke skriv koden på nytt.</Husk>
       <VanligFeil>Skriv parentesene når du kaller. <code>if er_primtall:</code> spør om selve funksjonen er «sann», og det er den alltid. Python sier ikke fra.</VanligFeil>
 
-      <ProvSelv svar={<>
-        <KodeMedUtskrift kode={PROGRAM.brok} />
-        <p>1/2 + 1/6 gir 8/12 før forkorting. <code>legg_sammen</code> returnerer det <code>forkort</code> returnerer, så svaret er allerede et tuppel med to verdier.</p>
-      </>}>
-        <p>Skriv <code>legg_sammen(a, b, c, d)</code>, som regner ut a/b + c/d og returnerer teller og nevner i forkortet form. Bruk <code>forkort</code>. Regelen er <i>(a · d + c · b) / (b · d)</i>.</p>
-        <Kode kode={PROGRAM.forkortKort} />
-      </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Funksjonen forkort er gitt, og du skal bruke den. Skriv legg_sammen selv, og la testene sjekke svaret.</p>
+      <KodeOppgave oppgave={LEGG_SAMMEN} />
     </div>
   );
 }
