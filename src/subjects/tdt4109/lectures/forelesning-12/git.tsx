@@ -1,7 +1,7 @@
 import { Gitvei, Grener } from "../shared/git";
 import { Husk, KunnskapsTag, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 
-// Tema 12.15: versjonskontroll med Git. Pensum og øvingsarbeid, og av og til spørsmål på eksamen.
+// Tema 12.15: versjonskontroll med Git. Pensum og øvingsarbeid. 
 export function TemaGit() {
   return (
     <div className="itgk-tema">
@@ -69,7 +69,7 @@ __pycache__/
           <li>Liv står på <code>main</code> og vil ha med arbeidet fra grenen <code>meny</code>.</li>
         </ol>
       </ProvSelv>
-      <p className="itgk-merk">Korte spørsmål av denne typen var med på eksamen i 2023 og 2024. Situasjonene er våre egne.</p>
+      <p className="itgk-merk">Situasjonene er laget for Teorem.</p>
     </div>
   );
 }

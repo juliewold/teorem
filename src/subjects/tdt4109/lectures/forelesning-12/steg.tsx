@@ -32,7 +32,7 @@ export function TemaSteg() {
       <p>Den tomme ordboken krever ingen egen linje. Løkken får null runder, og <code>[]</code> er riktig svar.</p>
 
       <h3>Når du ikke kan kjøre koden</h3>
-      <p>På eksamen får du ingen utskrift, men stegene virker like godt. Skriv skjelettet, så løkken, så regelen, så det spesielle. Går du tom for tid etter steg 3, har du en funksjon som virker i de fleste tilfellene, og ikke et halvt svar.</p>
+      <p>Når du skriver uten å kjøre koden, får du ingen utskrift. Stegene virker like godt. Skriv skjelettet, så løkken, så regelen, så det spesielle. Går du tom for tid etter steg 3, har du en funksjon som virker i de fleste tilfellene, og ikke et halvt svar.</p>
       <VanligFeil><code>return svar</code> inne i løkken. Da er funksjonen ferdig etter første runde. <code>return</code> skal stå like langt inn som <code>for</code>.</VanligFeil>
       <Husk>Skjelett, løkke, regel, spesielt.</Husk>
 

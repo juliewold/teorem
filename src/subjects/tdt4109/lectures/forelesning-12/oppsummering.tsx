@@ -60,7 +60,7 @@ export function OppsummeringF12() {
         <li>Bruk bare kode fra KI som du kan forklare linje for linje og har testet selv.</li>
       </ul>
 
-      <h3>Er du klar for eksamen?</h3>
+      <h3>Er du klar for oppgavesett?</h3>
       <p>Du er klar når du kan gjøre dette uten hjelp:</p>
       <ul>
         <li>Finne inn, ut, regel og det spesielle i en oppgavetekst før du skriver kode.</li>
@@ -69,7 +69,7 @@ export function OppsummeringF12() {
         <li>Skrive en funksjon som endrer dataene, og som gir ValueError når det ikke går.</li>
         <li>Lese en fil inn i riktig form, med riktige typer.</li>
         <li>Finne feil i din egen kode med papir og blyant.</li>
-        <li>Løse oppgavesettet i tema 12.14 på 80 minutter.</li>
+        <li>Løse oppgavesettet i tema 12.14 uten hjelp.</li>
       </ul>
     </div>
   );
