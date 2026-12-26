@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
+import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
@@ -10,7 +10,11 @@ export function TemaNostedeLokker() {
       <p>En løkke kan stå inni en annen. Da kjøres <b>hele den indre løkken i hver runde av den ytre</b>:</p>
       <Runder kode={PROGRAM.par} linje={2} variabler={["i", "j"]} utskrift />
       <p><code>i</code> står stille mens <code>j</code> går gjennom alle verdiene sine. Så øker <code>i</code>, og <code>j</code> begynner på nytt. Tenk på en klokke: Minuttviseren går hele runden før timeviseren flytter seg ett hakk.</p>
-      <p>Den ytre løkken har tre runder, og den indre har to. Linje 3 kjøres derfor 3 · 2 = 6 ganger.</p>
+      <p>Den ytre løkken har tre runder, og den indre har to. Linje 3 kjøres derfor 3 · 2 = 6 ganger. Tabellen viser i hvilken rekkefølge parene skrives ut. Hver rad er én runde av den ytre løkken, og den indre går gjennom sine to verdier før neste rad begynner:</p>
+      <Tabell
+        kolonner={["Ytre runde", "Indre runde 1", "Indre runde 2"]}
+        rader={[["i = 0", <code>(0, 0)</code>, <code>(0, 1)</code>], ["i = 1", <code>(1, 0)</code>, <code>(1, 1)</code>], ["i = 2", <code>(2, 0)</code>, <code>(2, 1)</code>]]}
+      />
 
       <h3>Rader og kolonner</h3>
       <p>Den ytre løkken lager radene, og den indre lager det som står i hver rad:</p>
