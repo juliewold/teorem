@@ -16,7 +16,7 @@ export function TemaAlgoritme() {
       </ol>
       <p>Dette er en <b>algoritme</b>: en oppskrift med tydelige steg som alltid blir ferdig med et svar. Den er skrevet på norsk. Når stegene er klare, er koden nesten en oversettelse:</p>
       <KodeMedUtskrift kode={PROGRAM.veksle} />
-      <p>Steg 1 og 3 ble til <code>for</code>, og «så lenge» ble til <code>while</code>. Skriv gjerne stegene med ord først, også på eksamen. Da løser du problemet og skriver Python i to omganger, ikke samtidig.</p>
+      <p>Steg 1 og 3 ble til <code>for</code>, og «så lenge» ble til <code>while</code>. Skriv gjerne stegene med ord først. Da løser du problemet og skriver Python i to omganger, ikke samtidig.</p>
 
       <h3>To måter å skrive en algoritme på</h3>
       <p>Her er en annen algoritme, som finner det største tallet i en liste. <b>Pseudokode</b> er stegene skrevet nesten som kode, men med vanlige ord. Det finnes ingen faste regler, og Python kan ikke kjøre den. Innrykkene betyr det samme som før:</p>
@@ -50,7 +50,7 @@ returner størst`}</pre>
       <h3>Prøv alle muligheter</h3>
       <p>Finner du ingen lur idé, kan datamaskinen ofte bare prøve alt. Hvilke to varer koster 100 kroner til sammen?</p>
       <KodeMedUtskrift kode={PROGRAM.proevAlle} />
-      <p>Den indre løkken starter på <code>i + 1</code>. Da blir hvert par prøvd én gang, og en vare blir aldri lagt sammen med seg selv. Slike løsninger er enkle å få riktige, og på eksamen er det nok. Der får du ikke trekk for at koden er treg.</p>
+      <p>Den indre løkken starter på <code>i + 1</code>. Da blir hvert par prøvd én gang, og en vare blir aldri lagt sammen med seg selv. Slike løsninger er enkle å få riktige. De blir likevel trege når listen blir lang, og det kan du forklare.</p>
 
       <h3>Størst til nå</h3>
       <p>Mange algoritmer husker det beste svaret så langt og bytter det ut når noe bedre dukker opp. Du har brukt mønsteret siden forelesning 4. Her husker funksjonen to ting samtidig:</p>
