@@ -1,5 +1,7 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
+import { SUM_GYLDIGE } from "./oppgaver";
 import { Runder } from "../shared/lokker";
 import { PROGRAM, SVAR } from "./eksempler";
 import { Kjor } from "./kjor";
@@ -39,6 +41,8 @@ export function TemaLokker() {
       <p>Rekkefølgen er fast. <code>else</code> brukes for å holde <code>try</code> kort. <code>finally</code> brukes til opprydding, og siden <code>with</code> rydder etter filer, trenger du den sjelden selv.</p>
       <VanligFeil>Å skrive <code>pass</code> i <code>except</code> og bruke variabelen likevel. Da brukes verdien fra <i>forrige</i> runde en gang til. Bruk <code>continue</code>.</VanligFeil>
       <Husk>Skal resten av verdiene med, må <code>try</code> stå inne i løkken.</Husk>
+
+      <KodeOppgave oppgave={SUM_GYLDIGE} />
 
       <ProvSelv svar={<>
         <Kjor navn="prov7" />

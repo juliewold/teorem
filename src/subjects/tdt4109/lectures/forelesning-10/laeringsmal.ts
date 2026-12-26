@@ -17,7 +17,7 @@ export const LAERINGSMAL_F10: Laeringsmal[] = [
   { kode: "10.9", tekst: "Lese filer med manglende eller ugyldige data, og data som går over flere linjer.", temaer: [9], kilder: ["D-6", "D-7", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "10.10", tekst: "Hente data med requests.get, og forklare hva status_code, text og json() gir.", temaer: [10], kilder: ["ØF uke 42", "Øving 6"], kunnskap: "maa", merknad: "Automatisk rettede spørsmål kan komme." },
   { kode: "10.11", tekst: "Forklare delene av en adresse, og gi valg med params.", temaer: [11], kilder: ["ØF uke 42", "Øving 7"], kunnskap: "slaa" },
-  { kode: "10.11", tekst: "Finne ut hvordan et svar fra et API er bygget opp, og hente ut det du trenger.", temaer: [11], kilder: ["C-5", "Øving 7"], kunnskap: "maa" },
+  { kode: "10.11", tekst: "Finne ut hvordan et svar fra et API er bygget opp, og hente ut det du trenger.", temaer: [11], kilder: ["ØF uke 41", "Øving 7"], kunnskap: "maa" },
   { kode: "10.12", tekst: "Skille mellom en dårlig statuskode og et unntak, og håndtere begge.", temaer: [12], kilder: ["ØF uke 42", "Øving 7"], kunnskap: "maa", merknad: "Navnene på unntakene kan slås opp." },
   { kode: "10.13", tekst: "Sette sammen henting, utvalg og lagring i egne funksjoner.", temaer: [13], kilder: ["Øving 7"], kunnskap: "grunn" },
   { kode: "10.14", tekst: "Lese, rette og skrive kode som bruker filer, unntak og svar fra nettet.", temaer: [14], kilder: ["Tidligere eksamener"], kunnskap: "maa" },

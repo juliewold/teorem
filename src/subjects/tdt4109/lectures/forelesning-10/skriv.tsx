@@ -1,7 +1,9 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
+import { SKRIV_LOGG } from "./oppgaver";
 import { Kjor } from "./kjor";
 
 // Tema 10.4: skriv til en fil.
@@ -41,6 +43,8 @@ export function TemaSkriv() {
       <p>Skal ordbøker eller lister lagres som de er, er <code>json.dump</code> fra forelesning 9 enklere.</p>
       <VanligFeil>Å åpne filen med <code>"w"</code> inne i en løkke. Den tømmes i hver runde, og bare det siste blir igjen. Åpne utenfor løkken, og skriv inni.</VanligFeil>
       <Husk><code>"w"</code> starter på nytt, <code>"a"</code> fortsetter. <code>\n</code> må du skrive selv.</Husk>
+
+      <KodeOppgave oppgave={SKRIV_LOGG} />
 
       <ProvSelv svar={<>
         <Kjor navn="prov4" />
