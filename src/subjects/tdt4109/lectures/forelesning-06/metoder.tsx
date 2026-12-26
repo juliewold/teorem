@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Metoder } from "../shared/samlinger";
 import { METODER, PROGRAM } from "./eksempler";
+import { SORTER_KOPI } from "./oppgaver";
 
 // Tema 6.3: metodene, hva de gjør med listen, og hva de gir tilbake.
 export function TemaMetoder() {
@@ -51,6 +53,9 @@ export function TemaMetoder() {
         <p>Hva skrives ut? Skriv opp listen etter hvert kall, også midt på linjen.</p>
         <Kode kode={PROGRAM.prov3} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Her er det metodene som betyr noe. Løs oppgaven uten å endre listen som kommer inn.</p>
+      <KodeOppgave oppgave={SORTER_KOPI} />
     </div>
   );
 }

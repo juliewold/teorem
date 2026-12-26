@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
+import { KVADRATER } from "./oppgaver";
 
 // Tema 6.2: endre verdier på plass og legge til nye.
 export function TemaEndre() {
@@ -34,6 +36,9 @@ export function TemaEndre() {
         <p>Hvordan ser listen ut til slutt? Skriv den opp etter hver linje.</p>
         <Kode kode={PROGRAM.prov2} />
       </ProvSelv>
+      <h3>Skriv selv</h3>
+      <p>Nå bygger du en liste i en løkke selv. Start med en tom liste, og husk at append legger til bakerst.</p>
+      <KodeOppgave oppgave={KVADRATER} />
     </div>
   );
 }

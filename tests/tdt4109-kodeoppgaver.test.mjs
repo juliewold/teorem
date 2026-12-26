@@ -6,13 +6,14 @@ import { test } from "node:test";
 
 import * as f4 from "../src/subjects/tdt4109/lectures/forelesning-04/oppgaver.ts";
 import * as f5 from "../src/subjects/tdt4109/lectures/forelesning-05/oppgaver.ts";
+import * as f6 from "../src/subjects/tdt4109/lectures/forelesning-06/oppgaver.ts";
 
 const PYTHON = process.env.TDT4109_PYTHON ?? "python3";
 
-const oppgaver = [...Object.values(f4), ...Object.values(f5)];
+const oppgaver = [...Object.values(f4), ...Object.values(f5), ...Object.values(f6)];
 
-test("interactive exercises in forelesning 4 and 5 pass their own tests in Python", () => {
-  assert.ok(oppgaver.length >= 13, "forelesning 4 and 5 should have their exercises");
+test("interactive exercises in forelesning 4, 5 and 6 pass their own tests in Python", () => {
+  assert.ok(oppgaver.length >= 13, "forelesning 4, 5 and 6 should have their exercises");
   for (const oppgave of oppgaver) {
     for (const { kall, forventet } of oppgave.tester) {
       const kode = `${oppgave.losning}
