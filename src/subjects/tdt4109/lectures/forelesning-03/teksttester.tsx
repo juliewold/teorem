@@ -1,4 +1,3 @@
-import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
@@ -15,7 +14,7 @@ export function TemaTeksttester() {
       <KodeMedUtskrift kode={PROGRAM.storLiten} />
       <p>Brukeren mente ja, men programmet stopper. Løsningen er å gjøre om svaret til små bokstaver før du sammenligner:</p>
       <KodeMedUtskrift kode={PROGRAM.lower} />
-      <p><code>.lower()</code> gir teksten med små bokstaver, og <code>.upper()</code> med store. En slik funksjon, som skrives med punktum etter verdien, kalles en <b>metode</b>.</p>
+      <p><code>.lower()</code> gir teksten med små bokstaver, og <code>.upper()</code> med store. En slik funksjon, som skrives med punktum etter verdien, kalles en <b>metode</b>. Forelesning 7 viser flere metoder.</p>
       <p>Metoden lager en <i>ny</i> tekst. Den gamle er uendret til du lagrer svaret:</p>
       <Sporing kode={PROGRAM.lowerUendret} />
 
@@ -62,17 +61,6 @@ export function TemaTeksttester() {
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov7} />
       </ProvSelv>
-      <LectureFold title="Flere spørsmål til en tekst" tag="Kan slå opp" ownTag>
-        <Tabell
-          kolonner={["Uttrykk", "Svar", "Spørsmålet"]}
-          rader={[
-            rad("'rapport.pdf'.endswith('.pdf')", "Slutter teksten slik?"),
-            rad("'TDT4109'.startswith('TDT')", "Begynner teksten slik?"),
-            rad("'4109'.isdigit()", "Er alle tegnene sifre?"),
-            rad("'abc1'.isalpha()", "Er alle tegnene bokstaver?"),
-          ]}
-        />
-      </LectureFold>
     </div>
   );
 }

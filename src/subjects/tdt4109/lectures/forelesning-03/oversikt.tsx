@@ -28,9 +28,9 @@ export function OversiktF3() {
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
-          <p><KunnskapsTag type="maa" /> Sammenligninger, <code>if</code>, <code>elif</code> og <code>else</code>, <code>and</code>, <code>or</code> og <code>not</code>, og å hente ett tegn fra en tekst.</p>
+          <p><KunnskapsTag type="maa" /> Sammenligninger, <code>if</code>, <code>elif</code> og <code>else</code>, <code>and</code>, <code>or</code> og <code>not</code>, å hente ett tegn fra en tekst, og <code>is None</code>.</p>
           <p><KunnskapsTag type="slaa" /> Hvilke metoder en tekst har, numrene til tegnene, <code>random</code> og kortformen <code>a if b else c</code>.</p>
-          <p><KunnskapsTag type="grunn" /> Minneadresser og <code>is</code> er pensum, men ikke eksamen, så de er ikke med her.</p>
+          <p><KunnskapsTag type="grunn" /> Minneadresser er pensum, men ikke eksamen, så de er ikke med her.</p>
           <p>Å gjenta kode kommer i forelesning 4, og mer om tekst i forelesning 7.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">

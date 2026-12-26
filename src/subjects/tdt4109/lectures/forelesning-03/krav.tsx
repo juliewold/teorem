@@ -51,7 +51,7 @@ export function TemaKrav() {
       <h3>Uavhengige krav</h3>
       <p>Noen ganger er kravene ikke alternativer. En nettbutikk gir gratis frakt over 500 kroner <i>og</i> 10 % til medlemmer. En kunde kan få begge deler. Da trenger du to vanlige <code>if</code>-er:</p>
       <Sporing kode={PROGRAM.uavhengige} />
-      <VanligFeil>Rekkefølgen kan bety noe også her. Trekkes medlemsrabatten fra først, blir summen 576. Det er fortsatt over 500, men en kunde med 520 kroner i kurven ville mistet den gratis frakten. Oppgaveteksten må avgjøre hva som er riktig.</VanligFeil>
+      <VanligFeil>Rekkefølgen betyr noe også her. Programmet over sjekker grensen før rabatten. Hadde rabatten kommet først, ville en kurv på 520 kroner blitt 468, og da er den under 500. Kunden ville mistet gratis frakt. Oppgaveteksten må si hvilken sum grensen gjelder for.</VanligFeil>
 
       <ProvSelv svar={<>
         <Kode kode={PROGRAM.passord} />
