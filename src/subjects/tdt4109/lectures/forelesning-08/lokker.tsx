@@ -33,7 +33,7 @@ export function TemaLokker() {
       <KodeMedUtskrift kode={PROGRAM.gange} />
       <p>Det samme mønsteret legger sammen to rutenett. Funksjonen sjekker først at de har like mange rader og kolonner:</p>
       <KodeMedUtskrift kode={PROGRAM.adder} />
-      <p>Med arrays er det én linje. Eksamen kan likevel be deg skrive løkkene.</p>
+      <p>Med arrays er det én linje. Du må likevel kunne skrive løkkene selv.</p>
       <KodeMedUtskrift kode={PROGRAM.adderArray} />
       <VanligFeil>Å skrive <code>s = 0</code> eller <code>rad = []</code> over begge løkkene. Da blir tallene fra forrige rad med videre.</VanligFeil>
       <Husk>Det du vil ha ett svar per, står i den ytre løkken.</Husk>
