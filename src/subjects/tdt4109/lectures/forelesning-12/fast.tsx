@@ -29,9 +29,7 @@ export function TemaFast() {
       <ul>
         <li>Les hele oppgavesettet om de felles dataene før du skriver noe. Da ser du hvilke funksjoner som henger sammen.</li>
         <li>Korte kommentarer er bra når de hjelper den som retter. Lange forklaringer koster tid og gir lite.</li>
-        <li>Lever bare én løsning på hver oppgave.</li>
-        <li>Svar på alt i de automatisk rettede oppgavene. Feil svar gir ikke minuspoeng.</li>
-        <li>Les om du skal finne det som er riktig, eller det som er <i>galt</i>. Begge deler forekommer.</li>
+        <li>Svar på alt i de automatisk rettede oppgavene. Tidligere eksamener sier at feil svar ikke gir minuspoeng.</li>
         <li>Lim gjerne inn oppgaveteksten på kladdearket, så du ser den mens du skriver.</li>
         <li>Du har dokumentasjonen til Python og et ark med funksjoner. Slå opp navn du er usikker på.</li>
         <li>Sett av noen minutter til slutt. Bruk det på de tre lesingene fra tema 12.7.</li>

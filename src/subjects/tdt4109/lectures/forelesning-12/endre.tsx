@@ -16,7 +16,7 @@ export function TemaEndre() {
       <Kode kode={LAAN_UT} />
       <KodeMedUtskrift kode={PROGRAM.laanUt} kjent={[UTE, LEDIG, LAAN_UT, DATA]} />
       <p>Den nye ordboken har <b>nøyaktig de samme nøklene</b> som de andre. Glemmer du <code>"til": None</code>, går denne funksjonen fint, men <code>ute</code> gir KeyError neste gang den brukes.</p>
-      <p>Etter det første kallet er begge teltene ute. Antallet i <code>utstyr</code> skal ikke endres, for det sier hvor mange de <i>eier</i>. Hvor mange som er ute, blir talt på nytt hver gang.</p>
+      <p>Etter det første kallet er begge teltene ute, så det andre kallet gir ValueError. Antallet i <code>utstyr</code> skal ikke endres, for det sier hvor mange de <i>eier</i>. Hvor mange som er ute, blir talt på nytt hver gang.</p>
 
       <h3>Lever tilbake</h3>
       <p><i>Skriv <code>lever(utstyr, utlaan, navn, ting, dag)</code>, som registrerer at tingen er levert, og returnerer hva det kostet. Har personen ikke lånt tingen, skal funksjonen gi ValueError.</i></p>

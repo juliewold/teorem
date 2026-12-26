@@ -1,8 +1,10 @@
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
+import { DAGER_UNDER } from "./oppgaver";
 
 // Tema 12.3: skriv funksjonen i små steg.
 export function TemaSteg() {
@@ -30,6 +32,8 @@ export function TemaSteg() {
       <p>Til slutt prøver vi tilfellene som ikke var med i eksemplet:</p>
       <Testtabell kode={PROGRAM.ferdig.split("\n\n")[0]} tester={TESTER.dager} />
       <p>Den tomme ordboken krever ingen egen linje. Løkken får null runder, og <code>[]</code> er riktig svar.</p>
+
+      <KodeOppgave oppgave={DAGER_UNDER} />
 
       <h3>Når du ikke kan kjøre koden</h3>
       <p>Når du skriver uten å kjøre koden, får du ingen utskrift. Stegene virker like godt. Skriv skjelettet, så løkken, så regelen, så det spesielle. Går du tom for tid etter steg 3, har du en funksjon som virker i de fleste tilfellene, og ikke et halvt svar.</p>
