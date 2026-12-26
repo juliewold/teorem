@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Rekursjon } from "../shared/kall";
-import { KodeMedUtskrift } from "../shared/kode";
+import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
 
 // Tema 11.6: skriv en rekursiv funksjon, med lister og tekst.
@@ -44,6 +44,21 @@ export function TemaSkrivSelv() {
       />
       <VanligFeil>Grunntilfellet må gi samme <i>type</i> som resten av funksjonen. Skal den gi en liste, må det stå <code>return []</code>, ikke <code>return 0</code>.</VanligFeil>
       <Husk>Opplagt tilfelle. Mindre problem. Bruk svaret.</Husk>
+
+      <h3>Samle i en ordbok gjennom kallene</h3>
+      <p>Noen ganger skal svaret bygges opp av flere kall. Da sender du samlingen med som parameter, og hvert kall legger til sitt bidrag. Teksten telles her bokstav for bokstav:</p>
+      <KodeMedUtskrift kode={PROGRAM.tellBokstaver} />
+      <p>Grunntilfellet er en tom tekst: der er det ikke mer å telle, og svaret er den ordboken som er fylt opp. Hvert kall tar første bokstav, legger den inn i <code>teller</code>, og gir resten videre.</p>
+      <p><b>Det er én ordbok</b> som alle kallene bruker. Hvert kall endrer den, og det er derfor du ikke trenger å lage en ny i hver runde.</p>
+      <VanligFeil>Å skrive <code>teller = {}</code> inne i funksjonen. Da starter hvert kall med en tom ordbok, og tellingen forsvinner.</VanligFeil>
+
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.tellProv} />
+        <p>Begge <code>a</code>-ene telles i den samme ordboken, så <code>a</code> får verdien 2. Det som returneres og <code>minst</code> er samme ordbok, så begge utskriftene viser <code>{"{'a': 2}"}</code>.</p>
+      </>}>
+        <p>Hva skrives ut, og hva er <code>minst</code> etterpå?</p>
+        <Kode kode={PROGRAM.tellProv} />
+      </ProvSelv>
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov6} />

@@ -65,6 +65,10 @@ export function TemaStandardverdier() {
         <p>Hvilke fire tall skrives ut?</p>
         <Kode kode={PROGRAM.prov4} />
       </ProvSelv>
+      <h3>Typehint: hva står det i funksjonshodet?</h3>
+      <p>Du vil se funksjoner der det står et ekstra navn etter parameteren og en pil før kolonet, for eksempel <code>def summer(tall: list) -&gt; int:</code>. Det er typehint. <code>tall: list</code> sier at parameteren forventes å være en liste, og <code>-&gt; int</code> sier at funksjonen returnerer et heltall.</p>
+      <p>Python sjekker ikke typehintene når programmet kjører. En feil type gir ikke en feilmelding før koden faktisk bruker verdien. Hintene er først og fremst en beskrivelse for den som leser koden, og du må kunne lese dem.</p>
+      <Husk><code>-&gt; list</code> betyr at funksjonen gir tilbake en liste. Parameteren <code>tall: list</code> skal være en liste når funksjonen kalles.</Husk>
     </div>
   );
 }

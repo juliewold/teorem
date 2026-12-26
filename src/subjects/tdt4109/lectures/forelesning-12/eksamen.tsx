@@ -95,6 +95,17 @@ export function TemaEksamen() {
         ]}
       />
       <Husk>Løs settet en gang til om noen dager, uten å se. Det er da du merker hva du faktisk kan.</Husk>
+
+      <h3>Kombiner: beste elev fra fil</h3>
+      <p>Filen <code>resultater.txt</code> har én linje per elev: navn, så poeng på fire oppgaver, skilt med komma. For eksempel <code>Ada,4,5,2,6</code>. Skriv <code>beste_elev(filnavn)</code>, som returnerer navnet på eleven med høyest sum. Ved lik sum skal navnet som kommer først alfabetisk velges. Finnes ikke filen, eller er den tom, skal funksjonen returnere <code>None</code>.</p>
+      <p>Oppgaven bruker filer, unntak, ordbøker, lister, sortering med <code>key</code> og en sjekk på <code>None</code>. Del den opp før du skriver noe.</p>
+      <ProvSelv svar={<>
+        <Kode kode={PROGRAM.besteElev} />
+        <p>Filen leses linje for linje, og hver elev får en sum i ordboken. Sorteringen bruker en tuppel-nøkkel: høyest sum først (<code>-</code>), og så navnet. Den første i den sorterte listen er vinneren. Tomt svar er <code>None</code>, og det sjekkes før sorteringen.</p>
+      </>}>
+        <p>Hvilke del-oppgaver ville du skrevet som egne funksjoner, og hvilke ville du holdt i én funksjon? Skriv gjerne først ned delene.</p>
+      </ProvSelv>
+      <p className="itgk-merk">Laget av Teorem.</p>
     </div>
   );
 }

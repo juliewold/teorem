@@ -45,6 +45,23 @@ export function TemaFast() {
       </>}>
         <p>Skriv <code>frie_dager(utlaan, ting, siste_dag)</code>, som returnerer dagene fra 1 til og med <code>siste_dag</code> der ingen har lånt tingen. Foreningen eier bare én av den. Begynn med å late som om <code>er_ute(utlaan, ting, dag)</code> finnes, og skriv den etterpå.</p>
       </ProvSelv>
+
+      <h3>Hva gjør en ukjent funksjon?</h3>
+      <p>Eksamen kan gi deg kode du ikke har sett før. Da trenger du ikke å forstå alt på én gang. Gjør dette i rekkefølge:</p>
+      <ol>
+        <li><b>Gi den et navn</b> som sier hva den returnerer. Navnet kan være dårlig, men det hjelper å ha ett ord å bruke.</li>
+        <li><b>Ta et lite eksempel</b> med to eller tre elementer, og følg koden for hånd.</li>
+        <li><b>Sjekk tomme og enkle tilfeller</b>: hva skjer med en tom liste, og med ett element?</li>
+      </ol>
+      <KodeMedUtskrift kode={PROGRAM.ukjent} />
+      <p>Navnet <code>mystisk</code> er valgt for å være dårlig. Etter et eksempel ser du at funksjonen beholder hvert tall bare første gang det kommer, i samme rekkefølge. Et bedre navn er <code>unike_i_rekkefolge</code>.</p>
+      <Husk>Navn først, så eksempel. Det tar kort tid, og du slipper å gjette.</Husk>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.ukjentProv} />
+        <p>Tallet 2 er med første gang det kommer. De to neste forekomstene finnes allerede i <code>ut</code>, så de hoppes over.</p>
+      </>}>
+        <p>Hva skrives ut for <code>mystisk([2, 2, 2])</code>, og hva skrives ut for <code>mystisk([])</code>?</p>
+      </ProvSelv>
     </div>
   );
 }

@@ -11,6 +11,7 @@ export const LAERINGSMAL_F11: Laeringsmal[] = [
   { kode: "11.4", tekst: "Forklare hva som kjøres før og etter et rekursivt kall.", temaer: [4], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
   { kode: "11.5", tekst: "Finne svaret fra en rekursiv funksjon ved å skrive opp kallene.", temaer: [5], kilder: ["Øving 8", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "11.6", tekst: "Skrive en rekursiv funksjon for tall, lister og tekst.", temaer: [6], kilder: ["Øving 8", "Tidligere eksamener"], kunnskap: "maa" },
+  { kode: "11.6", tekst: "Samle opp en liste eller en ordbok gjennom rekursive kall ved å sende den med som parameter.", temaer: [6], kilder: ["Eksamensøving uke 46", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "11.7", tekst: "Finne feilen i en rekursiv funksjon som ikke stopper eller gir galt svar.", temaer: [7], kilder: ["Øving 8", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "11.8", tekst: "Tegne kallene når en funksjon kaller seg selv flere ganger, og gå gjennom nøstede lister.", temaer: [8], kilder: ["Øving 8", "ØF uke 43"], kunnskap: "maa" },
   { kode: "11.9", tekst: "Velge mellom løkke og rekursjon, og skrive det samme på begge måter.", temaer: [9], kilder: ["Øving 8"], kunnskap: "grunn" },

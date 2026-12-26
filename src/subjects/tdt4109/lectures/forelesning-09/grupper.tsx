@@ -2,7 +2,7 @@ import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { Ordbokfigur } from "../shared/ordboker";
-import { PROGRAM } from "./eksempler";
+import { DICT_KOMP, PROGRAM } from "./eksempler";
 
 // Tema 9.6: bygg ordbøker fra andre data.
 export function TemaGrupper() {
@@ -34,6 +34,11 @@ export function TemaGrupper() {
       <KodeMedUtskrift kode={PROGRAM.sumHandlekurv} />
       <VanligFeil>Å lage den tomme listen i hver runde. Da forsvinner navnene du allerede har lagt inn.</VanligFeil>
       <Husk>Mangler nøkkelen? Lag en tom liste. Så <code>append</code>, hver gang.</Husk>
+
+      <h3>En ordbok i én setning</h3>
+      <p>Det samme som list comprehension, bare med nøkkel og verdi, og krøllparenteser rundt. Du trenger ikke å skrive den selv, men du må kunne lese den, for den dukker opp i eksamenskode:</p>
+      <Kode kode={DICT_KOMP} />
+      <p>Den gir <code>{"{'brød': 60, 'melk': 40, 'ost': 150}"}</code>. Les den slik: for hvert par <code>vare, pris</code> i <code>priser.items()</code>, lag paret <code>vare: pris * 2</code>. Hvert par blir ett element i den nye ordboken. Den gamle ordboken endres ikke.</p>
 
       <ProvSelv svar={<>
         <Runder kode={PROGRAM.prov6} linje={3} variabler={["o", "d"]} />

@@ -580,3 +580,8 @@ export const EKSAMEN = {
     { vis: "json.loads(\"{'a': 1}\")" },
   ],
 };
+
+/** Ordbok-comprehension vises som kode og kjøres ikke: tolken i kurset kjenner ikke denne skrivemåten ennå. */
+export const DICT_KOMP = `priser = {"brød": 30, "melk": 20, "ost": 75}
+dobbel = {vare: pris * 2 for vare, pris in priser.items()}
+print(dobbel)`;
