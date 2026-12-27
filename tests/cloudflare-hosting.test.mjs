@@ -52,10 +52,10 @@ test("production is a separate Worker on the public domains, with workers.dev an
   assert.equal(production.assets.not_found_handling, "404-page");
 });
 
-test("production deploy cannot run until it is enabled and approved", async () => {
+test("production deploy cannot run until the repository owner enables it; no environment rules are needed", async () => {
   const workflow = await read(".github/workflows/deploy-production.yml");
   assert.match(workflow, /vars\.PRODUCTION_CLOUDFLARE_ENABLED == 'true'/);
-  assert.match(workflow, /environment:\n {6}name: production/);
+  assert.doesNotMatch(workflow, /environment:/);
   assert.match(workflow, /--env production/);
   assert.doesNotMatch(workflow, /\bSTAGING_/);
 });

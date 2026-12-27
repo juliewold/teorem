@@ -2,7 +2,8 @@ name: Deploy production to Cloudflare Workers
 
 # Not active until the repository variable PRODUCTION_CLOUDFLARE_ENABLED is set to "true".
 # Until then, a merge to main only runs the checks, and GitHub Pages keeps serving teorem.no.
-# The production environment requires an approval (configure required reviewers in GitHub).
+# No environment protection rules are used: required reviewers are not available for private
+# repositories on GitHub Free. The gate is the variable, which only the repository owner can set.
 on:
   push:
     branches:
@@ -24,8 +25,6 @@ jobs:
     needs: checks
     if: vars.PRODUCTION_CLOUDFLARE_ENABLED == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    environment:
-      name: production
 
     steps:
       - name: Checkout
