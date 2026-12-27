@@ -51,7 +51,7 @@ export function TemaTilfeldig() {
           ["stigende", <code>dager.sort()</code>],
         ]}
       />
-      <p>Med <code>sample</code> er ulike dager allerede ordnet. Da må <code>range</code> ha <code>+ 1</code>, og svaret må sorteres:</p>
+      <p>Med <code>sample</code> er dagene allerede ulike, så du trenger ingen sjekk. Da må listen gå til og med <code>siste_dag</code>, så <code>range</code> får <code>+ 1</code>. Svaret må likevel sorteres, for <code>sample</code> gir dagene i tilfeldig rekkefølge:</p>
       <KodeMedUtskrift kode={PROGRAM.vakterKort} />
 
       <h3>Slik tester du noe tilfeldig</h3>

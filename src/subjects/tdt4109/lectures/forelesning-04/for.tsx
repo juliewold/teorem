@@ -36,12 +36,12 @@ export function TemaFor() {
 
       <h3>Det må være noe å gå gjennom</h3>
       <KodeMedUtskrift kode={PROGRAM.ikkeSamling} />
-      <p>5 er én verdi, ikke en samling. Feilmeldingen sier at en <code>int</code> ikke er «iterable», altså at den ikke kan gås gjennom. Skal noe gjøres fem ganger, bruker du <code>range(5)</code>, som kommer i neste tema.</p>
+      <p>5 er én verdi, ikke en samling. Feilmeldingen sier <code>'int' object is not iterable</code>. Det betyr at en <code>int</code> ikke kan gås gjennom. Skal noe gjøres fem ganger, bruker du <code>range(5)</code>, som kommer i neste tema.</p>
       <VanligFeil>Gi variabelen et navn som passer til <i>én</i> verdi: <code>for by in byer</code>. Heter begge det samme, som i <code>for byer in byer</code>, mister du listen.</VanligFeil>
 
       <ProvSelv svar={<>
         <Runder kode={PROGRAM.prov3} linje={2} variabler={["t", "svar"]} utskrift />
-        <p>Det nye tegnet settes <i>foran</i> det som er der fra før. Derfor blir teksten snudd. <code>svar += t</code> hadde gitt samme rekkefølge som før.</p>
+        <p>Det nye tegnet settes <i>foran</i> det som er der fra før. Derfor blir teksten snudd. Med <code>svar += t</code> ble tegnene lagt til bakerst, og teksten hadde kommet ut som <code>abc</code>.</p>
       </>}>
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov3} />

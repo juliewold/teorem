@@ -68,7 +68,7 @@ export const SORTER_KOPI: Kodeoppgave = {
   tester: [
     { kall: "sorter_kopi([3, 1, 2])", forventet: "[1, 2, 3]" },
     { kall: "sorter_kopi([])", forventet: "[]" },
-    { kall: "[lag := [5, 2, 8], sorter_kopi(lag), lag][2]", forventet: "[5, 2, 8]", beskrivelse: "Den opprinnelige listen er uendret" },
+    { kall: "[sorter_kopi(lag) and lag for lag in [[5, 2, 8]]][0]", forventet: "[5, 2, 8]", beskrivelse: "Den opprinnelige listen er uendret" },
   ],
   hint: [
     "sort() endrer listen og gir None. Hvilken metode gir en ny liste i stedet?",

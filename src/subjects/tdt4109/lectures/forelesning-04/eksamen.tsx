@@ -42,7 +42,7 @@ export function TemaEksamen() {
       <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 3: Fyll inn det som mangler</h3>
-      <p>Funksjonen <code>skjul(tekst)</code> skal returnere teksten der alle sifre er byttet ut med <code>#</code>.</p>
+      <p>Funksjonen <code>skjul(tekst)</code> skal returnere teksten der alle sifre er byttet ut med <code>#</code>. <code>tegn.isdigit()</code> gir <code>True</code> når tegnet er et siffer, og <code>False</code> ellers.</p>
       <Kode kode={`def skjul(tekst):
     ny = __(1)__
     for tegn in __(2)__:

@@ -31,7 +31,7 @@ export function OversiktF1() {
           <p><KunnskapsTag type="slaa" /> Du må vite at det finnes. Detaljene står i funksjonsarket eller Python-dokumentasjonen.</p>
           <p><KunnskapsTag type="grunn" /> Avrundingsfeil, overflyt og underflyt er pensum, men ikke eksamen. Forklaringen står nederst i tema 1.7. Minneadresser er også pensum, og står i en fold i tema 1.5.</p>
           <p><KunnskapsTag type="utenfor" /> <code>//</code> og <code>%</code> med negative tall. Pensumnotatboken for uke 35 sier at dette ikke er pensum.</p>
-          <p>Å hente ut enkelttegn fra tekst kommer i forelesning 7, og <code>input()</code> og f-strenger kommer i forelesning 2. Sammenligning er kort forklart her. Den grundige gjennomgangen kommer i forelesning 3.</p>
+          <p>Å hente ut enkelttegn fra tekst kommer i forelesning 3, og utvides i forelesning 7. <code>input()</code> og f-strenger kommer i forelesning 2. Sammenligning er kort forklart her. Den grundige gjennomgangen kommer i forelesning 3.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
           <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
