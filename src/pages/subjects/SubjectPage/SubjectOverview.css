@@ -95,11 +95,6 @@
   grid-template-columns: minmax(0, 3fr) minmax(280px, 2fr);
   align-items: start;
 }
-/* Ressurskolonnen følger med når innholdsfortegnelsen er lang. */
-.subject-overview-body.is-split .subject-resources {
-  position: sticky;
-  top: 88px;
-}
 /* Overskriftene i begge spalter har samme høyde og avstand, så innholdet starter på samme linje. */
 .subject-resources h2 {
   margin: 0;
@@ -156,7 +151,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-32);
   }
-.subject-overview-body.is-split .subject-resources { position: static; }
 /* Under innholdet er det plass til flere ressurskort i bredden. */
   .subject-resources-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 }
