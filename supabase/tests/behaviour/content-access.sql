@@ -280,5 +280,36 @@ BEGIN
   PERFORM pg_temp.expect_true('signed-in role cannot read protected modules', NOT has_table_privilege('authenticated', 'public.protected_modules', 'SELECT'));
 END $$;
 
+-- 9. The access state of a subject's pages. The server answers for each caller; a free offer needs a signed-in user.
+DO $$
+DECLARE state jsonb;
+BEGIN
+  PERFORM pg_temp.act(NULL);
+  state := public.subject_access_state('testfag', 'curriculum', ARRAY['l1', 'l2', 'l9']);
+  PERFORM pg_temp.expect_true('a visitor sees the paid lecture as locked', state->'locked' @> '["l1"]');
+  PERFORM pg_temp.expect_true('a visitor sees the free sample as locked too', state->'locked' @> '["l2"]');
+  PERFORM pg_temp.expect_true('a visitor sees the free sample as free', state->'free' @> '["l2"]');
+  PERFORM pg_temp.expect_true('a lecture no offer names is neither locked nor free', NOT (state->'locked' @> '["l9"]') AND NOT (state->'free' @> '["l9"]'));
+  RESET ROLE;
+
+  PERFORM pg_temp.act('30000000-0000-4000-8000-0000000000b1');
+  state := public.subject_access_state('testfag', 'curriculum', ARRAY['l1', 'l2']);
+  PERFORM pg_temp.expect_true('a grant unlocks the paid lecture', NOT (state->'locked' @> '["l1"]'));
+  PERFORM pg_temp.expect_true('a signed-in user unlocks the free sample', NOT (state->'locked' @> '["l2"]') AND state->'free' @> '["l2"]');
+  PERFORM pg_temp.expect_true('subject offers list only published offers', NOT EXISTS (
+    SELECT 1 FROM jsonb_array_elements(public.subject_offers('testfag')) AS o WHERE o->>'id' = 'tilbud-skjult-test'));
+  PERFORM pg_temp.expect_true('a grant marks its offer as owned', EXISTS (
+    SELECT 1 FROM jsonb_array_elements(public.subject_offers('testfag')) AS o
+    WHERE o->>'id' = 'tilbud-betaling-test' AND (o->>'owned')::boolean));
+  RESET ROLE;
+
+  PERFORM pg_temp.act(NULL);
+  PERFORM pg_temp.expect_true('a visitor does not own an offer', EXISTS (
+    SELECT 1 FROM jsonb_array_elements(public.subject_offers('testfag')) AS o
+    WHERE o->>'id' = 'tilbud-betaling-test' AND NOT (o->>'owned')::boolean));
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claims', '', true);
+END $$;
+
 RESET ROLE;
 ROLLBACK;

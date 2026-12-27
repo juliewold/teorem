@@ -1,8 +1,10 @@
 // The lecture home of a subject: its lectures as cards. Shown for an address that is not an open lecture.
 import { LectureHomeHeader } from "../LectureHomeHeader/LectureHomeHeader";
+import { AccessMarker } from "../../content/AccessMarker/AccessMarker";
+import type { LectureAccess } from "../../../services/content/contentAccess.ts";
 import { coursePageBase, listedLectures, subjectInfo, type LectureCourseConfig } from "../../../services/subjects/lectureCourse.ts";
 
-export function CourseHome({ config }: { config: LectureCourseConfig }) {
+export function CourseHome({ config, access }: { config: LectureCourseConfig; access: LectureAccess }) {
   const subject = subjectInfo(config.subjectId);
   const base = coursePageBase(config.subjectId);
   return (
@@ -18,6 +20,7 @@ export function CourseHome({ config }: { config: LectureCourseConfig }) {
               <article key={lecture.key} className={open ? "fl-lec" : "fl-lec is-pending"} aria-disabled={open ? undefined : true}>
                 <div className="fl-lec-head">
                   {open ? <a className="fl-lec-main" href={`${base}/${lecture.key}`}>{navn}</a> : <span className="fl-lec-main">{navn}</span>}
+                  {open && <AccessMarker locked={access.locked.has(lecture.key)} free={access.free.has(lecture.key)} />}
                 </div>
                 {!open && <p className="fl-merk">Ikke tilgjengelig ennå</p>}
               </article>

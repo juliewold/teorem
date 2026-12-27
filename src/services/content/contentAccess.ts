@@ -1,4 +1,7 @@
 import { supabase } from "../../lib/supabase";
+import type { OfferState } from "./offerLabels.ts";
+
+export { lockedFeatureIds, offerItemLabels, type OfferItemState, type OfferState } from "./offerLabels.ts";
 
 // Content offers and access, shared by every subject. The server decides every access question; the browser only asks
 // and shows the answer. The same tables and functions cover a whole subject, one feature, one lecture and future packages.
@@ -55,35 +58,26 @@ export function checkoutMessage(code: string) {
   }
 }
 
-// Paid offers that include one lecture, published only. Free offers are not sold.
-export async function listBuyableOffers(subjectId: string, featureId: string, itemId: string): Promise<ContentOffer[]> {
-  const { data, error } = await supabase.from("content_offer_items")
-    .select("offer:content_offers(id, title, description, price_ore, is_published)")
-    .eq("subject_id", subjectId)
-    .or(`feature_id.is.null,feature_id.eq.${featureId}`)
-    .or(`item_id.is.null,item_id.eq.${itemId}`);
-  if (error || !data) throw new Error("Tilbudene kunne ikke hentes.");
-  const offers = data.map(row => row.offer as unknown as ContentOffer | null).filter((offer): offer is ContentOffer => Boolean(offer));
-  const unique = new Map(offers.filter(offer => offer.is_published && offer.price_ore > 0).map(offer => [offer.id, offer]));
-  return [...unique.values()];
+// The published offers of one subject, with what the signed-in user has. The server decides each answer.
+export type SubjectOffer = OfferState & { title: string; description: string };
+
+export async function listSubjectOffers(subjectId: string): Promise<SubjectOffer[]> {
+  const { data, error } = await supabase.rpc("subject_offers", { p_subject_id: subjectId });
+  if (error || !Array.isArray(data)) throw new Error("Tilbudene kunne ikke hentes.");
+  return data as SubjectOffer[];
 }
 
-// Which lectures of a feature are locked for the signed-in user. Offers the database hides from this user are not known
-// here; a locked lecture that the list misses is still refused by the server, and its page says so.
-export async function getLockedLectures(subjectId: string, featureId: string, keys: string[]): Promise<Set<string>> {
-  const [items, grants] = await Promise.all([
-    supabase.from("content_offer_items")
-      .select("item_id, feature_id, offer:content_offers(id, price_ore, is_published)")
-      .eq("subject_id", subjectId)
-      .or(`feature_id.is.null,feature_id.eq.${featureId}`),
-    supabase.from("content_access_grants").select("offer_id").eq("status", "active"),
-  ]);
-  if (items.error || !items.data || grants.error || !grants.data) throw new Error("Tilgangen kunne ikke sjekkes.");
-  const granted = new Set(grants.data.map(grant => grant.offer_id as string));
-  const rows = items.data.map(row => ({ itemId: row.item_id as string | null, offer: row.offer as unknown as { id: string; price_ore: number; is_published: boolean } | null }));
-  const entitled = (offer: { id: string; price_ore: number; is_published: boolean }) =>
-    granted.has(offer.id) || (offer.price_ore === 0 && offer.is_published);
-  return new Set(keys.filter(key => rows.some(row => row.offer && (row.itemId === null || row.itemId === key) && !entitled(row.offer))));
+// Which of the given lectures are locked for the caller, and which are covered by a free offer.
+export type LectureAccess = { locked: ReadonlySet<string>; free: ReadonlySet<string> };
+
+export const NO_LECTURE_ACCESS: LectureAccess = { locked: new Set(), free: new Set() };
+
+export async function getLectureAccess(subjectId: string, featureId: string, keys: string[]): Promise<LectureAccess> {
+  if (keys.length === 0) return NO_LECTURE_ACCESS;
+  const { data, error } = await supabase.rpc("subject_access_state", { p_subject_id: subjectId, p_feature_id: featureId, p_item_ids: keys });
+  if (error || !data || typeof data !== "object") throw new Error("Tilgangen kunne ikke sjekkes.");
+  const state = data as { locked?: string[]; free?: string[] };
+  return { locked: new Set(state.locked ?? []), free: new Set(state.free ?? []) };
 }
 
 export async function startCheckout(offerId: string, returnPath: string) {

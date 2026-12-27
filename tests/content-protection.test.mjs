@@ -14,7 +14,8 @@ async function load(path) {
   return module.exports;
 }
 
-const { rewriteModuleImports } = await load("src/services/content/rewriteModuleImports.ts");
+const { rewriteModuleImports, relativeImportNames } = await load("src/services/content/rewriteModuleImports.ts");
+const { lockedFeatureIds, offerItemLabels } = await load("src/services/content/offerLabels.ts");
 const BASE = "https://teorem.example/";
 
 test("rewriteModuleImports: relative imports point at the public assets folder", () => {
@@ -25,6 +26,14 @@ test("rewriteModuleImports: relative imports point at the public assets folder",
   assert.match(out, /var x="https:\/\/teorem\.example\/assets\/protected-module\.js"/);
 });
 
+test("rewriteModuleImports: a shared part is used by name, other relative imports stay public", () => {
+  const source = 'import{a}from"./figurer-abc.js";import{b}from"./index-xyz.js";';
+  const out = rewriteModuleImports(source, BASE, { "figurer-abc.js": "blob:part-1" });
+  assert.ok(out.includes('from"blob:part-1"'), "the part is replaced by its blob URL");
+  assert.ok(out.includes(`from"${new URL("assets/index-xyz.js", BASE).href}"`), "the public chunk keeps its assets URL");
+  assert.deepEqual([...relativeImportNames(source)], ["figurer-abc.js", "index-xyz.js"]);
+});
+
 test("rewriteModuleImports: bare package specifiers and absolute URLs are left alone", () => {
   const source = 'import React from"react";import{x}from"https://cdn.example/x.js";';
   assert.equal(rewriteModuleImports(source, BASE), source);
@@ -33,10 +42,13 @@ test("rewriteModuleImports: bare package specifiers and absolute URLs are left a
 test("pilot offers only contain lectures that are protected", async () => {
   const seed = await readFile("supabase/pilot/seed.sql", "utf8");
   const manifest = await readFile("src/services/content/protectedManifest.ts", "utf8");
-  const offered = [...seed.matchAll(/'tdt4109', 'curriculum', '(f\d+)'\)/g)].map(match => match[1]);
-  assert.ok(offered.length > 0, "the pilot seed offers at least one lecture");
-  for (const item of offered) {
-    assert.ok(manifest.includes(`"tdt4109/${item}"`), `${item} is offered but not protected`);
+  // Items of paid offers must be protected. A free offer is a public sample, so its lecture is not protected.
+  const prices = new Map([...seed.matchAll(/\('([a-z0-9-]+)', '[^']*', '[^']*', (\d+), true, \d+\)/g)].map(match => [match[1], Number(match[2])]));
+  const items = [...seed.matchAll(/\('([a-z0-9-]+)', 'tdt4109', 'curriculum', '(f\d+)'\)/g)];
+  assert.ok(items.some(([, offer]) => prices.get(offer) > 0), "the pilot seed offers at least one paid lecture");
+  for (const [, offer, item] of items) {
+    if (!(prices.get(offer) > 0)) continue;
+    assert.ok(manifest.includes(`"tdt4109/${item}"`), `${item} is in a paid offer but not protected`);
   }
 });
 
@@ -45,8 +57,32 @@ test("every protected lecture loads through the protected loader, not a public i
   for (const folder of folders) {
     const number = Number(folder.slice(-2));
     const index = await readFile(`src/subjects/tdt4109/lectures/${folder}/index.ts`, "utf8");
-    if (number < 2 || number > 12) continue;
+    if (number < 1 || number > 12) continue;
     assert.ok(index.includes("loadProtectedLecture(PROTECTED_MODULES"), `${folder} must use the protected loader`);
     assert.equal(index.includes('import("./content.tsx")'), false, `${folder} must not import content.tsx publicly`);
   }
+});
+
+test("a feature is locked as a whole only when a feature-level item is not unlocked", () => {
+  const offers = [
+    { id: "a", price_ore: 19900, owned: false, items: [{ feature_id: "curriculum", item_id: null, unlocked: false }] },
+    { id: "b", price_ore: 0, owned: true, items: [{ feature_id: "flashcards", item_id: null, unlocked: true }] },
+    { id: "c", price_ore: 4900, owned: false, items: [{ feature_id: "curriculum", item_id: "f2", unlocked: false }] },
+  ];
+  assert.deepEqual([...lockedFeatureIds(offers)], ["curriculum"]);
+  assert.deepEqual([...lockedFeatureIds([])], []);
+});
+
+test("offer labels name lectures in lecture order and a whole feature plainly", () => {
+  const offer = {
+    id: "itgk", price_ore: 19900, owned: false,
+    items: [
+      { feature_id: "curriculum", item_id: "f10", unlocked: false },
+      { feature_id: "curriculum", item_id: "f2", unlocked: false },
+      { feature_id: "curriculum", item_id: null, unlocked: false },
+    ],
+  };
+  const titles = new Map([["f2", "Utskrift"], ["f10", "Filer"]]);
+  assert.deepEqual([...offerItemLabels(offer, key => titles.get(key))], ["Hele faget", "Utskrift", "Filer"]);
+  assert.deepEqual([...offerItemLabels({ ...offer, items: [{ feature_id: "curriculum", item_id: "f9", unlocked: false }] }, () => undefined)], ["f9"]);
 });

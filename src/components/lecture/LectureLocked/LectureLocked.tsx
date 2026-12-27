@@ -1,69 +1,46 @@
 import "./LectureLocked.css";
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
-import { Alert } from "../../ui/Alert/Alert";
-import { Button } from "../../ui/Button/Button";
-import { buttonClass } from "../../ui/Button/buttonClass";
-import { formatPrice, listBuyableOffers, startCheckout, type ContentOffer } from "../../../services/content/contentAccess";
+import { OfferPanel } from "../../content/OfferPanel/OfferPanel";
+import { offerItemLabels, type SubjectOffer } from "../../../services/content/contentAccess";
+import { useSubjectOffers } from "../../../hooks/useContentAccess";
+import { LectureOverviewHeader } from "../LectureOverview/LectureOverview";
+import type { SidebarLecture } from "../LectureSidebar/LectureSidebar";
 
 type Props = {
   lecture: { heading: string; title: string };
   subjectId: string;
   featureId: string;
   itemId: string;
-  subjectHref: string;
-  // Where the user comes back after Checkout, as an app path such as "/#/fag/tdt4109/forelesninger/f2".
+  // The lectures of the subject, for naming what an offer includes.
+  lectures: readonly SidebarLecture[];
+  // Where the user returns after Checkout, as an app path such as "/#/fag/tdt4109/forelesninger/f2".
   returnPath: string;
 };
 
-// Shown in place of a lecture the user may not read yet. It offers the paid offers that include this lecture.
-// The lecture's content is never loaded here.
-export function LectureLocked({ lecture, subjectId, featureId, itemId, subjectHref, returnPath }: Props) {
+// Shown in place of a lecture the user may not read yet. The sidebar and navigation stay in the lecture layout around it.
+// It offers the unbought offers that include this lecture. The lecture's content is never loaded here.
+export function LectureLocked({ lecture, subjectId, featureId, itemId, lectures, returnPath }: Props) {
   const { user } = useContext(AuthContext);
-  const [offers, setOffers] = useState<ContentOffer[]>();
-  const [failed, setFailed] = useState(false);
-  const [checkout, setCheckout] = useState<{ offerId: string; message: string }>();
-  const [starting, setStarting] = useState<string>();
+  const offers = useSubjectOffers(subjectId);
+  const title = (key: string) => lectures.find(item => item.key === key)?.title;
 
-  useEffect(() => {
-    let active = true;
-    listBuyableOffers(subjectId, featureId, itemId)
-      .then(found => { if (active) setOffers(found); })
-      .catch(() => { if (active) setFailed(true); });
-    return () => { active = false; };
-  }, [subjectId, featureId, itemId]);
+  const matching = (offers ?? []).filter(offer => !offer.owned && offer.items.some(item =>
+    (item.feature_id === null || item.feature_id === featureId) && (item.item_id === null || item.item_id === itemId)));
+  // Paid offers come first, so the purchase is the main action on the page. A free sample comes after.
+  const ordered: SubjectOffer[] = [...matching].sort((a, b) => Number(a.price_ore === 0) - Number(b.price_ore === 0));
+  const onlyFree = ordered.length > 0 && ordered.every(offer => offer.price_ore === 0);
 
-  async function buy(offer: ContentOffer) {
-    setStarting(offer.id);
-    setCheckout(undefined);
-    try {
-      await startCheckout(offer.id, returnPath);
-    } catch (error) {
-      setCheckout({ offerId: offer.id, message: error instanceof Error ? error.message : "Noe gikk galt. Prøv igjen." });
-      setStarting(undefined);
-    }
-  }
-
-  return <section className="page-container lecture-locked" aria-labelledby="lecture-locked-title">
-    <p className="lecture-locked-kicker">{lecture.heading} · Låst</p>
-    <h1 id="lecture-locked-title">{lecture.title}</h1>
-    <p>Denne forelesningen er del av et betalt tilbud. Når betalingen er registrert, får du tilgang til innholdet. Tilgangen står under Min side.</p>
-
-    {failed && <Alert>Tilbudene kunne ikke hentes. Prøv igjen senere.</Alert>}
-    {!failed && !offers && <p role="status">Henter tilbud…</p>}
-    {offers?.length === 0 && <p>Det finnes ikke et tilgjengelig tilbud for denne forelesningen ennå.</p>}
-
-    {offers?.map(offer => <article className="ui-card lecture-locked-offer" key={offer.id}>
-      <h2>{offer.title}</h2>
-      {offer.description && <p>{offer.description}</p>}
-      {user
-        ? <Button onClick={() => void buy(offer)} disabled={starting !== undefined}>
-          Kjøp tilgang · {formatPrice(offer.price_ore)}
-        </Button>
-        : <a className={buttonClass()} href="#/logg-inn">Logg inn for å kjøpe</a>}
-      {checkout?.offerId === offer.id && <Alert>{checkout.message}</Alert>}
-    </article>)}
-
-    <p><a href={subjectHref}>← Tilbake til faget</a></p>
-  </section>;
+  return <article className="lecture-locked">
+    <LectureOverviewHeader kicker={`${lecture.heading} · Låst`} title={lecture.title} />
+    {offers === undefined && <p role="status" className="lecture-locked-lead">Henter tilbud…</p>}
+    {offers !== undefined && ordered.length === 0 && <p className="lecture-locked-lead">
+      Det finnes ikke et tilgjengelig tilbud for denne forelesningen ennå.
+    </p>}
+    {ordered.length > 0 && <p className="lecture-locked-lead">
+      {onlyFree ? "Denne forelesningen er gratis for innloggede brukere." : "Denne forelesningen er del av et betalt tilbud. Når betalingen er registrert, får du tilgang til innholdet."}
+    </p>}
+    {ordered.map(offer => <OfferPanel key={offer.id} offer={offer} includes={offerItemLabels(offer, title)}
+      signedIn={Boolean(user)} returnPath={returnPath} />)}
+  </article>;
 }

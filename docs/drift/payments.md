@@ -59,11 +59,19 @@ Forelesninger som er betalt, leveres fra databasen og ikke som offentlige filer.
 4. `check-leaks.mjs` leter etter lange setninger fra de beskyttede modulene i alle offentlige tekstfiler, og etter `.map`-filer.
    Setninger på 60 tegn eller mer stopper bygget. Kortere fellesfraser rapporteres som advarsler.
    Setninger som er godkjent som delt tekst, står i `scripts/content-protection/shared-text.json`, med begrunnelse.
-5. I appen laster `loadProtectedLecture` modulen med RPC-kallet `get_protected_module`. Relative imports gjøres absolutte mot
-   `assets/` før modulen importeres fra en blob-URL.
+5. Delt kode som bare beskyttede moduler bruker (for eksempel `figurer` i TDT4109), pakkes sammen med modulen som «deler».
+   Byggingen lagrer hver del som egen rad i `protected_modules` (kolonnen `part`), og den offentlige `dist/` får ikke disse filene.
+   Generell kode kan fortsatt være offentlig når den også brukes av offentlige sider. Kode fra `src/subjects/` må ikke bare
+   brukes av beskyttede moduler uten å være beskyttet.
+6. I appen laster `loadProtectedLecture` modulen med RPC-kallene `get_protected_module` og `get_protected_parts`. Hver del får en
+   blob-URL før modulen importeres. Relative imports som peker til en del, bruker blob-URL-en. Andre relative imports gjøres
+   absolutte mot `assets/`.
 
 **Grense:** Teksten må sendes til nettleseren for å kunne vises. Den som har tilgang, kan lese den i nettleseren. Oppsettet hindrer at
 innhold ligger åpent i offentlige filer, og at uautoriserte brukere får det. Det hindrer ikke kopiering for betalende brukere.
+
+**Gratis forelesning:** også en gratis smakebit er innhold, og krever innlogging. Lektion 1 er derfor beskyttet, og funksjonen
+`has_item_offer` gir gratis tilgang bare til innloggede, ikke-anonyme brukere.
 
 **Åpen beslutning:** pensumtekst som er felles for flere forelesninger (for eksempel setninger i `pensumoppsummering` og del 1 i
 TDT4109) er i dag offentlig. Den er godkjent i `shared-text.json`, og den må avgjøres før lansering.
@@ -78,9 +86,14 @@ npm run pilot:build                      # bygger, publiserer beskyttede moduler
 npm run pilot:preview                    # http://localhost:4173
 ```
 
-- Kontoene og passordene skrives til `~/.teorem-pilot/accounts.txt` utenfor repoet. `pilot-elev` har ingen tilgang til betalt innhold.
-  `pilot-betalt` har pakken for forelesning 3–12. `pilot-admin` er administrator.
-- Forelesning 1 er gratis og offentlig. Forelesning 2 kan kjøpes alene (49 kr, foreløpig). Forelesning 3–12 er en pakke (199 kr, foreløpig).
+- Kontoene og passordene skrives til `~/.teorem-pilot/accounts.txt` utenfor repoet. `pilot-elev` har ingen kjøp.
+  `pilot-betalt` har kjøpt ITGK-tilbudet. `pilot-admin` er administrator.
+- Det finnes ett samlet tilbud for ITGK, `tdt4109-itgk` («ITGK: hele kurset», 199 kr, foreløpig), som dekker forelesning 2–12.
+  Et gratis tilbud, `tdt4109-smakebit`, dekker forelesning 1. Begge er data i `supabase/pilot/seed.sql`, og de kan endres uten kodeendring.
+- Tilgangen til fagsiden og forelesningene beregnes i databasen, med funksjonene `subject_access_state` og `subject_offers`.
+  Klienten bruker dem til låser, «Gratis»-merker og kjøpskort. Klienten avgjør ikke tilgang selv.
+- **Ressurser:** låser på læringsressurser (for eksempel pensumoppsummering) vises bare når et tilbud dekker hele fagets
+  ressurser (`item_id` er tom). Piloten har ingen slike tilbud, så ingen ressurs er låst lokalt.
 - Kjøpsknappen virker ikke fullt ut. Edge Function `create-checkout-session` er ikke servert lokalt, og det finnes ingen Stripe-nøkler.
   Knappen viser meldingen «Betaling er ikke tilgjengelig akkurat nå». Tilgang kan gis for testing med administratorens verktøy.
 - Lokal innlogging bruker `.env.local`, som peker mot den lokale stacken og overstyrer den vertsbaserte `.env`.
@@ -163,3 +176,6 @@ modulene til den lokale piloten og kjører lekkasjekontrollen.
 - Den lokale piloten er testet i den innebygde nettleseren med smal skjerm (468 px). Testet: elev uten kjøp, betalende elev, administrator, lys og mørk modus. Firefox, Safari og vanlig desktop-bredde er ikke testet.
 - Admin-panelet og Min side-seksjonen er ikke gjennomgått av designansvarlig.
 - Pakker, abonnement og MVA er ikke bygget.
+- Ressurslåser er ikke testet med et ekte tilbud for hele faget. Logikken er på plass (`lockedFeatureIds`), men det finnes ingen data for det.
+- Beskyttede deler lastes som blob-URL-er og frigjøres etter at modulen er importert. Dynamiske importer som kjøres senere i en
+  beskyttet forelesning, er ikke testet.

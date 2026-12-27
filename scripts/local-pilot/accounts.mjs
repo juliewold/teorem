@@ -36,7 +36,7 @@ for (const account of accounts) {
 }
 execFileSync("psql", [env.DB_URL, "-X", "-q", "-v", "ON_ERROR_STOP=1", "-c", `
   INSERT INTO public.content_access_grants (user_id, offer_id, source_type, source_id, status, note)
-  SELECT p.id, 'tdt4109-f3-f12', 'manual', 'pilot', 'active', 'Lokal testtildeling'
+  SELECT p.id, 'tdt4109-itgk', 'manual', 'pilot', 'active', 'Lokal testtildeling'
   FROM public.profiles AS p WHERE p.username = 'pilot-betalt';`]);
 writeFileSync(accountsFile, `Lokale testkontoer. Ikke ekte, og ikke fra produksjon.\n${lines.join("\n")}\n`);
 chmodSync(accountsFile, 0o600);

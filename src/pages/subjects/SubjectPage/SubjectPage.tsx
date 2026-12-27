@@ -23,6 +23,9 @@ import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
 import { readRecentLearning } from "../../../hooks/useRecentLearning";
 import { SubjectProgress } from "./SubjectProgress";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
+import { OfferPanel } from "../../../components/content/OfferPanel/OfferPanel";
+import { useLectureAccess, useSubjectOffers } from "../../../hooks/useContentAccess";
+import { lockedFeatureIds, offerItemLabels } from "../../../services/content/contentAccess";
 
 type Section = "laer-pensum" | "studiemateriale" | "oving";
 
@@ -71,6 +74,10 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
   const reviewed = useCurriculumProgress(subjectId);
   const curriculumVisible = isAdmin || publications?.get("curriculum") === true;
   const pensum = useSubjectPensum(subjectId, !progress && curriculumVisible);
+  // Lock and free marks for the lectures of the pensum, and the offers of the subject. The server answers every question.
+  const pensumKeys = pensum.groups.flatMap(group => group.items.map(item => item.id));
+  const access = useLectureAccess(subjectId, "curriculum", pensumKeys);
+  const offers = useSubjectOffers(subjectId);
 
   useEffect(() => {
     if (section) document.getElementById(SECTION_ANCHOR[section])?.scrollIntoView({ block: "nearest" });
@@ -124,6 +131,11 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
     : hasPensum && firstPensumPath ? { to: link(firstPensumPath), label: "Start i pensum" }
     : undefined;
 
+  // Offers to buy: paid offers the signed-in user does not have yet. Free offers are never sold, and a finished purchase hides the offer.
+  const salesOffers = progress ? [] : (offers ?? []).filter(offer => offer.price_ore > 0 && !offer.owned);
+  const lectureTitles = new Map(pensumItems.map(item => [item.id, item.title]));
+  const lockedFeatures = lockedFeatureIds(offers ?? []);
+
   return <main className={progress ? "subject-page page-container subject-page-tabs" : "subject-page page-container subject-overview"}>
     {progress ? <>
       <SubjectPageHeader subjectId={subjectId} title="Fremdrift" description={`Hvordan du ligger an i ${name}.`} />
@@ -167,6 +179,12 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
         </div>}
       </header>
 
+      {salesOffers.length > 0 && <section className="subject-offers" aria-label="Kjøp tilgang">
+        {salesOffers.map(offer => <OfferPanel key={offer.id} offer={offer} headingLevel={2}
+          includes={offerItemLabels(offer, key => lectureTitles.get(key))} signedIn={Boolean(user)}
+          returnPath={`/#/fag/${subjectId}`} />)}
+      </section>}
+
       {publications === undefined && <LoadingPlaceholder label="Laster publiseringsstatus…" />}
       {publications === null && <p role="alert">Kunne ikke hente publiseringsstatus.</p>}
 
@@ -174,13 +192,13 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
         {hasPensum && <SubjectPensum groups={pensum.groups} loading={pensum.loading} error={pensum.error}
           all={pensum.allPath === "forelesninger" ? undefined : { href: pensum.allPath, label: "Alle temaer" }}
           link={link} reviewed={pensum.trackable && reviewed.isKnown ? reviewed.completed : undefined}
-          topicProgress={progressKnown ? topicMap(progressData.topicProgress) : undefined} />}
+          topicProgress={progressKnown ? topicMap(progressData.topicProgress) : undefined} access={access} />}
 
         {hasResources && <aside className="subject-resources" id="ressurser" aria-labelledby="subject-resources-title">
           <h2 id="subject-resources-title">Læringsressurser</h2>
           {resources.length > 0 && <div className="subject-resources-grid">
             {resources.map(feature => <SubjectResourceCard key={feature.path} id={feature.id as ResourceArtId} title={feature.title}
-              link={link(feature.path)} tone={RESOURCE_TONE[feature.id]} />)}
+              link={link(feature.path)} tone={RESOURCE_TONE[feature.id]} locked={lockedFeatures.has(feature.id)} />)}
           </div>}
           {later.length > 0 && <div className="subject-resources-later">
             <button type="button" className="subject-overview-later-toggle" aria-expanded={laterOpen}
@@ -189,7 +207,7 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
             </button>
             {laterOpen && <ul id="subject-overview-later" className="subject-overview-later-list">
               {later.map(feature => <SubjectResourceListItem key={feature.path} title={feature.title}
-                link={link(feature.path)} tone={RESOURCE_TONE[feature.id]} />)}
+                link={link(feature.path)} tone={RESOURCE_TONE[feature.id]} locked={lockedFeatures.has(feature.id)} />)}
             </ul>}
           </div>}
         </aside>}

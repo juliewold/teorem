@@ -8,6 +8,10 @@ import { goalsForTopic, type DefinedLecture, type LectureContent } from "./defin
 import { useLectureContent } from "./useLectureContent.ts";
 import { LectureStandardOverview } from "./LectureStandardOverview";
 import { LectureLocked } from "../LectureLocked/LectureLocked";
+import { LectureLayout } from "../LectureLayout/LectureLayout";
+import { useLectureSidebarOpen } from "../LectureLayout/useLectureSidebarOpen";
+import { LectureSidebar } from "../LectureSidebar/LectureSidebar";
+import { useLocation } from "react-router-dom";
 
 type Props = {
   lecture: DefinedLecture;
@@ -28,10 +32,7 @@ export function DefinedLecturePage(props: Props) {
   const state = useLectureContent(props.lecture);
   if (state.status === "loading") return <LoadingPlaceholder label="Laster forelesningen…" />;
   if (state.status === "error") return <LectureLoadError />;
-  if (state.status === "locked") {
-    return <LectureLocked lecture={props.lecture} subjectId={props.subjectId} featureId={props.featureId} itemId={props.lecture.key}
-      subjectHref={props.subjectHref} returnPath={`/${props.base}`} />;
-  }
+  if (state.status === "locked") return <LockedLecture {...props} />;
   return <LoadedLecture {...props} content={state.content} />;
 }
 
@@ -59,5 +60,24 @@ function LoadedLecture({ lecture, content, subjectId, subjectCode, subjectHref, 
         </>
       )}
     />
+  );
+}
+
+// A locked lecture keeps the lecture layout, the lecture menu and the theme list, so the student can move on.
+// Only the content of the page is replaced by the offer.
+function LockedLecture({ lecture, subjectId, subjectCode, subjectHref, featureId, base, lectures }: Props) {
+  const { search } = useLocation();
+  const [sidebarOpen, toggleSidebar] = useLectureSidebarOpen();
+  const sidebar = (
+    <LectureSidebar subjectCode={subjectCode} lectures={lectures.map(item => ({ ...item, href: item.href + search }))}
+      currentLectureKey={lecture.key} overviewHref={base}
+      themes={lecture.topics.map(topic => ({ id: topic.id, title: topic.title, href: `${base}/${topic.id}` }))}
+      activeThemeId={null} />
+  );
+  return (
+    <LectureLayout backHref={subjectHref} backLabel="Fagsiden" sidebar={sidebar} sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
+      <LectureLocked lecture={lecture} subjectId={subjectId} featureId={featureId} itemId={lecture.key} lectures={lectures}
+        returnPath={`/${base}`} />
+    </LectureLayout>
   );
 }

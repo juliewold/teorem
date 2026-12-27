@@ -75,4 +75,10 @@ export const PROTECTED_MODULES = {
     itemId: "f12",
     entry: "src/subjects/tdt4109/lectures/forelesning-12/content.tsx",
   },
+  "tdt4109/f1": {
+    subjectId: "tdt4109",
+    featureId: "curriculum",
+    itemId: "f1",
+    entry: "src/subjects/tdt4109/lectures/forelesning-01/content.tsx",
+  },
 } satisfies Record<string, ProtectedModule>;

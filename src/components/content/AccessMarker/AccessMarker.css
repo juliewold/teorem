@@ -1,0 +1,22 @@
+.access-marker {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-4);
+  vertical-align: middle;
+}
+
+.access-marker-free {
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--app-success-surface);
+  color: var(--app-success-text);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  line-height: 1.6;
+}
+
+.access-marker-lock {
+  display: inline-flex;
+  color: var(--app-muted);
+}

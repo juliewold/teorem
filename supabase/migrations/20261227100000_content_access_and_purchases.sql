@@ -74,7 +74,9 @@ CREATE TABLE public.protected_modules (
   source text NOT NULL CHECK (char_length(source) BETWEEN 1 AND 5000000),
   source_sha256 text NOT NULL CHECK (source_sha256 ~ '^[0-9a-f]{64}$'),
   built_at timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (subject_id, feature_id, item_id)
+  -- '' is the module itself. Any other name is shared code that the module imports, stored under its chunk file name.
+  part text NOT NULL DEFAULT '' CHECK (char_length(part) <= 160),
+  PRIMARY KEY (subject_id, feature_id, item_id, part)
 );
 
 -- Stripe event IDs that have been applied. Written in the same transaction as the change they describe.
@@ -227,7 +229,7 @@ BEGIN
     RAISE EXCEPTION 'CONTENT_ACCESS_DENIED' USING ERRCODE = '42501';
   END IF;
   SELECT m.source INTO v_source FROM public.protected_modules AS m
-  WHERE m.subject_id = p_subject_id AND m.feature_id = p_feature_id AND m.item_id = p_item_id;
+  WHERE m.subject_id = p_subject_id AND m.feature_id = p_feature_id AND m.item_id = p_item_id AND m.part = '';
   IF v_source IS NULL THEN
     RAISE EXCEPTION 'MODULE_NOT_FOUND' USING ERRCODE = 'P0002';
   END IF;
@@ -236,6 +238,24 @@ END;
 $$;
 
 ALTER FUNCTION public.get_protected_module(text, text, text) OWNER TO postgres;
+
+-- The shared code of a protected module, as name to source. Gated exactly like the module itself.
+CREATE OR REPLACE FUNCTION public.get_protected_parts(p_subject_id text, p_feature_id text, p_item_id text) RETURNS jsonb
+  LANGUAGE plpgsql STABLE SECURITY DEFINER
+  SET search_path TO ''
+  AS $$
+BEGIN
+  IF NOT study_access.can_read_item(p_subject_id, p_feature_id, p_item_id) THEN
+    RAISE EXCEPTION 'CONTENT_ACCESS_DENIED' USING ERRCODE = '42501';
+  END IF;
+  RETURN coalesce((
+    SELECT jsonb_object_agg(m.part, m.source) FROM public.protected_modules AS m
+    WHERE m.subject_id = p_subject_id AND m.feature_id = p_feature_id AND m.item_id = p_item_id AND m.part <> ''
+  ), '{}'::jsonb);
+END;
+$$;
+
+ALTER FUNCTION public.get_protected_parts(text, text, text) OWNER TO postgres;
 
 -- ---------------------------------------------------------------- administrator functions
 
@@ -416,7 +436,7 @@ REVOKE ALL ON FUNCTION study_access.item_is_gated(text, text, text), study_acces
 REVOKE ALL ON FUNCTION public.get_protected_module(text, text, text), public.admin_grant_offer_access(text, text, text),
   public.admin_revoke_offer_access(uuid), public.admin_list_offer_grants(text), public.process_stripe_event(jsonb)
   FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.get_protected_module(text, text, text), public.admin_grant_offer_access(text, text, text),
+GRANT EXECUTE ON FUNCTION public.get_protected_module(text, text, text), public.get_protected_parts(text, text, text), public.admin_grant_offer_access(text, text, text),
   public.admin_revoke_offer_access(uuid), public.admin_list_offer_grants(text) TO authenticated;
 REVOKE ALL ON FUNCTION public.process_stripe_event(jsonb) FROM authenticated;
 GRANT EXECUTE ON FUNCTION public.process_stripe_event(jsonb) TO service_role;

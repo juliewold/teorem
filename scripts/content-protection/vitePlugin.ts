@@ -33,12 +33,11 @@ export function protectedModules(): Plugin {
       }
       const protectedFiles = new Set(protectedChunks.map(chunk => chunk.fileName));
       const publicChunks = chunks.filter(chunk => !protectedFiles.has(chunk.fileName));
-
-      // Every public file must be reachable from the public entry without passing through a protected module. A chunk that
-      // only protected modules use would otherwise be served to everyone.
       const byFile = new Map(chunks.map(chunk => [chunk.fileName, chunk]));
+
+      // What the public site can reach from its own entry. Anything else is only needed by protected modules.
       const reachable = new Set<string>();
-      const queue = [...publicChunks.filter(chunk => chunk.name === "main").map(chunk => chunk.fileName)];
+      const queue = publicChunks.filter(chunk => chunk.isEntry).map(chunk => chunk.fileName);
       while (queue.length) {
         const file = queue.pop() as string;
         if (reachable.has(file) || protectedFiles.has(file)) continue;
@@ -46,15 +45,16 @@ export function protectedModules(): Plugin {
         const chunk = byFile.get(file);
         for (const next of [...(chunk?.imports ?? []), ...(chunk?.dynamicImports ?? [])]) queue.push(next);
       }
+      // Shared code that only protected modules use. It is packaged with them and never written to the public output.
+      const parts = new Set(chunks.filter(chunk => !protectedFiles.has(chunk.fileName) && !reachable.has(chunk.fileName))
+        .map(chunk => chunk.fileName));
+
       for (const chunk of publicChunks) {
-        if (chunk.dynamicImports.some(file => protectedFiles.has(file)) || chunk.imports.some(file => protectedFiles.has(file))) {
-          throw new Error(`Public chunk ${chunk.fileName} imports a protected module.`);
+        if ([...chunk.imports, ...chunk.dynamicImports].some(file => protectedFiles.has(file) || parts.has(file))) {
+          throw new Error(`Public chunk ${chunk.fileName} imports protected code.`);
         }
-        for (const file of protectedFiles) {
+        for (const file of [...protectedFiles, ...parts]) {
           if (chunk.code.includes(file)) throw new Error(`Public chunk ${chunk.fileName} refers to ${file}.`);
-        }
-        if (!reachable.has(chunk.fileName)) {
-          throw new Error(`Chunk ${chunk.fileName} is only used by protected modules and would be served publicly.`);
         }
       }
 
@@ -65,24 +65,55 @@ export function protectedModules(): Plugin {
         }
       }
 
-      mkdirSync(resolve(process.cwd(), PROTECTED_OUTPUT), { recursive: true });
-      const manifest: Array<{ subjectId: string; featureId: string; itemId: string; file: string; sha256: string }> = [];
+      const out = resolve(process.cwd(), PROTECTED_OUTPUT);
+      mkdirSync(resolve(out, "parts"), { recursive: true });
+      const written = new Set<string>();
+      const manifest: Array<{
+        subjectId: string; featureId: string; itemId: string; file: string; sha256: string;
+        parts: Array<{ name: string; file: string; sha256: string }>;
+      }> = [];
+
       for (const chunk of protectedChunks) {
         const [key, module] = entries.find(([key]) => entryName(key) === chunk.name) ?? [];
         if (!module) throw new Error(`No manifest entry for ${chunk.name}.`);
         if (!chunk.exports.includes("content")) throw new Error(`Protected module ${key} does not export content. Exports: ${JSON.stringify(chunk.exports)}`);
+
+        // The parts this module needs, found by walking its imports through the non-public chunks.
+        const needed = new Set<string>();
+        const walk = [...chunk.imports, ...chunk.dynamicImports];
+        while (walk.length) {
+          const file = walk.pop() as string;
+          if (!parts.has(file) || needed.has(file)) continue;
+          needed.add(file);
+          const next = byFile.get(file);
+          for (const more of [...(next?.imports ?? []), ...(next?.dynamicImports ?? [])]) walk.push(more);
+        }
+        const moduleParts = [...needed].sort().map(file => {
+          const part = byFile.get(file) as OutputChunk;
+          const name = file.split("/").pop() as string;
+          if (!written.has(name)) {
+            writeFileSync(resolve(out, "parts", name), part.code);
+            written.add(name);
+          }
+          return { name, file: `parts/${name}`, sha256: createHash("sha256").update(part.code).digest("hex") };
+        });
+
         const file = `${chunk.name}.js`;
-        writeFileSync(resolve(process.cwd(), PROTECTED_OUTPUT, file), chunk.code);
+        writeFileSync(resolve(out, file), chunk.code);
         manifest.push({
           subjectId: module.subjectId,
           featureId: module.featureId,
           itemId: module.itemId,
           file,
           sha256: createHash("sha256").update(chunk.code).digest("hex"),
+          parts: moduleParts,
         });
-        delete bundle[chunk.fileName];
       }
-      writeFileSync(resolve(process.cwd(), PROTECTED_OUTPUT, "manifest.json"), JSON.stringify(manifest, null, 2));
+      writeFileSync(resolve(out, "manifest.json"), JSON.stringify(manifest, null, 2));
+
+      // Everything packaged above leaves the public output.
+      for (const chunk of protectedChunks) delete bundle[chunk.fileName];
+      for (const file of parts) delete bundle[file];
     },
   };
 }
