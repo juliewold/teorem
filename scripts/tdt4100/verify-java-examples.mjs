@@ -32,7 +32,9 @@ function extractBlocks(source) {
     const next = after.search(/<LessonCode|<\/>|<h3>/);
     const window = next === -1 ? after : after.slice(0, next);
     const out = /<LessonOutput\s+output=\{("(?:[^"\\]|\\.)*")\}/.exec(window);
-    blocks.push({ code: m[1], expected: out ? JSON.parse(out[1]) : null });
+    // The code is a JavaScript template literal: \\ and \" in the source are one backslash and one quote in the code.
+    const code = m[1].replace(/\\([\\`$"'])/g, "$1");
+    blocks.push({ code, expected: out ? JSON.parse(out[1]) : null });
   }
   return blocks;
 }
@@ -41,7 +43,10 @@ function extractBlocks(source) {
 function toProgram(code) {
   const cls = /public class (\w+)/.exec(code);
   if (cls) return { name: cls[1], src: code };
-  return { name: "Main", src: `public class Main {\n  public static void main(String[] args) {\n${code}\n  }\n}\n` };
+  // Imports must stay above the class, so they are moved out of the wrapped body.
+  const imports = code.split("\n").filter(line => line.startsWith("import ")).join("\n");
+  const body = code.split("\n").filter(line => !line.startsWith("import ")).join("\n");
+  return { name: "Main", src: `${imports}\npublic class Main {\n  public static void main(String[] args) {\n${body}\n  }\n}\n` };
 }
 
 function run(name, src, workRoot) {
