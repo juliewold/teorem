@@ -5,7 +5,7 @@ import { FeilTekst } from "./verdier";
 
 // Oppgave i samme form som på eksamen: hvert uttrykk skal ha ett kryss. Fasiten regnes ut av tolken, så den kan ikke
 // komme i utakt med uttrykkene. `svar` sier om det spørres etter verdien eller typen.
-// Radene står stille når svarene sjekkes. Merket for riktig og galt har fast plass, og forklaringene samles under alle radene.
+// Radene står stille når svarene sjekkes. Merket for riktig og galt har fast plass, og forklaringene vises i ett forhåndsreservert område under alle radene.
 
 /** Utregningen når uttrykket er lov Python, ellers forklaringen på syntaksfeilen. */
 function Forklaring({ uttrykk, med }: { uttrykk: string; med?: string }) {
@@ -56,18 +56,19 @@ export function Kryssoppgave({ intro, svar, uttrykk, med, valg }: { intro?: Reac
           : <button type="button" className="primary" disabled={!alle} onClick={() => setSjekket(true)}>Sjekk svarene</button>}
         <span role="status">{sjekket ? `${riktige} av ${uttrykk.length} riktige` : alle ? "" : `${Object.keys(kryss).length} av ${uttrykk.length} besvart`}</span>
       </div>
-      {sjekket && (
-        <div className="itgk-kryss-forklaring">
-          {uttrykk.map(u => (
-            <div key={u.vis} className="itgk-kryss-forklaring-rad">
-              <code>{u.vis}</code>
-              <div className="itgk-kryss-svar">
-                <Forklaring uttrykk={u.regn ?? u.vis} med={med} />
-              </div>
+      {/* Ett forhåndsreservert område under oppgaven. Det har fast høyde og egen rulling, så forklaringene aldri dytter innholdet under ned. */}
+      <div className="itgk-kryss-forklaring">
+        {sjekket ? uttrykk.map(u => (
+          <div key={u.vis} className="itgk-kryss-forklaring-rad">
+            <code>{u.vis}</code>
+            <div className="itgk-kryss-svar">
+              <Forklaring uttrykk={u.regn ?? u.vis} med={med} />
             </div>
-          ))}
-        </div>
-      )}
+          </div>
+        )) : (
+          <p className="itgk-tilbake-tom">Sjekk svarene for å se utregningen til hvert uttrykk.</p>
+        )}
+      </div>
     </section>
   );
 }
