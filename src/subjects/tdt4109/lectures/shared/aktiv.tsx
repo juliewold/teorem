@@ -9,11 +9,42 @@ export type Alternativ = { tekst: ReactNode; riktig: boolean; forklaring: ReactN
 
 const BOKSTAV = "ABCDEFGH";
 
+type Melding = { nokkel: string; synlig: boolean; innhold: ReactNode };
+
+/**
+ * Ett tilbakemeldingsområde under oppgaven. Alle meldingene ligger stablet oppå hverandre i samme rutenett, og bare den
+ * synlige vises. Området er alltid like høyt som den høyeste meldingen, så svaralternativer og oppgaver under flytter seg
+ * aldri når et svar velges. Skjulte meldinger er fortsatt i layouten, men ikke synlige eller lesbare for hjelpemidler.
+ */
+function Tilbakemeldingsplass({ meldinger }: { meldinger: Melding[] }) {
+  return (
+    <div className="itgk-tilbake-plass" role="status" aria-live="polite">
+      <div className="itgk-tilbake-stabel">
+        {meldinger.map(m => (
+          <div key={m.nokkel} className={m.synlig ? "is-synlig" : undefined}>{m.innhold}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Et spørsmål med flere alternativer. `kode` vises over valgene, én gang. */
 export function Flervalg({ sporsmal, kode, valg }: { sporsmal: ReactNode; kode?: ReactNode; valg: Alternativ[] }) {
   const [valgt, setValgt] = useState<number | undefined>(undefined);
   const id = useId();
-  const svar = valgt === undefined ? undefined : valg[valgt];
+  const meldinger: Melding[] = [
+    { nokkel: "tom", synlig: valgt === undefined, innhold: <p className="itgk-tilbake-tom">Velg et svar for å se om det stemmer.</p> },
+    ...valg.map((alt, i) => ({
+      nokkel: String(i),
+      synlig: valgt === i,
+      innhold: (
+        <p className={`itgk-tilbake ${alt.riktig ? "is-riktig" : "is-galt"}`}>
+          <span className="itgk-tilbake-ikon" aria-hidden="true">{alt.riktig ? "✓" : "✕"}</span>
+          <span><strong>{alt.riktig ? "Riktig." : "Ikke riktig."}</strong> {alt.forklaring}</span>
+        </p>
+      ),
+    })),
+  ];
   return (
     <section className="itgk-aktiv">
       <fieldset>
@@ -34,17 +65,7 @@ export function Flervalg({ sporsmal, kode, valg }: { sporsmal: ReactNode; kode?:
           })}
         </ul>
       </fieldset>
-      {/* Tilbakemeldingen har sin egen plass under alle alternativene. Alternativene flytter seg aldri når den vises. */}
-      <div className="itgk-tilbake-plass" role="status" aria-live="polite">
-        {svar ? (
-          <p className={`itgk-tilbake ${svar.riktig ? "is-riktig" : "is-galt"}`}>
-            <span className="itgk-tilbake-ikon" aria-hidden="true">{svar.riktig ? "✓" : "✕"}</span>
-            <span><strong>{svar.riktig ? "Riktig." : "Ikke riktig."}</strong> {svar.forklaring}</span>
-          </p>
-        ) : (
-          <p className="itgk-tilbake-tom">Velg et svar for å se om det stemmer.</p>
-        )}
-      </div>
+      <Tilbakemeldingsplass meldinger={meldinger} />
     </section>
   );
 }
@@ -75,8 +96,8 @@ export function Forutsi({ kode, valg, sporsmal }: {
 export type Klassifisert = { kode: string; riktig: string; forklaring: ReactNode };
 
 /**
- * Hver verdi skal plasseres i riktig type. Hver rad gir sin egen tilbakemelding, så leseren ser hva som var riktig for
- * akkurat den verdien, og kan velge på nytt.
+ * Hver verdi skal plasseres i riktig type. Tilbakemeldingen står rett under uttrykket i sin egen rad. Plassen er reservert
+ * på forhånd, og knappene står på samme sted hele tiden, så ingen rader flytter seg når svaret velges.
  */
 export function Klassifisering({ sporsmal, rader, typer }: { sporsmal: ReactNode; rader: Klassifisert[]; typer: string[] }) {
   const [valgt, setValgt] = useState<Record<number, string>>({});
@@ -87,6 +108,7 @@ export function Klassifisering({ sporsmal, rader, typer }: { sporsmal: ReactNode
         {rader.map((rad, i) => {
           const svar = valgt[i];
           const riktig = svar === rad.riktig;
+          const tilstand = svar === undefined ? undefined : riktig ? "is-riktig" : "is-galt";
           return (
             <li key={i} className="itgk-klass-rad">
               <div className="itgk-klass-hode">
@@ -98,12 +120,11 @@ export function Klassifisering({ sporsmal, rader, typer }: { sporsmal: ReactNode
                   ))}
                 </div>
               </div>
-              {svar && (
-                <p className={`itgk-tilbake ${riktig ? "is-riktig" : "is-galt"}`} role="status">
-                  <span className="itgk-tilbake-ikon" aria-hidden="true">{riktig ? "✓" : "✕"}</span>
-                  <span><strong>{riktig ? "Riktig." : `Ikke riktig, det er ${rad.riktig}.`}</strong> {rad.forklaring}</span>
-                </p>
-              )}
+              <p className={["itgk-klass-tilbake", tilstand].filter(Boolean).join(" ")} role="status">
+                {svar !== undefined && (riktig
+                  ? <><span className="itgk-tilbake-ikon" aria-hidden="true">✓</span> <strong>Riktig.</strong> {rad.forklaring}</>
+                  : <><span className="itgk-tilbake-ikon" aria-hidden="true">✕</span> <strong>Ikke riktig, det er {rad.riktig}.</strong> {rad.forklaring}</>)}
+              </p>
             </li>
           );
         })}

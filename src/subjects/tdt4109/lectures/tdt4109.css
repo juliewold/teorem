@@ -284,7 +284,10 @@
 .fl-root .itgk-kryss-merke { display: inline-block; width: 1em; text-align: center; font-weight: var(--weight-semibold); }
 .fl-root .itgk-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Forklaringene kommer under alle radene, så radene står stille. */
-.fl-root .itgk-kryss-forklaring { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 12px; }
+/* Fast høyde og egen rulling: forklaringene under oppgaven er reservert plass, og innholdet under flytter seg ikke når de vises. */
+.fl-root .itgk-kryss-vis { visibility: hidden; }
+.fl-root .itgk-kryss-vis.is-synlig { visibility: visible; }
+.fl-root .itgk-kryss-utregninger { margin-top: 14px; display: grid; gap: 14px; }
 .fl-root .itgk-kryss-forklaring-rad { display: grid; gap: 4px; }
 .fl-root .itgk-kryss-svar { min-width: 0; }
 .fl-root.itgk .itgk-kryss-svar .itgk-utregning { margin: 6px 0; }
@@ -459,8 +462,12 @@
 .fl-root .itgk-valg-utskrift { margin: 0; color: var(--fg); font: 0.95rem/1.5 var(--itgk-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .fl-root .itgk-tilbake { display: grid; grid-template-columns: auto 1fr; gap: 0 8px; margin: 0; padding: 8px 12px; border-radius: 10px; background: var(--app-soft); color: var(--fg); font-size: 0.93rem; line-height: 1.5; }
 .fl-root .itgk-tilbake-ikon { font-weight: var(--weight-semibold); }
-/* Plassen under alternativene er reservert, så svaret ikke flytter alternativene. */
-.fl-root .itgk-tilbake-plass { min-height: 4.5rem; margin-top: 12px; }
+/* Ett felles tilbakemeldingsområde under oppgaven. Meldingene ligger stablet i samme rutenett, så høyden er alltid den høyeste
+   meldingen og ikke den synlige. Det gjør at svaralternativer og oppgaver under ikke flytter seg når et svar velges. */
+.fl-root .itgk-tilbake-plass { margin-top: 12px; }
+.fl-root .itgk-tilbake-stabel { display: grid; }
+.fl-root .itgk-tilbake-stabel > * { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+.fl-root .itgk-tilbake-stabel > .is-synlig { visibility: visible; }
 .fl-root .itgk-tilbake-tom { margin: 0; padding: 8px 0; color: var(--muted); font-size: 0.93rem; }
 .fl-root .itgk-tilbake.is-riktig { background: var(--app-success-surface); }
 .fl-root .itgk-tilbake.is-riktig strong, .fl-root .itgk-tilbake.is-riktig .itgk-tilbake-ikon { color: var(--app-success-text); }
@@ -531,6 +538,11 @@
 .fl-root .itgk-klass-rad { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .fl-root .itgk-klass-hode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .fl-root .itgk-klass-kode { font-size: 1.05rem; }
+/* Tilbakemeldingen står under uttrykket og knappene. To linjer er alltid reservert, så radene ikke endrer høyde når svaret velges. */
+.fl-root .itgk-klass-tilbake { min-height: 3.2em; margin: 6px 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+.fl-root .itgk-klass-tilbake.is-riktig { color: var(--app-success-text); }
+.fl-root .itgk-klass-tilbake.is-galt { color: var(--app-danger-text); }
+.fl-root .itgk-klass-tilbake strong { font-weight: var(--weight-semibold); }
 .fl-root .itgk-typevalg { display: flex; flex-wrap: wrap; gap: 6px; }
 .fl-root .itgk-typevalg button { min-width: 3.4rem; min-height: 34px; padding: 4px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .fl-root .itgk-typevalg button:hover { border-color: var(--accent); }
@@ -538,11 +550,6 @@
 .fl-root .itgk-typevalg button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: var(--weight-semibold); }
 .fl-root .itgk-typevalg button.is-riktig { border-color: var(--app-success-text); background: var(--app-success-surface); color: var(--app-success-text); }
 .fl-root .itgk-typevalg button.is-galt { border-color: var(--app-danger-text); background: var(--app-danger-surface); color: var(--app-danger-text); }
-.fl-root .itgk-klass-rad .itgk-tilbake { margin: 8px 0 0 0; }
-.fl-root .itgk-klass-rad .itgk-tilbake.is-riktig { background: var(--app-success-surface); }
-.fl-root .itgk-klass-rad .itgk-tilbake.is-galt { background: var(--app-danger-surface); }
-.fl-root .itgk-klass-rad .itgk-tilbake.is-riktig strong, .fl-root .itgk-klass-rad .itgk-tilbake.is-riktig .itgk-tilbake-ikon { color: var(--app-success-text); }
-.fl-root .itgk-klass-rad .itgk-tilbake.is-galt strong, .fl-root .itgk-klass-rad .itgk-tilbake.is-galt .itgk-tilbake-ikon { color: var(--app-danger-text); }
 
 /* Tema 1.3–1.7: rekkefølgen, likningen, minnekortene og matrisene. */
 .fl-root .itgk-likning { margin: 8px 0 16px; font-family: var(--itgk-mono); font-size: 1rem; color: var(--fg); }
