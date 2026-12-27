@@ -43,3 +43,7 @@ supabase/.temp/
 *.local.md
 *.pem
 *.key
+
+# Cloudflare Workers (lokal konfigurasjon og hemmeligheter)
+.dev.vars
+.wrangler/

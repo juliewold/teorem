@@ -1,0 +1,233 @@
+# Flytte teorem.no til Cloudflare Workers
+
+Status: forberedt, ikke gjennomført. Produksjon ligger fortsatt på GitHub Pages, og DNS ligger hos infohost.
+Ingen DNS-endring, produksjonsdeploy eller endring av repositoryets synlighet skal skje før godkjenning.
+Staging er beskyttet av Cloudflare Access, se [cloudflare-hosting.md](cloudflare-hosting.md).
+
+## 1. Utgangspunkt
+
+Kartlagt med offentlige DNS-oppslag 27. desember 2026. Den fullstendige listen og verdiene ligger i en privat
+fil utenfor repoet, fordi de inneholder personlige adresser. Sonen må eksporteres fullstendig fra infohost før
+noe endres.
+
+| Navn | Type | Formål | Endres ved flyttingen? |
+| --- | --- | --- | --- |
+| `teorem.no` | A ×4 | GitHub Pages (`185.199.108–111.153`) | **Ja.** Erstattes av Worker-domenet. |
+| `teorem.no` | MX | Zoho Mail EU: `10 mx.zoho.eu`, `20 mx2.zoho.eu`, `50 mx3.zoho.eu` | **Nei.** Kopieres eksakt. |
+| `teorem.no` | TXT | SPF `v=spf1 include:zohomail.eu ~all` | **Nei.** Bare én SPF-post per navn. |
+| `teorem.no` | TXT | `zoho-verification=…` | **Nei.** |
+| `teorem.no` | TXT | `google-site-verification=…` | **Nei.** |
+| `www.teorem.no` | CNAME | `juliewold.github.io.` | **Ja.** Peker til Worker-domenet. |
+| `_dmarc.teorem.no` | TXT | DMARC `p=none` med rapportadresse | **Nei.** |
+| `zmail._domainkey.teorem.no` | TXT | Zoho DKIM | **Nei.** |
+| `send.mail.teorem.no` | CNAME | Resend, sending på `send.forge.rmta.net` | **Nei.** |
+| `resend._domainkey.mail.teorem.no` | TXT | Resend DKIM | **Nei.** |
+| `teorem.no` | NS | `ns1/ns2.infohost.no` | **Ja**, i fase 4. |
+
+Ikke funnet: AAAA, CAA, SRV, og TXT på `mail.teorem.no`.
+
+Resend-oppsettet i `docs/drift/auth-setup.md` nevner `mail.teorem.no` som avsender. DNS-svarene viser
+Resends sporingsdomene via CNAME. Kontroller i Resend-dashbordet at domenet står som verifisert før overgang.
+
+## 2. DNSSEC
+
+Kontrollert 27. desember 2026: `teorem.no` er **ikke signert**. Det finnes ingen DNSKEY i sonen og ingen DS-post
+hos `.no`. Et navneserverbytte kan derfor ikke gjøre domenet ubrukelig for validerende resolvere på grunn av DNSSEC.
+
+- Før fase 4: kontroller på nytt at det fortsatt ikke finnes DS hos `.no`: `dig +short DS teorem.no`. Ingen svar er forventet.
+- Ikke slå på DNSSEC i Cloudflare under overgangen. Hvis det skal gjøres senere, må DS-posten legges hos infohost etter at
+  Cloudflare har publisert DNSKEY, og rekkefølgen må planlegges separat.
+
+## 3. Prinsipper
+
+- **E-post skal ikke påvirkes.** Alle MX-, SPF-, DKIM-, DMARC- og verifiseringspostene kopieres uendret. Det er bare
+  apex-A-postene og `www` som endres.
+- **Brukerdata skal ikke påvirkes.** Supabase-produksjonsprosjektet, databasen, Auth-brukerne og Google OAuth-klienten
+  beholdes uendret. Auth-innstillingene peker allerede mot `https://teorem.no`, og domenet er det samme. Frontenden
+  er den eneste delen som flyttes.
+- **Rollback skjer via DNS-postene i Cloudflare.** GitHub Pages holdes aktivt til Cloudflare er verifisert, slik at
+  apex-A-postene mot GitHub kan settes tilbake i Cloudflare uten å endre navneserverne. Navneserverbytte tilbake er
+  bare siste utvei.
+- **Ingen NS-endring før DNS er verifisert hos Cloudflare.** Sonen kan kontrolleres ved å spørre Cloudflares
+  navneservere direkte, før trafikken flyttes.
+
+## 4. Faser
+
+Hver fase krever godkjenning. Fase 0 og 1 endrer ingen offentlig trafikk.
+
+### Fase 0: forberedelser (ingen trafikkendring)
+
+1. Eksporter fullstendig sone fra infohost. Lagre den privat.
+2. Kontroller Resend-verifiseringen for `teorem.no` eller `mail.teorem.no`.
+3. Kjør kontroll mot baseline:
+
+   ```bash
+   bash scripts/cloudflare/check-dns.sh ~/.teorem-staging/dns-baseline.txt
+   ```
+
+   Alle postsett skal være `OK` før vi går videre.
+4. Senk TTL på `teorem.no` A og `www` til 300 sekunder minst 24 timer før overgang.
+
+### Fase 1: sone i Cloudflare (ingen trafikkendring)
+
+1. Legg til `teorem.no` i Cloudflare. Importer den eksporterte sonen.
+2. Fjern A-postene mot GitHub og CNAME for `www` først i fase 4, ikke nå.
+3. Kontroller postene direkte mot Cloudflare-navneserverne, som Cloudflare oppgir for sonen:
+
+   ```bash
+   bash scripts/cloudflare/check-dns.sh ~/.teorem-staging/dns-baseline.txt <cloudflare-ns>
+   ```
+
+   Skriptet må gi `OK` for alle e-postrelaterte poster. A- og `www`-postene vil avvike fra baseline, fordi de skal
+   endres i fase 4.
+
+### Fase 2: produksjonsoppsett (ingen trafikkendring)
+
+1. `wrangler.jsonc` har `env.production` med navnet `teorem` og egendomsdomenene `teorem.no` og `www.teorem.no`.
+   Ingen workers.dev-adresse og ingen forhåndsvisninger. Produksjon har ikke Access.
+2. Verifiser bygget lokalt mot produksjonskonfigurasjonen:
+
+   ```bash
+   npm run build
+   npx --yes wrangler@4.177.0 deploy --config wrangler.jsonc --env production --dry-run
+   npx --yes wrangler@4.177.0 dev --config wrangler.jsonc --env production --local
+   ```
+
+   Kjør de samme HTTP-testene som for staging: routing, 404, headere og `/fag/`.
+3. `deploy-production.yml` er klar, men er av. Den kjører ikke før variabelen `PRODUCTION_CLOUDFLARE_ENABLED` er satt
+   til `true` av eieren av repoet. Miljøbeskyttelse med påkrevd godkjenning brukes ikke, fordi den ikke finnes for
+   private repoer på GitHub Free. Porten er variabelen og at merge til `main` først skjer etter godkjenning.
+4. Workflowen bruker bare hemmeligheter og reusable workflow, og fungerer i privat repo på GitHub Free og Pro.
+   Den er verifisert ved gjennomgang av konfigurasjonen. En reell kjøring i privat repo skjer første gang fase 4 er
+   godkjent.
+
+### Fase 3: GitHub-automatisering (krever merge, som du godkjenner)
+
+1. Merge `chore/cloudflare-workers-hosting` til `main` først etter godkjenning. Pages-workflowen fortsetter å deploye
+   til GitHub Pages, og teorem.no er uendret.
+2. Sett variabelen `PRODUCTION_CLOUDFLARE_ENABLED=true` når fase 4 er godkjent. Første produksjonsdeploy skjer da
+   via workflowen, etter at du har godkjent fase 4.
+
+### Fase 4: bytte av navneservere (kritisk, krever godkjenning)
+
+Forutsetninger: fase 1–3 er gjennomført, DNSSEC-kontrollen i seksjon 2 er gjort (ingen DS hos `.no`), og `check-dns.sh`
+gir `OK` for alle e-postsett mot Cloudflare-navneserverne.
+
+Cloudflare-navneserverne for sonen er `rayden.ns.cloudflare.com` og `tina.ns.cloudflare.com`. Begge svarer med samme
+poster som dagens navneservere.
+
+1. Bytt navneservere hos registrar til `rayden.ns.cloudflare.com` og `tina.ns.cloudflare.com`. Ikke slett noe i
+   sonen hos infohost. GitHub Pages er fortsatt aktivt.
+2. Kontroller at delegasjonen i `.no` er endret. Dette er registrarens NS-innstilling, ikke bare DNS-hostingpanelet:
+
+   ```bash
+   dig +norec @i.nic.no teorem.no NS +noall +authority
+   ```
+
+   Svaret skal vise Cloudflare-navneserverne. Så lenge det viser `ns1/ns2.infohost.no`, er ikke endringen registrert.
+   Vent, og kontroller igjen.
+3. Vent til Cloudflare-dashbordet viser sonen som aktiv. Da er Cloudflare-navneserverne i bruk.
+4. Kontroller Cloudflare-sonen og e-post på nytt, nå via offentlige resolvere. Dette er porten før Worker-domenene settes:
+
+   ```bash
+   dig +short @1.1.1.1 teorem.no MX
+   ```
+
+   Sjekk også de andre postene i seksjon 1 og Resend-status.
+5. Deploy produksjon først når steg 1–4 er godkjent. Worker-domenet kan ikke legges på et hostname som har eksterne
+   DNS-poster. Cloudflare avviser deploy med feil om eksisterende A eller CNAME (feilkode 100117). Derfor må
+   apex-A-postene mot GitHub og `www`-CNAME slettes i Cloudflare-sonen først, og deploy skal kjøres rett etterpå.
+   Det er den eneste korte nedetiden i flyttingen. Slett først i den rekkefølgen:
+   - A `@` 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+   - CNAME `www` → `juliewold.github.io`
+
+   Deploy deretter:
+
+   ```bash
+   npx --yes wrangler@4.177.0 deploy --config wrangler.jsonc --env production
+   ```
+
+   Eller la GitHub-workflowen gjøre det når variabelen er satt. Workflowen må ikke kjøres før stegene over er gjort.
+6. Kjør testene i seksjon 5 før du gjør noe annet.
+
+### Fase 5: stabilisering og avvikling
+
+1. GitHub Pages holdes aktivt til Cloudflare er verifisert: testene i seksjon 5 er godkjent, og e-post er testet.
+   Det er et krav. Pages er rollback-banen.
+2. Deaktiver GitHub Pages og fjern `.github/workflows/deploy.yml` først når privatiseringen er godkjent, fordi
+   GitHub Pages ikke er tilgjengelig for private repoer på GitHub Free.
+3. Slett GitHub-A-postene i Cloudflare-sonen først når alt er stabilt i minst 7 dager.
+
+## 5. Testplan
+
+Kjøres etter fase 4. Hver test har et ja/nei-resultat. Ved et nei: rull tilbake etter rollbackplanen.
+
+**DNS**
+- `check-dns.sh` mot offentlige resolvere mot baseline. Alle e-postsett skal være `OK`.
+- `dig +short NS teorem.no` gir Cloudflare-navneserverne.
+
+**HTTP**
+- `curl -sI https://teorem.no/` gir 200, og headere: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`.
+- `https://www.teorem.no/` gir samme innhold eller riktig redirect.
+- `/fag/`, `/fag/tdt4120/`, `/does-not-exist` (404), `/robots.txt`, `/sitemap.xml`.
+- Ingen Access-utfordring på produksjon.
+
+**Funksjon (krever din innlogging på produksjonsbrukeren din)**
+- Innlogging med e-post og passord, og innlogging med Google med eksisterende produksjonsoppsett.
+- Fagside og en forelesning, og kodeoppgaven i TDT4109 F8.
+- Glemt passord: be om en e-post til din egen adresse, og kontroller at den kommer fram og at lenken peker til `https://teorem.no/#/oppdater-passord`.
+
+**E-post (krever din handling)**
+- Send en e-post fra en ekstern adresse til teorem.no-adressen din, og kontroller levering.
+- Send fra teorem.no-adressen til en ekstern adresse, og kontroller at den ikke havner i søppelpost.
+- Kontroller i Resend-dashbordet at utsendelsene er levert.
+- Kontroller i Zoho at innkommende og utgående e-post går som før.
+
+**SEO**
+- `curl -s https://teorem.no/sitemap.xml` inneholder de samme fagene som før.
+- Kjør `scripts/seo/indexnow.py compare` for å se at endringer er registrert.
+
+## 6. Rollback
+
+Utløsende forhold: e-post virker ikke, innlogging feiler, eller siden gir feil status etter 15 minutter.
+
+Rollback skjer i Cloudflare, mens navneserverne fortsatt peker dit:
+
+1. Fjern Worker-domenet `teorem.no` og `www.teorem.no` fra produksjons-Workeren i Cloudflare. Dette gjøres i
+   dashbordet under Workers → teorem → Settings → Domains & Routes.
+2. Legg inn apex-A-postene `185.199.108.153`, `185.199.109.153`, `185.199.110.153` og `185.199.111.153` for `teorem.no`,
+   og `www` som CNAME til `juliewold.github.io`. Sett dem til **DNS only**, ikke proxied.
+3. Kontroller med `curl -sI https://teorem.no/` at GitHub Pages svarer, og med `check-dns.sh` at e-postsettene er `OK`.
+4. Dokumenter årsaken før nytt forsøk.
+
+Navneserverne hos infohost endres bare hvis Cloudflare-sonen i seg selv er utilgjengelig. Det er siste utvei.
+Rollback endrer ikke Supabase, brukerdata eller Google OAuth.
+Forutsetning: GitHub Pages er aktivt. Etter at det er avviklet, må rollback gå via Pages-gjenoppretting først.
+
+## 7. Overgang til privat repository
+
+Gjøres rett etter verifisert produksjonsflytting, og bare etter godkjenning:
+
+1. Kontroller at Cloudflare-produksjonen er verifisert med testene i seksjon 5.
+2. Deaktiver GitHub Pages og fjern `.github/workflows/deploy.yml`, i en egen PR. Pages finnes ikke for private repoer på GitHub Free, og
+   workflowen ville feile etter at repoet er privat.
+3. Kontroller at ingen ekstern tjeneste leser repoet offentlig. Deploy-workflowen bruker GitHub-hemmeligheter.
+4. Kontroller at GitHub Actions og branchbeskyttelse fungerer i privat repo. Minutter fra Actions er begrenset på GitHub Free.
+5. Sett synlighet til privat i GitHub-innstillingene. Dette fjerner ikke historikk som allerede er kopiert.
+
+## 8. Manuelle steg (dette må du gjøre)
+
+1. **Cloudflare:** legg til `teorem.no`, importer sonen fra infohost, og gi meg navneserverne Cloudflare oppgir. Jeg kjører kontrollen.
+2. **infohost:** eksporter sonen, og bytt navneservere i fase 4. Dette er registrar-innlogging, så det må du gjøre selv.
+3. **GitHub:** sett repository-variabelen `PRODUCTION_CLOUDFLARE_ENABLED` til `true` først når fase 4 er godkjent.
+   Miljøet `production` brukes ikke. Secrets `CLOUDFLARE_API_TOKEN` og `CLOUDFLARE_ACCOUNT_ID`
+   finnes allerede hvis staging-oppsettet er i bruk.
+4. **Resend:** bekreft at `teorem.no` eller `mail.teorem.no` er verifisert.
+5. **Google og e-post:** test innlogging og e-post med din egen produksjonskonto etter fase 4.
+
+## 9. Åpne beslutninger
+
+1. Skal sonen ligge i Cloudflare-kontoen din, og er gratisplanen nok?
+2. Skal infohost fortsatt være registrar?
+3. Hvilket tidspunkt for fase 4 har lav trafikk?
+4. Skal GitHub Pages-workflowen avvikles etter 7 dager, eller beholdes som fallback?
