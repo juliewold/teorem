@@ -33,7 +33,7 @@ export function TemaForm() {
       />
       <VanligFeil><code>a = a.resize((2, 3))</code> gjør <code>a</code> til <code>None</code>. Det er samme felle som <code>liste = liste.sort()</code>.</VanligFeil>
       <p><code>a.resize()</code> endrer <code>a</code> bare når ingen andre navn peker på arrayen. Beholder du <code>b = a</code> eller et utdrag <code>b = a.reshape(…)</code>, gir <code>a.resize()</code> <code>ValueError</code>. Da bruker du <code>np.resize</code>, som lager en ny array og lar <code>a</code> være.</p>
-      <p>Versjonen av Python spiller inn. Med Python 3.14.2 og NumPy 2.5.5 gir <code>a.resize()</code> <code>ValueError</code> selv når ingen andre navn peker på <code>a</code>. Med Python 3.13.7 og samme NumPy gir eksemplene utskriften som vist. <code>np.resize</code> virker i begge.</p>
+      <p>Får du <code>ValueError</code> fra <code>a.resize()</code>, selv når ingen andre navn peker på <code>a</code>, kan du bruke <code>np.resize</code> i stedet. Den lager en ny array og endrer ikke <code>a</code>.</p>
 
       <h3>Fra array til liste</h3>
       <KodeMedUtskrift kode={PROGRAM.tolist} />
