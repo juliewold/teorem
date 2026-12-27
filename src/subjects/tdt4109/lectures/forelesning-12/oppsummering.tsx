@@ -37,7 +37,7 @@ export function OppsummeringF12() {
       />
 
       <h3>Hvor du finner det igjen</h3>
-      <p>Hele kurset er brukt i denne forelesningen. Går du i stå, vet du hvor du skal lete:</p>
+      <p>Oppgavene i denne forelesningen bruker stoff fra hele kurset. Går du i stå, vet du hvor du skal lete:</p>
       <Tabell
         kolonner={["Forelesning", "Du brukte det til"]}
         rader={[

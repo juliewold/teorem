@@ -7,7 +7,7 @@ import { DATA, PROGRAM } from "./eksempler";
 export function TemaDatasett() {
   return (
     <div className="itgk-tema">
-      <p>Den siste delen av eksamen er flere små funksjoner om <i>de samme dataene</i>. Den teller omtrent en tredel. I de neste temaene løser vi et slikt sett sammen, fra den første funksjonen til et helt program.</p>
+      <p>Den siste delen av eksamen er flere små funksjoner om <i>de samme dataene</i>. I de neste temaene løser vi et slikt sett sammen, fra den første funksjonen til et helt program.</p>
       <p><i>En forening låner ut turutstyr. <code>utstyr</code> sier hvor mange de har av hver ting, og prisen per dag. <code>utlaan</code> er en liste med alle utlån. <code>fra</code> og <code>til</code> er dagnumre, og <code>til</code> er None så lenge tingen ikke er levert tilbake.</i></p>
       <Kode kode={DATA} />
 

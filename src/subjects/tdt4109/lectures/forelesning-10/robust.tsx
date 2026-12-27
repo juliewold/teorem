@@ -35,7 +35,7 @@ export function TemaRobust() {
       <p>Du kan ikke behandle én linje for seg. Samle opplysningene i en ordbok, og lagre den når turen er ferdig:</p>
       <Kjor navn="blokker" />
       <Runder kode={PROGRAM.blokker} filer={FILER.blokker} linje={5} variabler={["linje", "tur", "turer"]} utenKode />
-      <p>Den siste turen, Senja, lagres aldri. Etter den kommer det ingen tom linje, så løkken lagrer den ikke. Linje 13 gir listen tilbake uten Senja, for <code>turer.append(tur)</code> mangler etter løkken:</p>
+      <p>Den siste turen, Senja, lagres aldri. Etter den kommer det ingen tom linje, så løkken lagrer den ikke. I denne versjonen mangler <code>turer.append(tur)</code> etter løkken, og listen får ikke med Senja:</p>
       <Kjor navn="blokkerFeil" />
       <VanligFeil>Å glemme den siste gruppen. Når noe lagres «når den neste starter», må den siste lagres etter løkken.</VanligFeil>
       <Husk>Dårlig linje: <code>try</code> i løkken. Manglende fil: <code>try</code> rundt <code>with</code>.</Husk>

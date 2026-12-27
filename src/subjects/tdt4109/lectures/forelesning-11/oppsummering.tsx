@@ -26,7 +26,7 @@ export function OppsummeringF11() {
         rader={[
           rad("[2][1:]", "Resten av ett element er en tom liste"),
           rad("''[1:]", "Utdrag av tom tekst gir ingen feil"),
-          rad("[][0]", "Men et enkelt element finnes ikke"),
+          rad("[][0]", "En tom liste har ingen første plass"),
           rad("sum([])", "Grunntilfellet for en sum"),
           rad("(0 + 3) // 2", "Midten må være et heltall"),
           rad("472 % 10", "Det siste sifferet"),

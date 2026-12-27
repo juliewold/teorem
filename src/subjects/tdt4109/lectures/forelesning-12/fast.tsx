@@ -20,21 +20,20 @@ export function TemaFast() {
         <li>Finn mønsteret i tema 12.4 som ligner mest.</li>
         <li>Løs en enklere utgave. Dropp ett krav, og legg det til etterpå.</li>
       </ol>
-      <p>Løser du bare en del av oppgaven, kan den likevel gi poeng. Rekker du ikke mer, så skriv resten som kommentarer. Det viser at du har forstått hva som gjenstår:</p>
+      <p>Løser du bare en del av oppgaven, kan du skrive resten som kommentarer. Det viser hva du har forstått, og hva som gjenstår:</p>
       <Kode kode={PROGRAM.halvveis} />
 
       <h3>Fordel tiden</h3>
       <p>Sett av tid etter hvor mye oppgaven teller. En stor oppgave fortjener mer tid enn en liten.</p>
-      <p>Er tiden brukt opp uten at du er i mål, så marker oppgaven og gå videre. En ny oppgave gir nesten alltid flere poeng enn de siste minuttene på en du står fast i.</p>
+      <p>Er tiden brukt opp uten at du er i mål, så marker oppgaven og gå videre. Ofte er det bedre å gå videre til en ny oppgave enn å bruke de siste minuttene på en du står fast i.</p>
       <ul>
         <li>Les hele oppgavesettet om de felles dataene før du skriver noe. Da ser du hvilke funksjoner som henger sammen.</li>
         <li>Korte kommentarer er bra når de hjelper den som retter. Lange forklaringer koster tid og gir lite.</li>
-        <li>Svar på alt i de automatisk rettede oppgavene. Tidligere eksamener sier at feil svar ikke gir minuspoeng.</li>
-        <li>Lim gjerne inn oppgaveteksten på kladdearket, så du ser den mens du skriver.</li>
+        <li>Svar på alle oppgavene, også der du er usikker.</li>
         <li>Du har dokumentasjonen til Python og et ark med funksjoner. Slå opp navn du er usikker på.</li>
         <li>Sett av noen minutter til slutt. Bruk det på de tre lesingene fra tema 12.7.</li>
       </ul>
-      <VanligFeil>Å slette halvferdig kode når tiden nesten er ute. Noen riktige linjer kan gi poeng. Et tomt felt gir ingen.</VanligFeil>
+      <VanligFeil>Å slette halvferdig kode når tiden nesten er ute. Skjelettet og de riktige linjene viser hva du kan. Et tomt felt viser ingenting.</VanligFeil>
       <Husk>Et skjelett er bedre enn ingenting. Neste oppgave er bedre enn fem minutter til.</Husk>
 
       <ProvSelv svar={<>
