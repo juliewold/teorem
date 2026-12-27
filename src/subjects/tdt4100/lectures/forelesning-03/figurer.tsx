@@ -26,8 +26,8 @@ export function FigurReferanse() {
         <line x1={100} y1={40} x2={256} y2={48} className="lf-line" markerEnd="url(#lf-arrow)" />
         <line x1={100} y1={95} x2={256} y2={62} className="lf-line" markerEnd="url(#lf-arrow)" />
         <line x1={100} y1={150} x2={256} y2={140} className="lf-line" markerEnd="url(#lf-arrow)" />
-        <Box x={260} y={25} w={200} h={50} title="obj 1" sub="saldo 50.0" accent />
-        <Box x={260} y={120} w={200} h={50} title="obj 2" sub="saldo 50.0" />
+        <Box x={260} y={25} w={200} h={50} title="O1" sub="saldo 50.0" accent />
+        <Box x={260} y={120} w={200} h={50} title="O2" sub="saldo 50.0" />
       </Svg>
     </div>
   );

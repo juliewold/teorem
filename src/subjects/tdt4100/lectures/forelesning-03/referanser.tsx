@@ -31,12 +31,13 @@ public class Main {
       <LessonOutput output={"50.0\ntrue\nfalse"} />
 
       <h3>Følg programmet linje for linje</h3>
+      <p>Tabellen viser hvilket objekt hver variabel peker til. O1 og O2 er to ulike <code>Konto</code>-objekter.</p>
       <LessonTable label="Hva variablene peker til, linje for linje" columns={["Linje", "a", "b", "c", "Objektene"]} rows={[
-        ["Konto a = new Konto();", "obj 1", "", "", "obj 1: saldo 0.0"],
-        ["Konto b = a;", "obj 1", "obj 1", "", "obj 1: saldo 0.0"],
-        ["b.saldo = 50;", "obj 1", "obj 1", "", "obj 1: saldo 50.0"],
-        ["Konto c = new Konto();", "obj 1", "obj 1", "obj 2", "obj 1: saldo 50.0, obj 2: saldo 0.0"],
-        ["c.saldo = 50;", "obj 1", "obj 1", "obj 2", "obj 1: saldo 50.0, obj 2: saldo 50.0"],
+        ["Konto a = new Konto();", "O1", "", "", "O1: saldo 0.0"],
+        ["Konto b = a;", "O1", "O1", "", "O1: saldo 0.0"],
+        ["b.saldo = 50;", "O1", "O1", "", "O1: saldo 50.0"],
+        ["Konto c = new Konto();", "O1", "O1", "O2", "O1: saldo 50.0, O2: saldo 0.0"],
+        ["c.saldo = 50;", "O1", "O1", "O2", "O1: saldo 50.0, O2: saldo 50.0"],
       ]} />
       <FigurReferanse />
 
