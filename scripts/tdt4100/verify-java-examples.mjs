@@ -74,6 +74,24 @@ const ERROR_CASES = [
   { label: "privat felt utenfra", name: "Main", src: "class Konto {\n  private double saldo;\n}\npublic class Main {\n  public static void main(String[] args) {\n    Konto k = new Konto();\n    k.saldo = -1000;\n  }\n}\n", contains: "saldo has private access in Konto" },
 ];
 
+// JUnit-eksempler kjøres med JUnit Platform Console Launcher. Stien settes med TDT4100_JUNIT_JAR, for eksempel
+// junit-platform-console-standalone-1.10.2.jar fra Maven Central. Uten stien rapporteres eksemplene, men feiler ikke.
+const JUNIT_JAR = process.env.TDT4100_JUNIT_JAR;
+const JAVAFX_CP = process.env.TDT4100_JAVAFX_CP;
+
+function runJUnit(src, workRoot) {
+  if (!JUNIT_JAR) return { ok: false, skipped: true, error: "JUnit mangler (sett TDT4100_JUNIT_JAR)" };
+  const prog = toProgram(src);
+  const dir = mkdtempSync(join(workRoot, "junit-"));
+  writeFileSync(join(dir, `${prog.name}.java`), prog.src);
+  const c = spawnSync("javac", ["-cp", JUNIT_JAR, `${prog.name}.java`], { cwd: dir, encoding: "utf8" });
+  if (c.status !== 0) return { ok: false, error: (c.stderr || c.stdout).split("\n").find(l => /error:/.test(l)) ?? "javac feilet" };
+  const r = spawnSync("java", ["-jar", JUNIT_JAR, "execute", "--class-path", dir, "--select-class", prog.name, "--details=summary", "--disable-banner", "--details-theme=ascii"], { encoding: "utf8", timeout: 60000 });
+  const out = `${r.stdout}${r.stderr}`;
+  const passed = /(\d+)\s+tests successful/.exec(out);
+  return { ok: r.status === 0 && passed !== null, tests: passed ? Number(passed[1]) : 0, error: r.status === 0 ? "" : out.trim().split("\n").slice(-5).join("\n") };
+}
+
 const work = mkdtempSync(join(tmpdir(), "tdt4100-java-"));
 let failures = 0;
 let checked = 0;
@@ -82,9 +100,40 @@ let expectedErrors = 0;
 for (const file of tsxFiles(LECTURES).sort()) {
   const rel = relative(ROOT, file);
   extractBlocks(readFileSync(file, "utf8")).forEach((block, i) => {
+    const label = `${rel} blokk ${i + 1}`;
+    if (block.code.includes("@Test")) {
+      // JUnit-tester: alle tester må bestå. Blokken skal ha en klasse som kan kjøres med JUnit.
+      const j = runJUnit(block.code, work);
+      if (j.skipped) {
+        console.log(`JUNIT    ${label}: ${j.error}`);
+      } else if (!j.ok) {
+        failures++;
+        console.log(`JUNIT FEIL ${label}: ${j.error}`);
+      } else {
+        console.log(`JUNIT OK ${label}: ${j.tests} tester bestått`);
+      }
+      return;
+    }
+    if (block.code.includes("javafx")) {
+      // JavaFX-eksempler kompileres mot JavaFX-jarene (TDT4100_JAVAFX_CP). De startes ikke her, siden det krever et grafisk miljø.
+      if (!JAVAFX_CP) {
+        console.log(`JAVAFX   ${label}: ikke kompilert (sett TDT4100_JAVAFX_CP)`);
+        return;
+      }
+      const prog2 = toProgram(block.code);
+      const dir = mkdtempSync(join(work, "fx-"));
+      writeFileSync(join(dir, `${prog2.name}.java`), prog2.src);
+      const c = spawnSync("javac", ["-cp", JAVAFX_CP, `${prog2.name}.java`], { cwd: dir, encoding: "utf8" });
+      if (c.status !== 0) {
+        failures++;
+        console.log(`JAVAFX FEIL ${label}: ${(c.stderr || c.stdout).split("\n").find(l => /error:/.test(l)) ?? "javac feilet"}`);
+      } else {
+        console.log(`JAVAFX OK ${label}: kompilerer (startes ikke her)`);
+      }
+      return;
+    }
     const prog = toProgram(block.code);
     const res = run(prog.name, prog.src, work);
-    const label = `${rel} blokk ${i + 1}`;
     if (block.expected === null) {
       // Blokker uten utskrift er enten bare eksempler eller bevisste feil. Vi rapporterer dem, men feiler ikke.
       // Vises slik at utskriften kan sammenlignes med løsningen i teksten.
