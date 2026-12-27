@@ -1,0 +1,11 @@
+/* Stiler for TDT4100-forelesningene. Kodeblokker, tabeller, Husk og Vanlig feil bruker de felles komponentene.
+   Figurene bruker lf-klassene fra components/lesson/figureKit.css. */
+
+.tdt4100 .tdt4100-figur {
+  margin: 1rem auto;
+  max-width: 40rem;
+}
+
+.tdt4100 .tdt4100-figur svg text {
+  font-family: inherit;
+}
