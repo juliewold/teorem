@@ -22,11 +22,12 @@ export function TemaSok() {
       <p>Treffene på plass 0, 2 og 4 overlapper hverandre. <code>count</code> hopper forbi hele treffet før den leter videre, og finner derfor bare to.</p>
       <Husk>Et vindu på <code>k</code> tegn i en tekst på <code>n</code> tegn har <code>n - k + 1</code> startplasser.</Husk>
 
-      <h3>Sammenlign to tekster tegn for tegn</h3>
-      <p>Hvor er den første forskjellen? Løkken må stoppe når den korteste teksten er slutt:</p>
       <h3>Skriv selv</h3>
       <p>Tell treffene selv, også når de overlapper. Vinduet fra eksempelet over er nøkkelen.</p>
       <KodeOppgave oppgave={ANTALL_TREFF} />
+
+      <h3>Sammenlign to tekster tegn for tegn</h3>
+      <p>Hvor er den første forskjellen? Løkken må stoppe når den korteste teksten er slutt:</p>
       <KodeMedUtskrift kode={PROGRAM.forskjell} />
       <Tabell
         kolonner={["Situasjon", "Svar"]}

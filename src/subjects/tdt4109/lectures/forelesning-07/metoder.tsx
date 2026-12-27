@@ -23,7 +23,7 @@ export function TemaMetoder() {
       <Metoder navn="s" start={METODER.form.start} kall={METODER.form.kall} />
 
       <h3>Fjern tegn i endene, eller overalt</h3>
-      <p><code>strip</code> fjerner bare i <i>endene</i>. Uten noe i parentesen fjerner den mellomrom og linjeskift. Med en tekst i parentesen fjerner den alle tegnene som finnes i den. <code>replace</code> bytter overalt.</p>
+      <p><code>strip</code> fjerner bare i <i>endene</i>. Uten noe i parentesen fjerner den mellomrom og linjeskift. Med en tekst i parentesen fjerner den tegnene som står i den, men også bare i endene. <code>replace</code> bytter overalt.</p>
       <Metoder navn="s" start={METODER.rens.start} kall={METODER.rens.kall} />
 
       <h3>Bytt ut med replace</h3>
@@ -52,7 +52,7 @@ export function TemaMetoder() {
             [<code>{'"a\\nb".splitlines()'}</code>, <Svar uttrykk={'"a\\nb".splitlines()'} />, "Deler på linjeskift"],
           ]}
         />
-        <p><code>{'"{} er {} år".format(navn, alder)'}</code> er den gamle måten å skrive en f-streng på. Verdiene settes inn der krøllparentesene står, i samme rekkefølge.</p>
+        <p><code>{'"{} er {} år".format(navn, alder)'}</code> er en eldre måte å sette verdier inn i tekst på. Du så den vanlige måten, f-strenger, i forelesning 2. <code>format</code> setter verdiene inn der krøllparentesene står, i samme rekkefølge.</p>
       </LectureFold>
     </div>
   );
