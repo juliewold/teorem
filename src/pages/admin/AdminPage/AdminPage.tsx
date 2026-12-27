@@ -15,6 +15,10 @@ export const AdminPage = () => {
           <h2>Administrer fag</h2>
           <p>Publiser og avpubliser fag.</p>
         </Link>
+        <Link to="/mine-notater" className="ui-card admin-card">
+          <h2>Mine notater</h2>
+          <p>Private notater som bare administratoren ser.</p>
+        </Link>
         <Link to="/admin/pdfs" className="ui-card admin-card">
           <h2>PDF-er</h2>
           <p>Legg til og administrer PDF-filer.</p>

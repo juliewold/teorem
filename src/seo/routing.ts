@@ -18,3 +18,24 @@ export function appHref(to: To, pages: readonly PublicPage[]) {
   const page = pageForPath(pages, path.pathname ?? "/");
   return page ? createPath({ ...path, pathname: page.path }) : `/#${createPath(path)}`;
 }
+
+// Pages that only make sense for a signed-out visitor. A return to them would bounce the user again.
+const AUTH_ROUTES = ["/logg-inn", "/registrer", "/glemt-passord"];
+const MAX_RETURN_LENGTH = 500;
+
+/**
+ * Returns the address unchanged when it is an internal app address that is safe to navigate to after sign-in,
+ * otherwise null. Accepts the current clean paths and the legacy «/#/…» form. Rejects external hosts, protocol-
+ * relative addresses, backslashes, control characters and the sign-in pages themselves.
+ */
+export function internalReturnPath(value: unknown): string | null {
+  if (typeof value !== "string" || value.length === 0 || value.length > MAX_RETURN_LENGTH) return null;
+  if (!value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return null;
+  if ([...value].some(char => char.charCodeAt(0) <= 0x20 || char.charCodeAt(0) === 0x7f || char === "\\")) return null;
+  const base = "https://teorem.invalid";
+  const url = new URL(value, base);
+  if (url.origin !== base) return null;
+  const route = url.hash.startsWith("#/") ? url.hash.slice(1) : url.pathname;
+  if (AUTH_ROUTES.some(auth => route === auth || route.startsWith(`${auth}/`))) return null;
+  return value;
+}

@@ -23,7 +23,7 @@ const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
   const { semesterSubjects, isLoadingSemesterSubjects } = useSemesterSubjects();
   const link = (to: string, label: string) => <NavLink key={to} to={to} onClick={onNavigate} className="app-sidebar-link">{label}</NavLink>;
   return <>
-    <Link to={user ? "/min-side" : "/"} className="app-brand" onClick={onNavigate}><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>
+    <Link to="/" className="app-brand" onClick={onNavigate}><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>
     <nav aria-label="Hovednavigasjon" className="sidebar-main">
       {mainLinks.map(({ to, label, icon: Icon }) => <NavLink key={to} to={to} end onClick={onNavigate} className="app-sidebar-link"><Icon size={18} />{label}</NavLink>)}
     </nav>
@@ -61,7 +61,7 @@ const SidebarContent = ({ onNavigate }: { onNavigate: () => void }) => {
 export const Navbar = () => {
   const navigate = useNavigate();
   const { pathname } = useLocation();
-  const { user, isAdmin, isLoading, signOut } = useContext(AuthContext);
+  const { user, isLoading, signOut } = useContext(AuthContext);
   const [username, setUsername] = useState("");
   const { dark, toggleTheme } = useTheme();
   const topbar = useRef<HTMLElement>(null);
@@ -128,11 +128,10 @@ export const Navbar = () => {
     </dialog>}
     <header ref={topbar} className={user ? "app-topbar signed-in-topbar" : "app-topbar"}>
       <div className="app-topbar-inner site-container">
-        <Link to={user ? "/min-side" : "/"} className="app-brand" onClick={closeMenus}><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>
+        <Link to="/" className="app-brand" onClick={closeMenus}><span className="app-brand-mark"><BookOpen size={21} /></span>Teorem</Link>
         <nav className="topbar-nav" aria-label="Hovednavigasjon">
           <NavLink to={user ? "/min-side" : "/"} end onClick={closeMenus}>{user ? "Min side" : "Hjem"}</NavLink>
           <NavLink to="/fag" onClick={closeMenus}>Fag</NavLink>
-          {isAdmin && <NavLink to="/mine-notater" onClick={closeMenus}>Mine notater</NavLink>}
         </nav>
         {user && <div className="app-search site-search-field"><Search size={18} aria-hidden="true" /><GlobalSearch onNavigate={closeMenus} /></div>}
         <div className="app-topbar-actions">
