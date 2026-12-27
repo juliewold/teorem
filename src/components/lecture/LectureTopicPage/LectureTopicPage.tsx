@@ -12,6 +12,7 @@ import { useLectureSidebarOpen } from "../LectureLayout/useLectureSidebarOpen";
 import { LectureTopicFooter } from "../LectureTopicFooter/LectureTopicFooter";
 import { LectureOverviewHeader, LectureTopicGoals, type LectureGoal } from "../LectureOverview/LectureOverview";
 import { progressKey, temaIndex, type TemaRef } from "./temaNavigasjon";
+import { useRememberLearning } from "../../../hooks/useRecentLearning";
 
 export type LectureTheme = TemaRef & { id: number; title: string; C: () => React.JSX.Element };
 
@@ -51,6 +52,8 @@ function LectureTopicPageWithProgress<Theme extends LectureTheme>({
   kicker, goals, overview, overviewClassName = "lec-ov", onBodyRendered,
 }: LectureTopicPageProps<Theme> & { userId?: string }) {
   const topicProgress = useLectureTopicProgress(userId, lecture.key, subjectId);
+  // Only lecture content that is shown is remembered. A locked lecture never replaces «Fortsett der du slapp».
+  useRememberLearning(subjectId, lecture.title);
   const { search } = useLocation();
   // Adressen bruker tema-ID, ikke posisjon i listen. Ukjent ID viser oversiktssiden.
   const idx = temaIndex(themes, theme);
