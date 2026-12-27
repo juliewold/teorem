@@ -26,7 +26,9 @@ CREATE TABLE public.course_lessons (
   PRIMARY KEY (course_id, id)
 );
 
--- Deleted with the account (see account_deletion_targets below). Stripe keeps the payment record itself.
+-- PROVISIONAL: purchase rows are deleted with the account (see account_deletion_targets below). This is not a final
+-- decision. Whether purchase history must be kept for bookkeeping is still open, and it must be settled before launch.
+-- Stripe keeps its own payment record regardless of what is stored here.
 CREATE TABLE public.purchases (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid NOT NULL REFERENCES auth.users (id) ON DELETE CASCADE,

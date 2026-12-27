@@ -1,7 +1,7 @@
 # Betaling og kurstilgang
 
-Status: **kun testmiljø.** Ingen ekte betalinger, ingen produksjonsmigrasjon og ingen produksjonsdeploy. Løsningen skal kvalitetssikres
-før kommersiell lansering (se nederst).
+Status: **kun testmiljø.** Ingen ekte betalinger, ingen produksjonsmigrasjon, ingen produksjonsdeploy og ingen Stripe-nøkler konfigurert.
+Branchen er `feat/payments-foundation`. Den er ikke merget til `main`.
 
 ## Hva som finnes
 
@@ -12,62 +12,85 @@ før kommersiell lansering (se nederst).
 | Stripe-webhook | `supabase/functions/stripe-webhook/` |
 | Tjeneste i appen | `src/services/courses/courseService.ts` |
 | Sider | `src/pages/courses/` (`/kurs`, `/kurs/:id`, leksjon, `/mine-kjop`, `/admin/kurs`) |
-| Tester av Edge Functions (offline) | `tests/payments-edge.test.mjs`, kjøres med `npm test` |
-| Tester av databasen | `supabase/tests/behaviour/course-purchases.sql`, kjøres med `python3 supabase/tests/run.py` |
-| Testdata | Kursene `testkurs-betaling` og `testkurs-gratis` i `supabase/seed.sql`. Tekstene er oppdiktet. |
+| Offline-tester av Edge Functions | `tests/payments-edge.test.mjs`, kjøres med `npm test` |
+| Databasetester | `supabase/tests/behaviour/course-purchases.sql`, kjøres med `python3 supabase/tests/run.py` |
+| Testdata | `testkurs-betaling` og `testkurs-gratis` i `supabase/seed.sql`. Tekstene er oppdiktet og gjelder bare lokalt. |
 
-## Én tilgangsmodell
+## Generell arkitektur
 
-Tilgang finnes bare som aktiv rad i `course_access_grants`. Hver rad har en kilde: `purchase` (kjøp), `manual` (tildelt av
-administrator) eller `package` (fremtidige kurspakker). Samme bruker kan ha flere rader for samme kurs.
+Betalingsløsningen er ikke knyttet til ett fag. Den er bygget rundt tre begreper som alle fag kan bruke:
 
-- En refusjon setter bare raden for det kjøpet til `revoked`. Manuelle tildelinger og andre kjøp består.
+- **`courses`**: det som kan kjøpes og tilgangsstyres. Ett kurs har en pris i øre, en valuta og et sett leksjoner. Kurs er ikke
+  knyttet til et fag i databasen, og et fag kan få ett eller flere kurs senere.
+- **`course_access_grants`**: den eneste kilden til tilgang. Hver rad har en kilde (`purchase`, `manual` eller `package`) og en
+  `source_id`. Samme bruker kan ha flere rader for samme kurs, og refusjon av én rad påvirker ikke de andre.
+- **`has_course_access(kurs)` og `get_course_lesson(kurs, leksjon)`**: tilgangsbeslutningen og innholdet som bare kan leses
+  gjennom serveren.
+
+### Utvidelse
+
+- **Kurspakker.** En pakke skal gi rader i `course_access_grants` med `source_type = 'package'` og `source_id` lik pakke-ID-en, én rad
+  per kurs i pakken. Tilgangsbeslutningen endres ikke. Det må legges til tabeller for pakker og pakkekurs, og en egen Checkout-flyt
+  for pakker. Den er ikke bygget.
+- **Abonnement.** Krever en annen kjøpstype og en egen hendelsesbehandling. Den er ikke bygget.
+- **Fag.** Et fagkurs får tilgang via samme modell. Innhold som i dag ligger i kode (forelesninger, simuleringer, kodeoppgaver) må
+  flyttes bak `get_course_lesson` eller en privat lagringsbøtte før det kan selges. Se nedenfor.
+
+## Tilgangsregler
+
+- Tilgang finnes bare som aktiv rad i `course_access_grants`, med unntak av gratiskurs, som krever innlogging, og administrator.
 - Tilgang er **uavhengig av** `semester_subjects`. Kursrutene bruker `ProtectedRoute skipSemesterSetup`, slik at fagvalget på My-siden
   ikke påvirker kjøpte kurs.
-- `study_access.has_course_access(kurs)` avgjør tilgang. Administrator får alltid tilgang. Gratiskurs krever innlogging.
+- `course_lessons.body` kan ikke leses direkte av klienter. Bare `id`, `title` og `sort_order` har leserettighet, og teksten hentes
+  med `get_course_lesson`, som kaster `COURSE_ACCESS_DENIED` uten tilgang.
 
-## Slik beskyttes innholdet på serveren
-
-- `course_lessons.body` har ingen leserettighet for klienter. Bare kolonnene `id`, `title` og `sort_order` kan leses.
-- Leksjonstekst hentes bare med `get_course_lesson`, som kaster `COURSE_ACCESS_DENIED` uten tilgang.
-- Funksjonen er ikke tilgjengelig for `anon`.
-
-Dette er testet mot det ekte API-et: en anonym bruker får `permission denied` på både tabellen og funksjonen, og en innlogget elev uten
-kjøp får `COURSE_ACCESS_DENIED`.
+Dette er testet mot det ekte API-et: anonym bruker får `permission denied` på tabellen og funksjonen, og innlogget elev uten kjøp får
+`COURSE_ACCESS_DENIED`.
 
 ## Kjøpsflyten
 
 1. Brukeren trykker «Kjøp kurset». Appen sender bare `courseId`.
-2. `create-checkout-session` henter pris og valuta fra databasen, sjekker at kurset er publisert og at brukeren ikke har tilgang fra før,
-   og skriver en `pending`-rad i `purchases`.
+2. `create-checkout-session` henter pris og valuta fra databasen, sjekker at kurset er publisert og at brukeren ikke har tilgang fra
+   før, og skriver en `pending`-rad i `purchases`.
 3. Stripe Checkout opprettes med `Idempotency-Key: purchase-<id>`. Forespørselen inneholder ikke bruker-ID eller e-post.
-4. Brukeren betaler hos Stripe. Stripe sender hendelser til `stripe-webhook`.
-5. Webhooken verifiserer signaturen på rå body (v1, toleranse 5 minutter) før noe leses eller skrives.
-6. Hendelsen sendes til `process_stripe_event`, som kjører alt i **én transaksjon**.
+4. Stripe sender hendelser til `stripe-webhook`. Webhooken verifiserer signaturen på rå body (v1, toleranse 5 minutter) før noe leses.
+5. Hendelsen sendes til `process_stripe_event`, som kjører alt i én transaksjon.
 
 ## Hendelsesbehandling
 
 - Hendelse-ID-en skrives i `payment_events` i samme transaksjon som endringen. En feil ruller begge tilbake, og Stripe prøver på nytt.
-  Webhooken svarer `500` ved alle feil, og `2xx` bare når hendelsen er behandlet.
+  Webhooken svarer `500` ved alle feil og `2xx` bare når hendelsen er behandlet.
 - En gjentatt hendelse gir `duplicate` og ingen ny effekt.
 - `checkout.session.completed` og `checkout.session.async_payment_succeeded` gir tilgang bare når `payment_status = paid`.
 - Beløp og valuta sjekkes mot kjøpet. Avvik settes til `review` og gir ingen tilgang.
-- **Refusjon før fullføring**: kjøpet er ikke koblet til betalingen ennå, så hendelsen avvises og ikke registreres. Stripe prøver igjen,
-  og når fullføringen er behandlet, virker refusjonen.
+- **Refusjon før fullføring:** kjøpet er ikke koblet til betalingen ennå, så hendelsen avvises og registreres ikke. Stripe prøver igjen.
 - **Fullføring etter refusjon** gir ikke tilgang tilbake (`ignored_refunded`).
-- **Delvis refusjon** fjerner ikke tilgang. Kjøpet får merknaden `PARTIAL_REFUND`, og det må vurderes manuelt.
-- Live-hendelser (`livemode = true`) avvises både i webhooken og i databasen.
+- **Delvis refusjon** fjerner ikke tilgang. Kjøpet får merknaden `PARTIAL_REFUND` og må vurderes manuelt.
+- **Live-hendelser** (`livemode = true`) avvises både i webhooken og i databasen.
+- Stripe sier at hendelser kan komme flere ganger og i tilfeldig rekkefølge. Behandlingen er laget for begge deler.
 
-## Konto og personvern
+## Åpne beslutninger
 
-- `purchases` og `course_access_grants` er registrert i `account_deletion_targets()`, og slettes sammen med kontoen.
-  Stripe beholder betalingsposten selv.
-- **Beslutning som gjenstår:** bokføringskrav kan tilsi at kjøpsposter skal beholdes. I så fall må `purchases` anonymiseres i stedet,
-  og det krever en endring i `account_deletion_shared_attribution()`. Dette skal avgjøres før lansering.
+Disse er ikke avgjort, og de skal ikke avgjøres i denne branchen.
+
+1. **Bokføring og kjøpshistorikk.** Det er ikke avklart om kjøpsposter må beholdes i en bestemt periode, og i så fall i hvilken form.
+   Avklar med regnskapsfører før lansering.
+2. **Kontosletting.** `purchases` og `course_access_grants` er i dag registrert i `account_deletion_targets()` og slettes med kontoen.
+   Dette er **midlertidig**, ikke en beslutning. Det avhenger av punkt 1. Hvis kjøpshistorikk skal beholdes, må `purchases` få
+   `ON DELETE SET NULL` og registreres i `account_deletion_shared_attribution()`, og det skal gjøres i en egen migrasjon etter
+   gjennomgang. Grants skal uansett fjernes med kontoen. Stripe beholder betalingsposten uavhengig av dette.
+3. **Sikkerhetsgjennomgang.** Det er ingen gjennomgang i repoet eller i en annen branch som jeg kan finne. Modellen og Edge Functions
+   skal gjennomgås sammen med den, før Stripe-testmodus tas i bruk.
+4. **Migrering av eksisterende kursinnhold.** Ingen eksisterende fag er flyttet. Det må gjøres fag for fag, med egne beslutninger
+   om hva som er gratis og hva som er betalt. Ved migrering skal innholdet ligge i `course_lessons` eller en privat bøtte, og
+   ikke i kode. TDT4109 er den høyest prioriterte, fordi den er kjent for å være offentlig i JS-filene (se
+   `tdt4109-access-weakness`).
+5. **Priser, MVA og faktura.** Ikke avklart. Stripe Tax og fakturering er ikke bygget.
+6. **Hvilke kurs som selges først.** Ikke valgt.
 
 ## Hemmeligheter
 
-Ingen nøkler ligger i repoet. Edge Functions leser disse fra Supabase-hemmeligheter:
+Ingen nøkler ligger i repoet. Edge Functions leser dem fra Supabase-hemmeligheter:
 
 | Navn | Bruk |
 | --- | --- |
@@ -77,6 +100,9 @@ Ingen nøkler ligger i repoet. Edge Functions leser disse fra Supabase-hemmeligh
 | `PAYMENTS_ALLOW_LOCAL` | Bare `true` i lokal utvikling. |
 | `CHECKOUT_SITE_URL` | Adressen brukeren sendes tilbake til. Standard er `https://teorem.no`. |
 
+Testmodus-begrensningene (`sk_test_`, `livemode = false`) er bevisst hardkodet i denne fasen. De skal fjernes først i lanseringsarbeidet,
+og ikke før.
+
 ## Kjøre testene
 
 ```bash
@@ -84,16 +110,14 @@ npm test
 python3 supabase/tests/run.py
 ```
 
-`run.py` bygger en egen lokal database fra bunnen og kjører alle databasetestene. Den kan også la stacken stå oppe med `--keep`.
+`run.py` bygger en egen lokal database fra bunnen og kjører alle databasetestene. Med `--keep` lar den stacken stå oppe.
 
-## Gjenstår før lansering
+## Gjenstår
 
-- Ende-til-ende-test mot Stripe i testmodus: opprettelse av økt, betaling med testkort, levering av hendelse og tilgang. Krever
-  Stripe-testnøkler og Stripe CLI.
-- Bekreft at `price_data` er tillatt i `mode=payment` ved et live testmodus-kall. Dokumentasjonen nevner det ikke eksplisitt.
-- Kontroller `process_stripe_event` mot en reell Stripe-hendelse, også ved samtidige leveringer.
-- Avgjør kjøpsdata ved kontosletting (se over).
-- Kjøpssider, tilgangsadministrasjon og kurspakker er ikke testet i Firefox og Safari.
-- Sikkerhetsgjennomgang av modellen og Edge Functions.
-- Det som ikke er flyttet: TDT4109 og de andre fagene ligger fortsatt i offentlige JS-filer. Se `tdt4109-access-weakness`.
-- Ingen MVA, faktura eller abonnement.
+- Stripe-testmodus og ende-til-ende-test. Krever Stripe-testnøkler og Stripe CLI. Tas i en egen arbeidsfase etter koordinering med
+  sikkerhetsgjennomgangen.
+- Bekreft at `price_data` er tillatt i `mode=payment` i et live testmodus-kall. Dokumentasjonen nevner det ikke eksplisitt.
+- Test samtidige leveringer av samme hendelse mot en ekte database.
+- Avgjør punktene under «Åpne beslutninger».
+- Kjøpssider, administrasjon og kurspakker er ikke testet i Firefox og Safari. Admin-siden er ikke sjekket visuelt.
+- Pakker, abonnement og MVA er ikke bygget.
