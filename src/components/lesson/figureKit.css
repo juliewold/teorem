@@ -1,0 +1,26 @@
+/* Figurer i forelesninger og temaer. Klassene lf-* brukes av figureKit.tsx i alle fag, så de ligger i en felles fil. */
+/* Figure palette */
+.lesson-figure-svg .lf-text { font-family: var(--font-sans); font-size: 13px; fill: var(--app-text); }
+.lesson-figure-svg .lf-small { font-size: 11.5px; }
+.lesson-figure-svg .lf-strong { font-weight: var(--weight-semibold); }
+.lesson-figure-svg .lf-muted { fill: var(--app-muted); }
+.lesson-figure-svg .lf-fill-ink { fill: var(--app-text); }
+.lesson-figure-svg .lf-fill-accent { fill: var(--app-accent); }
+.lesson-figure-svg .lf-fill-warn { fill: #b45309; }
+.lesson-figure-svg .lf-box { fill: var(--app-surface); stroke: var(--app-border); stroke-width: 1.5; }
+.lesson-figure-svg .lf-box-accent { fill: var(--app-soft); stroke: var(--app-accent); stroke-width: 1.5; }
+.lesson-figure-svg .lf-box-sorted { fill: color-mix(in srgb, #16a34a 16%, var(--app-surface)); stroke: #16a34a; stroke-width: 1.2; }
+.lesson-figure-svg .lf-box-warn { fill: color-mix(in srgb, #f59e0b 22%, var(--app-surface)); stroke: #d97706; stroke-width: 1; }
+.lesson-figure-svg .lf-line { fill: none; stroke: var(--app-text); stroke-width: 1.4; }
+.lesson-figure-svg .lf-dashed { stroke-dasharray: 5 4; }
+.lesson-figure-svg .lf-axis { stroke: var(--app-muted); stroke-width: 1; }
+.lesson-figure-svg .lf-curve { fill: none; stroke: var(--app-text); stroke-width: 2; }
+.lesson-figure-svg .lf-stroke-accent { stroke: var(--app-accent); stroke-width: 2.5; }
+.lesson-figure-svg .lf-stroke-warn { stroke: #d97706; }
+.lesson-figure-svg .lf-muted-stroke { stroke: var(--app-muted); }
+.lesson-figure-svg .lf-region { fill: var(--app-soft); }
+/* Parts of a figure or code block that the lecture player has not revealed yet keep their place, so nothing moves. */
+.lesson-figure-svg > .lf-step { transition: opacity .45s ease; }
+.lesson-figure-svg > .lf-step.is-hidden { opacity: 0; }
+[data-theme="dark"] .lesson-figure-svg .lf-fill-warn { fill: #fbbf24; }
+[data-theme="dark"] .lesson-figure-svg .lf-stroke-warn { stroke: #fbbf24; }

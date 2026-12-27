@@ -1,6 +1,7 @@
 // Felles tegnehjelpere for TDT4160-figurer. Brukes av tdt4160Figures.tsx, tdt4160FiguresLogikk.tsx og tdt4160FiguresMinne.tsx.
 // Fargene er Algdat-rollene fra shared/farger, slik at figurene følger lys og mørk modus.
 import type { CSSProperties, ReactNode } from "react";
+import "../../../components/lesson/figureKit.css";
 
 import "../lectures/shared/farger";
 import type { Rolle } from "../lectures/shared/farger";
