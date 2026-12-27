@@ -135,19 +135,25 @@ poster som dagens navneservere.
 
    Sjekk også de andre postene i seksjon 1 og Resend-status.
 5. Deploy produksjon først når steg 1–4 er godkjent. Worker-domenet kan ikke legges på et hostname som har eksterne
-   DNS-poster. Cloudflare avviser deploy med feil om eksisterende A eller CNAME (feilkode 100117). Derfor må
-   apex-A-postene mot GitHub og `www`-CNAME slettes i Cloudflare-sonen først, og deploy skal kjøres rett etterpå.
-   Det er den eneste korte nedetiden i flyttingen. Slett først i den rekkefølgen:
-   - A `@` 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
-   - CNAME `www` → `juliewold.github.io`
+   DNS-poster. Cloudflare avviser da deploy med feilkode 100117. Wrangler 4.177.0 kan erstatte de eksisterende postene i
+   samme steg som domenet kobles til, slik at nedetiden blir sekunder:
+   - I en terminal (TTY) spør Wrangler før den erstatter postene for `teorem.no` og `www.teorem.no`. Svar ja bare når
+     steg 1–4 er godkjent.
+   - I GitHub Actions finnes ingen TTY. Da setter Wrangler `override_existing_dns_record` automatisk, uten bekreftelse.
+     Produksjonsflagget skal derfor ikke settes før dette er akseptert.
+   - Fallback hvis du vil ha full kontroll: slett først A-postene `185.199.108.153`, `185.199.109.153`,
+     `185.199.110.153`, `185.199.111.153` og CNAME `www` → `juliewold.github.io` i Cloudflare-sonen, og deploy rett etterpå.
+     Nedetiden blir da litt lengre.
 
-   Deploy deretter:
+   Kilde for oppførselen: `publishCustomDomains` i Wrangler 4.177.0 (`wrangler-dist/cli.js`). Den er lest i koden, men
+   ikke testet ende-til-ende mot sonen. Første gangen skjer i produksjonsdeployen.
+
+   Deploy:
 
    ```bash
    npx --yes wrangler@4.177.0 deploy --config wrangler.jsonc --env production
    ```
 
-   Eller la GitHub-workflowen gjøre det når variabelen er satt. Workflowen må ikke kjøres før stegene over er gjort.
 6. Kjør testene i seksjon 5 før du gjør noe annet.
 
 ### Fase 5: stabilisering og avvikling
