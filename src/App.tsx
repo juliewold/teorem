@@ -65,6 +65,11 @@ import { AdminNotesPage } from "./pages/admin/AdminNotesPage/AdminNotesPage";
 import { AdminFlashcardsPage } from "./pages/admin/AdminFlashcardsPage/AdminFlashcardsPage";
 import { AdminVideosPage } from "./pages/admin/AdminVideosPage/AdminVideosPage";
 import { AdminSubjectStructurePage } from "./pages/admin/AdminSubjectStructurePage/AdminSubjectStructurePage";
+import { CoursesPage } from "./pages/courses/CoursesPage";
+import { CoursePage } from "./pages/courses/CoursePage";
+import { LessonPage } from "./pages/courses/LessonPage";
+import { PurchasesPage } from "./pages/courses/PurchasesPage";
+import { AdminCoursesPage } from "./pages/courses/AdminCoursesPage";
 import { AdminExamsPage } from "./pages/admin/AdminExamsPage/AdminExamsPage";
 import { AdminStudyPlansPage } from "./pages/admin/AdminStudyPlansPage/AdminStudyPlansPage";
 import { FolderPage } from "./pages/notes/FolderPage/FolderPage";
@@ -141,6 +146,11 @@ function App() {
         </Route>
         <Route path="/admin/fag/:subjectId" element={<AdminRoute><AdminSubjectFeaturesPage /></AdminRoute>} />
         <Route path="/admin/fag" element={<AdminRoute><AdminSubjectsPage /></AdminRoute>} />
+        <Route path="/admin/kurs" element={<AdminRoute><AdminCoursesPage /></AdminRoute>} />
+        <Route path="/kurs" element={<CoursesPage />} />
+        <Route path="/kurs/:courseId" element={<CoursePage />} />
+        <Route path="/kurs/:courseId/leksjon/:lessonId" element={<ProtectedRoute skipSemesterSetup><LessonPage /></ProtectedRoute>} />
+        <Route path="/mine-kjop" element={<ProtectedRoute skipSemesterSetup><PurchasesPage /></ProtectedRoute>} />
         <Route
           path="/logg-inn"
           element={

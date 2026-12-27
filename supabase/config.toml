@@ -4,3 +4,9 @@ project_id = "studienotater"
 # Authentication is verified against /auth/v1/user inside the handler. This also
 # supports publishable API keys and asymmetric Supabase signing keys.
 verify_jwt = false
+
+[functions.create-checkout-session]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false

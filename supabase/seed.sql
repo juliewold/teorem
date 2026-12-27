@@ -1,5 +1,5 @@
 -- Synthetic test data for a local, isolated database. Everything here is made up.
--- No real accounts, no course content and no real answer keys: every single-choice key is the first option.
+-- No real accounts, no real course content and no real answer keys: every single-choice key is the first option.
 -- The Supabase CLI runs this file after the migrations in a local database only.
 
 DO $$
@@ -29,3 +29,13 @@ SELECT card_id, '{"answer": "Syntetisk svar", "steps": ["Syntetisk steg"]}'::jso
 INSERT INTO public.exam_sets (ref, subject_id, title, duration_minutes) VALUES ('bank:2026-8', 'tdt4120', 'Syntetisk eksamenssett', 240);
 INSERT INTO public.exam_bank_set_cards (exam_ref, card_id, sort_order, label)
 SELECT 'bank:2026-8', 'e26a-' || n, n, 'Oppgave ' || n FROM generate_series(1, 20) AS n;
+
+-- Paid and free test courses. The text is made up and exists only in this local seed.
+INSERT INTO public.courses (id, title, description, price_ore, is_published, sort_order) VALUES
+  ('testkurs-betaling', 'Testkurs for betaling', 'Syntetisk kurs for å teste kjøp og tilgang.', 4900, true, 1),
+  ('testkurs-gratis', 'Testkurs gratis', 'Syntetisk gratiskurs for å teste tilgang for innloggede brukere.', 0, true, 2);
+
+INSERT INTO public.course_lessons (course_id, id, title, body, sort_order) VALUES
+  ('testkurs-betaling', 'leksjon-1', 'Leksjon 1: Syntetisk innhold', E'Dette er oppdiktet testtekst for leksjon 1.\n\nTeksten finnes bare i den lokale testdatabasen.', 1),
+  ('testkurs-betaling', 'leksjon-2', 'Leksjon 2: Mer syntetisk innhold', E'Dette er oppdiktet testtekst for leksjon 2.', 2),
+  ('testkurs-gratis', 'leksjon-1', 'Gratis leksjon', E'Oppdiktet tekst for en gratis testleksjon.', 1);
