@@ -36,12 +36,13 @@ public class Main {
       <LessonOutput output={"Ola Nordmann\ntrue"} />
 
       <h3>Følg programmet linje for linje</h3>
-      <LessonTable label="Hva variablene og listene peker til" columns={["Linje", "ola", "kurs", "gruppe", "Objektet"]} rows={[
-        ["Student ola = new Student(\"Ola\");", "S1", "", "", "S1: navn = Ola"],
-        ["kurs.add(ola);", "S1", "[S1]", "", "S1: navn = Ola"],
-        ["gruppe.add(ola);", "S1", "[S1]", "[S1]", "S1: navn = Ola"],
-        ["ola.navn = \"Ola Nordmann\";", "S1", "[S1]", "[S1]", "S1: navn = Ola Nordmann"],
+      <LessonTable label="Hva variablene og listene peker til (S1 er objektet)" columns={["Linje", "ola", "kurs", "gruppe"]} rows={[
+        ["new Student", "S1", "", ""],
+        ["kurs.add(ola)", "S1", "[S1]", ""],
+        ["gruppe.add(ola)", "S1", "[S1]", "[S1]"],
+        ["ola.navn = ...", "S1", "[S1]", "[S1]"],
       ]} />
+      <p>Linje 4 endrer navnet i S1. Siden kurs og gruppe peker til samme objekt, ser begge det nye navnet.</p>
       <FigurDeltObjekt />
 
       <Reminder>Endrer du et felt i et objekt, endres det i alle listene som holder objektet. Du trenger ikke å oppdatere listene.</Reminder>

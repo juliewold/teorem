@@ -31,7 +31,7 @@ export function TemaTryCatch() {
 
       <LessonSteps steps={[
         { title: "Første verdi: \"12\"", lines: [{ result: "\\text{sum} = 0 + 12 = 12", reason: "parseInt gir 12. Ingen feil, så catch-blokken hoppes over." }] },
-        { title: "Andre verdi: \"abc\"", lines: [{ result: "\\text{parseInt}(\\text{\"abc\"}) \\Rightarrow \\text{NumberFormatException}", reason: "Teksten kan ikke gjøres om til et tall. Linjen med sum hoppes over, og catch skriver ut meldingen." }] },
+        { title: "Andre verdi: \"abc\"", lines: [{ result: "\\text{\"abc\"} \\Rightarrow \\text{NumberFormatException}", reason: "Teksten kan ikke gjøres om til et tall. Linjen med sum hoppes over, og catch skriver ut meldingen." }] },
         { title: "Tredje verdi: \"7\"", lines: [{ result: "\\text{sum} = 12 + 7 = 19", reason: "Løkken fortsetter. Programmet stopper ikke." }], answer: "19" },
       ]} />
 

@@ -12,11 +12,11 @@ export function TemaArrayList() {
       <p>En <code>ArrayList</code> er Javas versjon av en Python-liste. Den ligger i <code>java.util</code>, så du må importere den. Typen i <code>&lt;&gt;</code> sier hva listen inneholder, for eksempel <code>String</code>.</p>
 
       <LessonTable label="Python-liste og Java-ArrayList" columns={["Python", "Java"]} rows={[
-        ["lst = []", "ArrayList<String> lst = new ArrayList<>();"],
-        ["lst.append(\"Ola\")", "lst.add(\"Ola\");"],
+        ["lst = []", "new ArrayList<>()"],
+        ["lst.append(x)", "lst.add(x)"],
         ["len(lst)", "lst.size()"],
         ["lst[0]", "lst.get(0)"],
-        ["for x in lst:", "for (String x : lst) { ... }"],
+        ["for x in lst:", "for (T x : lst)"],
       ]} />
 
       <LessonCode language="java" code={`import java.util.ArrayList;

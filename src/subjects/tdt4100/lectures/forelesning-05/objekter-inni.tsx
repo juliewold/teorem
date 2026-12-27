@@ -82,9 +82,9 @@ public class Main {
       <LessonOutput output={"Ola\ntrue"} />
 
       <LessonSteps steps={[
-        { title: "Ola og Kari blir partnere", lines: [{ result: "\\text{ola.partner} = \\text{kari} \\quad \\text{og} \\quad \\text{kari.partner} = \\text{ola}", reason: "giTil setter feltet på begge sider. Da peker hvert objekt tilbake til det andre." }] },
+        { title: "Ola og Kari blir partnere", lines: [{ result: "\\text{ola.partner} = \\text{kari}", reason: "giTil setter feltet på begge sider." }, { result: "\\text{kari.partner} = \\text{ola}", reason: "Da peker hvert objekt tilbake til det andre." }] },
         { title: "Kari sjekker partneren sin", lines: [{ result: "\\text{kari.partner.navn} = \\text{Ola}", reason: "Første punktum går til Kari, neste til Ola, og feltet navn hentes." }], answer: "Ola" },
-        { title: "Ola skiltes", lines: [{ result: "\\text{ola.partner} = \\text{null} \\quad \\text{og} \\quad \\text{kari.partner} = \\text{null}", reason: "skiltes nullstiller feltet på begge sider. Da er kari.partner null." }], answer: "true" },
+        { title: "Ola skiltes", lines: [{ result: "\\text{ola.partner} = \\text{null}", reason: "skiltes nullstiller feltet på begge sider." }, { result: "\\text{kari.partner} = \\text{null}", reason: "Da er kari.partner null, og sjekken gir true." }], answer: "true" },
       ]} />
 
       <CommonMistake>
