@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { SvarKontekstCtx, useSvarTilstand } from "./svar";
 
@@ -13,14 +13,45 @@ export function VanligFeil({ children }: { children: ReactNode }) {
   return <p className="itgk-merknad is-feil"><strong>Vanlig feil:</strong> {children}</p>;
 }
 
+/**
+ * Ramme rundt en tabell. Den rulles sidelengs når den er bredere enn feltet, og teksten om å rulle vises bare da.
+ * Høyre kant toner ut til man har kommet til slutten. Feltet kan rulles med tastaturet når det rulles.
+ */
+export function TabellRamme({ children, klasse = "itgk-tabell" }: { children: ReactNode; klasse?: string }) {
+  const felt = useRef<HTMLDivElement>(null);
+  const [rulles, setRulles] = useState(false);
+  const [slutt, setSlutt] = useState(true);
+  useEffect(() => {
+    const el = felt.current;
+    if (!el) return;
+    const sjekk = () => {
+      setRulles(el.scrollWidth > el.clientWidth + 1);
+      setSlutt(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
+    };
+    sjekk();
+    const observator = new ResizeObserver(sjekk);
+    observator.observe(el);
+    return () => observator.disconnect();
+  }, []);
+  return (
+    <>
+      <div ref={felt} className={`${klasse}${rulles ? " is-rulles" : ""}${slutt ? " is-slutt" : ""}`} tabIndex={rulles ? 0 : undefined}
+        onScroll={e => setSlutt(e.currentTarget.scrollLeft + e.currentTarget.clientWidth >= e.currentTarget.scrollWidth - 2)}>
+        {children}
+      </div>
+      {rulles && <p className="itgk-rull">Rull sidelengs for å se hele tabellen</p>}
+    </>
+  );
+}
+
 export function Tabell({ kolonner, rader }: { kolonner: ReactNode[]; rader: ReactNode[][] }) {
   return (
-    <div className="itgk-tabell">
+    <TabellRamme>
       <table>
         <thead><tr>{kolonner.map((k, i) => <th key={i} scope="col">{k}</th>)}</tr></thead>
         <tbody>{rader.map((rad, i) => <tr key={i}>{rad.map((celle, j) => <td key={j}>{celle}</td>)}</tr>)}</tbody>
       </table>
-    </div>
+    </TabellRamme>
   );
 }
 

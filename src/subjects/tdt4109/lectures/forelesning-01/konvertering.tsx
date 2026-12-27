@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { KodeMedUtskrift } from "../shared/kode";
-import { Husk, KunnskapsTag, Tabell, VanligFeil } from "../shared/innhold";
+import { Husk, KunnskapsTag, Tabell, VanligFeil, TabellRamme } from "../shared/innhold";
 import { Flervalg, Forutsi, Klassifisering } from "../shared/aktiv";
 import { Sporing } from "../shared/kodesporing";
 import { PythonFeil, regnUt } from "../shared/python";
@@ -29,7 +29,8 @@ const FUNKSJONER = ["int", "float", "str", "bool"];
 /** Hver kilde mot hver av de fire funksjonene. Cellene viser verdien og typen som kommer ut, eller feilen Python gir. */
 function Matrise() {
   return (
-    <div className="itgk-matrise-rom">
+    <>
+    <TabellRamme klasse="itgk-matrise-rom">
       <table className="itgk-matrise">
         <caption>Hva kommer ut av hver funksjon? Kilden står til venstre, og funksjonen står øverst.</caption>
         <thead>
@@ -54,8 +55,9 @@ function Matrise() {
           ))}
         </tbody>
       </table>
-      <p className="itgk-matrise-nokkel"><span className="is-gyldig">Gir en verdi</span> <span className="is-ugyldig">Gir feil</span></p>
-    </div>
+    </TabellRamme>
+    <p className="itgk-matrise-nokkel"><span className="is-gyldig">Gir en verdi</span> <span className="is-ugyldig">Gir feil</span></p>
+    </>
   );
 }
 

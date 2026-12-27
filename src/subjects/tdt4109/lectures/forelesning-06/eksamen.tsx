@@ -1,7 +1,7 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Kodesporing, Sporing } from "../shared/kodesporing";
+import { Kodesporing, SporingSvar } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER, TILFELDIG } from "./eksempler";
@@ -37,9 +37,9 @@ export function TemaEksamen() {
       <h3>Oppgave 4: Lister i funksjoner</h3>
       <Kode kode={PROGRAM.funksjon} />
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.funksjon} />
         <p><code>a.append(4)</code> endrer listen <code>x</code>. <code>b = b + [5]</code> lager en ny liste og flytter bare det lokale navnet, så <code>y</code> er urørt.</p>
         <p>Med <code>b += [5]</code> ville også <code>y</code> blitt <code>[2, 5]</code>.</p>
+        <SporingSvar kode={PROGRAM.funksjon} />
       </>}>
         <p>Hva skrives ut? Hva ville skjedd med <code>b += [5]</code>?</p>
       </ProvSelv>

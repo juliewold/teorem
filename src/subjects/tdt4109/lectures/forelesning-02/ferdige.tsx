@@ -1,7 +1,7 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, KunnskapsTag, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { Utregning } from "../shared/utregning";
 import { Kjede, Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
@@ -57,8 +57,8 @@ export function TemaFerdige() {
       <VanligFeil>Glemmer du parentesene, blir funksjonen ikke kalt. <code>print(len)</code> viser informasjon om selve funksjonen, ikke en lengde.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov5} />
         <p><code>math.sqrt</code> gir 10.0, som er float. <code>round</code> med ett argument gir int, så det vises som 10. <code>"a" * 8</code> har 8 tegn.</p>
+        <SporingSvar kode={PROGRAM.prov5} />
       </>}>
         <p>Hva skrives ut? Finn også typen til <code>c</code>.</p>
         <Kode kode={PROGRAM.prov5} />

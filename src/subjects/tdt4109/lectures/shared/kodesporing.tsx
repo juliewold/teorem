@@ -1,20 +1,37 @@
 import { useState, type ReactNode } from "react";
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Kode, KodeMedUtskrift, Utskrift } from "./kode";
-import { kjorProgram, repr, type MinneRad as Rad, type ProgramSteg, type Verdi } from "./python";
+import { kjorProgram, repr, type MinneRad as Rad, type ProgramSteg, type Steg, type Verdi } from "./python";
+import { TabellRamme } from "./innhold";
 import { MinneRad, VerdiTekst } from "./verdier";
 
 // Viser hva som skjer når et program kjører. `Sporing` er en ferdig figur som kan leses, og er standardvalget.
 // `Kodesporing` lar leseren gå linje for linje, og brukes bare når leseren skal kontrollere sitt eget svar.
 
-/** Utregningen på linjen, for eksempel «pris * antall → 50 * 3 → 150». Tom når linjen bare har ferdige verdier. */
-function regnet(steg: ProgramSteg): string {
+const tekstAv = (steg: Steg) => steg.bits.map(bit => bit.tekst).join("");
+
+/** Hvor mye av utregningen som vises: alt, uttrykket med verdiene satt inn og svaret, eller ingenting. */
+type Form = "full" | "kort" | "ingen";
+
+/**
+ * Utregningen på linjen, for eksempel «pris * antall → 50 * 3 → 150». Tom når linjen bare har ferdige verdier.
+ * `kort` viser bare uttrykket, uttrykket med verdiene satt inn, og svaret. `ingen` viser ikke utregningen i det hele.
+ */
+function regnet(steg: ProgramSteg, form: Form = "full"): string {
+  if (form === "ingen") return "";
   return steg.utregninger.filter(u => u.steg.length > 0)
-    .map(u => [...u.steg.map(s => s.bits.map(bit => bit.tekst).join("")), u.svar ? repr(u.svar) : ""].filter(Boolean).join(" → "))
+    .map(u => {
+      const [forste, andre] = u.steg;
+      const deler = form === "kort"
+        ? [tekstAv(forste), andre && forste.grunn.startsWith("Bytt ut navnene") ? tekstAv(andre) : ""]
+        : u.steg.map(tekstAv);
+      return [...deler, u.svar ? repr(u.svar) : ""].filter(Boolean).join(" → ");
+    })
     .join(", ");
 }
 
-function forklar(steg: ProgramSteg): ReactNode {
-  const regning = regnet(steg);
+function forklar(steg: ProgramSteg, form: Form = "full"): ReactNode {
+  const regning = regnet(steg, form);
   const utregning = regning && <><code>{regning}</code><br /></>;
   if (steg.feil) return <>{steg.feil.navn}: {steg.feil.forklaring}</>;
   switch (steg.slag) {
@@ -43,19 +60,26 @@ function MinneCelle({ rad }: { rad?: Rad }) {
   return <td className={rad?.endret ? "is-ny" : "is-uendret"}>{rad && <VerdiTekst verdi={rad.verdi} utenType />}</td>;
 }
 
+/** En sporing med flere steg enn dette får de viktigste stegene synlige, og hele tabellen bak en folding. */
+const LANG_SPORING = 12;
+
 /**
  * Koden med utskrift, og en sporingstabell under. Verdier som er nye på linjen, er uthevet.
  * Når programmet kaller egne funksjoner, viser tabellen hvor Python er, og bare variablene som finnes der.
+ * Lange sporinger (mer enn `LANG_SPORING` steg) vises som `SporingSvar`: de viktigste stegene først, og tabellen bak en folding.
  */
-export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: string[]; filer?: Record<string, string>; utenKode?: boolean }) {
+export function Sporing({ kode, svar, filer, utenKode, fullt }: { kode: string; svar?: string[]; filer?: Record<string, string>; utenKode?: boolean; fullt?: boolean }) {
   const { steg } = kjorProgram(kode, svar, filer);
+  if (!fullt && steg.length > LANG_SPORING) {
+    return <div className="itgk-sporing">{!utenKode && <KodeMedUtskrift kode={kode} svar={svar} filer={filer} />}<SporingSvar kode={kode} svar={svar} filer={filer} strengt /></div>;
+  }
   const navn = [...new Set(steg.flatMap(s => s.minne.map(rad => rad.navn)))];
   const kall = steg.some(s => s.ramme);
   return (
     <div className="itgk-sporing">
       <div className={utenKode ? "itgk-sporing-rad" : "itgk-sporing-rad har-kode"}>
       {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} filer={filer} />}
-      <div className="itgk-tabell">
+      <TabellRamme>
         <table>
           <thead><tr>
             <th scope="col">Linje</th>{kall && <th scope="col">Hvor</th>}<th scope="col">Hva som skjer</th>
@@ -65,8 +89,8 @@ export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: 
             {steg.map((s, i) => (
               <tr key={i} className={s.ramme ? "is-inni" : undefined}>
                 <td>{s.linje}</td>
-                {kall && <td>{s.ramme ? <code>{s.ramme}</code> : "hoved\u00ADprogram"}</td>}
-                <td>{forklar(s)}</td>
+                {kall && <td className="itgk-hvor">{s.ramme ? <code>{s.ramme}</code> : "hoved\u00ADprogram"}</td>}
+                <td>{forklar(s, "kort")}</td>
                 {kall
                   ? <td>{s.minne.map(rad => <span key={rad.navn} className="itgk-variabel"><code>{rad.navn} = {repr(rad.verdi)}</code></span>)}</td>
                   : navn.map(n => <MinneCelle key={n} rad={s.minne.find(r => r.navn === n)} />)}
@@ -74,8 +98,30 @@ export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: 
             ))}
           </tbody>
         </table>
+      </TabellRamme>
       </div>
-      </div>
+    </div>
+  );
+}
+
+/**
+ * De viktigste stegene først, og hele sporingen bak «Vis sporing linje for linje». Brukes til svar på «Prøv selv»
+ * og til lange sporinger. Koden vises ikke her: den står over, i oppgaven eller i `Sporing`.
+ */
+export function SporingSvar({ kode, svar, filer, strengt }: { kode: string; svar?: string[]; filer?: Record<string, string>; strengt?: boolean }) {
+  const { steg } = kjorProgram(kode, svar, filer);
+  // I lange sporinger er nesten alle steg en endring, så bare utskrift, kall, retur og feil vises.
+  const viktige = strengt
+    ? steg.filter(s => s.feil || s.slag === "print" || s.slag === "retur" || s.slag === "kall")
+    : steg.filter(s => s.feil || s.slag !== "uttrykk" || s.minne.some(rad => rad.endret));
+  return (
+    <div className="itgk-sporing-svar">
+      <ol className="itgk-hovedsteg">
+        {viktige.map((s, i) => <li key={i}><span className="itgk-hovedsteg-linje">Linje {s.linje}</span><span>{forklar(s, "ingen")}</span></li>)}
+      </ol>
+      <LectureFold title="Vis sporing linje for linje">
+        <Sporing kode={kode} svar={svar} filer={filer} utenKode fullt />
+      </LectureFold>
     </div>
   );
 }

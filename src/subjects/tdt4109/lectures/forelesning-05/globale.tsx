@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 
 // Tema 5.2: lese og endre variabler utenfor funksjonen.
@@ -40,8 +40,8 @@ export function TemaGlobale() {
       <VanligFeil>Det er lett å glemme å ta imot svaret. Skriver du bare <code>med_bonus(poeng)</code>, regnes 15 ut og kastes. <code>poeng</code> er fortsatt 10.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov2} />
         <p>Kallet <code>f(b)</code> sender inn 2. Funksjonen endrer bare sin egen <code>a</code> og <code>b</code>.</p>
+        <SporingSvar kode={PROGRAM.prov2} />
       </>}>
         <p>Hvilke tre tall skrives ut?</p>
         <Kode kode={PROGRAM.prov2} />

@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 
 // Tema 5.1: hvilke variabler som finnes hvor.
@@ -31,8 +31,8 @@ export function TemaLokale() {
       <VanligFeil>Det er lett å blande sammen variabler med samme navn. Skriv navnet på funksjonen foran i sporingen din, for eksempel «f: a = 5» og «hoved: a = 1».</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov1} />
         <p>Kallet er <code>f(b, a)</code>, altså <code>f(4, 1)</code>. Inne i funksjonen er derfor <code>a</code> lik 4 og <code>b</code> lik 1. Det er plassen i parentesen som bestemmer, ikke navnet.</p>
+        <SporingSvar kode={PROGRAM.prov1} />
       </>}>
         <p>Hva skrives ut? Pass på rekkefølgen i kallet.</p>
         <Kode kode={PROGRAM.prov1} />

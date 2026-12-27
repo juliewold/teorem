@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { Deler } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
 
@@ -52,8 +52,8 @@ export function TemaEgne() {
       <VanligFeil>Skriv ikke <code>input()</code> inne i funksjonen for å få tak i en parameter. Verdien kommer allerede fra kallet, og funksjonen bruker navnet til parameteren.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov6} />
         <p>I det første kallet er <code>radius</code> 2. I det andre er den 10, fordi argumentene har byttet plass.</p>
+        <SporingSvar kode={PROGRAM.prov6} />
       </>}>
         <p>Hva skrives ut? Skriv opp verdien til hver parameter for begge kallene.</p>
         <Kode kode={PROGRAM.prov6} />

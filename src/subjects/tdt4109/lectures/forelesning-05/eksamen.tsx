@@ -1,7 +1,7 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Kodesporing, Sporing } from "../shared/kodesporing";
+import { Kodesporing, SporingSvar } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 import { SNITT_OG_DYRE_TIMER } from "./oppgaver";
 
@@ -14,8 +14,8 @@ export function TemaEksamen() {
       <h3>Oppgave 1: Hvilke verdier har variablene?</h3>
       <Kode kode={PROGRAM.omfang} />
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.omfang} />
         <p>Kallet er <code>f(y)</code>, så funksjonen får 4. Den lokale <code>y</code> blir 8, men den globale er fortsatt 4.</p>
+        <SporingSvar kode={PROGRAM.omfang} />
       </>}>
         <p>Hva skrives ut?</p>
       </ProvSelv>

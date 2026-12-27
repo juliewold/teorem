@@ -96,7 +96,8 @@ behovene med innstillinger, ikke med egne tabeller for hvert fag.
 
 ### Utseende
 
-- Tynne linjer mellom radene og god luft. Ingen ytre ramme, loddrette linjer eller fylt overskriftsrad.
+- Tynne linjer mellom radene og god luft. Tabellen har en tynn ramme med avrundede hjørner, og overskriftsraden har en svak bakgrunn. Ingen loddrette linjer.
+- Det godkjente utseendet er gjeldende. Oppdatert 27. desember 2026 etter gjennomgang av tabellene i ITGK (PR #459).
 - Overskriftene er korte og står i dempet skrift.
 - Tabellen er ikke bredere enn innholdet trenger. Med sju eller flere kolonner er det mindre luft mellom kolonnene.
 - Første kolonne er halvfet bare når den navngir raden, som «Dijkstra» eller «AND».
@@ -108,7 +109,7 @@ behovene med innstillinger, ikke med egne tabeller for hvert fag.
 |---|---|---|
 | Sammenligning | Algoritmer og kjøretid | Første kolonne navngir raden |
 | Oppslag | Symboler og betydning | To eller tre kolonner |
-| Steg for steg | Sporing av kode | Radene leses i rekkefølge, og aktiv rad kan markeres |
+| Steg for steg | Sporing av kode | Radene leses i rekkefølge. Lange sporinger, med mer enn 12 steg, viser de viktigste stegene først, og hele tabellen bak «Vis sporing linje for linje» |
 | Verdier | Sannhetstabell, sidetabell | Korte tall i mange kolonner |
 
 ### Når tabellen er for bred

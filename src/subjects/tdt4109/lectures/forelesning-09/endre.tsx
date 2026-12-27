@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { Navnefigur } from "../shared/samlinger";
 import { PROGRAM } from "./eksempler";
 
@@ -44,7 +44,7 @@ export function TemaEndre() {
       <VanligFeil><code>d.append(…)</code> og <code>d.add(…)</code> finnes ikke for ordbøker.</VanligFeil>
       <Husk><code>d[nøkkel] = verdi</code> virker alltid. <code>d[nøkkel]</code> på høyre side krever at nøkkelen finnes.</Husk>
 
-      <ProvSelv svar={<Sporing kode={PROGRAM.prov2} />}>
+      <ProvSelv svar={<SporingSvar kode={PROGRAM.prov2} />}>
         <p>Skriv opp ordboken etter hver linje. Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov2} />
       </ProvSelv>

@@ -1,5 +1,6 @@
 import { kjorProgram, repr, type ProgramSteg, type Verdi } from "./python";
 import { VerdiTekst } from "./verdier";
+import { TabellRamme } from "./innhold";
 
 // Figurer for funksjoner som kaller hverandre eller seg selv. Kallene og svarene leses fra kjøringen av programmet.
 
@@ -29,7 +30,7 @@ export function Rekursjon({ kode }: { kode: string }) {
   const rader: Kall[] = [];
   for (let k: Kall | undefined = kallene(kode)[0]; k; k = k.barn[0]) rader.push(k);
   return (
-    <div className="itgk-tabell itgk-rekursjon">
+    <TabellRamme klasse="itgk-tabell itgk-rekursjon">
       <table>
         <thead><tr><th scope="col">Kall <span aria-hidden="true">↓</span></th><th scope="col">Venter på</th><th scope="col">Regner så ut</th><th scope="col">Svar <span aria-hidden="true">↑</span></th></tr></thead>
         <tbody>
@@ -47,7 +48,7 @@ export function Rekursjon({ kode }: { kode: string }) {
           })}
         </tbody>
       </table>
-    </div>
+    </TabellRamme>
   );
 }
 

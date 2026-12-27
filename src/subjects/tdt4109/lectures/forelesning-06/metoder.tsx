@@ -1,7 +1,7 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { SporingSvar } from "../shared/kodesporing";
 import { Metoder } from "../shared/samlinger";
 import { METODER, PROGRAM } from "./eksempler";
 import { SORTER_KOPI } from "./oppgaver";
@@ -47,8 +47,8 @@ export function TemaMetoder() {
       <VanligFeil>Er du ikke sikker på om verdien finnes, må du sjekke først: <code>if 4 in tall:</code>. Det gjelder både <code>remove</code> og <code>index</code>.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov3} />
         <p>På linje 4 fjerner <code>x.pop(0)</code> tallet 4 før <code>x.index(1)</code> regnes ut. Da er listen <code>[7, 1, 1]</code>, og den første eneren står på plass 1. Summen blir 4 + 1.</p>
+        <SporingSvar kode={PROGRAM.prov3} />
       </>}>
         <p>Hva skrives ut? Skriv opp listen etter hvert kall, også midt på linjen.</p>
         <Kode kode={PROGRAM.prov3} />

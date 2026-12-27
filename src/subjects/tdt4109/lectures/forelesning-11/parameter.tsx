@@ -24,7 +24,7 @@ export function TemaParameter() {
       <KodeMedUtskrift kode={PROGRAM.kallerForst} />
       <p><code>dobbel(3)</code> regnes ut før kallet, og er 6. Da er <code>f</code> tallet 6, og <code>f(x)</code> prøver å kalle et tall. Meldingen «object is not callable» betyr nettopp det: Du satte parenteser bak noe som ikke er en funksjon.</p>
       <Tabell
-        kolonner={["Kallet", "f blir", ""]}
+        kolonner={["Kallet", "f blir", "Resultat"]}
         rader={[[<code>to_ganger(dobbel, 3)</code>, "funksjonen", "riktig"], [<code>to_ganger(dobbel(3), 3)</code>, "tallet 6", "TypeError"]]}
       />
       <VanligFeil>Å skrive navnet på en bestemt funksjon inne i <code>alle</code>, for eksempel <code>rabatt(v)</code>. Da virker den bare for rabatt. Bruk parameteren.</VanligFeil>

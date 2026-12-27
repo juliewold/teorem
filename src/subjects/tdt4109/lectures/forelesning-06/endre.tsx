@@ -1,7 +1,7 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
 import { KVADRATER } from "./oppgaver";
@@ -30,8 +30,8 @@ export function TemaEndre() {
       <VanligFeil><code>append</code> kalles med parenteser på selve listen: <code>kvadrater.append(9)</code>. Skriver du <code>kvadrater = kvadrater.append(9)</code>, mister du listen. Neste tema forklarer hvorfor.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov2} />
         <p>På linje 4 er lengden 3 når <code>len(a)</code> regnes ut. Først etterpå blir listen ett element lengre.</p>
+        <SporingSvar kode={PROGRAM.prov2} />
       </>}>
         <p>Hvordan ser listen ut til slutt? Skriv den opp etter hver linje.</p>
         <Kode kode={PROGRAM.prov2} />

@@ -1,7 +1,7 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { SporingSvar } from "../shared/kodesporing";
 import { Utregning } from "../shared/utregning";
 import { Tallinje } from "../shared/valg";
 import { Svar } from "../shared/verdier";
@@ -76,8 +76,8 @@ export function TemaLogikk() {
       <VanligFeil>Bruker du verdien før sjekken, som <code>pris * 2</code>, får du en feil når den er <code>None</code>. Sjekken må stå først.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov4} />
         <p><code>not</code> går først. På linje 3 blir <code>not a</code> usann, og <code>b</code> er usann, så <code>c</code> er <code>False</code>. Til slutt er <code>d</code> sann, så parentesen er sann, og <code>not</code> snur den.</p>
+        <SporingSvar kode={PROGRAM.prov4} />
       </>}>
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov4} />

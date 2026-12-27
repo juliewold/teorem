@@ -1,7 +1,6 @@
-import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { SporingSvar } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 
 // Mutering og tilordning side om side. Samme kall, to ulike resultater. Hvert eksempel viser hele programmet og utskriften.
@@ -84,9 +83,7 @@ export function TemaArgumenter() {
 
       <ProvSelv svar={<>
         <p>Svaret er <code>[0, 9] [2] [0, 9]</code>. Linje 2 legger 9 bakerst i listen <code>a</code>. Linje 3 og 4 endrer den samme listen, så <code>a</code> blir <code>[0, 9]</code>. <code>b</code> er ikke rørt, og <code>c</code> er samme liste som <code>a</code>.</p>
-        <LectureFold title="Se sporingen linje for linje">
-          <Sporing kode={PROGRAM.prov7} />
-        </LectureFold>
+        <SporingSvar kode={PROGRAM.prov7} />
       </>}>
         <p>Hvilke tre lister skrives ut?</p>
         <Kode kode={PROGRAM.prov7} />

@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode } from "../shared/kode";
-import { Kodesporing, Sporing } from "../shared/kodesporing";
+import { Kodesporing, SporingSvar } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
@@ -79,7 +79,7 @@ else:
             ["4", <code>"kveld"</code>, "Det eneste som er igjen"],
           ]}
         />
-        <Sporing kode={PROGRAM.dagdel} />
+        <SporingSvar kode={PROGRAM.dagdel} />
       </>}>
         <p>Hva skal stå på de fire plassene?</p>
       </ProvSelv>

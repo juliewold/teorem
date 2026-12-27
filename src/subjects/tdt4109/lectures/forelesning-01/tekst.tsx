@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { KodeMedUtskrift } from "../shared/kode";
-import { Husk, Tabell, VanligFeil } from "../shared/innhold";
+import { Husk, Tabell, VanligFeil, TabellRamme } from "../shared/innhold";
 import { Flervalg, Klassifisering } from "../shared/aktiv";
 import { regnUt, PythonFeil } from "../shared/python";
 import { EgetUttrykk, Utregning } from "../shared/utregning";
@@ -31,7 +31,8 @@ const PAR: { tittel: string; uttrykk: (op: string) => string }[] = [
 /** Hver operator mot fem typepar. Hver celle er regnet ut av tolken, og er gyldig eller gir feil. */
 function Matrise() {
   return (
-    <div className="itgk-matrise-rom">
+    <>
+    <TabellRamme klasse="itgk-matrise-rom">
       <table className="itgk-matrise">
         <caption>Hva skjer med hver operator for ulike typer? Eksemplene bruker tallene 4 og 5.</caption>
         <thead>
@@ -56,8 +57,9 @@ function Matrise() {
           ))}
         </tbody>
       </table>
-      <p className="itgk-matrise-nokkel"><span className="is-gyldig">Gyldig</span> <span className="is-ugyldig">Ugyldig, gir feil</span></p>
-    </div>
+    </TabellRamme>
+    <p className="itgk-matrise-nokkel"><span className="is-gyldig">Gyldig</span> <span className="is-ugyldig">Ugyldig, gir feil</span></p>
+    </>
   );
 }
 
@@ -68,7 +70,7 @@ export function TemaTekst() {
       <p>Samme tegn kan gjøre ulike ting. Python ser på typene på begge sider av operatoren før den bestemmer seg. Hvis operatoren ikke finnes for de typene, stopper programmet med en feil.</p>
 
       <h3>Pluss skjøter tekst</h3>
-      <Tabell kolonner={["Uttrykk", "Svar", ""]} rader={[rad("4 + 5", "To tall legges sammen"), rad("\"4\" + \"5\"", "To tekster skjøtes")]} />
+      <Tabell kolonner={["Uttrykk", "Svar", "Hva skjer"]} rader={[rad("4 + 5", "To tall legges sammen"), rad("\"4\" + \"5\"", "To tekster skjøtes")]} />
       <p>Pluss legger ikke til mellomrom. Vil du ha det, må det stå i en av tekstene. <code>"sol" + "skinn"</code> gir <Svar uttrykk={'"sol" + "skinn"'} />, og <code>"god " + "jul"</code> gir <Svar uttrykk={'"god " + "jul"'} />.</p>
 
       <h3>Gange gjentar tekst</h3>

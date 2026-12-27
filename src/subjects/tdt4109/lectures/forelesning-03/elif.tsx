@@ -1,7 +1,7 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { SporingSvar } from "../shared/kodesporing";
 import { Betingelser } from "../shared/valg";
 import { PROGRAM, VEIER } from "./eksempler";
 import { KARAKTER } from "./oppgaver";
@@ -46,8 +46,8 @@ export function TemaElif() {
       <VanligFeil>Når du skriver <code>else</code>, må du være sikker på at <i>alt</i> som er igjen, hører hjemme der. −50 m/s gir også «Vindstille» i programmet øverst.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov3} />
         <p>Den første kjeden setter <code>x</code> til 5 og hopper over <code>elif</code>, selv om 5 er større enn 3. Linje 6 er en ny <code>if</code>. Den sjekkes uansett, og <code>x</code> blir 10.</p>
+        <SporingSvar kode={PROGRAM.prov3} />
       </>}>
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov3} />

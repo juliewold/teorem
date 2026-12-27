@@ -1,7 +1,7 @@
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Kalltre } from "../shared/kall";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 
 // Tema 2.8: hvilken linje som kjøres når, og hvilke variabler som finnes hvor.
@@ -34,8 +34,8 @@ export function TemaKallrekkefolge() {
       <VanligFeil>Når du følger kode for hånd, er det fristende å starte på linje 1 i funksjonen. Start i hovedprogrammet, og gå inn i en funksjon først når den blir kalt.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov8} />
         <p>Den lokale <code>b</code> blir 6, og funksjonen returnerer 12. I hovedprogrammet er <code>b</code> fortsatt 5, så <code>c</code> blir 17.</p>
+        <SporingSvar kode={PROGRAM.prov8} />
       </>}>
         <p>Hva skrives ut? Lag en rad for hver linje som kjøres, og noter hvor Python er.</p>
         <Kode kode={PROGRAM.prov8} />
