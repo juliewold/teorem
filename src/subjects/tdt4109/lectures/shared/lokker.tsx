@@ -1,3 +1,4 @@
+import { TabellRamme } from "./innhold";
 import { KodeMedUtskrift } from "./kode";
 import { INN, kjorProgram, repr, UT, type ProgramSteg, type Verdi } from "./python";
 import { VerdiTekst } from "./verdier";
@@ -48,7 +49,7 @@ export function Runder({ kode, svar, filer, linje, variabler, utenKode, utskrift
   return (
     <div className="itgk-sporing">
       {!utenKode && <KodeMedUtskrift kode={kode} svar={svar} filer={filer} />}
-      <div className="itgk-tabell">
+      <TabellRamme>
         <table>
           <thead><tr>
             <th scope="col">Runde</th>{erWhile && <th scope="col">Betingelsen</th>}
@@ -67,7 +68,7 @@ export function Runder({ kode, svar, filer, linje, variabler, utenKode, utskrift
             {erWhile && slutt && <tr><td>slutt</td><td>{sjekk(slutt)}</td>{celler(slutt, runder[runder.length - 1]?.slutt)}{utskrift && <td />}</tr>}
           </tbody>
         </table>
-      </div>
+      </TabellRamme>
     </div>
   );
 }

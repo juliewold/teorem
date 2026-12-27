@@ -109,6 +109,8 @@
 .fl-root .itgk-tabell tbody tr:last-child :is(th,td) { border-bottom: 0; }
 .fl-root .itgk-tabell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fl-root .itgk-rull { margin: -12px 0 18px; color: var(--muted); font-size: 0.85rem; }
+/* Høyre kant toner ut når tabellen rulles, til man er kommet til slutten. */
+.fl-root .is-rulles:not(.is-slutt) { -webkit-mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent); mask-image: linear-gradient(to right, black calc(100% - 2.5rem), transparent); }
 .fl-root .itgk-tabell th { color: var(--muted); font-size: 0.85rem; font-weight: var(--weight-semibold); }
 .fl-root .itgk-tabell td > code { white-space: nowrap; }
 /* Riktig og galt har symbol i tillegg til farge, så fargen ikke står alene. */
@@ -594,6 +596,7 @@
 .fl-root .itgk-matrise-nokkel span { padding: 2px 8px; border-radius: 6px; }
 .fl-root .itgk-matrise-nokkel .is-gyldig { background: var(--app-success-surface); color: var(--app-success-text); }
 .fl-root .itgk-matrise-nokkel .is-ugyldig { background: var(--app-danger-surface); color: var(--app-danger-text); }
+@media (max-width: 600px) { .fl-root .itgk-matrise { min-width: 0; } .fl-root .itgk-matrise :is(th, td) { padding: 6px 5px; } .fl-root .itgk-matrise :is(code, .itgk-verdi) { white-space: normal; } .fl-root .itgk-matrise .itgk-verdi small { display: block; } }
 
 /* Kompakt sammenligning av mutering og tilordning: to korte kodeeksempler med en statisk minneillustrasjon ved siden av. */
 .fl-root .itgk-sammenligning { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; margin: 16px 0 20px; }

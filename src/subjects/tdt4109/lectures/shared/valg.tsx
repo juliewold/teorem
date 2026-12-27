@@ -1,6 +1,7 @@
 import { Kode, Utskrift } from "./kode";
 import { erSann, kjorProgram, minneFra, regnUt, repr, type Verdi } from "./python";
 import { FeilTekst, VerdiTekst } from "./verdier";
+import { TabellRamme } from "./innhold";
 
 // Figurer for betingelser: hvilken vei koden tar, hvilke verdier som gjør en betingelse sann, og hvor tegnene i en tekst står.
 // Alt regnes ut av tolken.
@@ -51,7 +52,7 @@ export function Betingelser({ kode, starter }: { kode: string; starter: readonly
   const forste = starter[0].split("\n").length + 1;
   const kolonner = kode.split("\n").map((l, i) => ({ nr: i + forste, tekst: /^\s*(?:if|elif) (.*):/.exec(l)?.[1] })).filter(l => l.tekst);
   return (
-    <div className="itgk-tabell">
+    <TabellRamme>
       <table>
         <thead><tr><th scope="col">Start</th>{kolonner.map(k => <th key={k.nr} scope="col"><code>{k.tekst}</code></th>)}<th scope="col">Utskrift</th></tr></thead>
         <tbody>
@@ -70,7 +71,7 @@ export function Betingelser({ kode, starter }: { kode: string; starter: readonly
           })}
         </tbody>
       </table>
-    </div>
+    </TabellRamme>
   );
 }
 
@@ -81,7 +82,7 @@ export function Testtabell({ kode, tester, filer }: { kode: string; filer?: Reco
     return feil ?? steg[steg.length - 1].svar as Verdi;
   });
   return (
-    <div className="itgk-tabell">
+    <TabellRamme>
       <table>
         <thead><tr><th scope="col">Kall</th><th scope="col">Skal gi</th><th scope="col">Gir</th><th scope="col">Riktig?</th></tr></thead>
         <tbody>
@@ -100,7 +101,7 @@ export function Testtabell({ kode, tester, filer }: { kode: string; filer?: Reco
           })}
         </tbody>
       </table>
-    </div>
+    </TabellRamme>
   );
 }
 

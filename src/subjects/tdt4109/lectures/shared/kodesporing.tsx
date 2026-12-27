@@ -60,12 +60,19 @@ function MinneCelle({ rad }: { rad?: Rad }) {
   return <td className={rad?.endret ? "is-ny" : "is-uendret"}>{rad && <VerdiTekst verdi={rad.verdi} utenType />}</td>;
 }
 
+/** En sporing med flere steg enn dette får de viktigste stegene synlige, og hele tabellen bak en folding. */
+const LANG_SPORING = 12;
+
 /**
  * Koden med utskrift, og en sporingstabell under. Verdier som er nye på linjen, er uthevet.
  * Når programmet kaller egne funksjoner, viser tabellen hvor Python er, og bare variablene som finnes der.
+ * Lange sporinger (mer enn `LANG_SPORING` steg) vises som `SporingSvar`: de viktigste stegene først, og tabellen bak en folding.
  */
-export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: string[]; filer?: Record<string, string>; utenKode?: boolean }) {
+export function Sporing({ kode, svar, filer, utenKode, fullt }: { kode: string; svar?: string[]; filer?: Record<string, string>; utenKode?: boolean; fullt?: boolean }) {
   const { steg } = kjorProgram(kode, svar, filer);
+  if (!fullt && steg.length > LANG_SPORING) {
+    return <div className="itgk-sporing">{!utenKode && <KodeMedUtskrift kode={kode} svar={svar} filer={filer} />}<SporingSvar kode={kode} svar={svar} filer={filer} strengt /></div>;
+  }
   const navn = [...new Set(steg.flatMap(s => s.minne.map(rad => rad.navn)))];
   const kall = steg.some(s => s.ramme);
   return (
@@ -98,19 +105,22 @@ export function Sporing({ kode, svar, filer, utenKode }: { kode: string; svar?: 
 }
 
 /**
- * Svaret på en «Prøv selv»-oppgave. De viktigste stegene står først, og hele sporingen ligger bak «Vis sporing linje for linje».
- * Koden står over, i oppgaven, så den vises ikke her på nytt.
+ * De viktigste stegene først, og hele sporingen bak «Vis sporing linje for linje». Brukes til svar på «Prøv selv»
+ * og til lange sporinger. Koden vises ikke her: den står over, i oppgaven eller i `Sporing`.
  */
-export function SporingSvar({ kode, svar, filer }: { kode: string; svar?: string[]; filer?: Record<string, string> }) {
+export function SporingSvar({ kode, svar, filer, strengt }: { kode: string; svar?: string[]; filer?: Record<string, string>; strengt?: boolean }) {
   const { steg } = kjorProgram(kode, svar, filer);
-  const viktige = steg.filter(s => s.feil || s.slag !== "uttrykk" || s.minne.some(rad => rad.endret));
+  // I lange sporinger er nesten alle steg en endring, så bare utskrift, kall, retur og feil vises.
+  const viktige = strengt
+    ? steg.filter(s => s.feil || s.slag === "print" || s.slag === "retur" || s.slag === "kall")
+    : steg.filter(s => s.feil || s.slag !== "uttrykk" || s.minne.some(rad => rad.endret));
   return (
     <div className="itgk-sporing-svar">
       <ol className="itgk-hovedsteg">
         {viktige.map((s, i) => <li key={i}><span className="itgk-hovedsteg-linje">Linje {s.linje}</span><span>{forklar(s, "ingen")}</span></li>)}
       </ol>
       <LectureFold title="Vis sporing linje for linje">
-        <Sporing kode={kode} svar={svar} filer={filer} utenKode />
+        <Sporing kode={kode} svar={svar} filer={filer} utenKode fullt />
       </LectureFold>
     </div>
   );

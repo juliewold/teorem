@@ -15,15 +15,19 @@ export function VanligFeil({ children }: { children: ReactNode }) {
 
 /**
  * Ramme rundt en tabell. Den rulles sidelengs når den er bredere enn feltet, og teksten om å rulle vises bare da.
- * Feltet kan rulles med tastaturet når det rulles.
+ * Høyre kant toner ut til man har kommet til slutten. Feltet kan rulles med tastaturet når det rulles.
  */
-export function TabellRamme({ children }: { children: ReactNode }) {
+export function TabellRamme({ children, klasse = "itgk-tabell" }: { children: ReactNode; klasse?: string }) {
   const felt = useRef<HTMLDivElement>(null);
   const [rulles, setRulles] = useState(false);
+  const [slutt, setSlutt] = useState(true);
   useEffect(() => {
     const el = felt.current;
     if (!el) return;
-    const sjekk = () => setRulles(el.scrollWidth > el.clientWidth + 1);
+    const sjekk = () => {
+      setRulles(el.scrollWidth > el.clientWidth + 1);
+      setSlutt(el.scrollLeft + el.clientWidth >= el.scrollWidth - 2);
+    };
     sjekk();
     const observator = new ResizeObserver(sjekk);
     observator.observe(el);
@@ -31,7 +35,10 @@ export function TabellRamme({ children }: { children: ReactNode }) {
   }, []);
   return (
     <>
-      <div ref={felt} className="itgk-tabell" tabIndex={rulles ? 0 : undefined}>{children}</div>
+      <div ref={felt} className={`${klasse}${rulles ? " is-rulles" : ""}${slutt ? " is-slutt" : ""}`} tabIndex={rulles ? 0 : undefined}
+        onScroll={e => setSlutt(e.currentTarget.scrollLeft + e.currentTarget.clientWidth >= e.currentTarget.scrollWidth - 2)}>
+        {children}
+      </div>
       {rulles && <p className="itgk-rull">Rull sidelengs for å se hele tabellen</p>}
     </>
   );

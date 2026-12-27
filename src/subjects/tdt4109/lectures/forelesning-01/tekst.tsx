@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { KodeMedUtskrift } from "../shared/kode";
-import { Husk, Tabell, VanligFeil } from "../shared/innhold";
+import { Husk, Tabell, VanligFeil, TabellRamme } from "../shared/innhold";
 import { Flervalg, Klassifisering } from "../shared/aktiv";
 import { regnUt, PythonFeil } from "../shared/python";
 import { EgetUttrykk, Utregning } from "../shared/utregning";
@@ -31,7 +31,8 @@ const PAR: { tittel: string; uttrykk: (op: string) => string }[] = [
 /** Hver operator mot fem typepar. Hver celle er regnet ut av tolken, og er gyldig eller gir feil. */
 function Matrise() {
   return (
-    <div className="itgk-matrise-rom">
+    <>
+    <TabellRamme klasse="itgk-matrise-rom">
       <table className="itgk-matrise">
         <caption>Hva skjer med hver operator for ulike typer? Eksemplene bruker tallene 4 og 5.</caption>
         <thead>
@@ -56,8 +57,9 @@ function Matrise() {
           ))}
         </tbody>
       </table>
-      <p className="itgk-matrise-nokkel"><span className="is-gyldig">Gyldig</span> <span className="is-ugyldig">Ugyldig, gir feil</span></p>
-    </div>
+    </TabellRamme>
+    <p className="itgk-matrise-nokkel"><span className="is-gyldig">Gyldig</span> <span className="is-ugyldig">Ugyldig, gir feil</span></p>
+    </>
   );
 }
 

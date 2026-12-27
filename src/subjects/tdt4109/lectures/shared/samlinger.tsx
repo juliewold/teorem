@@ -1,5 +1,6 @@
 import { minneFra, kjorProgram, objektnummer, regnUt, repr, type Verdi } from "./python";
 import { Svar, VerdiTekst } from "./verdier";
+import { TabellRamme } from "./innhold";
 
 // Figurer for lister, tupler og tekst: plassene, hva et utdrag tar med, hva en metode gjør, og hvilke navn som deler en liste.
 // Alt regnes ut av tolken.
@@ -53,7 +54,7 @@ export function Utdrag({ navn, uttrykk, utdrag }: { navn: string; uttrykk: strin
 /** Hva hvert kall gjør med listen, og hva kallet selv gir. Alle radene starter med den samme listen. */
 export function Metoder({ navn, start, kall }: { navn: string; start: string; kall: readonly (readonly [kall: string, forklaring: string])[] }) {
   return (
-    <div className="itgk-tabell">
+    <TabellRamme>
       <table>
         <thead><tr><th scope="col">Kall</th><th scope="col"><code>{navn}</code> etterpå</th><th scope="col">Kallet gir</th><th scope="col">Hva det gjør</th></tr></thead>
         <tbody>
@@ -72,7 +73,7 @@ export function Metoder({ navn, start, kall }: { navn: string; start: string; ka
           })}
         </tbody>
       </table>
-    </div>
+    </TabellRamme>
   );
 }
 
