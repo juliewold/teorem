@@ -89,13 +89,9 @@ test("the registry lists every course that has a subject module, and the lecture
   assert.deepEqual(configured, withLectures);
 });
 
-// Courses whose module is included only with a build flag (see src/subjects/modules.ts). They are left out of the registry
-// in production builds, so their folder is not expected there.
-const FLAG_GATED_COURSES = new Set(["tdt4100"]);
-
 test("a course has lectureModule in its configuration exactly when it has a src/subjects/<id>/lectures folder", () => {
   const folders = readdirSync(join(root, "src/subjects"))
-    .filter((name) => existsSync(join(root, "src/subjects", name, "lectures")) && !FLAG_GATED_COURSES.has(name))
+    .filter((name) => existsSync(join(root, "src/subjects", name, "lectures")))
     .sort();
   const configured = Object.keys(subjectModules)
     .filter((id) => subjectConfig(id).lectureModule === true)
