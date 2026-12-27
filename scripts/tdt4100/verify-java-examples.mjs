@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+// Kvalitetssikring av Java-eksemplene i TDT4100-forelesningene.
+// Henter hver LessonCode-blokk med language="java" fra forelesningsfilene, kompilerer og kjører den,
+// og sammenligner utskriften med LessonOutput som står rett etter blokken.
+// Feileksempler som står i tekst, ikke i kodeblokker, sjekkes i ERROR_CASES.
+// Krever javac og java på PATH (Java 17 eller nyere). Kjøres fra rot: node scripts/tdt4100/verify-java-examples.mjs
+// Avslutter med feilkode hvis et eksempel med forventet utskrift feiler.
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+import { join, relative, resolve } from "node:path";
+import { tmpdir } from "node:os";
+
+const ROOT = resolve(import.meta.dirname, "../..");
+const LECTURES = join(ROOT, "src/subjects/tdt4100/lectures");
+
+function tsxFiles(dir) {
+  return readdirSync(dir).flatMap(name => {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) return tsxFiles(path);
+    return name.endsWith(".tsx") ? [path] : [];
+  });
+}
+
+// Each code block with the output written directly after it (if any).
+function extractBlocks(source) {
+  const blocks = [];
+  const re = /<LessonCode\s+language="java"\s+code=\{`([\s\S]*?)`\}\s*\/>/g;
+  let m;
+  while ((m = re.exec(source))) {
+    // Utskriften hører til blokken hvis den kommer før neste kodeblokk.
+    const after = source.slice(m.index + m[0].length);
+    const next = after.search(/<LessonCode|<\/>|<h3>/);
+    const window = next === -1 ? after : after.slice(0, next);
+    const out = /<LessonOutput\s+output=\{("(?:[^"\\]|\\.)*")\}/.exec(window);
+    blocks.push({ code: m[1], expected: out ? JSON.parse(out[1]) : null });
+  }
+  return blocks;
+}
+
+// Wrap a snippet into a compilable class unless it already declares one.
+function toProgram(code) {
+  const cls = /public class (\w+)/.exec(code);
+  if (cls) return { name: cls[1], src: code };
+  return { name: "Main", src: `public class Main {\n  public static void main(String[] args) {\n${code}\n  }\n}\n` };
+}
+
+function run(name, src, workRoot) {
+  const dir = mkdtempSync(join(workRoot, "ex-"));
+  writeFileSync(join(dir, `${name}.java`), src);
+  const c = spawnSync("javac", [`${name}.java`], { cwd: dir, encoding: "utf8" });
+  if (c.status !== 0) return { ok: false, error: (c.stderr || c.stdout).split("\n").find(l => /error:/.test(l)) ?? "javac feilet" };
+  const r = spawnSync("java", ["-cp", dir, name], { encoding: "utf8", timeout: 10000 });
+  return { ok: r.status === 0, output: r.stdout.replace(/\n$/, ""), error: r.stderr.trim() };
+}
+
+// Feileksempler fra teksten i forelesningen. Forventet: javac feiler og meldingen inneholder teksten.
+const ERROR_CASES = [
+  { label: "filnavn ulik klassenavn", name: "hallo", src: "public class Hello {\n  public static void main(String[] args) {}\n}\n", contains: "should be declared in a file named Hello.java" },
+  { label: "semikolon mangler", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    int x = 5\n  }\n}\n", contains: "';' expected" },
+  { label: "x uten deklarasjon", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    x = 5;\n  }\n}\n", contains: "cannot find symbol" },
+  { label: "tekst uten anførselstegn", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    String kurs = TDT4100;\n  }\n}\n", contains: "cannot find symbol" },
+  { label: "desimal i int", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    int x = 5.5;\n  }\n}\n", contains: "possible lossy conversion from double to int" },
+  { label: "final endres", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    final int MAKS = 10;\n    MAKS = 11;\n  }\n}\n", contains: "cannot assign a value to final variable MAKS" },
+];
+
+const work = mkdtempSync(join(tmpdir(), "tdt4100-java-"));
+let failures = 0;
+let checked = 0;
+let expectedErrors = 0;
+
+for (const file of tsxFiles(LECTURES).sort()) {
+  const rel = relative(ROOT, file);
+  extractBlocks(readFileSync(file, "utf8")).forEach((block, i) => {
+    const prog = toProgram(block.code);
+    const res = run(prog.name, prog.src, work);
+    const label = `${rel} blokk ${i + 1}`;
+    if (block.expected === null) {
+      // Blokker uten utskrift er enten bare eksempler eller bevisste feil. Vi rapporterer dem, men feiler ikke.
+      // Vises slik at utskriften kan sammenlignes med løsningen i teksten.
+      console.log(`${res.ok ? "KJØRER " : "FEIL    "} ${label} (ingen forventet utskrift)${res.ok ? `: ${JSON.stringify(res.output)}` : `: ${res.error}`}`);
+      if (!res.ok) expectedErrors++;
+      return;
+    }
+    checked++;
+    if (!res.ok) {
+      failures++;
+      console.log(`FEILER   ${label}: ${res.error || res.output}`);
+    } else if (res.output !== block.expected) {
+      failures++;
+      console.log(`UTSKRIFT ${label}: forventet ${JSON.stringify(block.expected)}, fikk ${JSON.stringify(res.output)}`);
+    } else {
+      console.log(`OK       ${label}: ${JSON.stringify(res.output)}`);
+    }
+  });
+}
+
+for (const c of ERROR_CASES) {
+  const dir = mkdtempSync(join(work, "err-"));
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, `${c.name}.java`), c.src);
+  const r = spawnSync("javac", [`${c.name}.java`], { cwd: dir, encoding: "utf8" });
+  const msg = `${r.stderr}${r.stdout}`;
+  if (r.status !== 0 && msg.includes(c.contains)) {
+    console.log(`FEILMELDING OK  ${c.label}`);
+  } else {
+    failures++;
+    console.log(`FEILMELDING ${c.label}: forventet "${c.contains}", fikk ${r.status === 0 ? "ingen feil" : msg.split("\n")[0]}`);
+  }
+}
+
+console.log(`\n${checked} eksempler med forventet utskrift, ${failures} feil. ${expectedErrors} blokker uten forventet utskrift feiler (bevisste feil eller eksempler).`);
+process.exit(failures > 0 ? 1 : 0);

@@ -1,3 +1,4 @@
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
@@ -43,6 +44,18 @@ String kurs = "TDT4100";`} />
         <p>Å skrive <code>int x = 5.5;</code> gir kompileringsfeil, fordi <code>5.5</code> er et desimaltall og ikke får plass i en <code>int</code>.</p>
         <p>Å glemme anførselstegn rundt tekst: <code>String kurs = TDT4100;</code> finner ikke variabelen <code>TDT4100</code>. Riktig er <code>"TDT4100"</code>.</p>
       </CommonMistake>
+
+      <h3>Prøv selv</h3>
+      <p><b>1.</b> Hvilken type passer best: <code>int</code>, <code>double</code>, <code>boolean</code> eller <code>String</code>?</p>
+      <ul>
+        <li>Antall studenter på et kull</li>
+        <li>Gjennomsnittlig karakter, for eksempel 4.3</li>
+        <li>Om kurset er bestått</li>
+        <li>Navnet ditt</li>
+      </ul>
+      <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
+        <p>Antall er <code>int</code>. Gjennomsnitt med desimaler er <code>double</code>. Bestått er <code>boolean</code>. Navn er <code>String</code>.</p>
+      </LectureFold>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 import { LessonOutput } from "../../../../components/lesson/LessonOutput/LessonOutput";
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
@@ -25,6 +26,16 @@ System.out.println(b);`} />
         ]}
       />
       <LessonOutput output={"9\n6"} />
+
+      <h3>Prøv selv</h3>
+      <p><b>1.</b> Følg koden linje for linje. Hva skrives ut?</p>
+      <LessonCode language="java" code={`int x = 1;
+x = x + 4;
+x = x * 2;
+System.out.println(x);`} />
+      <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
+        <p>Det skrives ut <b>10</b>. Etter linje 1 er <code>x</code> 1. Etter linje 2 er <code>x</code> 5. Etter linje 3 er <code>x</code> 10.</p>
+      </LectureFold>
     </>
   );
 }

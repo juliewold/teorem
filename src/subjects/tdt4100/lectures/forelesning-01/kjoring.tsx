@@ -1,3 +1,4 @@
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 import { LessonOutput } from "../../../../components/lesson/LessonOutput/LessonOutput";
@@ -40,6 +41,18 @@ if (x > 3)
         <p>Å glemme semikolon: <code>int x = 5</code> gir feilen <i>';' expected</i>.</p>
         <p>Å tro at innrykk styrer hvilke linjer som hører til <code>if</code>, slik det gjør i Python.</p>
       </CommonMistake>
+
+      <h3>Prøv selv</h3>
+      <p><b>1.</b> Klassen heter <code>Hello</code>, men filen heter <code>program.java</code>. Hva skjer når du kjører <code>javac program.java</code>?</p>
+      <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
+        <p>Det blir en kompileringsfeil: <i>class Hello is public, should be declared in a file named Hello.java</i>. Filen må hete <code>Hello.java</code>.</p>
+      </LectureFold>
+
+      <p><b>2.</b> Hva skrives ut?</p>
+      <LessonCode language="java" code={`System.out.println("Ja" + "va");`} />
+      <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
+        <p>Det skrives ut <b>Java</b>. <code>+</code> setter sammen to tekster til én tekst. Tekstene står i anførselstegn, så de skrives ut uten å bli regnet ut.</p>
+      </LectureFold>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { CommonMistake } from "../../../../components/lesson/LessonNote/LessonNote";
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 import { LessonOutput } from "../../../../components/lesson/LessonOutput/LessonOutput";
@@ -43,6 +44,14 @@ System.out.println(riktig);`} />
         <p>Å tro at <code>7 / 2</code> gir 3,5 fordi det ser slik ut i matematikk. I Java er det heltallsdivisjon. Skriv <code>7.0 / 2</code> hvis du vil ha desimaltall.</p>
         <p>Å lese <code>1 + 2 + "3"</code> som <code>"123"</code>. Uttrykket regnes fra venstre: <code>1 + 2</code> blir 3, og <code>3 + "3"</code> blir <code>"33"</code>.</p>
       </CommonMistake>
+
+      <h3>Prøv selv</h3>
+      <p><b>1.</b> Hva skrives ut?</p>
+      <LessonCode language="java" code={`System.out.println(9 % 4);
+System.out.println(9 / 4.0);`} />
+      <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
+        <p>Det skrives ut <b>1</b> og <b>2.25</b>. <code>%</code> gir resten etter divisjon: 9 = 2 · 4 + 1. Når ett av tallene er <code>4.0</code>, blir divisjonen et desimaltall.</p>
+      </LectureFold>
     </>
   );
 }
