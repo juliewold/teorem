@@ -57,7 +57,13 @@ export function TemaVariabler() {
       <p>Tegnet <code>=</code> kalles <b>tilordning</b>. Det er en ordre, ikke en påstand om at to ting er like. Navnet må stå til venstre, så <code>20 = alder</code> gir syntaksfeil.</p>
 
       <h3>Høyre side regnes ut først</h3>
-      <p>Tabellen under koden viser hva Python husker etter hver linje. Verdien som er ny, er uthevet.</p>
+      <p>Når du skal følge et program for hånd, lager du en sporingstabell. Den har én kolonne for hver variabel, og én rad for hver linje:</p>
+      <ol>
+        <li>Lag en kolonne for hver variabel som dukker opp.</li>
+        <li>Gå linje for linje. På hver linje regner du ut høyre side med verdiene fra raden over.</li>
+        <li>Skriv den nye verdien i kolonnen for variabelen som fikk verdien. De andre kolonnene er uendret.</li>
+      </ol>
+      <p>Tabellen under viser det samme som Python husker. Verdien som er ny, er uthevet.</p>
       <Sporing kode={PROGRAM.areal} />
       <p>Se på linje 3. Python henter verdiene til <code>bredde</code> og <code>hoyde</code>, ganger dem og får 12. Først da får <code>areal</code> en verdi.</p>
 
@@ -115,7 +121,7 @@ export function TemaVariabler() {
         ]}
       />
       <LectureFold title="Flere variabler på én linje" tag="Grunnforståelse" ownTag>
-        <p><code>a, b = 1, 2</code> gir <code>a</code> verdien 1 og <code>b</code> verdien 2. Hele høyre side regnes ut først, så <code>a, b = b, a</code> bytter verdiene uten en ekstra variabel. <code>a = b = 0</code> gir begge verdien 0.</p>
+        <p><code>a, b = 1, 2</code> gir <code>a</code> verdien 1 og <code>b</code> verdien 2. Hele høyre side regnes ut først, så <code>a, b = b, a</code> bytter verdiene uten en ekstra variabel. <code>a = b = 0</code> gir begge verdien 0. Tupler, som er en slik samling av verdier, forklares i forelesning 6.</p>
       </LectureFold>
       <LectureFold title="Objekter og minneadresser" tag="Grunnforståelse" ownTag>
         <p>Etter <code>y = x</code> viser begge navnene til samme objekt i minnet. For tall og tekst merker du det ikke, fordi slike objekter aldri endres. For lister betyr det mye, og det kommer i forelesning 6. <code>id()</code> viser minneadressen til et objekt. I pensum brukes den til å sjekke om to navn viser til samme objekt.</p>

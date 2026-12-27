@@ -9,14 +9,7 @@ import { EKSAMEN, PROGRAM } from "./eksempler";
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Når du skal finne svaret uten å kjøre koden, gjør du jobben til Python selv. En <b>sporingstabell</b> husker verdiene for deg.</p>
-
-      <h3>Slik lager du tabellen</h3>
-      <ol>
-        <li>Lag én kolonne for hver variabel.</li>
-        <li>Gå gjennom koden linje for linje, og lag én rad for hver.</li>
-        <li>Regn ut høyre side med verdiene fra raden over. Skriv inn den nye verdien.</li>
-      </ol>
+      <p>Når du skal finne svaret uten å kjøre koden, gjør du jobben til Python selv. Metoden fra tema 1.5 er den samme, bare med lengre programmer. Her er et eksempel:</p>
       <Sporing kode={PROGRAM.sporing1} />
       <p>Linje 2 gir <code>y</code> verdien 1, fordi <code>6 // 4</code> er 1. På linje 3 bruker <code>x</code> verdien 6 fra raden over, og får 7. Utskriften viser verdien til hver variabel etter siste linje.</p>
 

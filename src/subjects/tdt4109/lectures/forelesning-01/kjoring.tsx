@@ -1,6 +1,6 @@
-import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { KodeMedUtskrift } from "../shared/kode";
 import { Husk } from "../shared/innhold";
-import { Flervalg, Forutsi } from "../shared/aktiv";
+import { Forutsi } from "../shared/aktiv";
 import { Feilgraf, Funksjonskall, Kjorflyt, Par } from "../shared/figurer";
 import { endretLinjer } from "../shared/python";
 import { Stegvis } from "../shared/kodesporing";
@@ -31,15 +31,12 @@ export function TemaKjoring() {
       ]} />
 
       <h3>Å regne ut er ikke å vise</h3>
-      <p>Python regner ut <code>3 + 4</code> på linje 1, men svaret vises ikke. I Jupyter vises verdien av den siste linjen i en celle også uten <code>print</code>. I et vanlig program må du bruke <code>print</code>.</p>
+      <p>Python regner ut <code>3 + 4</code> på linje 1, men svaret vises ikke. Bare <code>print</code> viser noe i et vanlig program.</p>
       <KodeMedUtskrift kode={PROGRAM.utenPrint} side />
 
-      <h3>Flere verdier og kommentarer</h3>
-      <Par deler={[
-        { tittel: "Komma skiller verdiene", innhold: <KodeMedUtskrift kode={PROGRAM.komma} side /> },
-        { tittel: "# starter en kommentar", innhold: <KodeMedUtskrift kode={PROGRAM.kommentar} side /> },
-      ]} />
-      <p><code>print</code> setter ett mellomrom mellom verdiene. Python hopper over alt fra <code>#</code> og ut linjen.</p>
+      <h3>Kommentarer</h3>
+      <p><code>#</code> starter en kommentar. Python hopper over alt fra <code>#</code> og ut linjen. Kommentarer er til deg, ikke til Python:</p>
+      <KodeMedUtskrift kode={PROGRAM.kommentar} side />
 
       <h3>Tre typer feil</h3>
       <p>Syntaksfeil oppdages før programmet starter. Kjørefeil oppdages når linjen kjøres. Logiske feil oppdager Python ikke: programmet kjører, men gjør ikke det du ville.</p>
@@ -62,14 +59,14 @@ export function TemaKjoring() {
         { tittel: "Med feil", innhold: <KodeMedUtskrift kode={PROGRAM.feilKjore} endret={endretLinjer(PROGRAM.feilKjore, PROGRAM.rettKjore)} /> },
         { tittel: "Rettet", innhold: <KodeMedUtskrift kode={PROGRAM.rettKjore} endret={endretLinjer(PROGRAM.feilKjore, PROGRAM.rettKjore)} /> },
       ]} kompakt />
-      <p><code>Hei</code> uten anførselstegn er et navn, og Python finner ikke noe som heter sånn. Teksten må stå i anførselstegn. Linje 1 kjørte, og programmet stoppet på linje 2.</p>
+      <p><code>Hei</code> uten anførselstegn leser Python som et navn, og det finnes ikke noe navn som heter sånn. Teksten må stå i anførselstegn. Navn forklares i tema 1.5. Linje 1 kjørte, og programmet stoppet på linje 2.</p>
 
       <h4>Logisk feil</h4>
       <Par deler={[
         { tittel: "Med feil", innhold: <KodeMedUtskrift kode={PROGRAM.feilLogisk} endret={endretLinjer(PROGRAM.feilLogisk, PROGRAM.rettLogisk)} /> },
         { tittel: "Rettet", innhold: <KodeMedUtskrift kode={PROGRAM.rettLogisk} endret={endretLinjer(PROGRAM.feilLogisk, PROGRAM.rettLogisk)} /> },
       ]} kompakt />
-      <p>Programmet er gyldig, så Python kjører alt. Svaret er bare galt, fordi <code>*</code> er gangetegn og ikke pluss. Det finnes ingen feilmelding, så du må sjekke svaret selv.</p>
+      <p>Programmet er gyldig, så Python kjører alt. Svaret er bare galt, fordi <code>-</code> er minus, og det skulle vært pluss. Det finnes ingen feilmelding, så du må sjekke svaret selv.</p>
       <Husk>Ved syntaksfeil kjører ingenting. Ved kjørefeil kjører linjene frem til feilen. Ved logisk feil kjører alt, men svaret er galt.</Husk>
 
       <h3>Prøv selv</h3>
@@ -81,16 +78,6 @@ export function TemaKjoring() {
           { linjer: ["Start", "4"], forklaring: <>Linje 2 er tekst i anførselstegn, så den skrives ut som den står: <code>2 + 2</code>. Den blir ikke regnet ut til 4.</> },
           { linjer: ["Start", "2 + 2", "4", "Slutt"], forklaring: <>Linje 4 starter med <code>#</code>, så den er en kommentar. Den skrives ikke ut.</> },
           { linjer: ["Start", "2 + 2", "2 + 2"], forklaring: <>Linje 3 har ingen anførselstegn, så den regnes ut. Svaret er 4.</> },
-        ]}
-      />
-      <Flervalg
-        sporsmal="2. Hva skjer når programmet kjøres?"
-        kode={<Kode kode={PROGRAM.stopp} feilLinje={2} />}
-        valg={[
-          { tekst: "Syntaksfeil på linje 2", riktig: false, forklaring: <>Linje 2 er gyldig Python. Python kan lese den, og det er først når linjen kjøres at det går galt.</> },
-          { tekst: "Kjørefeil på linje 2, og «Slutt» skrives ikke ut", riktig: true, forklaring: <>Python kan lese linjen, men <code>8 / 0</code> kan ikke regnes ut. Programmet stopper på linje 2 med <code>ZeroDivisionError</code>, og linje 3 kjøres aldri.</> },
-          { tekst: "Logisk feil, og programmet skriver ut «Slutt»", riktig: false, forklaring: <>Det kommer en feilmelding, så det er ikke en logisk feil. Programmet stopper før linje 3.</> },
-          { tekst: "Ingen feil. Programmet skriver ut «Slutt»", riktig: false, forklaring: <>Det finnes en feilmelding, så programmet stopper. Linje 3 kjøres ikke.</> },
         ]}
       />
 

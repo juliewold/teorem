@@ -15,7 +15,7 @@ export function OppsummeringF3() {
         <li>Rekkefølgen er regning, sammenligning, <code>not</code>, <code>and</code>, <code>or</code>.</li>
         <li>Python stopper så snart svaret er klart. Høyre side av <code>and</code> og <code>or</code> blir ikke alltid regnet ut.</li>
         <li>Indeksene i en tekst går fra 0 til <code>len(tekst) - 1</code>. Negative tall teller bakfra.</li>
-        <li>Tekst sammenlignes tegn for tegn, og store bokstaver kommer før små.</li>
+        <li>Tekst sammenlignes tegn for tegn, etter tegnets Unicode-nummer. Store bokstaver kommer før små, og æ, ø og å kommer etter z, ikke i norsk alfabetrekkefølge.</li>
         <li>En funksjon trenger en <code>return</code> for alle tilfeller. Ellers gir den noen ganger <code>None</code>.</li>
       </ul>
 

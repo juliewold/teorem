@@ -14,7 +14,7 @@ export const LAERINGSMAL_F1: Laeringsmal[] = [
   { kode: "1.4", tekst: "Oversette et matematisk uttrykk til Python med riktige parenteser.", temaer: [4], kilder: ["I-4", "Øving 1"], kunnskap: "maa" },
   { kode: "1.5", tekst: "Forklare hva tilordning gjør, og følge hvordan variabler endrer verdi.", temaer: [5], kilder: ["I-6 og I-7", "I-8", "I-8b"], kunnskap: "maa" },
   { kode: "1.5", tekst: "Lage gyldige og beskrivende variabelnavn.", temaer: [5], kilder: ["I-6 og I-7"], kunnskap: "maa" },
-  { kode: "1.6", tekst: "Forutsi hva operatorene gjør med tekst, tall og sannhetsverdier, og når de gir feil.", temaer: [6], kilder: ["H-1 og H-2", "ØF1"], kunnskap: "maa" },
+  { kode: "1.6", tekst: "Forutsi hva operatorene gjør med tekst og tall, og når de gir feil.", temaer: [6], kilder: ["H-1 og H-2", "ØF1"], kunnskap: "maa" },
   { kode: "1.7", tekst: "Gjøre om mellom typene med int, float, str og bool, også nøstet.", temaer: [7], kilder: ["H-1 og H-2", "ØF1", "Øving 1"], kunnskap: "maa" },
   { kode: "1.7", tekst: "Skille mellom int, som kutter, og round, som avrunder.", temaer: [7], kilder: ["Øving 1", "ØF1"], kunnskap: "slaa", merknad: "Reglene for round står i Python-dokumentasjonen." },
   { kode: "1.7", tekst: "Vite hva avrundingsfeil, overflyt og underflyt er.", temaer: [7], kilder: ["E-1 og E-2"], kunnskap: "grunn", merknad: "Pensum, men ikke eksamen." },

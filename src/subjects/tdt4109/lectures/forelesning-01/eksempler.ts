@@ -21,7 +21,7 @@ print("Slutt")`,
 print(Hei)
 print("Ferdig")`,
   feilLogisk: `print("Starter")
-print("Sum:", 4 * 6)
+print("Sum:", 4 - 6)
 print("Ferdig")`,
   rettSyntaks: `print("Starter")
 print("Ferdig")
@@ -36,10 +36,6 @@ print("Ferdig")`,
 print("2 + 2")
 print(2 + 2)
 # print("Slutt")`,
-  feilValg: `print("Sum:", 4 * 6)`,
-  stopp: `print("Start")
-print(8 / 0)
-print("Slutt")`,
   // 1.2
   tall: `print(42)
 print(42.0)`,
@@ -56,10 +52,6 @@ print(type("42"))
 print(type(True))`,
   anforsel: `print("Det er 'nesten' sant")
 print('Hun sa "hei"')`,
-  flerlinjet: `tekst = """Hei,
-du er her."""
-print(tekst)
-print('''Han sa "hei", og hun sa 'hei' tilbake.''')`,
   tegnGjentatt: `print("4" * 2)`,
   // 1.3
   film: `print(200 // 60)

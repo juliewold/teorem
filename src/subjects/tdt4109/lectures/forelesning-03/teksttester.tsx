@@ -24,7 +24,7 @@ export function TemaTeksttester() {
       <p>Tegnene må stå etter hverandre. Det motsatte skrives <code>not in</code>.</p>
 
       <h3>Hvilken tekst kommer først?</h3>
-      <p>Med <code>&lt;</code> og <code>&gt;</code> spør du om alfabetisk rekkefølge. «Mindre» betyr «kommer før»:</p>
+      <p>Med <code>&lt;</code> og <code>&gt;</code> spør du hvilken tekst som kommer først. «Mindre» betyr «kommer før». For vanlige bokstaver er det alfabetisk, men med store bokstaver først:</p>
       <Tabell
         kolonner={["Uttrykk", "Svar", "Hvorfor"]}
         rader={[
@@ -37,10 +37,13 @@ export function TemaTeksttester() {
       />
       <p>Python sammenligner det første tegnet i hver tekst. Er de like, går den til det neste. Den første forskjellen avgjør.</p>
 
-      <h3>Hvorfor kommer Z før a?</h3>
-      <p>Alle tegn har et fast nummer i en liste som heter Unicode. Det er numrene som sammenlignes. <code>ord</code> gir nummeret til et tegn, og <code>chr</code> gir tegnet til et nummer:</p>
+      <h3>Hvorfor kommer store bokstaver før små?</h3>
+      <p>Python sammenligner tekst tegn for tegn, og hvert tegn har et nummer i Unicode. Det er numrene som sammenlignes. <code>ord</code> gir nummeret til et tegn, og <code>chr</code> gir tegnet til et nummer:</p>
       <KodeMedUtskrift kode={PROGRAM.unicode} />
-      <p>Alle de store bokstavene fra A til Z har lavere numre enn de små. Tegnene æ, ø og å kommer etter begge gruppene. Du trenger ikke å huske numrene, bare rekkefølgen: sifre, store bokstaver, små bokstaver, og så de norske bokstavene. Innbyrdes står ikke æ, ø og å i alfabetisk rekkefølge i Unicode.</p>
+      <p>Alle store bokstaver har lavere nummer enn alle små. Derfor kommer <code>Z</code> før <code>a</code>. For vanlige bokstaver gir dette alfabetisk rekkefølge, bare med store før små.</p>
+      <p>Æ, ø og å ligger etter z, men i en annen rekkefølge enn i norsk alfabet. I norsk kommer ø før å, men Python sier at å er mindre:</p>
+      <KodeMedUtskrift kode={PROGRAM.norske} />
+      <p>Du trenger ikke å kunne numrene. Men du må vite at Python bruker tegnenes nummer, og ikke alltid det alfabetet du lærte på skolen.</p>
       <Husk>Tekst sammenlignes tegn for tegn. Bruk <code>.lower()</code> på begge sider når store og små bokstaver skal regnes som like.</Husk>
 
       <h3>Tall som tekst</h3>
@@ -52,7 +55,7 @@ export function TemaTeksttester() {
           rad("int('10') < int('9')", "Nå er det tall igjen"),
         ]}
       />
-      <VanligFeil>Leser du inn to tall med <code>input()</code> og sammenligner dem uten <code>int()</code>, får du ingen feilmelding. Du får bare feil svar noen ganger.</VanligFeil>
+      <VanligFeil>Leser du inn to tall med <code>input()</code> og sammenligner dem uten <code>int()</code>, får du ingen feilmelding. Python sammenligner da tekst tegn for tegn, så <code>"10" &lt; "9"</code> blir True, selv om 10 er størst.</VanligFeil>
 
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.prov7} />
