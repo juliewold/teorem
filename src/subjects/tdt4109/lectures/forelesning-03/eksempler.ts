@@ -265,6 +265,8 @@ if "@" in epost:
   unicode: `print(ord("A"), ord("Z"))
 print(ord("a"), ord("z"))
 print(chr(65))`,
+  norske: `print("å" < "ø")
+print("ø" < "å")`,
   prov7: `print("Bodø" < "bodø")
 print("fjell" < "fjord")
 print("hav" < "havn")

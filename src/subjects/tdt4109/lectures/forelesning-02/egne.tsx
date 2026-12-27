@@ -13,6 +13,7 @@ export function TemaEgne() {
       <p>Formelen står tre ganger. Er den feil, må den rettes tre steder, og koden sier ikke hva den regner ut. En egen funksjon løser begge problemene:</p>
       <KodeMedUtskrift kode={PROGRAM.tilFahrenheit} />
       <p>Formelen står ett sted og har fått et navn. Nå kan <code>til_fahrenheit</code> brukes på samme måte som <code>round</code> og <code>len</code>.</p>
+      <p>Linjen med <code>return</code> er svaret funksjonen gir tilbake. Kallet blir byttet ut med svaret, akkurat som for <code>round</code>. Du kan lagre svaret eller regne videre med det. Forskjellen mellom <code>return</code> og <code>print</code> tar vi i tema 2.7.</p>
 
       <h3>Slik er den bygget opp</h3>
       <Kode kode={PROGRAM.bareDef} />

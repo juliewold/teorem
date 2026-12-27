@@ -19,22 +19,21 @@ function gyldig(uttrykk: string): boolean {
   }
 }
 
-const OPERATORER = ["+", "-", "*", "/", "//", "%", "**"];
+const OPERATORER = ["+", "-", "*"];
 const PAR: { tittel: string; uttrykk: (op: string) => string }[] = [
   { tittel: "int og int", uttrykk: op => `4 ${op} 5` },
-  { tittel: "int og float", uttrykk: op => `4 ${op} 5.0` },
   { tittel: "str og str", uttrykk: op => `"4" ${op} "5"` },
   { tittel: "str og int", uttrykk: op => `"4" ${op} 5` },
-  { tittel: "bool og int", uttrykk: op => `True ${op} 5` },
+  { tittel: "int og str", uttrykk: op => `4 ${op} "5"` },
 ];
 
-/** Hver operator mot fem typepar. Hver celle er regnet ut av tolken, og er gyldig eller gir feil. */
+/** Hver operator mot fire typepar. Hver celle er regnet ut av tolken, og er gyldig eller gir feil. */
 function Matrise() {
   return (
     <>
     <TabellRamme klasse="itgk-matrise-rom">
       <table className="itgk-matrise">
-        <caption>Hva skjer med hver operator for ulike typer? Eksemplene bruker tallene 4 og 5.</caption>
+        <caption>Hva skjer med hver operator for ulike typer? Eksemplene bruker tallet 4 og 5, og teksten "4" og "5".</caption>
         <thead>
           <tr>
             <th scope="col">Operator</th>
@@ -63,7 +62,7 @@ function Matrise() {
   );
 }
 
-// Tema 1.6: operatorer på tekst, blandede typer og sannhetsverdier.
+// Tema 1.6: operatorer på tekst og blandede typer, og likhet.
 export function TemaTekst() {
   return (
     <div className="itgk-tema">
@@ -79,9 +78,9 @@ export function TemaTekst() {
       <h3>Matrisen: gyldig eller ugyldig</h3>
       <p>Les matrisen rad for rad. Operatoren avgjør hva som er lov, og typene avgjør hva svaret blir.</p>
       <Matrise />
-      <p>Legg merke til tre ting. Tekst kan bare skjøtes med tekst og ganges med et heltall. Tall og tekst kan ikke blandes med de fleste operatorene. Når en operator er gyldig for tall, gir det en verdi med en type. Typen kan endres selv om verdiene er like.</p>
+      <p>Tekst kan bare skjøtes med tekst. Den kan ganges med et heltall, enten tallet står først eller etter. Tall og tekst kan ikke legges sammen eller trekkes fra hverandre. Hvis du vil regne med et tall som står som tekst, må du gjøre det om først, og det lærer du i tema 1.7.</p>
 
-      <h3>Resten gir TypeError</h3>
+      <h3>Feil typer gir TypeError</h3>
       <p>Når operatoren ikke er laget for typene, stopper programmet med kjørefeilen <code>TypeError</code>. Feilmeldingen sier hvilke typer som ikke passer sammen:</p>
       <KodeMedUtskrift kode={PROGRAM.rom} />
       <p>Løsningen er å gjøre den ene verdien om til den andre typen. Det viser vi i tema 1.7.</p>
@@ -100,14 +99,11 @@ export function TemaTekst() {
       <p>To likhetstegn, <code>==</code>, spør om verdiene er like. Svaret er alltid <code>True</code> eller <code>False</code>. Ett likhetstegn er tilordning, som du lærte i tema 1.5.</p>
       <Tabell kolonner={["Uttrykk", "Svar", "Hvorfor"]} rader={[
         rad("5 == 5", "Samme tall"),
-        rad("5 == 5.0", "Samme tallverdi, selv om typene er ulike"),
+        rad("5 == 5.0", "Samme tallverdi, men ulik type. Likheten gjelder tallverdien"),
         rad("5 == \"5\"", "Et tall er aldri lik en tekst"),
       ]} />
       <p>Python regner ferdig på begge sider før den sammenligner:</p>
       <Utregning uttrykk="6 - 1 == 5.0" />
-
-      <h3>True og False i regnestykker</h3>
-      <p>Når du regner med sannhetsverdier, teller <code>True</code> som 1 og <code>False</code> som 0. <code>True + True</code> gir <Svar uttrykk="True + True" />.</p>
 
       <h3>Slik finner du typen til et helt uttrykk</h3>
       <ol>
@@ -129,7 +125,7 @@ export function TemaTekst() {
         rader={[
           { kode: '"5" * 2', riktig: "str", forklaring: <>Tekst ganget med et heltall gjentas. Svaret er teksten <code>"55"</code>.</> },
           { kode: "5 + 5.0", riktig: "float", forklaring: <>Når ett av tallene er float, er svaret float.</> },
-          { kode: "True + True", riktig: "int", forklaring: <>Sannhetsverdier regnes som 1 og 0, og 1 + 1 er 2.</> },
+          { kode: "5 * 2", riktig: "int", forklaring: <>To heltall gir et heltall.</> },
           { kode: '"5" + 5', riktig: "feil", forklaring: <>Tekst og tall kan ikke legges sammen. Python gir <code>TypeError</code>.</> },
         ]}
       />
@@ -139,7 +135,7 @@ export function TemaTekst() {
           { tekst: <code>"110"</code>, riktig: true, forklaring: <>Først blir <code>"1" * 2</code> til <code>"11"</code>. Så skjøtes <code>"0"</code> på, og svaret er tekst.</> },
           { tekst: <code>110</code>, riktig: false, forklaring: <>Det er ingen tallregning her. Teksten skjøtes og gjentas, og svaret er tekst.</> },
           { tekst: <code>"1100"</code>, riktig: false, forklaring: <>Gangen gjentar bare <code>"1"</code>, altså to ganger, og gir <code>"11"</code>. Det blir ikke fire tegn.</> },
-          { tekst: "TypeError", riktig: false, forklaring: <>Begge operasjonene er lov for tekst og heltall. Det gir ingen feil.</> },
+          { tekst: "TypeError", riktig: false, forklaring: <>Begge operasjonene er lov: tekst ganget med et heltall, og tekst pluss tekst. Det gir ingen feil.</> },
         ]}
       />
 

@@ -17,9 +17,7 @@ export function TemaKallrekkefolge() {
       <Sporing kode={PROGRAM.ulikeNavn} />
       <p>Det er to ulike variabler med samme navn. Kallet kopierer ikke navnet, bare verdien 10. Når <code>x</code> inne i <code>halver</code> blir 5.0, er <code>x</code> i hovedprogrammet fortsatt 10.</p>
       <Husk>Funksjonen får verdien, ikke variabelen. Parameteren kan hete det samme som variabelen utenfor, eller noe helt annet.</Husk>
-      <p>Variabler som lages i funksjonen, er <b>lokale</b>. De finnes bare mens funksjonen kjører:</p>
-      <KodeMedUtskrift kode={PROGRAM.lokal} />
-      <p>Verdien 15 kom ut med <code>return</code>, men navnet <code>svar</code> finnes bare inne i funksjonen. Utenfor den gir <code>print(svar)</code> NameError, fordi Python ikke finner navnet. Forelesning 5 går grundigere inn på dette.</p>
+      <p>Variabler som lages inne i en funksjon, er <b>lokale</b>. De finnes bare mens funksjonen kjører. Hvis en funksjon lager navnet <code>svar</code> og returnerer verdien, finnes <code>svar</code> ikke utenfor funksjonen: <code>print(svar)</code> i hovedprogrammet gir NameError. Forelesning 5 går grundigere inn på dette.</p>
 
       <h3>En funksjon kan kalle en annen</h3>
       <Sporing kode={PROGRAM.kallerAnnen} />

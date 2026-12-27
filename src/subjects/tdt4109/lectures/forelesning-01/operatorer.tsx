@@ -29,26 +29,17 @@ export function TemaOperatorer() {
       <Tabell kolonner={["Uttrykk", "Svar", "Betydning"]} rader={[rad("9 + 4", "Addisjon (pluss)"), rad("9 - 4", "Subtraksjon (minus)"), rad("9 * 4", "Multiplikasjon (gange)")]} />
 
       <h3>Deling gir alltid flyttall</h3>
-      <Tabell kolonner={["Uttrykk", "Svar", "Hva skjer"]} rader={[rad("9 / 4", "Går ikke opp"), rad("8 / 4", "Går opp, men svaret er likevel float")]} />
-      <p>Python velger float for all divisjon med <code>/</code>. Da slipper typen å avhenge av om akkurat disse tallene går opp i hverandre.</p>
+      <p>Operatoren <code>/</code> gir alltid float, også når tallet går opp. <code>9 / 4</code> er <Svar uttrykk="9 / 4" />, og <code>8 / 4</code> er <Svar uttrykk="8 / 4" />.</p>
 
       <h3>Hele grupper og rest</h3>
       <p>Du har 17 boller og poser med plass til 5. Hvor mange poser blir fulle, og hvor mange boller blir til overs?</p>
       <Poser boller={17} plass={5} />
       <p className="itgk-likning"><span>17</span> = <span className="is-del">3</span> · 5 + <span className="is-rest">2</span></p>
-      <Tabell kolonner={["Uttrykk", "Svar", "Betydning"]} rader={[
-        rad("17 // 5", <><b>Heltallsdivisjon:</b> antall fulle poser</>),
-        rad("17 % 5", <><b>Rest</b>, også kalt modulo: boller til overs</>),
-      ]} />
-      <p>De to hører sammen: <code>17 // 5</code> gir antall hele grupper, og <code>17 % 5</code> gir resten. Begge er int, fordi 17 og 5 er int.</p>
+      <p><code>17 // 5</code> gir antall fulle poser, som er <Svar uttrykk="17 // 5" />. <code>17 % 5</code> gir resten, altså boller til overs, som er <Svar uttrykk="17 % 5" />. Begge er int, fordi 17 og 5 er int.</p>
       <p>Er det for få boller til én pose, er alle til overs. Derfor er <code>3 // 5</code> lik <Svar uttrykk="3 // 5" />, og <code>3 % 5</code> lik <Svar uttrykk="3 % 5" />.</p>
 
       <h3>Også med desimaltall</h3>
-      <p><code>//</code> og <code>%</code> virker også når tallene ikke er hele. Svaret blir float så snart ett av tallene er float:</p>
-      <Tabell kolonner={["Uttrykk", "Svar", "Betydning"]} rader={[
-        rad("5.3 // 0.8", "0.8 går 6 ganger opp i 5.3"),
-        rad("9.25 % 1", "Desimaldelen av 9.25"),
-      ]} />
+      <p><code>//</code> og <code>%</code> virker også når tallene ikke er hele. Svaret blir float så snart ett av tallene er float. <code>5.3 // 0.8</code> er <Svar uttrykk="5.3 // 0.8" />, fordi 0.8 går 6 ganger opp i 5.3. <code>9.25 % 1</code> er <Svar uttrykk="9.25 % 1" />, som er desimaldelen av 9.25.</p>
 
       <h3>Potens</h3>
       <p><b>Potens</b> skrives med to gangetegn, og betyr «opphøyd i». <code>2 ** 3</code> er 2 · 2 · 2, som er <Svar uttrykk="2 ** 3" />. Potens grupperes fra høyre, se tema 1.4.</p>
@@ -59,11 +50,7 @@ export function TemaOperatorer() {
         <li>Er operatoren <code>/</code>? Da er svaret float.</li>
         <li>Er minst ett av tallene float? Da er svaret float. Hvis ikke er det int.</li>
       </ol>
-      <Tabell
-        kolonner={["Operator", "To heltall", "Ett flyttall"]}
-        rader={["+", "-", "*", "//", "%", "**", "/"].map(op => [<code>{op}</code>, ...[`6 ${op} 2`, `6 ${op} 2.0`].map(u => <><code>{u}</code> er <Svar uttrykk={u} /></>)])}
-      />
-      <p>Det finnes ett unntak: En negativ eksponent gir float også med to heltall. <code>2 ** -1</code> er en halv, altså <Svar uttrykk="2 ** -1" />.</p>
+      <p>Regelen gjelder for <code>+</code>, <code>-</code>, <code>*</code>, <code>//</code>, <code>%</code> og <code>**</code>. Med to heltall får du int: <code>6 + 2</code> er <Svar uttrykk="6 + 2" />. Med ett flyttall får du float: <code>6 + 2.0</code> er <Svar uttrykk="6 + 2.0" />.</p>
       <VanligFeil>Mange tror at <code>//</code> alltid gir int. <code>17.0 // 5</code> gir <Svar uttrykk="17.0 // 5" />. Svaret er et helt tall, men typen er float fordi 17.0 er float.</VanligFeil>
 
       <h3>Når er // og % nyttige?</h3>

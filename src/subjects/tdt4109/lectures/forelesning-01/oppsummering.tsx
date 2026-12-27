@@ -17,14 +17,14 @@ export function OppsummeringF1() {
       <h3>Verdier og typer</h3>
       <ul>
         <li>De fire grunnleggende datatypene er <b>int</b>, <b>float</b>, <b>str</b> og <b>bool</b>. Python har flere typer, og du møter flere i senere forelesninger.</li>
-        <li>Skrivemåten avgjør typen. <code>2</code> er int, <code>2.0</code> er float og <code>"2"</code> er str. <code>3e4</code> er float, mens <code>3 * 10 ** 4</code> er int.</li>
-        <li><code>bool</code> har bare <code>True</code> og <code>False</code>, og de regnes som 1 og 0 i regnestykker.</li>
+        <li>Skrivemåten avgjør typen. <code>2</code> er int, <code>2.0</code> er float og <code>"2"</code> er str. <code>3e4</code> er float.</li>
+        <li><code>bool</code> har bare <code>True</code> og <code>False</code>. Det er typen du får fra sammenligninger, og den brukes i tema 3.</li>
       </ul>
 
       <h3>Regneoperatorene</h3>
       <ul>
         <li><code>/</code> gir alltid float. <code>//</code> gir antall hele grupper, og <code>%</code> gir resten.</li>
-        <li>For de andre operatorene er svaret float når minst ett av tallene er float. Unntak: <code>**</code> med negativ eksponent gir float, også med to heltall.</li>
+        <li>For de andre operatorene er svaret float når minst ett av tallene er float.</li>
       </ul>
 
       <h3>Rekkefølgen</h3>

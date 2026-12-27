@@ -65,7 +65,7 @@ export function TemaTyper() {
       </figure>
 
       <h3>Typen bestemmer hva Python gjør</h3>
-      <p>Python ser på typen før den velger hva en operator betyr. Tegnet <code>*</code> ganger tall, men når det står ved tekst, gjentas teksten.</p>
+      <p>Python ser på typen før den velger hva en operator betyr. Tegnet <code>*</code> ganger tall. Ved tekst gjentas teksten i stedet. Du lærer operatorene for alvor i tema 1.3.</p>
       <div className="itgk-sammenlign">
         <article className="itgk-sammenlign-kort is-tall">
           <p className="itgk-sammenlign-uttrykk"><code>7 * 3</code></p>
@@ -86,7 +86,7 @@ export function TemaTyper() {
       <p>Det samme tegnet gir altså tre forskjellige svar. Derfor må du vite typen for å forutsi hva et uttrykk gir.</p>
 
       <h3>Spør Python om typen</h3>
-      <p>Funksjonen <code>type()</code> svarer med typen til en verdi. I utskriften betyr <code>class</code> det samme som type.</p>
+      <p>Funksjonen <code>type()</code> viser typen til en verdi. Utskriften <code>&lt;class 'int'&gt;</code> betyr at verdien er en int. Ordet <code>class</code> er bare Pythons måte å skrive typen på.</p>
       <KodeMedUtskrift kode={PROGRAM.type} side />
 
       <h3>Skriv tall riktig</h3>
@@ -99,7 +99,7 @@ export function TemaTyper() {
           ["4 · 10⁻³", <code>4e-3</code>, "Tall med e er alltid float"],
         ]}
       />
-      <p>Vitenskapelig notasjon gir alltid float, også når mantissen er et heltall. <Svar uttrykk="3e7" /> er float, mens <Svar uttrykk="3 * 10 ** 7" /> er int.</p>
+      <p>Vitenskapelig notasjon gir alltid float, også når mantissen er et heltall. <Svar uttrykk="3e7" /> er float. Skriver du hele tallet, <Svar uttrykk="30000000" />, er det int.</p>
       <VanligFeil>Skriver du <code>3,5</code>, leser Python to tall, 3 og 5. Du får ingen feilmelding, men heller ikke tallet du mente.</VanligFeil>
 
       <h3>Skriv tekst riktig</h3>
@@ -115,10 +115,6 @@ export function TemaTyper() {
       </figure>
       <p>Enkle og doble anførselstegn virker likt, men du må avslutte med samme tegn som du startet med. Skal det stå anførselstegn inne i teksten, bruker du den andre typen utenpå:</p>
       <KodeMedUtskrift kode={PROGRAM.anforsel} side />
-
-      <h3>Tekst over flere linjer</h3>
-      <p>Med tre anførselstegn, <code>"""</code> eller <code>'''</code>, kan teksten gå over flere linjer. Linjeskiftene blir en del av teksten. Tre anførselstegn er også nyttige når teksten inneholder begge typer anførselstegn.</p>
-      <KodeMedUtskrift kode={PROGRAM.flerlinjet} side />
 
       <h3>Prøv selv</h3>
       <Klassifisering
@@ -156,7 +152,7 @@ export function TemaTyper() {
       <h3>Kort oppsummert</h3>
       <ul>
         <li>Fire typer: <b>int</b> og <b>float</b> for tall, <b>str</b> for tekst og <b>bool</b> for sant og usant. Skrivemåten avgjør typen.</li>
-        <li>Typen bestemmer hva en operator gjør. <code>7 * 3</code> gir 21, men <code>"7" * 3</code> gir <code>"777"</code>.</li>
+        <li>Typen bestemmer hva en operator gjør. <code>7 * 3</code> gir tallet 21, men <code>"7" * 3</code> gir teksten 777.</li>
         <li>Anførselstegn gjør tekst om til en streng. Den vises som den står, uten anførselstegnene.</li>
       </ul>
     </div>

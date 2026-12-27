@@ -43,7 +43,7 @@ export function TemaElif() {
       <p><code>else</code> er valgfri. Uten den kan det hende at ingen blokker kjøres:</p>
       <KodeMedUtskrift kode={PROGRAM.utenElse} />
       <p>30 poeng passer ikke med noen av betingelsene. Da får <code>karakter</code> aldri en verdi, og feilen kommer først på siste linje. En <code>else</code> til slutt sikrer at alle tilfellene er med.</p>
-      <VanligFeil>Når du skriver <code>else</code>, må du være sikker på at <i>alt</i> som er igjen, hører hjemme der. −50 m/s gir også «Vindstille» i programmet øverst.</VanligFeil>
+      <VanligFeil>Når du skriver <code>else</code>, må du være sikker på at <i>alt</i> som er igjen, hører hjemme der. Programmet øverst skriver «Vindstille» for alle verdier under 2. Også en feil måling, som −5, får den meldingen, og Python sier ikke fra.</VanligFeil>
 
       <ProvSelv svar={<>
         <p>Den første kjeden setter <code>x</code> til 5 og hopper over <code>elif</code>, selv om 5 er større enn 3. Linje 6 er en ny <code>if</code>. Den sjekkes uansett, og <code>x</code> blir 10.</p>

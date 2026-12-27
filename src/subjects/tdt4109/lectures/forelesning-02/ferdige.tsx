@@ -49,8 +49,6 @@ export function TemaFerdige() {
       <KodeMedUtskrift kode={PROGRAM.importMath} />
       <p><code>math.sqrt</code> betyr «<code>sqrt</code> fra modulen <code>math</code>». <code>math.pi</code> er en verdi, ikke en funksjon. Derfor har den ingen parenteser. Uten import kjenner ikke Python navnet:</p>
       <KodeMedUtskrift kode={PROGRAM.utenImport} />
-      <p>Du kan også hente ut bare de navnene du trenger. Da skriver du dem uten <code>math.</code> foran:</p>
-      <KodeMedUtskrift kode={PROGRAM.fraMath} />
       <p>Skriv importene øverst i programmet. Da er de klare før noen linje trenger dem, og leseren ser hva programmet bygger på.</p>
 
       <Husk>Argumentene går inn, returverdien kommer ut og tar plassen til kallet.</Husk>

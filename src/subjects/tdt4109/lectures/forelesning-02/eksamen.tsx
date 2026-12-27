@@ -24,24 +24,25 @@ const alternativer = (...kode: string[]) => kode.map((k, i) => <span key={k} cla
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Noen ganger skal du følge kallene, andre ganger velge riktig kall eller skrive funksjonen selv. Oppgavene her går fra det ene til det andre.</p>
+      <p>Noen ganger skal du følge kallene, andre ganger velge riktig kall eller skrive funksjonen selv. Oppgavene starter med å lese kall, og slutter med å skrive funksjoner.</p>
 
-      <h3>Oppgave 1: Hva gir kallet?</h3>
+      <h3>Del 1: Les og følg kallene</h3>
+      <h4>Oppgave 1: Hva gir kallet?</h4>
       <p>Velg verdien til hvert uttrykk. Velg Error hvis det gir feil.</p>
       <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.funksjoner} valg={["2", "4", "4.0", "5", "'4'", "Error"]} />
 
-      <h3>Oppgave 2: Følg kallene</h3>
+      <h4>Oppgave 2: Følg kallene</h4>
       <p>Hva skrives ut? Skriv en rad for hver linje som kjøres.</p>
       <Kode kode={PROGRAM.eks1} />
       <ProvSelv svar={<>
         <p>Gå gjennom linje for linje, og sammenlign med din egen tabell.</p>
         <Kodesporing kode={PROGRAM.eks1} />
-        <p>I <code>g(3)</code> er <code>x</code> 3. Da kalles <code>f(3, 1)</code>, som gir 5, og <code>g</code> legger til 3. På siste linje må <code>g(1)</code> bli ferdig før <code>f</code> kan starte. Den gir 2, så kallet blir <code>f(2, 4)</code>.</p>
+        <p>I <code>g(3)</code> er <code>x</code> 3. Da kalles <code>f(3, 1)</code>, som gir 5, og <code>g</code> legger til 3. Første utskrift er 8. På siste linje må <code>g(1)</code> bli ferdig før <code>f</code> kan starte. Den gir 2, så kallet blir <code>f(2, 4)</code>. Det gir 2 · 2 − 4, altså 0. Andre utskrift er 0.</p>
       </>}>
         <p>Noter de to tallene før du åpner svaret.</p>
       </ProvSelv>
 
-      <h3>Oppgave 3: Bruke funksjoner</h3>
+      <h4>Oppgave 3: Bruke funksjoner</h4>
       <p>Programmet skal lese inn to tall, regne ut hypotenusen og skrive ut svaret med én desimal. Funksjonene er ferdige:</p>
       <Kode kode={GJETT_OPPGAVE} />
       <p>Hvilke tre linjer mangler? Linjen for <code>b</code> er gitt. Velg ett alternativ for hver av de tre andre.</p>
@@ -67,7 +68,7 @@ export function TemaEksamen() {
       </ProvSelv>
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 4: Sekvensen</h3>
+      <h4>Oppgave 4: Sekvensen</h4>
       <p>Sett hendelsene i den rekkefølgen de skjer:</p>
       <Kode kode={PROGRAM.sekvens} />
       <Tabell
@@ -89,7 +90,7 @@ export function TemaEksamen() {
       </ProvSelv>
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 5: Finn de tre feilene</h3>
+      <h4>Oppgave 5: Finn de tre feilene</h4>
       <p>Bilen bruker 0,07 liter per kilometer, og bensinen koster 22 kroner literen. Brukeren skriver 100, og programmet skal vise prisen med to desimaler. Det gjør det ikke:</p>
       <KodeMedUtskrift kode={PROGRAM.finnFeil} svar={SVAR.finnFeil} />
       <ProvSelv svar={<>
@@ -104,7 +105,8 @@ export function TemaEksamen() {
         <p>Feilmeldingen peker på én av dem. Finn også de to andre.</p>
       </ProvSelv>
 
-      <h3>Oppgave 6: Skriv programmet selv</h3>
+      <h3>Del 2: Skriv selv</h3>
+      <h4>Oppgave 6: Skriv programmet selv</h4>
       <p>Noen venner deler en regning. Skriv funksjonen <code>per_person(total, tips, antall)</code>, der <code>tips</code> er oppgitt i prosent. Den skal <b>returnere</b> hvor mye hver skal betale. Skriv deretter et program som leser inn de tre tallene og skriver ut svaret med to desimaler.</p>
       <ProvSelv svar={<>
         <KodeMedUtskrift kode={PROGRAM.skrivSelv} svar={SVAR.skrivSelv} />
@@ -112,7 +114,7 @@ export function TemaEksamen() {
       </>}>
         <p>Regn ut et enkelt eksempel for hånd først, så du vet hva svaret skal bli.</p>
       </ProvSelv>
-      <h3>Oppgave 7: Les eksemplene</h3>
+      <h4>Oppgave 7: Les eksemplene</h4>
       <p>Skriv funksjonen <code>gjennomsnitt(a, b, c)</code> slik at eksemplene under stemmer. Den skal returnere svaret og ikke skrive det ut.</p>
       <Kode kode={">>> gjennomsnitt(4, 5, 6)\n5.0\n>>> gjennomsnitt(1, 2, 2)\n1.6666666666666667"} />
       <ProvSelv svar={<>

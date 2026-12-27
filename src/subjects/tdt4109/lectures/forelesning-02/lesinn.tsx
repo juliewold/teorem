@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Kjorflyt } from "../shared/figurer";
 import { Sporing } from "../shared/kodesporing";
@@ -48,14 +48,11 @@ export function TemaLeseInn() {
       <h3>Les inn, regn ut, skriv ut</h3>
       <p>De fleste små programmer har tre deler. Skriv dem i denne rekkefølgen, så blir koden lett å lese og feilsøke:</p>
       <KodeMedUtskrift kode={PROGRAM.innRegnUt} svar={SVAR.innRegnUt} />
-      <Tabell
-        kolonner={["Del", "Hva som skjer", "Typisk feil"]}
-        rader={[
-          ["Les inn", "input, og konvertering med en gang", "Glemmer int eller float"],
-          ["Regn ut", "Bare variabler og operatorer", "Feil formel eller parentes"],
-          ["Skriv ut", "print med en forklarende tekst", "Skriver ut feil variabel"],
-        ]}
-      />
+      <ul>
+        <li><b>Les inn:</b> <code>input</code>, og konvertering med en gang. Typisk feil: å glemme <code>int</code> eller <code>float</code>.</li>
+        <li><b>Regn ut:</b> bare variabler og operatorer. Typisk feil: feil formel eller parentes.</li>
+        <li><b>Skriv ut:</b> <code>print</code> med en forklarende tekst. Typisk feil: å skrive ut feil variabel.</li>
+      </ul>
       <VanligFeil><code>print</code> tar mange argumenter, men <code>input</code> tar bare ett. <code>input("Du er", alder)</code> gir TypeError: input expected at most 1 argument, got 2. Sett sammen ledeteksten til én tekst først.</VanligFeil>
 
       <ProvSelv svar={<>
