@@ -8,7 +8,7 @@ import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTab
 export function TemaOperatorer() {
   return (
     <>
-      <p>Java bruker de samme operatorene som Python, men typen på operandene styrer resultatet. To heltall gir et heltall, selv når delingen ikke går opp.</p>
+      <p>Java har de samme operatorene som Python, med én viktig forskjell. Python gir <code>7 / 2</code> svaret 3.5. I Java gir <code>/</code> mellom to heltall alltid et heltall, og desimaldelen forsvinner.</p>
       <LessonTable
         label="Resultatet av noen uttrykk"
         rowNames

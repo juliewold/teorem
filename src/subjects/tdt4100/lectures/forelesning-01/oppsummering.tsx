@@ -8,6 +8,7 @@ export function OppsummeringF1() {
       <h3>Det du skal kunne</h3>
       <ul>
         <li>Java kompileres med <code>javac</code> og kjøres med <code>java</code>. Filnavnet må stemme med klassen.</li>
+        <li>Java bruker klammer og semikolon i stedet for innrykk. Innrykk styrer ingenting.</li>
         <li>Typen skrives i deklarasjonen. Bruk <code>int</code>, <code>double</code>, <code>boolean</code>, <code>char</code> og <code>String</code>.</li>
         <li><code>7 / 2</code> gir 3 når begge er heltall. Bruk desimaltall hvis du vil ha desimaler.</li>
         <li>Konvertering skrives ut: <code>(int)</code>, <code>Integer.parseInt</code> og <code>String.valueOf</code>.</li>
