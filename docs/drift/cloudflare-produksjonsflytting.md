@@ -110,20 +110,45 @@ Hver fase krever godkjenning. Fase 0 og 1 endrer ingen offentlig trafikk.
 
 ### Fase 4: bytte av navneservere (kritisk, krever godkjenning)
 
-Forutsetninger: fase 1–3 er gjennomført, DNSSEC-kontrollen i seksjon 2 er gjort, og `check-dns.sh` gir `OK` for alle
-e-postsett mot Cloudflare-navneserverne.
+Forutsetninger: fase 1–3 er gjennomført, DNSSEC-kontrollen i seksjon 2 er gjort (ingen DS hos `.no`), og `check-dns.sh`
+gir `OK` for alle e-postsett mot Cloudflare-navneserverne.
 
-1. Bytt navneservere hos infohost til Cloudflare. Ikke slett noe hos infohost. GitHub Pages er fortsatt aktivt.
-2. Vent til Cloudflare viser sonen som aktiv. Det kan ta fra minutter til timer, avhengig av TTL.
-3. Slett A-postene mot GitHub og `www`-CNAME i Cloudflare-sonen, og deploy produksjon med Worker-domenene:
+Cloudflare-navneserverne for sonen er `rayden.ns.cloudflare.com` og `tina.ns.cloudflare.com`. Begge svarer med samme
+poster som dagens navneservere.
+
+1. Bytt navneservere hos registrar til `rayden.ns.cloudflare.com` og `tina.ns.cloudflare.com`. Ikke slett noe i
+   sonen hos infohost. GitHub Pages er fortsatt aktivt.
+2. Kontroller at delegasjonen i `.no` er endret. Dette er registrarens NS-innstilling, ikke bare DNS-hostingpanelet:
+
+   ```bash
+   dig +norec @i.nic.no teorem.no NS +noall +authority
+   ```
+
+   Svaret skal vise Cloudflare-navneserverne. Så lenge det viser `ns1/ns2.infohost.no`, er ikke endringen registrert.
+   Vent, og kontroller igjen.
+3. Vent til Cloudflare-dashbordet viser sonen som aktiv. Da er Cloudflare-navneserverne i bruk.
+4. Kontroller Cloudflare-sonen og e-post på nytt, nå via offentlige resolvere. Dette er porten før Worker-domenene settes:
+
+   ```bash
+   dig +short @1.1.1.1 teorem.no MX
+   ```
+
+   Sjekk også de andre postene i seksjon 1 og Resend-status.
+5. Deploy produksjon først når steg 1–4 er godkjent. Worker-domenet kan ikke legges på et hostname som har eksterne
+   DNS-poster. Cloudflare avviser deploy med feil om eksisterende A eller CNAME (feilkode 100117). Derfor må
+   apex-A-postene mot GitHub og `www`-CNAME slettes i Cloudflare-sonen først, og deploy skal kjøres rett etterpå.
+   Det er den eneste korte nedetiden i flyttingen. Slett først i den rekkefølgen:
+   - A `@` 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153
+   - CNAME `www` → `juliewold.github.io`
+
+   Deploy deretter:
 
    ```bash
    npx --yes wrangler@4.177.0 deploy --config wrangler.jsonc --env production
    ```
 
-   Eller la GitHub-workflowen gjøre det når variabelen er satt. Rekkefølgen mellom sletting og deploy er kort. Hvis
-   deploy feiler på grunn av eksisterende poster, slett dem og deploy på nytt.
-4. Kjør testene i seksjon 5 før du gjør noe annet.
+   Eller la GitHub-workflowen gjøre det når variabelen er satt. Workflowen må ikke kjøres før stegene over er gjort.
+6. Kjør testene i seksjon 5 før du gjør noe annet.
 
 ### Fase 5: stabilisering og avvikling
 
