@@ -15,7 +15,7 @@ async function load(path) {
 }
 
 const { rewriteModuleImports, relativeImportNames } = await load("src/services/content/rewriteModuleImports.ts");
-const { lockedFeatureIds } = await load("src/services/content/offerLabels.ts");
+const { lockedFeatureIds, offerScopeText } = await load("src/services/content/offerLabels.ts");
 const BASE = "https://teorem.example/";
 
 test("rewriteModuleImports: relative imports point at the public assets folder", () => {
@@ -73,3 +73,13 @@ test("a feature is locked as a whole only when a feature-level item is not unloc
   assert.deepEqual([...lockedFeatureIds([])], []);
 });
 
+test("offerScopeText says which lectures an offer includes", () => {
+  const item = (item_id, feature_id = "curriculum") => ({ feature_id, item_id, unlocked: false });
+  assert.equal(offerScopeText([]), undefined);
+  assert.equal(offerScopeText([item(null, null)]), "Inkluderer hele faget");
+  assert.equal(offerScopeText([item("f1")]), "Inkluderer forelesning 1");
+  assert.equal(offerScopeText(["f2", "f3", "f4"].map(key => item(key))), "Inkluderer forelesning 2–4");
+  assert.equal(offerScopeText(["f2", "f3", "f4", "f12"].map(key => item(key))), "Inkluderer forelesning 2, 3, 4, 12");
+  assert.equal(offerScopeText([item("oppstart"), item("quiz")]), "Inkluderer 2 forelesninger");
+  assert.equal(offerScopeText([item(null)]), "Inkluderer alt innhold i valgte deler av faget");
+});

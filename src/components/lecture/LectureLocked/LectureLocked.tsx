@@ -29,6 +29,9 @@ export function LectureLocked({ lecture, subjectId, featureId, itemId, returnPat
 
   return <article className="lecture-locked">
     <LectureOverviewHeader kicker={`${lecture.heading} · Låst`} title={lecture.title} />
+    {ordered.length > 0 && <p className="lecture-locked-lead">
+      Denne forelesningen er låst. Når du har kjøpt tilgang, kan du lese alle forelesningene som tilbudet inkluderer.
+    </p>}
     {offers === undefined && <p role="status" className="lecture-locked-lead">Henter tilbud…</p>}
     {offers !== undefined && ordered.length === 0 && <p className="lecture-locked-lead">
       Det finnes ikke et tilgjengelig tilbud for denne forelesningen ennå.

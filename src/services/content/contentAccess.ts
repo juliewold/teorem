@@ -1,7 +1,7 @@
 import { supabase } from "../../lib/supabase";
 import type { OfferState } from "./offerLabels.ts";
 
-export { lockedFeatureIds, type OfferItemState, type OfferState } from "./offerLabels.ts";
+export { lockedFeatureIds, offerScopeText, type OfferItemState, type OfferState } from "./offerLabels.ts";
 
 // Content offers and access, shared by every subject. The server decides every access question; the browser only asks
 // and shows the answer. The same tables and functions cover a whole subject, one feature, one lecture and future packages.

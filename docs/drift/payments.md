@@ -100,13 +100,15 @@ npm run pilot:preview                    # http://localhost:4173
   ressurser (`item_id` er tom). Piloten har ingen slike tilbud, så ingen ressurs er låst lokalt.
 - Kjøpsknappen virker ikke fullt ut. Edge Function `create-checkout-session` er ikke servert lokalt, og det finnes ingen Stripe-nøkler.
   Knappen viser meldingen «Betaling er ikke tilgjengelig akkurat nå». Tilgang kan gis for testing med administratorens verktøy.
+- Et låst besøk på en forelesning lagrer ikke «Fortsett der du slapp». Bare forelesninger med synlig innhold lagres.
+- Kjøpskortet viser hvilke forelesninger tilbudet inkluderer, for eksempel «Inkluderer forelesning 2–12».
 - Lokal innlogging bruker `.env.local`, som peker mot den lokale stacken og overstyrer den vertsbaserte `.env`.
 - Etter `--reset` får kontoene nye ID-er. En nettleserøkt med den gamle ID-en logges ut automatisk ved neste innlasting. Før dette ga
   den feilen «Kunne ikke lagre fagvalget», fordi `semester_subjects` peker til `auth.users`.
 
 ## Kjøpsflyten
 
-1. Brukeren trykker «Kjøp tilgang». Appen sender bare `offerId` og en `returnPath` som må være en sti i appen.
+1. Brukeren trykker «Lås opp kurset». Appen sender bare `offerId` og en `returnPath` som må være en sti i appen.
 2. `create-checkout-session` henter pris og valuta fra databasen, sjekker at tilbudet er publisert, at det ikke er gratis, og at brukeren
    ikke har tilgang fra før. Den skriver en `pending`-rad i `purchases`.
 3. Stripe Checkout opprettes med `Idempotency-Key: purchase-<id>`. Forespørselen inneholder ikke bruker-ID eller e-post.
