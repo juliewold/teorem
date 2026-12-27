@@ -1,57 +1,95 @@
-# Betaling og kurstilgang
+# Betaling og tilgang til innhold
 
-Status: **kun testmiljø.** Ingen ekte betalinger, ingen produksjonsmigrasjon, ingen produksjonsdeploy og ingen Stripe-nøkler konfigurert.
+Status: **kun testmiljø og lokal pilot.** Ingen ekte betalinger, ingen produksjonsmigrasjon, ingen produksjonsdeploy og ingen Stripe-nøkler konfigurert.
 Branchen er `feat/payments-foundation`. Den er ikke merget til `main`.
 
 ## Hva som finnes
 
 | Del | Hvor |
 | --- | --- |
-| Tilgangsmodell, kjøp og hendelsesbehandling | `supabase/migrations/20261227100000_course_access_and_purchases.sql` |
+| Tilbud, tilgang, beskyttede moduler og funksjoner | `supabase/migrations/20261227100000_content_access_and_purchases.sql` |
 | Start av betaling | `supabase/functions/create-checkout-session/` |
 | Stripe-webhook | `supabase/functions/stripe-webhook/` |
-| Tjeneste i appen | `src/services/courses/courseService.ts` |
-| Sider | `src/pages/courses/` (`/kurs`, `/kurs/:id`, leksjon, `/mine-kjop`, `/admin/kurs`) |
-| Offline-tester av Edge Functions | `tests/payments-edge.test.mjs`, kjøres med `npm test` |
-| Databasetester | `supabase/tests/behaviour/course-purchases.sql`, kjøres med `python3 supabase/tests/run.py` |
-| Testdata | `testkurs-betaling` og `testkurs-gratis` i `supabase/seed.sql`. Tekstene er oppdiktet og gjelder bare lokalt. |
+| Tjeneste i appen | `src/services/content/contentAccess.ts`, `protectedModules.ts`, `protectedManifest.ts` |
+| Låst forelesning | `src/components/lecture/LectureLocked/`, `useLockedLectures.ts` |
+| Min side: kjøp og tilgang | `src/pages/subjects/MySubjectsPage/MySubjectsPage.tsx` |
+| Admin: tilbud og manuell tilgang | `src/pages/admin/AdminPage/ContentOffersPanel.tsx` |
+| Byggesteg for beskyttet innhold | `scripts/content-protection/` |
+| Lokal pilot | `scripts/local-pilot/`, `supabase/pilot/seed.sql` |
+| Offline-tester | `tests/payments-edge.test.mjs`, `tests/content-protection.test.mjs`, kjøres med `npm test` |
+| Databasetester | `supabase/tests/behaviour/content-access.sql`, kjøres med `python3 supabase/tests/run.py` |
+| Testdata | `supabase/seed.sql`. Tekstene er oppdiktet og gjelder bare lokalt. |
 
-## Generell arkitektur
+## Tilgangsmodell
 
-Betalingsløsningen er ikke knyttet til ett fag. Den er bygget rundt tre begreper som alle fag kan bruke:
+Modellen er felles for alle fag. Den har ingen fagspesifikk kode. Et tilbud kan dekke hele fag, én funksjon, én forelesning eller
+en pakke. Det er bare data som avgjør hva som er dekket.
 
-- **`courses`**: det som kan kjøpes og tilgangsstyres. Ett kurs har en pris i øre, en valuta og et sett leksjoner. Kurs er ikke
-  knyttet til et fag i databasen, og et fag kan få ett eller flere kurs senere.
-- **`course_access_grants`**: den eneste kilden til tilgang. Hver rad har en kilde (`purchase`, `manual` eller `package`) og en
-  `source_id`. Samme bruker kan ha flere rader for samme kurs, og refusjon av én rad påvirker ikke de andre.
-- **`has_course_access(kurs)` og `get_course_lesson(kurs, leksjon)`**: tilgangsbeslutningen og innholdet som bare kan leses
-  gjennom serveren.
+- **`content_offers`**: et tilbud med ID, tittel, pris i øre og publiseringsstatus. Pris 0 betyr gratis, men bare for innloggede
+  brukere. Et gratis tilbud må være publisert for å gi tilgang.
+- **`content_offer_items`**: hva tilbudet dekker. `feature_id` NULL betyr hele faget. `item_id` (for eksempel `f3`) betyr én forelesning
+  i funksjonen. Samme rad kan ikke finnes to ganger.
+- **`content_access_grants`**: den eneste kilden til tilgang. Kilden er `purchase`, `manual` eller `package`. Refusjon eller fjerning
+  av én rad påvirker ikke andre rader.
+- **`purchases`** og **`payment_events`**: kjøp og behandlede Stripe-hendelser.
+- **`protected_modules`**: innholdet i beskyttede forelesninger. Bare tjenerrollen kan lese tabellen.
 
-### Utvidelse
+Funksjoner i `study_access`:
 
-- **Kurspakker.** En pakke skal gi rader i `course_access_grants` med `source_type = 'package'` og `source_id` lik pakke-ID-en, én rad
-  per kurs i pakken. Tilgangsbeslutningen endres ikke. Det må legges til tabeller for pakker og pakkekurs, og en egen Checkout-flyt
-  for pakker. Den er ikke bygget.
-- **Abonnement.** Krever en annen kjøpstype og en egen hendelsesbehandling. Den er ikke bygget.
-- **Fag.** Et fagkurs får tilgang via samme modell. Innhold som i dag ligger i kode (forelesninger, simuleringer, kodeoppgaver) må
-  flyttes bak `get_course_lesson` eller en privat lagringsbøtte før det kan selges. Se nedenfor.
+- `item_is_gated(fag, funksjon, forelesning)` er sann når et tilbud dekker innholdet. Også et skjult tilbud låser innholdet, slik at
+  innhold ikke blir åpent fordi et tilbud er midlertidig skjult.
+- `has_item_offer(...)` gir tilgang når brukeren er administrator, eller er innlogget og har et aktivt tilbud som dekker innholdet,
+  eller det er et publisert gratistilbud.
+- `can_read_feature` og `can_read_item` krever fortsatt at faget og funksjonen er publisert. **Et kjøp gir ikke tilgang til
+  upublisert innhold.** Publiseringsreglene for fag og funksjoner er uendret.
+- `get_protected_module(fag, funksjon, forelesning)` returnerer modulkoden bare når `can_read_item` er sann. Ellers kaster den
+  `CONTENT_ACCESS_DENIED`.
 
-## Tilgangsregler
+Det er ikke koblet noe til `semester_subjects`. Tilgang til kjøpt innhold påvirkes ikke av fagvalget på Min side.
 
-- Tilgang finnes bare som aktiv rad i `course_access_grants`, med unntak av gratiskurs, som krever innlogging, og administrator.
-- Tilgang er **uavhengig av** `semester_subjects`. Kursrutene bruker `ProtectedRoute skipSemesterSetup`, slik at fagvalget på My-siden
-  ikke påvirker kjøpte kurs.
-- `course_lessons.body` kan ikke leses direkte av klienter. Bare `id`, `title` og `sort_order` har leserettighet, og teksten hentes
-  med `get_course_lesson`, som kaster `COURSE_ACCESS_DENIED` uten tilgang.
+## Beskyttet innhold (alternativ A)
 
-Dette er testet mot det ekte API-et: anonym bruker får `permission denied` på tabellen og funksjonen, og innlogget elev uten kjøp får
-`COURSE_ACCESS_DENIED`.
+Forelesninger som er betalt, leveres fra databasen og ikke som offentlige filer.
+
+1. Hver beskyttede forelesning er en egen Vite-inngang. Oppføringene ligger i `src/services/content/protectedManifest.ts`.
+2. `scripts/content-protection/vitePlugin.ts` bygger hver inngang til `protected-build/`, og fjerner den fra `dist/`.
+   Bygget stopper hvis en offentlig fil importerer eller refererer en beskyttet modul, eller hvis en offentlig fil bare brukes av
+   beskyttede moduler.
+3. `publish.mjs` lagrer modulene i `protected_modules`. Scriptet nekter alt annet enn `localhost`.
+4. `check-leaks.mjs` leter etter lange setninger fra de beskyttede modulene i alle offentlige tekstfiler, og etter `.map`-filer.
+   Setninger på 60 tegn eller mer stopper bygget. Kortere fellesfraser rapporteres som advarsler.
+   Setninger som er godkjent som delt tekst, står i `scripts/content-protection/shared-text.json`, med begrunnelse.
+5. I appen laster `loadProtectedLecture` modulen med RPC-kallet `get_protected_module`. Relative imports gjøres absolutte mot
+   `assets/` før modulen importeres fra en blob-URL.
+
+**Grense:** Teksten må sendes til nettleseren for å kunne vises. Den som har tilgang, kan lese den i nettleseren. Oppsettet hindrer at
+innhold ligger åpent i offentlige filer, og at uautoriserte brukere får det. Det hindrer ikke kopiering for betalende brukere.
+
+**Åpen beslutning:** pensumtekst som er felles for flere forelesninger (for eksempel setninger i `pensumoppsummering` og del 1 i
+TDT4109) er i dag offentlig. Den er godkjent i `shared-text.json`, og den må avgjøres før lansering.
+
+## Lokal pilot
+
+Piloten bruker en egen Supabase-stack med syntetiske testdata. Den er isolert fra produksjon og fra den eksisterende lokale utviklingsstacken.
+
+```bash
+./scripts/local-pilot/start.sh --reset   # starter stacken, lager testkontoer
+npm run pilot:build                      # bygger, publiserer beskyttede moduler lokalt og kontrollerer lekkasjer
+npm run pilot:preview                    # http://localhost:4173
+```
+
+- Kontoene og passordene skrives til `~/.teorem-pilot/accounts.txt` utenfor repoet. `pilot-elev` har ingen tilgang til betalt innhold.
+  `pilot-betalt` har pakken for forelesning 3–12. `pilot-admin` er administrator.
+- Forelesning 1 er gratis og offentlig. Forelesning 2 kan kjøpes alene (49 kr, foreløpig). Forelesning 3–12 er en pakke (199 kr, foreløpig).
+- Kjøpsknappen virker ikke fullt ut. Edge Function `create-checkout-session` er ikke servert lokalt, og det finnes ingen Stripe-nøkler.
+  Knappen viser meldingen «Betaling er ikke tilgjengelig akkurat nå». Tilgang kan gis for testing med administratorens verktøy.
+- Lokal innlogging bruker `.env.local`, som peker mot den lokale stacken og overstyrer den vertsbaserte `.env`.
 
 ## Kjøpsflyten
 
-1. Brukeren trykker «Kjøp kurset». Appen sender bare `courseId`.
-2. `create-checkout-session` henter pris og valuta fra databasen, sjekker at kurset er publisert og at brukeren ikke har tilgang fra
-   før, og skriver en `pending`-rad i `purchases`.
+1. Brukeren trykker «Kjøp tilgang». Appen sender bare `offerId` og en `returnPath` som må være en sti i appen.
+2. `create-checkout-session` henter pris og valuta fra databasen, sjekker at tilbudet er publisert, at det ikke er gratis, og at brukeren
+   ikke har tilgang fra før. Den skriver en `pending`-rad i `purchases`.
 3. Stripe Checkout opprettes med `Idempotency-Key: purchase-<id>`. Forespørselen inneholder ikke bruker-ID eller e-post.
 4. Stripe sender hendelser til `stripe-webhook`. Webhooken verifiserer signaturen på rå body (v1, toleranse 5 minutter) før noe leses.
 5. Hendelsen sendes til `process_stripe_event`, som kjører alt i én transaksjon.
@@ -75,18 +113,18 @@ Disse er ikke avgjort, og de skal ikke avgjøres i denne branchen.
 
 1. **Bokføring og kjøpshistorikk.** Det er ikke avklart om kjøpsposter må beholdes i en bestemt periode, og i så fall i hvilken form.
    Avklar med regnskapsfører før lansering.
-2. **Kontosletting.** `purchases` og `course_access_grants` er i dag registrert i `account_deletion_targets()` og slettes med kontoen.
+2. **Kontosletting.** `purchases` og `content_access_grants` er i dag registrert i `account_deletion_targets()` og slettes med kontoen.
    Dette er **midlertidig**, ikke en beslutning. Det avhenger av punkt 1. Hvis kjøpshistorikk skal beholdes, må `purchases` få
    `ON DELETE SET NULL` og registreres i `account_deletion_shared_attribution()`, og det skal gjøres i en egen migrasjon etter
    gjennomgang. Grants skal uansett fjernes med kontoen. Stripe beholder betalingsposten uavhengig av dette.
-3. **Sikkerhetsgjennomgang.** Det er ingen gjennomgang i repoet eller i en annen branch som jeg kan finne. Modellen og Edge Functions
-   skal gjennomgås sammen med den, før Stripe-testmodus tas i bruk.
-4. **Migrering av eksisterende kursinnhold.** Ingen eksisterende fag er flyttet. Det må gjøres fag for fag, med egne beslutninger
-   om hva som er gratis og hva som er betalt. Ved migrering skal innholdet ligge i `course_lessons` eller en privat bøtte, og
-   ikke i kode. TDT4109 er den høyest prioriterte, fordi den er kjent for å være offentlig i JS-filene (se
-   `tdt4109-access-weakness`).
-5. **Priser, MVA og faktura.** Ikke avklart. Stripe Tax og fakturering er ikke bygget.
-6. **Hvilke kurs som selges først.** Ikke valgt.
+3. **Sikkerhetsgjennomgang.** Det er ingen gjennomgang i repoet eller i en annen branch som jeg kan finne. Tilgangsmodellen,
+   beskyttede moduler og Edge Functions skal gjennomgås sammen med den, før Stripe-testmodus tas i bruk.
+4. **Migrering av eksisterende innhold.** Bare TDT4109 forelesning 2–12 er flyttet til beskyttet levering, og bare lokalt.
+   Ingen av dem er flyttet i produksjon. TDT4109 er offentlig i JS-filene på teorem.no i dag, og det må rettes før salg.
+   Andre fag må flyttes fag for fag, med egne beslutninger om hva som er gratis og hva som er betalt.
+5. **Pensumtekst som deles.** Se «Beskyttet innhold» over.
+6. **Priser, MVA og faktura.** Ikke avklart. Stripe Tax og fakturering er ikke bygget.
+7. **Hvilke tilbud som selges først.** Ikke valgt. Prisene i piloten er foreløpige.
 
 ## Hemmeligheter
 
@@ -100,24 +138,28 @@ Ingen nøkler ligger i repoet. Edge Functions leser dem fra Supabase-hemmelighet
 | `PAYMENTS_ALLOW_LOCAL` | Bare `true` i lokal utvikling. |
 | `CHECKOUT_SITE_URL` | Adressen brukeren sendes tilbake til. Standard er `https://teorem.no`. |
 
-Testmodus-begrensningene (`sk_test_`, `livemode = false`) er bevisst hardkodet i denne fasen. De skal fjernes først i lanseringsarbeidet,
-og ikke før.
+Pilotens tjenestenøkkel ligger i `~/.teorem-pilot/service.env` (chmod 600), utenfor repoet.
+
+Testmodus-begrensningene (`sk_test_`, `livemode = false`) er bevisst hardkodet i denne fasen. De skal fjernes først i lanseringsarbeidet.
 
 ## Kjøre testene
 
 ```bash
 npm test
 python3 supabase/tests/run.py
+npm run pilot:build
 ```
 
-`run.py` bygger en egen lokal database fra bunnen og kjører alle databasetestene. Med `--keep` lar den stacken stå oppe.
+`run.py` bygger en egen lokal database fra bunnen og kjører alle databasetestene. `pilot:build` bygger appen, publiserer de beskyttede
+modulene til den lokale piloten og kjører lekkasjekontrollen.
 
 ## Gjenstår
 
 - Stripe-testmodus og ende-til-ende-test. Krever Stripe-testnøkler og Stripe CLI. Tas i en egen arbeidsfase etter koordinering med
   sikkerhetsgjennomgangen.
-- Bekreft at `price_data` er tillatt i `mode=payment` i et live testmodus-kall. Dokumentasjonen nevner det ikke eksplisitt.
+- Bekreft at `price_data` er tillatt i `mode=payment` i et live testmodus-kall.
 - Test samtidige leveringer av samme hendelse mot en ekte database.
 - Avgjør punktene under «Åpne beslutninger».
-- Kjøpssider, administrasjon og kurspakker er ikke testet i Firefox og Safari. Admin-siden er ikke sjekket visuelt.
+- Den lokale piloten er testet i den innebygde nettleseren med smal skjerm (468 px). Testet: elev uten kjøp, betalende elev, administrator, lys og mørk modus. Firefox, Safari og vanlig desktop-bredde er ikke testet.
+- Admin-panelet og Min side-seksjonen er ikke gjennomgått av designansvarlig.
 - Pakker, abonnement og MVA er ikke bygget.
