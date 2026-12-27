@@ -53,7 +53,7 @@ export function TemaAvbryt() {
         <Testtabell kode={PROGRAM.prov7} tester={TESTER.siffer} />
         <p>Dette er «minst én». Den tomme teksten gir ingen runder, og da er <code>False</code> riktig.</p>
       </>}>
-        <p>Skriv funksjonen <code>har_siffer(tekst)</code>. Den skal returnere <code>True</code> hvis minst ett tegn er et siffer. Metoden <code>tegn.isdigit()</code> forteller om et tegn er det.</p>
+        <p>Skriv funksjonen <code>har_siffer(tekst)</code>. Den skal returnere <code>True</code> hvis minst ett tegn er et siffer. <code>tegn.isdigit()</code> gir <code>True</code> når tegnet er et siffer, og <code>False</code> ellers. Mer om tekstmetoder kommer i forelesning 7.</p>
       </ProvSelv>
       <h3>Skriv selv</h3>
       <p>Her skal return avslutte funksjonen med en gang svaret er funnet. Sjekk også hva som skjer når tegnet ikke finnes.</p>

@@ -25,7 +25,7 @@ export function TemaWhile() {
 
       <h3>Betingelsen sjekkes bare i toppen</h3>
       <KodeMedUtskrift kode={PROGRAM.midtI} />
-      <p>Hvorfor skrives 16 ut når <code>x</code> skal være under 10? Betingelsen ble sjekket da <code>x</code> var 4. Midt i runden ble <code>x</code> 16, men Python stopper ikke av den grunn. Den fullfører blokken først.</p>
+      <p>Hvorfor skrives 16 ut når <code>x</code> skal være under 10? Betingelsen ble sjekket da <code>x</code> var 4, og den var sann. Blokken kjøres da én gang til, så <code>x</code> blir 16 og skrives ut. Betingelsen sjekkes ikke igjen før blokken er ferdig.</p>
       <p>Betingelsen sjekkes også <i>før</i> første runde. Er den usann med en gang, blir det ingen runder:</p>
       <KodeMedUtskrift kode={PROGRAM.ingenRunder} />
 

@@ -48,7 +48,7 @@ export function TemaKjenteLokker() {
       <ProvSelv svar={<>
         <Kode kode={PROGRAM.siffer} />
         <Testtabell kode={PROGRAM.siffer} tester={TESTER.antallSiffer} />
-        <p>Løkken teller hvor mange ganger vi kan fjerne et siffer. 0 må behandles for seg, for da er betingelsen usann med en gang, og svaret ville blitt 0 siffer.</p>
+        <p>Løkken teller hvor mange ganger vi kan fjerne et siffer. For 0 er betingelsen usann med en gang, så løkken gir 0 runder. Derfor må 0 behandles for seg: svaret er 1, fordi 0 skrives med ett siffer.</p>
       </>}>
         <p>Skriv <code>antall_siffer(n)</code> med en <code>while</code>-løkke og uten å gjøre tallet om til tekst. <code>n</code> er 0 eller større. Hva skal svaret være for 0?</p>
       </ProvSelv>

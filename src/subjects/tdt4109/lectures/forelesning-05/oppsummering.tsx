@@ -9,7 +9,7 @@ export function OppsummeringF5() {
         <li>Like navn i to funksjoner er to ulike variabler. Hvert kall starter på nytt.</li>
         <li>En funksjon kan lese en global variabel. En tilordning lager en lokal, med mindre du skriver <code>global</code>.</li>
         <li><code>return a, b</code> gir et tuppel. <code>x, y = f()</code> pakker det ut, og antallet må stemme.</li>
-        <li>Parametre med standardverdi står sist. Navngitte argumenter kan stå i hvilken som helst rekkefølge.</li>
+        <li>Parametre med standardverdi står sist. Navngitte argumenter kan stå i hvilken som helst rekkefølge, men etter argumenter uten navn.</li>
         <li><code>return</code> avslutter funksjonen, også midt i en løkke. Uten <code>return</code> blir svaret <code>None</code>.</li>
         <li>Send inn det funksjonen trenger, og returner svaret. La helst én funksjon gjøre én ting.</li>
       </ul>

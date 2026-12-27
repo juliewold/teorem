@@ -22,7 +22,7 @@ export function TemaMetoder() {
 
       <h3>Kall som gir en verdi</h3>
       <Metoder navn="tall" start={METODER.start} kall={METODER.gir} />
-      <p><code>pop</code> er spesiell, for den gjør begge deler: Den fjerner et element og gir det tilbake. Det passer godt til en kø:</p>
+      <p><code>pop</code> er spesiell, for den gjør begge deler: Den fjerner et element og gir det tilbake. Med <code>pop(0)</code> tar du alltid det første elementet, slik du gjør i en kø:</p>
       <KodeMedUtskrift kode={PROGRAM.popVerdi} />
 
       <h3><code>append</code> eller <code>extend</code>?</h3>
