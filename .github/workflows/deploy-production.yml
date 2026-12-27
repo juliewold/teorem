@@ -1,0 +1,86 @@
+name: Deploy production to Cloudflare Workers
+
+# Not active until the repository variable PRODUCTION_CLOUDFLARE_ENABLED is set to "true".
+# Until then, a merge to main only runs the checks, and GitHub Pages keeps serving teorem.no.
+# The production environment requires an approval (configure required reviewers in GitHub).
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  deploy:
+    needs: checks
+    if: vars.PRODUCTION_CLOUDFLARE_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Check required production secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY; do
+            if [ -z "${!name}" ]; then
+              echo "Missing repository secret: $name" >&2
+              exit 1
+            fi
+          done
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          SEO_FETCH_PUBLICATIONS: "true"
+          VITE_ACCOUNT_DELETION_ENABLED: ${{ vars.VITE_ACCOUNT_DELETION_ENABLED || 'false' }}
+          # Hard-coded, not a variable: course content is read-only on teorem.no (see docs/drift/content-publishing.md).
+          VITE_COURSE_CONTENT_EDITABLE: "false"
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+
+      - name: Compare public pages with the current deployment
+        id: indexnow
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 scripts/seo/indexnow.py compare
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.jsonc --env production
+          wranglerVersion: "4.177.0"
+
+      - name: Notify IndexNow about changed public pages
+        if: steps.indexnow.outputs.urls != '' && steps.indexnow.outputs.urls != '[]'
+        continue-on-error: true
+        env:
+          CHANGED_URLS: ${{ steps.indexnow.outputs.urls }}
+        run: python3 scripts/seo/indexnow.py submit

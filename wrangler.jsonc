@@ -1,7 +1,8 @@
 {
   // Cloudflare Workers med Static Assets. Serverer den ferdige Vite-bygget fra dist uten egen kode.
   // Oppsettet speiler GitHub Pages: /fag/ gir fag/index.html, og ukjente adresser gir 404.html.
-  // Stagingmiljøet beskyttes av Cloudflare Access på workers.dev-adressen. Se docs/drift/cloudflare-hosting.md.
+  // Standard er staging (teorem-staging), beskyttet av Cloudflare Access på workers.dev-adressen.
+  // Produksjon ligger under env.production (teorem). Se docs/drift/cloudflare-produksjonsflytting.md.
   "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
   "name": "teorem-staging",
   "compatibility_date": "2026-12-01",
@@ -11,5 +12,22 @@
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
+  },
+  "env": {
+    "production": {
+      "name": "teorem",
+      "workers_dev": false,
+      "preview_urls": false,
+      // Egendomsdomener krever at sonen teorem.no ligger i Cloudflare. Cloudflare oppretter DNS-postene ved deploy.
+      "routes": [
+        { "pattern": "teorem.no", "custom_domain": true },
+        { "pattern": "www.teorem.no", "custom_domain": true }
+      ],
+      "assets": {
+        "directory": "./dist",
+        "html_handling": "auto-trailing-slash",
+        "not_found_handling": "404-page"
+      }
+    }
   }
 }

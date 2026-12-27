@@ -40,3 +40,28 @@ test("production keeps deploying to GitHub Pages and is not touched by the stagi
   assert.match(pages, /Deploy to GitHub Pages/);
   assert.match(pages, /branches:\n {6}- main/);
 });
+
+test("production is a separate Worker on the public domains, with workers.dev and preview URLs off", () => {
+  const production = config.env.production;
+  assert.equal(production.name, "teorem");
+  assert.equal(production.workers_dev, false);
+  assert.equal(production.preview_urls, false);
+  assert.deepEqual(production.routes.map(route => route.pattern), ["teorem.no", "www.teorem.no"]);
+  assert.ok(production.routes.every(route => route.custom_domain === true));
+  assert.equal(production.assets.directory, "./dist");
+  assert.equal(production.assets.not_found_handling, "404-page");
+});
+
+test("production deploy cannot run until it is enabled and approved", async () => {
+  const workflow = await read(".github/workflows/deploy-production.yml");
+  assert.match(workflow, /vars\.PRODUCTION_CLOUDFLARE_ENABLED == 'true'/);
+  assert.match(workflow, /environment:\n {6}name: production/);
+  assert.match(workflow, /--env production/);
+  assert.doesNotMatch(workflow, /\bSTAGING_/);
+});
+
+test("the production build uses the production Supabase secrets, never the staging ones", async () => {
+  const workflow = await read(".github/workflows/deploy-production.yml");
+  assert.match(workflow, /VITE_SUPABASE_URL: \$\{\{ secrets\.VITE_SUPABASE_URL \}\}/);
+  assert.match(workflow, /VITE_SUPABASE_ANON_KEY: \$\{\{ secrets\.VITE_SUPABASE_ANON_KEY \}\}/);
+});
