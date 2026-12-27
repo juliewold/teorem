@@ -40,6 +40,13 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         // profile in a later task so token refresh cannot deadlock this client.
         timer = setTimeout(() => {
           const loadRole = async () => {
+            // A session can outlive its account (a deleted or reset account). Such a session makes every write fail
+            // with a foreign-key error, so it is ended here and the student is asked to sign in again.
+            const { error: userError } = await supabase.auth.getUser();
+            if (userError?.status === 403 && userError.code === "user_not_found") {
+              await supabase.auth.signOut({ scope: "local" });
+              return;
+            }
             let nextRole: UserRole = "user";
             try {
               nextRole = await getUserRole(currentUser.id);

@@ -1,5 +1,5 @@
 -- Synthetic test data for a local, isolated database. Everything here is made up.
--- No real accounts, no course content and no real answer keys: every single-choice key is the first option.
+-- No real accounts, no real course content and no real answer keys: every single-choice key is the first option.
 -- The Supabase CLI runs this file after the migrations in a local database only.
 
 DO $$
@@ -29,3 +29,21 @@ SELECT card_id, '{"answer": "Syntetisk svar", "steps": ["Syntetisk steg"]}'::jso
 INSERT INTO public.exam_sets (ref, subject_id, title, duration_minutes) VALUES ('bank:2026-8', 'tdt4120', 'Syntetisk eksamenssett', 240);
 INSERT INTO public.exam_bank_set_cards (exam_ref, card_id, sort_order, label)
 SELECT 'bank:2026-8', 'e26a-' || n, n, 'Oppgave ' || n FROM generate_series(1, 20) AS n;
+
+-- Synthetic offers and protected modules for automated tests. The text is made up and exists only in this local seed.
+INSERT INTO public.content_offers (id, title, description, price_ore, is_published, sort_order) VALUES
+  ('testtilbud-betaling', 'Testtilbud for betaling', 'Syntetisk tilbud for å teste kjøp og tilgang.', 4900, true, 1),
+  ('testtilbud-gratis', 'Testtilbud gratis', 'Syntetisk gratistilbud for å teste tilgang for innloggede brukere.', 0, true, 2);
+
+INSERT INTO public.content_offer_items (offer_id, subject_id, feature_id, item_id) VALUES
+  ('testtilbud-betaling', 'testfag', 'curriculum', 'leksjon-1'),
+  ('testtilbud-betaling', 'testfag', 'curriculum', 'leksjon-2'),
+  ('testtilbud-gratis', 'testfag', 'curriculum', 'gratis-leksjon');
+
+INSERT INTO public.subject_publications (subject_id, is_published) VALUES ('testfag', true);
+INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('testfag', 'curriculum', true);
+
+INSERT INTO public.protected_modules (subject_id, feature_id, item_id, source, source_sha256) VALUES
+  ('testfag', 'curriculum', 'leksjon-1', E'Dette er oppdiktet testtekst for leksjon 1.', repeat('d', 64)),
+  ('testfag', 'curriculum', 'leksjon-2', E'Dette er oppdiktet testtekst for leksjon 2.', repeat('e', 64)),
+  ('testfag', 'curriculum', 'gratis-leksjon', E'Oppdiktet tekst for en gratis testleksjon.', repeat('f', 64));

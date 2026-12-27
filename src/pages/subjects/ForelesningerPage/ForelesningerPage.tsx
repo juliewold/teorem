@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useRememberLearning } from "../../../hooks/useRecentLearning";
 import { Navigate, useLocation, useParams } from "react-router-dom";
 import "../../../components/lecture/forelesninger.css";
 import { ExamBankProgressProvider } from "../../../components/exams/examBank/examBankProgress";
@@ -36,7 +35,6 @@ export const ForelesningerPage = () => {
   const base = `/fag/${subjectId}/forelesninger`;
   const path = pathname.startsWith(base) ? pathname.slice(base.length) : "";
   const segment = path.split("/")[1];
-  useRememberLearning(subjectId, app?.lectureTitle(segment));
 
   if (!available || !subjectId) return <Navigate to={`/fag/${subjectId}`} replace />;
   // The subject page lists every lecture and its themes, so the old lecture overview address leads there.

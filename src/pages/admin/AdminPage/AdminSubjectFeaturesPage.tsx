@@ -7,6 +7,7 @@ import { subjects } from "../../../subjects/registry";
 import { useFeaturePublications } from "../../../hooks/useFeaturePublications";
 import { setFeaturePublication } from "../../../services/subjects/subjectPublications";
 import { PublicationSwitch } from "./PublicationSwitch";
+import { ContentOffersPanel } from "./ContentOffersPanel";
 import "./AdminPage.css";
 import "./AdminSubjectsPage.css";
 import "../../../components/subjects/SubjectFeatureCard/SubjectFeatureCard.css";
@@ -21,6 +22,7 @@ export function AdminSubjectFeaturesPage() {
       <p>{subject.code} · {subject.name}</p>
       <Link className="back-link" to={`/fag/${subject.id}`}>Åpne fagsiden →</Link>
       <FeatureGrid key={subject.id} subjectId={subject.id} />
+      <ContentOffersPanel key={`${subject.id}-offers`} subjectId={subject.id} />
     </> : <p>Fant ikke faget.</p>}
   </main>;
 }

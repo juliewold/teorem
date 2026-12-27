@@ -1,4 +1,5 @@
 import { defineLecture } from "../../../../components/lecture/LectureDefinition/defineLecture.ts";
+import { PROTECTED_MODULES } from "../../../../services/content/protectedManifest.ts";
 
 // Forelesning 12 i TDT4109. Tittel, status og temaene står her. Komponentene lastes først når siden åpnes, i content.tsx.
 // Oversikten står i oversikt.tsx og læringsmålene i laeringsmal.ts. Denne filen laster ingen komponenter.
@@ -27,5 +28,5 @@ export const LECTURE_F12 = defineLecture({
     { id: 19, label: "12.17", title: "KI som hjelpemiddel" },
     { id: 16, label: "", title: "Oppsummering" },
   ],
-  loadContent: () => import("./content.tsx").then(module => module.content),
+  loadContent: () => import("../../../../services/content/protectedModules.ts").then(({ loadProtectedLecture }) => loadProtectedLecture(PROTECTED_MODULES["tdt4109/f12"])),
 });

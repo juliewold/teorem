@@ -11,7 +11,9 @@
     "preview": "vite preview",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
-    "outlines": "node scripts/generate-lecture-outlines.mjs"
+    "outlines": "node scripts/generate-lecture-outlines.mjs",
+    "pilot:build": "vite build && node scripts/content-protection/publish.mjs && node scripts/content-protection/check-leaks.mjs",
+    "pilot:preview": "vite preview --port 4173 --strictPort"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.2",

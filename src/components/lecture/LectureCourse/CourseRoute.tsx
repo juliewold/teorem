@@ -7,6 +7,8 @@ import {
   type CoursePage, type LectureCourseConfig,
 } from "../../../services/subjects/lectureCourse.ts";
 import { CourseHome } from "./LectureCourseHome";
+import { getFeatureForPath } from "../../../subjects/features";
+import { useLectureAccess } from "../../../hooks/useContentAccess";
 
 export function CourseRoute({ config, pages, path }: { config: LectureCourseConfig; pages: Readonly<Record<string, React.LazyExoticComponent<CoursePage>>>; path: string }) {
   const [key, tema] = path.split("/").filter(Boolean);
@@ -14,8 +16,12 @@ export function CourseRoute({ config, pages, path }: { config: LectureCourseConf
   const subjectHref = `#/fag/${config.subjectId}`;
   const moduleBase = coursePageBase(config.subjectId);
   const lecture = config.lectures.find(item => item.key === key);
+  const openKeys = openLectures(config).map(item => item.key);
+  const featureId = getFeatureForPath(config.subjectId, `forelesninger/${key ?? ""}`) ?? "curriculum";
+  const access = useLectureAccess(config.subjectId, featureId, openKeys);
   const sidebar = openLectures(config).map(item => ({
     key: item.key, heading: item.heading, title: item.title, href: `${moduleBase}/${item.key}`,
+    locked: access.locked.has(item.key), free: access.free.has(item.key),
   }));
   const fallback = <LoadingPlaceholder label="Laster forelesningen" />;
 
@@ -27,6 +33,7 @@ export function CourseRoute({ config, pages, path }: { config: LectureCourseConf
         subjectId={config.subjectId}
         subjectCode={subject.code}
         subjectHref={subjectHref}
+        featureId={featureId}
         base={`${moduleBase}/${lecture.key}`}
         lectures={sidebar}
         theme={Number(tema) || 0}
@@ -40,7 +47,7 @@ export function CourseRoute({ config, pages, path }: { config: LectureCourseConf
       </React.Suspense>
     );
   } else {
-    body = <CourseHome config={config} />;
+    body = <CourseHome config={config} access={access} />;
   }
   return <div className="wrap"><main>{body}</main></div>;
 }

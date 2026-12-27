@@ -43,3 +43,6 @@ supabase/.temp/
 *.local.md
 *.pem
 *.key
+
+# Protected lecture modules, built locally and never published as files
+/protected-build/

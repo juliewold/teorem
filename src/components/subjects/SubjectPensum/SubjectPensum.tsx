@@ -3,6 +3,8 @@ import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import { Check, ChevronDown } from "lucide-react";
 import { ContentLink } from "../../auth/ContentAccess/ContentAccess";
+import { AccessMarker } from "../../content/AccessMarker/AccessMarker";
+import type { LectureAccess } from "../../../services/content/contentAccess.ts";
 import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlaceholder";
 import type { PensumGroup, PensumItem } from "../../../hooks/useSubjectPensum";
 
@@ -20,6 +22,8 @@ type SubjectPensumProps = {
   reviewed?: ReadonlySet<string>;
   /** Resource progress per database topic. */
   topicProgress?: Map<string, Progress>;
+  /** Which lectures are locked, and which are free samples. Units without offers have no marks. */
+  access?: LectureAccess;
 };
 
 // The card shows the first few teaching themes as a preview. The rest open on request.
@@ -43,7 +47,7 @@ function itemProgress(item: PensumItem, topicProgress?: Map<string, Progress>): 
  * Each card previews its first teaching themes and can open the full list. Supporting material comes last,
  * unnumbered and apart from the pensum.
  */
-export function SubjectPensum({ groups, loading, error, all, link, reviewed, topicProgress }: SubjectPensumProps) {
+export function SubjectPensum({ groups, loading, error, all, link, reviewed, topicProgress, access }: SubjectPensumProps) {
   const [open, setOpen] = useState<ReadonlySet<string>>(() => new Set());
   const toggle = (id: string) => setOpen(current => {
     const next = new Set(current);
@@ -58,7 +62,8 @@ export function SubjectPensum({ groups, loading, error, all, link, reviewed, top
   const card = (item: PensumItem, group: PensumGroup, number?: number) => <SubjectTocLecture key={item.id} item={item} link={link}
     number={number} tone={group.supporting ? undefined : group.color}
     done={reviewed?.has(item.id) ?? false} progress={itemProgress(item, topicProgress)}
-    open={open.has(item.id)} onToggle={() => toggle(item.id)} />;
+    open={open.has(item.id)} onToggle={() => toggle(item.id)}
+    locked={access?.locked.has(item.id) ?? false} free={access?.free.has(item.id) ?? false} />;
 
   const numbered = pensum.flatMap(group => group.items.map(item => ({ item, group })));
 
@@ -81,7 +86,7 @@ export function SubjectPensum({ groups, loading, error, all, link, reviewed, top
   </section>;
 }
 
-function SubjectTocLecture({ item, link, number, tone, done, progress, open, onToggle }: {
+function SubjectTocLecture({ item, link, number, tone, done, progress, open, onToggle, locked, free }: {
   item: PensumItem;
   link: (path: string) => string;
   /** Course numbering in pensum order. Supporting material has none. */
@@ -92,6 +97,8 @@ function SubjectTocLecture({ item, link, number, tone, done, progress, open, onT
   progress?: Progress;
   open: boolean;
   onToggle: () => void;
+  locked: boolean;
+  free: boolean;
 }) {
   const themes = item.themes ?? [];
   // The preview shows teaching themes. Unnumbered themes, such as the summary, only appear in the full list.
@@ -102,6 +109,7 @@ function SubjectTocLecture({ item, link, number, tone, done, progress, open, onT
     {number !== undefined && <span className="subject-toc-number">{number}.</span>}
     <div className="subject-toc-lecture-head">
       <ContentLink to={link(item.path)} className="subject-toc-lecture-title">{item.title}</ContentLink>
+      <AccessMarker locked={locked} free={free} />
       {done && <Check className="subject-toc-check" size={16} aria-label="Gjennomgått" />}
     </div>
 
