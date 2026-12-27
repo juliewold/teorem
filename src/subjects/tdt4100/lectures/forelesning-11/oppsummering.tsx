@@ -1,4 +1,5 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
+import { LessonOutput } from "../../../../components/lesson/LessonOutput/LessonOutput";
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 
 // Oppsummering av forelesning 11. Svarene er lukket fra start.
@@ -40,6 +41,7 @@ public class Main {
     System.out.println(butikk.igjen());
   }
 }`} />
+      <LessonOutput output={"2"} />
       <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
         <p>Det skrives ut <b>2</b>. Lageret starter på 5, og de to salgene tar 2 og 1. Butikk delegerer til Lager, og Lager endrer sin egen tilstand.</p>
       </LectureFold>

@@ -2,7 +2,7 @@ import { CommonMistake, Reminder } from "../../../../components/lesson/LessonNot
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 import { LessonOutput } from "../../../../components/lesson/LessonOutput/LessonOutput";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
-import { FigurSekvens } from "./figurer";
+import { FigurObjektdiagram, FigurSekvens } from "./figurer";
 
 // Tema 11.2: objektdiagram og sekvensdiagram. Et objektdiagram viser tilstand og referanser på et bestemt tidspunkt. Et sekvensdiagram viser hvilke kall som skjer, i rekkefølge.
 export function TemaObjektSekvens() {
@@ -43,7 +43,9 @@ public class Main {
 
       <FigurSekvens />
 
-      <p>Sekvensdiagrammet over viser de to første kallene i koden. Du ser at <code>Kontor</code> kaller <code>Skriver</code> midt i <code>skrivUt</code>, og at det er Kontor som først oppdaterer telleren. Objektdiagrammet etter de to kallene viser <code>antallDokumenter = 2</code> i Kontor, og en referanse fra Kontor til en Skriver.</p>
+      <p>Sekvensdiagrammet over viser de to første kallene i koden. Du ser at <code>Kontor</code> kaller <code>Skriver</code> midt i <code>skrivUt</code>, og at det er Kontor som først oppdaterer telleren. Objektdiagrammet under viser tilstanden etter de to kallene: <code>antallDokumenter = 2</code> i Kontor, og en referanse fra Kontor til en Skriver.</p>
+
+      <FigurObjektdiagram />
 
       <Reminder>Et objektdiagram er et øyeblikksbilde. Et sekvensdiagram er en film av kallene. Vær tydelig på hvilket du tegner.</Reminder>
       <CommonMistake>

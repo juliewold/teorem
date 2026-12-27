@@ -70,3 +70,17 @@ export function FigurDelegering() {
     </div>
   );
 }
+
+/** Objektdiagram: objektene som finnes etter to kall, med verdien i feltene og referansene mellom dem. */
+export function FigurObjektdiagram() {
+  return (
+    <div className="tdt4100-figur">
+      <Svg label="Objektdiagram etter to kall: kontor har antallDokumenter lik 2 og en referanse til skriver" width={400} height={120}>
+        <Box x={10} y={25} w={170} h={60} title="kontor: Kontor" sub="antallDokumenter = 2" accent />
+        <line x1={180} y1={55} x2={228} y2={55} className="lf-line" markerEnd="url(#lf-arrow)" />
+        <text x={204} y={47} textAnchor="middle" className="lf-text lf-small lf-muted">skriver</text>
+        <Box x={230} y={25} w={160} h={60} title="skriver: Skriver" sub="ingen felt" />
+      </Svg>
+    </div>
+  );
+}

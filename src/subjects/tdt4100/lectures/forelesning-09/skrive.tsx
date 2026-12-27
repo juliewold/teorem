@@ -44,6 +44,7 @@ public class Main {
     System.out.println("Metoden lagres, men kalles ikke her.");
   }
 }`} />
+      <LessonOutput output={"Metoden lagres, men kalles ikke her."} />
 
       <Reminder>Lukk alltid skriveren med <code>close()</code>. Teksten kan ligge i en buffer, og den blir ikke skrevet før den er tømt eller lukket.</Reminder>
       <CommonMistake>
@@ -65,6 +66,7 @@ public class Main {
     System.out.println(lager.toString() + "!");
   }
 }`} />
+      <LessonOutput output={"AB!"} />
       <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
         <p>Det skrives ut <b>AB!</b>. <code>print</code> legger til tekst uten linjeskift, så de to bokstavene havner på samme linje.</p>
       </LectureFold>

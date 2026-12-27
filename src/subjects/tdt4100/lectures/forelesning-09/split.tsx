@@ -54,6 +54,7 @@ public class Main {
     System.out.println(deler[1] + deler.length);
   }
 }`} />
+      <LessonOutput output={"hei3"} />
       <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
         <p>Det skrives ut <b>hei3</b>. <code>split</code> gir tre deler, så <code>deler.length</code> er 3. Feltet <code>deler[1]</code> er teksten <code>"hei"</code>, og de to settes sammen med <code>+</code>.</p>
       </LectureFold>

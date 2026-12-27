@@ -7,10 +7,28 @@ export function TemaJUnit() {
   return (
     <>
       <p>I øving 3 bruker du JUnit til å teste <code>CoffeeCup</code>. JUnit kjører hver metode merket med <code>@Test</code>. Den sjekker påstandene med <code>assertEquals</code>, <code>assertTrue</code> og <code>assertThrows</code>. Hver testmetode skal teste én ting og kunne kjøres alene.</p>
-      <p>Eksemplet vises uten kjøring her, siden JUnit ligger i utviklingsmiljøet du bruker, for eksempel VS Code eller IntelliJ. Det er vanlig å ha én testklasse per klasse, med navn som <code>KoppTest</code>.</p>
+      <p>Testene kjøres i utviklingsmiljøet du bruker, for eksempel VS Code eller IntelliJ, som har JUnit innebygd. Det er vanlig å ha én testklasse per klasse, med navn som <code>KoppTest</code>. Klassen <code>Kopp</code> er den samme som i tema 10.2.</p>
 
       <LessonCode language="java" code={`import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
+
+class Kopp {
+  private final double kapasitet;
+  private double innhold;
+
+  Kopp(double kapasitet) {
+    this.kapasitet = kapasitet;
+    this.innhold = 0;
+  }
+
+  void fyll(double mengde) {
+    innhold = Math.min(kapasitet, innhold + mengde);
+  }
+
+  double getInnhold() {
+    return innhold;
+  }
+}
 
 public class KoppTest {
   @Test
@@ -42,9 +60,9 @@ public class KoppTest {
       </CommonMistake>
 
       <h3>Prøv selv</h3>
-      <p><b>1.</b> Hva forteller JUnit hvis testen <code>fyllStopperVedKapasitet</code> over er riktig, men klassen har en feil og bruker <code>Math.max</code> i stedet for <code>Math.min</code>?</p>
+      <p><b>1.</b> Hva forteller JUnit hvis klassen <code>Kopp</code> har en feil og bruker <code>Math.max</code> i stedet for <code>Math.min</code> i <code>fyll</code>? Hvilke tester feiler?</p>
       <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
-        <p>Testen feiler. Med <code>Math.max</code> blir innholdet 5.0 i stedet for 2.0, og <code>assertEquals</code> rapporterer forventet 2.0 og faktisk 5.0. Det er den rapporten du leser for å finne feilen.</p>
+        <p>To tester feiler: <b>fyllStopperVedKapasitet</b> og <b>fyllMedNullGirTom</b>. Med <code>Math.max</code> blir innholdet 5.0 i stedet for 2.0, og 2.0 i stedet for 0.0. Testen <b>nyKoppErTom</b> består fortsatt, siden den ikke kaller <code>fyll</code>. JUnit viser forventet og faktisk verdi for hver feilende test.</p>
       </LectureFold>
     </>
   );

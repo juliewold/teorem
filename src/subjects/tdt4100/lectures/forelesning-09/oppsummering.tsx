@@ -1,4 +1,5 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
+import { LessonOutput } from "../../../../components/lesson/LessonOutput/LessonOutput";
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 
 // Oppsummering av forelesning 9. Svarene er lukket fra start.
@@ -31,6 +32,7 @@ public class Main {
     System.out.println(sum);
   }
 }`} />
+      <LessonOutput output={"42"} />
       <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
         <p>Det skrives ut <b>42</b>. Første linje gir 3 * 4 = 12, og andre gir 5 * 6 = 30. Summen er 42. Den tomme linjen etter det siste linjeskiftet gir ingen <code>nextLine()</code>, siden <code>hasNextLine()</code> er false.</p>
       </LectureFold>

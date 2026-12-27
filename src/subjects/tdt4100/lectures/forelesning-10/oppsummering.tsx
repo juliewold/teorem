@@ -1,4 +1,5 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
+import { LessonOutput } from "../../../../components/lesson/LessonOutput/LessonOutput";
 import { LessonCode } from "../../../../components/lesson/LessonCode/LessonCode";
 
 // Oppsummering av forelesning 10. Svarene er lukket fra start.
@@ -31,6 +32,7 @@ export function OppsummeringF10() {
     System.out.println(antallPartall(new int[] {}));
   }
 }`} />
+      <LessonOutput output={"3\n0"} />
       <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
         <p>Det skrives ut <b>3</b> og <b>0</b>. Tallene 2, 4 og 8 er partall. Den tomme tabellen gir 0, og løkken kjører aldri. Det er et godt testtilfelle, siden det er et grensetilfelle.</p>
       </LectureFold>
