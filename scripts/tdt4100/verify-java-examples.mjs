@@ -61,6 +61,12 @@ const ERROR_CASES = [
   { label: "tekst uten anførselstegn", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    String kurs = TDT4100;\n  }\n}\n", contains: "cannot find symbol" },
   { label: "desimal i int", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    int x = 5.5;\n  }\n}\n", contains: "possible lossy conversion from double to int" },
   { label: "final endres", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    final int MAKS = 10;\n    MAKS = 11;\n  }\n}\n", contains: "cannot assign a value to final variable MAKS" },
+  { label: "= i if", name: "Main", src: "public class Main {\n  public static void main(String[] args) {\n    int temperatur = 0;\n    if (temperatur = 0) {}\n  }\n}\n", contains: "int cannot be converted to boolean" },
+  { label: "ikke static fra main", name: "Main", src: "public class Main {\n  int tall() {\n    return 3;\n  }\n\n  public static void main(String[] args) {\n    System.out.println(tall());\n  }\n}\n", contains: "non-static method tall() cannot be referenced from a static context" },
+  { label: "mangler return", name: "Main", src: "public class Main {\n  static int f(int a) {\n  }\n  public static void main(String[] args) {}\n}\n", contains: "missing return statement" },
+  { label: "void som verdi", name: "Main", src: "public class Main {\n  static void skrivUt() {}\n  public static void main(String[] args) {\n    int y = skrivUt();\n  }\n}\n", contains: "void cannot be converted to int" },
+  { label: "konstruktør med feil antall", name: "Main", src: "class Konto {\n  Konto(String eier, double startsaldo) {}\n}\npublic class Main {\n  public static void main(String[] args) {\n    Konto k = new Konto();\n  }\n}\n", contains: "constructor Konto in class Konto cannot be applied to given types" },
+  { label: "privat felt utenfra", name: "Main", src: "class Konto {\n  private double saldo;\n}\npublic class Main {\n  public static void main(String[] args) {\n    Konto k = new Konto();\n    k.saldo = -1000;\n  }\n}\n", contains: "saldo has private access in Konto" },
 ];
 
 const work = mkdtempSync(join(tmpdir(), "tdt4100-java-"));
