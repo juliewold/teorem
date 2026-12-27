@@ -51,6 +51,7 @@ export function checkoutMessage(code: string) {
     case "UNAUTHENTICATED": return "Logg inn for å kjøpe tilgang.";
     case "REGISTERED_ACCOUNT_REQUIRED": return "Du må ha en vanlig konto for å kjøpe tilgang.";
     case "ALREADY_HAS_ACCESS": return "Du har allerede tilgang til dette.";
+    case "CHECKOUT_IN_PROGRESS": return "Det finnes allerede en betaling i gang for dette. Fullfør eller avbryt den først.";
     case "OFFER_NOT_FOUND": return "Tilbudet finnes ikke lenger.";
     case "FREE_OFFER": return "Dette er gratis, og krever ikke kjøp.";
     case "NOT_AVAILABLE": return "Betaling er ikke tilgjengelig akkurat nå.";

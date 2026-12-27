@@ -119,9 +119,11 @@ BEGIN
 END $$;
 
 -- 4. A refund that arrives before the completion is refused and not recorded, so Stripe retries it.
+-- The purchase belongs to a user with no earlier grant, so the completion is granted and not held for review.
 DO $$
 DECLARE r text;
 BEGIN
+  UPDATE public.purchases SET user_id = '30000000-0000-4000-8000-0000000000c1' WHERE id = '30000000-0000-4000-8000-0000000000d5';
   BEGIN
     r := public.process_stripe_event(pg_temp.ev('evt_1005', 'charge.refunded', pg_temp.charge('pi_d5', true)));
     RAISE EXCEPTION 'Failed: early refund was accepted';
@@ -135,13 +137,13 @@ BEGIN
   PERFORM pg_temp.expect_true('completion for the late refund is granted', r = 'granted');
   r := public.process_stripe_event(pg_temp.ev('evt_1005', 'charge.refunded', pg_temp.charge('pi_d5', true)));
   PERFORM pg_temp.expect_true('retried refund is applied', r = 'refunded');
-  PERFORM pg_temp.expect_true('refund revokes that purchase grant', NOT pg_temp.grant_active('30000000-0000-4000-8000-0000000000b1', 'tilbud-betaling-test', 'purchase', '30000000-0000-4000-8000-0000000000d5'));
+  PERFORM pg_temp.expect_true('refund revokes that purchase grant', NOT pg_temp.grant_active('30000000-0000-4000-8000-0000000000c1', 'tilbud-betaling-test', 'purchase', '30000000-0000-4000-8000-0000000000d5'));
   PERFORM pg_temp.expect_true('refunded purchase is marked refunded', pg_temp.status_of('30000000-0000-4000-8000-0000000000d5') = 'refunded');
   -- A completion that arrives after the refund does not bring access back.
   r := public.process_stripe_event(pg_temp.ev('evt_1007', 'checkout.session.completed',
     pg_temp.session('cs_test_b5', 'paid', 4900, 'pi_d5', '30000000-0000-4000-8000-0000000000d5')));
   PERFORM pg_temp.expect_true('late completion is ignored after refund', r = 'ignored_refunded');
-  PERFORM pg_temp.expect_true('late completion grants nothing', NOT pg_temp.grant_active('30000000-0000-4000-8000-0000000000b1', 'tilbud-betaling-test', 'purchase', '30000000-0000-4000-8000-0000000000d5'));
+  PERFORM pg_temp.expect_true('late completion grants nothing', NOT pg_temp.grant_active('30000000-0000-4000-8000-0000000000c1', 'tilbud-betaling-test', 'purchase', '30000000-0000-4000-8000-0000000000d5'));
 END $$;
 
 -- 5. A refund removes only its own purchase. A manual grant and another purchase for the same course stay.
@@ -325,6 +327,30 @@ BEGIN
   PERFORM pg_temp.expect_true('an unpublished offer keeps the subject for its buyer', 'testfag' = ANY (public.purchased_subject_ids()));
   RESET ROLE;
   PERFORM set_config('request.jwt.claims', '', true);
+END $$;
+
+-- 11. A second paid completion for an offer the user already owns is held for review, not granted twice.
+--     Its refund is still found through the Stripe IDs, and an amount mismatch keeps its IDs too.
+DO $$
+DECLARE r text;
+BEGIN
+  INSERT INTO public.purchases (id, user_id, offer_id, status, amount_ore, stripe_checkout_session_id) VALUES
+    ('30000000-0000-4000-8000-0000000000d6', '30000000-0000-4000-8000-0000000000a1', 'tilbud-betaling-test', 'pending', 4900, 'cs_test_a6'),
+    ('30000000-0000-4000-8000-0000000000d7', '30000000-0000-4000-8000-0000000000a1', 'tilbud-betaling-test', 'pending', 4900, 'cs_test_a7');
+  r := public.process_stripe_event(pg_temp.ev('evt_1016', 'checkout.session.completed',
+    pg_temp.session('cs_test_a6', 'paid', 4900, 'pi_a6', '30000000-0000-4000-8000-0000000000d6')));
+  PERFORM pg_temp.expect_true('second payment for an owned offer goes to review', r = 'review');
+  PERFORM pg_temp.expect_true('the review purchase has the reason ALREADY_OWNED', (SELECT review_reason FROM public.purchases WHERE id = '30000000-0000-4000-8000-0000000000d6') = 'ALREADY_OWNED');
+  PERFORM pg_temp.expect_true('the review purchase gets no grant', NOT pg_temp.grant_active('30000000-0000-4000-8000-0000000000a1', 'tilbud-betaling-test', 'purchase', '30000000-0000-4000-8000-0000000000d6'));
+  r := public.process_stripe_event(pg_temp.ev('evt_1017', 'charge.refunded', pg_temp.charge('pi_a6', true)));
+  PERFORM pg_temp.expect_true('a refund of a review purchase is found and applied', r = 'refunded');
+  PERFORM pg_temp.expect_true('the refunded review purchase is marked refunded', pg_temp.status_of('30000000-0000-4000-8000-0000000000d6') = 'refunded');
+
+  r := public.process_stripe_event(pg_temp.ev('evt_1018', 'checkout.session.completed',
+    pg_temp.session('cs_test_a7', 'paid', 1234, 'pi_a7', '30000000-0000-4000-8000-0000000000d7')));
+  PERFORM pg_temp.expect_true('an amount mismatch goes to review', r = 'review');
+  r := public.process_stripe_event(pg_temp.ev('evt_1019', 'charge.refunded', pg_temp.charge('pi_a7', true)));
+  PERFORM pg_temp.expect_true('a refund of an amount mismatch is found through its IDs', r = 'refunded');
 END $$;
 
 RESET ROLE;

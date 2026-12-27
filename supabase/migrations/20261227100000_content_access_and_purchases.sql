@@ -367,6 +367,12 @@ BEGIN
       RAISE EXCEPTION 'PURCHASE_NOT_FOUND' USING ERRCODE = 'P0002';
     END IF;
 
+    -- Link the Stripe IDs on every outcome, so a later refund can find this purchase even when it is in review.
+    UPDATE public.purchases SET
+      stripe_checkout_session_id = COALESCE(stripe_checkout_session_id, v_object->>'id'),
+      stripe_payment_intent_id = COALESCE(stripe_payment_intent_id, v_object->>'payment_intent')
+    WHERE id = v_purchase.id;
+
     IF v_object->>'payment_status' IS DISTINCT FROM 'paid' THEN
       v_result := 'waiting_for_payment';
     ELSIF v_purchase.status = 'refunded' THEN
@@ -377,12 +383,17 @@ BEGIN
       UPDATE public.purchases SET status = 'review', review_reason = 'AMOUNT_MISMATCH'
       WHERE id = v_purchase.id;
       v_result := 'review';
+    ELSIF EXISTS (
+      -- The user already has access from another source. The payment is kept for review, not granted twice.
+      SELECT 1 FROM public.content_access_grants AS g
+      WHERE g.user_id = v_purchase.user_id AND g.offer_id = v_purchase.offer_id AND g.status = 'active'
+        AND NOT (g.source_type = 'purchase' AND g.source_id = v_purchase.id::text)
+    ) THEN
+      UPDATE public.purchases SET status = 'review', review_reason = 'ALREADY_OWNED'
+      WHERE id = v_purchase.id;
+      v_result := 'review';
     ELSE
-      UPDATE public.purchases SET
-        status = 'paid',
-        stripe_checkout_session_id = COALESCE(stripe_checkout_session_id, v_object->>'id'),
-        stripe_payment_intent_id = COALESCE(v_object->>'payment_intent', stripe_payment_intent_id),
-        paid_at = COALESCE(paid_at, now())
+      UPDATE public.purchases SET status = 'paid', paid_at = COALESCE(paid_at, now())
       WHERE id = v_purchase.id;
       IF v_purchase.user_id IS NOT NULL THEN
         INSERT INTO public.content_access_grants (user_id, offer_id, source_type, source_id, status)

@@ -109,6 +109,14 @@ export function createCheckoutHandler(config: CheckoutConfig, transport: Fetch =
       if (!Array.isArray(grants)) return reply(503, "NOT_AVAILABLE");
       if (grants.length) return reply(409, "ALREADY_HAS_ACCESS");
 
+      // A checkout that is still open (its session lasts SESSION_SECONDS) blocks a second one, so two payments cannot
+      // be taken for the same offer by accident.
+      const since = encodeURIComponent(new Date(now() - SESSION_SECONDS * 1000).toISOString());
+      const open = await call(rest(`purchases?user_id=eq.${user.id}&offer_id=eq.${offer}&status=eq.pending&created_at=gt.${since}&select=id`), { headers: adminHeaders });
+      const openRows = open.ok ? await open.json() : null;
+      if (!Array.isArray(openRows)) return reply(503, "NOT_AVAILABLE");
+      if (openRows.length) return reply(409, "CHECKOUT_IN_PROGRESS");
+
       const created = await call(rest("purchases"), {
         method: "POST",
         headers: { ...adminHeaders, Prefer: "return=representation" },

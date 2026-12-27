@@ -98,8 +98,8 @@ npm run pilot:preview                    # http://localhost:4173
   Klienten bruker dem til låser, «Gratis»-merker og kjøpskort. Klienten avgjør ikke tilgang selv.
 - **Ressurser:** låser på læringsressurser (for eksempel pensumoppsummering) vises bare når et tilbud dekker hele fagets
   ressurser (`item_id` er tom). Piloten har ingen slike tilbud, så ingen ressurs er låst lokalt.
-- Kjøpsknappen virker ikke fullt ut. Edge Function `create-checkout-session` er ikke servert lokalt, og det finnes ingen Stripe-nøkler.
-  Knappen viser meldingen «Betaling er ikke tilgjengelig akkurat nå». Tilgang kan gis for testing med administratorens verktøy.
+- Stripe-testmodus kjøres lokalt med `scripts/local-pilot/payments.sh`. Hemmelighetene ligger i `~/.teorem-pilot/payments.env` (chmod 600),
+  utenfor repoet. Uten nøkler svarer funksjonene «Betaling er ikke tilgjengelig akkurat nå». Tilgang kan fortsatt gis med administratorens verktøy.
 - Et låst besøk på en forelesning lagrer ikke «Fortsett der du slapp». Bare forelesninger med synlig innhold lagres.
 - Kjøpskortet viser hvilke forelesninger tilbudet inkluderer, for eksempel «Inkluderer forelesning 2–12».
 - Lokal innlogging bruker `.env.local`, som peker mot den lokale stacken og overstyrer den vertsbaserte `.env`.
@@ -120,6 +120,11 @@ npm run pilot:preview                    # http://localhost:4173
 - Hendelse-ID-en skrives i `payment_events` i samme transaksjon som endringen. En feil ruller begge tilbake, og Stripe prøver på nytt.
   Webhooken svarer `500` ved alle feil og `2xx` bare når hendelsen er behandlet.
 - En gjentatt hendelse gir `duplicate` og ingen ny effekt.
+- **Dobbeltkjøp:** et kjøp for et tilbud brukeren allerede har tilgang til (fra et annet kjøp eller en manuell tildeling) får status `review` med
+  årsaken `ALREADY_OWNED`. Det gir ingen ny tilgang, og betalingen må refunderes manuelt. Automatisk refusjon er ikke bygget.
+- **Åpen betaling:** `create-checkout-session` svarer `CHECKOUT_IN_PROGRESS` (409) når brukeren har et kjøp for samme tilbud som er `pending`
+  og ikke eldre enn én time. Det hindrer to betalinger ved et uhell.
+- Stripe-ID-ene lagres på alle utfall, også `review`, slik at en senere refusjon alltid finner kjøpet.
 - `checkout.session.completed` og `checkout.session.async_payment_succeeded` gir tilgang bare når `payment_status = paid`.
 - Beløp og valuta sjekkes mot kjøpet. Avvik settes til `review` og gir ingen tilgang.
 - **Refusjon før fullføring:** kjøpet er ikke koblet til betalingen ennå, så hendelsen avvises og registreres ikke. Stripe prøver igjen.
@@ -176,8 +181,7 @@ modulene til den lokale piloten og kjører lekkasjekontrollen.
 
 ## Gjenstår
 
-- Stripe-testmodus og ende-til-ende-test. Krever Stripe-testnøkler og Stripe CLI. Tas i en egen arbeidsfase etter koordinering med
-  sikkerhetsgjennomgangen.
+- Ende-til-ende-test i Stripe-testmodus. Krever Stripe CLI-innlogging og en testnøkkel, se `scripts/local-pilot/payments.sh`.
 - Bekreft at `price_data` er tillatt i `mode=payment` i et live testmodus-kall.
 - Test samtidige leveringer av samme hendelse mot en ekte database.
 - Avgjør punktene under «Åpne beslutninger».

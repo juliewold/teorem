@@ -168,11 +168,12 @@ const CHECKOUT_CONFIG = {
 
 // Answers the Supabase and Stripe calls the handler makes. Each option can be changed by a test.
 function world(overrides = {}) {
-  const state = { offer: { id: "testtilbud-betaling", title: "Testkurs", price_ore: 4900, currency: "nok", is_published: true }, grants: [], stripe: "ok", ...overrides };
+  const state = { offer: { id: "testtilbud-betaling", title: "Testkurs", price_ore: 4900, currency: "nok", is_published: true }, grants: [], open: [], stripe: "ok", ...overrides };
   return recorder((url, init) => {
     if (url.endsWith("/auth/v1/user")) return jsonResponse(200, { id: USER, is_anonymous: false });
     if (url.includes("/rest/v1/content_offers?")) return jsonResponse(200, state.offer ? [state.offer] : []);
     if (url.includes("/rest/v1/content_access_grants?")) return jsonResponse(200, state.grants);
+    if (url.includes("/rest/v1/purchases?user_id=eq.")) return jsonResponse(200, state.open);
     if (url.endsWith("/rest/v1/purchases") && init.method === "POST") return jsonResponse(201, [{ id: PURCHASE }]);
     if (url.includes("/rest/v1/purchases?id=eq.")) return new Response(null, { status: 204 });
     if (url === "https://api.stripe.com/v1/checkout/sessions") {
@@ -217,6 +218,15 @@ test("checkout: a user who already has access is not charged again", async () =>
   const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }));
   assert.equal(response.status, 409);
   assert.equal(calls.some(call => call.url.endsWith("/rest/v1/purchases")), false);
+  assert.equal(calls.some(call => call.url.startsWith("https://api.stripe.com")), false);
+});
+
+test("checkout: a second checkout for the same offer is refused while the first is still open", async () => {
+  const { calls, transport } = world({ open: [{ id: "00000000-0000-4000-8000-0000000000d9" }] });
+  const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }));
+  assert.equal(response.status, 409);
+  assert.equal((await response.json()).code, "CHECKOUT_IN_PROGRESS");
+  assert.equal(calls.some(call => call.url.endsWith("/rest/v1/purchases") && call.init.method === "POST"), false);
   assert.equal(calls.some(call => call.url.startsWith("https://api.stripe.com")), false);
 });
 
