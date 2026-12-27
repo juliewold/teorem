@@ -4,7 +4,24 @@ Forelesningsmodulen lærer bort programmering i Python til studenter som aldri h
 Målet er at leseren kan følge og skrive kode for hånd, slik eksamen krever.
 Felles krav til struktur og kilder står i [standarden for pensumgjennomganger](pensumgjennomgang-standard.md).
 Navn, form og utseende på undervisningskomponentene står i [undervisningskomponenter](undervisningskomponenter.md), som gjelder foran
-denne siden. Mange av de felles formene bygger på dette faget. Undervisningen endres ikke før etter eksamen 9. januar 2027.
+denne siden. Mange av de felles formene bygger på dette faget.
+
+## Prioritering før eksamen 9. januar 2027
+
+Forelesningene kan endres før eksamen. Målet er at en student uten forkunnskaper kan lære hele pensum gjennom forelesningene.
+Arbeidet prioriteres i denne rekkefølgen:
+
+1. Pedagogisk kvalitet i pensumgjennomgangen.
+2. Faglig progresjon og forståelse.
+3. Eksamensrelevans og pensumdekning.
+4. Oppgaver og eksamenstrening.
+
+Hvert tema vurderes ut fra: om det forutsetter kunnskap studenten ikke har fått, om både hva koden gjør og hvorfor forklares,
+om eksemplene er forståelige og relevante, om viktige konsepter mangler, om rekkefølgen er naturlig, om innholdet er unødvendig
+komplisert eller repetitivt, og om det studenten trenger til eksamen dekkes.
+
+Åpenbare duplikater fjernes. Sporingstabeller beholdes der studenten skal lære eksamensmetoden. Tabelldesign og
+komponentarkitektur er ikke en del av dette arbeidet. Nye oppgaver lages først når pensumgjennomgangen er god nok.
 
 ## Slik bygges et tema
 
