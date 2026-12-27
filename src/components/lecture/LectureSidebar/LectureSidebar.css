@@ -175,3 +175,16 @@
   color: var(--app-muted);
   font-size: var(--text-12);
 }
+
+/* A locked theme: the lock replaces the reading circle, and the text is quieter than a readable theme. */
+.fl-root .lec-item.is-locked { color: var(--app-muted); }
+.fl-root .lec-item-lock {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  color: var(--app-muted);
+}

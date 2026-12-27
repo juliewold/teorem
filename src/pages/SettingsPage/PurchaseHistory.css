@@ -1,0 +1,37 @@
+.purchase-history {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.purchase-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.purchase-history-row:last-child {
+  border-bottom: 0;
+}
+
+.purchase-history-row h3 {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: var(--weight-semibold);
+}
+
+.purchase-history-row p {
+  margin: 0;
+  color: var(--app-muted);
+  font-size: var(--text-14);
+}
+
+.purchase-history-row strong {
+  font-weight: var(--weight-semibold);
+}

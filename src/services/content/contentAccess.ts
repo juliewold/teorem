@@ -1,7 +1,7 @@
 import { supabase } from "../../lib/supabase";
 import type { OfferState } from "./offerLabels.ts";
 
-export { lockedFeatureIds, offerItemLabels, type OfferItemState, type OfferState } from "./offerLabels.ts";
+export { lockedFeatureIds, type OfferItemState, type OfferState } from "./offerLabels.ts";
 
 // Content offers and access, shared by every subject. The server decides every access question; the browser only asks
 // and shows the answer. The same tables and functions cover a whole subject, one feature, one lecture and future packages.
@@ -92,16 +92,30 @@ export async function startCheckout(offerId: string, returnPath: string) {
   window.location.assign(data.url);
 }
 
-export type MyAccess = { id: string; source_type: string; granted_at: string; offer: { id: string; title: string } | null };
+// The subjects the signed-in user has paid for or been given access to, whether or not they are chosen on Min side.
+export async function listPurchasedSubjectIds(): Promise<string[]> {
+  const { data, error } = await supabase.rpc("purchased_subject_ids");
+  if (error || !Array.isArray(data)) throw new Error("Tilgangen din kunne ikke hentes.");
+  return data as string[];
+}
 
-// The signed-in user's active access. Row level security limits the result to their own rows.
-export async function listMyAccess(): Promise<MyAccess[]> {
-  const { data, error } = await supabase.from("content_access_grants")
-    .select("id, source_type, granted_at, offer:content_offers(id, title)")
-    .eq("status", "active")
-    .order("granted_at", { ascending: false });
-  if (error || !data) throw new Error("Tilgangen din kunne ikke hentes.");
-  return data as unknown as MyAccess[];
+export type MyPurchase = {
+  id: string;
+  status: "pending" | "paid" | "failed" | "expired" | "refunded" | "review";
+  amount_ore: number;
+  created_at: string;
+  paid_at: string | null;
+  refunded_at: string | null;
+  offer: { title: string } | null;
+};
+
+// The signed-in user's purchases, newest first. Row level security limits the result to their own rows.
+export async function listMyPurchases(): Promise<MyPurchase[]> {
+  const { data, error } = await supabase.from("purchases")
+    .select("id, status, amount_ore, created_at, paid_at, refunded_at, offer:content_offers(title)")
+    .order("created_at", { ascending: false });
+  if (error || !data) throw new Error("Kjøpshistorikken din kunne ikke hentes.");
+  return data as unknown as MyPurchase[];
 }
 
 export async function listOffersWithItems(): Promise<OfferWithItems[]> {

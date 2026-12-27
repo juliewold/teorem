@@ -1,11 +1,11 @@
-import { BookOpen, Check, ChevronDown } from "lucide-react";
+import { BookOpen, Check, ChevronDown, Lock } from "lucide-react";
 import { AccessMarker } from "../../content/AccessMarker/AccessMarker";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import type { Progress } from "../../../services/progress/progressService";
 import "./LectureSidebar.css";
 
 export type SidebarLecture = { key: string; heading: string; title: string; href: string; locked?: boolean; free?: boolean };
-export type SidebarTheme = { id: number; title: string; href: string; progress?: Progress };
+export type SidebarTheme = { id: number; title: string; href: string; progress?: Progress; locked?: boolean };
 
 type Props = {
   subjectCode: string;
@@ -23,6 +23,8 @@ export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overv
   const done = themes.filter(theme => theme.progress?.completed).length;
   const total = themes.length;
   const percent = total ? Math.round((done / total) * 100) : 0;
+  // A lecture the user has not bought has no reading progress to show.
+  const allLocked = total > 0 && themes.every(theme => theme.locked);
   const navRef = useRef<HTMLElement>(null);
   useRevealActiveTheme(navRef, [activeThemeId, currentLectureKey]);
 
@@ -34,19 +36,19 @@ export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overv
         <BookOpen size={16} aria-hidden="true" />
         <span>Oversikt og læringsmål</span>
       </a>
-      <div className="lec-progress">
+      {!allLocked && <div className="lec-progress">
         <p className="lec-progress-row"><span aria-hidden="true">Temaer</span> <span>{done} av {total} lest</span></p>
         <div className="lec-progress-bar" role="progressbar" aria-label="Lest i forelesningen"
           aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
           <span style={{ width: `${percent}%` }} />
         </div>
-      </div>
+      </div>}
       <div className="lec-scroll">
         <nav ref={navRef} aria-label="Temaer i forelesningen">
           <ol className="lec-list">
             {themes.map(theme => (
               <li key={theme.id}>
-                <ThemeLink href={theme.href} current={theme.id === activeThemeId} progress={theme.progress}>
+                <ThemeLink href={theme.href} current={theme.id === activeThemeId} progress={theme.progress} locked={theme.locked}>
                   {theme.title}
                 </ThemeLink>
               </li>
@@ -109,7 +111,7 @@ function LectureMenu({ subjectCode, lectures, current }: { subjectCode: string; 
               onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
               <span className="lec-menu-heading">{lecture.heading}</span>
               <span className="lec-menu-title">{lecture.title}</span>
-              <AccessMarker locked={Boolean(lecture.locked)} free={Boolean(lecture.free)} />
+              <AccessMarker locked={Boolean(lecture.locked)} free={Boolean(lecture.free)} labelled />
             </a>
           </li>
         ))}
@@ -132,15 +134,18 @@ function StatusCircle({ progress }: { progress?: Progress }) {
   );
 }
 
-function ThemeLink({ href, current, progress, children }: {
+function ThemeLink({ href, current, progress, locked, children }: {
   href: string;
   current: boolean;
   progress?: Progress;
+  locked?: boolean;
   children: ReactNode;
 }) {
+  const classes = ["lec-item", current ? "is-current" : "", locked ? "is-locked" : ""].filter(Boolean).join(" ");
   return (
-    <a href={href} className={current ? "lec-item is-current" : "lec-item"} aria-current={current ? "page" : undefined}>
-      <StatusCircle progress={progress} />
+    <a href={href} className={classes} aria-current={current ? "page" : undefined}>
+      {locked ? <span className="lec-item-lock" role="img" aria-label="Låst"><Lock size={13} aria-hidden="true" /></span>
+        : <StatusCircle progress={progress} />}
       <span className="lec-item-text">{children}</span>
     </a>
   );

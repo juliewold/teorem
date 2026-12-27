@@ -311,5 +311,21 @@ BEGIN
   PERFORM set_config('request.jwt.claims', '', true);
 END $$;
 
+-- 10. Purchased subjects are listed for the buyer only, and keep their access while the offer is unpublished.
+DO $$
+BEGIN
+  PERFORM pg_temp.expect_true('a visitor cannot ask for purchased subjects', NOT has_function_privilege('anon', 'public.purchased_subject_ids()', 'EXECUTE'));
+
+  PERFORM pg_temp.act('30000000-0000-4000-8000-0000000000b1');
+  PERFORM pg_temp.expect_true('a buyer sees the subject of the grant', 'testfag' = ANY (public.purchased_subject_ids()));
+  RESET ROLE;
+
+  UPDATE public.content_offers SET is_published = false WHERE id = 'tilbud-betaling-test';
+  PERFORM pg_temp.act('30000000-0000-4000-8000-0000000000b1');
+  PERFORM pg_temp.expect_true('an unpublished offer keeps the subject for its buyer', 'testfag' = ANY (public.purchased_subject_ids()));
+  RESET ROLE;
+  PERFORM set_config('request.jwt.claims', '', true);
+END $$;
+
 RESET ROLE;
 ROLLBACK;

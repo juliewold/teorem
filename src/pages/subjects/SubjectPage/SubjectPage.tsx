@@ -23,9 +23,9 @@ import { useCurriculumProgress } from "../../../hooks/useCurriculumProgress";
 import { readRecentLearning } from "../../../hooks/useRecentLearning";
 import { SubjectProgress } from "./SubjectProgress";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
-import { OfferPanel } from "../../../components/content/OfferPanel/OfferPanel";
+import { OfferPurchase } from "../../../components/content/OfferPurchase/OfferPurchase";
 import { useLectureAccess, useSubjectOffers } from "../../../hooks/useContentAccess";
-import { lockedFeatureIds, offerItemLabels } from "../../../services/content/contentAccess";
+import { lockedFeatureIds } from "../../../services/content/contentAccess";
 
 type Section = "laer-pensum" | "studiemateriale" | "oving";
 
@@ -133,7 +133,6 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
 
   // Offers to buy: paid offers the signed-in user does not have yet. Free offers are never sold, and a finished purchase hides the offer.
   const salesOffers = progress ? [] : (offers ?? []).filter(offer => offer.price_ore > 0 && !offer.owned);
-  const lectureTitles = new Map(pensumItems.map(item => [item.id, item.title]));
   const lockedFeatures = lockedFeatureIds(offers ?? []);
 
   return <main className={progress ? "subject-page page-container subject-page-tabs" : "subject-page page-container subject-overview"}>
@@ -180,9 +179,8 @@ function SubjectContent({ subjectId, progress, section, signedIn }: { subjectId:
       </header>
 
       {salesOffers.length > 0 && <section className="subject-offers" aria-label="Kjøp tilgang">
-        {salesOffers.map(offer => <OfferPanel key={offer.id} offer={offer} headingLevel={2}
-          includes={offerItemLabels(offer, key => lectureTitles.get(key))} signedIn={Boolean(user)}
-          returnPath={`/#/fag/${subjectId}`} />)}
+        {salesOffers.map(offer => <OfferPurchase key={offer.id} offer={offer} headingLevel={2}
+          signedIn={Boolean(user)} returnPath={`/#/fag/${subjectId}`} />)}
       </section>}
 
       {publications === undefined && <LoadingPlaceholder label="Laster publiseringsstatus…" />}

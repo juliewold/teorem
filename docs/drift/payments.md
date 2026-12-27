@@ -12,7 +12,8 @@ Branchen er `feat/payments-foundation`. Den er ikke merget til `main`.
 | Stripe-webhook | `supabase/functions/stripe-webhook/` |
 | Tjeneste i appen | `src/services/content/contentAccess.ts`, `protectedModules.ts`, `protectedManifest.ts` |
 | Låst forelesning | `src/components/lecture/LectureLocked/`, `useLockedLectures.ts` |
-| Min side: kjøp og tilgang | `src/pages/subjects/MySubjectsPage/MySubjectsPage.tsx` |
+| Min side: kjøpte fag vises som fagkort | `src/pages/subjects/MySubjectsPage/MySubjectsPage.tsx` |
+| Kjøpshistorikk under Konto | `src/pages/SettingsPage/PurchaseHistory.tsx` |
 | Admin: tilbud og manuell tilgang | `src/pages/admin/AdminPage/ContentOffersPanel.tsx` |
 | Byggesteg for beskyttet innhold | `scripts/content-protection/` |
 | Lokal pilot | `scripts/local-pilot/`, `supabase/pilot/seed.sql` |
@@ -46,6 +47,9 @@ Funksjoner i `study_access`:
   `CONTENT_ACCESS_DENIED`.
 
 Det er ikke koblet noe til `semester_subjects`. Tilgang til kjøpt innhold påvirkes ikke av fagvalget på Min side.
+
+Kjøpte fag vises på Min side selv når de ikke er valgt. Funksjonen `purchased_subject_ids()` leser tilgangen direkte, slik at et
+tilbud som senere skjules, fortsatt viser faget for kjøperen.
 
 ## Beskyttet innhold (alternativ A)
 
@@ -97,6 +101,8 @@ npm run pilot:preview                    # http://localhost:4173
 - Kjøpsknappen virker ikke fullt ut. Edge Function `create-checkout-session` er ikke servert lokalt, og det finnes ingen Stripe-nøkler.
   Knappen viser meldingen «Betaling er ikke tilgjengelig akkurat nå». Tilgang kan gis for testing med administratorens verktøy.
 - Lokal innlogging bruker `.env.local`, som peker mot den lokale stacken og overstyrer den vertsbaserte `.env`.
+- Etter `--reset` får kontoene nye ID-er. En nettleserøkt med den gamle ID-en logges ut automatisk ved neste innlasting. Før dette ga
+  den feilen «Kunne ikke lagre fagvalget», fordi `semester_subjects` peker til `auth.users`.
 
 ## Kjøpsflyten
 
@@ -174,7 +180,7 @@ modulene til den lokale piloten og kjører lekkasjekontrollen.
 - Test samtidige leveringer av samme hendelse mot en ekte database.
 - Avgjør punktene under «Åpne beslutninger».
 - Den lokale piloten er testet i den innebygde nettleseren med smal skjerm (468 px). Testet: elev uten kjøp, betalende elev, administrator, lys og mørk modus. Firefox, Safari og vanlig desktop-bredde er ikke testet.
-- Admin-panelet og Min side-seksjonen er ikke gjennomgått av designansvarlig.
+- Admin-panelet, kjøpskortet og kjøpshistorikken er ikke gjennomgått av designansvarlig.
 - Pakker, abonnement og MVA er ikke bygget.
 - Ressurslåser er ikke testet med et ekte tilbud for hele faget. Logikken er på plass (`lockedFeatureIds`), men det finnes ingen data for det.
 - Beskyttede deler lastes som blob-URL-er og frigjøres etter at modulen er importert. Dynamiske importer som kjøres senere i en

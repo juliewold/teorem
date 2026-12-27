@@ -20,3 +20,13 @@
   display: inline-flex;
   color: var(--app-muted);
 }
+
+.access-marker-lock.is-labelled {
+  gap: var(--space-4);
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--app-soft);
+  font-size: var(--text-12);
+  font-weight: var(--weight-medium);
+  line-height: 1.6;
+}

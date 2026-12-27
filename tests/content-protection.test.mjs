@@ -15,7 +15,7 @@ async function load(path) {
 }
 
 const { rewriteModuleImports, relativeImportNames } = await load("src/services/content/rewriteModuleImports.ts");
-const { lockedFeatureIds, offerItemLabels } = await load("src/services/content/offerLabels.ts");
+const { lockedFeatureIds } = await load("src/services/content/offerLabels.ts");
 const BASE = "https://teorem.example/";
 
 test("rewriteModuleImports: relative imports point at the public assets folder", () => {
@@ -73,16 +73,3 @@ test("a feature is locked as a whole only when a feature-level item is not unloc
   assert.deepEqual([...lockedFeatureIds([])], []);
 });
 
-test("offer labels name lectures in lecture order and a whole feature plainly", () => {
-  const offer = {
-    id: "itgk", price_ore: 19900, owned: false,
-    items: [
-      { feature_id: "curriculum", item_id: "f10", unlocked: false },
-      { feature_id: "curriculum", item_id: "f2", unlocked: false },
-      { feature_id: "curriculum", item_id: null, unlocked: false },
-    ],
-  };
-  const titles = new Map([["f2", "Utskrift"], ["f10", "Filer"]]);
-  assert.deepEqual([...offerItemLabels(offer, key => titles.get(key))], ["Hele faget", "Utskrift", "Filer"]);
-  assert.deepEqual([...offerItemLabels({ ...offer, items: [{ feature_id: "curriculum", item_id: "f9", unlocked: false }] }, () => undefined)], ["f9"]);
-});

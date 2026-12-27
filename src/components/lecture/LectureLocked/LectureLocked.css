@@ -1,6 +1,6 @@
 .lecture-locked {
   display: grid;
-  gap: var(--space-16);
+  gap: var(--space-12);
   max-width: 42rem;
 }
 

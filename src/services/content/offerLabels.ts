@@ -13,11 +13,3 @@ export function lockedFeatureIds(offers: readonly OfferState[]): Set<string> {
   }
   return locked;
 }
-
-// What an offer includes, in lecture order. A lecture is named by its title when the caller knows it, otherwise by its key.
-// An item without a lecture covers the whole subject or feature.
-export function offerItemLabels(offer: OfferState, lectureTitle: (key: string) => string | undefined): string[] {
-  const items = [...offer.items].sort((a, b) => (a.feature_id ?? "").localeCompare(b.feature_id ?? "")
-    || (a.item_id ?? "").localeCompare(b.item_id ?? "", "nb", { numeric: true }));
-  return items.map(item => (item.item_id === null ? "Hele faget" : lectureTitle(item.item_id) ?? item.item_id));
-}

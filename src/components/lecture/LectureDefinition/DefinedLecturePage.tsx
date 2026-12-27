@@ -71,13 +71,12 @@ function LockedLecture({ lecture, subjectId, subjectCode, subjectHref, featureId
   const sidebar = (
     <LectureSidebar subjectCode={subjectCode} lectures={lectures.map(item => ({ ...item, href: item.href + search }))}
       currentLectureKey={lecture.key} overviewHref={base}
-      themes={lecture.topics.map(topic => ({ id: topic.id, title: topic.title, href: `${base}/${topic.id}` }))}
+      themes={lecture.topics.map(topic => ({ id: topic.id, title: topic.title, href: `${base}/${topic.id}`, locked: true }))}
       activeThemeId={null} />
   );
   return (
     <LectureLayout backHref={subjectHref} backLabel="Fagsiden" sidebar={sidebar} sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
-      <LectureLocked lecture={lecture} subjectId={subjectId} featureId={featureId} itemId={lecture.key} lectures={lectures}
-        returnPath={`/${base}`} />
+      <LectureLocked lecture={lecture} subjectId={subjectId} featureId={featureId} itemId={lecture.key} returnPath={`/${base}`} />
     </LectureLayout>
   );
 }

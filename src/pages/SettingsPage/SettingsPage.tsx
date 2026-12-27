@@ -10,6 +10,7 @@ import { hasPasswordLogin } from "../../services/auth/googleSignInRules";
 import { buildAccountExport, downloadAccountExport } from "../../services/account/accountDataExportService";
 import { removeDrafts } from "../../services/notes/privateNoteDrafts";
 import { clearYoutubeChoice, getYoutubeChoice, type YoutubeChoice } from "../../services/media/youtubeConsent";
+import { PurchaseHistory } from "./PurchaseHistory";
 
 export const SettingsPage = () => {
   const { dark, toggleTheme } = useTheme();
@@ -144,6 +145,8 @@ export const SettingsPage = () => {
             </a>
           </div>
         </section>
+
+        <PurchaseHistory />
 
         <section className="ui-panel settings-card" aria-labelledby="my-data-title">
           <h2 id="my-data-title">Dine data</h2>

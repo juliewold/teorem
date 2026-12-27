@@ -10,7 +10,7 @@ import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { readRecentLearning } from "../../../hooks/useRecentLearning";
 import { subjects } from "../../../subjects/registry";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
-import { listMyAccess, type MyAccess } from "../../../services/content/contentAccess";
+import { listPurchasedSubjectIds } from "../../../services/content/contentAccess";
 import type { SemesterSubject } from "../../../services/subjects/semesterSubjectsService";
 import "./MySubjectsPage.css";
 import "../../../styles/pageHeading.css";
@@ -22,6 +22,7 @@ export const MySubjectsPage = () => {
   const { semesterSubjects, semesterSubjectsError } = useSemesterSubjects();
   const [publications, setPublications] = useState<Map<string, boolean>>();
   const [statusError, setStatusError] = useState(false);
+  const [purchasedIds, setPurchasedIds] = useState<string[]>([]);
   useEffect(() => {
     const request = new AbortController();
     void getSubjectPublications(subjectIds, request.signal).then(rows => {
@@ -33,10 +34,27 @@ export const MySubjectsPage = () => {
     return () => request.abort();
   }, []);
 
+  // Bought subjects are shown even when they are not chosen, so access never depends on the subject selection.
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    void listPurchasedSubjectIds().then(ids => {
+      if (active) setPurchasedIds(ids);
+    }).catch(() => {
+      if (active) setPurchasedIds([]);
+    });
+    return () => { active = false; };
+  }, [user]);
+  const chosenIds = new Set(semesterSubjects.map(subject => subject.subjectId));
+  const mySubjects: MySubject[] = [
+    ...semesterSubjects.map(saved => ({ subjectId: saved.subjectId, customCode: saved.customCode, customName: saved.customName })),
+    ...purchasedIds.filter(id => !chosenIds.has(id)).map(id => ({ subjectId: id, customCode: null, customName: null })),
+  ];
+
   const recent = readRecentLearning(user?.id);
   const recentSubject = subjects.find(subject => subject.id === recent?.subjectId);
   const canResume = recent && recentSubject && (isAdmin || publications?.get(recent.subjectId) === true);
-  const empty = !semesterSubjects.length && !semesterSubjectsError;
+  const empty = !mySubjects.length && !semesterSubjectsError;
   const pickerLink = <Link className={buttonClass("quiet", "small")} to="/min-side/fag">
     {empty ? <Plus size={16} aria-hidden="true" /> : <Pencil size={16} aria-hidden="true" />} {empty ? "Legg til fag" : "Endre fag"}
   </Link>;
@@ -66,60 +84,30 @@ export const MySubjectsPage = () => {
         <p>Legg til fagene du ønsker å jobbe med, så får du dem samlet her.</p>
         {pickerLink}
       </div>}
-      {semesterSubjects.length > 0 && <div className="subject-card-grid">
-        {semesterSubjects.map(saved => {
-          const known = subjectIds.includes(saved.subjectId);
-          const published = publications?.get(saved.subjectId);
-          return <PersonalSubjectCard key={saved.subjectId} saved={saved}
+      {mySubjects.length > 0 && <div className="subject-card-grid">
+        {mySubjects.map(item => {
+          const known = subjectIds.includes(item.subjectId);
+          const published = publications?.get(item.subjectId);
+          return <PersonalSubjectCard key={item.subjectId} subject={item}
             canOpen={isAdmin || !known || published === true}
             unavailable={published === false} />;
         })}
       </div>}
     </section>
-    <AccessSection />
   </main>;
 };
 
-// Purchases and access on one place. The list is read with row level security, so it only shows the signed-in user's rows.
-function AccessSection() {
-  const { user } = useContext(AuthContext);
-  const [access, setAccess] = useState<MyAccess[] | null>(null);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    if (!user) return;
-    let active = true;
-    void listMyAccess().then(rows => {
-      if (active) setAccess(rows);
-    }).catch(() => {
-      if (active) setFailed(true);
-    });
-    return () => { active = false; };
-  }, [user]);
+type MySubject = Pick<SemesterSubject, "subjectId" | "customCode" | "customName">;
 
-  if (!user) return null;
-  return <section className="my-access" aria-labelledby="mine-kjop">
-    <h2 id="mine-kjop">Mine kjøp og tilgang</h2>
-    {failed && <p role="alert">Tilgangen din kunne ikke hentes. Prøv igjen senere.</p>}
-    {!failed && access === null && <p>Laster tilgang …</p>}
-    {access && access.length === 0 && <p>Du har ingen kjøp eller tilganger ennå.</p>}
-    {access && access.length > 0 && <ul className="my-access-list">
-      {access.map(entry => <li key={entry.id}>
-        <strong>{entry.offer?.title ?? "Tilgang"}</strong>
-        <span>{entry.source_type === "purchase" ? "Kjøpt" : entry.source_type === "manual" ? "Gitt av Teorem" : "Pakke"} · {new Date(entry.granted_at).toLocaleDateString("nb-NO")}</span>
-      </li>)}
-    </ul>}
-  </section>;
-}
-
-function PersonalSubjectCard({ saved, canOpen, unavailable }: { saved: SemesterSubject; canOpen: boolean; unavailable: boolean }) {
-  const subject = subjects.find(item => item.id === saved.subjectId);
-  const code = saved.customCode ?? subject?.code ?? saved.subjectId.toUpperCase();
-  const name = saved.customName ?? subject?.name ?? saved.subjectId;
-  const to = `/fag/${encodeURIComponent(saved.subjectId)}?fra=din-side`;
-  const { subjectProgress, isLoading, errorMessage } = useSubjectProgress(canOpen ? saved.subjectId : undefined);
+function PersonalSubjectCard({ subject: item, canOpen, unavailable }: { subject: MySubject; canOpen: boolean; unavailable: boolean }) {
+  const subject = subjects.find(entry => entry.id === item.subjectId);
+  const code = item.customCode ?? subject?.code ?? item.subjectId.toUpperCase();
+  const name = item.customName ?? subject?.name ?? item.subjectId;
+  const to = `/fag/${encodeURIComponent(item.subjectId)}?fra=din-side`;
+  const { subjectProgress, isLoading, errorMessage } = useSubjectProgress(canOpen ? item.subjectId : undefined);
 
   return <article className="personal-subject-card">
-    <SubjectCard id={saved.subjectId} code={code} name={name} color={subject?.color} icon={subject?.icon}
+    <SubjectCard id={item.subjectId} code={code} name={name} color={subject?.color} icon={subject?.icon}
       to={to} isEmpty={!canOpen} emptyText={!canOpen && unavailable ? "Under utvikling" : undefined}
       footer={canOpen ? <div className="personal-subject-progress">
         {errorMessage && <span>Kunne ikke hente fremdriften</span>}

@@ -41,35 +41,3 @@
 .personal-subject-progress progress::-webkit-progress-bar { background: var(--app-border); border-radius: var(--radius-pill); }
 .personal-subject-progress progress::-webkit-progress-value { background: var(--subject-accent, var(--app-accent)); border-radius: var(--radius-pill); }
 .personal-subject-progress progress::-moz-progress-bar { background: var(--subject-accent, var(--app-accent)); border-radius: var(--radius-pill); }
-
-.my-access {
-  display: grid;
-  gap: var(--space-8);
-  margin-top: var(--space-32);
-}
-
-.my-access h2 {
-  margin: 0;
-  font-size: var(--text-20);
-}
-
-.my-access-list {
-  display: grid;
-  gap: var(--space-8);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.my-access-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-8);
-}
-
-.my-access-list span {
-  color: var(--app-muted);
-  font-size: var(--text-14);
-}
