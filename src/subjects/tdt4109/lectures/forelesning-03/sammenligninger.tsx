@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { Utregning } from "../shared/utregning";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
@@ -57,8 +57,8 @@ export function TemaSammenligninger() {
       <VanligFeil>Tall fra <code>input()</code> er tekst. Glemmer du <code>int()</code>, er <code>svar == 5</code> alltid <code>False</code>, også når brukeren skriver 5.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov1} />
         <p>På linje 3 regnes <code>a + 5</code> ut først, så sammenlignes 9 med 9, og til slutt får <code>c</code> svaret.</p>
+        <SporingSvar kode={PROGRAM.prov1} />
       </>}>
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov1} />

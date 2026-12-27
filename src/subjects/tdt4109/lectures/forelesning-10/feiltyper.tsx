@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { SporingSvar } from "../shared/kodesporing";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
 import { Kjor } from "./kjor";
@@ -52,7 +52,7 @@ export function TemaFeiltyper() {
       <ProvSelv svar={<>
         <Kjor navn="prov6" />
         <p><code>10 // 5</code> er 2. Nøkkelen <code>"b"</code> gir 0, og delingen feiler: B. Nøkkelen <code>"c"</code> gir teksten <code>"2"</code>, og <code>10 // "2"</code> er TypeError, som bare den siste fanger: C. Nøkkelen <code>"d"</code> finnes ikke: A.</p>
-        <Sporing kode={PROGRAM.prov6} utenKode />
+        <SporingSvar kode={PROGRAM.prov6} />
       </>}>
         <p>Hvilke fire verdier skrives ut?</p>
         <Kode kode={PROGRAM.prov6} />

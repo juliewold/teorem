@@ -68,7 +68,7 @@ export function TemaTekst() {
       <p>Samme tegn kan gjøre ulike ting. Python ser på typene på begge sider av operatoren før den bestemmer seg. Hvis operatoren ikke finnes for de typene, stopper programmet med en feil.</p>
 
       <h3>Pluss skjøter tekst</h3>
-      <Tabell kolonner={["Uttrykk", "Svar", ""]} rader={[rad("4 + 5", "To tall legges sammen"), rad("\"4\" + \"5\"", "To tekster skjøtes")]} />
+      <Tabell kolonner={["Uttrykk", "Svar", "Hva skjer"]} rader={[rad("4 + 5", "To tall legges sammen"), rad("\"4\" + \"5\"", "To tekster skjøtes")]} />
       <p>Pluss legger ikke til mellomrom. Vil du ha det, må det stå i en av tekstene. <code>"sol" + "skinn"</code> gir <Svar uttrykk={'"sol" + "skinn"'} />, og <code>"god " + "jul"</code> gir <Svar uttrykk={'"god " + "jul"'} />.</p>
 
       <h3>Gange gjentar tekst</h3>

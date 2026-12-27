@@ -29,7 +29,7 @@ export function TemaOperatorer() {
       <Tabell kolonner={["Uttrykk", "Svar", "Betydning"]} rader={[rad("9 + 4", "Addisjon (pluss)"), rad("9 - 4", "Subtraksjon (minus)"), rad("9 * 4", "Multiplikasjon (gange)")]} />
 
       <h3>Deling gir alltid flyttall</h3>
-      <Tabell kolonner={["Uttrykk", "Svar", ""]} rader={[rad("9 / 4", "Går ikke opp"), rad("8 / 4", "Går opp, men svaret er likevel float")]} />
+      <Tabell kolonner={["Uttrykk", "Svar", "Hva skjer"]} rader={[rad("9 / 4", "Går ikke opp"), rad("8 / 4", "Går opp, men svaret er likevel float")]} />
       <p>Python velger float for all divisjon med <code>/</code>. Da slipper typen å avhenge av om akkurat disse tallene går opp i hverandre.</p>
 
       <h3>Hele grupper og rest</h3>

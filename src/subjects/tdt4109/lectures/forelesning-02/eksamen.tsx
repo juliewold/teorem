@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Kodesporing, Sporing } from "../shared/kodesporing";
+import { Kodesporing, SporingSvar } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { EKSAMEN, PROGRAM, SVAR } from "./eksempler";
 
@@ -83,7 +83,7 @@ export function TemaEksamen() {
       />
       <ProvSelv svar={<>
         <p>Riktig rekkefølge er <b>E, C, F, A, D, B</b>. Funksjonen som blir kalt sist, blir ferdig først.</p>
-        <Sporing kode={PROGRAM.sekvens} />
+        <SporingSvar kode={PROGRAM.sekvens} />
       </>}>
         <p>Skriv bokstavene i riktig rekkefølge.</p>
       </ProvSelv>

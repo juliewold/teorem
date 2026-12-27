@@ -1,7 +1,7 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { SporingSvar } from "../shared/kodesporing";
 import { Testtabell } from "../shared/valg";
 import { PROGRAM, TESTER } from "./eksempler";
 import { FORSTE_LANGE } from "./oppgaver";
@@ -58,8 +58,8 @@ export function TemaNarSlutter() {
       />
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov5} />
         <p>7 blir til 12 på linje 4 og gir «middels». 2 blir til 7, som ikke er over 10, og da er det ingen <code>return</code> igjen.</p>
+        <SporingSvar kode={PROGRAM.prov5} />
       </>}>
         <p>Hvilke tre linjer skrives ut?</p>
         <Kode kode={PROGRAM.prov5} />

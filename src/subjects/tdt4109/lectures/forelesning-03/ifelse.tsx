@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { Veier } from "../shared/valg";
 import { Deler } from "../shared/verdier";
 import { PROGRAM, VEIER } from "./eksempler";
@@ -41,8 +41,8 @@ export function TemaIfElse() {
       <VanligFeil><code>else</code> skal stå på samme innrykk som <code>if</code>, og den har aldri en betingelse. <code>else grader &gt; 0:</code> er en syntaksfeil.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov2} />
         <p>Den første <code>if</code>-en endrer <code>x</code> til 4. Den andre er en ny sjekk som bruker den <i>nye</i> verdien. 4 er et partall, så <code>x</code> blir 2.</p>
+        <SporingSvar kode={PROGRAM.prov2} />
       </>}>
         <p>Hva skrives ut? Noter verdien til <code>x</code> etter hver linje.</p>
         <Kode kode={PROGRAM.prov2} />

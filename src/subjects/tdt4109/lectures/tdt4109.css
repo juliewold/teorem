@@ -107,6 +107,8 @@
 .fl-root .itgk-tabell :is(th,td) { padding: 9px 16px; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; vertical-align: baseline; line-height: 1.5; }
 .fl-root .itgk-tabell thead th { background: color-mix(in srgb, var(--accent-soft) 55%, transparent); border-bottom-color: var(--line); vertical-align: bottom; }
 .fl-root .itgk-tabell tbody tr:last-child :is(th,td) { border-bottom: 0; }
+.fl-root .itgk-tabell:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fl-root .itgk-rull { margin: -12px 0 18px; color: var(--muted); font-size: 0.85rem; }
 .fl-root .itgk-tabell th { color: var(--muted); font-size: 0.85rem; font-weight: var(--weight-semibold); }
 .fl-root .itgk-tabell td > code { white-space: nowrap; }
 /* Riktig og galt har symbol i tillegg til farge, så fargen ikke står alene. */
@@ -305,7 +307,7 @@
   .fl-root .itgk-tallinje :is(th,td):not(:first-child) { flex: 1 1 0; padding: 5px 0; font-size: 0.75rem; }
   .fl-root .itgk-tallinje i { width: 10px; height: 10px; }
   .fl-root .itgk-tabell table { font-size: 0.88rem; }
-  .fl-root .itgk-tabell :is(th,td) { padding: 8px 10px; }
+  .fl-root .itgk-tabell :is(th,td) { padding: 8px 6px; }
   /* Lange uttrykk brytes ved mellomrom, så hele raden får plass. */
   .fl-root .itgk-tabell :is(td > code, .itgk-verdi, .itgk-variabel) { white-space: normal; }
   .fl-root .itgk-utdrag td { min-width: 0; }
@@ -361,13 +363,18 @@
 .fl-root .itgk-utskrift { padding: 6px 14px 8px 2.6rem; }
 .fl-root .itgk-utskrift-tittel { margin-bottom: 0; }
 .fl-root .itgk-linje.is-endret { background: var(--itgk-kode-endret); box-shadow: inset 3px 0 0 var(--itgk-kode-tall); }
-/* Sporing: koden og sporingstabellen står ved siden av hverandre når containeren er bred nok. Under det stables de. */
-.fl-root .itgk-sporing { container-type: inline-size; }
-@container (min-width: 46rem) {
-  .fl-root .itgk-sporing-rad.har-kode { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 0 28px; align-items: start; }
-  .fl-root .itgk-sporing-rad.har-kode > .itgk-kode { margin-top: 16px; }
-  .fl-root .itgk-sporing-rad.har-kode > .itgk-tabell { margin-top: 16px; }
-}
+/* Sporing: koden står over sporingstabellen, og tabellen får hele bredden. Den står aldri ved siden av koden, for da blir den for smal til å leses. */
+/* Svaret på «Prøv selv»: de viktigste stegene først, og hele sporingen bak en folding. */
+/* Ved kall står variablene i samme rad, ikke stablet over hverandre, og «Hvor» brytes ikke. Det gir kortere rader. */
+.fl-root .itgk-sporing .itgk-variabel { display: inline-block; margin-right: 0.9em; }
+.fl-root .itgk-sporing .itgk-hvor { white-space: nowrap; }
+@media (max-width: 600px) { .fl-root .itgk-sporing .itgk-hvor { white-space: normal; } }
+.fl-root .itgk-sporing-svar { margin: 14px 0 0; }
+.fl-root .itgk-hovedsteg { margin: 0 0 10px; padding: 0; list-style: none; }
+.fl-root .itgk-hovedsteg li { display: flex; gap: 14px; padding: 5px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+.fl-root .itgk-hovedsteg li:last-child { border-bottom: 0; }
+.fl-root .itgk-hovedsteg-linje { flex: 0 0 4.75rem; color: var(--muted); font-size: 0.85rem; font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.fl-root .itgk-hovedsteg code { white-space: normal; }
 @media (max-width: 600px) { .fl-root .itgk-kode.is-side { grid-template-columns: minmax(0, 1fr); } }
 
 /* Stegvis: knappene står på samme plass i alle steg, og tellingen har fast bredde. */

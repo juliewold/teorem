@@ -1,7 +1,7 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { SporingSvar } from "../shared/kodesporing";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
 import { RAD_SUMMER } from "./oppgaver";
@@ -48,8 +48,8 @@ export function TemaListerILister() {
       <p>Kolonner, matriser og regning med hele tabeller kommer i forelesning 8.</p>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov10} />
         <p>Etter linje 3 er rad 0 og rad 2 den samme listen. Når linje 4 endrer den ene, endres begge.</p>
+        <SporingSvar kode={PROGRAM.prov10} />
       </>}>
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov10} />

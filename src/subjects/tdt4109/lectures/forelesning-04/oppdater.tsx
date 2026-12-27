@@ -1,6 +1,6 @@
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Sporing } from "../shared/kodesporing";
+import { Sporing, SporingSvar } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 
 // Tema 4.1: gi en variabel en ny verdi ut fra den gamle.
@@ -33,8 +33,8 @@ export function TemaOppdater() {
       <VanligFeil>Rekkefølgen på tegnene betyr noe. <code>x =+ 5</code> er lov, men betyr <code>x = 5</code>. Da er den gamle verdien borte, og Python sier ikke fra.</VanligFeil>
 
       <ProvSelv svar={<>
-        <Sporing kode={PROGRAM.prov1} />
         <p>På linje 4 er <code>a</code> allerede 9. Derfor blir <code>b</code> 2 · 9 = 18, ikke 2 · 7. At <code>a</code> endres på linje 5, påvirker ikke <code>b</code>.</p>
+        <SporingSvar kode={PROGRAM.prov1} />
       </>}>
         <p>Hva skrives ut?</p>
         <Kode kode={PROGRAM.prov1} />
