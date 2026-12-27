@@ -1,5 +1,6 @@
 import { Children, useContext, type ReactNode } from "react";
 import { RevealContext } from "./reveal";
+import "./figureKit.css";
 
 // Shared drawing helpers for lesson figures. Colours come from CSS classes (lf-*)
 // in Curriculum.css, so every figure follows the light and dark themes.
