@@ -181,7 +181,10 @@ modulene til den lokale piloten og kjører lekkasjekontrollen.
 
 ## Gjenstår
 
-- Ende-til-ende-test i Stripe-testmodus. Krever Stripe CLI-innlogging og en testnøkkel, se `scripts/local-pilot/payments.sh`.
+- Ende-til-ende i Stripe-sandbox er gjort lokalt, med `scripts/local-pilot/payments.sh` og `stripe listen`: avbrutt betaling, gjentatt hendelse,
+  dobbeltkjøp, vellykket betaling, opplåsing av innhold og refusjon med tilgang fjernet. `ALREADY_OWNED` er ikke testet ende-til-ende,
+  fordi dobbeltkjøpsguarden stopper to åpne betalinger; den dekkes av databasetesten.
+- Refusjon er manuell. Automatisk refusjon er ikke bygget.
 - Bekreft at `price_data` er tillatt i `mode=payment` i et live testmodus-kall.
 - Test samtidige leveringer av samme hendelse mot en ekte database.
 - Avgjør punktene under «Åpne beslutninger».
