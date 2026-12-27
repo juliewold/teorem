@@ -11,6 +11,8 @@ rm -f "$PILOT"/supabase/migrations/*.sql
 cp "$ROOT"/supabase/migrations/*.sql "$PILOT/supabase/migrations/"
 cp "$ROOT/scripts/local-pilot/config.toml" "$PILOT/supabase/config.toml"
 cp "$ROOT/supabase/pilot/seed.sql" "$PILOT/supabase/seed.sql"
+rm -rf "$PILOT/supabase/functions"
+cp -R "$ROOT/supabase/functions" "$PILOT/supabase/functions"
 
 if [ "${1:-}" = "--reset" ]; then
   supabase stop --no-backup --workdir "$PILOT" >/dev/null 2>&1 || true
