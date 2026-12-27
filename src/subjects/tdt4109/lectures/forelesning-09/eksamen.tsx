@@ -11,7 +11,7 @@ const fil = (navn: keyof typeof FILER) => Object.values(FILER[navn] ?? {})[0];
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Ordbøker kommer både i korte oppgaver og som datastruktur i den lange delen. JSON er nytt i pensum i 2026.</p>
+      <p>Ordbøker kommer både i korte oppgaver og som datastruktur i den lange delen. JSON er med i pensum for 2026, og øvingsforelesningene i uke 41 og 42 bruker det.</p>
 
       <h3>Oppgave 1: Oppslag i en ordbok</h3>
       <Kode kode={'d = {"a": 2, "b": 7}'} />
