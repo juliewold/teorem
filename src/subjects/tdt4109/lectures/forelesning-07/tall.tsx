@@ -16,7 +16,7 @@ export function TemaTall() {
       <h3>Tid med kolon</h3>
       <Splitt uttrykk="'3:45'" skille=":" />
       <KodeMedUtskrift kode={PROGRAM.sekunder} />
-      <p><code>int("09")</code> går fint og gir 9. Nuller foran er lov i tekst, men ikke i koden din.</p>
+      <p><code>int("09")</code> går fint og gir 9. Men skriver du <code>09</code> direkte i koden, får du SyntaxError.</p>
 
       <h3>Når en del mangler</h3>
       <p>Hva om noen skriver <code>"3:"</code> og mener tre minutter?</p>

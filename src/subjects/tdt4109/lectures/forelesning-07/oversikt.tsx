@@ -27,8 +27,8 @@ export function OversiktF7() {
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
-          <p><KunnskapsTag type="maa" /> Plasser og slicing, at tekst ikke kan endres, <code>upper</code>, <code>lower</code>, <code>strip</code>, <code>replace</code>, <code>find</code>, <code>split</code> og <code>join</code>, og løkker som går gjennom eller bygger tekst.</p>
-          <p><KunnskapsTag type="slaa" /> Navnene på de andre metodene. Mange av dem kan du slå opp, men du må vite hva de gjør.</p>
+          <p><KunnskapsTag type="maa" /> Plasser og slicing, at tekst ikke kan endres, <code>upper</code>, <code>lower</code>, <code>strip</code>, <code>replace</code>, <code>in</code>, <code>find</code>, <code>index</code>, <code>count</code>, <code>split</code> og <code>join</code>, metodene som starter på <code>is</code>, og løkker som går gjennom eller bygger tekst.</p>
+          <p><KunnskapsTag type="slaa" /> Navnene på de andre metodene, <code>ord</code> og <code>chr</code>. Mange av dem kan du slå opp, men du må vite hva de gjør.</p>
           <p><KunnskapsTag type="utenfor" /> Regulære uttrykk og hvordan tegnene er lagret i filer.</p>
         </LectureOverviewSection>
         <LectureOverviewSection title="Eksamen">

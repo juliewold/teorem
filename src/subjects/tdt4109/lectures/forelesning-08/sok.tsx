@@ -37,7 +37,7 @@ export function TemaSok() {
       <h3>Naboene rundt en rute</h3>
       <p>En rute midt i rutenettet har åtte naboer. En rute i hjørnet har tre. Gå gjennom alle ni rutene i kvadratet, og hopp over dem som er utenfor, og ruten selv:</p>
       <KodeMedUtskrift kode={PROGRAM.naboer} />
-      <VanligFeil>Å glemme sjekken for negative tall. <code>m[-1][0]</code> gir ingen feil, men henter den nederste raden.</VanligFeil>
+      <VanligFeil>Å glemme sjekken for negative tall. <code>m[-1][0]</code> gir ingen feil, men henter et tall fra den nederste raden.</VanligFeil>
       <Husk>«Finnes»: <code>return True</code> inne i løkkene, <code>return False</code> helt til slutt.</Husk>
 
       <h3>Skriv selv</h3>

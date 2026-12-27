@@ -37,7 +37,7 @@ export function TemaVelg() {
       <h3>Gjør om til noe som passer</h3>
       <p>Dataene kommer ikke alltid slik du ønsker. Da lønner det seg å bygge om først, og svare etterpå:</p>
       <KodeMedUtskrift kode={PROGRAM.gjorOm} />
-      <p>Nå kan du slå opp på navn. Det <i>du har</i> når du spør, bør være nøkkelen. Den må også være unik: Heter to medlemmer Ida, havner turene deres i samme liste.</p>
+      <p>Nå kan du slå opp på navn. Det <i>du har</i> når du spør, bør være nøkkelen. To medlemmer kan ha samme navn. Da havner turene deres under samme nøkkel, og verdien blir en liste med begge. Du må derfor vite at verdien er en liste.</p>
       <VanligFeil>To lister som må holdes i samme rekkefølge, for eksempel navn og telefonnumre. Sorterer du den ene, stemmer ikke parene lenger. Bruk en ordbok.</VanligFeil>
       <Husk>Oppslag: ordbok. Unike: mengde. Regning: array. Rekkefølge: liste.</Husk>
 

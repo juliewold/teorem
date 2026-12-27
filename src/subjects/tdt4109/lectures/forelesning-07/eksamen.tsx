@@ -101,7 +101,7 @@ export function TemaEksamen() {
 
       <h3>Oppgave 8: Tell like tegn på rad</h3>
       <p><code>komprimer("aaabcc")</code> skal gi <code>"a3b1c2"</code>: hvert tegn, fulgt av hvor mange ganger det kommer på rad.</p>
-      <p>Hvorfor passer <code>while</code> bedre enn <code>for</code> her? Tenk over det før du skriver.</p>
+      <p>Etter en gruppe like tegn må løkken hoppe forbi hele gruppen. Gruppene er ulike lange, så du vet ikke på forhånd hvor mange runder det blir. Hvilken løkke passer da, <code>for</code> eller <code>while</code>? Tenk over det før du skriver.</p>
       <KodeOppgave oppgave={KOMPRIMER} />
       <Husk>Spør deg selv: Skal svaret være tekst, tall eller liste? Er noe tomt, eller mangler noe? Har jeg tatt vare på svaret fra metoden?</Husk>
     </div>
