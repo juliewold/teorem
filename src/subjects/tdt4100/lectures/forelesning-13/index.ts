@@ -5,12 +5,12 @@ import { defineLecture } from "../../../../components/lecture/LectureDefinition/
 export const LECTURE_F13 = defineLecture({
   key: "f13",
   heading: "Forelesning 13",
-  title: "Funksjonelle grensesnitt, lambdaer og Strategy",
+  title: "Funksjonelle grensesnitt, lambdaer og strategi",
   status: "ready",
   topics: [
     { id: 1, label: "13.1", title: "Funksjonelle grensesnitt" },
     { id: 2, label: "13.2", title: "Lambdaer" },
-    { id: 3, label: "13.3", title: "Strategy" },
+    { id: 3, label: "13.3", title: "Strategi" },
     { id: 4, label: "13.4", title: "Strategi, arv og delegering" },
     { id: 5, label: "", title: "Oppsummering og prøv selv" },
   ],

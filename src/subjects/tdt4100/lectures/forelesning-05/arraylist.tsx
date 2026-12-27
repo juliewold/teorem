@@ -35,7 +35,11 @@ public class Main {
 }`} />
       <LessonOutput output={"2\nOla\nOla\nKari"} />
 
+      <p>Det er vanlig å deklarere variabelen med et grensesnitt i stedet for klassen, for eksempel <code>List&lt;String&gt; navn = new ArrayList&lt;&gt;();</code>. Da kan du senere bytte til en annen liste uten å endre resten av koden. <code>List</code> har <code>get</code>, mens <code>Collection</code> bare har metodene som er felles for alle samlinger, for eksempel <code>add</code> og <code>size</code>.</p>
+
       <FigurListe />
+
+      <Reminder>Typeparameteren <code>&lt;T&gt;</code> er samme mekanisme som i <code>Comparable&lt;T&gt;</code> og <code>Iterable&lt;T&gt;</code> i forelesning 7. <code>T</code> er typen du setter når du bruker klassen.</Reminder>
 
       <Reminder>Plassene er nummerert fra 0. Den første plassen har indeks 0, og den siste har <code>size() - 1</code>.</Reminder>
 

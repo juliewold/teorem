@@ -8,7 +8,7 @@ import { LectureFold } from "../../../../components/lecture/LectureContent/Lectu
 export function TemaSplit() {
   return (
     <>
-      <p>En linje i en tekstfil er ofte flere felt med et skilletegn imellom, for eksempel <code>Ola;25</code>. <code>split(";")</code> deler linjen i en tabell av tekst, <code>String[]</code>. Deretter gjør du om feltet som skal være et tall, med <code>Integer.parseInt</code> eller <code>Double.parseDouble</code>.</p>
+      <p>En linje i en tekstfil er ofte flere felt med et skilletegn imellom, for eksempel <code>Ola;25</code>. <code>split(";")</code> deler linjen i en tabell av tekst, <code>String[]</code>. En tabell i Java kalles en <b>array</b>. Den har fast lengde, plassene nummereres fra 0, og lengden leses med <code>.length</code> uten parenteser. Deretter gjør du om feltet som skal være et tall, med <code>Integer.parseInt</code> eller <code>Double.parseDouble</code>.</p>
 
       <LessonCode language="java" code={`import java.io.StringReader;
 import java.util.Scanner;
