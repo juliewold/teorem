@@ -1,9 +1,9 @@
-import { BookOpen, Check, ChevronDown } from "lucide-react";
+import { BookOpen, Check, ChevronDown, Lock } from "lucide-react";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import type { Progress } from "../../../services/progress/progressService";
 import "./LectureSidebar.css";
 
-export type SidebarLecture = { key: string; heading: string; title: string; href: string };
+export type SidebarLecture = { key: string; heading: string; title: string; href: string; locked?: boolean };
 export type SidebarTheme = { id: number; title: string; href: string; progress?: Progress };
 
 type Props = {
@@ -108,6 +108,7 @@ function LectureMenu({ subjectCode, lectures, current }: { subjectCode: string; 
               onClick={event => event.currentTarget.closest("details")?.removeAttribute("open")}>
               <span className="lec-menu-heading">{lecture.heading}</span>
               <span className="lec-menu-title">{lecture.title}</span>
+              {lecture.locked && <span className="lec-menu-lock"><Lock size={12} aria-hidden="true" /> Låst</span>}
             </a>
           </li>
         ))}

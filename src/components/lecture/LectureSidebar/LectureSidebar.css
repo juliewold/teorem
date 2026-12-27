@@ -167,3 +167,11 @@
 @media (min-width: 900px) {
   .fl-root .lec-item { padding-block: var(--space-6); }
 }
+
+.fl-root .lec-menu-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--app-muted);
+  font-size: var(--text-12);
+}

@@ -168,11 +168,11 @@ const CHECKOUT_CONFIG = {
 
 // Answers the Supabase and Stripe calls the handler makes. Each option can be changed by a test.
 function world(overrides = {}) {
-  const state = { course: { id: "testkurs-betaling", title: "Testkurs", price_ore: 4900, currency: "nok", is_published: true }, grants: [], stripe: "ok", ...overrides };
+  const state = { offer: { id: "testtilbud-betaling", title: "Testkurs", price_ore: 4900, currency: "nok", is_published: true }, grants: [], stripe: "ok", ...overrides };
   return recorder((url, init) => {
     if (url.endsWith("/auth/v1/user")) return jsonResponse(200, { id: USER, is_anonymous: false });
-    if (url.includes("/rest/v1/courses?")) return jsonResponse(200, state.course ? [state.course] : []);
-    if (url.includes("/rest/v1/course_access_grants?")) return jsonResponse(200, state.grants);
+    if (url.includes("/rest/v1/content_offers?")) return jsonResponse(200, state.offer ? [state.offer] : []);
+    if (url.includes("/rest/v1/content_access_grants?")) return jsonResponse(200, state.grants);
     if (url.endsWith("/rest/v1/purchases") && init.method === "POST") return jsonResponse(201, [{ id: PURCHASE }]);
     if (url.includes("/rest/v1/purchases?id=eq.")) return new Response(null, { status: 204 });
     if (url === "https://api.stripe.com/v1/checkout/sessions") {
@@ -194,27 +194,27 @@ const checkoutRequest = (body, { token = "synthetic.jwt.token", origin = "https:
 test("checkout: needs a signed-in user and a JSON body with only a course ID", async () => {
   const { calls, transport } = world();
   const handler = checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000);
-  assert.equal((await handler(checkoutRequest({ courseId: "testkurs-betaling" }, { token: null }))).status, 401);
-  assert.equal((await handler(checkoutRequest({ courseId: "testkurs-betaling", amount_ore: 1 }))).status, 400);
-  assert.equal((await handler(checkoutRequest({ courseId: "Ugyldig ID!" }))).status, 400);
-  assert.equal((await handler(checkoutRequest({ courseId: "testkurs-betaling" }, { contentType: "text/plain" }))).status, 400);
+  assert.equal((await handler(checkoutRequest({ offerId: "testtilbud-betaling" }, { token: null }))).status, 401);
+  assert.equal((await handler(checkoutRequest({ offerId: "testtilbud-betaling", amount_ore: 1 }))).status, 400);
+  assert.equal((await handler(checkoutRequest({ offerId: "Ugyldig ID!" }))).status, 400);
+  assert.equal((await handler(checkoutRequest({ offerId: "testtilbud-betaling" }, { contentType: "text/plain" }))).status, 400);
   assert.equal(calls.length, 0);
 });
 
 test("checkout: unknown, unpublished and free courses are refused before a purchase is written", async () => {
-  const unknown = world({ course: null });
-  assert.equal((await checkout.createCheckoutHandler(CHECKOUT_CONFIG, unknown.transport, () => NOW * 1000)(checkoutRequest({ courseId: "testkurs-betaling" }))).status, 404);
-  const hidden = world({ course: { id: "x", title: "x", price_ore: 4900, currency: "nok", is_published: false } });
-  assert.equal((await checkout.createCheckoutHandler(CHECKOUT_CONFIG, hidden.transport, () => NOW * 1000)(checkoutRequest({ courseId: "testkurs-betaling" }))).status, 404);
-  const free = world({ course: { id: "x", title: "x", price_ore: 0, currency: "nok", is_published: true } });
-  assert.equal((await checkout.createCheckoutHandler(CHECKOUT_CONFIG, free.transport, () => NOW * 1000)(checkoutRequest({ courseId: "testkurs-betaling" }))).status, 400);
+  const unknown = world({ offer: null });
+  assert.equal((await checkout.createCheckoutHandler(CHECKOUT_CONFIG, unknown.transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }))).status, 404);
+  const hidden = world({ offer: { id: "x", title: "x", price_ore: 4900, currency: "nok", is_published: false } });
+  assert.equal((await checkout.createCheckoutHandler(CHECKOUT_CONFIG, hidden.transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }))).status, 404);
+  const free = world({ offer: { id: "x", title: "x", price_ore: 0, currency: "nok", is_published: true } });
+  assert.equal((await checkout.createCheckoutHandler(CHECKOUT_CONFIG, free.transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }))).status, 400);
   assert.equal(unknown.calls.some(call => call.url.includes("/purchases")), false);
   assert.equal(free.calls.some(call => call.url.includes("/purchases")), false);
 });
 
 test("checkout: a user who already has access is not charged again", async () => {
   const { calls, transport } = world({ grants: [{ id: "g1" }] });
-  const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ courseId: "testkurs-betaling" }));
+  const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }));
   assert.equal(response.status, 409);
   assert.equal(calls.some(call => call.url.endsWith("/rest/v1/purchases")), false);
   assert.equal(calls.some(call => call.url.startsWith("https://api.stripe.com")), false);
@@ -222,12 +222,12 @@ test("checkout: a user who already has access is not charged again", async () =>
 
 test("checkout: the price comes from the database, is sent to Stripe with an idempotency key, and no personal data is sent", async () => {
   const { calls, transport } = world();
-  const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ courseId: "testkurs-betaling" }));
+  const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }));
   assert.equal(response.status, 200);
   assert.equal((await response.json()).url, "https://checkout.stripe.com/c/pay/cs_test_synthetic");
 
   const insert = calls.find(call => call.url.endsWith("/rest/v1/purchases") && call.init.method === "POST");
-  assert.deepEqual(JSON.parse(insert.init.body), { user_id: USER, course_id: "testkurs-betaling", amount_ore: 4900, currency: "nok" });
+  assert.deepEqual(JSON.parse(insert.init.body), { user_id: USER, offer_id: "testtilbud-betaling", amount_ore: 4900, currency: "nok" });
 
   const stripe = calls.find(call => call.url === "https://api.stripe.com/v1/checkout/sessions");
   const form = new URLSearchParams(stripe.init.body);
@@ -237,8 +237,8 @@ test("checkout: the price comes from the database, is sent to Stripe with an ide
   assert.equal(form.get("line_items[0][price_data][unit_amount]"), "4900");
   assert.equal(form.get("line_items[0][price_data][currency]"), "nok");
   assert.equal(form.get("client_reference_id"), PURCHASE);
-  assert.equal(form.get("success_url"), "https://teorem.no/mine-kjop?bekreftet=1");
-  assert.equal(form.get("cancel_url"), "https://teorem.no/kurs/testkurs-betaling?avbrutt=1");
+  assert.equal(form.get("success_url"), "https://teorem.no/#/min-side?bekreftet=1");
+  assert.equal(form.get("cancel_url"), "https://teorem.no/#/min-side?avbrutt=1");
   assert.ok(Number(form.get("expires_at")) - NOW >= 1800 && Number(form.get("expires_at")) - NOW <= 86400);
   assert.equal(stripe.init.body.includes(USER), false, "the Stripe request must not carry the user ID");
   assert.equal(stripe.init.body.includes("@"), false, "the Stripe request must not carry an email address");
@@ -249,7 +249,7 @@ test("checkout: the price comes from the database, is sent to Stripe with an ide
 
 test("checkout: a Stripe failure marks the purchase failed and returns 502, with no session saved", async () => {
   const { calls, transport } = world({ stripe: "fail" });
-  const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ courseId: "testkurs-betaling" }));
+  const response = await checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000)(checkoutRequest({ offerId: "testtilbud-betaling" }));
   assert.equal(response.status, 502);
   const mark = calls.find(call => call.url.includes(`/rest/v1/purchases?id=eq.${PURCHASE}`));
   assert.deepEqual(JSON.parse(mark.init.body), { status: "failed", review_reason: "CHECKOUT_CREATE_FAILED" });
@@ -258,9 +258,19 @@ test("checkout: a Stripe failure marks the purchase failed and returns 502, with
 test("checkout: a live Stripe key or an unknown origin is refused before any request", async () => {
   const live = world();
   const liveHandler = checkout.createCheckoutHandler({ ...CHECKOUT_CONFIG, stripeSecretKey: "sk_live_synthetic" }, live.transport, () => NOW * 1000);
-  assert.equal((await liveHandler(checkoutRequest({ courseId: "testkurs-betaling" }))).status, 503);
+  assert.equal((await liveHandler(checkoutRequest({ offerId: "testtilbud-betaling" }))).status, 503);
   const other = world();
   const handler = checkout.createCheckoutHandler(CHECKOUT_CONFIG, other.transport, () => NOW * 1000);
-  assert.equal((await handler(checkoutRequest({ courseId: "testkurs-betaling" }, { origin: "https://evil.example" }))).status, 403);
+  assert.equal((await handler(checkoutRequest({ offerId: "testtilbud-betaling" }, { origin: "https://evil.example" }))).status, 403);
   assert.equal(live.calls.length + other.calls.length, 0);
 });
+
+test("checkout: the return path must be a path in the app, never another host", async () => {
+  const { calls, transport } = world();
+  const handler = checkout.createCheckoutHandler(CHECKOUT_CONFIG, transport, () => NOW * 1000);
+  assert.equal((await handler(checkoutRequest({ offerId: "testtilbud-betaling", returnPath: "https://evil.example/#/x" }))).status, 400);
+  assert.equal((await handler(checkoutRequest({ offerId: "testtilbud-betaling", returnPath: "/fag/tdt4109" }))).status, 400);
+  assert.equal((await handler(checkoutRequest({ offerId: "testtilbud-betaling", returnPath: 12 }))).status, 400);
+  assert.equal(calls.length, 0);
+});
+

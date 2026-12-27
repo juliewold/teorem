@@ -7,12 +7,15 @@ import { LoadingPlaceholder } from "../../common/LoadingPlaceholder/LoadingPlace
 import { goalsForTopic, type DefinedLecture, type LectureContent } from "./defineLecture.ts";
 import { useLectureContent } from "./useLectureContent.ts";
 import { LectureStandardOverview } from "./LectureStandardOverview";
+import { LectureLocked } from "../LectureLocked/LectureLocked";
 
 type Props = {
   lecture: DefinedLecture;
   subjectId: string;
   subjectCode: string;
   subjectHref: string;
+  // The feature the lecture belongs to, for access decisions.
+  featureId: string;
   // The address of the lecture. Topics get base + "/" + topic ID.
   base: string;
   lectures: readonly SidebarLecture[];
@@ -25,6 +28,10 @@ export function DefinedLecturePage(props: Props) {
   const state = useLectureContent(props.lecture);
   if (state.status === "loading") return <LoadingPlaceholder label="Laster forelesningen…" />;
   if (state.status === "error") return <LectureLoadError />;
+  if (state.status === "locked") {
+    return <LectureLocked lecture={props.lecture} subjectId={props.subjectId} featureId={props.featureId} itemId={props.lecture.key}
+      subjectHref={props.subjectHref} returnPath={`/${props.base}`} />;
+  }
   return <LoadedLecture {...props} content={state.content} />;
 }
 

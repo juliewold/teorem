@@ -30,12 +30,20 @@ INSERT INTO public.exam_sets (ref, subject_id, title, duration_minutes) VALUES (
 INSERT INTO public.exam_bank_set_cards (exam_ref, card_id, sort_order, label)
 SELECT 'bank:2026-8', 'e26a-' || n, n, 'Oppgave ' || n FROM generate_series(1, 20) AS n;
 
--- Paid and free test courses. The text is made up and exists only in this local seed.
-INSERT INTO public.courses (id, title, description, price_ore, is_published, sort_order) VALUES
-  ('testkurs-betaling', 'Testkurs for betaling', 'Syntetisk kurs for å teste kjøp og tilgang.', 4900, true, 1),
-  ('testkurs-gratis', 'Testkurs gratis', 'Syntetisk gratiskurs for å teste tilgang for innloggede brukere.', 0, true, 2);
+-- Synthetic offers and protected modules for automated tests. The text is made up and exists only in this local seed.
+INSERT INTO public.content_offers (id, title, description, price_ore, is_published, sort_order) VALUES
+  ('testtilbud-betaling', 'Testtilbud for betaling', 'Syntetisk tilbud for å teste kjøp og tilgang.', 4900, true, 1),
+  ('testtilbud-gratis', 'Testtilbud gratis', 'Syntetisk gratistilbud for å teste tilgang for innloggede brukere.', 0, true, 2);
 
-INSERT INTO public.course_lessons (course_id, id, title, body, sort_order) VALUES
-  ('testkurs-betaling', 'leksjon-1', 'Leksjon 1: Syntetisk innhold', E'Dette er oppdiktet testtekst for leksjon 1.\n\nTeksten finnes bare i den lokale testdatabasen.', 1),
-  ('testkurs-betaling', 'leksjon-2', 'Leksjon 2: Mer syntetisk innhold', E'Dette er oppdiktet testtekst for leksjon 2.', 2),
-  ('testkurs-gratis', 'leksjon-1', 'Gratis leksjon', E'Oppdiktet tekst for en gratis testleksjon.', 1);
+INSERT INTO public.content_offer_items (offer_id, subject_id, feature_id, item_id) VALUES
+  ('testtilbud-betaling', 'testfag', 'curriculum', 'leksjon-1'),
+  ('testtilbud-betaling', 'testfag', 'curriculum', 'leksjon-2'),
+  ('testtilbud-gratis', 'testfag', 'curriculum', 'gratis-leksjon');
+
+INSERT INTO public.subject_publications (subject_id, is_published) VALUES ('testfag', true);
+INSERT INTO public.subject_feature_publications (subject_id, feature_id, is_published) VALUES ('testfag', 'curriculum', true);
+
+INSERT INTO public.protected_modules (subject_id, feature_id, item_id, source, source_sha256) VALUES
+  ('testfag', 'curriculum', 'leksjon-1', E'Dette er oppdiktet testtekst for leksjon 1.', repeat('d', 64)),
+  ('testfag', 'curriculum', 'leksjon-2', E'Dette er oppdiktet testtekst for leksjon 2.', repeat('e', 64)),
+  ('testfag', 'curriculum', 'gratis-leksjon', E'Oppdiktet tekst for en gratis testleksjon.', repeat('f', 64));

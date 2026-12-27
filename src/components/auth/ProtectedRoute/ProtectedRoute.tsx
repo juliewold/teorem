@@ -8,17 +8,15 @@ import { useSemesterSubjects } from "../../../hooks/useSemesterSubjects";
 
 type ProtectedRouteProps = {
   children: ReactNode;
-  // Purchased courses are not tied to the subjects chosen on My page, so their routes skip the semester setup.
-  skipSemesterSetup?: boolean;
 };
 
-export const ProtectedRoute = ({ children, skipSemesterSetup = false }: ProtectedRouteProps) => {
+export const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const { user, isAdmin, isLoading } = useContext(AuthContext);
   const location = useLocation();
 
   const { isLoadingSemesterSubjects, needsSubjectSetup } = useSemesterSubjects();
   const subjectPreview = useMatch("/fag/:subjectId/*");
-  const bypassSetup = skipSemesterSetup || (isAdmin && Boolean(subjectPreview));
+  const bypassSetup = isAdmin && Boolean(subjectPreview);
   const destination = location.pathname + location.search + location.hash;
 
   if (isLoading || (user && !bypassSetup && isLoadingSemesterSubjects)) {

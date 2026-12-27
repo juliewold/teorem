@@ -1,4 +1,4 @@
-// Starts a Stripe Checkout session for one paid course. The price comes from the database, never from the caller.
+// Starts a Stripe Checkout session for one paid content offer. The price comes from the database, never from the caller.
 // The purchase row is written before Stripe is called, so every session has a matching purchase.
 // Stripe reference: https://docs.stripe.com/api/checkout/sessions/create (Idempotency-Key header on POST).
 
@@ -15,7 +15,9 @@ export type CheckoutConfig = {
 type Fetch = typeof fetch;
 
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const courseId = /^[a-z0-9-]{3,60}$/;
+const offerId = /^[a-z0-9-]{3,80}$/;
+// Where the user returns, as a path in the app's hash routing. Only a path is accepted, so the caller cannot choose the host.
+const returnPath = /^\/#\/[a-z0-9/-]{0,200}$/;
 const STRIPE_API = "https://api.stripe.com";
 // Stripe accepts sessions from 30 minutes to 24 hours. One hour is long enough to pay and short enough to close.
 const SESSION_SECONDS = 3600;
@@ -63,15 +65,22 @@ export function createCheckoutHandler(config: CheckoutConfig, transport: Fetch =
     const bearer = request.headers.get("Authorization")?.match(/^Bearer ([^\s]+)$/i)?.[1];
     if (!bearer) return reply(401, "UNAUTHENTICATED");
     if (request.headers.get("Content-Type")?.split(";")[0].trim().toLowerCase() !== "application/json") return reply(400, "INVALID_REQUEST");
-    let course: string;
+    let offer: string;
+    let back: string | undefined;
     try {
       if (Number(request.headers.get("Content-Length")) > 512) return reply(400, "INVALID_REQUEST");
       const body = await request.json();
-      // The caller may send only the course. Price, currency and user are never taken from the request.
-      if (!body || Object.keys(body).length !== 1 || typeof body.courseId !== "string" || !courseId.test(body.courseId)) {
+      // The caller may send only the offer and a return path. Price, currency and user are never taken from the request.
+      const keys = body ? Object.keys(body) : [];
+      if (!body || !keys.every(key => key === "offerId" || key === "returnPath") || !keys.includes("offerId")
+        || typeof body.offerId !== "string" || !offerId.test(body.offerId)) {
         return reply(400, "INVALID_REQUEST");
       }
-      course = body.courseId;
+      if (body.returnPath !== undefined && (typeof body.returnPath !== "string" || !returnPath.test(body.returnPath))) {
+        return reply(400, "INVALID_REQUEST");
+      }
+      offer = body.offerId;
+      back = body.returnPath;
     } catch { return reply(400, "INVALID_REQUEST"); }
 
     const call = (url: string, init: RequestInit) => transport(url, { ...init, redirect: "error", signal: AbortSignal.timeout(10000) });
@@ -88,14 +97,14 @@ export function createCheckoutHandler(config: CheckoutConfig, transport: Fetch =
       const user = await verified.json();
       if (!uuid.test(user?.id ?? "") || user.is_anonymous === true) return reply(403, "REGISTERED_ACCOUNT_REQUIRED");
 
-      const found = await call(rest(`courses?id=eq.${course}&select=id,title,price_ore,currency,is_published`), { headers: adminHeaders });
-      const courses = found.ok ? await found.json() : null;
-      if (!Array.isArray(courses)) return reply(503, "NOT_AVAILABLE");
-      const row = courses[0];
-      if (!row || !row.is_published) return reply(404, "COURSE_NOT_FOUND");
-      if (!(Number(row.price_ore) > 0)) return reply(400, "FREE_COURSE");
+      const found = await call(rest(`content_offers?id=eq.${offer}&select=id,title,price_ore,currency,is_published`), { headers: adminHeaders });
+      const offers = found.ok ? await found.json() : null;
+      if (!Array.isArray(offers)) return reply(503, "NOT_AVAILABLE");
+      const row = offers[0];
+      if (!row || !row.is_published) return reply(404, "OFFER_NOT_FOUND");
+      if (!(Number(row.price_ore) > 0)) return reply(400, "FREE_OFFER");
 
-      const existing = await call(rest(`course_access_grants?user_id=eq.${user.id}&course_id=eq.${course}&status=eq.active&select=id`), { headers: adminHeaders });
+      const existing = await call(rest(`content_access_grants?user_id=eq.${user.id}&offer_id=eq.${offer}&status=eq.active&select=id`), { headers: adminHeaders });
       const grants = existing.ok ? await existing.json() : null;
       if (!Array.isArray(grants)) return reply(503, "NOT_AVAILABLE");
       if (grants.length) return reply(409, "ALREADY_HAS_ACCESS");
@@ -103,7 +112,7 @@ export function createCheckoutHandler(config: CheckoutConfig, transport: Fetch =
       const created = await call(rest("purchases"), {
         method: "POST",
         headers: { ...adminHeaders, Prefer: "return=representation" },
-        body: JSON.stringify({ user_id: user.id, course_id: course, amount_ore: row.price_ore, currency: row.currency }),
+        body: JSON.stringify({ user_id: user.id, offer_id: offer, amount_ore: row.price_ore, currency: row.currency }),
       });
       const inserted = created.ok ? await created.json() : null;
       const purchaseId: string | undefined = Array.isArray(inserted) ? inserted[0]?.id : undefined;
@@ -116,11 +125,11 @@ export function createCheckoutHandler(config: CheckoutConfig, transport: Fetch =
         "line_items[0][price_data][currency]": String(row.currency),
         "line_items[0][price_data][unit_amount]": String(row.price_ore),
         "line_items[0][price_data][product_data][name]": String(row.title),
-        success_url: `${site.origin}/mine-kjop?bekreftet=1`,
-        cancel_url: `${site.origin}/kurs/${course}?avbrutt=1`,
+        success_url: `${site.origin}/#/min-side?bekreftet=1`,
+        cancel_url: `${site.origin}${back ?? "/#/min-side"}${back ? "?" : ""}${back ? "avbrutt=1" : "?avbrutt=1"}`,
         client_reference_id: purchaseId,
         "metadata[purchase_id]": purchaseId,
-        "metadata[course_id]": course,
+        "metadata[offer_id]": offer,
         "payment_intent_data[metadata][purchase_id]": purchaseId,
         expires_at: String(Math.floor(now() / 1000) + SESSION_SECONDS),
       });

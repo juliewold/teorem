@@ -10,6 +10,7 @@ import { useSubjectProgress } from "../../../hooks/useSubjectProgress";
 import { readRecentLearning } from "../../../hooks/useRecentLearning";
 import { subjects } from "../../../subjects/registry";
 import { getSubjectPublications } from "../../../services/subjects/subjectPublications";
+import { listMyAccess, type MyAccess } from "../../../services/content/contentAccess";
 import type { SemesterSubject } from "../../../services/subjects/semesterSubjectsService";
 import "./MySubjectsPage.css";
 import "../../../styles/pageHeading.css";
@@ -75,8 +76,40 @@ export const MySubjectsPage = () => {
         })}
       </div>}
     </section>
+    <AccessSection />
   </main>;
 };
+
+// Purchases and access on one place. The list is read with row level security, so it only shows the signed-in user's rows.
+function AccessSection() {
+  const { user } = useContext(AuthContext);
+  const [access, setAccess] = useState<MyAccess[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    void listMyAccess().then(rows => {
+      if (active) setAccess(rows);
+    }).catch(() => {
+      if (active) setFailed(true);
+    });
+    return () => { active = false; };
+  }, [user]);
+
+  if (!user) return null;
+  return <section className="my-access" aria-labelledby="mine-kjop">
+    <h2 id="mine-kjop">Mine kjøp og tilgang</h2>
+    {failed && <p role="alert">Tilgangen din kunne ikke hentes. Prøv igjen senere.</p>}
+    {!failed && access === null && <p>Laster tilgang …</p>}
+    {access && access.length === 0 && <p>Du har ingen kjøp eller tilganger ennå.</p>}
+    {access && access.length > 0 && <ul className="my-access-list">
+      {access.map(entry => <li key={entry.id}>
+        <strong>{entry.offer?.title ?? "Tilgang"}</strong>
+        <span>{entry.source_type === "purchase" ? "Kjøpt" : entry.source_type === "manual" ? "Gitt av Teorem" : "Pakke"} · {new Date(entry.granted_at).toLocaleDateString("nb-NO")}</span>
+      </li>)}
+    </ul>}
+  </section>;
+}
 
 function PersonalSubjectCard({ saved, canOpen, unavailable }: { saved: SemesterSubject; canOpen: boolean; unavailable: boolean }) {
   const subject = subjects.find(item => item.id === saved.subjectId);

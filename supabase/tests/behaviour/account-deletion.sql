@@ -33,11 +33,11 @@ INSERT INTO public.exam_attempt_answers (attempt_id, user_id, task_key, choice_k
   SELECT a.id, a.user_id, 'e26a-1', '0' FROM public.exam_attempts a JOIN t_users u ON u.id = a.user_id;
 INSERT INTO public.private_note_folders (user_id, name) SELECT id, 'Eget fag' FROM t_users;
 INSERT INTO public.private_notes (user_id, folder_id, title) SELECT u.id, f.id, 'Privat' FROM t_users u JOIN public.private_note_folders f ON f.user_id = u.id;
-INSERT INTO public.courses (id, title, description, price_ore, is_published) VALUES ('kurs-kontosletting', 'Syntetisk kurs', '', 4900, true);
-INSERT INTO public.purchases (user_id, course_id, status, amount_ore, stripe_checkout_session_id)
-  SELECT id, 'kurs-kontosletting', 'paid', 4900, 'cs_test_kontosletting_' || name FROM t_users;
-INSERT INTO public.course_access_grants (user_id, course_id, source_type, source_id)
-  SELECT id, 'kurs-kontosletting', 'manual', 'admin' FROM t_users;
+INSERT INTO public.content_offers (id, title, description, price_ore, is_published) VALUES ('tilbud-kontosletting', 'Syntetisk kurs', '', 4900, true);
+INSERT INTO public.purchases (user_id, offer_id, status, amount_ore, stripe_checkout_session_id)
+  SELECT id, 'tilbud-kontosletting', 'paid', 4900, 'cs_test_kontosletting_' || name FROM t_users;
+INSERT INTO public.content_access_grants (user_id, offer_id, source_type, source_id)
+  SELECT id, 'tilbud-kontosletting', 'manual', 'admin' FROM t_users;
 
 -- Rows per personal table for one user. The table list comes from the database itself, so a new personal
 -- table without a row above fails the setup check.

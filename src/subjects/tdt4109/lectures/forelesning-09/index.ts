@@ -1,4 +1,5 @@
 import { defineLecture } from "../../../../components/lecture/LectureDefinition/defineLecture.ts";
+import { PROTECTED_MODULES } from "../../../../services/content/protectedManifest.ts";
 
 // Forelesning 9 i TDT4109. Tittel, status og temaene står her. Komponentene lastes først når siden åpnes, i content.tsx.
 // Oversikten står i oversikt.tsx og læringsmålene i laeringsmal.ts. Denne filen laster ingen komponenter.
@@ -22,5 +23,5 @@ export const LECTURE_F9 = defineLecture({
     { id: 12, label: "9.12", title: "Oppgaver med ordbøker og JSON" },
     { id: 13, label: "", title: "Oppsummering" },
   ],
-  loadContent: () => import("./content.tsx").then(module => module.content),
+  loadContent: () => import("../../../../services/content/protectedModules.ts").then(({ loadProtectedLecture }) => loadProtectedLecture(PROTECTED_MODULES["tdt4109/f9"])),
 });

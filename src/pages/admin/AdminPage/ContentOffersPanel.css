@@ -1,0 +1,67 @@
+.content-offers {
+  display: grid;
+  gap: var(--space-16);
+  margin-top: var(--space-32);
+}
+
+.content-offers h2 {
+  margin: 0;
+  font-size: var(--text-20);
+}
+
+.content-offers-intro,
+.content-offer-meta {
+  margin: 0;
+  color: var(--app-muted);
+  font-size: var(--text-14);
+}
+
+.content-offer-card {
+  display: grid;
+  gap: var(--space-10);
+  padding: var(--space-16);
+}
+
+.content-offer-card header h3,
+.content-offer-card h4 {
+  margin: 0;
+}
+
+.content-offer-card h4 {
+  margin-top: var(--space-8);
+  font-size: var(--text-15);
+}
+
+.content-offer-items {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-offer-items li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  font-size: var(--text-14);
+}
+
+.content-offer-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.content-offer-new summary {
+  cursor: pointer;
+  font-size: var(--text-15);
+  font-weight: var(--weight-medium);
+}
+
+.content-offer-new .content-offer-form {
+  margin-top: var(--space-8);
+}
