@@ -8,8 +8,9 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../AuthLayout/AuthLayout";
 import { GoogleSignInButton } from "../GoogleSignInButton/GoogleSignInButton";
 import { supabase } from "../../../lib/supabase";
+import { clearGoogleSignInReturn } from "../../../services/auth/googleSignInReturn";
 
-export const LoginForm = ({ onSuccess, onRegister, onReset }: { onSuccess?: () => void; onRegister?: () => void; onReset?: () => void }) => {
+export const LoginForm = ({ onSuccess, onRegister, onReset, destination }: { onSuccess?: () => void; onRegister?: () => void; onReset?: () => void; destination?: string }) => {
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -66,6 +67,7 @@ export const LoginForm = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
       return;
     }
 
+    clearGoogleSignInReturn();
     const from = location.state?.from ?? registrationDestination(data.user?.user_metadata) ?? "/min-side";
 
     if (onSuccess) onSuccess();
@@ -117,7 +119,7 @@ export const LoginForm = ({ onSuccess, onRegister, onReset }: { onSuccess?: () =
           {isLoading ? "Logger inn..." : "Logg inn"}
         </Button>
       </form>
-      <GoogleSignInButton onError={setErrorMessage} />
+      <GoogleSignInButton onError={setErrorMessage} returnTo={destination ?? location.state?.from} />
       <p className="auth-switch">
         Har du ikke en konto? {onRegister ? <button className="auth-link-button" type="button" onClick={onRegister}>Registrer deg</button> : <Link to="/registrer" state={location.state}>Registrer deg</Link>}
       </p>

@@ -54,6 +54,7 @@ import { YearsPage } from "./pages/subjects/YearsPage/YearsPage";
 import { SemesterPlanPage } from "./pages/subjects/SemesterPlanPage/SemesterPlanPage";
 import { SettingsPage } from "./pages/SettingsPage/SettingsPage";
 import { GoogleReauthReturn } from "./components/auth/GoogleReauthReturn/GoogleReauthReturn";
+import { GoogleSignInReturn } from "./components/auth/GoogleSignInReturn/GoogleSignInReturn";
 import { PrivacyPage } from "./pages/PrivacyPage/PrivacyPage";
 import { Footer } from "./components/layout/Footer/Footer";
 import { NotFoundPage } from "./pages/NotFoundPage/NotFoundPage";
@@ -122,6 +123,7 @@ function App() {
     <SemesterSubjectsProvider>
     <AppRouter>
       <GoogleReauthReturn />
+      <GoogleSignInReturn />
       <ContentAccess>
       <KeepScrollPosition />
       <Navbar />

@@ -48,7 +48,7 @@ export function ContentAccess({ children }: { children: ReactNode }) {
         <IconButton label="Lukk" className="content-access-close" onClick={dismiss}><X size={21} /></IconButton>
         {mode === "register" ? <RegisterForm destination={destination} onLogin={() => setMode("login")} onSuccess={continueToContent} />
           : mode === "reset" ? <ForgotPasswordForm onLogin={() => setMode("login")} />
-          : <LoginForm onSuccess={continueToContent} onRegister={() => setMode("register")} onReset={() => setMode("reset")} />}
+          : <LoginForm destination={destination} onSuccess={continueToContent} onRegister={() => setMode("register")} onReset={() => setMode("reset")} />}
       </Dialog>
     )}
   </AccessContext.Provider>;

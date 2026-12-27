@@ -1,4 +1,5 @@
 import { supabase } from "../../lib/supabase";
+import { clearGoogleSignInReturn, rememberGoogleSignInReturn } from "./googleSignInReturn";
 import {
   GOOGLE_REAUTH_KEY,
   googleSignInErrorMessage,
@@ -10,10 +11,18 @@ import {
   type GoogleReauthRecord,
 } from "./googleSignInRules";
 
-/** Starts Google sign-in. Returns a Norwegian error message, or null when the redirect started. */
-export async function signInWithGoogle(origin: string): Promise<string | null> {
+/**
+ * Starts Google sign-in. The return address is kept in this tab, because Google sends the user back to the site root.
+ * Returns a Norwegian error message, or null when the redirect started.
+ */
+export async function signInWithGoogle(origin: string, returnTo?: string): Promise<string | null> {
+  rememberGoogleSignInReturn(returnTo);
   const { error } = await supabase.auth.signInWithOAuth(googleSignInOptions(origin));
-  return error ? googleSignInErrorMessage : null;
+  if (error) {
+    clearGoogleSignInReturn();
+    return googleSignInErrorMessage;
+  }
+  return null;
 }
 
 /**

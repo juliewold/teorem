@@ -272,7 +272,7 @@ export const RegisterForm = ({ onLogin, onSuccess, destination }: { onLogin?: ()
           {isLoading ? "Oppretter konto..." : "Registrer deg"}
         </Button>
       </form>
-      <GoogleSignInButton onError={setErrorMessage} />
+      <GoogleSignInButton onError={setErrorMessage} returnTo={destination ?? state?.from} />
 
       <p className="auth-switch">
         Har du allerede en konto?{" "}
