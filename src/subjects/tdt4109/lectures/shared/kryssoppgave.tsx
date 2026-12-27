@@ -1,11 +1,13 @@
 import { useId, useState, type ReactNode } from "react";
+import { Button } from "../../../../components/ui/Button/Button";
 import { fasit, lesUttrykk, PythonFeil } from "./python";
 import { Utregning } from "./utregning";
 import { FeilTekst } from "./verdier";
 
 // Oppgave i samme form som på eksamen: hvert uttrykk skal ha ett kryss. Fasiten regnes ut av tolken, så den kan ikke
 // komme i utakt med uttrykkene. `svar` sier om det spørres etter verdien eller typen.
-// Radene står stille når svarene sjekkes. Merket for riktig og galt har fast plass, og forklaringene vises i ett forhåndsreservert område under alle radene.
+// Radene står stille når svarene sjekkes: riktig og galt markeres på hvert svaralternativ, og utregningene vises bare
+// når studenten selv åpner dem med «Vis utregninger».
 
 /** Utregningen når uttrykket er lov Python, ellers forklaringen på syntaksfeilen. */
 function Forklaring({ uttrykk, med }: { uttrykk: string; med?: string }) {
@@ -21,6 +23,7 @@ function Forklaring({ uttrykk, med }: { uttrykk: string; med?: string }) {
 export function Kryssoppgave({ intro, svar, uttrykk, med, valg }: { intro?: ReactNode; svar: "verdi" | "type"; uttrykk: { vis: string; regn?: string }[]; med?: string; valg: string[] }) {
   const [kryss, setKryss] = useState<Record<number, string>>({});
   const [sjekket, setSjekket] = useState(false);
+  const [visUtregninger, setVisUtregninger] = useState(false);
   const id = useId();
   const riktige = uttrykk.filter((u, i) => kryss[i] === fasit(u.regn ?? u.vis, svar, med)).length;
   const alle = uttrykk.every((_, i) => kryss[i]);
@@ -52,23 +55,26 @@ export function Kryssoppgave({ intro, svar, uttrykk, med, valg }: { intro?: Reac
       })}
       <div className="itgk-knapper">
         {sjekket
-          ? <button type="button" onClick={() => { setKryss({}); setSjekket(false); }}>Prøv på nytt</button>
-          : <button type="button" className="primary" disabled={!alle} onClick={() => setSjekket(true)}>Sjekk svarene</button>}
+          ? <Button variant="quiet" onClick={() => { setKryss({}); setSjekket(false); setVisUtregninger(false); }}>Prøv på nytt</Button>
+          : <Button variant="primary" disabled={!alle} onClick={() => setSjekket(true)}>Sjekk svarene</Button>}
+        {/* Knappen har alltid plass, men vises først når svarene er sjekket. Det er studenten som åpner utregningene. */}
+        <Button variant="quiet" size="small" className={`itgk-kryss-vis${sjekket ? " is-synlig" : ""}`} disabled={!sjekket} aria-expanded={visUtregninger} onClick={() => setVisUtregninger(!visUtregninger)}>
+          {visUtregninger ? "Skjul utregninger" : "Vis utregninger"}
+        </Button>
         <span role="status">{sjekket ? `${riktige} av ${uttrykk.length} riktige` : alle ? "" : `${Object.keys(kryss).length} av ${uttrykk.length} besvart`}</span>
       </div>
-      {/* Ett forhåndsreservert område under oppgaven. Det har fast høyde og egen rulling, så forklaringene aldri dytter innholdet under ned. */}
-      <div className="itgk-kryss-forklaring">
-        {sjekket ? uttrykk.map(u => (
-          <div key={u.vis} className="itgk-kryss-forklaring-rad">
-            <code>{u.vis}</code>
-            <div className="itgk-kryss-svar">
-              <Forklaring uttrykk={u.regn ?? u.vis} med={med} />
+      {sjekket && visUtregninger && (
+        <div className="itgk-kryss-utregninger">
+          {uttrykk.map(u => (
+            <div key={u.vis} className="itgk-kryss-forklaring-rad">
+              <code>{u.vis}</code>
+              <div className="itgk-kryss-svar">
+                <Forklaring uttrykk={u.regn ?? u.vis} med={med} />
+              </div>
             </div>
-          </div>
-        )) : (
-          <p className="itgk-tilbake-tom">Sjekk svarene for å se utregningen til hvert uttrykk.</p>
-        )}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }

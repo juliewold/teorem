@@ -285,7 +285,9 @@
 .fl-root .itgk-skjult { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 /* Forklaringene kommer under alle radene, så radene står stille. */
 /* Fast høyde og egen rulling: forklaringene under oppgaven er reservert plass, og innholdet under flytter seg ikke når de vises. */
-.fl-root .itgk-kryss-forklaring { margin-top: 14px; padding: 12px 14px; height: 24rem; overflow-y: auto; display: grid; align-content: start; gap: 12px; border: 1px solid var(--line); border-radius: var(--radius-12); }
+.fl-root .itgk-kryss-vis { visibility: hidden; }
+.fl-root .itgk-kryss-vis.is-synlig { visibility: visible; }
+.fl-root .itgk-kryss-utregninger { margin-top: 14px; display: grid; gap: 14px; }
 .fl-root .itgk-kryss-forklaring-rad { display: grid; gap: 4px; }
 .fl-root .itgk-kryss-svar { min-width: 0; }
 .fl-root.itgk .itgk-kryss-svar .itgk-utregning { margin: 6px 0; }
@@ -536,6 +538,11 @@
 .fl-root .itgk-klass-rad { padding: 10px 0; border-bottom: 1px solid var(--line); }
 .fl-root .itgk-klass-hode { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .fl-root .itgk-klass-kode { font-size: 1.05rem; }
+/* Tilbakemeldingen står under uttrykket og knappene. To linjer er alltid reservert, så radene ikke endrer høyde når svaret velges. */
+.fl-root .itgk-klass-tilbake { min-height: 3.2em; margin: 6px 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted); }
+.fl-root .itgk-klass-tilbake.is-riktig { color: var(--app-success-text); }
+.fl-root .itgk-klass-tilbake.is-galt { color: var(--app-danger-text); }
+.fl-root .itgk-klass-tilbake strong { font-weight: var(--weight-semibold); }
 .fl-root .itgk-typevalg { display: flex; flex-wrap: wrap; gap: 6px; }
 .fl-root .itgk-typevalg button { min-width: 3.4rem; min-height: 34px; padding: 4px 10px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--fg); font: inherit; font-size: 0.9rem; cursor: pointer; }
 .fl-root .itgk-typevalg button:hover { border-color: var(--accent); }

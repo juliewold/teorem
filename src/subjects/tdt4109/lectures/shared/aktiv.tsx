@@ -96,42 +96,11 @@ export function Forutsi({ kode, valg, sporsmal }: {
 export type Klassifisert = { kode: string; riktig: string; forklaring: ReactNode };
 
 /**
- * Hver verdi skal plasseres i riktig type. Riktig og galt markeres med en gang på knappen. Forklaringen vises i ett felles
- * område under alle radene, for den raden som sist ble besvart, så ingen rader flytter seg.
+ * Hver verdi skal plasseres i riktig type. Tilbakemeldingen står rett under uttrykket i sin egen rad. Plassen er reservert
+ * på forhånd, og knappene står på samme sted hele tiden, så ingen rader flytter seg når svaret velges.
  */
 export function Klassifisering({ sporsmal, rader, typer }: { sporsmal: ReactNode; rader: Klassifisert[]; typer: string[] }) {
   const [valgt, setValgt] = useState<Record<number, string>>({});
-  const [sisteRad, setSisteRad] = useState<number | undefined>(undefined);
-  const meldinger: Melding[] = [
-    { nokkel: "tom", synlig: sisteRad === undefined, innhold: <p className="itgk-tilbake-tom">Velg en type for en verdi for å se om det stemmer.</p> },
-    ...rader.flatMap((rad, i) => {
-      const svar = valgt[i];
-      const aktiv = sisteRad === i && svar !== undefined;
-      const riktig = svar === rad.riktig;
-      return [
-        {
-          nokkel: `${i}-riktig`,
-          synlig: aktiv && riktig,
-          innhold: (
-            <p className="itgk-tilbake is-riktig">
-              <span className="itgk-tilbake-ikon" aria-hidden="true">✓</span>
-              <span><strong>Riktig.</strong> <code>{rad.kode}</code> {rad.forklaring}</span>
-            </p>
-          ),
-        },
-        {
-          nokkel: `${i}-galt`,
-          synlig: aktiv && !riktig,
-          innhold: (
-            <p className="itgk-tilbake is-galt">
-              <span className="itgk-tilbake-ikon" aria-hidden="true">✕</span>
-              <span><strong>Ikke riktig, det er {rad.riktig}.</strong> <code>{rad.kode}</code> {rad.forklaring}</span>
-            </p>
-          ),
-        },
-      ];
-    }),
-  ];
   return (
     <section className="itgk-aktiv">
       <p className="itgk-sporsmal">{sporsmal}</p>
@@ -139,6 +108,7 @@ export function Klassifisering({ sporsmal, rader, typer }: { sporsmal: ReactNode
         {rader.map((rad, i) => {
           const svar = valgt[i];
           const riktig = svar === rad.riktig;
+          const tilstand = svar === undefined ? undefined : riktig ? "is-riktig" : "is-galt";
           return (
             <li key={i} className="itgk-klass-rad">
               <div className="itgk-klass-hode">
@@ -146,15 +116,19 @@ export function Klassifisering({ sporsmal, rader, typer }: { sporsmal: ReactNode
                 <div className="itgk-typevalg" role="group" aria-label={`Type for ${rad.kode}`}>
                   {typer.map(t => (
                     <button key={t} type="button" aria-pressed={svar === t} className={svar === t ? (riktig ? "is-riktig" : "is-galt") : undefined}
-                      onClick={() => { setValgt({ ...valgt, [i]: t }); setSisteRad(i); }}>{t}</button>
+                      onClick={() => setValgt({ ...valgt, [i]: t })}>{t}</button>
                   ))}
                 </div>
               </div>
+              <p className={["itgk-klass-tilbake", tilstand].filter(Boolean).join(" ")} role="status">
+                {svar !== undefined && (riktig
+                  ? <><span className="itgk-tilbake-ikon" aria-hidden="true">✓</span> <strong>Riktig.</strong> {rad.forklaring}</>
+                  : <><span className="itgk-tilbake-ikon" aria-hidden="true">✕</span> <strong>Ikke riktig, det er {rad.riktig}.</strong> {rad.forklaring}</>)}
+              </p>
             </li>
           );
         })}
       </ul>
-      <Tilbakemeldingsplass meldinger={meldinger} />
     </section>
   );
 }
