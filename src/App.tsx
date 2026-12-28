@@ -22,6 +22,7 @@ import { LoadingPlaceholder } from "./components/common/LoadingPlaceholder/Loadi
 import { ThemeProvider } from "./context/ThemeProvider";
 import { SemesterSubjectsProvider } from "./context/SemesterSubjectsProvider";
 import { Navbar } from "./components/layout/Navbar/Navbar";
+import { InstalledApp } from "./components/pwa/InstalledApp";
 import { KeepScrollPosition } from "./components/layout/KeepScrollPosition/KeepScrollPosition";
 import { HomePage } from "./pages/home/HomePage/HomePage";
 import { SubjectNavigation } from "./components/subjects/SubjectNavigation/SubjectNavigation";
@@ -122,6 +123,7 @@ function App() {
     <ThemeProvider>
     <SemesterSubjectsProvider>
     <AppRouter>
+      <InstalledApp />
       <GoogleReauthReturn />
       <GoogleSignInReturn />
       <ContentAccess>

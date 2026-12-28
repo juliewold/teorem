@@ -3,3 +3,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+# The installed app reads these to find a new deploy, so they must not come from a cache.
+/sw.js
+  Cache-Control: no-cache
+/version.json
+  Cache-Control: no-store
