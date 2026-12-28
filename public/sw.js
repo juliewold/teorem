@@ -42,7 +42,9 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     // Always the network, and the server is asked whether the page has changed: a page from before a deploy would point
     // to files that are gone. The stored page is used only when the network cannot be reached.
-    event.respondWith(fetch(request, { cache: "no-cache" }).catch(async () => (await caches.match(OFFLINE, { cacheName: CACHE })) ?? Response.error()));
+    // The second, plain request is for a browser that does not accept the option: it must not look like a lost network.
+    event.respondWith(fetch(request, { cache: "no-cache" }).catch(() => fetch(request))
+      .catch(async () => (await caches.match(OFFLINE, { cacheName: CACHE })) ?? Response.error()));
   } else if (SHELL.includes(url.pathname)) {
     event.respondWith(fetch(request).catch(async () => (await caches.match(url.pathname, { cacheName: CACHE })) ?? Response.error()));
   }

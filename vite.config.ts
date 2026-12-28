@@ -31,7 +31,10 @@ export default defineConfig(async ({ command, mode }) => {
 
   const publishedIds = command === "build" ? await publishedSubjects(env) : [];
 
-  const buildId = createBuildId();
+  const buildId = createBuildId({
+    published: [...publishedIds].sort(),
+    settings: Object.entries(env).filter(([name]) => name.startsWith("VITE_")).sort(),
+  });
 
   return {
     base: "./",

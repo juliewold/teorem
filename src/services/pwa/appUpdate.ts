@@ -1,8 +1,9 @@
 // When the installed app may load a new version.
 //
 // An installed app can stay open for days, so it looks for a new deploy by itself. It reloads only when nothing can
-// be lost: on a page that holds no work of the user's (an allow-list, so a new page is protected until it is added),
-// with nothing unsaved, nothing on its way to the server, and no dialog or typed text on the screen.
+// be lost: while it shows a page that holds no work of the user's (an allow-list, so a new page is protected until it
+// is added), with nothing unsaved, nothing on its way to the server, and no dialog or typed text on the screen. All of
+// this is checked again after a short wait, so that writes started by the last click have been sent.
 
 const SAFE_PAGES = [
   /^\/$/,
@@ -58,6 +59,8 @@ const ATTEMPT_KEY = "teorem-update-attempt";
 export const RETRY_AFTER_MS = 60 * 60 * 1000;
 /** How long the app must have been in the background before it may reload on return. */
 export const RESUME_AFTER_MS = 5 * 60 * 1000;
+/** The wait between a good moment and the reload itself. */
+export const SETTLE_MS = 1000;
 
 type UpdaterOptions = {
   current: string;
@@ -67,10 +70,18 @@ type UpdaterOptions = {
   reload: () => void;
   storage: Pick<Storage, "getItem" | "setItem">;
   now?: () => number;
+  /** Runs something later and returns how to cancel it. */
+  later?: (run: () => void, ms: number) => () => void;
 };
 
-export function createUpdater({ current, fetchBuild, isQuiet, reload, storage, now = Date.now }: UpdaterOptions) {
+const afterDelay = (run: () => void, ms: number) => {
+  const timer = setTimeout(run, ms);
+  return () => clearTimeout(timer);
+};
+
+export function createUpdater({ current, fetchBuild, isQuiet, reload, storage, now = Date.now, later = afterDelay }: UpdaterOptions) {
   let target: string | null = null;
+  let cancelWaiting: (() => void) | null = null;
 
   const tried = () => {
     try {
@@ -83,14 +94,29 @@ export function createUpdater({ current, fetchBuild, isQuiet, reload, storage, n
   };
 
   const apply = () => {
-    if (!target || tried() || !isQuiet()) return false;
+    if (!target || tried() || !isQuiet()) return;
     try {
       storage.setItem(ATTEMPT_KEY, JSON.stringify({ build: target, at: now() }));
     } catch {
-      return false;
+      return;
     }
     reload();
-    return true;
+  };
+
+  const cancel = () => {
+    cancelWaiting?.();
+    cancelWaiting = null;
+  };
+
+  /** Reloads after a short wait, if the app then still shows the same page without work on it. */
+  const applyWhenSettled = (pathname: () => string) => {
+    cancel();
+    const shown = pathname();
+    if (!target || !isSafePage(shown)) return;
+    cancelWaiting = later(() => {
+      cancelWaiting = null;
+      if (pathname() === shown) apply();
+    }, SETTLE_MS);
   };
 
   /** Notes whether another version is deployed. Never reloads. */
@@ -101,15 +127,20 @@ export function createUpdater({ current, fetchBuild, isQuiet, reload, storage, n
 
   return {
     check,
+    cancel,
     /** The app is back after being in the background. */
     async resume(hiddenFor: number, pathname: () => string) {
       await check();
       // The page is read after the answer has arrived: the user may have opened another one meanwhile.
-      return hiddenFor >= RESUME_AFTER_MS && isSafePage(pathname()) && apply();
+      if (hiddenFor >= RESUME_AFTER_MS) applyWhenSettled(pathname);
     },
-    /** The user went from one page to another. Leaving a page without any work on it is a good moment. */
-    navigate(from: string, to: string) {
-      return from !== to && isSafePage(from) && apply();
+    /**
+     * The user went from one page to another. A good moment when neither holds work: the page that was left has nothing
+     * to lose, and the one that is shown has not been used yet.
+     */
+    navigate(from: string, pathname: () => string) {
+      cancel();
+      if (from !== pathname() && isSafePage(from)) applyWhenSettled(pathname);
     },
   };
 }

@@ -18,7 +18,8 @@
     <img src="/icons/icon-192.png" alt="">
     <h1>Ingen nettforbindelse</h1>
     <p>Teorem trenger nett for å vise fagstoff og lagre det du gjør.</p>
-    <p><a href="">Prøv igjen</a></p>
+    <!-- A reload keeps the whole address. A link to "" would drop the part after #, which is the page in this app. -->
+    <p><a href="" onclick="location.reload(); return false;">Prøv igjen</a></p>
   </main>
 </body>
 </html>

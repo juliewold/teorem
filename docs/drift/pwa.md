@@ -35,15 +35,17 @@ Ikke legg til caching av `/assets/`: JavaScript-filene inneholder fagstoff.
 
 ## Oppdatering
 
-Hver bygg får et nummer i `dist/version.json`. Den installerte appen leser filen når den åpnes, når den kommer fram
-igjen, og hvert 15. minutt. Er nummeret et annet, lastes appen på nytt ved første trygge anledning:
+Hver bygg får et nummer i `dist/version.json`, laget av commit, `VITE_`-innstillingene og de publiserte fagene. Samme
+deploy får dermed samme nummer på GitHub Pages og Cloudflare. Den installerte appen leser filen når den åpnes, når den
+kommer fram igjen, og hvert 15. minutt. Er nummeret et annet, lastes appen på nytt ved første trygge anledning:
 
-- brukeren går videre fra forsiden, Min side, en fagside, personvern eller vilkår, eller
-- appen kommer fram igjen etter minst 5 minutter i bakgrunnen og står på en av disse sidene.
+- brukeren går mellom to av disse sidene: forsiden, Min side, fagoversikten, en fagside, personvern og vilkår, eller
+- appen kommer fram igjen etter minst 5 minutter i bakgrunnen og står på en av dem.
 
-Den lastes aldri på nytt fra andre sider (blant annet eksamenssimulering, notater, øving, forelesninger og skjemaer),
-mens noe er ulagret eller under lagring, mens en dialog er åpen, eller uten nett. En ny side er beskyttet til den
-legges inn i `SAFE_PAGES` i `src/services/pwa/appUpdate.ts`.
+Den venter ett sekund og kontrollerer på nytt før den laster. Den lastes aldri på nytt mens den viser en annen side
+(blant annet eksamenssimulering, notater, øving, forelesninger, innstillinger og skjemaer), mens noe er ulagret eller
+under lagring, mens en dialog er åpen, eller uten nett. En ny side er beskyttet til den legges inn i `SAFE_PAGES` i
+`src/services/pwa/appUpdate.ts`.
 
 I en vanlig nettleserfane skjer det ingenting av dette.
 

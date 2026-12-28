@@ -8,7 +8,7 @@ import {
   isSignInAddress,
 } from "../../services/pwa/appUpdate";
 import { isInstalledApp, matchWindowColour } from "../../services/pwa/installedApp";
-import { hasPendingWrites } from "../../services/pwa/pendingWrites";
+import { isWriting } from "../../services/pwa/pendingWrites";
 
 declare const __APP_BUILD__: string;
 
@@ -25,18 +25,18 @@ export function InstalledApp() {
   const [updater] = useState(() => !import.meta.env.PROD || !isInstalledApp() ? null : createUpdater({
     current: __APP_BUILD__,
     fetchBuild: () => fetchDeployedBuild(),
-    isQuiet: () => navigator.onLine && !hasPendingWrites() && !hasUnsavedWork(window)
+    isQuiet: () => navigator.onLine && !isWriting() && !hasUnsavedWork(window)
       && !hasOpenInput(document) && !isSignInAddress(window.location.href),
     reload: () => window.location.reload(),
     storage: window.sessionStorage,
   }));
 
-  // A layout effect runs before the new page starts its own loading and saving.
   useLayoutEffect(() => {
     const from = previousPath.current;
     previousPath.current = pathname;
     path.current = pathname;
-    updater?.navigate(from, pathname);
+    // The same path again (React runs effects twice in development) is not a navigation.
+    if (from !== pathname) updater?.navigate(from, () => path.current);
   }, [pathname, updater]);
 
   useEffect(() => (isInstalledApp() ? matchWindowColour() : undefined), []);
@@ -61,6 +61,7 @@ export function InstalledApp() {
     window.addEventListener("online", check);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      updater.cancel();
       window.clearInterval(timer);
       window.removeEventListener("online", check);
       document.removeEventListener("visibilitychange", onVisibility);
