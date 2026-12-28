@@ -9,8 +9,10 @@ import App from "./App.tsx";
 import "./styles/theme.css";
 import { AuthProvider } from "./context/AuthContext/AuthProvider";
 import { handleOAuthErrorRedirect } from "./services/auth/oauthErrorRedirect";
+import { registerServiceWorker } from "./services/pwa/installedApp";
 
 handleOAuthErrorRedirect();
+registerServiceWorker();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

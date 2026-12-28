@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { publishedSubjects, staticSeo } from "./scripts/seo/pagesPlugin";
+import { appBuild, createBuildId } from "./scripts/pwa/appBuildPlugin";
 
 // Lokal forhåndsvisning av referansekortet. Stien settes i .env.local (ignorert av git), og PDF-en serveres
 // bare av utviklingsserveren. Den kopieres aldri til repoet eller til dist, så den publiseres ikke.
@@ -30,11 +31,17 @@ export default defineConfig(async ({ command, mode }) => {
 
   const publishedIds = command === "build" ? await publishedSubjects(env) : [];
 
+  const buildId = createBuildId({
+    published: [...publishedIds].sort(),
+    settings: Object.entries(env).filter(([name]) => name.startsWith("VITE_")).sort(),
+  });
+
   return {
     base: "./",
-    plugins: [react(), lokaltReferansekort(filsti), staticSeo(publishedIds)],
+    plugins: [react(), lokaltReferansekort(filsti), staticSeo(publishedIds), appBuild(buildId)],
     define: {
       __SEO_PUBLISHED_IDS__: JSON.stringify(publishedIds),
+      __APP_BUILD__: JSON.stringify(buildId),
       __REFERANSEKORT_LOKAL__: JSON.stringify(finnes),
     },
   };
