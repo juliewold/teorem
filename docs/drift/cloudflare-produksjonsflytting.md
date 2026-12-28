@@ -108,9 +108,31 @@ Hver fase krever godkjenning. Fase 0 og 1 endrer ingen offentlig trafikk.
 2. Sett variabelen `PRODUCTION_CLOUDFLARE_ENABLED=true` når fase 4 er godkjent. Første produksjonsdeploy skjer da
    via workflowen, etter at du har godkjent fase 4.
 
+### Krav før fase 4: `www` skal videresende til `teorem.no`
+
+Dette er et krav. Flyttingen skal ikke gjennomføres før det er oppfylt. Ingenting av det er satt opp ennå.
+
+I dag svarer GitHub Pages på `https://www.teorem.no/` med 301 til `https://teorem.no/`. `env.production` i
+`wrangler.jsonc` kobler Workeren til begge navnene uten videresending, slik at begge ville vist siden. Nettleseren
+regner dem som to forskjellige nettsteder. Uten videresending gir det:
+
+- egen innlogging og egne lagrede valg på `www`, så brukeren virker utlogget,
+- en egen installert app for dem som installerer fra `www` (se [pwa.md](pwa.md)),
+- Google-innlogging fra `www` med `https://www.teorem.no/` som returadresse, som ikke står på tillatelseslisten i Supabase.
+
+Godkjent løsning skal oppfylle alt dette:
+
+- `https://www.teorem.no/<sti>?<spørring>` svarer 301 til `https://teorem.no/<sti>?<spørring>`.
+- Ingen side, service worker eller manifest serveres fra `www`.
+- Tillatelseslisten i Supabase utvides ikke med `www`.
+
+Den naturlige løsningen er en videresendingsregel i Cloudflare (Redirect Rules). Kontroller at regelen slår inn foran
+Workerens egendomsdomene. Gjør den ikke det, må `www` tas ut av `routes` i `wrangler.jsonc` (og av testen i
+`tests/cloudflare-hosting.test.mjs`) og få en egen proxet DNS-post som regelen virker på.
+
 ### Fase 4: bytte av navneservere (kritisk, krever godkjenning)
 
-Forutsetninger: fase 1–3 er gjennomført, DNSSEC-kontrollen i seksjon 2 er gjort (ingen DS hos `.no`), og `check-dns.sh`
+Forutsetninger: fase 1–3 er gjennomført, kravet om `www`-videresending over er oppfylt, DNSSEC-kontrollen i seksjon 2 er gjort (ingen DS hos `.no`), og `check-dns.sh`
 gir `OK` for alle e-postsett mot Cloudflare-navneserverne.
 
 Cloudflare-navneserverne for sonen er `rayden.ns.cloudflare.com` og `tina.ns.cloudflare.com`. Begge svarer med samme
@@ -174,7 +196,7 @@ Kjøres etter fase 4. Hver test har et ja/nei-resultat. Ved et nei: rull tilbake
 
 **HTTP**
 - `curl -sI https://teorem.no/` gir 200, og headere: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`.
-- `https://www.teorem.no/` gir samme innhold eller riktig redirect.
+- `curl -sI 'https://www.teorem.no/fag/?a=1'` gir 301 med `location: https://teorem.no/fag/?a=1`.
 - `/fag/`, `/fag/tdt4120/`, `/does-not-exist` (404), `/robots.txt`, `/sitemap.xml`.
 - Ingen Access-utfordring på produksjon.
 
