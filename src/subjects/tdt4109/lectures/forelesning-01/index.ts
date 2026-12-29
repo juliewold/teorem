@@ -11,7 +11,8 @@ export const LECTURE_F1 = defineLecture({
     { id: 1, label: "1.1", title: "Kjør et program linje for linje" },
     { id: 2, label: "1.2", title: "Variabler og minnet" },
     { id: 3, label: "1.3", title: "Følg koden for hånd" },
-    { id: 4, label: "", title: "Oppsummering" },
+    { id: 4, label: "1.4", title: "Datamaskinen og tallene" },
+    { id: 5, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
 });
