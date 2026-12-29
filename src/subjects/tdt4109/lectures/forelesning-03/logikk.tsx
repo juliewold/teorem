@@ -2,10 +2,11 @@ import { LectureFold } from "../../../../components/lecture/LectureContent/Lectu
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { SporingSvar } from "../shared/kodesporing";
+import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Utregning } from "../shared/utregning";
 import { Tallinje } from "../shared/valg";
 import { Svar } from "../shared/verdier";
-import { PROGRAM } from "./eksempler";
+import { EKSAMEN, PROGRAM } from "./eksempler";
 
 const rad = (a: string, b: string) => [
   <code>{a}</code>, <code>{b}</code>,
@@ -41,6 +42,12 @@ export function TemaLogikk() {
       <p>Uten parenteser hører <code>True and False</code> sammen, så Python leser det som <code>True or (True and False)</code>. Venstre side er allerede sann, og da er svaret klart.</p>
       <Husk>Rekkefølgen er sammenligning, <code>not</code>, <code>and</code>, <code>or</code>. Bruker du både <code>and</code> og <code>or</code>, bør du sette parenteser.</Husk>
 
+      <h3>Kryss av uten å kjøre</h3>
+      <p>Variablene står over oppgaven. Velg <code>True</code>, <code>False</code> eller <code>Error</code> for hvert uttrykk:</p>
+      <Kode kode={"a = True\nb = False\nx = 4"} />
+      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.logikk} med="a = True; b = False; x = 4" valg={["True", "False", "Error"]} />
+      <p className="itgk-merk">Laget av Teorem.</p>
+
       <h3>Python stopper når svaret er klart</h3>
       <p>Er venstre side av <code>and</code> usann, kan ikke resten endre svaret. Da ser ikke Python på høyre side. Det kan du bruke til å unngå feil:</p>
       <KodeMedUtskrift kode={PROGRAM.vern} />
@@ -59,15 +66,7 @@ export function TemaLogikk() {
       <h3>Snu en betingelse</h3>
       <p>Det motsatte av «mellom 13 og 20» kan skrives på flere måter. Når <code>not</code> flyttes inn i en parentes, snus hver del, og <code>and</code> blir til <code>or</code>:</p>
       <Tallinje navn="x" fra={10} til={22} uttrykk={["not (x >= 13 and x < 20)", "x < 13 or x >= 20"]} />
-      <Tabell
-        kolonner={["Uttrykk", "Det samme uten not"]}
-        rader={[
-          [<code>not x &gt; 5</code>, <code>x &lt;= 5</code>],
-          [<code>not x == 5</code>, <code>x != 5</code>],
-          [<code>not (a and b)</code>, <code>not a or not b</code>],
-          [<code>not (a or b)</code>, <code>not a and not b</code>],
-        ]}
-      />
+      <p>Vil du snu hele uttrykket, må du skrive parentesen. <code>not x &gt;= 13 and x &lt; 20</code> snur bare den første sammenligningen.</p>
 
       <h3>Er verdien None?</h3>
       <p>En funksjon kan returnere <code>None</code> når den ikke finner svaret. Sjekk det med <code>is None</code> før du bruker verdien:</p>

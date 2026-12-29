@@ -379,6 +379,14 @@ else:
 
 // Oppgavene i tema 3.9, laget for Teorem, med egne verdier.
 export const EKSAMEN = {
+  logikk: [
+    { vis: "a and b or x > 3" },
+    { vis: "not a or b and x == 4" },
+    { vis: "(a or b) and x == 4" },
+    { vis: "not x > 3 and a" },
+    { vis: "x => 4" },
+    { vis: "b or x > 9" },
+  ],
   relasjoner: [
     { vis: "a + 2 == b" },
     { vis: "a =< b" },
