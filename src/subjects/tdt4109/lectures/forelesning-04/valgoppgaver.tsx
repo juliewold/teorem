@@ -1,7 +1,9 @@
 import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { Kodesporing, SporingSvar } from "../shared/kodesporing";
+import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { PROGRAM } from "./eksempler";
+import { BILLETTPRIS } from "./oppgaver";
 
 // Tema 4.4: oppgaver med valg på eksamensnivå.
 export function TemaOppgaverValg() {
@@ -42,6 +44,8 @@ else:
       </>}>
         <p>Hva skal stå på de fire plassene?</p>
       </ProvSelv>
+      <h3>Kodeoppgave: billettpris</h3>
+      <KodeOppgave oppgave={BILLETTPRIS} />
       <p className="itgk-merk">Laget av Teorem.</p>
       <Husk>Finn grensene først. De fleste feilene i <code>if</code>-kjeder ligger i likhetstegnet, rekkefølgen eller et tilfelle som mangler.</Husk>
     </div>

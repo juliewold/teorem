@@ -24,3 +24,32 @@ export const RAD_SUMMER: Kodeoppgave = {
         ut.append(sum(rad))
     return ut`,
 };
+
+/** Tema 9.5: én løkke i en annen, en teller som nullstilles for hver rad, og en liste som bygges opp. */
+export const ANTALL_OVER: Kodeoppgave = {
+  id: "f9-antall-over",
+  tittel: "Antall verdier over grensen per rad",
+  oppgave: "Skriv funksjonen `antall_over(tabell, grense)`. `tabell` er en liste med rader, og hver rad er en liste med tall. Funksjonen skal returnere en liste der hvert tall er antall verdier i den raden som er større enn `grense`, i samme rekkefølge som radene. En tom rad gir 0.",
+  startkode: `def antall_over(tabell, grense):
+    # Skriv koden din her.
+    return []`,
+  tester: [
+    { kall: "antall_over([[1, 5, 9], [2, 3]], 4)", forventet: "[2, 0]" },
+    { kall: "antall_over([], 4)", forventet: "[]" },
+    { kall: "antall_over([[7]], 7)", forventet: "[0]" },
+    { kall: "antall_over([[], [5, 6]], 5)", forventet: "[0, 1]" },
+  ],
+  hint: [
+    "Gå gjennom radene med en ytre løkke. Nullstill telleren rett før den indre løkken, så den ikke fortsetter fra forrige rad.",
+    "Bruk `>` og ikke `>=`: verdien som er lik grensen, skal ikke telles med.",
+  ],
+  losning: `def antall_over(tabell, grense):
+    svar = []
+    for rad in tabell:
+        teller = 0
+        for verdi in rad:
+            if verdi > grense:
+                teller += 1
+        svar.append(teller)
+    return svar`,
+};

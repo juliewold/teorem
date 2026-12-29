@@ -37,3 +37,35 @@ export const KARAKTER: Kodeoppgave = {
     else:
         return "F"`,
 };
+
+/** Tema 4.4: flere regler etter hverandre. Rekkefølgen er viktig: den som sjekkes først, vinner. */
+export const BILLETTPRIS: Kodeoppgave = {
+  id: "f4-billettpris",
+  tittel: "Billettpris med flere regler",
+  oppgave: "Skriv funksjonen `pris(alder, student)`. Den returnerer prisen i kroner. Barn under 12 år betaler 50. Alle fra 67 år og opp betaler 80. Studenter mellom 12 og 66 år betaler 80. Alle andre mellom 12 og 66 år betaler 120.",
+  startkode: `def pris(alder, student):
+    # Skriv koden din her.
+    return 0`,
+  tester: [
+    { kall: "pris(5, False)", forventet: "50" },
+    { kall: "pris(11, True)", forventet: "50" },
+    { kall: "pris(12, True)", forventet: "80" },
+    { kall: "pris(20, False)", forventet: "120" },
+    { kall: "pris(66, False)", forventet: "120" },
+    { kall: "pris(67, False)", forventet: "80" },
+    { kall: "pris(70, True)", forventet: "80" },
+  ],
+  hint: [
+    "Sjekk barn først med `alder < 12`. Bruk elif for de neste reglene, så kommer Python bare til dem når de første er usanne.",
+    "`student` er True eller False, så `elif student:` er nok. Du trenger ikke skrive `student == True`.",
+  ],
+  losning: `def pris(alder, student):
+    if alder < 12:
+        return 50
+    elif alder >= 67:
+        return 80
+    elif student:
+        return 80
+    else:
+        return 120`,
+};
