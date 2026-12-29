@@ -184,12 +184,4 @@ export const TESTER = {
   lengst: [["lengst(['bil', 'trikk', 'buss'])", "'trikk'"], ["lengst(['ape', 'ku'])", "'ape'"], ["lengst([])", "''"]],
 } as const;
 
-export const KLASSE = `class Tur:
-    def __init__(self, navn, km):
-        self.navn = navn
-        self.km = km
-
-    def er_lang(self):
-        return self.km > 10`;
-
 /** Funksjonene hver løsning i oppgavesettet bygger på. */

@@ -67,7 +67,7 @@ export function TemaOperatorer() {
         ]}
       />
       <Husk>Operatorene <code>/</code>, <code>//</code> og <code>%</code> gir alle kjørefeilen <code>ZeroDivisionError</code> når du deler på 0.</Husk>
-      <VanligFeil>Skriver du <code>2 * * 3</code> eller <code>7 / / 2</code>, gir det syntaksfeil. <code>**</code> og <code>//</code> skrives uten mellomrom inni. Kopierer du et regnestykke fra et PDF-dokument, kan minustegnet bli et annet tegn enn vanlig bindestrek. Python godtar bare vanlig bindestrek, <code>-</code>.</VanligFeil>
+      <VanligFeil>Skriver du <code>2 * * 3</code> eller <code>7 / / 2</code>, gir det syntaksfeil. Operatorene <code>**</code> og <code>//</code> skrives som ett tegn med to tegn, uten mellomrom.</VanligFeil>
 
       <h3>Prøv selv</h3>
       <Klassifisering

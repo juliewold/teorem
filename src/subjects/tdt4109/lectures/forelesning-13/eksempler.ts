@@ -359,6 +359,16 @@ print(m)`,
   // 8.1
 } as const;
 
+// Vises som kode uten kjøring: tolken i Teorem kjenner ikke axis i np.append. Utskriften står i teksten.
+export const NP_AKSE = `import numpy as np
+
+m = np.array([[1, 2, 3], [4, 5, 6]])
+print(np.sum(m))
+print(np.sum(m, axis=0))
+print(np.sum(m, axis=1))
+print(np.append(m, [[7, 8, 9]], axis=0))
+print(np.append(m, [[7], [8]], axis=1))`;
+
 export const NP_RESIZE = `import numpy as np
 
 a = np.arange(6)
