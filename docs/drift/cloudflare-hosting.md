@@ -1,6 +1,6 @@
 # Hosting på Cloudflare Workers (Static Assets)
 
-Status: forberedt for staging. Produksjon på teorem.no ligger fortsatt på GitHub Pages.
+Status: staging er i bruk. Produksjon på teorem.no er flyttet til Cloudflare Worker 2026-12-29. Se `cloudflare-produksjonsflytting.md`.
 Denne siden beskriver hva som er endret, hva som må gjøres manuelt i Cloudflare og GitHub,
 og hvordan staging skal verifiseres før innhold lastes opp.
 
@@ -21,7 +21,7 @@ Uendret: Vite-bygget, React, Supabase, `checks.yml`, `deploy.yml` (GitHub Pages)
 
 Ikke med ennå: Content-Security-Policy. Innlogging, Pyodide-iframen, KaTeX og et
 inline tema-script i `index.html` må testes i nettleser før en slik policy kan settes.
-HSTS settes først på teorem.no ved overgang.
+HSTS er ikke satt ennå. Anbefaling og rekkefølge står i `cloudflare-produksjonsflytting.md`, seksjon 10.
 
 ## Verifisering av innlogging
 
@@ -78,9 +78,12 @@ npx --yes wrangler@4.177.0 dev --config wrangler.jsonc --local
 
 ## Før overgang til teorem.no (ikke gjort)
 
-Dette krever godkjenning, og ingenting av det er gjort:
+Gjort 2026-12-29, etter godkjenning: DNS og custom domain for `teorem.no` og `www.teorem.no` i Cloudflare, og
+produksjonsdeploy. Se `cloudflare-produksjonsflytting.md`, seksjon 10.
 
-- DNS og custom domain for `teorem.no` i Cloudflare.
-- Oppdatering av `deploy.yml` og `docs/drift/seo.md`, og kjøring av produksjonsdeploy.
+Ikke gjort, og krever godkjenning:
+
+- HSTS, minimum TLS 1.2 og CSP. Se seksjon 10 i produksjonsflyttingen.
 - Avgjørelse om repositoryet skal gjøres privat. Det er ikke gjort.
-- Rollback: GitHub Pages-workflowen er uendret, og DNS kan peke tilbake til GitHub Pages.
+- Avvikling av GitHub Pages. Tidligst 2027-01-05, i egen PR.
+- Rollback: GitHub Pages-workflowen er uendret, og DNS kan peke tilbake til GitHub Pages etter rollback-planen.
