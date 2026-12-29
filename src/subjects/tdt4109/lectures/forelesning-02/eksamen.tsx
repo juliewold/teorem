@@ -55,7 +55,7 @@ export function TemaEksamen() {
         ]}
       />
       <ProvSelv svar={<>
-        <p>Riktig er <b>B</b>, <b>C</b> og <b>A</b>. Linjen for <code>b</code> er lik den for <code>a</code>.</p>
+        <p>Riktig er <b>B</b>, <b>C</b> og <b>A</b>. Linjen for <code>a</code> må lese et tall på samme måte som linjen for <code>b</code>, altså med <code>float</code> rundt <code>input</code>.</p>
         <KodeMedUtskrift kode={PROGRAM.gjettSvar} svar={SVAR.gjettSvar} />
         <ul>
           <li>Uten <code>float</code> er <code>a</code> tekst, og <code>a ** 2</code> gir TypeError.</li>
