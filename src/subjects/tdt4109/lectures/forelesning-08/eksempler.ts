@@ -447,10 +447,6 @@ print(a)`,
 m = np.array([[1, 2], [3, 4]])
 print(m.tolist())
 print(list(m))`,
-  snu: `import numpy as np
-
-m = np.array([[1, 2, 3], [4, 5, 6]])
-print(m.T)`,
   prov10: `import numpy as np
 
 a = np.array([4, 5, 6, 7])
@@ -632,28 +628,6 @@ antall = [12, 7, 15, 4]
 fig, ax = plt.subplots()
 ax.bar(frukt, antall)
 ax.set_ylabel("Antall solgt")
-plt.show()`,
-  liggende: `import matplotlib.pyplot as plt
-
-frukt = ["eple", "pære", "banan", "druer"]
-antall = [12, 7, 15, 4]
-fig, ax = plt.subplots()
-ax.barh(frukt, antall)
-plt.show()`,
-  kake: `import matplotlib.pyplot as plt
-
-transport = ["buss", "sykkel", "gange", "bil"]
-antall = [45, 30, 15, 10]
-fig, ax = plt.subplots()
-ax.pie(antall, labels=transport, autopct="%1.0f%%")
-plt.show()`,
-  histogram: `import matplotlib.pyplot as plt
-
-alder = [19, 20, 20, 21, 21, 21, 22, 22, 23, 24, 25, 27, 29]
-fig, ax = plt.subplots()
-ax.hist(alder, bins=5)
-ax.set_xlabel("Alder")
-ax.set_ylabel("Antall")
 plt.show()`,
   terninger: `import random
 import matplotlib.pyplot as plt
