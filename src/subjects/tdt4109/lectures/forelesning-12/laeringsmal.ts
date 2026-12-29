@@ -19,7 +19,7 @@ export const LAERINGSMAL_F12: Laeringsmal[] = [
   { kode: "12.13", tekst: "Finne ut hva ukjent kode gjør ved å gi den et lite eksempel og følge den for hånd.", temaer: [14], kilder: ["Tidligere eksamener", "Eksamensøving uke 46"], kunnskap: "maa" },
   { kode: "12.14", tekst: "Løse et helt oppgavesett om ett datasett.", temaer: [15], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
   { kode: "12.14", tekst: "Kombinere fil, unntak, ordbøker, sortering og listebehandling i ett program.", temaer: [15], kilder: ["Eksamensøving uke 46", "Tidligere eksamener"], kunnskap: "maa" },
-  { kode: "12.15", tekst: "Forklare hva Git gjør, og kjenne igjen de vanligste kommandoene.", temaer: [17], kilder: ["Emneplanen", "Git-øving 1", "Git-øving 2", "Tidligere eksamener"], kunnskap: "grunn", merknad: "Git er spurt om på eksamen i 2023." },
+  { kode: "12.15", tekst: "Forklare hva Git gjør, og kjenne igjen git add, commit, push og pull.", temaer: [17], kilder: ["Emneplanen", "Git-øving 1", "Git-øving 2", "Tidligere eksamener"], kunnskap: "slaa", merknad: "Git er spurt om på eksamen i 2023, der git push er svaret på hvordan endringer sendes." },
   { kode: "12.16", tekst: "Forklare hva en klasse og et objekt er, og kjenne igjen et metodekall.", temaer: [18], kilder: ["Emneplanen"], kunnskap: "grunn", merknad: "Emneplanen krever kjennskap til ideen og bruk av objektorienterte biblioteker. Å implementere egne klasser er ikke nevnt." },
   { kode: "12.17", tekst: "Bruke KI til å lære, og kontrollere koden du får.", temaer: [19], kilder: ["Emneplanen"], kunnskap: "grunn" },
 ];
