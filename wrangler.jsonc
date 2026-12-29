@@ -8,8 +8,13 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  // worker/index.js sender www.teorem.no videre til teorem.no med 301 og serverer resten fra assets.
+  // run_worker_first gjør at Workeren kjører før alle forespørsler, også for filer som finnes i dist.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
@@ -18,6 +23,7 @@
       "name": "teorem",
       "workers_dev": false,
       "preview_urls": false,
+      "main": "worker/index.js",
       // Egendomsdomener krever at sonen teorem.no ligger i Cloudflare. Cloudflare oppretter DNS-postene ved deploy.
       "routes": [
         { "pattern": "teorem.no", "custom_domain": true },
@@ -25,6 +31,8 @@
       ],
       "assets": {
         "directory": "./dist",
+        "binding": "ASSETS",
+        "run_worker_first": true,
         "html_handling": "auto-trailing-slash",
         "not_found_handling": "404-page"
       }

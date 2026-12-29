@@ -110,7 +110,9 @@ Hver fase krever godkjenning. Fase 0 og 1 endrer ingen offentlig trafikk.
 
 ### Krav før fase 4: `www` skal videresende til `teorem.no`
 
-Dette er et krav. Flyttingen skal ikke gjennomføres før det er oppfylt. Ingenting av det er satt opp ennå.
+Dette er et krav. Flyttingen skal ikke gjennomføres før det er oppfylt. Løsningen er `worker/index.js`, og den kjører for
+alle forespørsler (`run_worker_first`). Den er testet i `tests/www-redirect.test.mjs` og mot Wranglers produksjonsmiljø med
+ekte `www`- og apex-adresser før den er tatt i bruk.
 
 I dag svarer GitHub Pages på `https://www.teorem.no/` med 301 til `https://teorem.no/`. `env.production` i
 `wrangler.jsonc` kobler Workeren til begge navnene uten videresending, slik at begge ville vist siden. Nettleseren
@@ -126,9 +128,9 @@ Godkjent løsning skal oppfylle alt dette:
 - Ingen side, service worker eller manifest serveres fra `www`.
 - Tillatelseslisten i Supabase utvides ikke med `www`.
 
-Den naturlige løsningen er en videresendingsregel i Cloudflare (Redirect Rules). Kontroller at regelen slår inn foran
-Workerens egendomsdomene. Gjør den ikke det, må `www` tas ut av `routes` i `wrangler.jsonc` (og av testen i
-`tests/cloudflare-hosting.test.mjs`) og få en egen proxet DNS-post som regelen virker på.
+Videresendingen gjøres i Workeren, ikke med en Cloudflare-regel. Da følger den samme deploy som resten av siden, og
+`www` må ikke ha en egen proxet DNS-post. Hvis Workeren ikke lenger kjører for `www`, skal `www` tas ut av `routes`
+i `wrangler.jsonc`, og den tilsvarende testen i `tests/cloudflare-hosting.test.mjs` må oppdateres.
 
 ### Fase 4: bytte av navneservere (kritisk, krever godkjenning)
 
