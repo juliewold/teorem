@@ -1,9 +1,9 @@
-import { Rutenett } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
 
-const M = "[[3, 8, 1, 5], [7, 2, 9, 4], [6, 0, 2, 8]]";
+const SETT_M = "m = [[3, 8, 1, 5], [7, 2, 9, 4], [6, 0, 2, 8]]";
 
 // Tema 9.2: rutenett som en liste med lister. Rad først, så kolonne.
 export function TemaRutenett() {
@@ -12,7 +12,22 @@ export function TemaRutenett() {
       <p>Et regneark, et sjakkbrett eller et bilde har rader og kolonner. I Python er et rutenett en liste med lister, der hver indre liste er én rad:</p>
       <KodeMedUtskrift kode={PROGRAM.rutenett} />
       <p>Rad først, så kolonne. <code>m[1][2]</code> er rad 1, kolonne 2. Første rad og første kolonne har nummer 0.</p>
-      <Rutenett navn="m" uttrykk={M} valg={["m[1][2]", "m[2][0]", "m[-1][-1]"]} />
+      <Tabell
+        kolonner={["Rad og kolonne", "0", "1", "2", "3"]}
+        rader={[
+          ["0", "3", "8", "1", "5"],
+          ["1", "7", "2", "9", "4"],
+          ["2", "6", "0", "2", "8"],
+        ]}
+      />
+      <Tabell
+        kolonner={["Uttrykk", "Gir"]}
+        rader={[
+          [<code>m[1][2]</code>, <Svar uttrykk="m[1][2]" med={SETT_M} />],
+          [<code>m[2][0]</code>, <Svar uttrykk="m[2][0]" med={SETT_M} />],
+          [<code>m[-1][-1]</code>, <Svar uttrykk="m[-1][-1]" med={SETT_M} />],
+        ]}
+      />
       <p>Negative tall teller bakfra, også her. <code>m[-1]</code> er den siste raden.</p>
 
       <h3>Hent en kolonne</h3>
