@@ -296,15 +296,15 @@ Funn i den statiske gjennomgangen av produksjonsbygget og live-oppsettet:
 
 Ingen kritiske funn. Disse forholdene bør håndteres, i denne rekkefølgen:
 
-1. **HSTS (anbefalt nå, krever godkjenning).** GitHub Pages sendte `Strict-Transport-Security` med `max-age=31556952`.
-   Cloudflare-oppsettet sender ingen HSTS i dag. Anbefalt rekkefølge:
-   - `max-age=86400` (én dag) i en uke, for å se at ingenting går galt,
-   - deretter `max-age=15552000` (seks måneder).
-   - Ikke sett `includeSubDomains` nå. Det gjelder alle underdomener, og de er ikke kartlagt.
-   - Ikke sett `preload` nå. Det er vanskelig å reversere.
-   Aktiveres i Cloudflare under SSL/TLS → Edge Certificates → HSTS. Dette er ikke gjort.
-2. **Minimum TLS 1.2.** Innstillingen står på standardverdien «TLS 1.0 (default)». Live-testen avviser TLS 1.1, men
-   innstillingen bør settes eksplisitt til TLS 1.2 under SSL/TLS → Edge Certificates → Minimum TLS Version. Dette er ikke gjort.
+1. **HSTS: satt 2026-12-29 med `max-age=86400`.** GitHub Pages sendte `max-age=31556952`. Cloudflares dashbord har
+   ingen én-dags-verdi, så HSTS settes med en Response Header Transform Rule, ikke under Edge Certificates:
+   - Navn: «HSTS max-age 86400 (HTTPS only)». Filter: `(http.host in {"teorem.no" "www.teorem.no"} and ssl)`.
+   - Operasjon: Set static, header `Strict-Transport-Security`, verdi `max-age=86400`.
+   - Verifisert: headeren finnes på HTTPS for `teorem.no` og `www.teorem.no`, og mangler på HTTP.
+   - Uten `includeSubDomains` og `preload`. Ingen andre headere er endret.
+   - Ikke øk varigheten automatisk. Neste steg, `max-age=15552000`, krever egen godkjenning og gjøres tidligst etter én uke
+     uten problemer. Endringen gjøres i samme transform-regel.
+2. **Minimum TLS 1.2: satt 2026-12-29.** Verifisert: TLS 1.1 avvises, og TLS 1.2 og 1.3 fungerer.
 3. **Content-Security-Policy.** Ingen CSP er satt. Appen bruker Supabase, Google-innlogging og Pyodide-kodeoppgaver.
    Fontene er selvhostet under `/fonts/`. Start med `Content-Security-Policy-Report-Only`, samle brudd i en uke, og stram inn deretter. Krever
    kartlegging av kilder. Ikke gjort.

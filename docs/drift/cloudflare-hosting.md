@@ -21,7 +21,8 @@ Uendret: Vite-bygget, React, Supabase, `checks.yml`, `deploy.yml` (GitHub Pages)
 
 Ikke med ennå: Content-Security-Policy. Innlogging, Pyodide-iframen, KaTeX og et
 inline tema-script i `index.html` må testes i nettleser før en slik policy kan settes.
-HSTS er ikke satt ennå. Anbefaling og rekkefølge står i `cloudflare-produksjonsflytting.md`, seksjon 10.
+HSTS er satt på produksjon med `max-age=86400` via en Response Header Transform Rule, ikke via Edge Certificates.
+Ingen `includeSubDomains` eller `preload`. Se `cloudflare-produksjonsflytting.md`, seksjon 10.
 
 ## Verifisering av innlogging
 
@@ -81,9 +82,12 @@ npx --yes wrangler@4.177.0 dev --config wrangler.jsonc --local
 Gjort 2026-12-29, etter godkjenning: DNS og custom domain for `teorem.no` og `www.teorem.no` i Cloudflare, og
 produksjonsdeploy. Se `cloudflare-produksjonsflytting.md`, seksjon 10.
 
-Ikke gjort, og krever godkjenning:
+Gjort etter godkjenning 2026-12-29: HSTS med `max-age=86400` via Response Header Transform Rule, og minimum TLS 1.2.
 
-- HSTS, minimum TLS 1.2 og CSP. Se seksjon 10 i produksjonsflyttingen.
+Ikke gjort, og krever egen godkjenning eller egen sikkerhetsoppgave:
+
+- HSTS-varighet over én dag. Se seksjon 10 i produksjonsflyttingen.
+- CSP og tokenrotasjon, som er utsatt til en egen sikkerhetsoppgave.
 - Avgjørelse om repositoryet skal gjøres privat. Det er ikke gjort.
 - Avvikling av GitHub Pages. Tidligst 2027-01-05, i egen PR.
 - Rollback: GitHub Pages-workflowen er uendret, og DNS kan peke tilbake til GitHub Pages etter rollback-planen.
