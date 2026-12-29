@@ -4,20 +4,17 @@ import { defineLecture } from "../../../../components/lecture/LectureDefinition/
 // Oversikten står i oversikt.tsx og læringsmålene i laeringsmal.ts. Denne filen laster ingen komponenter.
 export const LECTURE_F3 = defineLecture({
   key: "f3",
+  progressLectureKey: "v2-f3",
   heading: "Forelesning 3",
-  title: "Betingelser og logikk",
+  title: "Boolske uttrykk",
   status: "ready",
   topics: [
-    { id: 1, label: "3.1", title: "Still spørsmål med sammenligninger" },
-    { id: 2, label: "3.2", title: "Velg med if og else" },
-    { id: 3, label: "3.3", title: "Flere muligheter med elif" },
-    { id: 4, label: "3.4", title: "and, or og not" },
-    { id: 5, label: "3.5", title: "Valg i valg og i funksjoner" },
-    { id: 6, label: "3.6", title: "Hent ett tegn fra en tekst" },
-    { id: 7, label: "3.7", title: "Sammenlign tekst" },
-    { id: 8, label: "3.8", title: "Fra krav til kode" },
-    { id: 9, label: "3.9", title: "Oppgaver med betingelser" },
-    { id: 10, label: "", title: "Oppsummering" },
+    { id: 1, label: "3.1", title: "Sammenlign med ==, < og >=" },
+    { id: 2, label: "3.2", title: "and og or: begge eller én" },
+    { id: 3, label: "3.3", title: "not og rekkefølgen" },
+    { id: 4, label: "3.4", title: "Verdier som ikke er True eller False" },
+    { id: 5, label: "3.5", title: "Eksamensformat: True, False eller Error" },
+    { id: 6, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
 });

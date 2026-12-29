@@ -11,7 +11,8 @@ test("the shared lecture page takes the subject from its caller and has no defau
   const shell = await read("components/lecture/LectureTopicPage/LectureTopicPage.tsx");
   assert.match(shell, /subjectId: string;/, "subjectId must be a required prop");
   assert.doesNotMatch(shell, /subjectId\s*=\s*"/, "no default subject");
-  assert.match(shell, /useLectureTopicProgress\(userId, lecture\.key, subjectId\)/);
+  // A lecture saves under its progress key, which is the lecture key unless the lecture sets its own (see defineLecture).
+  assert.match(shell, /useLectureTopicProgress\(userId, lecture\.progressLectureKey \?\? lecture\.key, subjectId\)/);
 });
 
 test("each lecture module saves progress under its own subject", async () => {

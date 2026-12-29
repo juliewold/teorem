@@ -1,785 +1,746 @@
-// Programmene og oppgavene i forelesning 12. De ligger samlet her, slik at tests/tdt4109-python.test.mjs kan kjøre dem i
-// ekte Python og sammenligne utskrift, typer og feil med det forelesningen viser. Eksemplene er laget for Teorem.
-
-const FORBRUK = `forbruk = {"man": 12, "tir": None, "ons": 19, "tor": 15}`;
-
-const DAGER = `def dager_over(forbruk, grense):
-    svar = []
-    for dag in forbruk:
-        kwh = forbruk[dag]
-        if kwh is not None and kwh > grense:
-            svar.append(dag)
-    return svar`;
-
-const TURER = `turer = [["Ida", 12], ["Omar", 7], ["Ida", 5], ["Liv", 9]]`;
-
-const LINJER = `linjer = ["Ida;Varden;12", "Omar;Tinden;7", "Ida;Tinden;5"]`;
-
-const RAPPORT = `def les(linje):
-    deler = linje.split(";")
-    return deler[0], int(deler[2])
-
-def km_per_person(linjer):
-    km = {}
-    for linje in linjer:
-        navn, lengde = les(linje)
-        km[navn] = km.get(navn, 0) + lengde
-    return km
-
-def lengst(km):
-    best = None
-    for navn in km:
-        if best is None or km[navn] > km[best]:
-            best = navn
-    return best
-
-def rapport(linjer):
-    km = km_per_person(linjer)
-    best = lengst(km)
-    for navn in km:
-        if navn == best:
-            print(navn, km[navn], "km *")
-        else:
-            print(navn, km[navn], "km")`;
-
-/** Datasettet i tema 12.8 til 12.13. */
-export const DATA = `utstyr = {
-    "telt": {"antall": 2, "pris": 80},
-    "kajakk": {"antall": 1, "pris": 200},
-    "primus": {"antall": 5, "pris": 30},
-}
-utlaan = [
-    {"navn": "Ida", "ting": "telt", "fra": 3, "til": 5},
-    {"navn": "Omar", "ting": "kajakk", "fra": 4, "til": None},
-    {"navn": "Ida", "ting": "primus", "fra": 3, "til": 3},
-    {"navn": "Liv", "ting": "telt", "fra": 5, "til": None},
-]`;
-
-export const KOSTNAD = `def kostnad(utstyr, laan):
-    if laan["til"] is None:
-        return 0
-    dager = laan["til"] - laan["fra"] + 1
-    return dager * utstyr[laan["ting"]]["pris"]`;
-
-export const UTE = `def ute(utlaan, ting):
-    antall = 0
-    for laan in utlaan:
-        if laan["ting"] == ting and laan["til"] is None:
-            antall += 1
-    return antall`;
-
-export const LEDIG = `def er_ledig(utstyr, utlaan, ting):
-    if ting not in utstyr:
-        return False
-    return ute(utlaan, ting) < utstyr[ting]["antall"]`;
-
-export const LAAN_UT = `def laan_ut(utstyr, utlaan, navn, ting, dag):
-    if not er_ledig(utstyr, utlaan, ting):
-        raise ValueError("Ikke ledig")
-    ny = {"navn": navn, "ting": ting, "fra": dag, "til": None}
-    utlaan.append(ny)`;
-
-export const LEVER = `def lever(utstyr, utlaan, navn, ting, dag):
-    for laan in utlaan:
-        riktig = laan["navn"] == navn and laan["ting"] == ting
-        if riktig and laan["til"] is None:
-            laan["til"] = dag
-            return kostnad(utstyr, laan)
-    raise ValueError("Fant ikke lånet")`;
-
-export const SUM = `def sum_per_person(utstyr, utlaan):
-    summer = {}
-    for laan in utlaan:
-        navn = laan["navn"]
-        summer[navn] = summer.get(navn, 0) + kostnad(utstyr, laan)
-    return summer`;
-
-export const BESTE = `def beste_kunde(utstyr, utlaan):
-    summer = sum_per_person(utstyr, utlaan)
-    best = None
-    for navn in sorted(summer):
-        if best is None or summer[navn] > summer[best]:
-            best = navn
-    return best`;
-
-export const LES = `def les_utlaan(filnavn):
-    utlaan = []
-    with open(filnavn) as f:
-        for linje in f:
-            navn, ting, fra, til = linje.strip().split(";")
-            laan = {"navn": navn, "ting": ting, "fra": int(fra)}
-            if til == "":
-                laan["til"] = None
-            else:
-                laan["til"] = int(til)
-            utlaan.append(laan)
-    return utlaan`;
-
-/** Datasettet i oppgavesettet. */
-export const SALER = `saler = {
-    "A": [[None, "Ida", None], ["Omar", None, None]],
-    "B": [["Liv", "Liv"], [None, "Ida"]],
-}`;
-
-export const FASIT = {
-  ledige: `def ledige(saler, sal):
-    antall = 0
-    for rad in saler.get(sal, []):
-        for plass in rad:
-            if plass is None:
-                antall += 1
-    return antall`,
-  plasser_til: `def plasser_til(saler, navn):
-    svar = []
-    for sal in saler:
-        for r in range(len(saler[sal])):
-            for p in range(len(saler[sal][r])):
-                if saler[sal][r][p] == navn:
-                    svar.append((sal, r, p))
-    return svar`,
-  finn_plass: `def finn_plass(rad, n):
-    paa_rad = 0
-    for p in range(len(rad)):
-        if rad[p] is None:
-            paa_rad += 1
-            if paa_rad == n:
-                return p - n + 1
-        else:
-            paa_rad = 0
-    return -1`,
-  bestill: `def bestill(saler, sal, navn, n):
-    if sal not in saler:
-        raise ValueError("Ukjent sal")
-    for r in range(len(saler[sal])):
-        start = finn_plass(saler[sal][r], n)
-        if start != -1:
-            for p in range(start, start + n):
-                saler[sal][r][p] = navn
-            return r, start
-    raise ValueError("Ikke plass")`,
-  avbestill: `def avbestill(saler, navn):
-    plasser = plasser_til(saler, navn)
-    for sal, r, p in plasser:
-        saler[sal][r][p] = None
-    return len(plasser)`,
-  fullest: `def fullest(saler):
-    best = None
-    mest = 0
-    for sal in sorted(saler):
-        antall = 0
-        for rad in saler[sal]:
-            antall += len(rad)
-        andel = (antall - ledige(saler, sal)) / antall
-        if best is None or andel > mest:
-            best = sal
-            mest = andel
-    return best`,
-  tell: `def tell(saler, sal, krav):
-    antall = 0
-    for rad in saler[sal]:
-        for plass in rad:
-            if krav(plass):
-                antall += 1
-    return antall`,
-  les_sal: `def les_sal(filnavn):
-    sal = []
-    try:
-        with open(filnavn) as f:
-            for linje in f:
-                rad = []
-                for navn in linje.strip().split(","):
-                    if navn == "-":
-                        rad.append(None)
-                    else:
-                        rad.append(navn)
-                sal.append(rad)
-    except FileNotFoundError:
-        return []
-    return sal`,
-};
+// Programmene i forelesning 12. Lagt sammen av temaene som bruker dem. Testene i tests/tdt4109-python.test.mjs kjører dem i ekte Python.
 
 export const PROGRAM = {
-  // 12.1–12.3
-  ferdig: `${DAGER}
+  veksle: `def veksle(belop, mynter):
+    brukt = []
+    for mynt in mynter:
+        while belop >= mynt:
+            brukt.append(mynt)
+            belop -= mynt
+    return brukt
 
-${FORBRUK}
-print(dager_over(forbruk, 14))`,
-  skjelett: `def dager_over(forbruk, grense):
-    svar = []
-    return svar
+print(veksle(37, [20, 10, 5, 1]))`,
+  veksleFeil: `def veksle(belop, mynter):
+    brukt = []
+    for mynt in mynter:
+        while belop >= mynt:
+            brukt.append(mynt)
+            belop -= mynt
+    return brukt
 
-${FORBRUK}
-print(dager_over(forbruk, 14))`,
-  alleDager: `def dager_over(forbruk, grense):
-    svar = []
-    for dag in forbruk:
-        svar.append(dag)
-    return svar
-
-${FORBRUK}
-print(dager_over(forbruk, 14))`,
-  medKrav: `def dager_over(forbruk, grense):
-    svar = []
-    for dag in forbruk:
-        if forbruk[dag] > grense:
-            svar.append(dag)
-    return svar
-
-${FORBRUK}
-print(dager_over(forbruk, 14))`,
-  feilRekkefolge: `kwh = None
-print(kwh is not None and kwh > 14)
-print(kwh > 14 and kwh is not None)`,
-  runder: `${FORBRUK}
-grense = 14
-svar = []
-for dag in forbruk:
-    kwh = forbruk[dag]
-    if kwh is not None and kwh > grense:
-        svar.append(dag)`,
-  prov2: `def lengste_navn(navneliste, maks):
-    best = None
-    for navn in navneliste:
-        if len(navn) <= maks:
-            if best is None or len(navn) > len(best):
-                best = navn
-    return best
-
-print(lengste_navn(["Bo", "Ingrid", "Omar", "Kari"], 5))
-print(lengste_navn(["Ingrid"], 5))`,
-  prov3: `def mest(forbruk):
-    best = None
-    for dag in forbruk:
-        kwh = forbruk[dag]
-        if kwh is not None:
-            if best is None or kwh > forbruk[best]:
-                best = dag
-    return best
-
-${FORBRUK}
-print(mest(forbruk))
-print(mest({"man": None}))
-print(mest({}))`,
-
-  // 12.4
-  tell: `${TURER}
-antall = 0
-for navn, km in turer:
-    if km > 8:
-        antall += 1
-print(antall)`,
-  forste: `def forste_lange(turer, grense):
-    for navn, km in turer:
-        if km > grense:
-            return navn
+print(veksle(6, [4, 3, 1]))`,
+  proevAlle: `def finn_par(priser, sum_onsket):
+    for i in range(len(priser)):
+        for j in range(i + 1, len(priser)):
+            if priser[i] + priser[j] == sum_onsket:
+                return priser[i], priser[j]
     return None
 
-${TURER}
-print(forste_lange(turer, 8), forste_lange(turer, 20))`,
-  alle: `def alle_over(turer, grense):
-    for navn, km in turer:
-        if km <= grense:
+print(finn_par([45, 20, 80, 35], 100))
+print(finn_par([45, 20, 80, 35], 90))`,
+  prov1: `def hva(tall):
+    a = tall[0]
+    b = tall[0]
+    for t in tall:
+        if t < a:
+            a = t
+        if t > b:
+            b = t
+    return b - a
+
+print(hva([7, 3, 9, 4]))
+print(hva([5]))`,
+  lineaert: `def finn(tall, maal):
+    for i in range(len(tall)):
+        if tall[i] == maal:
+            return i
+    return -1
+
+print(finn([8, 3, 5, 3], 3))
+print(finn([8, 3, 5, 3], 6))`,
+  binaert: `def finn(tall, maal):
+    lav = 0
+    hoy = len(tall) - 1
+    while lav <= hoy:
+        midt = (lav + hoy) // 2
+        if tall[midt] == maal:
+            return midt
+        if tall[midt] < maal:
+            lav = midt + 1
+        else:
+            hoy = midt - 1
+    return -1
+
+print(finn([3, 8, 12, 17, 23, 31, 40], 31))`,
+  binaertMangler: `def finn(tall, maal):
+    lav = 0
+    hoy = len(tall) - 1
+    while lav <= hoy:
+        midt = (lav + hoy) // 2
+        if tall[midt] == maal:
+            return midt
+        if tall[midt] < maal:
+            lav = midt + 1
+        else:
+            hoy = midt - 1
+    return -1
+
+print(finn([3, 8, 12, 17, 23, 31, 40], 10))`,
+  runder: `for antall in [10, 1000, 1000000]:
+    runder = 0
+    igjen = antall
+    while igjen > 0:
+        igjen = igjen // 2
+        runder += 1
+    print(antall, "verdier:", runder, "runder")`,
+  usortert: `def finn(tall, maal):
+    lav = 0
+    hoy = len(tall) - 1
+    while lav <= hoy:
+        midt = (lav + hoy) // 2
+        if tall[midt] == maal:
+            return midt
+        if tall[midt] < maal:
+            lav = midt + 1
+        else:
+            hoy = midt - 1
+    return -1
+
+print(finn([31, 3, 40, 12, 8], 8))`,
+  prov2: `def finn(tall, maal):
+    lav = 0
+    hoy = len(tall) - 1
+    while lav <= hoy:
+        midt = (lav + hoy) // 2
+        if tall[midt] == maal:
+            return midt
+        if tall[midt] < maal:
+            lav = midt + 1
+        else:
+            hoy = midt - 1
+    return -1
+
+print(finn([2, 5, 9, 14, 20], 5))`,
+  bytt: `a = [7, 2, 5]
+a[0], a[1] = a[1], a[0]
+print(a)`,
+  byttFeil: `a = [7, 2, 5]
+a[0] = a[1]
+a[1] = a[0]
+print(a)`,
+  utvalg: `def sorter(tall):
+    for i in range(len(tall) - 1):
+        minst = i
+        for j in range(i + 1, len(tall)):
+            if tall[j] < tall[minst]:
+                minst = j
+        tall[i], tall[minst] = tall[minst], tall[i]
+
+a = [7, 2, 9, 4, 1]
+sorter(a)
+print(a)`,
+  boble: `def sorter(tall):
+    for runde in range(len(tall) - 1):
+        for j in range(len(tall) - 1 - runde):
+            if tall[j] > tall[j + 1]:
+                tall[j], tall[j + 1] = tall[j + 1], tall[j]
+
+a = [7, 2, 9, 4]
+sorter(a)
+print(a)`,
+  giNone: `def sorter(tall):
+    for i in range(len(tall) - 1):
+        for j in range(i + 1, len(tall)):
+            if tall[j] < tall[i]:
+                tall[i], tall[j] = tall[j], tall[i]
+
+a = [3, 1, 2]
+b = sorter(a)
+print(a, b)`,
+  prov3: `def hva(a):
+    for i in range(len(a) - 1):
+        if a[i] > a[i + 1]:
+            a[i], a[i + 1] = a[i + 1], a[i]
+
+b = [5, 1, 4, 2]
+hva(b)
+print(b)`,
+  venter: `def pris(antall):
+    return 40 * antall
+
+def med_frakt(antall):
+    return pris(antall) + 99
+
+print(med_frakt(3))`,
+  ned: `def tell_ned(n):
+    if n == 0:
+        print("Start!")
+    else:
+        print(n)
+        tell_ned(n - 1)
+
+tell_ned(3)`,
+  opp: `def tell(n):
+    if n > 0:
+        tell(n - 1)
+        print(n)
+
+tell(3)`,
+  begge: `def ut_og_hjem(n):
+    if n == 0:
+        print("snu")
+    else:
+        print("ut", n)
+        ut_og_hjem(n - 1)
+        print("hjem", n)
+
+ut_og_hjem(2)`,
+  prov4: `def f(n):
+    if n > 1:
+        f(n - 2)
+    print(n, end=" ")
+
+f(5)`,
+  fakLokke: `def fakultet(n):
+    svar = 1
+    for i in range(1, n + 1):
+        svar *= i
+    return svar
+
+print(fakultet(4))`,
+  fak: `def fakultet(n):
+    if n == 1:
+        return 1
+    return n * fakultet(n - 1)
+
+print(fakultet(4))`,
+  fakSpor: `def fakultet(n):
+    if n == 1:
+        return 1
+    return n * fakultet(n - 1)
+
+print(fakultet(3))`,
+  potens: `def potens(a, n):
+    if n == 0:
+        return 1
+    return a * potens(a, n - 1)
+
+print(potens(2, 3))`,
+  prov5: `def f(n):
+    if n <= 0:
+        return 0
+    return n + f(n - 2)
+
+print(f(7))`,
+  sumListe: `def summer(tall):
+    if len(tall) == 0:
+        return 0
+    return tall[0] + summer(tall[1:])
+
+print(summer([4, 7, 2]))`,
+  resten: `tall = [4, 7, 2]
+print(tall[0], tall[1:])
+print([2][1:])
+print("hei"[0], "hei"[1:])`,
+  snu: `def snu(tekst):
+    if tekst == "":
+        return ""
+    return snu(tekst[1:]) + tekst[0]
+
+print(snu("sol"))`,
+  antall: `def antall(tekst, tegn):
+    if tekst == "":
+        return 0
+    if tekst[0] == tegn:
+        return 1 + antall(tekst[1:], tegn)
+    return antall(tekst[1:], tegn)
+
+print(antall("abba", "b"))`,
+  storst: `def storst(tall):
+    if len(tall) == 1:
+        return tall[0]
+    beste_av_resten = storst(tall[1:])
+    if tall[0] > beste_av_resten:
+        return tall[0]
+    return beste_av_resten
+
+print(storst([4, 9, 2]))`,
+  tellBokstaver: `def tell_bokstaver(tekst, teller):
+    if tekst == "":
+        return teller
+    bokstav = tekst[0]
+    if bokstav in teller:
+        teller[bokstav] += 1
+    else:
+        teller[bokstav] = 1
+    return tell_bokstaver(tekst[1:], teller)
+
+print(tell_bokstaver("bananas", {}))`,
+  tellProv: `def tell_bokstaver(tekst, teller):
+    if tekst == "":
+        return teller
+    bokstav = tekst[0]
+    if bokstav in teller:
+        teller[bokstav] += 1
+    else:
+        teller[bokstav] = 1
+    return tell_bokstaver(tekst[1:], teller)
+
+minst = {}
+print(tell_bokstaver("aa", minst))
+print(minst)`,
+  prov6: `def bare_positive(tall):
+    if len(tall) == 0:
+        return []
+    resten = bare_positive(tall[1:])
+    if tall[0] > 0:
+        return [tall[0]] + resten
+    return resten
+
+print(bare_positive([3, -1, 0, 8]))
+print(bare_positive([]))`,
+  utenGrunn: `def fakultet(n):
+    return n * fakultet(n - 1)
+
+print(fakultet(3))`,
+  utenGrunnListe: `def summer(tall):
+    return tall[0] + summer(tall[1:])
+
+print(summer([4, 7]))`,
+  hopperOver: `def f(n):
+    if n == 0:
+        return 0
+    return 1 + f(n - 2)
+
+print(f(6))
+print(f(5))`,
+  sammeStorrelse: `def summer(tall):
+    if len(tall) == 0:
+        return 0
+    return tall[0] + summer(tall)
+
+print(summer([4, 7]))`,
+  utenReturn: `def summer(tall):
+    if len(tall) == 0:
+        return 0
+    tall[0] + summer(tall[1:])
+
+print(summer([4, 7]))`,
+  mistet: `def finnes(tall, maal):
+    if len(tall) == 0:
+        return False
+    if tall[0] == maal:
+        return True
+    finnes(tall[1:], maal)
+
+print(finnes([5, 8], 5))
+print(finnes([5, 8], 8))`,
+  mistetRiktig: `def finnes(tall, maal):
+    if len(tall) == 0:
+        return False
+    if tall[0] == maal:
+        return True
+    return finnes(tall[1:], maal)
+
+print(finnes([5, 8], 5))
+print(finnes([5, 8], 8))
+print(finnes([5, 8], 1))`,
+  prov7: `def f(tekst):
+    if len(tekst) == 1:
+        return tekst
+    return tekst[-1] + f(tekst[:-1])
+
+print(f("abc"))
+print(f(""))`,
+  trapp: `def veier(trinn):
+    if trinn <= 1:
+        return 1
+    return veier(trinn - 1) + veier(trinn - 2)
+
+print(veier(4))`,
+  nostetLokke: `ting = [2, [3, 4], 5]
+total = 0
+for x in ting:
+    total += x
+print(total)`,
+  nostet: `def summer(ting):
+    total = 0
+    for x in ting:
+        if isinstance(x, list):
+            total += summer(x)
+        else:
+            total += x
+    return total
+
+print(summer([2, [3, [4]], 5]))`,
+  flett: `def flett(a, b):
+    ut = []
+    while len(a) > 0 and len(b) > 0:
+        if a[0] <= b[0]:
+            ut.append(a.pop(0))
+        else:
+            ut.append(b.pop(0))
+    return ut + a + b
+
+def sorter(tall):
+    if len(tall) <= 1:
+        return tall
+    midt = len(tall) // 2
+    venstre = sorter(tall[:midt])
+    hoyre = sorter(tall[midt:])
+    return flett(venstre, hoyre)
+
+print(sorter([7, 2, 9, 4]))`,
+  prov8: `def antall(ting):
+    n = 0
+    for x in ting:
+        if isinstance(x, list):
+            n += antall(x)
+        else:
+            n += 1
+    return n
+
+print(antall([1, [2, 3], [], [4, [5]]]))`,
+  tverrLokke: `def tverrsum(n):
+    total = 0
+    while n > 0:
+        total += n % 10
+        n = n // 10
+    return total
+
+print(tverrsum(472))`,
+  tverr: `def tverrsum(n):
+    if n < 10:
+        return n
+    return n % 10 + tverrsum(n // 10)
+
+print(tverrsum(472))`,
+  binaertRek: `def finn(tall, maal, lav, hoy):
+    if lav > hoy:
+        return -1
+    midt = (lav + hoy) // 2
+    if tall[midt] == maal:
+        return midt
+    if tall[midt] < maal:
+        return finn(tall, maal, midt + 1, hoy)
+    return finn(tall, maal, lav, midt - 1)
+
+print(finn([3, 8, 12, 17, 23, 31, 40], 31, 0, 6))`,
+  prov9: `def f(n):
+    if n < 2:
+        return str(n)
+    return f(n // 2) + str(n % 2)
+
+print(f(6))`,
+  prov9Lokke: `def f(n):
+    svar = ""
+    while n >= 2:
+        svar = str(n % 2) + svar
+        n = n // 2
+    return str(n) + svar
+
+print(f(6))`,
+  verdi: `def dobbel(x):
+    return 2 * x
+
+f = dobbel
+print(f(5))
+print(dobbel(5))
+print(type(f))`,
+  glemtParentes: `def snitt(tall):
+    return sum(tall) / len(tall)
+
+print(snitt + 1)`,
+  liste: `def dobbel(x):
+    return 2 * x
+
+def kvadrat(x):
+    return x ** 2
+
+for f in [dobbel, kvadrat, abs]:
+    print(f(-3))`,
+  ordbok: `def pluss(a, b):
+    return a + b
+
+def gange(a, b):
+    return a * b
+
+regn = {"+": pluss, "*": gange}
+f = regn["*"]
+print(f(4, 5))`,
+  prov10: `def a(x):
+    return x + 1
+
+def b(x):
+    return x * 10
+
+f = a
+g = b
+f = g
+print(f(2), a(2))`,
+  toGanger: `def dobbel(x):
+    return 2 * x
+
+def to_ganger(f, x):
+    return f(f(x))
+
+print(to_ganger(dobbel, 3))`,
+  alle: `def alle(f, verdier):
+    svar = []
+    for v in verdier:
+        svar.append(f(v))
+    return svar
+
+def rabatt(pris):
+    return pris * 0.5
+
+print(alle(rabatt, [100, 40]))
+print(alle(len, ["ti", "elleve"]))
+print(alle(str, [1, 2]))`,
+  utvalgF: `def plukk(krav, verdier):
+    svar = []
+    for v in verdier:
+        if krav(v):
+            svar.append(v)
+    return svar
+
+def er_kald(temp):
+    return temp < 0
+
+print(plukk(er_kald, [4, -2, 0, -7]))
+print(plukk(bool, ["12", "", "a"]))`,
+  kallerForst: `def dobbel(x):
+    return 2 * x
+
+def to_ganger(f, x):
+    return f(f(x))
+
+print(to_ganger(dobbel(3), 3))`,
+  prov11: `def f(x):
+    return x + 2
+
+def g(h, x):
+    return h(x) * h(1)
+
+print(g(f, 3))
+print(g(abs, -4))`,
+  tabell: `def f(x):
+    return x ** 2 - 4 * x
+
+for x in [0, 1, 2, 3, 4]:
+    print(x, f(x))`,
+  overalt: `def f(x):
+    return x ** 2 + 1
+
+def g(x):
+    return 2 * x
+
+def alltid_over(f, g, x_verdier):
+    for x in x_verdier:
+        if f(x) <= g(x):
             return False
     return True
 
-${TURER}
-print(alle_over(turer, 4), alle_over(turer, 8))`,
-  plukk: `${TURER}
-lange = []
-for navn, km in turer:
-    if km > 8:
-        lange.append(navn)
-print(lange)`,
-  best: `${TURER}
-best_navn = None
-best_km = 0
-for navn, km in turer:
-    if best_navn is None or km > best_km:
-        best_navn = navn
-        best_km = km
-print(best_navn, best_km)`,
-  grupper: `${TURER}
-summer = {}
-for navn, km in turer:
-    summer[navn] = summer.get(navn, 0) + km
-print(summer)`,
-  kombiner: `def antall_over(turer, grense):
-    summer = {}
-    for navn, km in turer:
-        summer[navn] = summer.get(navn, 0) + km
+print(alltid_over(f, g, [2, 3, 4]))
+print(alltid_over(f, g, [0, 1, 2]))`,
+  synker: `def f(x):
+    return x ** 2 - 4 * x
+
+def synker(f, x_verdier):
+    for i in range(len(x_verdier) - 1):
+        if f(x_verdier[i + 1]) >= f(x_verdier[i]):
+            return False
+    return True
+
+print(synker(f, [0, 1, 2]))
+print(synker(f, [0, 1, 2, 3]))`,
+  synkerSpor: `def f(x):
+    return x ** 2 - 4 * x
+
+x_verdier = [0, 1, 2, 3]
+for i in range(len(x_verdier) - 1):
+    naa = f(x_verdier[i])
+    neste = f(x_verdier[i + 1])
+    synker = neste < naa`,
+  synkerFeil: `def f(x):
+    return x ** 2 - 4 * x
+
+def synker(f, x_verdier):
+    for i in range(len(x_verdier)):
+        if f(x_verdier[i + 1]) >= f(x_verdier[i]):
+            return False
+    return True
+
+print(synker(f, [0, 1, 2]))`,
+  krysser: `def f(x):
+    return x ** 2
+
+def g(x):
+    return x + 1
+
+def krysninger(f, g, x_verdier):
     antall = 0
-    for navn in summer:
-        if summer[navn] > grense:
+    for i in range(len(x_verdier) - 1):
+        a = x_verdier[i]
+        b = x_verdier[i + 1]
+        if (f(a) > g(a)) != (f(b) > g(b)):
             antall += 1
     return antall
 
-${TURER}
-print(antall_over(turer, 8))`,
-
-  // 12.5
-  alt: `${LINJER}
-km = {}
-for linje in linjer:
-    deler = linje.split(";")
-    if deler[0] not in km:
-        km[deler[0]] = 0
-    km[deler[0]] += int(deler[2])
-best = None
-for navn in km:
-    if best is None or km[navn] > km[best]:
-        best = navn
-for navn in km:
-    if navn == best:
-        print(navn, km[navn], "km *")
-    else:
-        print(navn, km[navn], "km")`,
-  overst: `def rapport(linjer):
-    km = km_per_person(linjer)
-    best = lengst(km)
-    for navn in km:
-        if navn == best:
-            print(navn, km[navn], "km *")
-        else:
-            print(navn, km[navn], "km")`,
-  rapport: `${RAPPORT}
-
-${LINJER}
-rapport(linjer)`,
-
-  // 12.6
-  snittNaiv: `def snitt_over(tall, grense):
-    total = 0
-    antall = 0
-    for t in tall:
-        if t > grense:
-            total += t
-            antall += 1
-    return total / antall`,
-  snittOver: `def snitt_over(tall, grense):
-    total = 0
-    antall = 0
-    for t in tall:
-        if t > grense:
-            total += t
-            antall += 1
-    if antall == 0:
-        return None
-    return total / antall`,
-  storstNull: `def storst(tall):
+print(krysninger(f, g, [-2, -1, 0, 1, 2]))`,
+  lengst: `def lengste_over(f, grense, x_verdier):
     best = 0
-    for t in tall:
-        if t > best:
-            best = t
-    return best`,
-  storstRiktig: `def storst(tall):
-    if len(tall) == 0:
-        return None
-    best = tall[0]
-    for t in tall:
-        if t > best:
-            best = t
-    return best`,
-  rekkerFeil: `def lengste_rekke(tekst, tegn):
-    lengder = []
     naa = 0
-    for t in tekst:
-        if t == tegn:
+    for x in x_verdier:
+        if f(x) > grense:
             naa += 1
+            if naa > best:
+                best = naa
         else:
-            lengder.append(naa)
             naa = 0
-    return max(lengder)`,
-  rekkerRiktig: `def lengste_rekke(tekst, tegn):
-    lengder = []
-    naa = 0
-    for t in tekst:
-        if t == tegn:
-            naa += 1
-        else:
-            lengder.append(naa)
-            naa = 0
-    lengder.append(naa)
-    return max(lengder)`,
-
-  // 12.7
-  kontroll: `def vinner(poeng):
-    best = None
-    for navn in poeng:
-        if best is None or poeng[navn] > poeng[best]:
-            best = navn
     return best
 
-print(vinner({"Bo": 3, "Ada": 5, "Cam": 5}))`,
-  kontrollSpor: `poeng = {"Bo": 3, "Ada": 5, "Cam": 5}
-best = None
-for navn in poeng:
-    if best is None or poeng[navn] > poeng[best]:
-        best = navn`,
-  medFeil: `def snitt_per_fag(resultater):
-    fag = {}
-    for navn, kode, poeng in resultater:
-        if kode not in fag:
-            fag[kode] = []
-        fag[kode].append(poeng)
-    for kode in fag:
-        fag[kode] = sum(fag[kode]) / len(fag)
-        return fag`,
-  utenFeil: `def snitt_per_fag(resultater):
-    fag = {}
-    for navn, kode, poeng in resultater:
-        if kode not in fag:
-            fag[kode] = []
-        fag[kode].append(poeng)
-    for kode in fag:
-        fag[kode] = sum(fag[kode]) / len(fag[kode])
-    return fag`,
-  ukjent: `def mystisk(tall):
-    ut = []
-    for i in range(len(tall)):
-        if tall[i] not in tall[:i]:
-            ut.append(tall[i])
-    return ut
+def temp(time):
+    return [3, 6, 7, 2, 8, 9, 6][time]
 
-print(mystisk([3, 1, 3, 2, 1]))`,
-  ukjentProv: `def mystisk(tall):
-    ut = []
-    for i in range(len(tall)):
-        if tall[i] not in tall[:i]:
-            ut.append(tall[i])
-    return ut
+print(lengste_over(temp, 5, range(7)))`,
+  lengstSpor: `verdier = [3, 6, 7, 2, 8, 9, 6]
+best = 0
+naa = 0
+for v in verdier:
+    if v > 5:
+        naa += 1
+        if naa > best:
+            best = naa
+    else:
+        naa = 0`,
+  prov12: `def f(x):
+    return x * (6 - x)
 
-print(mystisk([2, 2, 2]))
-print(mystisk([]))`,
-  besteElev: `def beste_elev(filnavn):
-    poeng = {}
-    try:
-        with open(filnavn, encoding="utf-8") as f:
-            for linje in f:
-                deler = linje.strip().split(",")
-                if len(deler) < 2:
-                    continue
-                poeng[deler[0]] = sum([int(p) for p in deler[1:]])
-    except FileNotFoundError:
-        return None
-    if not poeng:
-        return None
-    return sorted(poeng, key=lambda navn: (-poeng[navn], navn))[0]`,
-  prov8: `def fjern_korte(ordliste, minst):
-    for o in ordliste:
-        if len(o) < minst:
-            ordliste.remove(o)
-    return ordliste
+def storst_ved(f, x_verdier):
+    beste_x = x_verdier[0]
+    for x in x_verdier:
+        if f(x) > f(beste_x):
+            beste_x = x
+    return beste_x
 
-print(fjern_korte(["på", "av", "tur"], 3))`,
-  prov8Riktig: `def fjern_korte(ordliste, minst):
+print(storst_ved(f, [0, 1, 2, 3, 4, 5]))
+print(storst_ved(abs, [-7, 3, 7]))`,
+  lambda: `def kvadrat(x):
+    return x ** 2
+
+f = lambda x: x ** 2
+print(kvadrat(5), f(5))`,
+  lambdaArg: `def alle(f, verdier):
     svar = []
-    for o in ordliste:
-        if len(o) >= minst:
-            svar.append(o)
+    for v in verdier:
+        svar.append(f(v))
     return svar
 
-print(fjern_korte(["på", "av", "tur"], 3))`,
+print(alle(lambda t: t * 1.8 + 32, [0, 10, 100]))`,
+  keyLen: `ord_liste = ["banan", "is", "eple"]
+print(sorted(ord_liste))
+print(sorted(ord_liste, key=len))
+print(max(ord_liste, key=len))`,
+  keyPar: `lag = [("Ada", 12), ("Bo", 30), ("Cam", 7)]
 
-  // 12.8
-  data: `${DATA}
-print(utstyr["telt"])
-print(utstyr["telt"]["pris"])
-print(utlaan[1])
-print(utlaan[1]["ting"])
-print(utstyr[utlaan[1]["ting"]]["pris"])`,
-  prov9: `${DATA}
-for laan in utlaan:
-    print(laan["navn"], utstyr[laan["ting"]]["antall"])`,
+def poeng(par):
+    return par[1]
 
-  // 12.9
-  kostnad: `${KOSTNAD}
-
-${DATA}
-print(kostnad(utstyr, utlaan[0]))
-print(kostnad(utstyr, utlaan[1]))
-print(kostnad(utstyr, utlaan[2]))`,
-  ute: `${UTE}
-
-${DATA}
-print(ute(utlaan, "telt"), ute(utlaan, "primus"))`,
-  uteSpor: `${DATA}
-ting = "telt"
-antall = 0
-for laan in utlaan:
-    hva = laan["ting"]
-    til = laan["til"]
-    if hva == ting and til is None:
-        antall += 1`,
-  ledig: `${UTE}
-
-${LEDIG}
-
-${DATA}
-print(er_ledig(utstyr, utlaan, "telt"))
-print(er_ledig(utstyr, utlaan, "kajakk"))
-print(er_ledig(utstyr, utlaan, "ski"))`,
-  prov10: `${UTE}
-
-def ledig_utstyr(utstyr, utlaan):
-    svar = {}
-    for ting in utstyr:
-        antall = utstyr[ting]["antall"] - ute(utlaan, ting)
-        if antall > 0:
-            svar[ting] = antall
-    return svar
-
-${DATA}
-print(ledig_utstyr(utstyr, utlaan))`,
-
-  // 12.10
-  laanUt: `${UTE}
-
-${LEDIG}
-
-${LAAN_UT}
-
-${DATA}
-laan_ut(utstyr, utlaan, "Eva", "telt", 6)
-print(len(utlaan), utlaan[-1])
-print(er_ledig(utstyr, utlaan, "telt"))
-laan_ut(utstyr, utlaan, "Bo", "telt", 6)`,
-  lever: `${KOSTNAD}
-
-${LEVER}
-
-${DATA}
-print(lever(utstyr, utlaan, "Omar", "kajakk", 6))
-print(utlaan[1])
-lever(utstyr, utlaan, "Omar", "kajakk", 7)`,
-  nyListe: `def legg_til(utlaan, laan):
-    utlaan = utlaan + [laan]
-
-a = [1, 2]
-legg_til(a, 3)
-print(a)`,
-  sammeListe: `def legg_til(utlaan, laan):
-    utlaan.append(laan)
-
-a = [1, 2]
-legg_til(a, 3)
-print(a)`,
-  prov11: `def sett_opp_pris(utstyr, prosent):
-    for ting in utstyr:
-        gammel = utstyr[ting]["pris"]
-        utstyr[ting]["pris"] = round(gammel * (1 + prosent / 100))
-
-${DATA}
-sett_opp_pris(utstyr, 10)
-print(utstyr["telt"])
-print(utstyr["primus"]["pris"])`,
-
-  // 12.11
-  summer: `${KOSTNAD}
-
-${SUM}
-
-${DATA}
-print(sum_per_person(utstyr, utlaan))`,
-  beste: `${KOSTNAD}
-
-${SUM}
-
-${BESTE}
-
-${DATA}
-print(beste_kunde(utstyr, utlaan))
-print(beste_kunde(utstyr, []))`,
-  flereBeste: `def alle_beste(summer):
-    if len(summer) == 0:
-        return []
-    mest = max(summer.values())
-    svar = []
-    for navn in summer:
-        if summer[navn] == mest:
-            svar.append(navn)
-    return svar
-
-print(alle_beste({"Ida": 270, "Omar": 600, "Eva": 600}))
-print(alle_beste({}))`,
-  deTo: `def topp(summer, n):
-    navn = sorted(summer, key=lambda k: (-summer[k], k))
-    return navn[:n]
-
-print(topp({"Ida": 270, "Omar": 600, "Eva": 600}, 2))`,
-  prov12: `def mest_utlaant(utlaan):
-    antall = {}
-    for laan in utlaan:
-        ting = laan["ting"]
-        antall[ting] = antall.get(ting, 0) + 1
-    best = None
-    for ting in sorted(antall):
-        if best is None or antall[ting] > antall[best]:
-            best = ting
-    return best
-
-${DATA}
-print(mest_utlaant(utlaan))
-print(mest_utlaant([]))`,
-
-  // 12.12
-  lesFil: `${LES}
-
-utlaan = les_utlaan("utlaan.txt")
-print(utlaan[0])
-print(utlaan[1])`,
-  helt: `${KOSTNAD}
-
-${SUM}
-
-${LES}
-
-def skriv_rapport(filnavn, summer):
-    with open(filnavn, "w") as f:
-        for navn in sorted(summer):
-            f.write(f"{navn}: {summer[navn]} kr\\n")
-
-utstyr = {
-    "telt": {"antall": 2, "pris": 80},
-    "kajakk": {"antall": 1, "pris": 200},
-}
-utlaan = les_utlaan("utlaan.txt")
-skriv_rapport("rapport.txt", sum_per_person(utstyr, utlaan))
-with open("rapport.txt") as f:
-    print(f.read())`,
-  prov13: `def les_utstyr(filnavn):
-    utstyr = {}
-    with open(filnavn) as f:
-        for linje in f:
-            ting, antall, pris = linje.strip().split(";")
-            utstyr[ting] = {"antall": int(antall), "pris": int(pris)}
-    return utstyr
-
-print(les_utstyr("utstyr.txt"))`,
-
-  // 12.13
-  antaAtVirker: `def beste_kunde(utstyr, utlaan):
-    summer = sum_per_person(utstyr, utlaan)
-    best = None
-    for navn in sorted(summer):
-        if best is None or summer[navn] > summer[best]:
-            best = navn
-    return best`,
-  halvveis: `def beste_kunde(utstyr, utlaan):
-    summer = sum_per_person(utstyr, utlaan)
-    # finn navnet med størst sum
-    # likt: først i alfabetet
-    # tom ordbok: None`,
-  prov14: `def frie_dager(utlaan, ting, siste_dag):
-    svar = []
-    for dag in range(1, siste_dag + 1):
-        if not er_ute(utlaan, ting, dag):
-            svar.append(dag)
-    return svar
-
-def er_ute(utlaan, ting, dag):
-    for laan in utlaan:
-        if laan["ting"] == ting and laan["fra"] <= dag:
-            if laan["til"] is None or dag <= laan["til"]:
-                return True
-    return False
-
-utlaan = [
-    {"navn": "Ida", "ting": "kajakk", "fra": 2, "til": 3},
-    {"navn": "Omar", "ting": "kajakk", "fra": 6, "til": None},
+print(sorted(lag, key=poeng))
+print(sorted(lag, key=lambda par: par[1], reverse=True))`,
+  keyBok: `boker = [
+    {"tittel": "Tinde", "sider": 310},
+    {"tittel": "Fjord", "sider": 120},
 ]
-print(frie_dager(utlaan, "kajakk", 7))`,
+boker.sort(key=lambda bok: bok["sider"])
+print(boker[0]["tittel"])`,
+  keyTo: `lag = [("Bo", 7), ("Ada", 12), ("Cam", 7)]
+print(sorted(lag, key=lambda par: (par[1], par[0])))
+print(sorted(lag, key=lambda par: (-par[1], par[0])))`,
+  prov13: `varer = [["te", 30], ["kaffe", 45], ["is", 25]]
+a = sorted(varer, key=lambda v: v[1])
+b = sorted(varer, key=lambda v: len(v[0]))
+c = min(varer, key=lambda v: -v[1])
+print(a[0][0], b[0][0], c[0])`,
+  mystisk: `def f(s):
+    if len(s) < 2:
+        return s
+    return s[-1] + f(s[1:-1]) + s[0]
 
-  // 12.16
-  brukObjekter: `navn = "ida"
-print(type(navn))
-print(navn.upper())
-tall = [3, 1, 2]
-tall.sort()
-print(type(tall), tall)`,
+print(f("lakris"))`,
+  mystiskListe: `def f(a, i=0):
+    if i >= len(a):
+        return []
+    return [a[i]] + f(a, i + 2)
 
-  // 12.17
-  kiForslag: `def nest_storst(tall):
-    return sorted(tall)[-2]`,
-  kiEgen: `def nest_storst(tall):
-    ulike = sorted(set(tall))
-    if len(ulike) < 2:
-        return None
-    return ulike[-2]`,
-  kiOppgave: `def fjern_tomme(linjer):
-    for linje in linjer:
-        if linje == "":
-            linjer.remove(linje)
-    return linjer`,
-  kiRettet: `def fjern_tomme(linjer):
-    ut = []
-    for linje in linjer:
-        if linje != "":
-            ut.append(linje)
-    return ut`,
+print(f([5, 6, 7, 8, 9]))
+print(f([5, 6, 7, 8], 1))`,
+  utenBasis: `def produkt(tall):
+    return tall[0] * produkt(tall[1:])`,
+  medBasis: `def produkt(tall):
+    if len(tall) == 0:
+        return 1
+    return tall[0] * produkt(tall[1:])
 
-  // 12.14
-  settKall: `${Object.values(FASIT).join("\n\n")}
+print(produkt([2, 3, 4]))`,
+  palindrom: `def er_palindrom(tekst):
+    if len(tekst) <= 1:
+        return True
+    if tekst[0] != tekst[-1]:
+        return False
+    return er_palindrom(tekst[1:-1])`,
+  bunner1: `def bunner(f, x_verdier):
+    antall = 0
+    for i in range(len(x_verdier)):
+        y = f(x_verdier[i])
+        venstre = f(x_verdier[i - 1])
+        hoyre = f(x_verdier[i + 1])
+        if y < venstre and y < hoyre:
+            antall += 1
+    return antall`,
+  bunner2: `def bunner(f, x_verdier):
+    y = [f(x) for x in x_verdier]
+    antall = 0
+    for i in range(1, len(y) - 1):
+        if y[i] < y[i - 1] and y[i] < y[i + 1]:
+            antall += 1
+    return antall`,
+  bunner3: `def bunner(f, x_verdier):
+    antall = 0
+    for i in range(1, len(x_verdier) - 1):
+        x = x_verdier[i]
+        if x < x_verdier[i - 1] and x < x_verdier[i + 1]:
+            antall += 1
+    return antall`,
+  tellNostet: `def dybde(ting):
+    dypest = 0
+    for x in ting:
+        if isinstance(x, list):
+            d = dybde(x)
+            if d > dypest:
+                dypest = d
+    return dypest + 1
 
-${SALER}
-print(bestill(saler, "A", "Eva", 2))
-print(saler["A"])
-print(avbestill(saler, "Ida"))
-print(saler["B"])
-print(plasser_til(saler, "Eva"))`,
-};
+print(dybde([1, 2]))
+print(dybde([1, [2, [3]], [4]]))`,
+  resultat: `def topp(resultater, n):
+    i_orden = sorted(resultater, key=lambda r: (r["tid"], r["navn"]))
+    navn = []
+    for r in i_orden[:n]:
+        navn.append(r["navn"])
+    return navn
 
-const UTLAAN_FIL = "Ida;telt;3;5\nOmar;kajakk;4;\nIda;kajakk;1;1\n";
-
-/** Filene hvert program kan lese. */
-export const FILER: Record<string, Record<string, string>> = {
-  lesFil: { "utlaan.txt": UTLAAN_FIL },
-  helt: { "utlaan.txt": UTLAAN_FIL },
-  prov13: { "utstyr.txt": "telt;2;80\nkajakk;1;200\n" },
-  sett: { "sal.txt": "-,Ida,-\nOmar,-,-\n" },
-};
-
-export const TESTER = {
-  nest: [["nest_storst([4, 9, 7])", "7"], ["nest_storst([9, 9, 7])", "7"], ["nest_storst([4])", "None"]],
-  tomme: [["fjern_tomme(['a', '', 'b'])", "['a', 'b']"], ["fjern_tomme(['a', '', '', 'b'])", "['a', 'b']"], ["fjern_tomme([])", "[]"]],
-  dager: [["dager_over({'man': 12, 'ons': 19}, 14)", "['ons']"], ["dager_over({'man': 14}, 14)", "[]"], ["dager_over({'tir': None}, 14)", "[]"], ["dager_over({}, 14)", "[]"]],
-  snitt: [["snitt_over([4, 8, 10], 5)", "9.0"], ["snitt_over([4, 5], 5)", "None"], ["snitt_over([], 5)", "None"]],
-  storst: [["storst([3, 9, 2])", "9"], ["storst([-4, -2])", "-2"], ["storst([5])", "5"], ["storst([])", "None"]],
-  rekker: [["lengste_rekke('abbba', 'b')", "3"], ["lengste_rekke('abab', 'b')", "1"], ["lengste_rekke('abbb', 'b')", "3"], ["lengste_rekke('', 'b')", "0"]],
-  fag: [["snitt_per_fag([['Ida', 'M', 4], ['Bo', 'M', 6], ['Eva', 'M', 5], ['Bo', 'F', 3]])", "{'M': 5.0, 'F': 3.0}"], ["snitt_per_fag([])", "{}"]],
-  ledige: [["ledige(saler, 'A')", "4"], ["ledige(saler, 'B')", "1"], ["ledige(saler, 'C')", "0"]],
-  plasser_til: [["plasser_til(saler, 'Ida')", "[('A', 0, 1), ('B', 1, 1)]"], ["plasser_til(saler, 'Bo')", "[]"]],
-  finn_plass: [["finn_plass(['Omar', None, None], 2)", "1"], ["finn_plass([None, 'Ida', None], 2)", "-1"], ["finn_plass([None], 1)", "0"], ["finn_plass([], 1)", "-1"]],
-  bestill: [["bestill(saler, 'A', 'Eva', 2)", "(1, 1)"], ["bestill(saler, 'B', 'Eva', 2)", "ValueError"], ["bestill(saler, 'C', 'Eva', 1)", "ValueError"]],
-  avbestill: [["avbestill(saler, 'Liv')", "2"], ["avbestill(saler, 'Bo')", "0"]],
-  fullest: [["fullest(saler)", "'B'"], ["fullest({})", "None"], ["fullest({'D': [['Bo']], 'C': [['Bo']]})", "'C'"]],
-  tell: [["tell(saler, 'A', lambda p: p is None)", "4"], ["tell(saler, 'B', lambda p: p == 'Liv')", "2"]],
-  les_sal: [["len(les_sal('sal.txt'))", "2"], ["les_sal('sal.txt')[0]", "[None, 'Ida', None]"], ["les_sal('mangler.txt')", "[]"]],
+loep = [
+    {"navn": "Bo", "tid": 52},
+    {"navn": "Eva", "tid": 47},
+    {"navn": "Ada", "tid": 52},
+]
+print(topp(loep, 2))
+print(topp(loep, 5))`,
 } as const;
 
-/** En egen klasse. Tolken har ikke klasser, så koden vises uten utskrift. Svaret på siden er kontrollert i Python. */
-/** Funksjonene hver løsning i oppgavesettet bygger på. */
-export const BYGGER_PAA: Partial<Record<keyof typeof FASIT, (keyof typeof FASIT)[]>> = {
-  bestill: ["finn_plass"], avbestill: ["plasser_til"], fullest: ["ledige"],
-};
+export const DAL = `def dal(x):
+    return [5, 2, 4, 1, 3][x]
+`;
 
-/** Koden testene til én oppgave kjøres med: datasettet, funksjonene den bygger på, og løsningen. */
-export const settKode = (navn: keyof typeof FASIT) => [SALER, ...(BYGGER_PAA[navn] ?? []).map(n => FASIT[n]), FASIT[navn]].join("\n\n");
-
-/** Forslagene med testene, slik Testtabell kjører dem. */
-export const EKSTRA: string[] = [
-  ...[PROGRAM.kiForslag, PROGRAM.kiEgen].flatMap(kode => TESTER.nest.map(([kall]) => `${kode}\nprint(${kall})`)),
-  ...[PROGRAM.kiOppgave, PROGRAM.kiRettet].flatMap(kode => TESTER.tomme.map(([kall]) => `${kode}\nprint(${kall})`)),
-  ...TESTER.dager.map(([kall]) => `${DAGER}\nprint(${kall})`),
-  ...[PROGRAM.snittNaiv, PROGRAM.snittOver].flatMap(kode => TESTER.snitt.map(([kall]) => `${kode}\nprint(${kall})`)),
-  ...[PROGRAM.storstNull, PROGRAM.storstRiktig].flatMap(kode => TESTER.storst.map(([kall]) => `${kode}\nprint(${kall})`)),
-  ...[PROGRAM.rekkerFeil, PROGRAM.rekkerRiktig].flatMap(kode => TESTER.rekker.map(([kall]) => `${kode}\nprint(${kall})`)),
-  ...[PROGRAM.medFeil, PROGRAM.utenFeil].flatMap(kode => TESTER.fag.map(([kall]) => `${kode}\nprint(${kall})`)),
-  ...(Object.keys(FASIT) as (keyof typeof FASIT)[]).filter(n => n !== "les_sal").flatMap(n => TESTER[n].map(([kall]) => `${settKode(n)}\nprint(${kall})`)),
-];
+export const TESTER = {
+  palindrom: [["er_palindrom('regninger')", "True"], ["er_palindrom('abca')", "False"], ["er_palindrom('')", "True"], ["er_palindrom('ab')", "False"]],
+  bunner: [["bunner(dal, [0, 1, 2, 3, 4])", "2"], ["bunner(dal, [0, 1])", "0"], ["bunner(abs, [-2, 0, 2])", "1"]],
+} as const;
 
 export const EKSAMEN: Record<string, { vis: string; regn?: string }[]> = {
-  data: [
-    { vis: "saler['A'][0][1]" }, { vis: "len(saler)" }, { vis: "len(saler['A'][0])" }, { vis: "saler['B'][1][0]" },
-    { vis: "saler['A'][2]" }, { vis: "saler['C']" }, { vis: "saler.get('C')" }, { vis: "saler['A'][1][-1] is None" },
+  funksjoner: [
+    { vis: "f(3)" }, { vis: "g(f(3))" }, { vis: "f(g(3))" }, { vis: "f(f(2))" }, { vis: "f(g)" }, { vis: "g(2) + f(2)" }, { vis: "max([1, -5, 3], key=f)" }, { vis: "sorted([1, -5, 3], key=g)[0]" },
   ],
 };

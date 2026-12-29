@@ -5,7 +5,7 @@ import { PROGRAM } from "./eksempler";
 
 const ja = (tekst: string, forklaring: string, a: string, b: string, c: string) => [<code>{tekst}</code>, <Svar uttrykk={a} utenType />, <Svar uttrykk={b} utenType />, <Svar uttrykk={c} utenType />, forklaring];
 
-// Tema 7.5: spør hva slags tegn teksten har.
+// Tema 7.7: spør hva slags tegn teksten har.
 export function TemaSjekk() {
   return (
     <div className="itgk-tema">

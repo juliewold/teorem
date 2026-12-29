@@ -1,6 +1,6 @@
 import type { Kodeoppgave } from "../../../../components/code-exercise/types";
 
-/** Tema 7.4: finn plassen til et tegn, og klipp ut det som står bak. */
+/** Tema 7.6: finn plassen til et tegn, og klipp ut det som står bak. */
 export const DOMENE: Kodeoppgave = {
   id: "f7-domene",
   tittel: "Domenet i en e-postadresse",
@@ -24,7 +24,7 @@ export const DOMENE: Kodeoppgave = {
     return epost[i + 1:]`,
 };
 
-/** Tema 7.6: bygg en ny tekst tegn for tegn, og velg hvilke tegn som skal med. */
+/** Tema 7.8: bygg en ny tekst tegn for tegn, og velg hvilke tegn som skal med. */
 export const BARE_BOKSTAVER: Kodeoppgave = {
   id: "f7-bare-bokstaver",
   tittel: "Bare bokstavene",
@@ -49,7 +49,7 @@ export const BARE_BOKSTAVER: Kodeoppgave = {
     return ny`,
 };
 
-/** Tema 7.7: tell treff der de kan overlappe. find og count gjør det ikke på samme måte. */
+/** Tema 7.9: tell treff der de kan overlappe. find og count gjør det ikke på samme måte. */
 export const ANTALL_TREFF: Kodeoppgave = {
   id: "f7-antall-treff",
   tittel: "Treff som overlapper",
@@ -76,7 +76,7 @@ export const ANTALL_TREFF: Kodeoppgave = {
     return antall`,
 };
 
-/** Tema 7.8: split og map(int, ...). Summen av et fast mønster av tall. */
+/** Tema 7.10: split og map(int, ...). Summen av et fast mønster av tall. */
 export const SUM_KOMMA: Kodeoppgave = {
   id: "f7-sum-komma",
   tittel: "Summen av tall i en linje",
@@ -97,7 +97,7 @@ export const SUM_KOMMA: Kodeoppgave = {
     return sum(map(int, linje.split(",")))`,
 };
 
-/** Tema 7.9: del, gjør noe med delene, og sett sammen med join. */
+/** Tema 7.11: del, gjør noe med delene, og sett sammen med join. */
 export const OMVEND_ORD: Kodeoppgave = {
   id: "f7-omvend-ord",
   tittel: "Ordene i omvendt rekkefølge",
@@ -120,7 +120,7 @@ export const OMVEND_ORD: Kodeoppgave = {
     return " ".join(deler[::-1])`,
 };
 
-/** Tema 7.10: hent tall ut av en tekst, og ignorer resten. */
+/** Tema 7.12: hent tall ut av en tekst, og ignorer resten. */
 export const SUM_AV_TALL: Kodeoppgave = {
   id: "f7-sum-av-tall",
   tittel: "Tall i en setning",
@@ -145,7 +145,7 @@ export const SUM_AV_TALL: Kodeoppgave = {
     return total`,
 };
 
-/** Eksamensstil, tema 7.11: en løkke som bygger en ny tekst, med to løkker etter hverandre. */
+/** Eksamensstil, Tema 7.14: en løkke som bygger en ny tekst, med to løkker etter hverandre. */
 export const KOMPRIMER: Kodeoppgave = {
   id: "f7-komprimer",
   tittel: "Tell like tegn på rad",

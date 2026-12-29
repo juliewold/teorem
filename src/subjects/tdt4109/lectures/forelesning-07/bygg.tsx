@@ -7,7 +7,7 @@ import { Utregning } from "../shared/utregning";
 import { PROGRAM } from "./eksempler";
 import { BARE_BOKSTAVER } from "./oppgaver";
 
-// Tema 7.6: gå gjennom en tekst og bygg en ny.
+// Tema 7.8: gå gjennom en tekst og bygg en ny.
 export function TemaBygg() {
   return (
     <div className="itgk-tema">

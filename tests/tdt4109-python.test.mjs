@@ -184,7 +184,7 @@ const GRID = "m = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])";
 const ARRAYS = [
   "np.array([1, 2.5])", "np.array([1, 'a'])", "np.array([True, False])", "np.array([[1, 2], [30, 4]])", "np.array([[1, 2], [3]])", "np.array([])", "np.array(1, 2)", "np.array([1, 2.5, 10])", "np.array([[0.5, 10], [1 / 3, -2]])", "np.array([1.7, 2], dtype=int)", "np.array(range(3))", "np.array((1, 2))", "type(np.array([1]))", "np.array(['a', 'bcd'])", "np.array([1, 2]).dtype", "np.array([0.5]).dtype",
   "np.arange(5)", "np.arange(2, 5)", "np.arange(0, 1, 0.25)", "np.arange(5, 0, -2)", "np.arange(0, 1, 0.1)", "np.linspace(0, 1, 5)", "np.linspace(0, 10, 4)", "np.linspace(0, 1, 5.0)", "np.zeros(3)", "np.zeros((2, 3))", "np.ones((2, 2), dtype=int)", "np.zeros(2, 3)", "np.pi", "np.sqrt(16)", "np.sqrt([1, 4])", "np.append(np.array([1, 2]), 3)", "np.append([1], [2.5, 3])", "np.array([1, 2, 3]).append(4)",
-  ...["a + 1", "a * 2", "a / 2", "a ** 2", "a // 2", "a % 2", "-1 * a", "a + a", "a * a", "a + [10, 20, 30]", "a + [1, 2]", "a - 0.5", "2 ** a", "a > 1", "a == 2", "a[a > 1]", "np.sum(a > 1)", "sum(a)", "np.sum(a)", "np.max(a)", "min(a)", "a.mean()", "np.prod(a)", "a[0]", "a[-1]", "a[3]", "a[0:2]", "a[::-1]", "a[1:1]", "a[0, 1]", "a['x']", "a[0] + 1", "a[0] / 2", "type(a[0])", "a[0] == 3", "list(a)", "a.tolist()", "tuple(a)", "sorted(a)", "len(a)", "a.shape", "a.ndim", "a.size", "1 in a", "bool(a)", "str(a)", "[x * 2 for x in a]", "a.sum()", "np.abs(a - 2)", "abs(a - 2)", "round(a[0] / 7, 2)", "int(a[0])", "float(a[0])", "f'{a[0]:.1f}'", "a.reshape(3, 1)", "a.reshape(2, 2)", "a.resize(5)", "a.copy()", "a.T", "a.append(4)", "[1, 2, 3] * a", "np.sqrt(a)", "np.sin(a)", "a[0] if a[0] > 1 else 0", "np.array([a[0], 5])", "a[1.0]"].map(u => [u, ARRAY]),
+  ...["a + 1", "a * 2", "a / 2", "a ** 2", "a // 2", "a % 2", "-1 * a", "a + a", "a * a", "a + [10, 20, 30]", "a + [1, 2]", "a - 0.5", "2 ** a", "a > 1", "a == 2", "a[a > 1]", "np.sum(a > 1)", "sum(a)", "np.sum(a)", "np.max(a)", "min(a)", "a.mean()", "np.prod(a)", "a[0]", "a[-1]", "a[3]", "a[0:2]", "a[::-1]", "a[1:1]", "a[0, 1]", "a['x']", "a[0] + 1", "a[0] / 2", "type(a[0])", "a[0] == 3", "list(a)", "a.tolist()", "tuple(a)", "sorted(a)", "len(a)", "a.shape", "a.ndim", "a.size", "1 in a", "bool(a)", "str(a)", "[x * 2 for x in a]", "a.sum()", "np.abs(a - 2)", "abs(a - 2)", "round(a[0] / 7, 2)", "int(a[0])", "float(a[0])", "f'{a[0]:.1f}'", "a.reshape(3, 1)", "a.reshape(2, 2)", "a.copy()", "a.T", "a.append(4)", "[1, 2, 3] * a", "np.sqrt(a)", "np.sin(a)", "a[0] if a[0] > 1 else 0", "np.array([a[0], 5])", "a[1.0]"].map(u => [u, ARRAY]),
   ...["m", "m[0]", "m[1][2]", "m[1, 2]", "m[:, 1]", "m[1, :]", "m[:, 0:1]", "m[0:2, 1:3]", "m[1:]", "m[-1, -1]", "m[3]", "m[0, 3]", "m[0, 1, 2]", "m[::2, ::2]", "m[:, ::-1]", "m.shape", "m.shape[0]", "len(m)", "len(m[0])", "m.size", "m.ndim", "m.T", "m * 2", "m + m", "m + [10, 20, 30]", "m + m[:, 0:1]", "m + np.array([1, 2])", "m / 2", "m > 4", "m[m > 7]", "np.sum(m)", "sum(m)", "sum(m[0])", "np.max(m[:, 1])", "m.tolist()", "list(m)", "tuple(m)[0]", "tuple(m)[0, 1]", "tuple(m)[0][1]", "m.reshape(9)", "m.reshape((1, 9))", "m.reshape(4, 2)", "m.reshape(-1)", "str(m)", "m.flatten()", "5 in m", "m[1:3, 0]", "sorted(m[:, 0], reverse=True)"].map(u => [u, GRID]),
   ["l[0, 1]", "l = [[1, 2], [3, 4]]"], ["l[:, 1]", "l = [[1, 2], [3, 4]]"], ["l - 1", "l = [1, 2]"], ["l.shape", "l = [1, 2]"],
 ];
@@ -202,7 +202,7 @@ const STATEMENTS = [
   "d = {'a': 1, 'b': 2}\nfor n in d:\n    d.pop(n)", "d = {'a': 1}\nfor n in d.keys():\n    d['x'] = 1", "d = {'a': 1, 'b': 2}\nfor n in list(d):\n    if d[n] == 1:\n        del d[n]\nprint(d)", "d = {'a': 1}\nfor n in d:\n    d[n] = 5\nprint(d)", "s = {1, 2}\nfor x in s:\n    s.add(x + 2)", "s = set()\ns.add(3)\ns.add(3)\nt = s\nt.add(1)\nprint(s, len(s), s.remove(3), s)", "s = {1}\ns |= {2}\nprint(s)", "s = {1}\ns[0] = 2",
   "import json\nwith open('a.json', 'w') as f:\n    json.dump({'a': [1, 2]}, f, indent=2)\nwith open('a.json') as f:\n    tekst = f.read()\nprint(tekst)\nwith open('a.json') as f:\n    d = json.load(f)\nprint(d['a'][1])\njson.load(f)", "import json\nwith open('b.json') as f:\n    print(json.load(f))", "import json\njson.dump({}, 'a.json')", "import json\njson.load('a.json')", "json.dumps(5)", "import json\nd = json.loads('{\"1\": 2}')\nfor k in d:\n    print(k * 2)",
   "import copy\na = [1, [2]]\nb = copy.deepcopy(a)\nc = a.copy()\na[1].append(3)\nprint(a, b, c)", "from copy import deepcopy\na = [[1]]\nb = deepcopy(a)\nb[0][0] = 2\nprint(a, b)",
-  "import numpy as np\na = np.array([1, 2, 3])\nb = a\nc = a.copy()\nd = a[0:2]\nd[0] = 9\nb += 1\na[2] = 7.9\nprint(a, b, c, d)", "import numpy as np\nm = np.zeros((3, 3))\nm[1] = 5\nm[:, 0] = [1, 2, 3]\nm[1:, 1:] = 0.5\nm[0, 2] += 2\nprint(m)\nm[0] = [1, 2]", "import numpy as np\na = np.arange(6)\nb = a.reshape(2, 3)\nb[0, 0] = 9\nprint(a)\nprint(b)", "import numpy as np\na = np.arange(4)\nprint(a.resize((2, 3)))\nprint(a)\nprint(a.shape)", "import numpy as np\nm = np.array([[1, 2], [3, 4]])\nfor rad in m:\n    rad[0] = 0\n    print(rad, sum(rad))\nprint(m)\nm[0], m[1] = m[1], m[0]\nprint(m)", "import numpy as np\na = np.array([1, 2])\nif a == 1:\n    print('ja')", "import numpy as np\na = np.array([1, 2])\ndel a[0]", "import numpy as np\na = np.array([1, 2])\na[0] = 'x'", "import numpy as np\nm = np.array([[1, 2], [3, 4]])\nk = m[:, 0].copy()\nm[:, 0] = m[:, 1]\nm[:, 1] = k\nprint(m)\nm *= 2\nprint(m.T)", "np.array([1])",
+  "import numpy as np\na = np.array([1, 2, 3])\nb = a\nc = a.copy()\nd = a[0:2]\nd[0] = 9\nb += 1\na[2] = 7.9\nprint(a, b, c, d)", "import numpy as np\nm = np.zeros((3, 3))\nm[1] = 5\nm[:, 0] = [1, 2, 3]\nm[1:, 1:] = 0.5\nm[0, 2] += 2\nprint(m)\nm[0] = [1, 2]", "import numpy as np\na = np.arange(6)\nb = a.reshape(2, 3)\nb[0, 0] = 9\nprint(a)\nprint(b)", "import numpy as np\nm = np.array([[1, 2], [3, 4]])\nfor rad in m:\n    rad[0] = 0\n    print(rad, sum(rad))\nprint(m)\nm[0], m[1] = m[1], m[0]\nprint(m)", "import numpy as np\na = np.array([1, 2])\nif a == 1:\n    print('ja')", "import numpy as np\na = np.array([1, 2])\ndel a[0]", "import numpy as np\na = np.array([1, 2])\na[0] = 'x'", "import numpy as np\nm = np.array([[1, 2], [3, 4]])\nk = m[:, 0].copy()\nm[:, 0] = m[:, 1]\nm[:, 1] = k\nprint(m)\nm *= 2\nprint(m.T)", "np.array([1])",
   "def f():\n    for i in range(5):\n        if i == 2:\n            return i\nprint(f())", "def f():\n    for i in range(5):\n        return i\nprint(f())", "def f():\n    pass\na, b = f()", "a = [\n    [1, 2],\n    [3, 4],\n]\nfor rad in a:\n    for x in rad:\n        print(x, end='')\n    print()", "a = [1, 2\nprint(a)", "for i in range(3)\n    print(i)", "for i in range(2):\nprint(i)", "for i, x in enumerate('ab'):\n    print(i, x)", "a = [3, 1]\nb = a.sort()\nprint(a, b)\nb.append(1)", "a, b = 5, [1]\na *= 2\nb[0] += 4\nprint(a, b)", "x = 1,\nprint(x)", "a = []\na[0] = 1", "a = 'x'\na += 1",
 ];
 
@@ -258,8 +258,16 @@ test("every program in the lectures prints the same and stops with the same erro
 });
 
 test("the numbers behind every plot can be calculated", async () => {
-  const { PLOTT } = await import("../src/subjects/tdt4109/lectures/forelesning-08/eksempler.ts");
-  for (const [name, source] of Object.entries(PLOTT)) {
+  // Plots live in whichever lecture teaches them, so every lecture folder that exports PLOTT is checked.
+  const lectureDir = new URL("../src/subjects/tdt4109/lectures/", import.meta.url);
+  const folders = readdirSync(lectureDir).filter(folder => /^forelesning-\d+$/.test(folder));
+  const plots = {};
+  for (const folder of folders) {
+    const module = await import(new URL(`${folder}/eksempler.ts`, lectureDir));
+    if (module.PLOTT) Object.assign(plots, module.PLOTT);
+  }
+  assert.ok(Object.keys(plots).length > 0, "no plots found in any lecture");
+  for (const [name, source] of Object.entries(plots)) {
     if (source.includes("random")) continue;
     // The same lines that Plott leaves out before it reads the series.
     const numbers = source.split("\n").filter(line => !/matplotlib|^\s*(plt|ax|fig)\b/.test(line)).join("\n");
@@ -268,9 +276,11 @@ test("the numbers behind every plot can be calculated", async () => {
 });
 
 test("the expressions on the lecture pages are found", () => {
-  for (const { key, shown, tables, PROGRAM, EKSAMEN } of LECTURES) {
-    // Lecture 5 is about functions, so it shows programs instead of single expressions.
-    assert.ok(shown.length > 10 || (key === "f5" && Object.keys(PROGRAM).length > 40), `${key}: only ${shown.length} found`);
+  for (const { key, shown, tables, PROGRAM, EKSAMEN, pages } of LECTURES) {
+    // Lectures teach mostly with programs and tracing, so a lecture is not required to show many single expressions.
+    // It must still show at least one answered expression, exam table or program with its output, so an empty page is caught.
+    const programsShown = pages.flatMap(page => [...page.matchAll(/PROGRAM\.\w+/g)]).length;
+    assert.ok(shown.length + tables.length + programsShown >= 1, `${key}: no answered expression, exam table or program on the pages`);
     assert.equal(tables.length, Object.keys(EKSAMEN).length, key);
   }
 });

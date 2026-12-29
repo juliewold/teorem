@@ -1,13 +1,13 @@
-// Innholdet i forelesning 5: komponentene til temaene, oversikten og læringsmålene. Lastes når forelesningen åpnes.
+// Innholdet i forelesning 5: komponentene til temaene og læringsmålene. Lastes når forelesningen åpnes.
 import type { LectureContent } from "../../../../components/lecture/LectureDefinition/defineLecture.ts";
-import { TemaLokale } from "./lokale";
-import { TemaGlobale } from "./globale";
-import { TemaFlereVerdier } from "./flereverdier";
-import { TemaStandardverdier } from "./standardverdier";
-import { TemaNarSlutter } from "./narslutter";
-import { TemaSamarbeid } from "./samarbeid";
-import { TemaDelOpp } from "./delopp";
-import { TemaTestOgFinn } from "./testogfinn";
+import { TemaWhile } from "./while";
+import { TemaFor } from "./for";
+import { TemaRange } from "./range";
+import { TemaSamleOpp } from "./samleopp";
+import { TemaTilNoeSkjer } from "./tilnoeskjer";
+import { TemaAvbryt } from "./avbryt";
+import { TemaNostedeLokker } from "./nostet";
+import { TemaKjenteLokker } from "./kjente";
 import { TemaEksamen } from "./eksamen";
 import { OppsummeringF5 } from "./oppsummering";
 import { OversiktF5 } from "./oversikt";
@@ -15,14 +15,14 @@ import { LAERINGSMAL_F5 } from "./laeringsmal";
 
 export const content: LectureContent = {
   topics: {
-    1: TemaLokale,
-    2: TemaGlobale,
-    3: TemaFlereVerdier,
-    4: TemaStandardverdier,
-    5: TemaNarSlutter,
-    6: TemaSamarbeid,
-    7: TemaDelOpp,
-    8: TemaTestOgFinn,
+    1: TemaWhile,
+    2: TemaFor,
+    3: TemaRange,
+    4: TemaSamleOpp,
+    5: TemaTilNoeSkjer,
+    6: TemaAvbryt,
+    7: TemaNostedeLokker,
+    8: TemaKjenteLokker,
     9: TemaEksamen,
     10: OppsummeringF5,
   },

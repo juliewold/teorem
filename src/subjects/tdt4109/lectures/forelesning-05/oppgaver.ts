@@ -1,195 +1,190 @@
 import type { Kodeoppgave } from "../../../../components/code-exercise/types";
 
 // Kodeoppgavene i forelesning 5, i stigende vanskelighet. Hver står under temaet den øver. Løsningene er testet i ekte Python.
-// Hjelpefunksjonene som gis i startkoden, er de samme som i forelesningen.
 
-const SFF = `def sff(a, b):
-    while b != 0:
-        rest = a % b
-        a = b
-        b = rest
-    return a
-
-def forkort(teller, nevner):
-    felles = sff(teller, nevner)
-    return teller // felles, nevner // felles`;
-
-const STARTEDE_KILO = `def startede_kilo(gram):
-    kilo = gram // 1000
-    if gram % 1000 > 0:
-        kilo += 1
-    return kilo`;
-
-/** Tema 5.3: en løkke som returnerer to verdier samtidig. */
-export const GRENSER: Kodeoppgave = {
-  id: "f5-grenser",
-  tittel: "Laveste og høyeste",
-  oppgave: "Skriv funksjonen `grenser(tall)`. Den skal returnere både det laveste og det høyeste tallet i listen, som to verdier. Bruk én løkke, og ikke `min` og `max`.",
-  startkode: `def grenser(tall):
+/** Tema 5.1: en while-løkke der du selv må huske hva som skal endres i hver runde. */
+export const SUMMER_TIL: Kodeoppgave = {
+  id: "f4-summer-til",
+  tittel: "Summen til n",
+  oppgave: "Skriv funksjonen `summer_til(n)`. Den skal returnere summen 1 + 2 + … + `n`, og du skal bruke en `while`-løkke. For `n = 0` skal svaret være 0.",
+  startkode: `def summer_til(n):
     # Skriv koden din her.
-    return 0, 0`,
-  tester: [
-    { kall: "grenser([12, 4, 31, 9])", forventet: "(4, 31)" },
-    { kall: "grenser([7])", forventet: "(7, 7)" },
-    { kall: "grenser([-2, -9, -4])", forventet: "(-9, -2)" },
-    { kall: "grenser([3, 3, 3])", forventet: "(3, 3)" },
-  ],
-  hint: [
-    "Start både lavest og høyest på det første tallet, og gå gjennom resten med én løkke.",
-    "Sjekk hvert tall mot begge: er det mindre enn lavest, eller større enn høyest? Returner til slutt begge med komma mellom.",
-  ],
-  losning: `def grenser(tall):
-    lavest = tall[0]
-    hoyest = tall[0]
-    for t in tall:
-        if t < lavest:
-            lavest = t
-        if t > hoyest:
-            hoyest = t
-    return lavest, hoyest`,
-};
-
-/** Tema 5.5: return inne i en løkke, og et svar når ingen verdi passer. */
-export const FORSTE_LANGE: Kodeoppgave = {
-  id: "f5-forste-lange",
-  tittel: "Første lange ord",
-  oppgave: "Skriv funksjonen `forste_lange(ordliste, grense)`. Den skal returnere det første ordet i listen som har flere bokstaver enn `grense`. Finnes det ikke et slikt ord, skal den returnere `None`.",
-  startkode: `def forste_lange(ordliste, grense):
-    # Skriv koden din her.
-    return None`,
-  tester: [
-    { kall: 'forste_lange(["hei", "python", "kode"], 4)', forventet: '"python"' },
-    { kall: 'forste_lange(["sol", "trikk"], 2)', forventet: '"sol"' },
-    { kall: 'forste_lange(["a", "bb"], 5)', forventet: "None" },
-    { kall: "forste_lange([], 1)", forventet: "None" },
-  ],
-  hint: [
-    "Gå gjennom ordene med en for-løkke. Når et ord er langt nok, kan du returnere det med en gang.",
-    "Hva må skje etter løkken? Den er bare ferdig når ingen ord passet, så da må du returnere None.",
-  ],
-  losning: `def forste_lange(ordliste, grense):
-    for ordet in ordliste:
-        if len(ordet) > grense:
-            return ordet
-    return None`,
-};
-
-/** Tema 5.6: en funksjon som bruker en annen funksjon som byggekloss. */
-export const LEGG_SAMMEN: Kodeoppgave = {
-  id: "f5-legg-sammen",
-  tittel: "Legg sammen brøker",
-  oppgave: "Skriv funksjonen `legg_sammen(a, b, c, d)`, som regner ut brøken a/b + c/d i forkortet form og returnerer teller og nevner. Regelen er (a · d + c · b) / (b · d). Bruk `forkort`, som er gitt over.",
-  startkode: `${SFF}
-
-# Skriv koden din under.
-def legg_sammen(a, b, c, d):
-    return 0, 1`,
-  tester: [
-    { kall: "legg_sammen(1, 2, 1, 6)", forventet: "(2, 3)" },
-    { kall: "legg_sammen(1, 4, 1, 4)", forventet: "(1, 2)" },
-    { kall: "legg_sammen(1, 3, 1, 3)", forventet: "(2, 3)" },
-    { kall: "legg_sammen(2, 5, 1, 5)", forventet: "(3, 5)" },
-  ],
-  hint: [
-    "Regn ut teller og nevner først: teller = a * d + c * b, og nevner = b * d.",
-    "forkort(teller, nevner) returnerer et tuppel. Returner det direkte.",
-  ],
-  losning: `${SFF}
-
-def legg_sammen(a, b, c, d):
-    return forkort(a * d + c * b, b * d)`,
-};
-
-/** Tema 5.7: en funksjon som bruker en annen, og der grensen står i selve regelen. */
-export const PRIS_PAKKE: Kodeoppgave = {
-  id: "f5-pris-pakke",
-  tittel: "Prisen på en pakke",
-  oppgave: "Skriv funksjonen `pris(gram)`. Den skal returnere prisen i kroner for én pakke. Pakker opp til 5 kilo koster 60 kroner. Hvert påbegynt kilo over det koster 12 kroner ekstra, men ingen pakke koster mer enn 150 kroner. Bruk `startede_kilo`, som er gitt over.",
-  startkode: `${STARTEDE_KILO}
-
-# Skriv koden din under.
-def pris(gram):
     return 0`,
   tester: [
-    { kall: "pris(1)", forventet: "60" },
-    { kall: "pris(5000)", forventet: "60" },
-    { kall: "pris(5001)", forventet: "72" },
-    { kall: "pris(7400)", forventet: "96" },
-    { kall: "pris(30000)", forventet: "150" },
+    { kall: "summer_til(4)", forventet: "10" },
+    { kall: "summer_til(1)", forventet: "1" },
+    { kall: "summer_til(0)", forventet: "0" },
+    { kall: "summer_til(10)", forventet: "55" },
   ],
   hint: [
-    "Hvor mange påbegynte kilo er 5001 gram? Hvor mange er 5000 gram?",
-    "Etter de første 5 kiloene: 60 + (kilo - 5) * 12. min(…, 150) gir aldri mer enn 150.",
+    "Trenger du to variabler? Én for summen, og én for det tallet du legger til nå. Det tallet starter på 1.",
+    "Legg til tallet i summen først, og øk det etterpå. Da blir hvert tall med én gang.",
   ],
-  losning: `${STARTEDE_KILO}
-
-def pris(gram):
-    kilo = startede_kilo(gram)
-    if kilo <= 5:
-        return 60
-    return min(60 + (kilo - 5) * 12, 150)`,
+  losning: `def summer_til(n):
+    total = 0
+    i = 1
+    while i <= n:
+        total += i
+        i += 1
+    return total`,
 };
 
-/** Tema 5.8: en funksjon som gir feil svar. Oppgaven er å finne feilen og rette den, ikke å skrive den på nytt. */
-export const FINN_FEILEN: Kodeoppgave = {
-  id: "f5-finn-feilen",
-  tittel: "Finn feilen i snittet",
-  oppgave: "Funksjonen `snitt(tall)` skal returnere gjennomsnittet av tallene i listen. Den gir feil svar nå. Finn feilen og rett den, slik at testene blir riktige. Du trenger bare å endre én linje.",
-  startkode: `def snitt(tall):
-    total = 0
-    for t in tall:
-        total = t
-    return total / len(tall)`,
+/** Tema 5.2: en for-løkke over tegnene i en tekst, med en betingelse inni. */
+export const ANTALL_VOKALER: Kodeoppgave = {
+  id: "f4-antall-vokaler",
+  tittel: "Tell vokalene",
+  oppgave: "Skriv funksjonen `antall_vokaler(tekst)`. Den skal returnere hvor mange tegn i `tekst` som er en av vokalene `a`, `e`, `i`, `o`, `u`, `æ`, `ø` eller `å`. Bare små bokstaver regnes. Bruk en `for`-løkke.",
+  startkode: `def antall_vokaler(tekst):
+    # Skriv koden din her.
+    return 0`,
   tester: [
-    { kall: "snitt([4, 6, 8])", forventet: "6.0" },
-    { kall: "snitt([1])", forventet: "1.0" },
-    { kall: "snitt([2, 2])", forventet: "2.0" },
-    { kall: "snitt([0, 10])", forventet: "5.0" },
+    { kall: 'antall_vokaler("bil")', forventet: "1" },
+    { kall: 'antall_vokaler("aeiou")', forventet: "5" },
+    { kall: 'antall_vokaler("xyz")', forventet: "0" },
+    { kall: 'antall_vokaler("")', forventet: "0" },
+    { kall: 'antall_vokaler("hei på deg")', forventet: "4" },
   ],
   hint: [
-    "Se på linjen i løkken. Hva er total etter den siste runden, når den bare får verdien t?",
-    "Summen skal øke med hvert tall, ikke erstattes av det. Endre linjen slik at tallet legges til.",
+    "Gå gjennom hvert tegn med for tegn in tekst.",
+    "Sjekk om tegnet står i teksten med vokaler. Øk en teller bare når det gjør det.",
   ],
-  losning: `def snitt(tall):
-    total = 0
-    for t in tall:
-        total += t
-    return total / len(tall)`,
-};
-
-/** Tema 5.9: to funksjoner, der den ene bruker den andre. Oppgaven er som på eksamen. */
-export const SNITT_OG_DYRE_TIMER: Kodeoppgave = {
-  id: "f5-snitt-dyre-timer",
-  tittel: "Dyre timer",
-  oppgave: "Skriv to funksjoner. `snitt(tall)` returnerer gjennomsnittet av en liste med minst ett tall. `dyre_timer(priser)` får en liste med strømpriser, én for hver time, og returnerer to verdier: gjennomsnittet, og hvor mange timer som var dyrere enn gjennomsnittet. Bruk `snitt` i `dyre_timer`, og regn ut gjennomsnittet bare én gang.",
-  startkode: `def snitt(tall):
-    # Skriv koden din her.
-    return 0
-
-def dyre_timer(priser):
-    # Skriv koden din her.
-    return 0, 0`,
-  tester: [
-    { kall: "snitt([2, 4, 9])", forventet: "5.0" },
-    { kall: "snitt([1, 2])", forventet: "1.5" },
-    { kall: "dyre_timer([2, 4, 9])", forventet: "(5.0, 1)" },
-    { kall: "dyre_timer([3, 3])", forventet: "(3.0, 0)" },
-  ],
-  hint: [
-    "Regn ut for hånd først: gjennomsnittet av [2, 4, 9] er 5. Hvor mange av verdiene er større enn 5?",
-    "Kall snitt én gang før løkken, og lagre svaret i en variabel. Tell så de timene som er over den verdien.",
-  ],
-  losning: `def snitt(tall):
-    total = 0
-    for t in tall:
-        total += t
-    return total / len(tall)
-
-def dyre_timer(priser):
-    grense = snitt(priser)
+  losning: `def antall_vokaler(tekst):
     antall = 0
-    for p in priser:
-        if p > grense:
+    for tegn in tekst:
+        if tegn in "aeiouæøå":
             antall += 1
-    return grense, antall`,
+    return antall`,
+};
+
+/** Tema 5.3: range med start og grense, og summen av verdiene den gir. */
+export const SUM_KVADRATER: Kodeoppgave = {
+  id: "f4-sum-kvadrater",
+  tittel: "Summen av kvadrater",
+  oppgave: "Skriv funksjonen `sum_kvadrater(n)`. Den skal returnere summen 1² + 2² + … + `n`². For `n = 0` skal svaret være 0. Bruk `range`, og husk at grensen ikke er med.",
+  startkode: `def sum_kvadrater(n):
+    # Skriv koden din her.
+    return 0`,
+  tester: [
+    { kall: "sum_kvadrater(3)", forventet: "14" },
+    { kall: "sum_kvadrater(1)", forventet: "1" },
+    { kall: "sum_kvadrater(0)", forventet: "0" },
+    { kall: "sum_kvadrater(4)", forventet: "30" },
+  ],
+  hint: [
+    "Hvilke tall skal range gi? Hvis du vil ha 1 til og med n, må grensen være n + 1.",
+    "Start summen på 0 før løkken, og legg til i * i i hver runde.",
+  ],
+  losning: `def sum_kvadrater(n):
+    total = 0
+    for i in range(1, n + 1):
+        total += i * i
+    return total`,
+};
+
+/** Tema 5.4: en løkke som husker en sum, med et krav på hvilke verdier som telles. */
+export const SUMMER_ODDETALL: Kodeoppgave = {
+  id: "f4-summer-oddetall",
+  tittel: "Summen av oddetallene",
+  oppgave: "Skriv funksjonen `summer_oddetall(tall)`. Den skal returnere summen av oddetallene i listen `tall`. Tallene kan være negative. Finnes det ingen oddetall, skal svaret være 0.",
+  startkode: `def summer_oddetall(tall):
+    # Skriv koden din her.
+    return 0`,
+  tester: [
+    { kall: "summer_oddetall([1, 2, 3, 4])", forventet: "4" },
+    { kall: "summer_oddetall([])", forventet: "0" },
+    { kall: "summer_oddetall([-3, 5])", forventet: "2" },
+    { kall: "summer_oddetall([2, 4])", forventet: "0" },
+    { kall: "summer_oddetall([7])", forventet: "7" },
+  ],
+  hint: [
+    "Start med total = 0 før løkken, og legg bare til verdien når den passer.",
+    "Et tall er et oddetall når resten ved deling på 2 ikke er 0. Det gjelder også negative tall.",
+  ],
+  losning: `def summer_oddetall(tall):
+    total = 0
+    for t in tall:
+        if t % 2 != 0:
+            total += t
+    return total`,
+};
+
+/** Tema 5.6: en løkke som avslutter med return når svaret er funnet. */
+export const FINN_INDEKS: Kodeoppgave = {
+  id: "f4-finn-indeks",
+  tittel: "Finn plassen",
+  oppgave: "Skriv funksjonen `finn_indeks(tekst, tegn)`. Den skal returnere plassnummeret til den første gangen `tegn` står i `tekst`. Finnes ikke tegnet, skal den returnere `-1`. Bruk `range(len(tekst))` og `return` inne i løkken.",
+  startkode: `def finn_indeks(tekst, tegn):
+    # Skriv koden din her.
+    return -1`,
+  tester: [
+    { kall: 'finn_indeks("sol", "o")', forventet: "1" },
+    { kall: 'finn_indeks("banan", "n")', forventet: "2" },
+    { kall: 'finn_indeks("banan", "a")', forventet: "1" },
+    { kall: 'finn_indeks("sol", "x")', forventet: "-1" },
+    { kall: 'finn_indeks("", "a")', forventet: "-1" },
+  ],
+  hint: [
+    "Gå gjennom plassene med for i in range(len(tekst)), og sjekk tekst[i].",
+    "Returner plassen med en gang du finner tegnet. Svaret -1 skal først returneres etter løkken, når alle plassene er sjekket.",
+  ],
+  losning: `def finn_indeks(tekst, tegn):
+    for i in range(len(tekst)):
+        if tekst[i] == tegn:
+            return i
+    return -1`,
+};
+
+/** Tema 5.7: to nøstede løkker, der den indre gjentas for hver verdi i den ytre. */
+export const ANTALL_PAR: Kodeoppgave = {
+  id: "f4-antall-par",
+  tittel: "Par med partallssum",
+  oppgave: "Skriv funksjonen `antall_par(n, m)`. Den skal telle par `(i, j)` der `i` går fra 1 til og med `n`, `j` går fra 1 til og med `m`, og `i + j` er et partall. Bruk to nøstede `for`-løkker.",
+  startkode: `def antall_par(n, m):
+    # Skriv koden din her.
+    return 0`,
+  tester: [
+    { kall: "antall_par(2, 2)", forventet: "2" },
+    { kall: "antall_par(3, 1)", forventet: "2" },
+    { kall: "antall_par(2, 3)", forventet: "3" },
+    { kall: "antall_par(0, 5)", forventet: "0" },
+    { kall: "antall_par(4, 4)", forventet: "8" },
+  ],
+  hint: [
+    "Den ytre løkken går gjennom i, og den indre går gjennom j. Den indre må være inne i den ytre.",
+    "Et tall er et partall når resten ved deling på 2 er 0. Sjekk (i + j) % 2 == 0.",
+  ],
+  losning: `def antall_par(n, m):
+    antall = 0
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            if (i + j) % 2 == 0:
+                antall += 1
+    return antall`,
+};
+
+/** Tema 5.9: en løkke som sammenligner naboer uten å gå utenfor teksten. Den vanskeligste oppgaven i forelesningen. */
+export const DOBBEL_BOKSTAVER: Kodeoppgave = {
+  id: "f4-dobbel-bokstaver",
+  tittel: "Dobbeltbokstaver",
+  oppgave: "Skriv funksjonen `dobbel_bokstaver(tekst)`. Den skal telle hvor mange ganger to tegn som står ved siden av hverandre er like. «hei» har ingen, «ssa» har én, og «mmmm» har tre. Tom tekst gir 0.",
+  startkode: `def dobbel_bokstaver(tekst):
+    # Skriv koden din her.
+    return 0`,
+  tester: [
+    { kall: 'dobbel_bokstaver("hei")', forventet: "0" },
+    { kall: 'dobbel_bokstaver("ssa")', forventet: "1" },
+    { kall: 'dobbel_bokstaver("mmmm")', forventet: "3" },
+    { kall: 'dobbel_bokstaver("")', forventet: "0" },
+    { kall: 'dobbel_bokstaver("bokkaake")', forventet: "2" },
+  ],
+  hint: [
+    "Sammenlign tegn i med tegn i + 1. Hvilken plass må den siste runden ha, for at tegn i + 1 fortsatt finnes?",
+    "Bruk range(len(tekst) - 1). Øk telleren bare når to naboer er like.",
+  ],
+  losning: `def dobbel_bokstaver(tekst):
+    antall = 0
+    for i in range(len(tekst) - 1):
+        if tekst[i] == tekst[i + 1]:
+            antall += 1
+    return antall`,
 };

@@ -1,437 +1,422 @@
-// Programmene og oppgavene i forelesning 5. De ligger samlet her, slik at tests/tdt4109-python.test.mjs kan kjøre dem i
-// ekte Python og sammenligne utskrift, typer og feil med det forelesningen viser. Eksemplene er laget for Teorem.
-
-const SFF = `def sff(a, b):
-    while b != 0:
-        rest = a % b
-        a = b
-        b = rest
-    return a`;
-const FORKORT = `def forkort(teller, nevner):
-    felles = sff(teller, nevner)
-    return teller // felles, nevner // felles`;
-const KILO = `def startede_kilo(gram):
-    """Gir antall påbegynte kilo."""
-    kilo = gram // 1000
-    if gram % 1000 > 0:
-        kilo += 1
-    return kilo`;
-const PRIS = `def pris(gram):
-    """Gir prisen i kroner for én pakke."""
-    kilo = startede_kilo(gram)
-    if kilo <= 5:
-        return 60
-    return min(60 + (kilo - 5) * 12, 150)`;
+// Programmene i forelesning 5. Lagt sammen av temaene som bruker dem. Testene i tests/tdt4109-python.test.mjs kjører dem i ekte Python.
 
 export const PROGRAM = {
-  // 5.1
-  lokal: `def areal(b, h):
-    svar = b * h
-    return svar
-
-print(areal(3, 4))
-print(svar)`,
-  sammeNavn: `def dobbel(x):
-    x = x * 2
-    return x
-
-x = 5
-y = dobbel(x)
-print(x, y)`,
-  toFunksjoner: `def f(a):
-    t = a + 1
-    return t
-
-def g(a):
-    t = a * 10
-    return f(t) + t
-
-t = 1
-print(g(2), t)`,
-  hvertKall: `def tell():
-    antall = 0
-    antall += 1
-    return antall
-
-tell()
-tell()
-print(tell())`,
-  prov1: `def f(a, b):
-    a = a + b
-    return a * 2
-
-a = 1
-b = 4
-b = f(b, a)
-print(a, b)`,
-
-  // 5.2
-  lese: `MVA = 0.25
-
-def med_mva(pris):
-    return pris * (1 + MVA)
-
-print(med_mva(80))`,
-  lagerLokal: `poeng = 10
-
-def gi_bonus():
-    poeng = 99
-    print("inni:", poeng)
-
-gi_bonus()
-print("utenfor:", poeng)`,
-  ubundet: `poeng = 10
-
-def gi_bonus():
-    poeng += 5
-
-gi_bonus()`,
-  medGlobal: `poeng = 10
-
-def gi_bonus():
-    global poeng
-    poeng += 5
-
-gi_bonus()
-gi_bonus()
-print(poeng)`,
-  medRetur: `def med_bonus(poeng):
-    return poeng + 5
-
-poeng = 10
-poeng = med_bonus(poeng)
-print(poeng)`,
-  glemtSvar: `def med_bonus(poeng):
-    return poeng + 5
-
-poeng = 10
-med_bonus(poeng)
-print(poeng)`,
-  prov2: `a = 1
-b = 2
-
-def f(a):
-    b = a + 10
-    return b
-
-c = f(b)
-print(a, b, c)`,
-
-  // 5.3
-  toVerdier: `def timer_og_min(minutter):
-    timer = minutter // 60
-    rest = minutter % 60
-    return timer, rest
-
-t, m = timer_og_min(135)
-print(t, "t og", m, "min")`,
-  ettNavn: `def timer_og_min(minutter):
-    return minutter // 60, minutter % 60
-
-svar = timer_og_min(135)
-print(svar)
-print(type(svar))
-print(svar[0])`,
-  feilAntall: `def timer_og_min(minutter):
-    return minutter // 60, minutter % 60
-
-t, m, s = timer_og_min(135)`,
-  toReturn: `def timer_og_min(minutter):
-    return minutter // 60
-    return minutter % 60
-
-print(timer_og_min(135))`,
-  bytt: `a = 3
-b = 8
-a, b = b, a
-print(a, b)`,
-  byttFeil: `a = 3
-b = 8
-a = b
-b = a
-print(a, b)`,
-  prov3: `def grenser(tall):
-    lavest = tall[0]
-    hoyest = tall[0]
-    for t in tall:
-        if t < lavest:
-            lavest = t
-        if t > hoyest:
-            hoyest = t
-    return lavest, hoyest
-
-lav, hoy = grenser([12, 4, 31, 9])
-print("Forskjell:", hoy - lav)`,
-
-  // 5.4
-  standard: `def hils(navn, hilsen="Hei"):
-    return f"{hilsen}, {navn}!"
-
-print(hils("Ada"))
-print(hils("Ada", "Morn"))`,
-  navngitt: `def pris(belop, rabatt=0, frakt=49):
-    return belop * (1 - rabatt) + frakt
-
-print(pris(200))
-print(pris(200, 0.1))
-print(pris(200, frakt=0))
-print(pris(frakt=0, belop=200, rabatt=0.5))`,
-  mangler: `def pris(belop, rabatt=0, frakt=49):
-    return belop * (1 - rabatt) + frakt
-
-print(pris(frakt=0))`,
-  feilRekkefolge: `def hils(hilsen="Hei", navn):
-    return f"{hilsen}, {navn}!"`,
-  bryter: `def summer(tall, hopp_over=False):
-    total = 0
-    for t in tall:
-        if hopp_over and t < 0:
-            continue
-        total += t
-    return total
-
-print(summer([5, -2, 4]))
-print(summer([5, -2, 4], hopp_over=True))`,
-  prov4: `def f(a, b=2, c=3):
-    return a + b * c
-
-print(f(1))
-print(f(1, 5))
-print(f(1, c=10))
-print(f(c=1, a=4))`,
-
-  // 5.5
-  skrivUt: `def dobbel(x):
-    print(x * 2)
-
-svar = dobbel(4)
-print(svar)`,
-  tidlig: `def snittfart(km, timer):
-    if timer <= 0:
-        return None
-    return km / timer
-
-print(snittfart(90, 1.5))
-print(snittfart(90, 0))`,
-  glemtGren: `def rabatt(alder):
-    if alder < 18:
-        return 0.5
-    if alder >= 67:
-        return 0.3
-
-print(rabatt(40))
-print(100 * (1 - rabatt(40)))`,
-  inniIf: `def tell_lange(ordliste):
-    antall = 0
-    for o in ordliste:
-        if len(o) > 4:
-            antall += 1
-            return antall`,
-  inniFor: `def tell_lange(ordliste):
-    antall = 0
-    for o in ordliste:
-        if len(o) > 4:
-            antall += 1
-        return antall`,
-  etterFor: `def tell_lange(ordliste):
-    antall = 0
-    for o in ordliste:
-        if len(o) > 4:
-            antall += 1
-    return antall`,
-  omvei: `def er_voksen(alder):
+  nedtelling: `n = 3
+while n > 0:
+    print(n)
+    n -= 1
+print("Start!")`,
+  sparing: `saldo = 1000
+aar = 0
+while saldo < 2000:
+    saldo *= 1.25
+    aar += 1
+print(aar)`,
+  midtI: `x = 1
+while x < 10:
+    x *= 4
+    print(x)`,
+  ingenRunder: `n = 0
+while n > 0:
+    print(n)
+    n -= 1
+print("Start!")`,
+  utskriftForst: `i = 0
+while i < 3:
+    print(i)
+    i += 1`,
+  okningForst: `i = 0
+while i < 3:
+    i += 1
+    print(i)`,
+  prov2: `n = 20
+runder = 0
+while n > 2:
+    n //= 2
+    runder += 1
+print(n, runder)`,
+  forTekst: `for tegn in "sol":
+    print(tegn)`,
+  forListe: `for by in ["Bodø", "Oslo", "Voss"]:
+    print("Hei,", by)
+print("Ferdig")`,
+  altInni: `for by in ["Bodø", "Oslo", "Voss"]:
+    print("Hei,", by)
+    print("Ferdig")`,
+  medIf: `for alder in [15, 22, 17, 40]:
     if alder >= 18:
-        return True
+        print(alder, "kan stemme")`,
+  etterLokken: `for x in [4, 8]:
+    print(x)
+print("Etter:", x)`,
+  endreVariabel: `for x in [1, 2, 3]:
+    x = x * 10
+    print(x)`,
+  ikkeSamling: `for x in 5:
+    print(x)`,
+  prov3: `svar = ""
+for t in "abc":
+    svar = t + svar
+    print(svar)
+print("Slutt", t)`,
+  range4: `for i in range(4):
+    print(i)`,
+  gjenta: `for i in range(3):
+    print("Hurra!")`,
+  nedover: `for i in range(5, 0, -1):
+    print(i, end=" ")
+print("Start!")`,
+  indekser: `navn = "Kari"
+for i in range(len(navn)):
+    print(i, navn[i])`,
+  naboer: `t = "balltre"
+for i in range(len(t) - 1):
+    if t[i] == t[i + 1]:
+        print("Dobbel", t[i], "på plass", i)`,
+  naboerFeil: `t = "hei"
+for i in range(len(t)):
+    print(t[i], t[i + 1])`,
+  sammeFor: `for i in range(4):
+    print(i, end=" ")`,
+  sammeWhile: `i = 0
+while i < 4:
+    print(i, end=" ")
+    i += 1`,
+  summer: `tall = [4, 1, 7]
+total = 0
+for t in tall:
+    total += t
+print(total)`,
+  nullstiller: `tall = [4, 1, 7]
+for t in tall:
+    total = 0
+    total += t
+print(total)`,
+  produkt: `n = 5
+produkt = 1
+for i in range(1, n + 1):
+    produkt *= i
+print(produkt)`,
+  vokaler: `antall = 0
+for tegn in "eksamen":
+    if tegn in "aeiouyæøå":
+        antall += 1
+print(antall)`,
+  byggTekst: `ny = ""
+for tegn in "hallo":
+    if tegn == "l":
+        ny += "L"
     else:
-        return False`,
-  direkte: `def er_voksen(alder):
-    return alder >= 18`,
-  prov5: `def f(x):
-    if x > 10:
-        return "stor"
-    x += 5
-    if x > 10:
-        return "middels"
+        ny += tegn
+print(ny)`,
+  storst: `tall = [12, 31, 8, 40, 25]
+storst = tall[0]
+for t in tall:
+    if t > storst:
+        storst = t
+print(storst)`,
+  storstFeil: `tall = [-5, -2, -9]
+storst = 0
+for t in tall:
+    if t > storst:
+        storst = t
+print(storst)`,
+  storstOdde: `tall = [12, 31, 8, 40, 25]
+storst = None
+for t in tall:
+    if t % 2 == 1:
+        if storst is None or t > storst:
+            storst = t
+print(storst)`,
+  snittOver: `def snitt_over(tall, grense):
+    total = 0
+    antall = 0
+    for t in tall:
+        if t > grense:
+            total += t
+            antall += 1
+    if antall == 0:
+        return None
+    return total / antall
 
-print(f(12))
-print(f(7))
-print(f(2))`,
+print(snitt_over([5, 12, 20], 10))
+print(snitt_over([5, 12, 20], 50))`,
+  tilMinusEn: `total = 0
+tall = int(input("Tall: "))
+while tall != -1:
+    total += tall
+    tall = int(input("Tall: "))
+print("Sum:", total)`,
+  medSluttverdi: `total = 0
+tall = 0
+while tall != -1:
+    tall = int(input("Tall: "))
+    total += tall
+print("Sum:", total)`,
+  gyldig: `alder = int(input("Alder: "))
+while alder < 0 or alder > 120:
+    print("Må være fra 0 til 120")
+    alder = int(input("Alder: "))
+print("Takk")`,
+  whileTrue: `total = 0
+while True:
+    tall = int(input("Tall: "))
+    if tall == -1:
+        break
+    total += tall
+print("Sum:", total)`,
+  gjett: `hemmelig = 37
+gjett = int(input("Gjett: "))
+forsok = 1
+while gjett != hemmelig:
+    if gjett < hemmelig:
+        print("For lavt")
+    else:
+        print("For høyt")
+    gjett = int(input("Gjett: "))
+    forsok += 1
+print("Riktig på", forsok, "forsøk")`,
+  prov6: `antall = 0
+total = 0
+pris = float(input("Pris: "))
+while pris != 0:
+    antall += 1
+    total += pris
+    pris = float(input("Pris: "))
+print(f"{antall} varer, {total:.2f} kr")`,
+  medBreak: `for t in [4, 9, 15, 3, 20]:
+    if t > 10:
+        print("Fant", t)
+        break
+print("Ferdig")`,
+  medContinue: `for t in [3, -1, 5, -2]:
+    if t < 0:
+        continue
+    print(t)`,
+  utenContinue: `for t in [3, -1, 5, -2]:
+    if t >= 0:
+        print(t)`,
+  forsteOver: `def forste_over(tall, grense):
+    for t in tall:
+        if t > grense:
+            return t
+    return None
 
-  // 5.6
-  sffKall: `${SFF}
-
-sff(48, 36)`,
-  sff: SFF,
-  forkort: `${SFF}
-
-${FORKORT}
-
-t, n = forkort(36, 48)
-print(t, "/", n)`,
-  forkortKort: FORKORT,
-  neste: `def er_primtall(n):
+print(forste_over([4, 9, 15, 20], 10))
+print(forste_over([4, 9], 10))`,
+  alleFeil: `def alle_positive(tall):
+    for t in tall:
+        if t > 0:
+            return True
+        else:
+            return False`,
+  alleRiktig: `def alle_positive(tall):
+    for t in tall:
+        if t <= 0:
+            return False
+    return True`,
+  medFlagg: `tall = [3, 8, -2, 6]
+alle = True
+for t in tall:
+    if t <= 0:
+        alle = False
+print(alle)`,
+  prov7: `def har_siffer(tekst):
+    for tegn in tekst:
+        if tegn.isdigit():
+            return True
+    return False`,
+  par: `for i in range(3):
+    for j in range(2):
+        print(i, j)`,
+  gangetabell: `for i in range(1, 4):
+    for j in range(1, 6):
+        print(i * j, end=" ")
+    print()`,
+  trekant: `for rad in range(1, 5):
+    for k in range(rad):
+        print("*", end="")
+    print()`,
+  delsummer: `kast = [[2, 3], [4, 1, 5]]
+for runde in kast:
+    delsum = 0
+    for k in runde:
+        delsum += k
+    print(delsum)`,
+  delsummerFeil: `kast = [[2, 3], [4, 1, 5]]
+delsum = 0
+for runde in kast:
+    for k in runde:
+        delsum += k
+    print(delsum)`,
+  innerBreak: `for i in range(3):
+    for j in range(5):
+        if j == 2:
+            break
+        print(i, j)`,
+  prov8: `x = 0
+for i in range(4):
+    for j in range(i):
+        x += j
+print(x)`,
+  tverrsum: `n = 4072
+total = 0
+while n > 0:
+    total += n % 10
+    n //= 10
+print(total)`,
+  tverrsumTekst: `total = 0
+for siffer in str(4072):
+    total += int(siffer)
+print(total)`,
+  binar: `n = 13
+bits = ""
+while n > 0:
+    bits = str(n % 2) + bits
+    n //= 2
+print(bits)`,
+  fibonacci: `a = 0
+b = 1
+while b < 20:
+    print(b, end=" ")
+    ny = a + b
+    a = b
+    b = ny`,
+  rekke: `total = 0
+fortegn = 1
+for i in range(1, 5):
+    total += fortegn / i
+    fortegn = -fortegn
+print(f"{total:.3f}")`,
+  faktorer: `n = 84
+d = 2
+while n > 1:
+    while n % d == 0:
+        print(d, end=" ")
+        n //= d
+    d += 1`,
+  primtall: `def er_primtall(n):
     if n < 2:
         return False
     for d in range(2, n):
         if n % d == 0:
             return False
-    return True
-
-def neste_primtall(n):
-    kandidat = n + 1
-    while not er_primtall(kandidat):
-        kandidat += 1
-    return kandidat
-
-print(neste_primtall(13))`,
-  brok: `${SFF}
-
-${FORKORT}
-
-def legg_sammen(a, b, c, d):
-    teller = a * d + c * b
-    nevner = b * d
-    return forkort(teller, nevner)
-
-print(legg_sammen(1, 2, 1, 6))`,
-
-  // 5.7
-  altIEtt: `gram = 3200
-kilo = gram // 1000
-if gram % 1000 > 0:
-    kilo += 1
-if kilo <= 5:
-    kr = 60
-else:
-    kr = min(60 + (kilo - 5) * 12, 150)
-print("Ida:", kr, "kr")
-
-gram = 7400
-kilo = gram // 1000
-if gram % 1000 > 0:
-    kilo += 1
-if kilo <= 5:
-    kr = 60
-else:
-    kr = min(60 + (kilo - 5) * 12, 150)
-print("Omar:", kr, "kr")`,
-  kilo: KILO,
-  pris: PRIS,
-  ferdig: `${KILO}
-
-${PRIS}
-
-def kvittering(navn, gram):
-    """Skriver ut én linje for én pakke."""
-    print(f"{navn}: {pris(gram)} kr")
-
-kvittering("Ida", 3200)
-kvittering("Omar", 7400)
-kvittering("Liv", 30000)`,
-  rektangel: `def areal(b, h):
-    return b * h
-
-def maling(b, h, strok=2):
-    return areal(b, h) * strok / 8
-
-def kostnad(b, h, literpris):
-    return maling(b, h) * literpris
-
-print(kostnad(4, 3, 150))`,
-
-  // 5.8
-  prisRiktig: `${KILO}
-
-${PRIS}`,
-  prisFeil: `def pris(gram):
-    kilo = gram // 1000 + 1
-    if kilo <= 5:
-        return 60
-    return min(60 + (kilo - 5) * 12, 150)`,
-  feilsok: `def snitt(tall):
-    total = 0
-    for t in tall:
-        total = t
-    return total / len(tall)
-
-print(snitt([4, 6, 8]))`,
-  feilsokPrint: `def snitt(tall):
-    total = 0
-    for t in tall:
-        total = t
-        print("t:", t, "total:", total)
-    return total / len(tall)
-
-print(snitt([4, 6, 8]))`,
-  lengst: `def lengst(ordliste):
-    beste = ""
-    for o in ordliste:
-        if len(o) > len(beste):
-            beste = o
-    return beste`,
-  lengstFeil: `def lengst(ordliste):
-    beste = ""
-    for o in ordliste:
-        if o > beste:
-            beste = o
-    return beste`,
-
-  // 5.9
-  omfang: `y = 4
-
-def f(x):
-    y = x * 2
-    return y + 1
-
-x = 3
-z = f(y)
-print(x, y, z)`,
-  sekvens: `def p(x):
-    print("p", x)
-    return x + 1
-
-def q(x):
-    print("q", x)
-    return p(x) * 2
-
-print("start")
-x = q(p(1))
-print("slutt", x)`,
-  fyllInn: `def analyser(tall, grense=0):
+    return True`,
+  siffer: `def antall_siffer(n):
+    if n == 0:
+        return 1
     antall = 0
-    total = 0
-    for t in tall:
-        if t > grense:
-            antall += 1
-            total += t
-    return antall, total
+    while n > 0:
+        n //= 10
+        antall += 1
+    return antall`,
+  loop: `def loop(x, y):
+    n = 0
+    while x > y:
+        x = x // y
+        n += 1
+    return n`,
+  loopSvar1: `def loop(x, y):
+    n = 0
+    while x > y:
+        x = x // y
+        n += 1
+    return n
 
-a, s = analyser([5, -2, 8, 3], grense=4)
-print(a, s)`,
-  strom: `def snitt(tall):
-    total = 0
-    for t in tall:
-        total += t
-    return total / len(tall)
+loop(20, 3)`,
+  skjul: `def skjul(tekst):
+    ny = ""
+    for tegn in tekst:
+        if tegn.isdigit():
+            ny += "#"
+        else:
+            ny += tegn
+    return ny`,
+  stigende1: `def stigende(t):
+    for i in range(len(t)):
+        if t[i] >= t[i + 1]:
+            return False
+    return True`,
+  stigende2: `def stigende(t):
+    for i in range(len(t) - 1):
+        if t[i] >= t[i + 1]:
+            return False
+        return True`,
+  stigende3: `def stigende(t):
+    for i in range(1, len(t)):
+        if t[i - 1] >= t[i]:
+            return False
+    return True`,
+  bakfra: `def f(s):
+    ut = ""
+    for i in range(len(s) - 1, -1, -2):
+        ut += s[i]
+    return ut
 
-def dyre_timer(priser):
-    grense = snitt(priser)
+print(f("programmer"))`,
+  kodeforstaelse: `a = 1
+b = 0
+for i in range(1, 6):
+    if i % 2 == 0:
+        a *= i
+    elif a > 5:
+        b += a
+    else:
+        b += i
+print(a, b)`,
+  trening: `def dager(maal, start, okning):
+    total = 0
+    tur = start
     antall = 0
-    for p in priser:
-        if p > grense:
-            antall += 1
-    return grense, antall`,
+    while total < maal:
+        total += tur
+        tur += okning
+        antall += 1
+    return antall`,
 } as const;
 
-/** Kall med riktig svar. Kjøres i tabellen «Skal gi» og «Gir». */
+export const EVIG = {
+  glemt: `i = 0
+while i < 3:
+    print(i)`,
+  innrykk: `i = 0
+while i < 3:
+    print(i)
+i += 1`,
+  hopp: `i = 0
+while i < 5:
+    if i == 2:
+        continue
+    print(i)
+    i += 1`,
+};
+
+export const SVAR: Partial<Record<keyof typeof PROGRAM, string[]>> = {
+  tilMinusEn: ["5", "8", "-1"],
+  medSluttverdi: ["5", "8", "-1"],
+  whileTrue: ["5", "8", "-1"],
+  gyldig: ["-4", "200", "35"],
+  gjett: ["50", "20", "37"],
+  prov6: ["49.9", "120", "0"],
+};
+
 export const TESTER = {
-  lange: [["tell_lange(['buss', 'sykkel', 'trikk'])", "2"], ["tell_lange(['sykkel', 'buss'])", "1"], ["tell_lange(['buss', 'bil'])", "0"]],
-  pris: [["pris(1)", "60"], ["pris(5000)", "60"], ["pris(5001)", "72"], ["pris(7400)", "96"], ["pris(30000)", "150"]],
-  lengst: [["lengst(['bil', 'trikk', 'buss'])", "'trikk'"], ["lengst(['ape', 'ku'])", "'ape'"], ["lengst([])", "''"]],
-  strom: [["dyre_timer([2, 4, 9])", "(5.0, 1)"], ["dyre_timer([3, 3])", "(3.0, 0)"]],
+  alle: [["alle_positive([3, 8, 6])", "True"], ["alle_positive([3, 8, -2])", "False"], ["alle_positive([-1, 4])", "False"]],
+  siffer: [["har_siffer('rom 12')", "True"], ["har_siffer('aula')", "False"], ["har_siffer('')", "False"]],
+  primtall: [["er_primtall(1)", "False"], ["er_primtall(2)", "True"], ["er_primtall(9)", "False"], ["er_primtall(13)", "True"]],
+  antallSiffer: [["antall_siffer(7)", "1"], ["antall_siffer(4072)", "4"], ["antall_siffer(0)", "1"]],
+  skjul: [["skjul('rom 214')", "'rom ###'"], ["skjul('aula')", "'aula'"], ["skjul('')", "''"]],
+  stigende: [["stigende([1, 4, 9])", "True"], ["stigende([1, 9, 4])", "False"], ["stigende([5, 5])", "False"]],
+  trening: [["dager(20, 5, 1)", "4"], ["dager(5, 5, 1)", "1"], ["dager(0, 5, 1)", "0"]],
 } as const;
 
-/** Programmer som bygges av delene over. Testen kjører også disse i ekte Python. */
-export const EKSTRA: string[] = ([[PROGRAM.inniIf, TESTER.lange], [PROGRAM.inniFor, TESTER.lange], [PROGRAM.etterFor, TESTER.lange], [PROGRAM.prisRiktig, TESTER.pris],
-  [PROGRAM.prisFeil, TESTER.pris], [PROGRAM.lengst, TESTER.lengst], [PROGRAM.lengstFeil, TESTER.lengst], [PROGRAM.strom, TESTER.strom]] as const)
-  .map(([kode, tester]) => `${kode}\n${tester.map(([kall]) => `print(${kall})`).join("\n")}`);
+export const EKSAMEN = {
+  range: [
+    { vis: "range(5)", regn: "len(range(5))" },
+    { vis: "range(2, 6)", regn: "len(range(2, 6))" },
+    { vis: "range(1, 10, 3)", regn: "len(range(1, 10, 3))" },
+    { vis: "range(6, 2)", regn: "len(range(6, 2))" },
+    { vis: "range(6, 2, -1)", regn: "len(range(6, 2, -1))" },
+    { vis: "range(10, 0, -4)", regn: "len(range(10, 0, -4))" },
+  ],
+};

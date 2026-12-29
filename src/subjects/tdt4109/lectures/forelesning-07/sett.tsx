@@ -7,7 +7,7 @@ import { OMVEND_ORD } from "./oppgaver";
 
 const rad = (uttrykk: string, regel: string) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} utenType />, regel];
 
-// Tema 7.9: join.
+// Tema 7.11: join.
 export function TemaSett() {
   return (
     <div className="itgk-tema">

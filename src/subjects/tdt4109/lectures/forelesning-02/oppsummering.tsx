@@ -3,43 +3,58 @@ import { Svar } from "../shared/verdier";
 
 const rad = (uttrykk: string, regel: string) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} />, regel];
 
+// Kompakt repetisjon av forelesning 2. Introduserer ikke noe nytt.
 export function OppsummeringF2() {
   return (
     <div className="itgk-tema">
-      <h3>Reglene du må kunne</h3>
+      <h3>Verdier og typer</h3>
       <ul>
-        <li><code>print</code> tar flere argumenter og setter mellomrom mellom dem. <code>sep</code> og <code>end</code> endrer det som står mellom og bak.</li>
-        <li><code>input</code> tar én ledetekst og gir alltid <b>str</b>. Bruk <code>int(input(…))</code> eller <code>float(input(…))</code> når du trenger et tall.</li>
-        <li>En f-streng trenger både <code>f</code> foran og krøllparenteser rundt det som skal regnes ut. Resultatet er tekst.</li>
-        <li><code>:.2f</code> viser to desimaler. Verdien i variabelen endres ikke.</li>
-        <li>Et kall byttes ut med returverdien. Det innerste kallet regnes ut først.</li>
-        <li><code>def</code> lager funksjonen, men den kjører ikke før den blir kalt. Argumentene fordeles til parametrene etter rekkefølge.</li>
-        <li><code>return</code> gir svaret til den som kalte, og avslutter funksjonen. Uten <code>return</code> blir svaret <code>None</code>.</li>
-        <li>Variabler i en funksjon er lokale. De påvirker ikke variabler med samme navn utenfor.</li>
+        <li>Fire grunnleggende typer: <b>int</b>, <b>float</b>, <b>str</b> og <b>bool</b>. Skrivemåten avgjør typen. <code>2</code> er int, <code>2.0</code> er float og <code>"2"</code> er str.</li>
+        <li>Typen bestemmer hva en operator gjør. <code>7 * 3</code> gir 21, men <code>"7" * 3</code> gir teksten 777.</li>
+      </ul>
+
+      <h3>Regneoperatorene</h3>
+      <ul>
+        <li><code>/</code> gir alltid float. <code>//</code> gir antall hele grupper, og <code>%</code> gir resten.</li>
+        <li>Parentes, <code>**</code>, minustegn foran, <code>* / // %</code>, <code>+ -</code>. På samme nivå går du fra venstre.</li>
+      </ul>
+
+      <h3>Konvertering og input</h3>
+      <ul>
+        <li><code>int()</code>, <code>float()</code>, <code>str()</code> og <code>bool()</code> lager en ny verdi. Den gamle endres ikke, og den nye må lagres.</li>
+        <li><code>int()</code> kutter desimalene. Tekst med punktum gir <code>ValueError</code> i <code>int()</code>, så den må gjøres om med <code>float()</code> først.</li>
+        <li><code>input()</code> gir alltid tekst. Gjør den om før du regner med den.</li>
+      </ul>
+
+      <h3>Utskrift</h3>
+      <ul>
+        <li><code>print</code> med flere argumenter skriver dem med mellomrom mellom. f-strenger setter verdier inn i tekst.</li>
+        <li><code>:.2f</code> viser to desimaler. Verdien i variabelen endres ikke av formatteringen.</li>
       </ul>
 
       <h3>Fellene</h3>
       <Tabell
         kolonner={["Uttrykk", "Svar", "Regel"]}
         rader={[
-          rad("'7' * 2", "Slik går det når du glemmer int rundt input"),
-          rad("int('7') * 2", "Gjør om før du regner"),
-          rad("'{3 + 4}'", "Uten f er krøllparentesene vanlige tegn"),
-          rad("f'{3 + 4}'", "Resultatet er tekst, ikke et tall"),
-          rad("round(12.5, 2)", "round gir et tall uten ekstra nuller"),
-          rad("f'{12.5:.2f}'", "Formateringen viser alltid to desimaler"),
-          rad("len(4500)", "Et tall har ingen lengde"),
-          rad("round(abs(-2.6))", "Innerst først"),
+          rad("10 / 5", "/ gir alltid float"),
+          rad("17.0 // 5", "Ett flyttall er nok til at svaret er float"),
+          rad("3 % 8", "8 går 0 ganger opp i 3, så resten er 3"),
+          rad("-3 ** 2", "Potensen går før minustegnet"),
+          rad("12 / 2 * 3", "Samme nivå: fra venstre"),
+          rad('"4" + "5"', "Tekst skjøtes"),
+          rad('"ha" * 3.0', "Tekst må ganges med et heltall"),
+          rad("int(8.99)", "int kutter desimalene"),
+          rad('int("8.99")', "Teksten er ikke skrevet som et heltall"),
+          rad("1 == 1.0", "Samme tallverdi, ulik type"),
         ]}
       />
 
       <h3>Er du klar for forelesning 3?</h3>
       <p>Du er klar når du kan gjøre dette uten hjelp:</p>
       <ul>
-        <li>Skrive et program som leser inn to tall, regner med dem og viser svaret med to desimaler.</li>
-        <li>Skrive en funksjon med to parametre som returnerer et svar.</li>
-        <li>Forklare forskjellen på <code>return</code> og <code>print</code> med et eget eksempel.</li>
-        <li>Lage en sporingstabell for et program der en funksjon kaller en annen.</li>
+        <li>Regne ut et uttrykk med fire operasjoner, og si typen til svaret.</li>
+        <li>Si om en konvertering gir en verdi eller en feil, og hvorfor.</li>
+        <li>Lese inn et tall med <code>input</code>, og regne med det.</li>
       </ul>
     </div>
   );

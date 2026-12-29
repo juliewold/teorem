@@ -1,558 +1,547 @@
-// Programmene og oppgavene i forelesning 6. De ligger samlet her, slik at tests/tdt4109-python.test.mjs kan kjøre dem i
-// ekte Python og sammenligne utskrift, typer og feil med det forelesningen viser. Eksemplene er laget for Teorem.
+// Programmene i forelesning 6. Lagt sammen av temaene som bruker dem. Testene i tests/tdt4109-python.test.mjs kjører dem i ekte Python.
+
+const SFF = `def sff(a, b):
+    while b != 0:
+        rest = a % b
+        a = b
+        b = rest
+    return a`;
+
+const FORKORT = `def forkort(teller, nevner):
+    felles = sff(teller, nevner)
+    return teller // felles, nevner // felles`;
 
 export const PROGRAM = {
-  // 6.1
-  lag: `temp = [12, 15, 9]
-print(temp)
-print(temp[0])
-print(temp[-1])
-print(len(temp))`,
-  utenfor: `temp = [12, 15, 9]
-print(temp[3])`,
-  finnes: `kurv = ["melk", "egg", "ost"]
-if "egg" in kurv:
-    print("Vi har egg")
-print("te" in kurv)`,
-  prov1: `a = [3, 8, 5]
-b = a + [8]
-print(b[-1], len(b), a[len(a) - 1])
-print(sum(b) / len(b))`,
+  ferdige: `print(len("snøfall"))
+print(abs(-12))
+print(max(4, 19, 7))
+print(min(4, 19, 7))`,
+  svarBrukes: `lengde = len("fjelltur")
+halv = lengde / 2
+print(lengde, halv)`,
+  round12: `print(round(8.764))
+print(round(8.764, 2))`,
+  rekkefolgeArg: `print(round(8.764, 2))
+print(round(2, 8.764))`,
+  lenTall: `antall_siffer = len(4500)`,
+  lenRiktig: `antall_siffer = len(str(4500))
+print(antall_siffer)`,
+  importMath: `import math
 
-  // 6.2
-  bytteVerdi: `temp = [12, 15, 9]
-temp[1] = 20
-temp[0] += 1
-print(temp)`,
-  tekstKanIkke: `navn = "Kari"
-navn[0] = "M"`,
-  byggListe: `kvadrater = []
-for i in range(1, 5):
-    kvadrater.append(i ** 2)
-print(kvadrater)`,
-  utenPlass: `kvadrater = []
-kvadrater[0] = 1`,
-  ferdigLengde: `antall = [0] * 4
-antall[2] += 1
-print(antall)`,
-  byttPlass: `ko = ["Ali", "Bo", "Cam"]
-ko[0], ko[2] = ko[2], ko[0]
-print(ko)`,
-  prov2: `a = [5, 1]
-a.append(a[0] + a[1])
-a[0] = a[2] * 2
-a.append(len(a))
-print(a)`,
+print(math.sqrt(81))
+print(math.pi)`,
+  utenImport: `print(math.sqrt(81))`,
+  prov5: `import math
 
-  // 6.3
-  tapt: `tall = [1, 2]
-tall = tall.append(3)
-print(tall)`,
-  appendExtend: `a = [1, 2]
-b = [1, 2]
-a.append([3, 4])
-b.extend([3, 4])
-print(a, len(a))
-print(b, len(b))`,
-  sortSorted: `tall = [5, 2, 8]
-ny = sorted(tall)
-print(tall, ny)
-svar = tall.sort()
-print(tall, svar)`,
-  popVerdi: `ko = ["Ali", "Bo", "Cam"]
-neste = ko.pop(0)
-print(neste, ko)`,
-  ikkeDer: `tall = [5, 2, 8]
-tall.remove(4)`,
-  prov3: `x = [4, 7, 1, 7]
-y = x.pop()
-x.append(x.count(7))
-z = x.pop(0) + x.index(1)
-print(x, y, z)`,
+a = 6
+b = 8
+c = math.sqrt(a ** 2 + b ** 2)
+print(round(c), len("a" * b), max(a, b) - min(a, b))`,
+  gjentatt: `print(20 * 9 / 5 + 32)
+print(25 * 9 / 5 + 32)
+print(-3 * 9 / 5 + 32)`,
+  tilFahrenheit: `def til_fahrenheit(celsius):
+    return celsius * 9 / 5 + 32
 
-  // 6.4
-  medVerdi: `temp = [12, 15, 9]
-for t in temp:
-    t += 1
-print(temp)`,
-  medPlass: `temp = [12, 15, 9]
-for i in range(len(temp)):
-    temp[i] += 1
-print(temp)`,
-  nyListe: `temp = [12, 15, 9]
-varmere = []
-for t in temp:
-    varmere.append(t + 1)
-print(temp, varmere)`,
-  filter: `alder = [15, 22, 17, 40]
-voksne = []
-for a in alder:
-    if a >= 18:
-        voksne.append(a)
-print(voksne)`,
-  medEnumerate: `ko = ["Ali", "Bo", "Cam"]
-for i, navn in enumerate(ko):
-    print(i, navn)`,
-  parallelle: `navn = ["Ali", "Bo", "Cam"]
-poeng = [40, 75, 62]
-beste = 0
-for i in range(len(poeng)):
-    if poeng[i] > poeng[beste]:
-        beste = i
-print(navn[beste], poeng[beste])`,
-  forskjeller: `hoyde = [3, 7, 6, 10]
-endring = []
-for i in range(len(hoyde) - 1):
-    endring.append(hoyde[i + 1] - hoyde[i])
-print(endring)`,
-  kortform: `alder = [15, 22, 17, 40]
-print([a + 1 for a in alder])
-print([a for a in alder if a >= 18])`,
-  enumerateProv: `poeng = [12, 7, 30]
-for i, p in enumerate(poeng):
-    if p > 10:
-        print(i)`,
-  lengder: `ordene = ["hei", "python", "kode", "ost"]
-print([len(o) for o in ordene if len(o) >= 4])`,
-  hoyePlasser: `def hoye_plasser(tall, grense):
-    ut = []
-    for i, t in enumerate(tall):
-        if t > grense:
-            ut.append(i)
-    return ut
+print(til_fahrenheit(20))
+print(til_fahrenheit(25))
+print(til_fahrenheit(-3))`,
+  bareDef: `def dobbel(tall):
+    return tall * 2`,
+  defOgKall: `def dobbel(tall):
+    return tall * 2
 
-print(hoye_plasser([4, 9, 2, 7], 5))`,
-  prov4: `def over_snitt(tall):
-    snitt = sum(tall) / len(tall)
-    ut = []
-    for t in tall:
-        if t > snitt:
-            ut.append(t)
-    return ut
-
-print(over_snitt([2, 9, 4, 5]))`,
-
-  // 6.5
-  utenforGrensen: `s = "python"
-print(s[2:100])
-print(s[8:])
-print(s[8])`,
-  snu: `def er_palindrom(ordet):
-    return ordet == ordet[::-1]
-
-print(er_palindrom("regninger"))
-print(er_palindrom("regning"))`,
-  byttUtdrag: `a = [1, 2, 3, 4, 5]
-a[1:3] = [20, 30, 40]
-print(a)
-del a[0]
-print(a)
-del a[-2:]
-print(a)`,
-  prov5: `s = "eksamen"
-print(s[1:4])
-print(s[-3:])
-print(s[::3])
-print(s[4:1:-1])`,
-
-  // 6.6
-  delt: `a = [1, 2]
-b = a
-b.append(3)
-print(a, b)`,
-  kopi: `a = [1, 2]
-b = a.copy()
-b.append(3)
-print(a, b)`,
-  nyttInnhold: `a = [1, 2]
-b = a
-b = [9]
-b.append(3)
-print(a, b)`,
-  plussLik: `a = [1, 2]
-b = a
-b += [3]
-print(a, b)`,
-  plussNy: `a = [1, 2]
-b = a
-b = b + [3]
-print(a, b)`,
-  tallDeles: `x = 5
-y = x
-y += 1
-print(x, y)`,
-  prov6: `a = [1, 2]
-b = a
-c = a[:]
-b[0] = 7
-c[1] = 8
-a = [0]
-b.append(5)
-print(a, b, c)`,
-
-  // 6.7
-  endrer: `def legg_til(kurv, vare):
-    kurv.append(vare)
-
-handel = ["melk"]
-legg_til(handel, "egg")
-print(handel)`,
-  bytterNavn: `def tom_kurv(kurv):
-    kurv = []
-
-handel = ["melk", "egg"]
-tom_kurv(handel)
-print(handel)`,
-  tommer: `def tom_kurv(kurv):
-    kurv.clear()
-
-handel = ["melk", "egg"]
-tom_kurv(handel)
-print(handel)`,
-  returnererNy: `def dobbelt(tall):
-    ny = []
-    for t in tall:
-        ny.append(t * 2)
-    return ny
-
-a = [1, 5]
-b = dobbelt(a)
-print(a, b)`,
-  returnererSamme: `def dobbelt(tall):
-    for i in range(len(tall)):
-        tall[i] *= 2
-    return tall
-
-a = [1, 5]
-b = dobbelt(a)
-print(a, b)`,
-  prov7: `def f(p, q):
-    p.append(9)
-    q = p
-    q[0] = 0
-    return q
-
-a = [1]
-b = [2]
-c = f(a, b)
-print(a, b, c)`,
-
-  // 6.8
-  hopperOver: `tall = [1, 1, 2, 1]
-for t in tall:
-    if t == 1:
-        tall.remove(t)
-print(tall)`,
-  forLangt: `tall = [4, 7, 2]
-for i in range(len(tall)):
-    if tall[i] == 7:
-        tall.pop(i)`,
-  beholdResten: `tall = [1, 1, 2, 1]
-ny = []
-for t in tall:
-    if t != 1:
-        ny.append(t)
-print(ny)`,
-  medWhile: `tall = [1, 1, 2, 1]
-i = 0
-while i < len(tall):
-    if tall[i] == 1:
-        tall.pop(i)
-    else:
-        i += 1
-print(tall)`,
-  baklengs: `tall = [1, 1, 2, 1]
-for i in range(len(tall) - 1, -1, -1):
-    if tall[i] == 1:
-        tall.pop(i)
-print(tall)`,
-  sletteAlle: `tall = [1, 1, 2, 1]
-while 1 in tall:
-    tall.remove(1)
-print(tall)`,
-  prov8: `tall = [2, 4, 5, 6]
-for t in tall:
-    if t % 2 == 0:
-        tall.remove(t)
-print(tall)`,
-
-  // 6.9
-  punkt: `punkt = (3, 7)
-print(punkt[0], len(punkt))
-x, y = punkt
-print(x + y)`,
-  laast: `punkt = (3, 7)
-punkt[0] = 5`,
-  ettElement: `a = (5)
-b = (5,)
-print(type(a), type(b))`,
-  listeAvTupler: `resultat = []
-resultat.append(("Ali", 40))
-resultat.append(("Bo", 75))
-for navn, poeng in resultat:
-    print(navn, "fikk", poeng)`,
-  toArgumenter: `resultat = []
-resultat.append("Ali", 40)`,
-  nyttTuppel: `punkt = (3, 7)
-punkt = (5, punkt[1])
-print(punkt)`,
-  prov9: `def eldste(personer):
-    beste = personer[0]
-    for p in personer:
-        if p[1] > beste[1]:
-            beste = p
-    return beste[0]
-
-print(eldste([("Ali", 21), ("Bo", 34), ("Cam", 28)]))`,
-
-  // 6.10
-  tabell: `tabell = [[1, 2, 3], [4, 5, 6]]
-print(tabell[1])
-print(tabell[1][0])
-print(len(tabell), len(tabell[0]))`,
-  hverRad: `kast = [[5, 3, 4], [6, 6, 1], [2, 2, 3]]
-for rad in kast:
-    print(rad, sum(rad))`,
-  alleVerdier: `kast = [[5, 3, 4], [6, 6, 1]]
-antall = 0
-for rad in kast:
-    for k in rad:
-        if k == 6:
-            antall += 1
-print(antall)`,
-  snittPerRad: `data = [["Ali", 4, 6], ["Bo", 9, 3, 6]]
-ut = []
-for rad in data:
-    navn = rad[0]
-    tall = rad[1:]
-    ut.append((navn, sum(tall) / len(tall)))
-print(ut)`,
-  byggTabell: `rader = []
-for r in range(2):
-    rad = []
-    for k in range(3):
-        rad.append(r * k)
-    rader.append(rad)
-print(rader)`,
-  sammeRad: `t = [[0] * 2] * 2
-t[0][0] = 5
-print(t)`,
-  prov10: `t = [[1, 2], [3], []]
-t[1].append(4)
-t[2] = t[0]
-t[2][0] = 9
-print(t, len(t[1]))`,
-
-  // 6.11
-  terning: `import random
-
-random.seed(5)
-for i in range(6):
-    print(random.randint(1, 6), end=" ")`,
-  velg: `import random
-
-random.seed(5)
-navn = ["Ada", "Cem", "Eva", "Jon"]
-for uke in range(1, 5):
-    print(uke, random.choice(navn))`,
-  utvalg: `import random
-
-random.seed(5)
-navn = ["Ada", "Cem", "Eva", "Jon"]
-print(random.sample(navn, 2))
-print(random.sample(navn, 4))
-print(navn)`,
-  forMange: `import random
-
-navn = ["Ada", "Cem", "Eva", "Jon"]
-print(random.sample(navn, 5))`,
-  stokk: `import random
-
-random.seed(5)
-navn = ["Ada", "Cem", "Eva", "Jon"]
-random.shuffle(navn)
-print(navn)
-svar = random.shuffle(navn)
+svar = dobbel(7)
 print(svar)`,
-  vakter: `import random
+  flereLinjer: `def snitt(a, b):
+    total = a + b
+    return total / 2
 
-def vaktdager(antall, siste_dag):
-    dager = []
-    while len(dager) < antall:
-        dag = random.randint(1, siste_dag)
-        if dag not in dager:
-            dager.append(dag)
-    dager.sort()
-    return dager
+print(snitt(4, 7))`,
+  rekkefolgeParam: `def igjen(penger, pris):
+    return penger - pris
 
-random.seed(5)
-print(vaktdager(4, 30))`,
-  vakterKort: `import random
+print(igjen(200, 149))
+print(igjen(149, 200))`,
+  forFaArg: `def igjen(penger, pris):
+    return penger - pris
 
-def vaktdager(antall, siste_dag):
-    alle = list(range(1, siste_dag + 1))
-    return sorted(random.sample(alle, antall))
+print(igjen(200))`,
+  utenParam: `def ledetekst():
+    return "Skriv et tall: "
 
-random.seed(5)
-print(vaktdager(4, 30))`,
-  loddA: `import random
+print(ledetekst())`,
+  forDef: `print(dobbel(7))
 
-def trekk(n, m):
-    ut = []
-    for i in range(n):
-        ut.append(random.randint(1, m))
-    return sorted(ut)
+def dobbel(tall):
+    return tall * 2`,
+  innrykk: `def dobbel(tall):
+return tall * 2`,
+  prov6: `def sylinder(radius, hoyde):
+    grunnflate = 3 * radius ** 2
+    return grunnflate * hoyde
 
-random.seed(5)
-print(trekk(4, 4))`,
-  loddB: `import random
+print(sylinder(2, 10))
+print(sylinder(10, 2))`,
+  returnerer: `def kvadrat(x):
+    return x ** 2
 
-def trekk(n, m):
-    alle = list(range(1, m + 1))
-    return random.sample(alle, n)
+svar = kvadrat(4)
+print(svar + 1)`,
+  skriver: `def kvadrat(x):
+    print(x ** 2)
 
-random.seed(5)
-print(trekk(4, 4))`,
-  loddC: `import random
+svar = kvadrat(4)
+print(svar)`,
+  skriverFeil: `def kvadrat(x):
+    print(x ** 2)
 
-def trekk(n, m):
-    alle = list(range(1, m))
-    random.shuffle(alle)
-    return sorted(alle[:n])
+print(kvadrat(4) + 1)`,
+  snittRetur: `def snitt(a, b):
+    return (a + b) / 2
 
-random.seed(5)
-print(trekk(4, 4))`,
-  loddD: `import random
+print("Målt:", snitt(18, 20))
+print(f"Prognose: {snitt(15, 21):.1f} grader")`,
+  skalSkrive: `def vis_kvittering(vare, pris):
+    print("Kvittering")
+    print(f"{vare}: {pris:.2f} kr")
 
-def trekk(n, m):
-    alle = list(range(1, m + 1))
-    random.shuffle(alle)
-    return sorted(alle[:n])
+vis_kvittering("Skolebolle", 32)
+vis_kvittering("Kakao", 28.5)`,
+  etterReturn: `def kvadrat(x):
+    return x ** 2
+    print("Ferdig å regne")
 
-random.seed(5)
-print(trekk(4, 4))`,
+print(kvadrat(4))`,
+  prov7: `def f(x):
+    print("f", x)
+    return x + 1
 
-  // 6.12
-  metoder: `x = [3, 1]
-y = x.append(2)
-z = sorted(x)
-x.extend([z[0], z[-1]])
-print(x)
-print(y)
-print(z)`,
-  funksjon: `def f(a, b):
-    a.append(4)
-    b = b + [5]
+a = f(1)
+print("a", a)
+print(f(a))`,
+  kallflyt: `def moms(pris):
+    return pris * 0.25
+
+vare = 200
+total = vare + moms(vare)
+print(total)`,
+  ulikeNavn: `def halver(x):
+    x = x / 2
+    return x
+
+x = 10
+y = halver(x)
+print(x, y)`,
+  kallerAnnen: `def grunnflate(r):
+    return 3 * r ** 2
+
+def volum(r, h):
+    return grunnflate(r) * h
+
+print(volum(2, 10))`,
+  innenfra: `def pluss_en(x):
+    return x + 1
+
+def dobbel(x):
+    return x * 2
+
+print(dobbel(pluss_en(3)))
+print(pluss_en(dobbel(3)))`,
+  prov8: `def f(a):
+    b = a + 1
+    return b * 2
+
+b = 5
+c = f(b) + b
+print(b, c)`,
+  lokal: `def areal(b, h):
+    svar = b * h
+    return svar
+
+print(areal(3, 4))
+print(svar)`,
+  sammeNavn: `def dobbel(x):
+    x = x * 2
+    return x
+
+x = 5
+y = dobbel(x)
+print(x, y)`,
+  toFunksjoner: `def f(a):
+    t = a + 1
+    return t
+
+def g(a):
+    t = a * 10
+    return f(t) + t
+
+t = 1
+print(g(2), t)`,
+  hvertKall: `def tell():
+    antall = 0
+    antall += 1
+    return antall
+
+tell()
+tell()
+print(tell())`,
+  prov1: `def f(a, b):
+    a = a + b
+    return a * 2
+
+a = 1
+b = 4
+b = f(b, a)
+print(a, b)`,
+  lese: `MVA = 0.25
+
+def med_mva(pris):
+    return pris * (1 + MVA)
+
+print(med_mva(80))`,
+  lagerLokal: `poeng = 10
+
+def gi_bonus():
+    poeng = 99
+    print("inni:", poeng)
+
+gi_bonus()
+print("utenfor:", poeng)`,
+  ubundet: `poeng = 10
+
+def gi_bonus():
+    poeng += 5
+
+gi_bonus()`,
+  medGlobal: `poeng = 10
+
+def gi_bonus():
+    global poeng
+    poeng += 5
+
+gi_bonus()
+gi_bonus()
+print(poeng)`,
+  medRetur: `def med_bonus(poeng):
+    return poeng + 5
+
+poeng = 10
+poeng = med_bonus(poeng)
+print(poeng)`,
+  prov2: `a = 1
+b = 2
+
+def f(a):
+    b = a + 10
     return b
 
-x = [1]
-y = [2]
-z = f(x, y)
+c = f(b)
+print(a, b, c)`,
+  toVerdier: `def timer_og_min(minutter):
+    timer = minutter // 60
+    rest = minutter % 60
+    return timer, rest
+
+t, m = timer_og_min(135)
+print(t, "t og", m, "min")`,
+  ettNavn: `def timer_og_min(minutter):
+    return minutter // 60, minutter % 60
+
+svar = timer_og_min(135)
+print(svar)
+print(type(svar))
+print(svar[0])`,
+  feilAntall: `def timer_og_min(minutter):
+    return minutter // 60, minutter % 60
+
+t, m, s = timer_og_min(135)`,
+  toReturn: `def timer_og_min(minutter):
+    return minutter // 60
+    return minutter % 60
+
+print(timer_og_min(135))`,
+  bytt: `a = 3
+b = 8
+a, b = b, a
+print(a, b)`,
+  byttFeil: `a = 3
+b = 8
+a = b
+b = a
+print(a, b)`,
+  standard: `def hils(navn, hilsen="Hei"):
+    return f"{hilsen}, {navn}!"
+
+print(hils("Ada"))
+print(hils("Ada", "Morn"))`,
+  navngitt: `def pris(belop, rabatt=0, frakt=49):
+    return belop * (1 - rabatt) + frakt
+
+print(pris(200))
+print(pris(200, 0.1))
+print(pris(200, frakt=0))
+print(pris(frakt=0, belop=200, rabatt=0.5))`,
+  mangler: `def pris(belop, rabatt=0, frakt=49):
+    return belop * (1 - rabatt) + frakt
+
+print(pris(frakt=0))`,
+  feilRekkefolge: `def hils(hilsen="Hei", navn):
+    return f"{hilsen}, {navn}!"`,
+  bryter: `def summer(tall, hopp_over=False):
+    total = 0
+    for t in tall:
+        if hopp_over and t < 0:
+            continue
+        total += t
+    return total
+
+print(summer([5, -2, 4]))
+print(summer([5, -2, 4], hopp_over=True))`,
+  prov4: `def f(a, b=2, c=3):
+    return a + b * c
+
+print(f(1))
+print(f(1, 5))
+print(f(1, c=10))
+print(f(c=1, a=4))`,
+  tidlig: `def snittfart(km, timer):
+    if timer <= 0:
+        return None
+    return km / timer
+
+print(snittfart(90, 1.5))
+print(snittfart(90, 0))`,
+  glemtGren: `def rabatt(alder):
+    if alder < 18:
+        return 0.5
+    if alder >= 67:
+        return 0.3
+
+print(rabatt(40))
+print(100 * (1 - rabatt(40)))`,
+  inniIf: `def tell_lange(ordliste):
+    antall = 0
+    for o in ordliste:
+        if len(o) > 4:
+            antall += 1
+            return antall`,
+  inniFor: `def tell_lange(ordliste):
+    antall = 0
+    for o in ordliste:
+        if len(o) > 4:
+            antall += 1
+        return antall`,
+  etterFor: `def tell_lange(ordliste):
+    antall = 0
+    for o in ordliste:
+        if len(o) > 4:
+            antall += 1
+    return antall`,
+  skrivUt: `def dobbel(x):
+    print(x * 2)
+
+svar = dobbel(4)
+print(svar)`,
+  omvei: `def er_voksen(alder):
+    if alder >= 18:
+        return True
+    else:
+        return False`,
+  direkte: `def er_voksen(alder):
+    return alder >= 18`,
+  sffKall: `${SFF}
+
+sff(48, 36)`,
+  forkort: `${SFF}
+
+${FORKORT}
+
+t, n = forkort(36, 48)
+print(t, "/", n)`,
+  rektangel: `def areal(b, h):
+    return b * h
+
+def maling(b, h, strok=2):
+    return areal(b, h) * strok / 8
+
+def kostnad(b, h, literpris):
+    return maling(b, h) * literpris
+
+print(kostnad(4, 3, 150))`,
+  neste: `def er_primtall(n):
+    if n < 2:
+        return False
+    for d in range(2, n):
+        if n % d == 0:
+            return False
+    return True
+
+def neste_primtall(n):
+    kandidat = n + 1
+    while not er_primtall(kandidat):
+        kandidat += 1
+    return kandidat
+
+print(neste_primtall(13))`,
+  returnGren: `def billett(alder):
+    if alder < 6:
+        return 0
+    elif alder < 18:
+        return 60
+    else:
+        return 120
+
+print(billett(4), billett(6), billett(40))`,
+  utenElseReturn: `def fortegn(x):
+    if x > 0:
+        return "positivt"
+    elif x < 0:
+        return "negativt"
+
+print(fortegn(5))
+print(fortegn(0))`,
+  returBool: `def er_partall(tall):
+    if tall % 2 == 0:
+        return True
+    else:
+        return False
+
+print(er_partall(6), er_partall(7))`,
+  returBoolKort: `def er_partall(tall):
+    return tall % 2 == 0
+
+print(er_partall(6), er_partall(7))
+if er_partall(6):
+    print("6 er et partall")`,
+  tidligReturn: `def snittfart(km, timer):
+    if timer == 0:
+        return 0
+    return km / timer
+
+print(snittfart(90, 2))
+print(snittfart(90, 0))`,
+  billettKrav: `def pris(alder, student):
+    if alder < 6:
+        return 0
+    elif alder < 18 or alder >= 67:
+        return 50
+    elif student:
+        return 80
+    else:
+        return 110`,
+  billettFeil: `def pris(alder, student):
+    if alder < 6:
+        return 0
+    elif student:
+        return 80
+    elif alder < 18 and alder >= 67:
+        return 50
+    else:
+        return 110`,
+  uavhengige: `total = 640
+medlem = True
+frakt = 79
+if total > 500:
+    frakt = 0
+if medlem:
+    total = total * 0.9
+print(total + frakt)`,
+  passord: `def godkjent(passord):
+    if len(passord) < 8:
+        return False
+    if passord == passord.lower():
+        return False
+    return "!" in passord or "?" in passord`,
+  trinn1: `def g(x):
+    if x < 0:
+        return -1
+    if x == 0:
+        return 0
+    return 1`,
+  trinn2: `def g(x):
+    if x > 0:
+        return 1
+    elif x < 0:
+        return -1`,
+  trinn3: `def g(x):
+    if x >= 0:
+        return 1
+    elif x == 0:
+        return 0
+    else:
+        return -1`,
+  trinn4: `def g(x):
+    svar = 0
+    if x > 0:
+        svar = 1
+    else:
+        svar = -1
+    return svar`,
+  omfang: `y = 4
+
+def f(x):
+    y = x * 2
+    return y + 1
+
+x = 3
+z = f(y)
 print(x, y, z)`,
-  snittliste: `def snittliste(data):
-    ut = []
-    for rad in data:
-        poeng = rad[1:]
-        ut.append((rad[0], sum(poeng) / len(poeng)))
-    return ut`,
-  topp1: `def topp(tall, n):
-    tall.sort(reverse=True)
-    return tall[:n]`,
-  topp2: `def topp(tall, n):
-    ny = tall.sort(reverse=True)
-    return ny[:n]`,
-  topp3: `def topp(tall, n):
-    ny = sorted(tall, reverse=True)
-    return ny[:n + 1]`,
-  topp4: `def topp(tall, n):
-    ny = sorted(tall, reverse=True)
-    return ny[:n]`,
-  topp1Bruk: `def topp(tall, n):
-    tall.sort(reverse=True)
-    return tall[:n]
+  sekvens: `def p(x):
+    print("p", x)
+    return x + 1
 
-poeng = [3, 9, 5, 7]
-print(topp(poeng, 2))
-print(poeng)`,
-  glatt: `def glatt(tall):
-    ny = tall.copy()
-    for i in range(1, len(tall) - 1):
-        ny[i] = (tall[i - 1] + tall[i] + tall[i + 1]) / 3
-    return ny`,
-  glattFeil: `def glatt(tall):
-    for i in range(1, len(tall) - 1):
-        tall[i] = (tall[i - 1] + tall[i] + tall[i + 1]) / 3
-    return tall`,
+def q(x):
+    print("q", x)
+    return p(x) * 2
+
+print("start")
+x = q(p(1))
+print("slutt", x)`,
+  fyllInn: `def analyser(tall, grense=0):
+    antall = 0
+    total = 0
+    for t in tall:
+        if t > grense:
+            antall += 1
+            total += t
+    return antall, total
+
+a, s = analyser([5, -2, 8, 3], grense=4)
+print(a, s)`,
+  narslutterProv: `def f(x):
+    if x > 10:
+        return "stor"
+    x += 5
+    if x > 10:
+        return "middels"
+
+print(f(12))
+print(f(7))
+print(f(2))`,
+  valgProv: `def f(x, y):
+    if x > y:
+        if x > 10:
+            return "A"
+        return "B"
+    return "C"
+
+print(f(12, 5), f(7, 5), f(5, 7), f(5, 5))`,
 } as const;
 
-/** Trekning uten gjentakelser. Tilfeldige tall gir nytt svar hver gang, så koden vises uten utskrift. */
-export const TILFELDIG = {
-  feil: `import random
-
-def trekk(n, hoyeste):
-    ut = []
-    for i in range(n + 1):
-        ut.append(random.randint(0, hoyeste))
-    return ut`,
-  riktig: `import random
-
-def trekk(n, hoyeste):
-    ut = []
-    while len(ut) < n:
-        tall = random.randint(1, hoyeste)
-        if tall not in ut:
-            ut.append(tall)
-    return ut`,
-};
-
-/** Kallene i metodetabellen. Alle starter med den samme listen. */
-export const METODER = {
-  start: "[5, 2, 8, 2]",
-  endrer: [["tall.append(9)", "legger én verdi bakerst"], ["tall.extend([9, 1])", "legger til alle verdiene i en annen liste"], ["tall.insert(1, 9)", "setter 9 inn på plass 1 og flytter resten"],
-    ["tall.remove(2)", "fjerner den første 2-eren"], ["tall.sort()", "sorterer stigende"], ["tall.sort(reverse=True)", "sorterer synkende"], ["tall.reverse()", "snur rekkefølgen"], ["tall.clear()", "tømmer listen"]],
-  gir: [["tall.pop()", "fjerner den siste og gir den"], ["tall.pop(0)", "fjerner den på plass 0 og gir den"], ["tall.index(2)", "plassen til den første 2-eren"], ["tall.count(2)", "hvor mange ganger 2 finnes"],
-    ["tall.copy()", "en ny liste med samme innhold"], ["sorted(tall)", "en ny, sortert liste"]],
-} as const;
-
-/** Kall med riktig svar. Kjøres i tabellen «Skal gi» og «Gir». */
 export const TESTER = {
-  snittliste: [["snittliste([['Ali', 4, 6]])", "[('Ali', 5.0)]"], ["snittliste([])", "[]"]],
-  topp: [["topp([3, 9, 5, 7], 2)", "[9, 7]"], ["topp([4], 1)", "[4]"]],
-  glatt: [["glatt([0, 3, 9, 0])", "[0, 4.0, 4.0, 0]"], ["glatt([5, 1])", "[5, 1]"]],
+  lange: [["tell_lange(['buss', 'sykkel', 'trikk'])", "2"], ["tell_lange(['sykkel', 'buss'])", "1"], ["tell_lange(['buss', 'bil'])", "0"]],
+  billett: [["pris(5, False)", "0"], ["pris(6, False)", "50"], ["pris(17, True)", "50"], ["pris(18, True)", "80"], ["pris(18, False)", "110"], ["pris(66, False)", "110"], ["pris(67, False)", "50"]],
+  trinn: [["g(-3)", "-1"], ["g(0)", "0"], ["g(3)", "1"]],
+  passord: [["godkjent('Kort!')", "False"], ["godkjent('langtnok!')", "False"], ["godkjent('LangtNok')", "False"], ["godkjent('LangtNok!')", "True"]],
 } as const;
 
-/** Programmer som bygges av delene over. Testen kjører også disse i ekte Python. */
-export const EKSTRA: string[] = [
-  ...([[PROGRAM.snittliste, TESTER.snittliste], [PROGRAM.topp1, TESTER.topp], [PROGRAM.topp2, TESTER.topp], [PROGRAM.topp3, TESTER.topp], [PROGRAM.topp4, TESTER.topp],
-    [PROGRAM.glatt, TESTER.glatt], [PROGRAM.glattFeil, TESTER.glatt]] as const).map(([kode, tester]) => `${kode}\n${tester.map(([kall]) => `print(${kall})`).join("\n")}`),
-  ...[...METODER.endrer, ...METODER.gir].map(([kall]) => `tall = ${METODER.start}\nsvar = ${kall}\nprint(tall, svar)`),
-];
+export const TILFELDIG = `import random
 
-export const EKSAMEN = {
-  typer: [
-    { vis: "c + [4]" },
-    { vis: "c + 4" },
-    { vis: "c[0]" },
-    { vis: "c[0:1]" },
-    { vis: "c[5]" },
-    { vis: "c[5:]" },
-    { vis: "c[0], c[1]" },
-    { vis: "c.append(4)" },
-    { vis: "c.pop()" },
-    { vis: "sorted((3, 1, 2))" },
-  ],
-  utdrag: [
-    { vis: "s[:3]" },
-    { vis: "s[3:6]" },
-    { vis: "s[-3:]" },
-    { vis: "s[::-1]" },
-    { vis: "s[::2]" },
-    { vis: "s[4:2]" },
-    { vis: "s[3:100]" },
-  ],
-};
+terning = random.randint(1, 6)
+if terning == 6:
+    print("Du fikk en sekser!")
+else:
+    print("Du fikk", terning)`;
 
-/** Generatoruttrykk i sum() vises som kode og kjøres ikke: tolken i kurset kjenner ikke denne skrivemåten ennå. */
-export const GENERATOR = `tall = [4, -2, 7, 0, 5]
-print(sum(t * 2 for t in tall if t > 0))
-print(sum(1 for t in tall if t == 0))`;
+// Oppgavene i tema 6.14, laget for Teorem, med egne verdier.

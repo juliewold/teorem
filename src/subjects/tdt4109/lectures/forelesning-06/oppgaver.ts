@@ -1,180 +1,132 @@
 import type { Kodeoppgave } from "../../../../components/code-exercise/types";
 
-/** Kodeoppgave i tema 6.4: en funksjon som går gjennom en liste, og som testes. */
-export const LANGE_ORD: Kodeoppgave = {
-  id: "f6-lange-ord",
-  tittel: "Lange ord",
-  oppgave: "Skriv funksjonen `lange_ord(ordliste, minst)`. Den skal returnere en ny liste med ordene fra `ordliste` som har minst så mange bokstaver som `minst` sier. Ordene skal være i samme rekkefølge som i `ordliste`. Listen `ordliste` skal ikke endres.",
-  startkode: `def lange_ord(ordliste, minst):
+// Kodeoppgavene i forelesning 6, i stigende vanskelighet. Hver står under temaet den øver. Løsningene er testet i ekte Python.
+// Hjelpefunksjonene som gis i startkoden, er de samme som i forelesningen.
+
+const SFF = `def sff(a, b):
+    while b != 0:
+        rest = a % b
+        a = b
+        b = rest
+    return a
+
+def forkort(teller, nevner):
+    felles = sff(teller, nevner)
+    return teller // felles, nevner // felles`;
+
+/** Tema 6.7: en løkke som returnerer to verdier samtidig. */
+export const GRENSER: Kodeoppgave = {
+  id: "f5-grenser",
+  tittel: "Laveste og høyeste",
+  oppgave: "Skriv funksjonen `grenser(tall)`. Den skal returnere både det laveste og det høyeste tallet i listen, som to verdier. Bruk én løkke, og ikke `min` og `max`.",
+  startkode: `def grenser(tall):
     # Skriv koden din her.
-    return []`,
+    return 0, 0`,
   tester: [
-    { kall: 'lange_ord(["hei", "python", "kode", "ost"], 4)', forventet: '["python", "kode"]' },
-    { kall: 'lange_ord(["a", "bb", "ccc"], 1)', forventet: '["a", "bb", "ccc"]' },
-    { kall: 'lange_ord(["sol", "is"], 3)', forventet: '["sol"]' },
-    { kall: "lange_ord([], 3)", forventet: "[]" },
-    // Sjekker at listen ikke endres: lag er den samme listen som sendes inn, og den skal være uendret etterpå.
-    {
-      kall: '[lag := ["hei", "python", "kode", "ost"], lange_ord(lag, 4), lag][2]',
-      forventet: '["hei", "python", "kode", "ost"]',
-      beskrivelse: "Opprinnelig liste er uendret",
-    },
+    { kall: "grenser([12, 4, 31, 9])", forventet: "(4, 31)" },
+    { kall: "grenser([7])", forventet: "(7, 7)" },
+    { kall: "grenser([-2, -9, -4])", forventet: "(-9, -2)" },
+    { kall: "grenser([3, 3, 3])", forventet: "(3, 3)" },
   ],
   hint: [
-    "Gå gjennom hvert ord i ordliste med en for-løkke.",
-    "Bruk len(ordet) for å sjekke lengden. Legg ordene som er lange nok i en tom liste med append, og returner listen til slutt.",
+    "Start både lavest og høyest på det første tallet, og gå gjennom resten med én løkke.",
+    "Sjekk hvert tall mot begge: er det mindre enn lavest, eller større enn høyest? Returner til slutt begge med komma mellom.",
   ],
-  losning: `def lange_ord(ordliste, minst):
-    resultat = []
+  losning: `def grenser(tall):
+    lavest = tall[0]
+    hoyest = tall[0]
+    for t in tall:
+        if t < lavest:
+            lavest = t
+        if t > hoyest:
+            hoyest = t
+    return lavest, hoyest`,
+};
+
+/** Tema 6.9: return inne i en løkke, og et svar når ingen verdi passer. */
+export const FORSTE_LANGE: Kodeoppgave = {
+  id: "f5-forste-lange",
+  tittel: "Første lange ord",
+  oppgave: "Skriv funksjonen `forste_lange(ordliste, grense)`. Den skal returnere det første ordet i listen som har flere bokstaver enn `grense`. Finnes det ikke et slikt ord, skal den returnere `None`.",
+  startkode: `def forste_lange(ordliste, grense):
+    # Skriv koden din her.
+    return None`,
+  tester: [
+    { kall: 'forste_lange(["hei", "python", "kode"], 4)', forventet: '"python"' },
+    { kall: 'forste_lange(["sol", "trikk"], 2)', forventet: '"sol"' },
+    { kall: 'forste_lange(["a", "bb"], 5)', forventet: "None" },
+    { kall: "forste_lange([], 1)", forventet: "None" },
+  ],
+  hint: [
+    "Gå gjennom ordene med en for-løkke. Når et ord er langt nok, kan du returnere det med en gang.",
+    "Hva må skje etter løkken? Den er bare ferdig når ingen ord passet, så da må du returnere None.",
+  ],
+  losning: `def forste_lange(ordliste, grense):
     for ordet in ordliste:
-        if len(ordet) >= minst:
-            resultat.append(ordet)
-    return resultat`,
+        if len(ordet) > grense:
+            return ordet
+    return None`,
 };
 
-/** Tema 6.2: bygg en liste med append i en løkke. */
-export const KVADRATER: Kodeoppgave = {
-  id: "f6-kvadrater",
-  tittel: "Kvadrater i en liste",
-  oppgave: "Skriv funksjonen `kvadrater(n)`. Den skal returnere en ny liste med kvadratene av tallene 1 til og med `n`. For `n = 0` skal den returnere en tom liste. Bruk `append` i en løkke.",
-  startkode: `def kvadrater(n):
-    # Skriv koden din her.
-    return []`,
+/** Tema 6.10: en funksjon som bruker en annen funksjon som byggekloss. */
+export const LEGG_SAMMEN: Kodeoppgave = {
+  id: "f5-legg-sammen",
+  tittel: "Legg sammen brøker",
+  oppgave: "Skriv funksjonen `legg_sammen(a, b, c, d)`, som regner ut brøken a/b + c/d i forkortet form og returnerer teller og nevner. Regelen er (a · d + c · b) / (b · d). Bruk `forkort`, som er gitt over.",
+  startkode: `${SFF}
+
+# Skriv koden din under.
+def legg_sammen(a, b, c, d):
+    return 0, 1`,
   tester: [
-    { kall: "kvadrater(3)", forventet: "[1, 4, 9]" },
-    { kall: "kvadrater(1)", forventet: "[1]" },
-    { kall: "kvadrater(0)", forventet: "[]" },
-    { kall: "kvadrater(5)", forventet: "[1, 4, 9, 16, 25]" },
+    { kall: "legg_sammen(1, 2, 1, 6)", forventet: "(2, 3)" },
+    { kall: "legg_sammen(1, 4, 1, 4)", forventet: "(1, 2)" },
+    { kall: "legg_sammen(1, 3, 1, 3)", forventet: "(2, 3)" },
+    { kall: "legg_sammen(2, 5, 1, 5)", forventet: "(3, 5)" },
   ],
   hint: [
-    "Start med en tom liste før løkken, og legg til ett element i hver runde.",
-    "Hvilke tall skal løkken gå gjennom? Hvis du vil ha 1 til og med n, må range stoppe på n + 1.",
+    "Regn ut teller og nevner først: teller = a * d + c * b, og nevner = b * d.",
+    "forkort(teller, nevner) returnerer et tuppel. Returner det direkte.",
   ],
-  losning: `def kvadrater(n):
-    ut = []
-    for i in range(1, n + 1):
-        ut.append(i * i)
-    return ut`,
+  losning: `${SFF}
+
+def legg_sammen(a, b, c, d):
+    return forkort(a * d + c * b, b * d)`,
 };
 
-/** Tema 6.3: sort endrer listen, sorted gir en ny. Oppgaven er å la originalen være urørt. */
-export const SORTER_KOPI: Kodeoppgave = {
-  id: "f6-sorter-kopi",
-  tittel: "Sortert kopi",
-  oppgave: "Skriv funksjonen `sorter_kopi(tall)`. Den skal returnere en sortert liste med tallene, men listen `tall` som ble sendt inn, skal være uendret etterpå.",
-  startkode: `def sorter_kopi(tall):
+/** Tema 6.14: to funksjoner, der den ene bruker den andre. Oppgaven er som på eksamen. */
+export const SNITT_OG_DYRE_TIMER: Kodeoppgave = {
+  id: "f5-snitt-dyre-timer",
+  tittel: "Dyre timer",
+  oppgave: "Skriv to funksjoner. `snitt(tall)` returnerer gjennomsnittet av en liste med minst ett tall. `dyre_timer(priser)` får en liste med strømpriser, én for hver time, og returnerer to verdier: gjennomsnittet, og hvor mange timer som var dyrere enn gjennomsnittet. Bruk `snitt` i `dyre_timer`, og regn ut gjennomsnittet bare én gang.",
+  startkode: `def snitt(tall):
     # Skriv koden din her.
-    return tall`,
-  tester: [
-    { kall: "sorter_kopi([3, 1, 2])", forventet: "[1, 2, 3]" },
-    { kall: "sorter_kopi([])", forventet: "[]" },
-    { kall: "[sorter_kopi(lag) and lag for lag in [[5, 2, 8]]][0]", forventet: "[5, 2, 8]", beskrivelse: "Den opprinnelige listen er uendret" },
-  ],
-  hint: [
-    "sort() endrer listen og gir None. Hvilken metode gir en ny liste i stedet?",
-    "sorted(tall) lager en ny sortert liste og lar tall være uendret.",
-  ],
-  losning: `def sorter_kopi(tall):
-    return sorted(tall)`,
-};
+    return 0
 
-/** Tema 6.5: utdrag med steg -1. Tekst og lister virker likt. */
-export const ER_PALINDROM: Kodeoppgave = {
-  id: "f6-er-palindrom",
-  tittel: "Palindrom",
-  oppgave: "Skriv funksjonen `er_palindrom(tekst)`. Den skal returnere `True` hvis teksten er lik både forlengs og baklengs, og `False` ellers. Bruk utdrag med steg −1.",
-  startkode: `def er_palindrom(tekst):
+def dyre_timer(priser):
     # Skriv koden din her.
-    return False`,
+    return 0, 0`,
   tester: [
-    { kall: 'er_palindrom("anna")', forventet: "True" },
-    { kall: 'er_palindrom("python")', forventet: "False" },
-    { kall: 'er_palindrom("ere")', forventet: "True" },
-    { kall: 'er_palindrom("a")', forventet: "True" },
-    { kall: 'er_palindrom("")', forventet: "True" },
+    { kall: "snitt([2, 4, 9])", forventet: "5.0" },
+    { kall: "snitt([1, 2])", forventet: "1.5" },
+    { kall: "dyre_timer([2, 4, 9])", forventet: "(5.0, 1)" },
+    { kall: "dyre_timer([3, 3])", forventet: "(3.0, 0)" },
   ],
   hint: [
-    "tekst[::-1] er teksten snudd. Hva vil du sammenligne den med?",
-    "Sammenlign teksten med den snudde versjonen med ==.",
+    "Regn ut for hånd først: gjennomsnittet av [2, 4, 9] er 5. Hvor mange av verdiene er større enn 5?",
+    "Kall snitt én gang før løkken, og lagre svaret i en variabel. Tell så de timene som er over den verdien.",
   ],
-  losning: `def er_palindrom(tekst):
-    return tekst == tekst[::-1]`,
-};
+  losning: `def snitt(tall):
+    total = 0
+    for t in tall:
+        total += t
+    return total / len(tall)
 
-/** Tema 6.8: fjern alle like verdier uten å hoppe over noen. Funksjonen endrer listen, og returnerer ingenting. */
-export const FJERN_ALLE: Kodeoppgave = {
-  id: "f6-fjern-alle",
-  tittel: "Fjern alle like verdier",
-  oppgave: "Skriv funksjonen `fjern_alle(tall, verdi)`. Den skal fjerne alle forekomster av `verdi` fra listen `tall`, og endre listen. Den skal ikke returnere noe. Ingen andre verdier skal fjernes.",
-  startkode: `def fjern_alle(tall, verdi):
-    # Skriv koden din her.
-    pass`,
-  tester: [
-    { kall: "[lag := [1, 1, 2, 1], fjern_alle(lag, 1), lag][2]", forventet: "[2]" },
-    { kall: "[lag := [3, 3, 3], fjern_alle(lag, 3), lag][2]", forventet: "[]" },
-    { kall: "[lag := [1, 2, 1, 4], fjern_alle(lag, 4), lag][2]", forventet: "[1, 2, 1]" },
-    { kall: "[lag := [5, 6], fjern_alle(lag, 9), lag][2]", forventet: "[5, 6]" },
-  ],
-  hint: [
-    "Når du fjerner et element, flytter resten av listen seg ett hakk. Skal plassen da telles videre?",
-    "Gå med en while-løkke, og øk i bare når elementet på plass i ikke er verdi.",
-  ],
-  losning: `def fjern_alle(tall, verdi):
-    i = 0
-    while i < len(tall):
-        if tall[i] == verdi:
-            tall.pop(i)
-        else:
-            i += 1`,
-};
-
-/** Tema 6.10: en liste der hvert element er en liste. */
-export const RAD_SUMMER: Kodeoppgave = {
-  id: "f6-rad-summer",
-  tittel: "Summen av hver rad",
-  oppgave: "Skriv funksjonen `rad_summer(tabell)`. `tabell` er en liste der hver rad er en liste med tall. Funksjonen skal returnere en liste med summen av hver rad, i samme rekkefølge. En tom rad har sum 0.",
-  startkode: `def rad_summer(tabell):
-    # Skriv koden din her.
-    return []`,
-  tester: [
-    { kall: "rad_summer([[1, 2, 3], [4, 5, 6]])", forventet: "[6, 15]" },
-    { kall: "rad_summer([])", forventet: "[]" },
-    { kall: "rad_summer([[7]])", forventet: "[7]" },
-    { kall: "rad_summer([[], [2]])", forventet: "[0, 2]" },
-  ],
-  hint: [
-    "Gå gjennom radene med en for-løkke. Hver rad er en vanlig liste, så sum(rad) virker.",
-    "Legg summen av hver rad til i en tom liste med append, og returner listen til slutt.",
-  ],
-  losning: `def rad_summer(tabell):
-    ut = []
-    for rad in tabell:
-        ut.append(sum(rad))
-    return ut`,
-};
-
-/** Tema 6.12, eksamensstil: funksjon som bruker lister av navn og tall, og returnerer tupler. */
-export const SNITTLISTE: Kodeoppgave = {
-  id: "f6-snittliste",
-  tittel: "Gjennomsnitt per person",
-  oppgave: "Hver rad i `data` er et navn fulgt av minst ett tall, for eksempel `[\"Ali\", 4, 6]`. Skriv funksjonen `snittliste(data)`, som returnerer en liste med tupler på formen `(navn, gjennomsnitt)`, i samme rekkefølge. For en tom liste skal svaret være en tom liste.",
-  startkode: `def snittliste(data):
-    # Skriv koden din her.
-    return []`,
-  tester: [
-    { kall: 'snittliste([["Ali", 4, 6]])', forventet: "[('Ali', 5.0)]" },
-    { kall: 'snittliste([["Bo", 3], ["Cem", 1, 2]])', forventet: "[('Bo', 3.0), ('Cem', 1.5)]" },
-    { kall: "snittliste([])", forventet: "[]" },
-  ],
-  hint: [
-    "Navnet er rad[0], og tallene er rad[1:]. Summen av tallene deler du på len(tallene).",
-    "Husk de doble parentesene i append: ut.append((navn, snitt)). Returner listen etter løkken.",
-  ],
-  losning: `def snittliste(data):
-    ut = []
-    for rad in data:
-        navn = rad[0]
-        tall = rad[1:]
-        ut.append((navn, sum(tall) / len(tall)))
-    return ut`,
+def dyre_timer(priser):
+    grense = snitt(priser)
+    antall = 0
+    for p in priser:
+        if p > grense:
+            antall += 1
+    return grense, antall`,
 };

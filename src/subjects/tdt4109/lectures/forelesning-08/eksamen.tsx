@@ -1,88 +1,120 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
-import { Rutenett } from "../shared/arrays";
-import { Husk, ProvSelv } from "../shared/innhold";
+import { Husk, ProvSelv, Tabell } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
+import { Kodesporing, SporingSvar } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
-import { EKSAMEN, FILER, PROGRAM, TESTER } from "./eksempler";
-import { BESTE_DAG } from "./oppgaver";
+import { EKSAMEN, PROGRAM, TESTER, TILFELDIG } from "./eksempler";
+import { SNITTLISTE } from "./oppgaver";
 
-// Tema 8.14: oppgaver med NumPy.
+// Tema 8.10: oppgaver med lister.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Skriv ned om hvert navn er en liste eller en array før du begynner. Tegn rutenettet med numre når det er to dimensjoner.</p>
+      <p>Oppgavene bruker lister på de måtene du har lært i denne forelesningen.</p>
 
-      <h3>Oppgave 1: Liste eller array?</h3>
-      <Kode kode={"a = [1, 2, 3]\nb = np.array([1, 2, 3])"} />
-      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.operatorer} med="a = [1, 2, 3]; b = np.array([1, 2, 3])" valg={["[1, 2, 3, 1, 2, 3]", "array([2, 4, 6])", "array([0, 1, 2])", "Error"]} />
+      <h3>Oppgave 1: Hvilken type?</h3>
+      <p>Hvilken type har hvert uttrykk? Velg Error hvis det gir feil. Hvert uttrykk starter med den samme listen:</p>
+      <Kode kode="c = [1, 2]" />
+      <Kryssoppgave svar="type" uttrykk={EKSAMEN.typer} med="c = [1, 2]" valg={["int", "list", "tuple", "NoneType", "Error"]} />
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 2: Rader og kolonner</h3>
-      <Kode kode={"m = np.array([[4, 7, 2],\n              [5, 1, 8]])"} />
-      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.indekser} med="m = np.array([[4, 7, 2], [5, 1, 8]])" valg={["array([5, 1, 8])", "array([7, 1])", "array([7, 2])", "5", "7", "Error"]} />
+      <h3>Oppgave 2: Slicing</h3>
+      <Kode kode={'s = "python"'} />
+      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.utdrag} med="s = 'python'" valg={["'pyt'", "'hon'", "'pto'", "'nohtyp'", "''"]} />
+      <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 3: Form</h3>
-      <Kode kode={PROGRAM.former} />
+      <h3>Oppgave 3: Hva er igjen i listene?</h3>
+      <Kode kode={PROGRAM.metoder} />
       <ProvSelv svar={<>
-        <KodeMedUtskrift kode={PROGRAM.former} />
-        <p><code>c</code> er en liste, så <code>append</code> virker. Den får fire rader. <code>b</code> er uendret. Til slutt er <code>c[2][0]</code> lik 5 og <code>c[3][1]</code> lik 8.</p>
+        <Kodesporing kode={PROGRAM.metoder} />
+        <p><code>z</code> er en egen liste fra <code>sorted</code>. <code>z[0]</code> er 1 og <code>z[-1]</code> er 3, og de legges bakerst i <code>x</code>.</p>
       </>}>
-        <p>Hva skrives ut? Ville <code>b.append([7, 8])</code> ha virket?</p>
+        <p>Hvilke tre linjer skrives ut?</p>
       </ProvSelv>
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 4: Data fra fil</h3>
-      <p>Filen <code>tall.txt</code> inneholder:</p>
-      <pre className="itgk-fil">{Object.values(FILER.lesFil ?? {})[0].trimEnd()}</pre>
-      <Kode kode={PROGRAM.lesFil} />
+      <h3>Oppgave 4: Lister i funksjoner</h3>
+      <Kode kode={PROGRAM.funksjon} />
       <ProvSelv svar={<>
-        <KodeMedUtskrift kode={PROGRAM.lesFil} filer={FILER.lesFil} />
-        <p>Snittet i rad 0 er 5, og i rad 1 er det 4. Tallene under snittet blir 0. Snittet regnes ut før den indre løkken, så det endrer seg ikke underveis.</p>
+        <p><code>a.append(4)</code> endrer listen <code>x</code>. <code>b = b + [5]</code> lager en ny liste og flytter bare det lokale navnet, så <code>y</code> er urørt.</p>
+        <p>Med <code>b += [5]</code> ville også <code>y</code> blitt <code>[2, 5]</code>.</p>
+        <SporingSvar kode={PROGRAM.funksjon} />
       </>}>
-        <p>Hvordan ser <code>data</code> ut når programmet er ferdig?</p>
+        <p>Hva skrives ut? Hva ville skjedd med <code>b += [5]</code>?</p>
       </ProvSelv>
-      <p className="itgk-merk">Laget av Teorem.</p>
 
       <h3>Oppgave 5: Hvilket forslag er riktig?</h3>
-      <p><code>har_kolonne(m, verdi)</code> skal gi <code>True</code> når minst én hel <i>kolonne</i> bare inneholder <code>verdi</code>.</p>
+      <p><code>topp(tall, n)</code> skal returnere de <code>n</code> største tallene, med det største først. Listen som sendes inn, skal ikke endres.</p>
       <p>Forslag 1:</p>
-      <Kode kode={PROGRAM.kol1} />
+      <Kode kode={PROGRAM.topp1} />
       <p>Forslag 2:</p>
-      <Kode kode={PROGRAM.kol2} />
+      <Kode kode={PROGRAM.topp2} />
       <p>Forslag 3:</p>
-      <Kode kode={PROGRAM.kol3} />
+      <Kode kode={PROGRAM.topp3} />
       <p>Forslag 4:</p>
-      <Kode kode={PROGRAM.kol4} />
+      <Kode kode={PROGRAM.topp4} />
       <ProvSelv svar={<>
-        <p><b>Forslag 1</b> krever at <i>hele rutenettet</i> er lik verdien.</p>
-        <Testtabell kode={PROGRAM.kol1} tester={TESTER.kolonne} />
-        <p><b>Forslag 2</b> er riktig. Kolonnene ligger ytterst, og <code>lik</code> starter på nytt for hver kolonne.</p>
-        <Testtabell kode={PROGRAM.kol2} tester={TESTER.kolonne} />
-        <p><b>Forslag 3</b> leter etter en hel <i>rad</i>.</p>
-        <Testtabell kode={PROGRAM.kol3} tester={TESTER.kolonne} />
-        <p><b>Forslag 4</b> setter <code>lik</code> til <code>True</code> bare én gang. Er den første kolonnen feil, får ingen av de andre en sjanse.</p>
-        <Testtabell kode={PROGRAM.kol4} tester={TESTER.kolonne} />
-        <Rutenett navn="m" uttrykk="np.array([[1, 0], [0, 0]])" valg={["m[:, 1]"]} utenSvar />
+        <p><b>Forslag 1</b> returnerer riktig svar, men sorterer listen til den som kaller:</p>
+        <KodeMedUtskrift kode={PROGRAM.topp1Bruk} />
+        <p><b>Forslag 2</b> gir <code>ny</code> verdien <code>None</code>, for <code>sort</code> har ikke noe svar.</p>
+        <Testtabell kode={PROGRAM.topp2} tester={TESTER.topp} />
+        <p><b>Forslag 3</b> tar med ett tall for mye. <code>ny[:n]</code> gir allerede <code>n</code> tall.</p>
+        <Testtabell kode={PROGRAM.topp3} tester={TESTER.topp} />
+        <p><b>Forslag 4</b> er riktig.</p>
+        <Testtabell kode={PROGRAM.topp4} tester={TESTER.topp} />
       </>}>
-        <p>Se på to ting: Hvilken løkke står ytterst, og hvor settes <code>lik = True</code>?</p>
+        <p>Ett forslag gir riktig returverdi, men bryter likevel kravet. Hvilket?</p>
+      </ProvSelv>
+
+      <h3>Oppgave 6: Finn feilene</h3>
+      <p><code>trekk(n, hoyeste)</code> skal returnere <code>n</code> <i>ulike</i> tilfeldige tall fra 1 til og med <code>hoyeste</code>. Her er det tre feil:</p>
+      <Kode kode={TILFELDIG.feil} />
+      <ProvSelv svar={<>
+        <Tabell
+          kolonner={["Feil", "Hvorfor"]}
+          rader={[
+            [<code>range(n + 1)</code>, "Gir ett tall for mye"],
+            [<code>randint(0, hoyeste)</code>, "0 skal ikke være med. randint har med begge grensene"],
+            ["Ingen sjekk", "Samme tall kan bli trukket flere ganger"],
+          ]}
+        />
+        <Kode kode={TILFELDIG.riktig} />
+        <p>Vi vet ikke hvor mange trekninger som trengs, fordi noen blir forkastet. Derfor er <code>while</code> riktig. Løkken stopper aldri hvis <code>n</code> er større enn <code>hoyeste</code>.</p>
+      </>}>
+        <p>Rett koden. Må du bytte ut <code>for</code> med <code>while</code>?</p>
       </ProvSelv>
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 6: Speil et bilde</h3>
-      <p>Et bilde er en liste med rader. Skriv <code>speil(m)</code>, som gir et <i>nytt</i> rutenett der hver rad er snudd. Originalen skal ikke endres.</p>
-      <ProvSelv svar={<>
-        <Kode kode={PROGRAM.speil} />
-        <Testtabell kode={PROGRAM.speil} tester={TESTER.speil} />
-        <p><code>rad[::-1]</code> gir en ny liste. <code>rad.reverse()</code> hadde endret originalen og gitt <code>None</code>.</p>
-      </>}>
-        <p>Trenger du to løkker?</p>
-      </ProvSelv>
+      <h3>Oppgave 7: Gjennomsnitt per person</h3>
+      <p>Hver rad i <code>data</code> er et navn fulgt av minst ett tall, for eksempel <code>["Ali", 4, 6]</code>. Skriv <code>snittliste(data)</code>, som returnerer en liste med tupler på formen <code>(navn, gjennomsnitt)</code>.</p>
+      <p>Vanlige feil: å ta med navnet i summen, å glemme de doble parentesene i <code>append</code>, og å rykke <code>return</code> for langt inn.</p>
+      <h3>Skriv selv</h3>
+      <KodeOppgave oppgave={SNITTLISTE} />
+      <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 7: Den beste dagen</h3>
-      <p><code>salg</code> har én rad per butikk og én kolonne per dag. Skriv <code>beste_dag(salg)</code>, som gir nummeret på dagen med høyest samlet salg. Er to dager like, velges den første. Tallene kan være negative.</p>
-      <KodeOppgave oppgave={BESTE_DAG} />
-      <Husk>Tre spørsmål til hver oppgave: Liste eller array? Rad eller kolonne? Gir metoden et svar, eller endrer den dataene?</Husk>
+      <h3>Oppgave 8: Jevn ut en måling</h3>
+      <p><code>glatt(tall)</code> skal returnere en ny liste der hvert tall er byttet ut med gjennomsnittet av seg selv og de to naboene. Det første og det siste tallet skal stå uendret.</p>
+      <ProvSelv svar={<>
+        <Kode kode={PROGRAM.glatt} />
+        <Testtabell kode={PROGRAM.glatt} tester={TESTER.glatt} />
+        <p>Løkken går fra 1 til <code>len(tall) - 1</code>, så begge naboene finnes alltid. Verdiene leses fra <code>tall</code> og skrives til <code>ny</code>. Skriver du rett i <code>tall</code>, bruker neste runde en nabo som allerede er endret:</p>
+        <Kode kode={PROGRAM.glattFeil} />
+        <Testtabell kode={PROGRAM.glattFeil} tester={TESTER.glatt} />
+      </>}>
+        <p>Regn ut <code>glatt([0, 3, 9, 0])</code> for hånd først. Hvorfor trenger du en kopi?</p>
+      </ProvSelv>
+      <p className="itgk-merk">Laget av Teorem.</p>
+      <h3>Oppgave 9: Hvor er de høye?</h3>
+      <p><code>hoye_plasser(tall, grense)</code> skal returnere plassene der tallet er større enn <code>grense</code>, i stigende rekkefølge. Verdiene skal ikke endres. Skriv funksjonen uten å kjøre den først.</p>
+      <ProvSelv svar={<>
+        <KodeMedUtskrift kode={PROGRAM.hoyePlasser} />
+        <p>Løkken går over både plassen og verdien med <code>enumerate</code>. Plassen legges i <code>ut</code>, ikke verdien. Testen er <code>&gt;</code>, ikke <code>&gt;=</code>, fordi grensen ikke skal være med.</p>
+      </>}>
+        <p>Hva er forskjellen mellom å legge til <code>i</code> og å legge til <code>t</code>? Hva blir svaret for <code>[4, 9, 2, 7]</code> med grense 5?</p>
+      </ProvSelv>
+      <p className="itgk-merk">Laget av Teorem.</p>
+      <Husk>Still tre spørsmål til hver listeoppgave: Trenger jeg verdien eller plassen? Skal listen endres, eller skal jeg lage en ny? Hva skjer med en tom liste?</Husk>
     </div>
   );
 }

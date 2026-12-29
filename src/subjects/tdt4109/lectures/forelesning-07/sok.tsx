@@ -6,7 +6,7 @@ import { Plasser, Utdrag } from "../shared/samlinger";
 import { PROGRAM } from "./eksempler";
 import { ANTALL_TREFF } from "./oppgaver";
 
-// Tema 7.7: søk og sammenligning med egne løkker.
+// Tema 7.9: søk og sammenligning med egne løkker.
 export function TemaSok() {
   return (
     <div className="itgk-tema">

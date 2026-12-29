@@ -1,112 +1,155 @@
 import type { Kodeoppgave } from "../../../../components/code-exercise/types";
 
-/** Tema 8.3: sammenligne en array med et tall, og telle. Ingen løkke. */
-export const ANTALL_OVER: Kodeoppgave = {
-  id: "f8-antall-over",
-  tittel: "Tell tall over en grense",
-  oppgave: "Skriv funksjonen `antall_over(tall, grense)`. `tall` er en NumPy-array. Funksjonen skal returnere hvor mange elementer som er større enn `grense`. Bruk en sammenligning på hele arrayen, ikke en løkke.",
-  startkode: `import numpy as np
-
-def antall_over(tall, grense):
-    # Skriv koden din her.
-    return 0`,
-  tester: [
-    { kall: "antall_over(np.array([4, 9, 1, 6]), 5)", forventet: "2" },
-    { kall: "antall_over(np.array([1, 2]), 5)", forventet: "0" },
-    { kall: "antall_over(np.array([6, 6, 6]), 5)", forventet: "3" },
-  ],
-  hint: [
-    "tall > grense gir en array med True og False, én per element.",
-    "True teller som 1 i np.sum. Pakk svaret inn i int(...), så får du et vanlig heltall.",
-  ],
-  losning: `import numpy as np
-
-def antall_over(tall, grense):
-    return int(np.sum(tall > grense))`,
-};
-
-/** Tema 8.7: to løkker der kolonnene er ytterst. */
-export const KOLONNESUMMER: Kodeoppgave = {
-  id: "f8-kolonnesummer",
-  tittel: "Summen av hver kolonne",
-  oppgave: "Skriv funksjonen `kolonnesummer(m)`. `m` er en liste med rader, der hver rad er en liste med tall. Funksjonen skal returnere en liste med summen av hver kolonne, fra venstre mot høyre. Kolonnene skal være i den ytre løkken.",
-  startkode: `def kolonnesummer(m):
+/** Kodeoppgave i Tema 8.4: en funksjon som går gjennom en liste, og som testes. */
+export const LANGE_ORD: Kodeoppgave = {
+  id: "f6-lange-ord",
+  tittel: "Lange ord",
+  oppgave: "Skriv funksjonen `lange_ord(ordliste, minst)`. Den skal returnere en ny liste med ordene fra `ordliste` som har minst så mange bokstaver som `minst` sier. Ordene skal være i samme rekkefølge som i `ordliste`. Listen `ordliste` skal ikke endres.",
+  startkode: `def lange_ord(ordliste, minst):
     # Skriv koden din her.
     return []`,
   tester: [
-    { kall: "kolonnesummer([[3, 8, 1], [7, 2, 9]])", forventet: "[10, 10, 10]" },
-    { kall: "kolonnesummer([[1, 2], [3, 4]])", forventet: "[4, 6]" },
-    { kall: "kolonnesummer([[5]])", forventet: "[5]" },
+    { kall: 'lange_ord(["hei", "python", "kode", "ost"], 4)', forventet: '["python", "kode"]' },
+    { kall: 'lange_ord(["a", "bb", "ccc"], 1)', forventet: '["a", "bb", "ccc"]' },
+    { kall: 'lange_ord(["sol", "is"], 3)', forventet: '["sol"]' },
+    { kall: "lange_ord([], 3)", forventet: "[]" },
+    // Sjekker at listen ikke endres: lag er den samme listen som sendes inn, og den skal være uendret etterpå.
+    {
+      kall: '[lag := ["hei", "python", "kode", "ost"], lange_ord(lag, 4), lag][2]',
+      forventet: '["hei", "python", "kode", "ost"]',
+      beskrivelse: "Opprinnelig liste er uendret",
+    },
   ],
   hint: [
-    "Den ytre løkken går over kolonnene: for k in range(len(m[0])). Den indre går over radene.",
-    "Nullstill summen med s = 0 inne i den ytre løkken, men utenfor den indre. Legg den til i en liste med append etter den indre løkken.",
+    "Gå gjennom hvert ord i ordliste med en for-løkke.",
+    "Bruk len(ordet) for å sjekke lengden. Legg ordene som er lange nok i en tom liste med append, og returner listen til slutt.",
   ],
-  losning: `def kolonnesummer(m):
-    summer = []
-    for k in range(len(m[0])):
-        s = 0
-        for r in range(len(m)):
-            s += m[r][k]
-        summer.append(s)
-    return summer`,
+  losning: `def lange_ord(ordliste, minst):
+    resultat = []
+    for ordet in ordliste:
+        if len(ordet) >= minst:
+            resultat.append(ordet)
+    return resultat`,
 };
 
-/** Tema 8.8: søk i et rutenett, der den første av like verdier vinner. */
-export const POS_MAKS: Kodeoppgave = {
-  id: "f8-pos-maks",
-  tittel: "Plassen til den største verdien",
-  oppgave: "Skriv funksjonen `pos_maks(m)`. Den skal returnere et par `(rad, kolonne)` der det største tallet i rutenettet står. Er det flere like store, skal den første velges, altså den som kommer først når du leser rad for rad. Bruk løkker, ikke `max`.",
-  startkode: `def pos_maks(m):
+/** Tema 8.2: bygg en liste med append i en løkke. */
+export const KVADRATER: Kodeoppgave = {
+  id: "f6-kvadrater",
+  tittel: "Kvadrater i en liste",
+  oppgave: "Skriv funksjonen `kvadrater(n)`. Den skal returnere en ny liste med kvadratene av tallene 1 til og med `n`. For `n = 0` skal den returnere en tom liste. Bruk `append` i en løkke.",
+  startkode: `def kvadrater(n):
     # Skriv koden din her.
-    return (0, 0)`,
+    return []`,
   tester: [
-    { kall: "pos_maks([[3, 8, 1], [7, 2, 9]])", forventet: "(1, 2)" },
-    { kall: "pos_maks([[5, 5], [5, 4]])", forventet: "(0, 0)", beskrivelse: "Like verdier: den første vinner" },
-    { kall: "pos_maks([[-3]])", forventet: "(0, 0)" },
-    { kall: "pos_maks([[1, 2, 3], [4, 9, 6], [7, 8, 0]])", forventet: "(1, 1)" },
+    { kall: "kvadrater(3)", forventet: "[1, 4, 9]" },
+    { kall: "kvadrater(1)", forventet: "[1]" },
+    { kall: "kvadrater(0)", forventet: "[]" },
+    { kall: "kvadrater(5)", forventet: "[1, 4, 9, 16, 25]" },
   ],
   hint: [
-    "Hold styr på den største verdien du har sett så langt, og plassen der den sto.",
-    "Start med m[0][0] og plass (0, 0). Bytt bare når verdien er større enn den største, med > og ikke >=.",
+    "Start med en tom liste før løkken, og legg til ett element i hver runde.",
+    "Hvilke tall skal løkken gå gjennom? Hvis du vil ha 1 til og med n, må range stoppe på n + 1.",
   ],
-  losning: `def pos_maks(m):
-    best = m[0][0]
-    plass = (0, 0)
-    for r in range(len(m)):
-        for k in range(len(m[0])):
-            if m[r][k] > best:
-                best = m[r][k]
-                plass = (r, k)
-    return plass`,
+  losning: `def kvadrater(n):
+    ut = []
+    for i in range(1, n + 1):
+        ut.append(i * i)
+    return ut`,
 };
 
-/** Eksamensstil, tema 8.14: én sum per dag, velg den beste. */
-export const BESTE_DAG: Kodeoppgave = {
-  id: "f8-beste-dag",
-  tittel: "Den beste dagen",
-  oppgave: "`salg` har én rad per butikk og én kolonne per dag. Skriv `beste_dag(salg)`, som gir nummeret på dagen med høyest samlet salg. Er to dager like, velges den første. Tallene kan være negative.",
-  startkode: `def beste_dag(salg):
+/** Tema 8.3: sort endrer listen, sorted gir en ny. Oppgaven er å la originalen være urørt. */
+export const SORTER_KOPI: Kodeoppgave = {
+  id: "f6-sorter-kopi",
+  tittel: "Sortert kopi",
+  oppgave: "Skriv funksjonen `sorter_kopi(tall)`. Den skal returnere en sortert liste med tallene, men listen `tall` som ble sendt inn, skal være uendret etterpå.",
+  startkode: `def sorter_kopi(tall):
     # Skriv koden din her.
-    return 0`,
+    return tall`,
   tester: [
-    { kall: "beste_dag([[3, 9, 1], [4, 2, 5]])", forventet: "1" },
-    { kall: "beste_dag([[-3, -1], [-2, -1]])", forventet: "1", beskrivelse: "Negative tall" },
-    { kall: "beste_dag([[2, 2], [2, 2]])", forventet: "0", beskrivelse: "Like dager: den første vinner" },
+    { kall: "sorter_kopi([3, 1, 2])", forventet: "[1, 2, 3]" },
+    { kall: "sorter_kopi([])", forventet: "[]" },
+    { kall: "[sorter_kopi(lag) and lag for lag in [[5, 2, 8]]][0]", forventet: "[5, 2, 8]", beskrivelse: "Den opprinnelige listen er uendret" },
   ],
   hint: [
-    "Hvilken løkke skal stå ytterst? Du trenger én sum per dag, og dagene er kolonnene.",
-    "Hold styr på den beste summen og dagen der den står. Start med dag 0, og bytt bare når en sum er større, med > og ikke >=.",
+    "sort() endrer listen og gir None. Hvilken metode gir en ny liste i stedet?",
+    "sorted(tall) lager en ny sortert liste og lar tall være uendret.",
   ],
-  losning: `def beste_dag(salg):
-    beste = 0
-    hoyest = 0
-    for k in range(len(salg[0])):
-        s = 0
-        for r in range(len(salg)):
-            s += salg[r][k]
-        if k == 0 or s > hoyest:
-            hoyest = s
-            beste = k
-    return beste`,
+  losning: `def sorter_kopi(tall):
+    return sorted(tall)`,
+};
+
+/** Tema 8.5: utdrag med steg -1. Tekst og lister virker likt. */
+export const ER_PALINDROM: Kodeoppgave = {
+  id: "f6-er-palindrom",
+  tittel: "Palindrom",
+  oppgave: "Skriv funksjonen `er_palindrom(tekst)`. Den skal returnere `True` hvis teksten er lik både forlengs og baklengs, og `False` ellers. Bruk utdrag med steg −1.",
+  startkode: `def er_palindrom(tekst):
+    # Skriv koden din her.
+    return False`,
+  tester: [
+    { kall: 'er_palindrom("anna")', forventet: "True" },
+    { kall: 'er_palindrom("python")', forventet: "False" },
+    { kall: 'er_palindrom("ere")', forventet: "True" },
+    { kall: 'er_palindrom("a")', forventet: "True" },
+    { kall: 'er_palindrom("")', forventet: "True" },
+  ],
+  hint: [
+    "tekst[::-1] er teksten snudd. Hva vil du sammenligne den med?",
+    "Sammenlign teksten med den snudde versjonen med ==.",
+  ],
+  losning: `def er_palindrom(tekst):
+    return tekst == tekst[::-1]`,
+};
+
+/** Tema 8.8: fjern alle like verdier uten å hoppe over noen. Funksjonen endrer listen, og returnerer ingenting. */
+export const FJERN_ALLE: Kodeoppgave = {
+  id: "f6-fjern-alle",
+  tittel: "Fjern alle like verdier",
+  oppgave: "Skriv funksjonen `fjern_alle(tall, verdi)`. Den skal fjerne alle forekomster av `verdi` fra listen `tall`, og endre listen. Den skal ikke returnere noe. Ingen andre verdier skal fjernes.",
+  startkode: `def fjern_alle(tall, verdi):
+    # Skriv koden din her.
+    pass`,
+  tester: [
+    { kall: "[lag := [1, 1, 2, 1], fjern_alle(lag, 1), lag][2]", forventet: "[2]" },
+    { kall: "[lag := [3, 3, 3], fjern_alle(lag, 3), lag][2]", forventet: "[]" },
+    { kall: "[lag := [1, 2, 1, 4], fjern_alle(lag, 4), lag][2]", forventet: "[1, 2, 1]" },
+    { kall: "[lag := [5, 6], fjern_alle(lag, 9), lag][2]", forventet: "[5, 6]" },
+  ],
+  hint: [
+    "Når du fjerner et element, flytter resten av listen seg ett hakk. Skal plassen da telles videre?",
+    "Gå med en while-løkke, og øk i bare når elementet på plass i ikke er verdi.",
+  ],
+  losning: `def fjern_alle(tall, verdi):
+    i = 0
+    while i < len(tall):
+        if tall[i] == verdi:
+            tall.pop(i)
+        else:
+            i += 1`,
+};
+
+/** Tema 8.10, eksamensstil: funksjon som bruker lister av navn og tall, og returnerer tupler. */
+export const SNITTLISTE: Kodeoppgave = {
+  id: "f6-snittliste",
+  tittel: "Gjennomsnitt per person",
+  oppgave: "Hver rad i `data` er et navn fulgt av minst ett tall, for eksempel `[\"Ali\", 4, 6]`. Skriv funksjonen `snittliste(data)`, som returnerer en liste med tupler på formen `(navn, gjennomsnitt)`, i samme rekkefølge. For en tom liste skal svaret være en tom liste.",
+  startkode: `def snittliste(data):
+    # Skriv koden din her.
+    return []`,
+  tester: [
+    { kall: 'snittliste([["Ali", 4, 6]])', forventet: "[('Ali', 5.0)]" },
+    { kall: 'snittliste([["Bo", 3], ["Cem", 1, 2]])', forventet: "[('Bo', 3.0), ('Cem', 1.5)]" },
+    { kall: "snittliste([])", forventet: "[]" },
+  ],
+  hint: [
+    "Navnet er rad[0], og tallene er rad[1:]. Summen av tallene deler du på len(tallene).",
+    "Husk de doble parentesene i append: ut.append((navn, snitt)). Returner listen etter løkken.",
+  ],
+  losning: `def snittliste(data):
+    ut = []
+    for rad in data:
+        navn = rad[0]
+        tall = rad[1:]
+        ut.append((navn, sum(tall) / len(tall)))
+    return ut`,
 };
