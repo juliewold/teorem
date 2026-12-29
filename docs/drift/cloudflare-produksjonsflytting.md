@@ -1,6 +1,6 @@
 # Flytte teorem.no til Cloudflare Workers
 
-Status: forberedt, ikke gjennomført. Produksjon ligger fortsatt på GitHub Pages, og DNS ligger hos infohost.
+Status: gjennomført 2026-12-29. `teorem.no` og `www.teorem.no` svarer fra Cloudflare Worker `teorem`. GitHub Pages er reserve i minst én uke, til 2027-01-05. Endelig status og sikkerhetsgjennomgang står i seksjon 10.
 Ingen DNS-endring, produksjonsdeploy eller endring av repositoryets synlighet skal skje før godkjenning.
 Staging er beskyttet av Cloudflare Access, se [cloudflare-hosting.md](cloudflare-hosting.md).
 
@@ -159,20 +159,18 @@ poster som dagens navneservere.
 
    Sjekk også de andre postene i seksjon 1 og Resend-status.
 5. Deploy produksjon først når steg 1–4 er godkjent. Worker-domenet kan ikke legges på et hostname som har eksterne
-   DNS-poster. Cloudflare avviser da deploy med feilkode 100117. Wrangler 4.177.0 kan erstatte de eksisterende postene i
-   samme steg som domenet kobles til, slik at nedetiden blir sekunder:
-   - I en terminal (TTY) spør Wrangler før den erstatter postene for `teorem.no` og `www.teorem.no`. Svar ja bare når
-     steg 1–4 er godkjent.
-   - I GitHub Actions finnes ingen TTY. Da setter Wrangler `override_existing_dns_record` automatisk, uten bekreftelse.
-     Produksjonsflagget skal derfor ikke settes før dette er akseptert.
-   - Fallback hvis du vil ha full kontroll: slett først A-postene `185.199.108.153`, `185.199.109.153`,
-     `185.199.110.153`, `185.199.111.153` og CNAME `www` → `juliewold.github.io` i Cloudflare-sonen, og deploy rett etterpå.
-     Nedetiden blir da litt lengre.
+   DNS-poster. Cloudflare avviser det med feilkode 100117.
 
-   Kilde for oppførselen: `publishCustomDomains` i Wrangler 4.177.0 (`wrangler-dist/cli.js`). Den er lest i koden, men
-   ikke testet ende-til-ende mot sonen. Første gangen skjer i produksjonsdeployen.
+   **Målt 2026-12-29:** Wrangler i GitHub Actions overstyrte ikke de eksisterende postene, selv om kildekoden tilsa det.
+   Deployen lastet opp Workeren, men fikk ikke koblet domenene. Dashbordet avviste det samme. Det som fungerte, var:
 
-   Deploy:
+   - slett A-postene `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` og CNAME `www` → `juliewold.github.io`,
+   - legg til `teorem.no` og deretter `www.teorem.no` under Workers → teorem → Domains,
+   - nedetiden var noen minutter.
+
+   Alle andre poster ble ikke rørt. DNS-snapshotet ble tatt før endringen.
+
+   Deploy-kommandoen som brukes i workflowen:
 
    ```bash
    npx --yes wrangler@4.177.0 deploy --config wrangler.jsonc --env production
@@ -186,7 +184,8 @@ poster som dagens navneservere.
    Det er et krav. Pages er rollback-banen.
 2. Deaktiver GitHub Pages og fjern `.github/workflows/deploy.yml` først når privatiseringen er godkjent, fordi
    GitHub Pages ikke er tilgjengelig for private repoer på GitHub Free.
-3. Slett GitHub-A-postene i Cloudflare-sonen først når alt er stabilt i minst 7 dager.
+3. GitHub-A-postene og www-CNAME-en er slettet i fase 4. Pages er fortsatt aktivt som reserve, men er ikke lenger koblet til
+   DNS. Reserven avvikles tidligst 2027-01-05, og bare etter godkjenning.
 
 ## 5. Testplan
 
@@ -224,7 +223,7 @@ Utløsende forhold: e-post virker ikke, innlogging feiler, eller siden gir feil 
 Rollback skjer i Cloudflare, mens navneserverne fortsatt peker dit:
 
 1. Fjern Worker-domenet `teorem.no` og `www.teorem.no` fra produksjons-Workeren i Cloudflare. Dette gjøres i
-   dashbordet under Workers → teorem → Settings → Domains & Routes.
+   dashbordet under Workers → teorem → Domains (kolonnen med `...`-meny → Remove).
 2. Legg inn apex-A-postene `185.199.108.153`, `185.199.109.153`, `185.199.110.153` og `185.199.111.153` for `teorem.no`,
    og `www` som CNAME til `juliewold.github.io`. Sett dem til **DNS only**, ikke proxied.
 3. Kontroller med `curl -sI https://teorem.no/` at GitHub Pages svarer, og med `check-dns.sh` at e-postsettene er `OK`.
@@ -261,3 +260,66 @@ Gjøres rett etter verifisert produksjonsflytting, og bare etter godkjenning:
 2. Skal infohost fortsatt være registrar?
 3. Hvilket tidspunkt for fase 4 har lav trafikk?
 4. Skal GitHub Pages-workflowen avvikles etter 7 dager, eller beholdes som fallback?
+
+## 10. Endelig status og sikkerhetsgjennomgang (2026-12-29)
+
+### Gjennomført
+
+- Cloudflare-sonen `teorem.no` er aktiv. Navneserverne hos infohost er byttet til Cloudflare.
+- Produksjons-Workeren `teorem` serverer `teorem.no` og `www.teorem.no`. Den deployes automatisk fra `main` når
+  `PRODUCTION_CLOUDFLARE_ENABLED` er `true`.
+- `www.teorem.no` videresendes til `teorem.no` med 301. Sti og spørring beholdes (PR #473).
+- Always Use HTTPS er på for sonen. Vanlig HTTP gir 301 til HTTPS.
+- Mail-, DKIM-, Resend- og GitHub-verifikasjonspostene er uendret. `check-dns.sh` mot DNS-snapshotet gir `OK` for alle.
+- Google-innlogging og PWA er verifisert av eier på Mac og iPhone.
+
+### Verifisert
+
+- HTTPS: TLS 1.2 og 1.3 er aktivert, TLS 1.1 avvises. Sertifikatet er fra Google Trust Services og utløper 2027-02-27.
+  Det fornyes automatisk.
+- Headere: `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`
+  og `Permissions-Policy` er satt på alle svar.
+- Cache: `/sw.js` har `no-cache`, og `/version.json` har `no-store`, slik PWA-en krever.
+- Innhold: forside, fagsider, leksjon, `robots.txt` og `sitemap.xml` svarer. Ukjente adresser gir 404.
+- Tilgang: ingen Access-utfordring på produksjon. `teorem-staging` er den eneste Access-applikasjonen.
+- `teorem`-Workeren har `workers.dev` avslått. Adressen gir Cloudflare-feil 1042.
+
+### Sikkerhetsgjennomgang
+
+Funn i den statiske gjennomgangen av produksjonsbygget og live-oppsettet:
+
+- Ingen source maps i bygget.
+- Ingen service-role-nøkler, private nøkler eller andre hemmeligheter i bygget. Bygget inneholder Supabase-verten for
+  produksjon og anon-nøkkelen. Begge er offentlige av design, og tilgangen styres av Supabase RLS.
+- Ingen dotfiles eller `.env`-filer i `dist`.
+- Staging-prosjektet er bare i stagingbygget, ikke i produksjon.
+
+Ingen kritiske funn. Disse forholdene bør håndteres, i denne rekkefølgen:
+
+1. **HSTS (anbefalt nå, krever godkjenning).** GitHub Pages sendte `Strict-Transport-Security` med `max-age=31556952`.
+   Cloudflare-oppsettet sender ingen HSTS i dag. Anbefalt rekkefølge:
+   - `max-age=86400` (én dag) i en uke, for å se at ingenting går galt,
+   - deretter `max-age=15552000` (seks måneder).
+   - Ikke sett `includeSubDomains` nå. Det gjelder alle underdomener, og de er ikke kartlagt.
+   - Ikke sett `preload` nå. Det er vanskelig å reversere.
+   Aktiveres i Cloudflare under SSL/TLS → Edge Certificates → HSTS. Dette er ikke gjort.
+2. **Minimum TLS 1.2.** Innstillingen står på standardverdien «TLS 1.0 (default)». Live-testen avviser TLS 1.1, men
+   innstillingen bør settes eksplisitt til TLS 1.2 under SSL/TLS → Edge Certificates → Minimum TLS Version. Dette er ikke gjort.
+3. **Content-Security-Policy.** Ingen CSP er satt. Appen bruker Supabase, Google-innlogging og Pyodide-kodeoppgaver.
+   Fontene er selvhostet under `/fonts/`. Start med `Content-Security-Policy-Report-Only`, samle brudd i en uke, og stram inn deretter. Krever
+   kartlegging av kilder. Ikke gjort.
+4. **API-token.** `CLOUDFLARE_API_TOKEN` er et brukertoken, og det ligger under My Profile → API Tokens. Kontroller at det bare
+   har de nødvendige rettighetene, og vurder å rotere det når flyttingen er stabil.
+5. **Redirect over HTTP.** `http://www.teorem.no` gir to hopp: først til `https://www`, så til `https://teorem.no`. Det kan
+   reduseres til ett hopp ved at Workeren setter `https:` direkte. Lav prioritet.
+
+### Reserve og avvikling
+
+- GitHub Pages holdes aktivt som reserve i minst én uke, til 2027-01-05.
+- Ingen avvikling av Pages før godkjenning. Deaktivering av Pages og fjerning av `deploy.yml` skjer i egen PR (seksjon 7).
+- Repositoriet er fortsatt offentlig. Privatisering gjøres bare etter godkjenning.
+
+### Rollback
+
+Rollback-planen i seksjon 6 er den som er brukt til å forberede flyttingen. Den er også testet i praksis: DNS-postene
+er sikret i snapshot, og Pages har vært aktivt gjennom hele flyttingen.
