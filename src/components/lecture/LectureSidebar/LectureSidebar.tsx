@@ -1,6 +1,7 @@
-import { BookOpen, Check, ChevronDown } from "lucide-react";
+import { BookOpen, Check, ChevronDown, SquareTerminal } from "lucide-react";
 import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 import type { Progress } from "../../../services/progress/progressService";
+import { Button } from "../../ui/Button/Button";
 import "./LectureSidebar.css";
 
 export type SidebarLecture = { key: string; heading: string; title: string; href: string };
@@ -14,10 +15,12 @@ type Props = {
   themes: SidebarTheme[];
   // null when the overview page is shown.
   activeThemeId: number | null;
+  // Given for courses with a code editor.
+  onOpenEditor?: () => void;
 };
 
 // Body of the lecture sidebar: lecture switcher, overview, progress and theme list. The back link and hide button are in LectureLayout.
-export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overviewHref, themes, activeThemeId }: Props) {
+export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overviewHref, themes, activeThemeId, onOpenEditor }: Props) {
   const current = lectures.find(lecture => lecture.key === currentLectureKey);
   const done = themes.filter(theme => theme.progress?.completed).length;
   const total = themes.length;
@@ -33,6 +36,11 @@ export function LectureSidebar({ subjectCode, lectures, currentLectureKey, overv
         <BookOpen size={16} aria-hidden="true" />
         <span>Oversikt og læringsmål</span>
       </a>
+      {onOpenEditor && (
+        <Button variant="quiet" size="small" className="lec-editor-btn" onClick={onOpenEditor}>
+          <SquareTerminal aria-hidden="true" />Åpne kodeeditor
+        </Button>
+      )}
       <div className="lec-progress">
         <p className="lec-progress-row"><span aria-hidden="true">Temaer</span> <span>{done} av {total} lest</span></p>
         <div className="lec-progress-bar" role="progressbar" aria-label="Lest i forelesningen"

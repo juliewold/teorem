@@ -7,6 +7,9 @@ import type { CurriculumConfig } from "../services/curriculum/types";
 import type { PensumGroup } from "../services/subjects/pensum";
 import type { FlashcardStudyInfo } from "../services/study/flashcardTopics";
 
+/** A language the code editor can run. Each one is defined in src/components/code-editor/languages.ts. */
+export type CodeEditorLanguage = "python";
+
 /**
  * The settings that differ between courses. A new course is added in its subject module (src/subjects/<id>/subject.ts)
  * and registered in src/subjects/registry.ts, not by adding its id to components or services. Each key is optional,
@@ -24,6 +27,8 @@ export type SubjectSettings = {
    * of the subject module. A test keeps this flag and the module in step.
    */
   lectureModule?: boolean;
+  /** The lecture pages offer a floating code editor that runs this language. */
+  codeEditor?: { language: CodeEditorLanguage };
   /** Flashcards are practised in drill mode. */
   drillFlashcards?: boolean;
   /** Temaer without flashcards are hidden, and cards without a tema get their own row. */

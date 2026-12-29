@@ -89,6 +89,8 @@
 }
 .fl-root .lec-overview { margin: 0 calc(-1 * var(--lec-row-x)); }
 .fl-root .lec-overview svg { flex: 0 0 16px; margin-top: 2.5px; }
+/* The button keeps its height when the theme list gives up space. */
+.fl-root .lec-editor-btn { flex: none; font-weight: var(--weight-medium); }
 .fl-root .lec-item:hover { background: var(--app-soft); color: var(--fg); }
 .fl-root .lec-item:focus-visible { outline: 2px solid var(--app-accent); outline-offset: -2px; }
 .fl-root .lec-item.is-current { background: var(--app-soft); color: var(--app-accent); font-weight: var(--weight-medium); }

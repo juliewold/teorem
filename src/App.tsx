@@ -23,6 +23,7 @@ import { ThemeProvider } from "./context/ThemeProvider";
 import { SemesterSubjectsProvider } from "./context/SemesterSubjectsProvider";
 import { Navbar } from "./components/layout/Navbar/Navbar";
 import { InstalledApp } from "./components/pwa/InstalledApp";
+import { CodeEditorHost } from "./components/code-editor/CodeEditorHost";
 import { KeepScrollPosition } from "./components/layout/KeepScrollPosition/KeepScrollPosition";
 import { HomePage } from "./pages/home/HomePage/HomePage";
 import { SubjectNavigation } from "./components/subjects/SubjectNavigation/SubjectNavigation";
@@ -585,6 +586,7 @@ function App() {
       </SubjectPublicationGate>
       <Footer />
       </div>
+      <CodeEditorHost />
     </ContentAccess>
     </AppRouter>
     </SemesterSubjectsProvider>
