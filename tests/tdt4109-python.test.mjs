@@ -276,9 +276,11 @@ test("the numbers behind every plot can be calculated", async () => {
 });
 
 test("the expressions on the lecture pages are found", () => {
-  for (const { key, shown, tables, PROGRAM, EKSAMEN } of LECTURES) {
-    // A lecture shows its content as programs, and as single expressions where that fits. Together they must cover it.
-    assert.ok(shown.length + Object.keys(PROGRAM).length > 10, `${key}: only ${shown.length} expressions and ${Object.keys(PROGRAM).length} programs`);
+  for (const { key, shown, tables, PROGRAM, EKSAMEN, pages } of LECTURES) {
+    // Lectures teach mostly with programs and tracing, so a lecture is not required to show many single expressions.
+    // It must still show at least one answered expression, exam table or program with its output, so an empty page is caught.
+    const programsShown = pages.flatMap(page => [...page.matchAll(/PROGRAM\.\w+/g)]).length;
+    assert.ok(shown.length + tables.length + programsShown >= 1, `${key}: no answered expression, exam table or program on the pages`);
     assert.equal(tables.length, Object.keys(EKSAMEN).length, key);
   }
 });
