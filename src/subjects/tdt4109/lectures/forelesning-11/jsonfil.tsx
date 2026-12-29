@@ -49,13 +49,13 @@ export function TemaJsonfil() {
       <KodeOppgave oppgave={POENG_PER_NAVN} />
 
       <ProvSelv svar={<>
-        <KodeMedUtskrift kode={PROGRAM.prov10} filer={FILER_JSON.prov10} />
+        <KodeMedUtskrift kode={PROGRAM.prov10Fil} filer={FILER_JSON.prov10Fil} />
         <p>Koden finner det høyeste poenget til hver person. Utskriften har doble anførselstegn fordi den er JSON-tekst.</p>
       </>}>
         <p>Filen <code>poeng.json</code> inneholder:</p>
-        <pre className="itgk-fil">{fil("prov10")}</pre>
+        <pre className="itgk-fil">{fil("prov10Fil")}</pre>
         <p>Hva er det ytterste, en liste eller en ordbok? Hva skrives ut?</p>
-        <Kode kode={PROGRAM.prov10} />
+        <Kode kode={PROGRAM.prov10Fil} />
       </ProvSelv>
     </div>
   );

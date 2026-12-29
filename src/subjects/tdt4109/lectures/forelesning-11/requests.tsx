@@ -66,7 +66,7 @@ export function TemaRequests() {
         <p><code>tall</code> er teksten <code>"21"</code>, og den gjentas. <code>data</code> er tallet 21. JSON kan altså også være bare ett tall.</p>
       </>}>
         <p>Tjeneren svarer med teksten <code>21</code>. Hva skrives ut?</p>
-        <Kode kode={PROGRAM.requestsProv10} />
+        <Kode kode={PROGRAM.prov10} />
       </ProvSelv>
     </div>
   );

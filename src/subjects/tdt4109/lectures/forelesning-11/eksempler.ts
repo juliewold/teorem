@@ -358,13 +358,6 @@ print(b + b)
 print(len(a), len(b))`,
 
   // 9.10
-  requestsProv10: `import requests
-
-svar = requests.get("https://hytter.example/api/antall")
-tall = svar.text
-data = svar.json()
-print(tall * 2)
-print(data * 2)`,
 
   // 10.11
   blokkerFeil: `def les_turer(filnavn):
@@ -657,6 +650,17 @@ tall = svar.text
 data = svar.json()
 print(tall * 2)
 print(data * 2)`,
+  prov10Fil: `import json
+
+with open("poeng.json") as fil:
+    data = json.load(fil)
+
+beste = {}
+for rad in data:
+    navn = rad["navn"]
+    if navn not in beste or rad["poeng"] > beste[navn]:
+        beste[navn] = rad["poeng"]
+print(json.dumps(beste))`,
 
   // 10.11
   prov9: `def snitt_fra_fil(filnavn):
@@ -959,7 +963,7 @@ export const EKSAMEN: Record<string, { vis: string; regn?: string }[]> = {
 
 export const FILER_JSON: Partial<Record<string, Record<string, string>>> = {
   les: LAGER, oppdater: LAGER, glemtLagre: LAGER, riktigJson: LAGER, struktur: TURER, sumKm: TURER,
-  prov10: { "poeng.json": `[
+  prov10Fil: { "poeng.json": `[
     {"navn": "Ada", "poeng": 5},
     {"navn": "Bo", "poeng": 8},
     {"navn": "Ada", "poeng": 9}
