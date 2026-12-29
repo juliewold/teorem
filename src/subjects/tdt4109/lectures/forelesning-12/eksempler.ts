@@ -757,14 +757,6 @@ export const TESTER = {
 } as const;
 
 /** En egen klasse. Tolken har ikke klasser, så koden vises uten utskrift. Svaret på siden er kontrollert i Python. */
-export const KLASSE = `class Tur:
-    def __init__(self, navn, km):
-        self.navn = navn
-        self.km = km
-
-    def er_lang(self):
-        return self.km > 10`;
-
 /** Funksjonene hver løsning i oppgavesettet bygger på. */
 export const BYGGER_PAA: Partial<Record<keyof typeof FASIT, (keyof typeof FASIT)[]>> = {
   bestill: ["finn_plass"], avbestill: ["plasser_til"], fullest: ["ledige"],
