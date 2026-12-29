@@ -4,7 +4,7 @@ import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Utregning } from "../shared/utregning";
 import { Svar } from "../shared/verdier";
-import { PROGRAM } from "./eksempler";
+import { NP_AKSE, PROGRAM } from "./eksempler";
 import { ANTALL_OVER } from "./oppgaver";
 
 // Tema 8.3: regning på hele arrays.
@@ -37,6 +37,13 @@ export function TemaRegn() {
       />
       <p>Bruk utgavene fra <code>np</code>. De i <code>math</code> tar bare ett tall om gangen:</p>
       <KodeMedUtskrift kode={PROGRAM.mathFeil} />
+
+      <h3>Akse: rader eller kolonner</h3>
+      <p>I en tabell kan du velge hvilken vei NumPy skal regne med <code>axis</code>. <code>axis=0</code> går nedover gjennom radene, og gir én verdi per kolonne. <code>axis=1</code> går bortover, og gir én verdi per rad. Uten <code>axis</code> regnes alle tallene under ett:</p>
+      <Kode kode={NP_AKSE} />
+      <p>Utskriften er 21, <code>[5 7 9]</code>, <code>[6 15]</code>, en tabell med tre rader, og en tabell med to rader og fire kolonner.</p>
+      <p>Det samme brukes med <code>np.append</code>. <code>axis=0</code> legger til en rad, og <code>axis=1</code> legger til en kolonne. Begge må ha like mange dimensjoner, og radene eller kolonnene må passe.</p>
+      <VanligFeil>Når du bruker <code>axis=1</code> på en tabell med to rader, må nye kolonner ha to rader. En kolonne med tre verdier gir feil.</VanligFeil>
 
       <h3>Sammenligning gir sant eller usant for hvert element</h3>
       <KodeMedUtskrift kode={PROGRAM.sammenlign} />

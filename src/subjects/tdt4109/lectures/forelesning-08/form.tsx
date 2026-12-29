@@ -1,8 +1,9 @@
+import { Rutenett } from "../shared/arrays";
 import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { NP_RESIZE, PROGRAM } from "./eksempler";
 
-// Tema 8.10: reshape, resize og tolist.
+// Tema 8.10: reshape, resize, tolist og transponering.
 export function TemaForm() {
   return (
     <div className="itgk-tema">
@@ -38,6 +39,12 @@ export function TemaForm() {
       <KodeMedUtskrift kode={PROGRAM.tolist} />
       <p><code>tolist()</code> gjør om alle nivåene. <code>list(m)</code> gjør bare om det ytterste, så radene er fortsatt arrays. Etter <code>list(m)</code> må du skrive <code>[1][0]</code>, for listen selv kjenner ikke <code>[1, 0]</code>.</p>
 
+      <h3>Bytt rader og kolonner</h3>
+      <p><code>m.T</code> gjør rader om til kolonner. Det heter å transponere. <code>np.transpose(m)</code> gir det samme.</p>
+      <KodeMedUtskrift kode={PROGRAM.snu} />
+      <Rutenett navn="m" uttrykk="np.array([[1, 2, 3], [4, 5, 6]])" valg={["m[0]"]} utenSvar />
+      <Rutenett navn="m" uttrykk="np.array([[1, 4], [2, 5], [3, 6]])" valg={["m[:, 0]"]} utenSvar />
+      <p>Raden øverst er blitt kolonnen til venstre. Formen går fra (2, 3) til (3, 2).</p>
       <Husk><code>reshape</code> gir en ny form av de samme tallene. <code>a.resize</code> endrer <code>a</code>. <code>np.resize</code> gir en ny array.</Husk>
 
       <ProvSelv svar={<KodeMedUtskrift kode={PROGRAM.prov10} />}>
