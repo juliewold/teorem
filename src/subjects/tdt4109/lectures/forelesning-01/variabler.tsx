@@ -1,7 +1,7 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
-import { Husk, Tabell, VanligFeil } from "../shared/innhold";
+import { Tabell, VanligFeil } from "../shared/innhold";
 import { Forutsi } from "../shared/aktiv";
 import { kjorProgram, repr } from "../shared/python";
 import { Deler } from "../shared/verdier";
@@ -70,7 +70,6 @@ export function TemaVariabler() {
       <h3>En variabel kan få ny verdi</h3>
       <Minnekort kode={PROGRAM.formel} />
       <p>Prisen endres på linje 4, men <code>total</code> er fortsatt 150. Variabelen husker <b>resultatet</b>, ikke regnestykket. Vil du ha ny total, må du regne den ut på nytt.</p>
-      <Husk>En variabel får bare ny verdi når en linje tilordner den en ny verdi.</Husk>
 
       <h3>Bygg videre på den gamle verdien</h3>
       <p>I matematikk er <i>x = x + 5</i> umulig. I Python er det helt vanlig, fordi høyre side regnes ut først. Den bruker den gamle verdien, 10. Så får navnet den nye verdien, 15.</p>
