@@ -19,15 +19,15 @@ export function TemaNarSlutter() {
       <p>En person på 40 passer ikke i noen av grenene. Funksjonen når slutten uten <code>return</code>, og svaret blir <code>None</code>. Feilen dukker først opp når noen prøver å regne med svaret. Rettelsen er å legge til <code>return 0</code> nederst.</p>
 
       <h3>Innrykket til <code>return</code> avgjør alt</h3>
-      <p>Funksjonen skal telle ord med mer enn fire bokstaver. De tre versjonene har de samme linjene. Bare innrykket på siste linje er ulikt.</p>
+      <p>Alle tre versjonene skal telle ord med mer enn fire bokstaver. De har de samme linjene, og bare innrykket på siste linje er ulikt.</p>
       <p>Innrykket under <code>if</code>:</p>
       <Kode kode={PROGRAM.inniIf} />
       <Testtabell kode={PROGRAM.inniIf} tester={TESTER.lange} />
-      <p>Funksjonen slutter ved det <i>første</i> lange ordet. Finnes ingen, blir svaret <code>None</code>.</p>
+      <p>Funksjonen slutter ved det <i>første</i> lange ordet, og svaret blir 1. Finnes ingen lange ord, blir svaret <code>None</code>, fordi <code>return</code> aldri kjøres.</p>
       <p>Innrykket under <code>for</code>:</p>
       <Kode kode={PROGRAM.inniFor} />
       <Testtabell kode={PROGRAM.inniFor} tester={TESTER.lange} />
-      <p>Nå slutter funksjonen etter første <i>runde</i>, uansett hva ordet var. Den ser bare på ett ord.</p>
+      <p>Nå slutter funksjonen etter første <i>runde</i>. Den ser bare på det første ordet, og svaret er 0 eller 1, uansett hvor mange lange ord som finnes.</p>
       <p>På samme innrykk som <code>for</code>:</p>
       <Kode kode={PROGRAM.etterFor} />
       <Testtabell kode={PROGRAM.etterFor} tester={TESTER.lange} />

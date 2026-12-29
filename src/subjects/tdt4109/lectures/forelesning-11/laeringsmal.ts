@@ -18,6 +18,6 @@ export const LAERINGSMAL_F11: Laeringsmal[] = [
   { kode: "11.10", tekst: "Skille mellom en funksjon og svaret den gir.", temaer: [10], kilder: ["B-4"], kunnskap: "maa" },
   { kode: "11.11", tekst: "Skrive og kalle funksjoner som tar inn en annen funksjon.", temaer: [11], kilder: ["B-4", "B-5", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "11.12", tekst: "Undersøke en matematisk funksjon i en liste med x-verdier.", temaer: [12], kilder: ["B-5", "Tidligere eksamener"], kunnskap: "maa" },
-  { kode: "11.13", tekst: "Lese lambda, og sortere etter noe annet enn elementet selv.", temaer: [13], kilder: ["B-4", "Tidligere eksamener"], kunnskap: "slaa" },
+  { kode: "11.13", tekst: "Lese lambda, og bruke key=lambda i sorted, min og max for å sortere etter noe annet enn elementet selv.", temaer: [13], kilder: ["B-4", "Tidligere eksamener"], kunnskap: "maa", merknad: "Sorted med key=lambda er brukt i løsningsforslaget til eksamen H25." },
   { kode: "11.14", tekst: "Lese, rette og skrive kode med rekursjon og funksjoner som parameter.", temaer: [14], kilder: ["Tidligere eksamener"], kunnskap: "maa" },
 ];

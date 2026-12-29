@@ -5,7 +5,7 @@ import type { Laeringsmal } from "../shared/laeringsmal";
 export const LAERINGSMAL_F8: Laeringsmal[] = [
   { kode: "8.1", tekst: "Forklare forskjellen mellom en liste og en array, og hva + og * gjør med hver av dem.", temaer: [1], kilder: ["H-8", "Tidligere eksamener"], kunnskap: "maa" },
   { kode: "8.2", tekst: "Lage arrays med np.array, arange, linspace, zeros og ones.", temaer: [2], kilder: ["H-8", "Øving 6"], kunnskap: "maa" },
-  { kode: "8.3", tekst: "Regne på hele arrays, og bruke NumPy-funksjoner som sum, max og sqrt.", temaer: [3], kilder: ["H-8", "Øving 6"], kunnskap: "maa" },
+  { kode: "8.3", tekst: "Regne på hele arrays, og bruke NumPy-funksjoner som sum, max og sqrt, med axis i tabeller.", temaer: [3], kilder: ["H-8", "Øving 6"], kunnskap: "maa" },
   { kode: "8.3", tekst: "Sammenligne en array med et tall, og telle hvor mange elementer som passer.", temaer: [3], kilder: ["H-8"], kunnskap: "slaa" },
   { kode: "8.4", tekst: "Forklare hva fast lengde og fast type betyr når du legger til eller bytter ut elementer.", temaer: [4], kilder: ["H-8"], kunnskap: "maa" },
   { kode: "8.5", tekst: "Bruke rad og kolonne til å slå opp i et rutenett, og finne formen.", temaer: [5], kilder: ["H-9", "H-10", "Tidligere eksamener"], kunnskap: "maa" },
