@@ -41,15 +41,8 @@ export function TemaRequests() {
       <Kjor navn="textIndeks" />
       <p>Teksten er JSON, og den kan du allerede lese fra forelesning 9. <code>svar.json()</code> gjør det for deg:</p>
       <Kjor navn="tolk" />
-      <p>Det er akkurat det samme som <code>json.loads(svar.text)</code>:</p>
-      <Kjor navn="loads" />
       <p>Dataene ligger heller ikke direkte i svaret. Du må gjennom <code>json()</code> først:</p>
       <Kjor navn="glemtJson" />
-
-      <h3>Ikke alt er JSON</h3>
-      <p>Adressen kan også gå til en vanlig tekstfil. Da bruker du <code>text</code>, og kan lagre innholdet i en egen fil:</p>
-      <Kjor navn="lagre" />
-      <p>Her møtes de to delene av forelesningen: Innholdet kommer fra nettet, men skrives med <code>open</code> og <code>write</code> som før.</p>
 
       <LectureFold title="Prøv på din egen maskin">
         <p><code>requests</code> følger ikke med Python. Installer det én gang, i terminalen og ikke i Python-filen:</p>

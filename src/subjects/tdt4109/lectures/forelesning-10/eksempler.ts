@@ -459,13 +459,6 @@ svar = requests.get("https://hytter.example/api/hytter/2")
 hytte = svar.json()
 print(type(hytte))
 print(hytte["navn"], hytte["senger"] + 1)`,
-  loads: `import json
-import requests
-
-svar = requests.get("https://hytter.example/api/hytter/2")
-a = json.loads(svar.text)
-b = svar.json()
-print(a == b)`,
   textIndeks: `import requests
 
 svar = requests.get("https://hytter.example/api/hytter/2")
@@ -474,14 +467,6 @@ print(svar.text["navn"])`,
 
 svar = requests.get("https://hytter.example/api/hytter/2")
 print(svar.navn)`,
-  lagre: `import requests
-
-svar = requests.get("https://hytter.example/regler.txt")
-with open("regler.txt", "w", encoding="utf-8") as fil:
-    fil.write(svar.text)
-
-with open("regler.txt", encoding="utf-8") as fil:
-    print(len(fil.readlines()))`,
   prov10: `import requests
 
 svar = requests.get("https://hytter.example/api/antall")
@@ -511,18 +496,6 @@ svar = requests.get("https://hytter.example/api/hytter", params=valg)
 print(svar.url)
 for hytte in svar.json():
     print(hytte["navn"])`,
-  norskeTegn: `import requests
-
-valg = {"fylke": "Møre og Romsdal"}
-svar = requests.get("https://hytter.example/api/hytter", params=valg)
-print(svar.url)
-print(svar.json())`,
-  dumps: `import json
-import requests
-
-svar = requests.get("https://hytter.example/api/hytter/2/vaer")
-data = svar.json()
-print(json.dumps(data, indent=2, ensure_ascii=False))`,
   steg: `import requests
 
 svar = requests.get("https://hytter.example/api/hytter/2/vaer")
@@ -839,8 +812,7 @@ export const FILER: Partial<Record<keyof typeof PROGRAM, Record<string, string>>
   robust: { "poeng.csv": "Ada;12\nBo;syv\nCam\nDag;9\n" },
   blokker: { "turer.txt": "sted: Lyngen\nkm: 14\n\nsted: Senja\nkm: 9\n" }, blokkerFeil: { "turer.txt": "sted: Lyngen\nkm: 14\n\nsted: Senja\nkm: 9\n" },
   prov9: { "maalt.txt": "2.5\n\nfeil\n3.5\n" },
-  hent: TJENER, tolk: TJENER, loads: TJENER, textIndeks: TJENER, glemtJson: TJENER, lagre: TJENER, prov10: TJENER, liste: TJENER, sti: TJENER, params: TJENER, norskeTegn: TJENER,
-  dumps: TJENER, steg: TJENER, prov11: TJENER, ikkeFunnet: TJENER, sjekk: TJENER, timeout: TJENER, ikkeKontakt: TJENER, ikkeJson: TJENER, hentFunksjon: TJENER, tomListe: TJENER, prov12: TJENER,
+  hent: TJENER, tolk: TJENER, textIndeks: TJENER, glemtJson: TJENER, prov10: TJENER, liste: TJENER, sti: TJENER, params: TJENER, steg: TJENER, prov11: TJENER, ikkeFunnet: TJENER, sjekk: TJENER, timeout: TJENER, ikkeKontakt: TJENER, ikkeJson: TJENER, hentFunksjon: TJENER, tomListe: TJENER, prov12: TJENER,
   hele: TJENER, statuser: TJENER, riktigNett: TJENER,
   kolonne: { "bygg.csv": "navn,etasjer,rom\nNord,4,80\nSør,3\nØst,to,55\n" },
   utlaan: { "laan.csv": "Ada,Fjord\nBo,Fjord\n\nCam,Tinde\nDag,Skog\n" },
