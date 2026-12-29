@@ -3,7 +3,7 @@ import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
 
-// Tema 7.2: linjeskift og andre spesialtegn, gjentakelse og kolonner.
+// Tema 7.4: linjeskift og andre spesialtegn, gjentakelse og kolonner.
 export function TemaSpesialtegn() {
   return (
     <div className="itgk-tema">

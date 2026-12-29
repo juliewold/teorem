@@ -3,7 +3,7 @@ import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Plasser, Utdrag } from "../shared/samlinger";
 import { PROGRAM } from "./eksempler";
 
-// Tema 7.1: tekst som en rekke tegn. Plassnumrene er de samme som i lister.
+// Tema 7.2: tekst som en rekke tegn. Plassnumrene er de samme som i lister.
 export function TemaRekke() {
   return (
     <div className="itgk-tema">

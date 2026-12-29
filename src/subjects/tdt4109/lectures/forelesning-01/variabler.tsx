@@ -43,7 +43,7 @@ function Minnekort({ kode, tittel }: { kode: string; tittel?: string }) {
   );
 }
 
-// Tema 1.5: tilordning og hvordan variabler endrer verdi.
+// Tema 1.2: tilordning og hvordan variabler endrer verdi.
 export function TemaVariabler() {
   return (
     <div className="itgk-tema">
@@ -121,10 +121,10 @@ export function TemaVariabler() {
         ]}
       />
       <LectureFold title="Flere variabler på én linje" tag="Grunnforståelse" ownTag>
-        <p><code>a, b = 1, 2</code> gir <code>a</code> verdien 1 og <code>b</code> verdien 2. Hele høyre side regnes ut først, så <code>a, b = b, a</code> bytter verdiene uten en ekstra variabel. <code>a = b = 0</code> gir begge verdien 0. Tupler, som er en slik samling av verdier, forklares i forelesning 6.</p>
+        <p><code>a, b = 1, 2</code> gir <code>a</code> verdien 1 og <code>b</code> verdien 2. Hele høyre side regnes ut først, så <code>a, b = b, a</code> bytter verdiene uten en ekstra variabel. <code>a = b = 0</code> gir begge verdien 0. Tupler, som er en slik samling av verdier, forklares i forelesning 8.</p>
       </LectureFold>
       <LectureFold title="Objekter og minneadresser" tag="Grunnforståelse" ownTag>
-        <p>Etter <code>y = x</code> viser begge navnene til samme objekt i minnet. For tall og tekst merker du det ikke, fordi slike objekter aldri endres. For lister betyr det mye, og det kommer i forelesning 6. <code>id()</code> viser minneadressen til et objekt. I pensum brukes den til å sjekke om to navn viser til samme objekt.</p>
+        <p>Etter <code>y = x</code> viser begge navnene til samme objekt i minnet. For tall og tekst merker du det ikke, fordi slike objekter aldri endres. For lister betyr det mye, og det kommer i forelesning 8. <code>id()</code> viser minneadressen til et objekt. I pensum brukes den til å sjekke om to navn viser til samme objekt.</p>
       </LectureFold>
     </div>
   );

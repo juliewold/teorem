@@ -1,10 +1,8 @@
-import { LectureGoalList, LectureOverviewFigure, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../../../../components/lecture/LectureOverview/LectureOverview";
-import { LAERINGSMAL_F11 } from "./laeringsmal";
+import { LectureGoalList, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../../../../components/lecture/LectureOverview/LectureOverview";
 import { FL_BASE } from "../routes";
 import { KunnskapsTag } from "../shared/innhold";
-import { Rekursjon } from "../shared/kall";
-import { PROGRAM } from "./eksempler";
 import { LECTURE_F11 } from "./index";
+import { LAERINGSMAL_F11 } from "./laeringsmal";
 
 const BASE = `${FL_BASE}/f11`;
 const mal = LAERINGSMAL_F11;
@@ -13,11 +11,8 @@ export function OversiktF11() {
   return (
     <div className="itgk-tema">
       <LectureOverviewIntro>
-        <p>Du kan nå alle byggeklossene i Python. Etter denne forelesningen kan du <b>sette dem sammen til fremgangsmåter som søker og sorterer, skrive funksjoner som kaller seg selv, og sende én funksjon inn i en annen</b>.</p>
+        <p>Programmer leser og skriver filer, og må tåle at noe går galt. Her lærer du å lese og skrive filer linje for linje, å fange feil med try og except, å lagre og lese data som JSON, og å hente data fra nettet.</p>
       </LectureOverviewIntro>
-      <LectureOverviewFigure caption="4 · 3 · 2 · 1 regnet ut med rekursjon. Kallene leses nedover, og svarene kommer oppover.">
-        <div><Rekursjon kode={PROGRAM.fak} /></div>
-      </LectureOverviewFigure>
       <LectureOverviewSections>
         <LectureOverviewSection title="Læringsmål" meta={`${mal.length} mål`}>
           <LectureGoalList goals={mal.map(m => ({
@@ -27,21 +22,11 @@ export function OversiktF11() {
             links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: LECTURE_F11.topics.find(t => t.id === id)?.title ?? "" })),
           }))} />
         </LectureOverviewSection>
-        <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
-          <p><KunnskapsTag type="maa" /> Lese og skrive enkle rekursive funksjoner, finne feil i dem, sende en funksjon som argument, og skrive algoritmer med løkker og bytter.</p>
-          <p><KunnskapsTag type="grunn" /> Hvorfor binærsøk er raskt, og hvordan flettesortering deler problemet.</p>
-          <p><KunnskapsTag type="slaa" /> <code>lambda</code>, og <code>key</code> i <code>sorted</code>, <code>min</code> og <code>max</code>.</p>
-          <p><KunnskapsTag type="utenfor" /> Å regne ut kjøretid, og å gjøre kode raskere.</p>
-        </LectureOverviewSection>
-        <LectureOverviewSection title="Eksamen">
-          <p>Oppgavene i tema 11.14 øver på rekursjon, søk, sortering, funksjoner som parameter og lambda. Rekursjon kan være kode du skal lese eller fullføre, eller en funksjon du skal skrive selv.</p>
-        </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
-          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
+          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Oppgavene er laget for Teorem i eksamensformat.</p>
           <ul>
             {mal.map((m, i) => <li key={i}>{m.kode} {m.tekst} <span className="itgk-merk">{m.kilder.join(", ")}</span></li>)}
           </ul>
-          <p className="lec-ov-small">Koder som B-4 og B-6 er pensumnotatbøkene. ØF er øvingsforelesning.</p>
         </LectureOverviewSection>
       </LectureOverviewSections>
     </div>

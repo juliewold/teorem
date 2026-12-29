@@ -1,108 +1,70 @@
-import { Husk, ProvSelv, Tabell } from "../shared/innhold";
+import { ProvSelv } from "../shared/innhold";
 import { Kode } from "../shared/kode";
+import { Kodesporing } from "../shared/kodesporing";
 import { Kryssoppgave } from "../shared/kryssoppgave";
 import { Testtabell } from "../shared/valg";
-import { EKSAMEN, PROGRAM, SUMFIL, TESTER } from "./eksempler";
-import { Fil, Kjor } from "./kjor";
+import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
 
-// Tema 10.14: oppgaver med filer og unntak.
+// Tema 10.10: oppgaver med ordbøker.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Filer og unntak kommer ofte sammen: en funksjon leser en fil, og du skal si hva ulike kall gir. I den lange delen er lesing av en fil gjerne den siste funksjonen. <code>requests</code> og JSON er nytt i pensum i 2026.</p>
+      <p>Ordbøker kommer både i korte oppgaver og som datastruktur i den lange delen.</p>
 
-      <h3>Oppgave 1: Deler av en linje</h3>
-      <Kode kode={"linje = '12;Ada;7.5\\n'"} />
-      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.linje} med="linje = '12;Ada;7.5\n'" valg={["'12'", "12", "'Ada'", "'7.5'", "'7.5\\n'", "'\\n'", "Error"]} />
+      <h3>Oppgave 1: Oppslag i en ordbok</h3>
+      <Kode kode={'d = {"a": 2, "b": 7}'} />
+      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.oppslag} med="d = {'a': 2, 'b': 7}" valg={["7", "2", "-1", "None", "True", "False", "['a', 'b']", "[2, 7]", "Error"]} />
 
-      <h3>Oppgave 2: Svaret fra en tjener</h3>
-      <p><code>json</code> er importert, og <code>tekst</code> er det samme som <code>svar.text</code>:</p>
-      <Kode kode={'tekst = \'{"id": 4, "navn": ["Bu", "Li"]}\''} />
-      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.svar} med="tekst = json.dumps({'id': 4, 'navn': ['Bu', 'Li']})" valg={["4", "2", "'Bu'", "'{'", "'id'", "None", "Error"]} />
-
-      <h3>Oppgave 3: Hva gir hvert kall?</h3>
-      <p>Filen <code>bygg.csv</code> inneholder:</p>
-      <Fil navn="kolonne" />
-      <Kode kode={PROGRAM.kolonne} />
-      <ProvSelv svar={<>
-        <Kjor navn="kolonne" />
-        <p>Kolonne 3 finnes ikke, så det blir IndexError. <code>"nord"</code> med liten n er ikke lik noen av navnene, og løkken går til enden. For Øst står det «to», som <code>int</code> ikke kan lese. Det siste filnavnet mangler <code>.csv</code>.</p>
-      </>}>
-        <p>Hvilke seks linjer skrives ut?</p>
-      </ProvSelv>
+      <h3>Oppgave 2: Mengder</h3>
+      <Kode kode={"a = {1, 2, 3}\nb = {3, 4}"} />
+      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.mengder} med="a = {1, 2, 3}; b = {3, 4}" valg={["{3}", "{1, 2}", "{1, 2, 3, 4}", "{1, 2, 4}", "2", "[3, 4]", "None", "Error"]} />
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 4: Hva er funksjonen til?</h3>
-      <Kode kode={PROGRAM.hvaGjor} />
+      <h3>Oppgave 3: Hva gjør koden?</h3>
+      <Kode kode={PROGRAM.lesKode} />
       <ProvSelv svar={<>
-        <Kjor navn="hvaGjor" />
-        <p>Den gjør teksten om til et tall når det går, og lar den ellers være. Da kan du lese en linje der noen deler er tall og andre er tekst, uten å vite hvilke på forhånd.</p>
+        <Kodesporing kode={PROGRAM.lesKode} />
+        <p>Først samles alle plassene til hver bokstav. Så beholdes bokstavene som finnes mer enn én gang, med avstanden fra den første til den siste plassen.</p>
       </>}>
-        <p>Forklar med én setning. Hva skrives ut?</p>
+        <p>Skriv opp <code>d</code> etter den første løkken. Hva skrives ut?</p>
       </ProvSelv>
 
-      <h3>Oppgave 5: Hvilket forslag er riktig?</h3>
-      <p><code>summer(filnavn)</code> skal legge sammen alle heltallene i filen, og hoppe over linjer som ikke er heltall. Filen <code>sum.txt</code> inneholder <code>4</code>, <code>x</code> og <code>6</code> på hver sin linje.</p>
+      <h3>Oppgave 4: Hvilket forslag er riktig?</h3>
+      <p><code>slaa_sammen(a, b)</code> får to ordbøker fra vare til antall. Den skal gi en <i>ny</i> ordbok med alle varene, der antallene er lagt sammen. <code>a</code> og <code>b</code> skal ikke endres.</p>
       <p>Forslag 1:</p>
-      <Kode kode={PROGRAM.forslag1} />
+      <Kode kode={PROGRAM.vei1} />
       <p>Forslag 2:</p>
-      <Kode kode={PROGRAM.forslag2} />
+      <Kode kode={PROGRAM.vei2} />
       <p>Forslag 3:</p>
-      <Kode kode={PROGRAM.forslag3} />
+      <Kode kode={PROGRAM.vei3} />
+      <p>Forslag 4:</p>
+      <Kode kode={PROGRAM.vei4} />
       <ProvSelv svar={<>
-        <p><b>Forslag 1</b> returnerer ved den første dårlige linjen:</p>
-        <Testtabell kode={PROGRAM.forslag1} tester={TESTER.summer} filer={SUMFIL} />
-        <p><b>Forslag 2</b> har <code>try</code> utenfor løkken, så løkken avbrytes:</p>
-        <Testtabell kode={PROGRAM.forslag2} tester={TESTER.summer} filer={SUMFIL} />
-        <p><b>Forslag 3</b> er riktig:</p>
-        <Testtabell kode={PROGRAM.forslag3} tester={TESTER.summer} filer={SUMFIL} />
+        <p><b>Forslag 1</b> endrer <code>a</code>, og verdiene fra <code>b</code> skriver over i stedet for å legges til.</p>
+        <Testtabell kode={PROGRAM.vei1} tester={TESTER.slaa} />
+        <p><b>Forslag 2</b> lager en kopi, men skriver også over.</p>
+        <Testtabell kode={PROGRAM.vei2} tester={TESTER.slaa} />
+        <p><b>Forslag 3</b> er riktig. <code>get</code> gir 0 når varen er ny.</p>
+        <Testtabell kode={PROGRAM.vei3} tester={TESTER.slaa} />
+        <p><b>Forslag 4</b> gir KeyError når varen bare finnes i <code>b</code>.</p>
+        <Testtabell kode={PROGRAM.vei4} tester={TESTER.slaa} />
       </>}>
-        <p>Følg hvert forslag til linjen med <code>x</code>. Hva skjer med 6?</p>
+        <p>Prøv med en vare som finnes i begge, og en som bare finnes i <code>b</code>.</p>
       </ProvSelv>
 
-      <h3>Oppgave 6: Meld fra og les fil</h3>
-      <p>Et bibliotek har antall ledige eksemplarer i ordboken <code>boker</code>, og en liste <code>laan</code> med tupler <code>(navn, tittel)</code>.</p>
-      <ol>
-        <li>Skriv <code>laan_ut(boker, laan, tittel, navn)</code>. Finnes ikke tittelen, skal den gi ValueError. Er det ingen ledige, skal den gi RuntimeError. Ellers skal lånet registreres, og antallet minke med 1.</li>
-        <li>Skriv <code>les_laan(filnavn, boker)</code>. Hver linje i filen har navn og tittel med komma mellom. Funksjonen skal registrere alle lånene som er mulige, hoppe over resten, og returnere listen med lån.</li>
-      </ol>
-      <p>Filen <code>laan.csv</code>:</p>
-      <Fil navn="utlaan" />
+      <h3>Oppgave 5: Nøstet ordbok</h3>
+      <p>En turforening har hyttene sine i en ordbok på denne formen:</p>
+      <Kode kode={'hytter = {\n    "Fossbu": {"senger": 28, "opptatt": 26, "åpen": True},\n    "Tindhaug": {"senger": 12, "opptatt": 4, "åpen": True},\n}'} />
+      <p>Skriv <code>ledige(hytter, minst)</code>, som gir en liste med navnene på de åpne hyttene som har minst så mange ledige senger.</p>
       <ProvSelv svar={<>
-        <Kjor navn="utlaan" />
-        <p>Del 2 bruker funksjonen fra del 1, og trenger derfor ikke sjekke tittelen eller antallet selv. Bo får ikke Fjord, for Ada tok den siste. Skog finnes ikke. Den tomme linjen har bare én del og hoppes over.</p>
+        <Kode kode={PROGRAM.hytter} />
+        <Testtabell kode={PROGRAM.hytter} tester={TESTER.ledige} />
+        <p><code>info</code> er den indre ordboken, så i løkken trengs bare ett oppslag for hvert tall.</p>
       </>}>
-        <p>Hvilke sjekker hører hjemme i del 1, og hvilke i del 2?</p>
+        <p>Hva er nøkkelen, og hva er verdien, i den ytre ordboken?</p>
       </ProvSelv>
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h3>Oppgave 7: Finn feilene</h3>
-      <p><code>sengeplasser(nummer)</code> får et heltall og skal gi antall senger på hytta, eller <code>None</code> når hytta ikke finnes.</p>
-      <Kode kode={PROGRAM.feilNett} />
-      <ProvSelv svar={<>
-        <Tabell
-          kolonner={["Linje", "Feil", "Retting"]}
-          rader={[
-            ["4", "tekst + heltall gir TypeError", "f-streng"],
-            ["mangler", "statuskoden sjekkes ikke", <code>if svar.status_code != 200:</code>],
-            ["5", "text er tekst, ikke data", <code>svar.json()</code>],
-          ]}
-        />
-        <Kjor navn="riktigNett" />
-      </>}>
-        <p>Det er tre feil. Gå gjennom stegene: hent, sjekk, tolk, bruk.</p>
-      </ProvSelv>
-
-      <h3>Oppgave 8: Statuskoden</h3>
-      <p>Hytte 7 finnes ikke. Tjeneren svarer med koden 404 og teksten <code>{'{"feil": "Finnes ikke"}'}</code>.</p>
-      <Kode kode={PROGRAM.statuser} />
-      <ProvSelv svar={<>
-        <Kjor navn="statuser" />
-        <p>Statuskoden er et heltall, så den er aldri lik en tekst. <code>json()</code> virker fint, for svaret er gyldig JSON. Men det er ikke en hytte.</p>
-      </>}>
-        <p>Hva skrives ut? Stopper programmet?</p>
-      </ProvSelv>
-      <Husk>Ved oppgaver med filer: Skriv opp hva <code>split</code> gir for hver linje før du følger koden.</Husk>
     </div>
   );
 }

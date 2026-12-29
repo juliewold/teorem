@@ -1,131 +1,78 @@
-import { Husk, ProvSelv, Tabell } from "../shared/innhold";
-import { Kode, KodeMedUtskrift } from "../shared/kode";
-import { Kodesporing, SporingSvar } from "../shared/kodesporing";
+import { KodeMedUtskrift } from "../shared/kode";
+import { Kodesporing, Sporing } from "../shared/kodesporing";
+import { Husk } from "../shared/innhold";
+import { Flervalg, Forutsi } from "../shared/aktiv";
 import { Kryssoppgave } from "../shared/kryssoppgave";
-import { EKSAMEN, PROGRAM, SVAR } from "./eksempler";
+import { EKSAMEN, PROGRAM } from "./eksempler";
 
-// Oppgaven viser funksjonene og linjen for b. De tre linjene som mangler, er kommentarer til de skal fylles inn.
-const GJETT_OPPGAVE = `import math
-
-def hypotenus(a, b):
-    return math.sqrt(a ** 2 + b ** 2)
-
-def lag_svar(navn, tall):
-    return f"{navn}: {tall:.1f}"
-
-# Linjen for a mangler
-b = float(input("b: "))
-# Linjen for c mangler
-# Linjen med utskrift mangler`;
-
-const alternativer = (...kode: string[]) => kode.map((k, i) => <span key={k} className="itgk-variabel">{"ABC"[i]} <code>{k}</code></span>);
-
-// Tema 2.9: oppgaver med funksjoner.
+// Tema 2.10: følge kode for hånd og løse oppgaver på eksamensnivå.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">
-      <p>Noen ganger skal du følge kallene, andre ganger velge riktig kall eller skrive funksjonen selv. Oppgavene starter med å lese kall, og slutter med å skrive funksjoner.</p>
+      <p>Når du skal finne svaret uten å kjøre koden, gjør du jobben til Python selv. Metoden fra forelesning 1 er den samme, bare med lengre programmer. Her er et eksempel:</p>
+      <Sporing kode={PROGRAM.sporing1} />
+      <p>Linje 2 gir <code>y</code> verdien 1, fordi <code>6 // 4</code> er 1. På linje 3 bruker <code>x</code> verdien 6 fra raden over, og får 7. Utskriften viser verdien til hver variabel etter siste linje.</p>
 
-      <h3>Del 1: Les og følg kallene</h3>
-      <h4>Oppgave 1: Hva gir kallet?</h4>
-      <p>Velg verdien til hvert uttrykk. Velg Error hvis det gir feil.</p>
-      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.funksjoner} valg={["2", "4", "4.0", "5", "'4'", "Error"]} />
+      <h3>Skriv typen slik at du ser den</h3>
+      <p>Skriv anførselstegn rundt tekst og <code>.0</code> på flyttall. Da ser du hva operatorene kommer til å gjøre.</p>
+      <Sporing kode={PROGRAM.sporing2} />
+      <p>På linje 4 gjør <code>str()</code> tallene om til tekst, så pluss skjøter dem til <code>'43'</code>. På linje 5 gjentar <code>*</code> teksten, mens <code>+</code> legger sammen to tall.</p>
 
-      <h4>Oppgave 2: Følg kallene</h4>
-      <p>Hva skrives ut? Skriv en rad for hver linje som kjøres.</p>
-      <Kode kode={PROGRAM.eks1} />
-      <ProvSelv svar={<>
-        <p>Gå gjennom linje for linje, og sammenlign med din egen tabell.</p>
-        <Kodesporing kode={PROGRAM.eks1} />
-        <p>I <code>g(3)</code> er <code>x</code> 3. Da kalles <code>f(3, 1)</code>, som gir 5, og <code>g</code> legger til 3. Første utskrift er 8. På siste linje må <code>g(1)</code> bli ferdig før <code>f</code> kan starte. Den gir 2, så kallet blir <code>f(2, 4)</code>. Det gir 2 · 2 − 4, altså 0. Andre utskrift er 0.</p>
-      </>}>
-        <p>Noter de to tallene før du åpner svaret.</p>
-      </ProvSelv>
-
-      <h4>Oppgave 3: Bruke funksjoner</h4>
-      <p>Programmet skal lese inn to tall, regne ut hypotenusen og skrive ut svaret med én desimal. Funksjonene er ferdige:</p>
-      <Kode kode={GJETT_OPPGAVE} />
-      <p>Hvilke tre linjer mangler? Linjen for <code>b</code> er gitt. Velg ett alternativ for hver av de tre andre.</p>
-      <Tabell
-        kolonner={["Linjen skal", "Alternativer"]}
-        rader={[
-          ["lese inn a", alternativer('a = input("a: ")', 'a = float(input("a: "))', "input(a)")],
-          ["regne ut c", alternativer("hypotenus(a, b)", "c = hypotenus", "c = hypotenus(a, b)")],
-          ["skrive ut", alternativer('print(lag_svar("Lengde", c))', 'print(lag_svar(c, "Lengde"))', 'lag_svar("Lengde", c)')],
+      <h3>Prøv selv: følg koden for hånd</h3>
+      <p>Lag en sporingstabell for denne koden før du svarer. Hva skrives ut?</p>
+      <Forutsi
+        sporsmal="1. Hva skrives ut?"
+        kode={PROGRAM.sporing3}
+        valg={[
+          { linjer: ["5.0 2 True"], forklaring: <>Riktig. Linje 2 gjør <code>y</code> til float. Linje 3 gjør <code>x</code> til float, så <code>x</code> er 5.0. <code>int(10.0) % 4</code> er 2. Til slutt er <code>5.0 == 5</code> sant.</> },
+          { linjer: ["5 2 True"], forklaring: <><code>x</code> er float etter linje 3, fordi <code>y</code> er float. Den skrives ut som 5.0.</> },
+          { linjer: ["5.0 0 True"], forklaring: <><code>int(y) % 4</code> er <code>10 % 4</code>, som er 2, ikke 0.</> },
+          { linjer: ["5.0 2 False"], forklaring: <><code>5.0 == 5</code> er sant, fordi tallverdien er den samme. Typen endrer ikke likheten.</> },
         ]}
       />
-      <ProvSelv svar={<>
-        <p>Riktig er <b>B</b>, <b>C</b> og <b>A</b>. Linjen for <code>b</code> er lik den for <code>a</code>.</p>
-        <KodeMedUtskrift kode={PROGRAM.gjettSvar} svar={SVAR.gjettSvar} />
-        <ul>
-          <li>Uten <code>float</code> er <code>a</code> tekst, og <code>a ** 2</code> gir TypeError.</li>
-          <li><code>hypotenus(a, b)</code> alene regner ut svaret uten å ta vare på det. <code>hypotenus</code> uten parenteser kaller ikke funksjonen.</li>
-          <li><code>lag_svar(c, "Lengde")</code> har argumentene i feil rekkefølge. Da prøver <code>.1f</code> å formatere en tekst.</li>
-          <li><code>lag_svar</code> returnerer teksten. Den må skrives ut med <code>print</code>.</li>
-        </ul>
-      </>}>
-        <p>Forklar også hva som skjer hvis du velger de andre alternativene.</p>
-      </ProvSelv>
+      <p>Vil du se hvert steg, kan du gå gjennom programmet linje for linje:</p>
+      <Kodesporing kode={PROGRAM.sporing3} />
+
+      <h3>Oppgave 1: Regn ut</h3>
+      <p>Velg verdien til hvert uttrykk. Legg merke til hvilke svar som er int, og hvilke som er float.</p>
+      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.uttrykk} valg={["3", "3.0", "6", "14", "17"]} />
       <p className="itgk-merk">Laget av Teorem.</p>
 
-      <h4>Oppgave 4: Sekvensen</h4>
-      <p>Sett hendelsene i den rekkefølgen de skjer:</p>
-      <Kode kode={PROGRAM.sekvens} />
-      <Tabell
-        kolonner={["", "Hendelse"]}
-        rader={[
-          ["A", <><code>g</code> returnerer 20</>],
-          ["B", <><code>y</code> får verdien 21</>],
-          ["C", <><code>f</code> blir kalt med 2</>],
-          ["D", <><code>f</code> returnerer 21</>],
-          ["E", <>Python husker funksjonene <code>f</code> og <code>g</code></>],
-          ["F", <><code>g</code> blir kalt med 2</>],
+      <h3>Oppgave 2: Typekonvertering</h3>
+      <p>Hva blir resultatet? Velg Error hvis uttrykket gir feil. Et valg kan være riktig flere ganger, eller ikke i det hele tatt.</p>
+      <KodeMedUtskrift kode={'num = 6.85\ntext = "6.85"'} />
+      <Kryssoppgave svar="verdi" uttrykk={EKSAMEN.konvertering} valg={["6", "'6'", "6.0", "6.85", "'6.85'", "Error"]} />
+      <p className="itgk-merk">Laget av Teorem.</p>
+
+      <h3>Oppgave 3: Hvilken type?</h3>
+      <p>Hvilken type får resultatet?</p>
+      <KodeMedUtskrift kode={'i = 6\nx = 2.0\ns = "kode"'} />
+      <Kryssoppgave svar="type" uttrykk={EKSAMEN.typer} valg={["int", "float", "str", "bool", "Error"]} />
+      <p className="itgk-merk">Laget av Teorem.</p>
+
+      <h3>Ett siste eksempel: en logisk feil</h3>
+      <p>Programmet skal skrive ut <code>Sum: 147</code>. Hva skriver det ut nå?</p>
+      <Forutsi
+        sporsmal="2. Hva skrives ut?"
+        kode={PROGRAM.handleFeil}
+        valg={[
+          { linjer: ["Sum: 147"], forklaring: <>Det ville skjedd hvis <code>pris</code> var et tall. Men <code>"49"</code> er tekst.</> },
+          { linjer: ["Sum: 494949"], forklaring: <>Riktig. <code>pris * antall</code> gjentar teksten tre ganger. Så skjøtes den på <code>"Sum: "</code>.</> },
+          { linjer: ["Error"], forklaring: <>Det er ingen feilmelding. Python ser ikke noe galt med å gange tekst med et heltall. Feilen er logisk, altså at resultatet er feil.</> },
+          { linjer: ["Sum: 49"], forklaring: <>Det er ingen tallregning her. Hele teksten gjentas tre ganger.</> },
         ]}
       />
-      <ProvSelv svar={<>
-        <p>Riktig rekkefølge er <b>E, C, F, A, D, B</b>. Funksjonen som blir kalt sist, blir ferdig først.</p>
-        <SporingSvar kode={PROGRAM.sekvens} />
-      </>}>
-        <p>Skriv bokstavene i riktig rekkefølge.</p>
-      </ProvSelv>
-      <p className="itgk-merk">Laget av Teorem.</p>
-
-      <h4>Oppgave 5: Finn de tre feilene</h4>
-      <p>Bilen bruker 0,07 liter per kilometer, og bensinen koster 22 kroner literen. Brukeren skriver 100, og programmet skal vise prisen med to desimaler. Det gjør det ikke:</p>
-      <KodeMedUtskrift kode={PROGRAM.finnFeil} svar={SVAR.finnFeil} />
-      <ProvSelv svar={<>
-        <ol>
-          <li><code>km</code> er tekst. Den må gjøres om med <code>float</code>.</li>
-          <li><code>bensin</code> skriver ut svaret. Den må returnere det, ellers blir <code>bensin(km)</code> til <code>None</code>.</li>
-          <li>Prisen mangler <code>:.2f</code>.</li>
-        </ol>
-        <KodeMedUtskrift kode={PROGRAM.finnFeilRiktig} svar={SVAR.finnFeilRiktig} />
-        <p>Feilmeldingen viser bare den første feilen. Når den er rettet, dukker den neste opp. Kjør programmet på nytt etter hver rettelse.</p>
-      </>}>
-        <p>Feilmeldingen peker på én av dem. Finn også de to andre.</p>
-      </ProvSelv>
-
-      <h3>Del 2: Skriv selv</h3>
-      <h4>Oppgave 6: Skriv programmet selv</h4>
-      <p>Noen venner deler en regning. Skriv funksjonen <code>per_person(total, tips, antall)</code>, der <code>tips</code> er oppgitt i prosent. Den skal <b>returnere</b> hvor mye hver skal betale. Skriv deretter et program som leser inn de tre tallene og skriver ut svaret med to desimaler.</p>
-      <ProvSelv svar={<>
-        <KodeMedUtskrift kode={PROGRAM.skrivSelv} svar={SVAR.skrivSelv} />
-        <p>10 % tips betyr at regningen ganges med 1.1. Det er 1 + 10 / 100. Funksjonen regner, og hovedprogrammet tar seg av <code>input</code> og <code>print</code>. Da kan du prøve funksjonen alene, for eksempel med <code>per_person(100, 0, 4)</code>, som skal gi 25.0.</p>
-      </>}>
-        <p>Regn ut et enkelt eksempel for hånd først, så du vet hva svaret skal bli.</p>
-      </ProvSelv>
-      <h4>Oppgave 7: Les eksemplene</h4>
-      <p>Skriv funksjonen <code>gjennomsnitt(a, b, c)</code> slik at eksemplene under stemmer. Den skal returnere svaret og ikke skrive det ut.</p>
-      <Kode kode={">>> gjennomsnitt(4, 5, 6)\n5.0\n>>> gjennomsnitt(1, 2, 2)\n1.6666666666666667"} />
-      <ProvSelv svar={<>
-        <KodeMedUtskrift kode={PROGRAM.gjennomsnittEks} />
-        <p>Eksemplene er de samme som utskriftene av programmet, så du kan kontrollere svaret med dem. Funksjonen gir et desimaltall fordi <code>/</code> alltid gir float.</p>
-      </>}>
-        <p>Regn ut det første eksemplet for hånd før du skriver koden: (4 + 5 + 6) / 3.</p>
-      </ProvSelv>
-      <p className="itgk-merk">Laget av Teorem.</p>
-
-      <Husk>Se etter tre ting i oppgaveteksten: hva funksjonen heter, hvilke parametre den har, og om den skal returnere eller skrive ut.</Husk>
+      <KodeMedUtskrift kode={PROGRAM.handleRiktig} />
+      <p>Her gjøres prisen om til int før du ganger, og summen om til str før du skjøter. Da er både typen og regnestykket riktig.</p>
+      <Flervalg
+        sporsmal="3. Hvilken linje gjør at summen blir feil?"
+        valg={[
+          { tekst: <code>pris = "49"</code>, riktig: true, forklaring: <>Prisen er lagret som tekst, så <code>*</code> gjentar den i stedet for å regne den ut.</> },
+          { tekst: <code>antall = 3</code>, riktig: false, forklaring: <>Antallet er et heltall, og det er riktig.</> },
+          { tekst: <code>print("Sum: " + pris * antall)</code>, riktig: false, forklaring: <>Skjøtingen med <code>"Sum: "</code> er riktig. Feilen ligger i gangen før, som får feil verdi.</> },
+        ]}
+      />
+      <Husk>Se på typen før du regner. De fleste fellene i denne forelesningen handler om type.</Husk>
     </div>
   );
 }

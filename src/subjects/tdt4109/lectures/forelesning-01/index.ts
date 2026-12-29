@@ -5,18 +5,13 @@ import { defineLecture } from "../../../../components/lecture/LectureDefinition/
 export const LECTURE_F1 = defineLecture({
   key: "f1",
   heading: "Forelesning 1",
-  title: "Verdier, typer og variabler",
+  title: "Program, verdier og sporing",
   status: "ready",
   topics: [
-    { id: 1, label: "1.1", title: "Slik kjører Python et program" },
-    { id: 2, label: "1.2", title: "Verdier og typer" },
-    { id: 3, label: "1.3", title: "Regneoperatorene" },
-    { id: 4, label: "1.4", title: "Rekkefølgen i et uttrykk" },
-    { id: 5, label: "1.5", title: "Variabler" },
-    { id: 6, label: "1.6", title: "Når typer møtes" },
-    { id: 7, label: "1.7", title: "Fra én type til en annen" },
-    { id: 8, label: "1.8", title: "Følg koden for hånd" },
-    { id: 9, label: "", title: "Oppsummering" },
+    { id: 1, label: "1.1", title: "Kjør et program linje for linje" },
+    { id: 2, label: "1.2", title: "Variabler og minnet" },
+    { id: 3, label: "1.3", title: "Følg koden for hånd" },
+    { id: 4, label: "", title: "Oppsummering" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
 });

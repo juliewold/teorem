@@ -6,7 +6,7 @@ import { Utregning } from "../shared/utregning";
 import { PROGRAM } from "./eksempler";
 import { SUM_AV_TALL } from "./oppgaver";
 
-// Tema 7.10: hent tall ut av tekst.
+// Tema 7.12: hent tall ut av tekst.
 export function TemaTall() {
   return (
     <div className="itgk-tema">

@@ -19,7 +19,7 @@ export function Samlinger() {
         ]}
       />
       <p><b>Velg slik:</b> oppslag på navn eller kode: ordbok. Ulike eller felles verdier: mengde. Regning på mange tall: array. Faste par: tuppel. Ellers liste.</p>
-      <LesMer temaer={["9.11"]} />
+      <LesMer temaer={["10.9"]} />
     </>
   );
 }
@@ -40,7 +40,7 @@ export function Operatorer() {
         rad("'an' in 'banan'", "Tekst: leter etter en del av teksten"),
         rad("[1] in [1, 2]", "Liste: leter etter ett element"),
       ]} />
-      <LesMer temaer={["1.6", "6.1", "8.1", "9.8"]} />
+      <LesMer temaer={["1.2", "6.3", "7.5", "8.2", "10.2"]} />
     </>
   );
 }
@@ -57,7 +57,7 @@ export function EndrerEllerNytt() {
           [<b>Endrer ikke, gir noe nytt</b>, <>alle tekstmetoder, <code>sorted</code>, <code>copy</code>, <code>round</code>, <code>np.append</code>, <code>+</code> og utdrag av lister</>, <code>a = sorted(a)</code>],
         ]}
       />
-      <LesMer temaer={["6.3", "7.3", "8.10"]} />
+      <LesMer temaer={["6.3", "7.3", "8.3"]} />
     </>
   );
 }
@@ -68,21 +68,21 @@ export function Forveksles() {
       kolonner={["Dette", "gjør", "Men dette", "gjør", "Tema"]}
       rader={[
         [<code>=</code>, "gir en verdi til et navn", <code>==</code>, "sammenligner", <Tema nr="3.1" />],
-        [<code>/</code>, "vanlig deling", <code>//</code>, "hele ganger", <Tema nr="1.3" />],
-        [<code>print</code>, "viser på skjermen", <code>return</code>, "gir svaret til den som kalte", <Tema nr="2.7" />],
-        [<code>f</code>, "selve funksjonen", <code>f(x)</code>, "svaret", <Tema nr="11.10" />],
-        [<code>range(1, 6)</code>, "6 er ikke med", <code>randint(1, 6)</code>, "6 er med", <Tema nr="6.11" />],
-        [<code>append</code>, "legger til ett element", <code>extend</code>, "legger til hvert element i en liste", <Tema nr="6.3" />],
-        [<code>remove(x)</code>, "fjerner en verdi", <code>pop(i)</code>, "fjerner fra en plass, og gir verdien", <Tema nr="6.3" />],
-        [<code>b = a</code>, "samme liste", <code>b = a.copy()</code>, "en egen liste", <Tema nr="6.6" />],
-        [<code>find</code>, "−1 når teksten ikke finnes", <code>index</code>, "ValueError", <Tema nr="7.4" />],
-        [<code>split()</code>, "deler på all luft", <code>split(" ")</code>, "deler på ett og ett mellomrom", <Tema nr="7.8" />],
-        [<code>arange</code>, "siste tall er steget", <code>linspace</code>, "siste tall er antallet", <Tema nr="8.2" />],
-        [<code>reshape</code>, "gir en array", <code>resize</code>, "endrer arrayen, og gir None", <Tema nr="8.10" />],
-        [<code>d[k]</code>, "KeyError når nøkkelen mangler", <code>d.get(k)</code>, "None når nøkkelen mangler", <Tema nr="9.3" />],
-        [<code>json.load</code>, "leser fra en fil", <code>json.loads</code>, "leser fra en tekst", <Tema nr="9.10" />],
-        [<code>"w"</code>, "skriver over filen", <code>"a"</code>, "legger til på slutten", <Tema nr="10.4" />],
-        [<code>svar.text</code>, "en tekst", <code>svar.json()</code>, "en ordbok eller liste", <Tema nr="10.10" />],
+        [<code>/</code>, "vanlig deling", <code>//</code>, "hele ganger", <Tema nr="2.2" />],
+        [<code>print</code>, "viser på skjermen", <code>return</code>, "gir svaret til den som kalte", <Tema nr="6.3" />],
+        [<code>f</code>, "selve funksjonen", <code>f(x)</code>, "svaret", <Tema nr="12.10" />],
+        [<code>range(1, 6)</code>, "6 er ikke med", <code>randint(1, 6)</code>, "6 er med", <Tema nr="5.3" />],
+        [<code>append</code>, "legger til ett element", <code>extend</code>, "legger til hvert element i en liste", <Tema nr="8.2" />],
+        [<code>remove(x)</code>, "fjerner en verdi", <code>pop(i)</code>, "fjerner fra en plass, og gir verdien", <Tema nr="8.2" />],
+        [<code>b = a</code>, "samme liste", <code>b = a.copy()</code>, "en egen liste", <Tema nr="8.6" />],
+        [<code>find</code>, "−1 når teksten ikke finnes", <code>index</code>, "ValueError", <Tema nr="7.6" />],
+        [<code>split()</code>, "deler på all luft", <code>split(" ")</code>, "deler på ett og ett mellomrom", <Tema nr="7.10" />],
+        [<code>arange</code>, "siste tall er steget", <code>linspace</code>, "siste tall er antallet", <Tema nr="13.2" />],
+        [<code>reshape</code>, "gir en array", <code>np.resize</code>, "gir en ny array, og lar a være", <Tema nr="13.5" />],
+        [<code>d[k]</code>, "KeyError når nøkkelen mangler", <code>d.get(k)</code>, "None når nøkkelen mangler", <Tema nr="10.3" />],
+        [<code>json.load</code>, "leser fra en fil", <code>json.loads</code>, "leser fra en tekst", <Tema nr="11.12" />],
+        [<code>"w"</code>, "skriver over filen", <code>"a"</code>, "legger til på slutten", <Tema nr="11.4" />],
+        [<code>svar.text</code>, "en tekst", <code>svar.json()</code>, "en ordbok eller liste", <Tema nr="11.13" />],
       ]}
     />
   );
@@ -146,7 +146,7 @@ export function SisteSjekk() {
         <li>Tom liste, manglende nøkkel og <code>None</code> er tenkt på.</li>
         <li>Du bruker funksjonene fra tidligere deloppgaver, også når du ikke fikk dem til.</li>
       </ul>
-      <LesMer temaer={["1.8", "12.7", "12.13", "12.14"]} />
+      <LesMer temaer={["2.10", "12.7", "12.13", "12.14"]} />
     </>
   );
 }

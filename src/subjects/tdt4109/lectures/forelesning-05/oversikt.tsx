@@ -1,10 +1,8 @@
-import { LectureGoalList, LectureOverviewFigure, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../../../../components/lecture/LectureOverview/LectureOverview";
-import { LAERINGSMAL_F5 } from "./laeringsmal";
+import { LectureGoalList, LectureOverviewIntro, LectureOverviewSection, LectureOverviewSections } from "../../../../components/lecture/LectureOverview/LectureOverview";
 import { FL_BASE } from "../routes";
 import { KunnskapsTag } from "../shared/innhold";
-import { Sporing } from "../shared/kodesporing";
-import { PROGRAM } from "./eksempler";
 import { LECTURE_F5 } from "./index";
+import { LAERINGSMAL_F5 } from "./laeringsmal";
 
 const BASE = `${FL_BASE}/f5`;
 const mal = LAERINGSMAL_F5;
@@ -13,11 +11,8 @@ export function OversiktF5() {
   return (
     <div className="itgk-tema">
       <LectureOverviewIntro>
-        <p>I forelesning 2 lærte du å lage en funksjon. Nå lærer du <b>hvordan funksjoner virker sammen med resten av programmet</b>: hvilke variabler som finnes hvor, hvordan flere verdier kommer ut, og hvordan du deler et problem i mindre deler.</p>
+        <p>En løkke gjør det samme flere ganger. Her lærer du å se hva som skjer i hver runde, og å skrive løkker som stopper der de skal.</p>
       </LectureOverviewIntro>
-      <LectureOverviewFigure caption="Samme navn, to ulike variabler. Den ene finnes bare mens funksjonen kjører.">
-        <div><Sporing kode={PROGRAM.sammeNavn} /></div>
-      </LectureOverviewFigure>
       <LectureOverviewSections>
         <LectureOverviewSection title="Læringsmål" meta={`${mal.length} mål`}>
           <LectureGoalList goals={mal.map(m => ({
@@ -27,21 +22,11 @@ export function OversiktF5() {
             links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: LECTURE_F5.topics.find(t => t.id === id)?.title ?? "" })),
           }))} />
         </LectureOverviewSection>
-        <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
-          <p><KunnskapsTag type="maa" /> Lokale og globale variabler, flere returverdier, standardverdier, <code>return</code> på riktig sted og å bruke én funksjon i en annen.</p>
-          <p><KunnskapsTag type="slaa" /> Hvilke parametre de ferdige funksjonene har, for eksempel <code>reverse</code> i <code>sorted</code>.</p>
-          <p><KunnskapsTag type="grunn" /> Hva en debugger gjør. Den er et arbeidsverktøy, og du trenger den ikke for å løse oppgavene.</p>
-          <p>Å sende en funksjon inn som argument, og funksjoner som kaller seg selv, kommer i forelesning 11. Hva som skjer når argumentet er en liste, kommer i forelesning 6.</p>
-        </LectureOverviewSection>
-        <LectureOverviewSection title="Eksamen">
-          <p>Omtrent en tredel av poengene kommer fra kode du skriver selv. I de automatisk rettede oppgavene må du kunne følge kall mellom funksjoner og skille lokale variabler fra globale. Tema 5.9 har oppgaver av begge typer.</p>
-        </LectureOverviewSection>
         <LectureOverviewSection title="Kilder">
-          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
+          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Oppgavene er laget for Teorem i eksamensformat.</p>
           <ul>
             {mal.map((m, i) => <li key={i}>{m.kode} {m.tekst} <span className="itgk-merk">{m.kilder.join(", ")}</span></li>)}
           </ul>
-          <p className="lec-ov-small">Koder som F-10 og H-4 er pensumnotatbøkene. ØF er øvingsforelesning.</p>
         </LectureOverviewSection>
       </LectureOverviewSections>
     </div>

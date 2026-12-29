@@ -1,781 +1,971 @@
-// Programmene og oppgavene i forelesning 11. De ligger samlet her, slik at tests/tdt4109-python.test.mjs kan kjøre dem i
-// ekte Python og sammenligne utskrift, typer og feil med det forelesningen viser. Eksemplene er laget for Teorem.
-
-export const PROGRAM = {
-  // 11.1
-  veksle: `def veksle(belop, mynter):
-    brukt = []
-    for mynt in mynter:
-        while belop >= mynt:
-            brukt.append(mynt)
-            belop -= mynt
-    return brukt
-
-print(veksle(37, [20, 10, 5, 1]))`,
-  veksleFeil: `def veksle(belop, mynter):
-    brukt = []
-    for mynt in mynter:
-        while belop >= mynt:
-            brukt.append(mynt)
-            belop -= mynt
-    return brukt
-
-print(veksle(6, [4, 3, 1]))`,
-  proevAlle: `def finn_par(priser, sum_onsket):
-    for i in range(len(priser)):
-        for j in range(i + 1, len(priser)):
-            if priser[i] + priser[j] == sum_onsket:
-                return priser[i], priser[j]
-    return None
-
-print(finn_par([45, 20, 80, 35], 100))
-print(finn_par([45, 20, 80, 35], 90))`,
-  prov1: `def hva(tall):
-    a = tall[0]
-    b = tall[0]
-    for t in tall:
-        if t < a:
-            a = t
-        if t > b:
-            b = t
-    return b - a
-
-print(hva([7, 3, 9, 4]))
-print(hva([5]))`,
-
-  // 11.2
-  lineaert: `def finn(tall, maal):
-    for i in range(len(tall)):
-        if tall[i] == maal:
-            return i
-    return -1
-
-print(finn([8, 3, 5, 3], 3))
-print(finn([8, 3, 5, 3], 6))`,
-  binaert: `def finn(tall, maal):
-    lav = 0
-    hoy = len(tall) - 1
-    while lav <= hoy:
-        midt = (lav + hoy) // 2
-        if tall[midt] == maal:
-            return midt
-        if tall[midt] < maal:
-            lav = midt + 1
-        else:
-            hoy = midt - 1
-    return -1
-
-print(finn([3, 8, 12, 17, 23, 31, 40], 31))`,
-  binaertMangler: `def finn(tall, maal):
-    lav = 0
-    hoy = len(tall) - 1
-    while lav <= hoy:
-        midt = (lav + hoy) // 2
-        if tall[midt] == maal:
-            return midt
-        if tall[midt] < maal:
-            lav = midt + 1
-        else:
-            hoy = midt - 1
-    return -1
-
-print(finn([3, 8, 12, 17, 23, 31, 40], 10))`,
-  runder: `for antall in [10, 1000, 1000000]:
-    runder = 0
-    igjen = antall
-    while igjen > 0:
-        igjen = igjen // 2
-        runder += 1
-    print(antall, "verdier:", runder, "runder")`,
-  usortert: `def finn(tall, maal):
-    lav = 0
-    hoy = len(tall) - 1
-    while lav <= hoy:
-        midt = (lav + hoy) // 2
-        if tall[midt] == maal:
-            return midt
-        if tall[midt] < maal:
-            lav = midt + 1
-        else:
-            hoy = midt - 1
-    return -1
-
-print(finn([31, 3, 40, 12, 8], 8))`,
-  prov2: `def finn(tall, maal):
-    lav = 0
-    hoy = len(tall) - 1
-    while lav <= hoy:
-        midt = (lav + hoy) // 2
-        if tall[midt] == maal:
-            return midt
-        if tall[midt] < maal:
-            lav = midt + 1
-        else:
-            hoy = midt - 1
-    return -1
-
-print(finn([2, 5, 9, 14, 20], 5))`,
-
-  // 11.3
-  bytt: `a = [7, 2, 5]
-a[0], a[1] = a[1], a[0]
-print(a)`,
-  byttFeil: `a = [7, 2, 5]
-a[0] = a[1]
-a[1] = a[0]
-print(a)`,
-  utvalg: `def sorter(tall):
-    for i in range(len(tall) - 1):
-        minst = i
-        for j in range(i + 1, len(tall)):
-            if tall[j] < tall[minst]:
-                minst = j
-        tall[i], tall[minst] = tall[minst], tall[i]
-
-a = [7, 2, 9, 4, 1]
-sorter(a)
-print(a)`,
-  boble: `def sorter(tall):
-    for runde in range(len(tall) - 1):
-        for j in range(len(tall) - 1 - runde):
-            if tall[j] > tall[j + 1]:
-                tall[j], tall[j + 1] = tall[j + 1], tall[j]
-
-a = [7, 2, 9, 4]
-sorter(a)
-print(a)`,
-  giNone: `def sorter(tall):
-    for i in range(len(tall) - 1):
-        for j in range(i + 1, len(tall)):
-            if tall[j] < tall[i]:
-                tall[i], tall[j] = tall[j], tall[i]
-
-a = [3, 1, 2]
-b = sorter(a)
-print(a, b)`,
-  prov3: `def hva(a):
-    for i in range(len(a) - 1):
-        if a[i] > a[i + 1]:
-            a[i], a[i + 1] = a[i + 1], a[i]
-
-b = [5, 1, 4, 2]
-hva(b)
-print(b)`,
-
-  // 11.4
-  venter: `def pris(antall):
-    return 40 * antall
-
-def med_frakt(antall):
-    return pris(antall) + 99
-
-print(med_frakt(3))`,
-  ned: `def tell_ned(n):
-    if n == 0:
-        print("Start!")
-    else:
-        print(n)
-        tell_ned(n - 1)
-
-tell_ned(3)`,
-  opp: `def tell(n):
-    if n > 0:
-        tell(n - 1)
-        print(n)
-
-tell(3)`,
-  begge: `def ut_og_hjem(n):
-    if n == 0:
-        print("snu")
-    else:
-        print("ut", n)
-        ut_og_hjem(n - 1)
-        print("hjem", n)
-
-ut_og_hjem(2)`,
-  prov4: `def f(n):
-    if n > 1:
-        f(n - 2)
-    print(n, end=" ")
-
-f(5)`,
-
-  // 11.5
-  fakLokke: `def fakultet(n):
-    svar = 1
-    for i in range(1, n + 1):
-        svar *= i
-    return svar
-
-print(fakultet(4))`,
-  fak: `def fakultet(n):
-    if n == 1:
-        return 1
-    return n * fakultet(n - 1)
-
-print(fakultet(4))`,
-  fakSpor: `def fakultet(n):
-    if n == 1:
-        return 1
-    return n * fakultet(n - 1)
-
-print(fakultet(3))`,
-  potens: `def potens(a, n):
-    if n == 0:
-        return 1
-    return a * potens(a, n - 1)
-
-print(potens(2, 3))`,
-  prov5: `def f(n):
-    if n <= 0:
-        return 0
-    return n + f(n - 2)
-
-print(f(7))`,
-
-  // 11.6
-  sumListe: `def summer(tall):
-    if len(tall) == 0:
-        return 0
-    return tall[0] + summer(tall[1:])
-
-print(summer([4, 7, 2]))`,
-  resten: `tall = [4, 7, 2]
-print(tall[0], tall[1:])
-print([2][1:])
-print("hei"[0], "hei"[1:])`,
-  snu: `def snu(tekst):
-    if tekst == "":
-        return ""
-    return snu(tekst[1:]) + tekst[0]
-
-print(snu("sol"))`,
-  antall: `def antall(tekst, tegn):
-    if tekst == "":
-        return 0
-    if tekst[0] == tegn:
-        return 1 + antall(tekst[1:], tegn)
-    return antall(tekst[1:], tegn)
-
-print(antall("abba", "b"))`,
-  storst: `def storst(tall):
-    if len(tall) == 1:
-        return tall[0]
-    beste_av_resten = storst(tall[1:])
-    if tall[0] > beste_av_resten:
-        return tall[0]
-    return beste_av_resten
-
-print(storst([4, 9, 2]))`,
-  tellBokstaver: `def tell_bokstaver(tekst, teller):
-    if tekst == "":
-        return teller
-    bokstav = tekst[0]
-    if bokstav in teller:
-        teller[bokstav] += 1
-    else:
-        teller[bokstav] = 1
-    return tell_bokstaver(tekst[1:], teller)
-
-print(tell_bokstaver("bananas", {}))`,
-  tellProv: `def tell_bokstaver(tekst, teller):
-    if tekst == "":
-        return teller
-    bokstav = tekst[0]
-    if bokstav in teller:
-        teller[bokstav] += 1
-    else:
-        teller[bokstav] = 1
-    return tell_bokstaver(tekst[1:], teller)
-
-minst = {}
-print(tell_bokstaver("aa", minst))
-print(minst)`,
-  prov6: `def bare_positive(tall):
-    if len(tall) == 0:
-        return []
-    resten = bare_positive(tall[1:])
-    if tall[0] > 0:
-        return [tall[0]] + resten
-    return resten
-
-print(bare_positive([3, -1, 0, 8]))
-print(bare_positive([]))`,
-
-  // 11.7
-  utenGrunn: `def fakultet(n):
-    return n * fakultet(n - 1)
-
-print(fakultet(3))`,
-  utenGrunnListe: `def summer(tall):
-    return tall[0] + summer(tall[1:])
-
-print(summer([4, 7]))`,
-  hopperOver: `def f(n):
-    if n == 0:
-        return 0
-    return 1 + f(n - 2)
-
-print(f(6))
-print(f(5))`,
-  sammeStorrelse: `def summer(tall):
-    if len(tall) == 0:
-        return 0
-    return tall[0] + summer(tall)
-
-print(summer([4, 7]))`,
-  utenReturn: `def summer(tall):
-    if len(tall) == 0:
-        return 0
-    tall[0] + summer(tall[1:])
-
-print(summer([4, 7]))`,
-  mistet: `def finnes(tall, maal):
-    if len(tall) == 0:
-        return False
-    if tall[0] == maal:
-        return True
-    finnes(tall[1:], maal)
-
-print(finnes([5, 8], 5))
-print(finnes([5, 8], 8))`,
-  mistetRiktig: `def finnes(tall, maal):
-    if len(tall) == 0:
-        return False
-    if tall[0] == maal:
-        return True
-    return finnes(tall[1:], maal)
-
-print(finnes([5, 8], 5))
-print(finnes([5, 8], 8))
-print(finnes([5, 8], 1))`,
-  prov7: `def f(tekst):
-    if len(tekst) == 1:
-        return tekst
-    return tekst[-1] + f(tekst[:-1])
-
-print(f("abc"))
-print(f(""))`,
-
-  // 11.8
-  trapp: `def veier(trinn):
-    if trinn <= 1:
-        return 1
-    return veier(trinn - 1) + veier(trinn - 2)
-
-print(veier(4))`,
-  nostetLokke: `ting = [2, [3, 4], 5]
-total = 0
-for x in ting:
-    total += x
-print(total)`,
-  nostet: `def summer(ting):
-    total = 0
-    for x in ting:
-        if isinstance(x, list):
-            total += summer(x)
-        else:
-            total += x
-    return total
-
-print(summer([2, [3, [4]], 5]))`,
-  flett: `def flett(a, b):
-    ut = []
-    while len(a) > 0 and len(b) > 0:
-        if a[0] <= b[0]:
-            ut.append(a.pop(0))
-        else:
-            ut.append(b.pop(0))
-    return ut + a + b
-
-def sorter(tall):
-    if len(tall) <= 1:
-        return tall
-    midt = len(tall) // 2
-    venstre = sorter(tall[:midt])
-    hoyre = sorter(tall[midt:])
-    return flett(venstre, hoyre)
-
-print(sorter([7, 2, 9, 4]))`,
-  prov8: `def antall(ting):
-    n = 0
-    for x in ting:
-        if isinstance(x, list):
-            n += antall(x)
-        else:
-            n += 1
-    return n
-
-print(antall([1, [2, 3], [], [4, [5]]]))`,
-
-  // 11.9
-  tverrLokke: `def tverrsum(n):
-    total = 0
-    while n > 0:
-        total += n % 10
-        n = n // 10
-    return total
-
-print(tverrsum(472))`,
-  tverr: `def tverrsum(n):
-    if n < 10:
-        return n
-    return n % 10 + tverrsum(n // 10)
-
-print(tverrsum(472))`,
-  binaertRek: `def finn(tall, maal, lav, hoy):
-    if lav > hoy:
-        return -1
-    midt = (lav + hoy) // 2
-    if tall[midt] == maal:
-        return midt
-    if tall[midt] < maal:
-        return finn(tall, maal, midt + 1, hoy)
-    return finn(tall, maal, lav, midt - 1)
-
-print(finn([3, 8, 12, 17, 23, 31, 40], 31, 0, 6))`,
-  prov9: `def f(n):
-    if n < 2:
-        return str(n)
-    return f(n // 2) + str(n % 2)
-
-print(f(6))`,
-  prov9Lokke: `def f(n):
-    svar = ""
-    while n >= 2:
-        svar = str(n % 2) + svar
-        n = n // 2
-    return str(n) + svar
-
-print(f(6))`,
-
-  // 11.10
-  verdi: `def dobbel(x):
-    return 2 * x
-
-f = dobbel
-print(f(5))
-print(dobbel(5))
-print(type(f))`,
-  glemtParentes: `def snitt(tall):
-    return sum(tall) / len(tall)
-
-print(snitt + 1)`,
-  liste: `def dobbel(x):
-    return 2 * x
-
-def kvadrat(x):
-    return x ** 2
-
-for f in [dobbel, kvadrat, abs]:
-    print(f(-3))`,
-  ordbok: `def pluss(a, b):
-    return a + b
-
-def gange(a, b):
-    return a * b
-
-regn = {"+": pluss, "*": gange}
-f = regn["*"]
-print(f(4, 5))`,
-  prov10: `def a(x):
-    return x + 1
-
-def b(x):
-    return x * 10
-
-f = a
-g = b
-f = g
-print(f(2), a(2))`,
-
-  // 11.11
-  toGanger: `def dobbel(x):
-    return 2 * x
-
-def to_ganger(f, x):
-    return f(f(x))
-
-print(to_ganger(dobbel, 3))`,
-  alle: `def alle(f, verdier):
-    svar = []
-    for v in verdier:
-        svar.append(f(v))
-    return svar
-
-def rabatt(pris):
-    return pris * 0.5
-
-print(alle(rabatt, [100, 40]))
-print(alle(len, ["ti", "elleve"]))
-print(alle(str, [1, 2]))`,
-  utvalgF: `def plukk(krav, verdier):
-    svar = []
-    for v in verdier:
-        if krav(v):
-            svar.append(v)
-    return svar
-
-def er_kald(temp):
-    return temp < 0
-
-print(plukk(er_kald, [4, -2, 0, -7]))
-print(plukk(bool, ["12", "", "a"]))`,
-  kallerForst: `def dobbel(x):
-    return 2 * x
-
-def to_ganger(f, x):
-    return f(f(x))
-
-print(to_ganger(dobbel(3), 3))`,
-  prov11: `def f(x):
-    return x + 2
-
-def g(h, x):
-    return h(x) * h(1)
-
-print(g(f, 3))
-print(g(abs, -4))`,
-
-  // 11.12
-  tabell: `def f(x):
-    return x ** 2 - 4 * x
-
-for x in [0, 1, 2, 3, 4]:
-    print(x, f(x))`,
-  overalt: `def f(x):
-    return x ** 2 + 1
-
-def g(x):
-    return 2 * x
-
-def alltid_over(f, g, x_verdier):
-    for x in x_verdier:
-        if f(x) <= g(x):
-            return False
-    return True
-
-print(alltid_over(f, g, [2, 3, 4]))
-print(alltid_over(f, g, [0, 1, 2]))`,
-  synker: `def f(x):
-    return x ** 2 - 4 * x
-
-def synker(f, x_verdier):
-    for i in range(len(x_verdier) - 1):
-        if f(x_verdier[i + 1]) >= f(x_verdier[i]):
-            return False
-    return True
-
-print(synker(f, [0, 1, 2]))
-print(synker(f, [0, 1, 2, 3]))`,
-  synkerSpor: `def f(x):
-    return x ** 2 - 4 * x
-
-x_verdier = [0, 1, 2, 3]
-for i in range(len(x_verdier) - 1):
-    naa = f(x_verdier[i])
-    neste = f(x_verdier[i + 1])
-    synker = neste < naa`,
-  synkerFeil: `def f(x):
-    return x ** 2 - 4 * x
-
-def synker(f, x_verdier):
-    for i in range(len(x_verdier)):
-        if f(x_verdier[i + 1]) >= f(x_verdier[i]):
-            return False
-    return True
-
-print(synker(f, [0, 1, 2]))`,
-  krysser: `def f(x):
-    return x ** 2
-
-def g(x):
-    return x + 1
-
-def krysninger(f, g, x_verdier):
-    antall = 0
-    for i in range(len(x_verdier) - 1):
-        a = x_verdier[i]
-        b = x_verdier[i + 1]
-        if (f(a) > g(a)) != (f(b) > g(b)):
-            antall += 1
-    return antall
-
-print(krysninger(f, g, [-2, -1, 0, 1, 2]))`,
-  lengst: `def lengste_over(f, grense, x_verdier):
-    best = 0
-    naa = 0
-    for x in x_verdier:
-        if f(x) > grense:
-            naa += 1
-            if naa > best:
-                best = naa
-        else:
-            naa = 0
-    return best
-
-def temp(time):
-    return [3, 6, 7, 2, 8, 9, 6][time]
-
-print(lengste_over(temp, 5, range(7)))`,
-  lengstSpor: `verdier = [3, 6, 7, 2, 8, 9, 6]
-best = 0
-naa = 0
-for v in verdier:
-    if v > 5:
-        naa += 1
-        if naa > best:
-            best = naa
-    else:
-        naa = 0`,
-  prov12: `def f(x):
-    return x * (6 - x)
-
-def storst_ved(f, x_verdier):
-    beste_x = x_verdier[0]
-    for x in x_verdier:
-        if f(x) > f(beste_x):
-            beste_x = x
-    return beste_x
-
-print(storst_ved(f, [0, 1, 2, 3, 4, 5]))
-print(storst_ved(abs, [-7, 3, 7]))`,
-
-  // 11.13
-  lambda: `def kvadrat(x):
-    return x ** 2
-
-f = lambda x: x ** 2
-print(kvadrat(5), f(5))`,
-  lambdaArg: `def alle(f, verdier):
-    svar = []
-    for v in verdier:
-        svar.append(f(v))
-    return svar
-
-print(alle(lambda t: t * 1.8 + 32, [0, 10, 100]))`,
-  keyLen: `ord_liste = ["banan", "is", "eple"]
-print(sorted(ord_liste))
-print(sorted(ord_liste, key=len))
-print(max(ord_liste, key=len))`,
-  keyPar: `lag = [("Ada", 12), ("Bo", 30), ("Cam", 7)]
-
-def poeng(par):
-    return par[1]
-
-print(sorted(lag, key=poeng))
-print(sorted(lag, key=lambda par: par[1], reverse=True))`,
-  keyBok: `boker = [
-    {"tittel": "Tinde", "sider": 310},
-    {"tittel": "Fjord", "sider": 120},
-]
-boker.sort(key=lambda bok: bok["sider"])
-print(boker[0]["tittel"])`,
-  keyTo: `lag = [("Bo", 7), ("Ada", 12), ("Cam", 7)]
-print(sorted(lag, key=lambda par: (par[1], par[0])))
-print(sorted(lag, key=lambda par: (-par[1], par[0])))`,
-  prov13: `varer = [["te", 30], ["kaffe", 45], ["is", 25]]
-a = sorted(varer, key=lambda v: v[1])
-b = sorted(varer, key=lambda v: len(v[0]))
-c = min(varer, key=lambda v: -v[1])
-print(a[0][0], b[0][0], c[0])`,
-
-  // 11.14
-  mystisk: `def f(s):
-    if len(s) < 2:
-        return s
-    return s[-1] + f(s[1:-1]) + s[0]
-
-print(f("lakris"))`,
-  mystiskListe: `def f(a, i=0):
-    if i >= len(a):
-        return []
-    return [a[i]] + f(a, i + 2)
-
-print(f([5, 6, 7, 8, 9]))
-print(f([5, 6, 7, 8], 1))`,
-  utenBasis: `def produkt(tall):
-    return tall[0] * produkt(tall[1:])`,
-  medBasis: `def produkt(tall):
-    if len(tall) == 0:
-        return 1
-    return tall[0] * produkt(tall[1:])
-
-print(produkt([2, 3, 4]))`,
-  palindrom: `def er_palindrom(tekst):
-    if len(tekst) <= 1:
-        return True
-    if tekst[0] != tekst[-1]:
-        return False
-    return er_palindrom(tekst[1:-1])`,
-  bunner1: `def bunner(f, x_verdier):
-    antall = 0
-    for i in range(len(x_verdier)):
-        y = f(x_verdier[i])
-        venstre = f(x_verdier[i - 1])
-        hoyre = f(x_verdier[i + 1])
-        if y < venstre and y < hoyre:
-            antall += 1
-    return antall`,
-  bunner2: `def bunner(f, x_verdier):
-    y = [f(x) for x in x_verdier]
-    antall = 0
-    for i in range(1, len(y) - 1):
-        if y[i] < y[i - 1] and y[i] < y[i + 1]:
-            antall += 1
-    return antall`,
-  bunner3: `def bunner(f, x_verdier):
-    antall = 0
-    for i in range(1, len(x_verdier) - 1):
-        x = x_verdier[i]
-        if x < x_verdier[i - 1] and x < x_verdier[i + 1]:
-            antall += 1
-    return antall`,
-  tellNostet: `def dybde(ting):
-    dypest = 0
-    for x in ting:
-        if isinstance(x, list):
-            d = dybde(x)
-            if d > dypest:
-                dypest = d
-    return dypest + 1
-
-print(dybde([1, 2]))
-print(dybde([1, [2, [3]], [4]]))`,
-  resultat: `def topp(resultater, n):
-    i_orden = sorted(resultater, key=lambda r: (r["tid"], r["navn"]))
-    navn = []
-    for r in i_orden[:n]:
-        navn.append(r["navn"])
-    return navn
-
-loep = [
-    {"navn": "Bo", "tid": 52},
-    {"navn": "Eva", "tid": 47},
-    {"navn": "Ada", "tid": 52},
-]
-print(topp(loep, 2))
-print(topp(loep, 5))`,
+// Programmene i forelesning 11. Lagt sammen av temaene som bruker dem. Testene i tests/tdt4109-python.test.mjs kjører dem i ekte Python.
+
+const DIKT = "Vinden snur.\nBåten ligger stille.\n";
+const NAVN = "Ada\nBo\nCam\n";
+const HYTTER = {
+  bjorkebu: { id: 1, navn: "Bjørkebu", senger: 12, fylke: "Innlandet" },
+  toppen: { id: 2, navn: "Toppen", senger: 24, fylke: "Troms" },
+  lyngstua: { id: 3, navn: "Lyngstua", senger: 8, fylke: "Troms" },
+  isbreen: { id: 4, navn: "Isbreen", senger: 30, fylke: "Troms" },
+};
+const json = (data: unknown): string => JSON.stringify(data, null, 1).replace(/\n\s*/g, " ").replace(/([[{]) /g, "$1").replace(/ ([\]}])/g, "$1");
+const { bjorkebu, toppen, lyngstua, isbreen } = HYTTER;
+const API = "https://hytter.example/api";
+const LAGER = { "lager.json": '{"eple": 5, "kiwi": 3}' };
+const TURER = { "turer.json": `{
+    "eier": "Ada",
+    "turer": [
+        {"navn": "Fjellryggen", "km": 12.5, "utstyr": ["staver", "kart"]},
+        {"navn": "Strandstien", "km": 4}
+    ]
+}` };
+
+export const TJENER: Record<string, string> = {
+  [`${API}/hytter`]: `200 ${json([bjorkebu, toppen, lyngstua, isbreen])}`,
+  [`${API}/hytter/2`]: `200 ${json(toppen)}`,
+  [`${API}/hytter/3`]: `200 ${json(lyngstua)}`,
+  [`${API}/hytter/2/vaer`]: `200 ${json({ sted: "Toppen", varsel: [{ dag: "mandag", temp: -4 }, { dag: "tirsdag", temp: -9 }, { dag: "onsdag", temp: 1 }] })}`,
+  [`${API}/hytter?fylke=Troms&maks=2`]: `200 ${json([toppen, lyngstua])}`,
+  [`${API}/hytter?fylke=Troms`]: `200 ${json([toppen, lyngstua, isbreen])}`,
+  [`${API}/hytter?fylke=M%C3%B8re+og+Romsdal`]: "200 []",
+  [`${API}/hytter?fylke=Oslo`]: "200 []",
+  [`${API}/antall`]: "200 21",
+  [`${API}/treg`]: "Timeout",
+  "https://hytter.example/regler.txt": "200 Vask opp etter deg.\nBær inn ved.\nLukk døra.\n",
+  "https://hytter.example/": "200 <html><h1>Hytter</h1></html>",
 };
 
-/** Funksjonene testene i eksamenstemaet bruker. */
-export const DAL = `def dal(x):
-    return [5, 2, 4, 1, 3][x]
-`;
+export const PROGRAM = {
+  prov1: `with open("kode.txt") as fil:
+    innhold = fil.read()
+print(innhold * 2)
+print(len(innhold))
+print(innhold + 1)`,
+  prov2: `antall = 0
+with open("ord.txt") as fil:
+    fil.readline()
+    for linje in fil:
+        if len(linje) > 4:
+            antall += 1
+print(antall)`,
+  overskrift: `with open("salg.csv") as fil:
+    fil.readline()
+    total = 0
+    for linje in fil:
+        vare, antall, pris = linje.strip().split(";")
+        total += int(antall) * float(pris)
+print(total)`,
+  prov3: `def eldste(filnavn):
+    best_navn = None
+    best_alder = -1
+    with open(filnavn) as fil:
+        fil.readline()
+        for linje in fil:
+            navn, alder = linje.strip().split(",")
+            if int(alder) > best_alder:
+                best_navn = navn
+                best_alder = int(alder)
+    return best_navn
 
-export const TESTER = {
-  palindrom: [["er_palindrom('regninger')", "True"], ["er_palindrom('abca')", "False"], ["er_palindrom('')", "True"], ["er_palindrom('ab')", "False"]],
-  bunner: [["bunner(dal, [0, 1, 2, 3, 4])", "2"], ["bunner(dal, [0, 1])", "0"], ["bunner(abs, [-2, 0, 2])", "1"]],
+print(eldste("personer.csv"))`,
+  prov4: `with open("tall.txt", "w") as fil:
+    fil.write("1\\n")
+    fil.write("2")
+with open("tall.txt", "a") as fil:
+    fil.write("3\\n")
+with open("tall.txt") as fil:
+    print(fil.readlines())`,
+  sporTry: `def del_likt(kroner, personer):
+    try:
+        andel = kroner / personer
+        return andel
+    except ZeroDivisionError:
+        return 0
+
+print(del_likt(90, 0))`,
+  prov5: `def f(a, b):
+    try:
+        print("start")
+        svar = a / b
+        print("delt")
+    except ZeroDivisionError:
+        svar = -1
+    return svar
+
+print(f(6, 3))
+print(f(6, 0))`,
+  prov6: `def test(d, k):
+    try:
+        x = d[k]
+        y = 10 // x
+        return y
+    except KeyError:
+        return "A"
+    except ZeroDivisionError:
+        return "B"
+    except Exception:
+        return "C"
+
+d = {"a": 5, "b": 0, "c": "2"}
+print(test(d, "a"), test(d, "b"), test(d, "c"), test(d, "d"))`,
+  spor: `while True:
+    svar = input("Alder: ")
+    try:
+        alder = int(svar)
+        break
+    except ValueError:
+        print("Skriv et heltall.")
+print("Du er", alder)`,
+  prov7: `gyldige = []
+for t in ["3", "", "8", "4.0", "-1"]:
+    try:
+        n = int(t)
+    except ValueError:
+        continue
+    if n > 0:
+        gyldige.append(n)
+print(gyldige)`,
+  raiseFanget: `def sett_inn(saldo, belop):
+    if belop <= 0:
+        raise ValueError("Beløpet må være positivt")
+    return saldo + belop
+
+saldo = 100
+for belop in [50, -500, 25]:
+    try:
+        saldo = sett_inn(saldo, belop)
+    except ValueError as feil:
+        print("Avvist:", feil)
+print(saldo)`,
+  prov8: `def rom(nummer):
+    if nummer < 100:
+        raise ValueError("for lavt")
+    return nummer // 100
+
+def etasje(tekst):
+    try:
+        return rom(int(tekst))
+    except ValueError as feil:
+        return str(feil)
+
+print(etasje("214"))
+print(etasje("14"))`,
+  blokker: `def les_turer(filnavn):
+    turer = []
+    tur = {}
+    with open(filnavn) as fil:
+        for linje in fil:
+            linje = linje.strip()
+            if linje == "":
+                turer.append(tur)
+                tur = {}
+            else:
+                navn, verdi = linje.split(": ")
+                tur[navn] = verdi
+    turer.append(tur)
+    return turer
+
+print(les_turer("turer.txt"))`,
+  dumps: `import json
+
+data = {"navn": "Ada", "alder": 21}
+tekst = json.dumps(data)
+print(tekst)
+print(type(tekst))`,
+  tekstIndeks: `tekst = '{"navn": "Ada", "alder": 21}'
+print(tekst[0])
+print(tekst["navn"])`,
+  loads: `import json
+
+tekst = '{"navn": "Ada", "alder": 21}'
+data = json.loads(tekst)
+print(type(data))
+print(data["alder"] + 1)`,
+  verdier: `import json
+
+print(json.dumps([True, False, None, 2.5]))
+print(json.loads("[true, false, null, 2.5]"))`,
+  loadsFeil: `import json
+
+tekst = "{'navn': 'Ada'}"
+data = json.loads(tekst)`,
+  rundtur: `import json
+
+data = {1: "en", "par": (3, 4)}
+ny = json.loads(json.dumps(data))
+print(ny)
+print(data == ny)`,
+  nokkelTekst: `import json
+
+data = json.loads('{"1": 2, "3": 4}')
+for nokkel in data:
+    print(nokkel * 2, int(nokkel) * 2, data[nokkel] * 2)`,
+  skriv: `import json
+
+lager = {"eple": 5, "kiwi": 3}
+with open("lager.json", "w") as fil:
+    json.dump(lager, fil)`,
+  les: `import json
+
+with open("lager.json") as fil:
+    lager = json.load(fil)
+print(lager["kiwi"])`,
+  oppdater: `import json
+
+with open("lager.json") as fil:
+    lager = json.load(fil)
+lager["kiwi"] += 10
+lager["mango"] = 2
+with open("lager.json", "w") as fil:
+    json.dump(lager, fil)
+with open("lager.json") as fil:
+    print(fil.read())`,
+  glemtLagre: `import json
+
+with open("lager.json") as fil:
+    lager = json.load(fil)
+lager["kiwi"] = 0
+with open("lager.json") as fil:
+    print(json.load(fil))`,
+  indent: `import json
+
+data = {"by": "Bodø", "temp": [4, -1]}
+print(json.dumps(data))
+print(json.dumps(data, indent=4, ensure_ascii=False))`,
+  struktur: `import json
+
+with open("turer.json") as fil:
+    data = json.load(fil)
+print(type(data), len(data))
+print(data["turer"][0]["navn"])
+for tur in data["turer"]:
+    if "utstyr" in tur:
+        print(tur["navn"], len(tur["utstyr"]))`,
+  sumKm: `import json
+
+with open("turer.json") as fil:
+    data = json.load(fil)
+km = 0
+for tur in data["turer"]:
+    km += tur["km"]
+print(data["eier"], "har gått", km, "km")`,
+  prov11: `import requests
+
+valg = {"fylke": "Troms", "maks": 2}
+svar = requests.get("https://hytter.example/api/hytter", params=valg)
+navn = []
+for hytte in svar.json():
+    if hytte["senger"] >= 20:
+        navn.append(hytte["navn"])
+print(navn)`,
+  prov12: `import requests
+
+API = "https://hytter.example/api"
+for sti in ["/hytter/2", "/hytter/99", "/treg"]:
+    try:
+        svar = requests.get(API + sti, timeout=5)
+        print(svar.status_code)
+        print(svar.json()["navn"])
+    except KeyError:
+        print("A")
+    except requests.exceptions.RequestException:
+        print("B")`,
+  prov13: `def snitt_senger(hytter):
+    if hytter is None or len(hytter) == 0:
+        return None
+    total = 0
+    for hytte in hytter:
+        total += hytte["senger"]
+    return total / len(hytter)
+
+print(snitt_senger([{"senger": 12}, {"senger": 24}]))
+print(snitt_senger([]))
+print(snitt_senger(None))`,
+  kolonne: `def les_celle(filnavn, sok, kolonne):
+    try:
+        with open(filnavn) as fil:
+            for linje in fil:
+                deler = linje.strip().split(",")
+                if deler[0] == sok:
+                    return int(deler[kolonne])
+        return "ingen treff"
+    except IndexError:
+        return "feil 1"
+    except ValueError:
+        return "feil 2"
+    except FileNotFoundError:
+        return "feil 3"
+
+print(les_celle("bygg.csv", "Nord", 1))
+print(les_celle("bygg.csv", "Nord", 2))
+print(les_celle("bygg.csv", "Nord", 3))
+print(les_celle("bygg.csv", "nord", 1))
+print(les_celle("bygg.csv", "Øst", 1))
+print(les_celle("bygg", "Nord", 1))`,
+  hvaGjor: `def g(verdi):
+    try:
+        return float(verdi)
+    except ValueError:
+        return verdi
+
+print([g(x) for x in "4;Ada;2.5".split(";")])`,
+  forslag1: `def summer(filnavn):
+    total = 0
+    with open(filnavn) as fil:
+        for linje in fil:
+            try:
+                total += int(linje)
+            except ValueError:
+                return total
+    return total`,
+  forslag2: `def summer(filnavn):
+    total = 0
+    with open(filnavn) as fil:
+        try:
+            for linje in fil:
+                total += int(linje)
+        except ValueError:
+            pass
+    return total`,
+  forslag3: `def summer(filnavn):
+    total = 0
+    with open(filnavn) as fil:
+        for linje in fil:
+            try:
+                total += int(linje)
+            except ValueError:
+                pass
+    return total`,
+  feilNett: `import requests
+
+def sengeplasser(nummer):
+    svar = requests.get("https://hytter.example/api/hytter/" + nummer)
+    hytte = svar.text
+    return hytte["senger"]`,
+  statuser: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/7")
+print(svar.status_code == "404")
+print(svar.status_code == 404)
+data = svar.json()
+print("navn" in data, len(data))`,
+  jsonProv9: `import json
+
+a = json.dumps([1, 2])
+b = json.loads(a)
+print(a + a)
+print(b + b)
+print(len(a), len(b))`,
+
+  // 9.10
+  requestsProv10: `import requests
+
+svar = requests.get("https://hytter.example/api/antall")
+tall = svar.text
+data = svar.json()
+print(tall * 2)
+print(data * 2)`,
+
+  // 10.11
+  blokkerFeil: `def les_turer(filnavn):
+    turer = []
+    tur = {}
+    with open(filnavn) as fil:
+        for linje in fil:
+            linje = linje.strip()
+            if linje == "":
+                turer.append(tur)
+                tur = {}
+            else:
+                navn, verdi = linje.split(": ")
+                tur[navn] = verdi
+    return turer
+
+print(les_turer("turer.txt"))`,
+  deler: `linje = "Ada;17;4.5\\n"
+deler = linje.strip().split(";")
+print(deler)
+navn = deler[0]
+alder = int(deler[1])
+snitt = float(deler[2])
+print(navn, alder + 1, snitt / 2)`,
+  ellers: `def vis_antall(filnavn):
+    try:
+        with open(filnavn) as fil:
+            linjer = fil.readlines()
+    except FileNotFoundError:
+        print("Fant ikke", filnavn)
+    else:
+        print(filnavn, "har", len(linjer), "linjer")
+    finally:
+        print("Ferdig med", filnavn)
+
+vis_antall("navn.txt")
+vis_antall("nvan.txt")`,
+  erHeltall: `def er_heltall(tekst):
+    try:
+        int(tekst)
+        return True
+    except ValueError:
+        return False
+
+for tekst in ["12", "-3", " 7 ", "2.5", ""]:
+    print([tekst], er_heltall(tekst))`,
+  feilJson: `def oek(filnavn, vare):
+    with open(filnavn) as fil:
+        lager = json.loads(fil)
+    lager[vare] = lager[vare] + 1
+    with open(filnavn) as fil:
+        json.dump(fil, lager)`,
+  feilModus: `with open("logg.txt") as fil:
+    fil.write("onsdag\\n")`,
+  feilType: `try:
+    tall = [4, 8]
+    print(tall[2])
+except ValueError:
+    print("Ikke et tall")
+print("Ferdig")`,
+  flere: `def hent(priser, vare, antall):
+    try:
+        return priser[vare] * int(antall)
+    except KeyError:
+        return "ukjent vare"
+    except ValueError:
+        return "ugyldig antall"
+
+priser = {"te": 30, "kaffe": 45}
+print(hent(priser, "te", "2"))
+print(hent(priser, "kakao", "2"))
+print(hent(priser, "te", "to"))`,
+  forLinje: `with open("navn.txt") as fil:
+    for linje in fil:
+        print(linje)`,
+  forStrip: `with open("navn.txt") as fil:
+    for linje in fil:
+        navn = linje.strip()
+        print(navn, len(linje), len(navn))`,
+  forsteTry: `svar = "tolv"
+try:
+    alder = int(svar)
+    print("Om ti år:", alder + 10)
+except ValueError:
+    print("Bruk siffer.")
+print("Ferdig")`,
+  glemtJson: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/2")
+print(svar.navn)`,
+  hele: `import requests
+
+API = "https://hytter.example/api/hytter"
+
+def hent_hytter(fylke):
+    valg = {"fylke": fylke}
+    try:
+        svar = requests.get(API, params=valg, timeout=5)
+    except requests.exceptions.RequestException:
+        return None
+    if svar.status_code != 200:
+        return None
+    return svar.json()
+
+def plukk_ut(hytter, minst):
+    utvalg = []
+    for hytte in hytter:
+        if hytte["senger"] >= minst:
+            ny = {"navn": hytte["navn"], "senger": hytte["senger"]}
+            utvalg.append(ny)
+    return utvalg
+
+def skriv_csv(filnavn, hytter):
+    with open(filnavn, "w", encoding="utf-8") as fil:
+        fil.write("navn;senger\\n")
+        for hytte in hytter:
+            fil.write(f"{hytte['navn']};{hytte['senger']}\\n")
+
+hytter = hent_hytter("Troms")
+if hytter is None:
+    print("Fikk ikke hentet hyttene.")
+else:
+    skriv_csv("troms.csv", plukk_ut(hytter, 20))
+
+with open("troms.csv", encoding="utf-8") as fil:
+    print(fil.read())`,
+  hent: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/2")
+print(svar)
+print(svar.status_code)
+print(svar.text)
+print(type(svar.text))`,
+  hentFunksjon: `import requests
+
+def hent_json(adresse, valg=None):
+    try:
+        svar = requests.get(adresse, params=valg, timeout=5)
+    except requests.exceptions.RequestException:
+        return None
+    if svar.status_code != 200:
+        return None
+    try:
+        return svar.json()
+    except ValueError:
+        return None
+
+API = "https://hytter.example/api"
+print(hent_json(f"{API}/hytter/2"))
+print(hent_json(f"{API}/hytter/99"))
+print(hent_json(f"{API}/treg"))
+print(hent_json("https://borte.example/api"))`,
+  hoppForste: `with open("navn.txt") as fil:
+    fil.readline()
+    for linje in fil:
+        print(linje.strip())`,
+  ikkeFunnet: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/99")
+print(svar.status_code)
+hytte = svar.json()
+print(hytte)
+print(hytte["navn"])`,
+  ikkeJson: `import requests
+
+svar = requests.get("https://hytter.example/")
+print(svar.status_code)
+print(svar.text)
+data = svar.json()`,
+  ikkeKontakt: `import requests
+
+svar = requests.get("https://borte.example/api")
+print(svar.status_code)`,
+  inni: `tekster = ["4", "x", "6"]
+total = 0
+for tekst in tekster:
+    try:
+        total += int(tekst)
+    except ValueError:
+        print("Hopper over", tekst)
+print(total)`,
+  isdigit: `for tekst in ["12", "-3", " 7 ", "2.5"]:
+    print([tekst], tekst.isdigit())`,
+  joinSkriv: `rader = [["Ada", 3], ["Bo", 5]]
+linjer = []
+for navn, antall in rader:
+    linjer.append(f"{navn},{antall}")
+with open("ut.csv", "w") as fil:
+    fil.write("\\n".join(linjer))
+
+with open("ut.csv") as fil:
+    print(fil.readlines())`,
+  karakterer: `import json
+
+def per_fag(filnavn):
+    with open(filnavn) as fil:
+        data = json.load(fil)
+    ut = {}
+    for student in data:
+        for fag, karakter in student["karakterer"].items():
+            if fag not in ut:
+                ut[fag] = []
+            ut[fag].append(karakter)
+    return ut
+
+svar = per_fag("studenter.json")
+print(svar)
+with open("fag.json", "w") as fil:
+    json.dump(svar, fil)`,
+  krasj: `svar = "tolv"
+alder = int(svar)
+print("Om ti år:", alder + 10)
+print("Ferdig")`,
+  lagre: `import requests
+
+svar = requests.get("https://hytter.example/regler.txt")
+with open("regler.txt", "w", encoding="utf-8") as fil:
+    fil.write(svar.text)
+
+with open("regler.txt", encoding="utf-8") as fil:
+    print(len(fil.readlines()))`,
+  lesTabell: `def les_malinger(filnavn):
+    malinger = []
+    with open(filnavn) as fil:
+        for linje in fil:
+            sted, temp = linje.strip().split(";")
+            malinger.append([sted, float(temp)])
+    return malinger
+
+print(les_malinger("temp.csv"))`,
+  liste: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter")
+hytter = svar.json()
+print(type(hytter), len(hytter))
+print(hytter[0])
+for hytte in hytter:
+    print(hytte["navn"], hytte["senger"])`,
+  lukket: `with open("dikt.txt") as fil:
+    print("Leser")
+print(fil.read())`,
+  mangler: `with open("dikkt.txt") as fil:
+    tekst = fil.read()`,
+  manglerNokkel: `hytter = [
+    {"navn": "Bjørkebu", "tlf": "555 01 234"},
+    {"navn": "Snøstua"},
+]
+for hytte in hytter:
+    print(hytte["navn"], hytte.get("tlf", "ukjent"))`,
+  meldPaa: `def meld_paa(kurs, navn, plasser):
+    if navn in kurs:
+        raise ValueError(f"{navn} er allerede påmeldt")
+    if len(kurs) >= plasser:
+        raise RuntimeError("Kurset er fullt")
+    kurs.append(navn)
+
+kurs = []
+for navn in ["Ada", "Bo", "Ada", "Cam"]:
+    try:
+        meld_paa(kurs, navn, 2)
+    except (ValueError, RuntimeError) as feil:
+        print(feil)
+print(kurs)`,
+  modus: `with open("logg.txt", "a") as fil:
+    fil.write("tirsdag\\n")
+with open("logg.txt") as fil:
+    print(fil.read())
+
+with open("logg.txt", "w") as fil:
+    fil.write("onsdag\\n")
+with open("logg.txt") as fil:
+    print(fil.read())`,
+  norskeTegn: `import requests
+
+valg = {"fylke": "Møre og Romsdal"}
+svar = requests.get("https://hytter.example/api/hytter", params=valg)
+print(svar.url)
+print(svar.json())`,
+  params: `import requests
+
+valg = {"fylke": "Troms", "maks": 2}
+svar = requests.get("https://hytter.example/api/hytter", params=valg)
+print(svar.url)
+for hytte in svar.json():
+    print(hytte["navn"])`,
+  prov10: `import requests
+
+svar = requests.get("https://hytter.example/api/antall")
+tall = svar.text
+data = svar.json()
+print(tall * 2)
+print(data * 2)`,
+
+  // 10.11
+  prov9: `def snitt_fra_fil(filnavn):
+    tall = []
+    try:
+        with open(filnavn) as fil:
+            for linje in fil:
+                try:
+                    tall.append(float(linje))
+                except ValueError:
+                    pass
+        return sum(tall) / len(tall)
+    except FileNotFoundError:
+        return None
+    except ZeroDivisionError:
+        return 0
+
+print(snitt_fra_fil("maalt.txt"))
+print(snitt_fra_fil("borte.txt"))`,
+
+  // 10.10
+  raise: `def sett_inn(saldo, belop):
+    if belop <= 0:
+        raise ValueError("Beløpet må være positivt")
+    return saldo + belop
+
+print(sett_inn(100, 50))
+print(sett_inn(100, -500))
+print("Hit kommer ikke programmet")`,
+  readline: `with open("navn.txt") as fil:
+    forste = fil.readline()
+    andre = fil.readline()
+print([forste, andre])`,
+  readlines: `with open("navn.txt") as fil:
+    linjer = fil.readlines()
+print(linjer)
+print(linjer[1].strip())
+print(len(linjer))`,
+  rekkefolge: `try:
+    int("abc")
+except Exception:
+    print("En eller annen feil")
+except ValueError:
+    print("Ikke et tall")`,
+  reserve: `def les_innstillinger(filnavn):
+    try:
+        with open(filnavn) as fil:
+            return fil.read().split()
+    except FileNotFoundError:
+        return []
+
+print(les_innstillinger("valg.txt"))`,
+  riktigJson: `import json
+
+def oek(filnavn, vare):
+    with open(filnavn) as fil:
+        lager = json.load(fil)
+    lager[vare] = lager.get(vare, 0) + 1
+    with open(filnavn, "w") as fil:
+        json.dump(lager, fil)
+
+oek("lager.json", "kiwi")
+oek("lager.json", "mango")
+with open("lager.json") as fil:
+    print(fil.read())`,
+  riktigNett: `import requests
+
+def sengeplasser(nummer):
+    svar = requests.get(f"https://hytter.example/api/hytter/{nummer}")
+    if svar.status_code != 200:
+        return None
+    hytte = svar.json()
+    return hytte["senger"]
+
+print(sengeplasser(2))
+print(sengeplasser(99))`,
+  robust: `def les_poeng(filnavn):
+    poeng = {}
+    with open(filnavn) as fil:
+        for linje in fil:
+            deler = linje.strip().split(";")
+            try:
+                poeng[deler[0]] = int(deler[1])
+            except (ValueError, IndexError):
+                print("Hopper over:", linje.strip())
+    return poeng
+
+print(les_poeng("poeng.csv"))`,
+  sammen: `def les(tekst, plass):
+    try:
+        return int(tekst.split(";")[plass])
+    except (ValueError, IndexError):
+        return None
+
+print(les("4;x;9", 0), les("4;x;9", 1), les("4;x;9", 7))`,
+  sammenlign: `with open("navn.txt") as fil:
+    for linje in fil:
+        if linje == "Bo":
+            print("Uten strip")
+        if linje.strip() == "Bo":
+            print("Med strip")`,
+  sjekk: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/99")
+if svar.status_code == 200:
+    print(svar.json()["navn"])
+else:
+    print("Fikk ikke hytta. Status:", svar.status_code)`,
+  skjuler: `priser = [30, 45, 20]
+try:
+    total = sum(prisr)
+    print(total)
+except:
+    print("Prisene er ikke tall")`,
+  skrivTall: `with open("poeng.txt", "w") as fil:
+    fil.write(42)`,
+  skrivTallRiktig: `poeng = {"Ada": 42, "Bo": 17}
+with open("poeng.txt", "w") as fil:
+    for navn, p in poeng.items():
+        fil.write(f"{navn};{p}\\n")
+
+with open("poeng.txt") as fil:
+    print(fil.read())`,
+  somE: `try:
+    print(int("3,5"))
+except ValueError as feil:
+    print("Noe gikk galt:", feil)`,
+  steg: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/2/vaer")
+data = svar.json()
+varsel = data["varsel"]
+i_morgen = varsel[1]
+print(i_morgen["temp"])
+
+kaldest = varsel[0]
+for time in varsel:
+    if time["temp"] < kaldest["temp"]:
+        kaldest = time
+print(kaldest["dag"], kaldest["temp"])`,
+  sti: `import requests
+
+nummer = 3
+svar = requests.get(f"https://hytter.example/api/hytter/{nummer}")
+print(svar.json()["navn"])`,
+  stille: `def sett_inn(saldo, belop):
+    return saldo + belop
+
+print(sett_inn(100, -500))`,
+  tallTekst: `with open("antall.txt") as fil:
+    antall = fil.read()
+print(antall + antall)
+print(int(antall) + int(antall))`,
+  textIndeks: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/2")
+print(svar.text["navn"])`,
+  tilOrdbok: `lager = {}
+with open("lager.csv") as fil:
+    for linje in fil:
+        vare, antall = linje.strip().split(",")
+        lager[vare] = lager.get(vare, 0) + int(antall)
+print(lager)`,
+  timeout: `import requests
+
+try:
+    svar = requests.get("https://hytter.example/api/treg", timeout=5)
+    print(svar.status_code)
+except requests.exceptions.Timeout:
+    print("Tjeneren brukte for lang tid.")
+except requests.exceptions.ConnectionError:
+    print("Fikk ikke kontakt.")`,
+  toGanger: `with open("navn.txt") as fil:
+    a = fil.readlines()
+    b = fil.readlines()
+print(len(a), len(b))`,
+  tolk: `import requests
+
+svar = requests.get("https://hytter.example/api/hytter/2")
+hytte = svar.json()
+print(type(hytte))
+print(hytte["navn"], hytte["senger"] + 1)`,
+  tomFeil: `with open("tom.csv") as fil:
+    for linje in fil:
+        vare, antall = linje.strip().split(",")
+        print(vare, int(antall))`,
+  tomLinje: `with open("tom.csv") as fil:
+    for linje in fil:
+        linje = linje.strip()
+        if linje == "":
+            continue
+        vare, antall = linje.split(",")
+        print(vare, int(antall))`,
+  tomListe: `import requests
+
+valg = {"fylke": "Oslo"}
+svar = requests.get("https://hytter.example/api/hytter", params=valg)
+print(svar.status_code, svar.json())`,
+  utenHopp: `with open("salg.csv") as fil:
+    for linje in fil:
+        vare, antall, pris = linje.strip().split(";")
+        print(int(antall))`,
+  utenSkift: `with open("handel.txt", "w") as fil:
+    fil.write("melk")
+    fil.write("brød")
+
+with open("handel.txt") as fil:
+    print(fil.read())`,
+  utenWith: `fil = open("dikt.txt")
+tekst = fil.read()
+fil.close()
+print(len(tekst))`,
+  utenfor: `tekster = ["4", "x", "6"]
+total = 0
+try:
+    for tekst in tekster:
+        total += int(tekst)
+except ValueError:
+    print("Hopper over", tekst)
+print(total)`,
+  utlaan: `def laan_ut(boker, laan, tittel, navn):
+    if tittel not in boker:
+        raise ValueError(f"Ukjent bok: {tittel}")
+    if boker[tittel] == 0:
+        raise RuntimeError(f"Ingen ledige: {tittel}")
+    boker[tittel] -= 1
+    laan.append((navn, tittel))
+
+def les_laan(filnavn, boker):
+    laan = []
+    with open(filnavn, encoding="utf-8") as fil:
+        for linje in fil:
+            deler = linje.strip().split(",")
+            if len(deler) != 2:
+                continue
+            navn, tittel = deler
+            try:
+                laan_ut(boker, laan, tittel, navn)
+            except (ValueError, RuntimeError):
+                continue
+    return laan
+
+boker = {"Fjord": 1, "Tinde": 2}
+print(les_laan("laan.csv", boker))
+print(boker)`,
 } as const;
 
-/** Forslagene med testene, slik Testtabell kjører dem. */
-export const EKSTRA: string[] = [
-  ...TESTER.palindrom.map(([kall]) => `${PROGRAM.palindrom}\nprint(${kall})`),
-  ...[PROGRAM.bunner1, PROGRAM.bunner2, PROGRAM.bunner3].flatMap(kode => TESTER.bunner.map(([kall]) => `${DAL}\n${kode}\nprint(${kall})`)),
-];
+export const FILER: Partial<Record<string, Record<string, string>>> = {
+  les: { "dikt.txt": DIKT }, lukket: { "dikt.txt": DIKT }, utenWith: { "dikt.txt": DIKT },
+  tallTekst: { "antall.txt": "12" },
+  prov1: { "kode.txt": "307" },
+  forLinje: { "navn.txt": NAVN }, forStrip: { "navn.txt": NAVN }, readlines: { "navn.txt": NAVN }, readline: { "navn.txt": NAVN }, toGanger: { "navn.txt": NAVN },
+  hoppForste: { "navn.txt": NAVN }, sammenlign: { "navn.txt": NAVN }, ellers: { "navn.txt": NAVN },
+  prov2: { "ord.txt": "ordliste\nbil\nbuss\ntre\ntrikk\n" },
+  lesTabell: { "temp.csv": "Oslo;4.5\nBodø;-1.0\nVardø;-6.5\n" },
+  overskrift: { "salg.csv": "vare;antall;pris\nte;3;30\nkaffe;2;45.5\n" }, utenHopp: { "salg.csv": "vare;antall;pris\nte;3;30\nkaffe;2;45.5\n" },
+  tilOrdbok: { "lager.csv": "eple,5\nbanan,8\neple,2\n" },
+  tomLinje: { "tom.csv": "eple,5\n\nbanan,8\n" }, tomFeil: { "tom.csv": "eple,5\n\nbanan,8\n" },
+  prov3: { "personer.csv": "navn,alder\nEva,41\nFinn,67\nGro,67\n" },
+  modus: { "logg.txt": "mandag\n" }, feilModus: { "logg.txt": "mandag\n" },
+  robust: { "poeng.csv": "Ada;12\nBo;syv\nCam\nDag;9\n" },
+  blokker: { "turer.txt": "sted: Lyngen\nkm: 14\n\nsted: Senja\nkm: 9\n" }, blokkerFeil: { "turer.txt": "sted: Lyngen\nkm: 14\n\nsted: Senja\nkm: 9\n" },
+  prov9: { "maalt.txt": "2.5\n\nfeil\n3.5\n" },
+  hent: TJENER, tolk: TJENER, loads: TJENER, textIndeks: TJENER, glemtJson: TJENER, lagre: TJENER, prov10: TJENER, liste: TJENER, sti: TJENER, params: TJENER, norskeTegn: TJENER,
+  dumps: TJENER, steg: TJENER, prov11: TJENER, ikkeFunnet: TJENER, sjekk: TJENER, timeout: TJENER, ikkeKontakt: TJENER, ikkeJson: TJENER, hentFunksjon: TJENER, tomListe: TJENER, prov12: TJENER,
+  hele: TJENER, statuser: TJENER, riktigNett: TJENER,
+  kolonne: { "bygg.csv": "navn,etasjer,rom\nNord,4,80\nSør,3\nØst,to,55\n" },
+  utlaan: { "laan.csv": "Ada,Fjord\nBo,Fjord\n\nCam,Tinde\nDag,Skog\n" },
+};
+
+export const VEIER = {
+  veierTry: `try:
+    alder = int(svar)
+    print("Om ti år:", alder + 10)
+except ValueError:
+    print("Bruk siffer.")
+print("Ferdig")`,
+};
+
+export const SVAR: Partial<Record<keyof typeof PROGRAM, string[]>> = {
+  spor: ["tjue", "", "20"],
+};
+
+
+export const SUMFIL = { "sum.txt": "4\nx\n6\n" };
+export const TESTER = {
+  summer: [["summer('sum.txt')", "10"]],
+} as const;
 
 export const EKSAMEN: Record<string, { vis: string; regn?: string }[]> = {
-  funksjoner: [
-    { vis: "f(3)" }, { vis: "g(f(3))" }, { vis: "f(g(3))" }, { vis: "f(f(2))" }, { vis: "f(g)" }, { vis: "g(2) + f(2)" }, { vis: "max([1, -5, 3], key=f)" }, { vis: "sorted([1, -5, 3], key=g)[0]" },
+  linje: [
+    { vis: "linje.split(';')[0]" }, { vis: "linje.split(';')[1]" }, { vis: "linje.strip().split(';')[1]" }, { vis: "int(linje.split(';')[1])" },
+    { vis: "linje[-1]" }, { vis: "int(linje.split(';')[0])" }, { vis: "linje.split(';')[2]" },
   ],
+  svar: [
+    { vis: "tekst['id']" }, { vis: "json.loads(tekst)['id']" }, { vis: "json.loads(tekst)['navn'][0]" }, { vis: "json.loads(tekst)['senger']" }, { vis: "json.loads(tekst).get('senger')" }, { vis: "tekst[0]" }, { vis: "len(json.loads(tekst))" },
+  ],
+};
+
+
+export const FILER_JSON: Partial<Record<string, Record<string, string>>> = {
+  les: LAGER, oppdater: LAGER, glemtLagre: LAGER, riktigJson: LAGER, struktur: TURER, sumKm: TURER,
+  prov10: { "poeng.json": `[
+    {"navn": "Ada", "poeng": 5},
+    {"navn": "Bo", "poeng": 8},
+    {"navn": "Ada", "poeng": 9}
+]` },
+  karakterer: { "studenter.json": `[
+    {"navn": "Ada", "karakterer": {"matte": "B", "fysikk": "A"}},
+    {"navn": "Bo", "karakterer": {"matte": "C"}}
+]` },
 };
