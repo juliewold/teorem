@@ -22,12 +22,6 @@ export function OversiktF5() {
             links: m.temaer.map(id => ({ href: `${BASE}/${id}`, label: LECTURE_F5.topics.find(t => t.id === id)?.title ?? "" })),
           }))} />
         </LectureOverviewSection>
-        <LectureOverviewSection title="Kilder">
-          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Oppgavene er laget for Teorem i eksamensformat.</p>
-          <ul>
-            {mal.map((m, i) => <li key={i}>{m.kode} {m.tekst} <span className="itgk-merk">{m.kilder.join(", ")}</span></li>)}
-          </ul>
-        </LectureOverviewSection>
       </LectureOverviewSections>
     </div>
   );

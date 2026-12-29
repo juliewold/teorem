@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Oppgavetekst } from "../shared/oppgave";
 
 // Tema 15.1: fra oppgavetekst til krav.
@@ -48,7 +48,6 @@ export function TemaLes() {
       />
       <p>Oppgaven har ofte et eksempel med et kall og et svar. Bruk det til å kontrollere at du har forstått regelen. Men skriv aldri tall eller navn fra eksemplet inn i funksjonen, for den blir prøvd med andre data.</p>
       <VanligFeil>Å skrive ut svaret når teksten sier «returner». Det ser riktig ut på skjermen, men funksjonen som kaller din, får None.</VanligFeil>
-      <Husk>Inn, ut, regel, spesielt.</Husk>
 
       <ProvSelv svar={<>
         <p><b>Inn:</b> en liste med tekster og et heltall. <b>Ut:</b> én tekst, eller None. <b>Regel:</b> blant navnene med høyst <code>maks</code> tegn (<code>&lt;=</code>), velg det lengste. <b>Spesielt:</b> ingen navn er korte nok, og da skal None ut. Det gjelder også en tom liste. Er to like lange, skal det første velges, så sammenligningen må være <code>&gt;</code>.</p>

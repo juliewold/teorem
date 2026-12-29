@@ -30,12 +30,6 @@ export function OversiktF1() {
           <p><KunnskapsTag type="maa" /> Stoffet testes direkte på eksamen, og du må kunne bruke det uten hjelp.</p>
           <p>Typer, operatorer og konvertering kommer i forelesning 2. Sammenligning og <code>if</code> kommer etter det.</p>
         </LectureOverviewSection>
-        <LectureOverviewSection title="Kilder">
-          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
-          <ul>
-            {mal.map((m, i) => <li key={i}>{m.kode} {m.tekst} <span className="itgk-merk">{m.kilder.join(", ")}</span></li>)}
-          </ul>
-        </LectureOverviewSection>
       </LectureOverviewSections>
     </div>
   );

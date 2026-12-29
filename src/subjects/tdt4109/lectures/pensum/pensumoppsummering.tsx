@@ -53,6 +53,7 @@ export function PensumOppsummering() {
         <Innholdsliste tittel="Forelesningene" deler={FORELESNINGER} search={search} />
         <Innholdsliste tittel="På tvers av forelesningene" deler={PA_TVERS} search={search} />
       </nav>
+      <p className="itgk-merk">Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Oppgavene er laget for Teorem i eksamensformat.</p>
 
       {[...FORELESNINGER, ...PA_TVERS].map(({ id, nr, tittel, href, C }) => (
         <section key={id} id={id} aria-labelledby={`${id}-tittel`}>

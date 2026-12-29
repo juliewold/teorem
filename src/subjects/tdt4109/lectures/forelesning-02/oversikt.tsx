@@ -32,12 +32,6 @@ export function OversiktF2() {
           <p><KunnskapsTag type="slaa" /> Du må vite at det finnes. Detaljene står i funksjonsarket eller Python-dokumentasjonen.</p>
           <p><KunnskapsTag type="grunn" /> Avrundingsfeil, overflyt og underflyt er pensum, men ikke eksamen. Forklaringen står nederst i tema 2.5.</p>
         </LectureOverviewSection>
-        <LectureOverviewSection title="Kilder">
-          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
-          <ul>
-            {mal.map((m, i) => <li key={i}>{m.kode} {m.tekst} <span className="itgk-merk">{m.kilder.join(", ")}</span></li>)}
-          </ul>
-        </LectureOverviewSection>
       </LectureOverviewSections>
     </div>
   );
