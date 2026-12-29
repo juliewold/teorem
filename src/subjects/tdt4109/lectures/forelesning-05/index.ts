@@ -4,6 +4,7 @@ import { defineLecture } from "../../../../components/lecture/LectureDefinition/
 // Oversikten står i oversikt.tsx og læringsmålene i laeringsmal.ts. Denne filen laster ingen komponenter.
 export const LECTURE_F5 = defineLecture({
   key: "f5",
+  progressLectureKey: "v2-f5",
   heading: "Forelesning 5",
   title: "Løkker",
   status: "ready",

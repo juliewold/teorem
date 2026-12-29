@@ -25,7 +25,7 @@ export type LectureTopicPageProps<Theme extends LectureTheme> = {
   subjectCode: string;
   // Tilbakelenken øverst. Fagsiden er innholdsfortegnelsen for forelesningene.
   subjectHref: string;
-  lecture: { key: string; heading: string; title: string };
+  lecture: { key: string; heading: string; title: string; progressLectureKey?: string };
   // Adressen til forelesningen. Temaene får adressen base + "/" + tema-ID.
   base: string;
   themes: readonly Theme[];
@@ -53,7 +53,7 @@ function LectureTopicPageWithProgress<Theme extends LectureTheme>({
   userId, subjectId, subjectCode, subjectHref, lecture, base, themes, lectures, theme,
   kicker, goals, overview, overviewClassName = "lec-ov", onBodyRendered,
 }: LectureTopicPageProps<Theme> & { userId?: string }) {
-  const topicProgress = useLectureTopicProgress(userId, lecture.key, subjectId);
+  const topicProgress = useLectureTopicProgress(userId, lecture.progressLectureKey ?? lecture.key, subjectId);
   const { search } = useLocation();
   // Adressen bruker tema-ID, ikke posisjon i listen. Ukjent ID viser oversiktssiden.
   const idx = temaIndex(themes, theme);
