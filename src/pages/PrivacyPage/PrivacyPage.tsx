@@ -13,7 +13,7 @@ export const PrivacyPage = () => {
 
       <p className="page-description">
         Her forklarer vi hvilke personopplysninger Teorem behandler, hvorfor, og hvilke rettigheter du har.
-        Sist oppdatert: 22. desember 2026.
+        Sist oppdatert: 29. desember 2026.
       </p>
 
       <section className="privacy-section">
@@ -42,8 +42,9 @@ export const PrivacyPage = () => {
           <li>
             <strong>Lokal lagring i nettleseren:</strong> innloggingen din og enkelte innstillinger, som tema og
             innstillinger i forelesningsspilleren, lagres i nettleseren din. Innloggingen er nødvendig for at tjenesten
-            skal fungere. Innstillingene er valg du gjør selv, og de inneholder ingen personopplysninger om deg. Disse
-            opplysningene slettes ikke automatisk når du sletter kontoen.
+            skal fungere. Innstillingene er valg du gjør selv, og de inneholder ingen personopplysninger om deg. Kode du
+            skriver i kodeeditoren, lagres også bare i nettleseren din. Den sendes ikke til oss. Disse opplysningene
+            slettes ikke automatisk når du sletter kontoen.
           </li>
           <li>
             <strong>Tekniske logger:</strong> tjenestene som driver nettsiden (hosting og database) registrerer

@@ -9,13 +9,15 @@ type Props = {
   sidebar: ReactNode;
   sidebarOpen: boolean;
   onToggleSidebar: () => void;
+  // Shown beside the show button while the panel is hidden.
+  toolbarAction?: ReactNode;
   children: ReactNode;
 };
 
 // The lecture panel starts directly under the global top bar. Its top row holds the back link and the hide button.
 // When the panel is hidden, the content takes the full width and a show button sits above the content.
 // The panel is only hidden with CSS, so its links stay in the page.
-export function LectureLayout({ backHref, backLabel, sidebar, sidebarOpen, onToggleSidebar, children }: Props) {
+export function LectureLayout({ backHref, backLabel, sidebar, sidebarOpen, onToggleSidebar, toolbarAction, children }: Props) {
   const layoutRef = useRef<HTMLDivElement>(null);
 
   // The panel sticks just below the global top bar. Its height is measured, so it follows wrapping on narrow screens.
@@ -83,6 +85,7 @@ export function LectureLayout({ backHref, backLabel, sidebar, sidebarOpen, onTog
               <PanelLeftOpen size={18} aria-hidden="true" />
               <span>Vis temaer</span>
             </button>
+            {toolbarAction}
           </div>
         )}
         {children}

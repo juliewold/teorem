@@ -9,6 +9,7 @@ import { SUBJECT_ID } from "./lectures/routes.ts";
 export const tdt4109: SubjectModule = {
   settings: {
     lectureModule: true,
+    codeEditor: { language: "python" },
   },
   lectures: lectureCourse({
     subjectId: SUBJECT_ID,

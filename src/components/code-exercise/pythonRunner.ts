@@ -1,39 +1,14 @@
-// Kjører studentens kode i en ny, sandboxet iframe for hver kjøring. Iframen har egen opprinnelse, så koden
-// får ikke tilgang til Teorems innlogging, lagring eller API-er. Forelderen styrer tidsgrensene og fjerner iframen
-// når kjøringen er ferdig, uansett om den lyktes. Da kan ingen tilstand fra én kjøring påvirke en annen.
+// Kjører studentens kode i en ny, sandboxet iframe (sandkasse.ts) for hver kjøring. Forelderen styrer tidsgrensene
+// og fjerner iframen når kjøringen er ferdig, uansett om den lyktes. Da kan ingen tilstand fra én kjøring påvirke
+// en annen.
 import KJOREMILJO_JS from "./kjoremiljo.js?raw";
 import KJOREMILJO_PY from "./kjoremiljo.py?raw";
 import { byggOppsett, validerUt, type Ut } from "./kjoremiljoProtokoll";
+import { lagSandkasse } from "./sandkasse";
 import type { Feil, Kodeoppgave, Testsvar } from "./types";
 
 export const TIDSGRENSE_KJORING_MS = 4000;
 export const TIDSGRENSE_LASTING_MS = 60000;
-
-/** Innholdspolicyen for iframen. Den tillater bare Pyodide fra jsDelivr, og ingen annen nettverkstilgang. */
-const CSP = [
-  "default-src 'none'",
-  "script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
-  "worker-src blob:",
-  "connect-src https://cdn.jsdelivr.net",
-  "style-src 'unsafe-inline'",
-  "img-src 'none'",
-  "base-uri 'none'",
-  "form-action 'none'",
-].join("; ");
-
-// Iframen starter workeren fra en blob-URL og videresender meldinger mellom forelderen og workeren.
-// Workeren kjører på egen tråd, så en endeløs løkke ikke blokkerer siden, også i Safari.
-const WORKER_SOM_TEKST = JSON.stringify(KJOREMILJO_JS).replace(/</g, "\\u003c");
-const SIDE = `<!doctype html><html lang="nb"><head><meta charset="utf-8">` +
-  `<meta http-equiv="Content-Security-Policy" content="${CSP}"></head>` +
-  `<body><script type="module">` +
-  `try {` +
-  `const arbeider = new Worker(URL.createObjectURL(new Blob([${WORKER_SOM_TEKST}], { type: "text/javascript" })));` +
-  `arbeider.onmessage = (e) => parent.postMessage(e.data, "*");` +
-  `arbeider.onerror = () => parent.postMessage({ type: "lastefeil" }, "*");` +
-  `window.addEventListener("message", (e) => { if (e.source === parent) arbeider.postMessage(e.data); });` +
-  `} catch (e) { parent.postMessage({ type: "lastefeil", melding: String(e) }, "*"); }` +
-  `</script></body></html>`;
 
 export type Kjoring =
   | { status: "ferdig"; utskrift: string; feil: Feil | null; tester: Testsvar[] }
@@ -121,13 +96,7 @@ export async function kjorPython(
     return { status: "ugyldig", melding: e instanceof Error ? e.message : String(e) };
   }
 
-  const frame = document.createElement("iframe");
-  frame.setAttribute("sandbox", "allow-scripts");
-  frame.setAttribute("title", "Kjøring av kode");
-  frame.setAttribute("aria-hidden", "true");
-  frame.tabIndex = -1;
-  frame.style.display = "none";
-  frame.srcdoc = SIDE;
+  const frame = lagSandkasse(KJOREMILJO_JS);
   const kanal = lagKanal(frame);
   document.body.appendChild(frame);
   // Hvilken del av kjøringen som pågår, så en tidsgrense gir riktig melding.

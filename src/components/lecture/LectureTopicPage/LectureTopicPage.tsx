@@ -3,6 +3,9 @@
 // sidepanel, forrige/neste og lesestatus er felles.
 import * as React from "react";
 import { useLocation } from "react-router-dom";
+import { SquareTerminal } from "lucide-react";
+import { subjectConfig } from "../../../services/subjects/subjectConfig";
+import { openCodeWindow } from "../../code-editor/codeWindowStore";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 import { LectureTopicProgress } from "../../progress/LectureTopicProgress/LectureTopicProgress";
 import { useLectureTopicProgress } from "../../progress/LectureTopicProgress/useLectureTopicProgress";
@@ -56,6 +59,7 @@ function LectureTopicPageWithProgress<Theme extends LectureTheme>({
   const idx = temaIndex(themes, theme);
   const cur = idx >= 0 ? themes[idx] : null;
   const [sidebarOpen, toggleSidebar] = useLectureSidebarOpen();
+  const openEditor = subjectConfig(subjectId).codeEditor ? openCodeWindow : undefined;
 
   React.useLayoutEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -78,12 +82,17 @@ function LectureTopicPageWithProgress<Theme extends LectureTheme>({
 
   const sidebar = (
     <LectureSidebar subjectCode={subjectCode} lectures={sidebarLectures} currentLectureKey={lecture.key}
-      overviewHref={base} themes={sidebarThemes} activeThemeId={cur ? cur.id : null} />
+      overviewHref={base} themes={sidebarThemes} activeThemeId={cur ? cur.id : null} onOpenEditor={openEditor} />
   );
 
   return (
     <LectureLayout backHref={subjectHref} backLabel="Fagsiden" sidebar={sidebar}
-      sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar}>
+      sidebarOpen={sidebarOpen} onToggleSidebar={toggleSidebar} toolbarAction={openEditor && (
+        <button type="button" className="lec-toggle" onClick={openEditor}>
+          <SquareTerminal size={18} aria-hidden="true" />
+          <span>Åpne kodeeditor</span>
+        </button>
+      )}>
       {cur && <LectureOverviewHeader title={cur.title} kicker={kicker(cur)} />}
       {cur ? (
         <div key={lecture.key + "-" + idx} className="lec-body">
