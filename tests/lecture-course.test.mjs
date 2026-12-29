@@ -37,7 +37,7 @@ test("the subject module of TDT4109 gets its lectures from the shared module, in
   assert.equal(typeof tdt4109.lectures.pensum, "function");
   const groups = await tdt4109.lectures.pensum();
   const keys = groups[0].items.map(item => item.id);
-  assert.deepEqual(keys, Array.from({ length: 12 }, (_, i) => `f${i + 1}`));
+  assert.deepEqual(keys, Array.from({ length: 15 }, (_, i) => `f${i + 1}`));
 });
 
 test("the shared module does not load the lecture pages until they are opened", () => {
