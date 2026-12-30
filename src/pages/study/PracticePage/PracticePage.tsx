@@ -10,7 +10,8 @@ import { useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { AuthContext } from "../../../context/AuthContext/AuthContext";
 
 import { subjectConfig } from "../../../services/subjects/subjectConfig";
-import { practiceQuestions, type PracticeQuestion } from "../../../subjects/practiceQuestions";
+import { practiceQuestions, practiceSections, type PracticeQuestion } from "../../../subjects/practiceQuestions";
+import { EMPTY_ANSWER, describeUserAnswer, isAnswerComplete, isAnswerCorrect, type AnswerState, type CodeRun } from "../../../services/practice/practiceAnswerRules";
 
 import { getPracticeStatistics, getPracticeTopicStatistics } from "../../../services/practice/practiceStatistics";
 import { getTopicMasteryStatistics } from "../../../services/practice/practiceQuestionProgress";
@@ -18,7 +19,7 @@ import { clearPracticeSessions, loadPracticeSessions, clearPracticeSessionsForSu
 import { clearActivePracticeSession, flushActivePracticeSessions, clearAllActivePracticeSessions, getActivePracticeSession, loadActivePracticeSessions, saveActivePracticeSession, type ActivePracticeMode, type StoredActivePracticeSession } from "../../../services/practice/practiceActiveSession";
 import { getIncorrectQuestionIds } from "../../../services/practice/practiceMistakes";
 import { selectPracticeQuestions, type PracticeSelectionMode } from "../../../services/practice/practiceQuestionSelection";
-import type { QuestionType, Difficulty, QuestionAmount, PracticeStage } from "./practiceTypes";
+import { QUESTION_TYPE_LABEL, type QuestionType, type Difficulty, type QuestionAmount, type PracticeStage } from "./practiceTypes";
 import { PracticeSessionView } from "./PracticeSessionView";
 import { PracticeResultView } from "./PracticeResultView";
 import { PracticeSetupView } from "./PracticeSetupView";
@@ -179,6 +180,11 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
 
   const [numberAnswer, setNumberAnswer] = useState("");
 
+  const [fillAnswer, setFillAnswer] = useState("");
+
+  // The last run of the current code task. Null until the student has run it.
+  const [codeRun, setCodeRun] = useState<CodeRun | null>(null);
+
   const [isAnswerChecked, setIsAnswerChecked] = useState(false);
 
   const [correctAnswers, setCorrectAnswers] = useState(0);
@@ -230,6 +236,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
       currentQuestionIndex,
       selectedOption,
       numberAnswer,
+      fillAnswer,
       isAnswerChecked,
       correctAnswers,
       answers: sessionAnswers,
@@ -250,6 +257,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     currentQuestionIndex,
     selectedOption,
     numberAnswer,
+    fillAnswer,
     isAnswerChecked,
     correctAnswers,
     sessionAnswers,
@@ -300,11 +308,9 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
 
   const estimatedMinutes = Math.max(1, Math.round(actualQuestionAmount * 1.5));
 
-  const selectedQuestionTypeLabel = {
-    mixed: "Blandet",
-    "multiple-choice": "Flervalg",
-    "number-answer": "Tallsvar",
-  }[questionType];
+  const selectedQuestionTypeLabel = questionType === "mixed"
+    ? "Blandet"
+    : QUESTION_TYPE_LABEL[questionType];
 
   const selectedDifficultyLabel = {
     mixed: "Blandet",
@@ -365,6 +371,8 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setSessionStartedAt(new Date().toISOString());
     setSelectedOption("");
     setNumberAnswer("");
+    setFillAnswer("");
+    setCodeRun(null);
     setIsAnswerChecked(false);
     setPracticeMode("standard");
     setStage("session");
@@ -388,31 +396,25 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setSessionStartedAt(new Date().toISOString());
     setSelectedOption("");
     setNumberAnswer("");
+    setFillAnswer("");
+    setCodeRun(null);
     setIsAnswerChecked(false);
     setPracticeMode("mistakes");
     setStage("session");
     setExpandedResultQuestions(new Set());
   };
 
-  const isCurrentAnswerCorrect = () => {
-    if (!currentQuestion) {
-      return false;
-    }
+  const answerState: AnswerState = { ...EMPTY_ANSWER, choice: selectedOption, number: numberAnswer, fill: fillAnswer, codeRun };
 
-    if (currentQuestion.type === "multiple-choice") {
-      return selectedOption === currentQuestion.correctAnswer;
-    }
+  const isCurrentAnswerCorrect = () =>
+    currentQuestion ? isAnswerCorrect(currentQuestion, answerState) : false;
 
-    const parsedAnswer = Number(numberAnswer);
-
-    return (
-      Number.isFinite(parsedAnswer) &&
-      parsedAnswer === currentQuestion.correctAnswer
-    );
-  };
+  const currentSection = currentQuestion?.sectionId
+    ? practiceSections.find(section => section.id === currentQuestion.sectionId && section.subjectId === subjectId)
+    : undefined;
 
   const handleCheckAnswer = () => {
-    if (!currentQuestion || isAnswerChecked || !subjectId) {
+    if (!currentQuestion || isAnswerChecked || !subjectId || !isAnswerComplete(currentQuestion, answerState)) {
       return;
     }
 
@@ -428,10 +430,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
       topic: currentQuestion.topic,
       difficulty: currentQuestion.difficulty,
       questionType: currentQuestion.type,
-      userAnswer:
-        currentQuestion.type === "multiple-choice"
-          ? selectedOption
-          : numberAnswer,
+      userAnswer: describeUserAnswer(currentQuestion, answerState),
       correct: answerIsCorrect,
       answeredAt: new Date().toISOString(),
     };
@@ -483,6 +482,8 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
 
     setSelectedOption("");
     setNumberAnswer("");
+    setFillAnswer("");
+    setCodeRun(null);
     setIsAnswerChecked(false);
   };
 
@@ -495,6 +496,8 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setCurrentQuestionIndex(0);
     setSelectedOption("");
     setNumberAnswer("");
+    setFillAnswer("");
+    setCodeRun(null);
     setIsAnswerChecked(false);
     setCorrectAnswers(0);
     setExpandedResultQuestions(new Set());
@@ -546,6 +549,8 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setCurrentQuestionIndex(safeQuestionIndex);
     setSelectedOption(activeSession.selectedOption);
     setNumberAnswer(activeSession.numberAnswer);
+    setFillAnswer(activeSession.fillAnswer ?? "");
+    setCodeRun(null);
     setIsAnswerChecked(activeSession.isAnswerChecked);
     setCorrectAnswers(activeSession.correctAnswers);
     setSessionAnswers(activeSession.answers);
@@ -634,14 +639,20 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
       <PracticeSessionView
         saveStatus={<PracticeSaveStatus />}
         currentQuestion={currentQuestion}
+        section={currentSection}
         isCurrentAnswerCorrect={isCurrentAnswerCorrect}
+        canCheck={currentQuestion ? isAnswerComplete(currentQuestion, answerState) : false}
         selectedOption={selectedOption}
         numberAnswer={numberAnswer}
+        fillAnswer={fillAnswer}
+        codeRun={codeRun}
         currentQuestionIndex={currentQuestionIndex}
         sessionQuestions={sessionQuestions}
         isAnswerChecked={isAnswerChecked}
         setSelectedOption={setSelectedOption}
         setNumberAnswer={setNumberAnswer}
+        setFillAnswer={setFillAnswer}
+        onCodeRun={setCodeRun}
         handleCheckAnswer={handleCheckAnswer}
         handleNextQuestion={handleNextQuestion}
       />

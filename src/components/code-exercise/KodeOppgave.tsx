@@ -16,7 +16,13 @@ const HINT_OPPGAVE = "Tab gir innrykk. Trykk Esc og så Tab for å gå videre. K
  * En kodeoppgave der studenten skriver, kjører og får tilbakemelding fra testene.
  * Hver kjøring skjer i en ny worker, med tidsgrense. Oppgaven er et objekt, så nye oppgaver trenger ingen ny kode.
  */
-export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
+export function KodeOppgave({ oppgave, onKjort, visLosning = true }: {
+  oppgave: Kodeoppgave;
+  /** Kalles med resultatet av hver kjøring, for eksempel av øvingssiden. */
+  onKjort?: (resultat: Kjoring) => void;
+  /** Løsningsforslaget vises når dette er sant. Øvingssiden skjuler det til studenten har svart. */
+  visLosning?: boolean;
+}) {
   const [kode, setKode] = useState(oppgave.startkode);
   const [fase, setFase] = useState<Fase | null>(null);
   const [resultat, setResultat] = useState<Kjoring | null>(null);
@@ -31,6 +37,7 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
     const svar = await kjorPython(oppgave, kode, setFase);
     setResultat(svar);
     setFase(null);
+    onKjort?.(svar);
   }
 
   function tilbakestill() {
@@ -55,8 +62,10 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
         <div className="kodeoppgave-faner" role="tablist" aria-label={`Kode for ${oppgave.tittel}`}>
           <button type="button" role="tab" id={`${id}-din`} aria-selected={fane === "din"} aria-controls={`${id}-din-panel`}
             className="kodeoppgave-fane" onClick={() => setFane("din")}>Din kode</button>
-          <button type="button" role="tab" id={`${id}-losning`} aria-selected={fane === "losning"} aria-controls={`${id}-losning-panel`}
-            className="kodeoppgave-fane" onClick={() => setFane("losning")}>Løsningsforslag</button>
+          {visLosning && (
+            <button type="button" role="tab" id={`${id}-losning`} aria-selected={fane === "losning"} aria-controls={`${id}-losning-panel`}
+              className="kodeoppgave-fane" onClick={() => setFane("losning")}>Løsningsforslag</button>
+          )}
         </div>
 
         {/* Begge panelene er i DOM-en, så det studenten har skrevet, er der når hen bytter tilbake. */}
@@ -64,8 +73,8 @@ export function KodeOppgave({ oppgave }: { oppgave: Kodeoppgave }) {
           <CodeEditor label={`Kode for ${oppgave.tittel}`} value={kode} disabled={kjorer} onChange={setKode} hint={HINT_OPPGAVE} />
         </div>
 
-        <div role="tabpanel" id={`${id}-losning-panel`} aria-labelledby={`${id}-losning`} hidden={fane !== "losning"} className="kodeoppgave-panel">
-          {fane === "losning" && (
+        <div role="tabpanel" id={`${id}-losning-panel`} aria-labelledby={`${id}-losning`} hidden={!visLosning || fane !== "losning"} className="kodeoppgave-panel">
+          {visLosning && fane === "losning" && (
             <div className="exam-code exam-editor-scroll">
               <PythonCode code={oppgave.losning} />
             </div>

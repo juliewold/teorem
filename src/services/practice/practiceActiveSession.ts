@@ -17,6 +17,8 @@ export type StoredActivePracticeSession = {
   currentQuestionIndex: number;
   selectedOption: string;
   numberAnswer: string;
+  /** The chosen values of a fill-in question, as JSON. Missing in sessions saved before it existed. */
+  fillAnswer?: string;
   isAnswerChecked: boolean;
   correctAnswers: number;
   answers: StoredPracticeAnswer[];

@@ -1,5 +1,7 @@
 import { supabase } from "../../lib/supabase";
 import { allRows } from "../../lib/allRows";
+import { PRACTICE_QUESTION_TYPES, type PracticeQuestionType } from "./practiceQuestionTypes";
+
 import {
   dropPracticeWrites,
   enqueuePracticeWrite,
@@ -13,7 +15,7 @@ export type StoredPracticeAnswer = {
   subjectId: string;
   topic: string;
   difficulty: "easy" | "medium" | "hard";
-  questionType: "multiple-choice" | "number-answer";
+  questionType: PracticeQuestionType;
   userAnswer?: string;
   correct: boolean;
   answeredAt: string;
@@ -55,8 +57,7 @@ const isStoredPracticeAnswer = (
     (answer.difficulty === "easy" ||
       answer.difficulty === "medium" ||
       answer.difficulty === "hard") &&
-    (answer.questionType === "multiple-choice" ||
-      answer.questionType === "number-answer") &&
+    PRACTICE_QUESTION_TYPES.includes(answer.questionType as PracticeQuestionType) &&
     (answer.userAnswer === undefined ||
       typeof answer.userAnswer === "string") &&
     typeof answer.correct === "boolean" &&
