@@ -37,7 +37,7 @@ export function TemaTeknologistakk() {
         <p>Databasen. Det må være klart hvordan data oppdateres, og hvordan databasen tåler mange samtidige forespørsler uten at samme bok blir solgt to ganger.</p>
       </LectureFold>
 
-      <p className="tdt4140-pensum">Pensum i dette temaet: Sommerville, <i>Software Engineering</i>, kap. 6.1 og 6.2 (forarbeid til torsdag 28. januar).</p>
+      <p className="tdt4140-pensum">Forelesningsreferanse, ikke bekreftet obligatorisk pensum: Sommerville, <i>Software Engineering</i>, kap. 6.1 og 6.2 (forelesningsplanen, torsdag 28. januar).</p>
     </>
   );
 }

@@ -14,7 +14,7 @@ export const LAERINGSMAL_F5: Laeringsmal[] = [
     kode: "5.2",
     tekst: "Gjøre et teknologivalg for et produkt og forklare hvordan valget påvirker produktegenskapene.",
     temaer: [2],
-    kilder: ["Læringsmål 5 på Canvas", "Sommerville, Software Engineering, kap. 6.1 og 6.2 (forarbeid til 28. januar)"],
+    kilder: ["Læringsmål 5 på Canvas", "Forelesningsreferanse, ikke bekreftet obligatorisk pensum: Sommerville, Software Engineering, kap. 6.1 og 6.2 (forelesningsplanen 28. januar)"],
     kunnskap: "maa",
   },
 ];

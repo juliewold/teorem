@@ -1,5 +1,5 @@
 // Læringsmålene for forelesning 4. Kilden er læringsmål 4 på Canvas for TDT4140 vår 2027 (kvalitet i programvare) og pensumlisten.
-// Kunnskapsmerkene er Teorems vurdering, se merknaden i forelesning 1.
+// Støttekilden om software teaming er ikke bekreftet pensum. Kunnskapsmerkene er Teorems vurdering, se merknaden i forelesning 1.
 import type { Laeringsmal } from "../../../../components/lecture/LectureDefinition/laeringsmal.ts";
 
 export const LAERINGSMAL_F4: Laeringsmal[] = [
@@ -12,9 +12,9 @@ export const LAERINGSMAL_F4: Laeringsmal[] = [
   },
   {
     kode: "4.2",
-    tekst: "Forklare hvordan parprogrammering og testdrevet utvikling påvirker kvaliteten i teamet.",
+    tekst: "Forklare hvordan parprogrammering, testdrevet utvikling og kjennetegn ved effektivt teamarbeid påvirker kvaliteten i teamet.",
     temaer: [2],
-    kilder: ["Læringsmål 4 på Canvas", "Kniberg, Scrum and XP from the Trenches, part thirteen og fourteen", "Parprogrammering og testdrevet utvikling (lenker på Canvas)"],
+    kilder: ["Læringsmål 4 på Canvas", "Kniberg, Scrum and XP from the Trenches, part thirteen og fourteen", "Parprogrammering og testdrevet utvikling (lenker på Canvas)", "Støttekilde, ikke pensum: Dingsøyr, Strode og Lindsjørn (2022)"],
     kunnskap: "grunn",
   },
 ];

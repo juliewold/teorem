@@ -4,7 +4,7 @@ import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTab
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 
 // Tema 3.3: Kanban og forskjellen til Scrum. Figuren viser grensen for arbeid i gang, som er kjernen i Kanban.
-// Tabellen dekker kapitlene i Kanban and Scrum om hva Scrum foreskriver, og hva Kanban ikke gjør.
+// Tabellen og teksten dekker kapitlene i Kanban and Scrum. Kapitteltitlene i pensumlisten er grunnlaget.
 export function TemaKanban() {
   return (
     <>
@@ -35,7 +35,9 @@ export function TemaKanban() {
         ]}
       />
 
-      <p>Begge metodene er lean og agile, og de er empiriske: teamet justerer arbeidsmåten ut fra erfaring. De kan brukes samtidig på flere produkter. Forskjellen er hvor grensen settes: i tid, per sprint, eller i arbeid, per kolonne. Forskjellene er ofte mindre enn de ser ut til, og boka oppsummerer dem i det siste kapitlet.</p>
+      <p>Begge metodene er lean og agile, og de er empiriske: teamet justerer arbeidsmåten ut fra erfaring. De kan brukes samtidig på flere produkter. Forskjellen er hvor grensen settes: i tid, per sprint, eller i arbeid, per kolonne.</p>
+
+      <p>Forskjellene er ofte mindre enn de ser ut til. Scrum-tavlen nullstilles mellom sprintene, mens Kanban-tavlen beholder arbeidet fra dag til dag. Boka sammenligner de to tavlene i et eksempel, og oppsummerer forskjellene til slutt. Tabellen over kan brukes som sjekkliste.</p>
 
       <CommonMistake>
         <p>At Kanban betyr at det ikke finnes planlegging. Riktig: planleggingen skjer hele tiden, og grensen styrer hvor mye som er i gang.</p>
@@ -47,7 +49,7 @@ export function TemaKanban() {
         <p>Ingen nye elementer tas inn før noe flyttes til Ferdig. Teamet hjelper hverandre med det som er i gang først, slik at arbeidet blir ferdig og ikke hoper seg opp.</p>
       </LectureFold>
 
-      <p className="tdt4140-pensum">Pensum i dette temaet: Kniberg og Skarin, <i>Kanban and Scrum</i>, kap. 1–16. Tabellen dekker kapitlene 3, 4 og 7–13. Teksten over dekker kapitlene 1, 2, 5, 6 og 14–16.</p>
+      <p className="tdt4140-pensum">Pensum i dette temaet: Kniberg og Skarin, <i>Kanban and Scrum</i>, kap. 1–16. Tabellen dekker kapitlene 3, 4 og 7–13. Teksten dekker kapitlene 1, 2, 5, 6 og 14–16. Teorem forklarer hovedpoengene. Detaljene står i boka.</p>
     </>
   );
 }

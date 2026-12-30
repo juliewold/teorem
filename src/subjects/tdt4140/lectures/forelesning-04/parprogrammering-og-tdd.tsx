@@ -3,12 +3,13 @@ import { CommonMistake } from "../../../../components/lesson/LessonNote/LessonNo
 import { LessonTable } from "../../../../components/lesson/LessonTable/LessonTable";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 
-// Tema 4.2: praksiser som gir kvalitet i teamet. Lenkene på Canvas om parprogrammering og testdrevet utvikling er
-// digitalt materiale. Dette temaet forklarer parprogrammering og testdrevet utvikling, og ikke software teaming.
+// Tema 4.2: praksiser som gir kvalitet i teamet, og software teaming. Lenkene på Canvas om parprogrammering,
+// testdrevet utvikling og software teaming er digitalt materiale. Teksten forklarer dem. Modellen om software teaming er
+// en støttekilde (Dingsøyr, Strode og Lindsjørn, 2022), ikke bekreftet pensum.
 export function TemaParprogrammeringOgTdd() {
   return (
     <>
-      <p>Kvalitet bygges i hverdagen, ikke bare i testfasen. To praksiser som gjør det synlig, er parprogrammering og testdrevet utvikling.</p>
+      <p>Kvalitet bygges i hverdagen, ikke bare i testfasen. To praksiser gjør det synlig: parprogrammering og testdrevet utvikling. Begge bygger på at teamet arbeider sammen, ikke hver for seg.</p>
 
       <div className="tdt4140-figur">
         <Svg label="Testdrevet utvikling i tre steg: skriv en test som feiler, skriv minimal kode som får testen til å passere, og rydd opp uten å endre oppførselen. Så starter syklusen på nytt." width={400} height={170}>
@@ -35,13 +36,31 @@ export function TemaParprogrammeringOgTdd() {
         <p>At parprogrammering betyr dobbelt arbeid. Riktig: arbeidet deles mellom to, og kunnskapen spres i teamet.</p>
       </CommonMistake>
 
+      <h3>Software teaming</h3>
+      <p>Et team er mer enn en gruppe personer som jobber på samme prosjekt. Forskning på agile team peker på fem kjennetegn ved effektivt teamarbeid, og på at teamet trenger felles mekanismer for å koordinere seg.</p>
+
+      <LessonTable
+        label="Kjennetegn ved effektivt agilt teamarbeid"
+        rowNames
+        columns={["Kjennetegn", "Hva det betyr", "Eksempel i bytteappen"]}
+        rows={[
+          ["Delt ledelse", "Ansvaret for å lede arbeidet ligger ikke hos én person", "Flere i teamet kan foreslå neste steg i planen"],
+          ["Teamorientering", "Medlemmene prioriterer teamets mål foran egne", "Den som er ferdig, hjelper med det som står igjen"],
+          ["Redundans", "Flere kan gjøre samme oppgave, så arbeidet ikke stopper når én er borte", "To i teamet kan gjøre en testkjøring"],
+          ["Tilpasningsevne", "Teamet endrer plan når situasjonen endrer seg", "Planen endres når en del er forsinket"],
+          ["Gjensidig tilbakemelding", "Teamet gir hverandre tilbakemelding på arbeidet", "Kodegjennomgang mellom to i teamet"],
+        ]}
+      />
+
+      <p>Koordineringsmekanismer, som daglige møter og en felles tavle, gjør at kjennetegnene virker i praksis. Uten dem blir teamet en samling enkeltpersoner.</p>
+
       <h3>Prøv selv</h3>
-      <p>Hvorfor skriver man testen før koden i testdrevet utvikling, og hva gjør det med kravet?</p>
+      <p>To i teamet er borte i en uke. Hvilke av kjennetegnene gjør at arbeidet fortsetter?</p>
       <LectureFold title="Løsning" reveal={{ vis: "Vis svar", skjul: "Skjul svar" }}>
-        <p>Testen gjør kravet konkret før koden finnes. Kravet blir kontrollerbart, slik vi så i forelesning 2, og koden holdes til det som er avtalt.</p>
+        <p>Redundans, fordi andre kan ta over oppgavene, og koordinering, fordi planen og tavlen viser hva som står igjen. Delt ledelse og gjensidig tilbakemelding gjør det lettere å fordele arbeidet på nytt.</p>
       </LectureFold>
 
-      <p className="tdt4140-pensum">Pensum i dette temaet: Kniberg, <i>Scrum and XP from the Trenches</i>, part thirteen (Scrum kombinert med XP) og part fourteen (testing). Digital undervisning: lenkene om parprogrammering og testdrevet utvikling på Canvas.</p>
+      <p className="tdt4140-pensum">Pensum i dette temaet: Kniberg, <i>Scrum and XP from the Trenches</i>, part thirteen (Scrum kombinert med XP) og part fourteen (testing). Digital undervisning: lenkene om parprogrammering og testdrevet utvikling på Canvas. Støttekilde, ikke bekreftet pensum: Dingsøyr, Strode og Lindsjørn, <i>Agile Teamwork Effectiveness Model</i> (Empirical Software Engineering, 2022).</p>
     </>
   );
 }

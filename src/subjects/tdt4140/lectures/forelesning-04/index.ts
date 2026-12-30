@@ -8,7 +8,7 @@ export const LECTURE_F4 = defineLecture({
   status: "ready",
   topics: [
     { id: 1, label: "4.1", title: "Testing og defekter" },
-    { id: 2, label: "4.2", title: "Parprogrammering og testdrevet utvikling" },
+    { id: 2, label: "4.2", title: "Parprogrammering, testdrevet utvikling og software teaming" },
     { id: 3, label: "", title: "Oppsummering og prøv selv" },
   ],
   loadContent: () => import("./content.tsx").then(module => module.content),
