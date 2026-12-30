@@ -6,7 +6,7 @@ import { Utregning } from "../shared/utregning";
 import { Deler } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
 
-// Tema 2.3: f-strenger setter verdier inn i tekst.
+// Tema 2.8: f-strenger setter verdier inn i tekst.
 export function TemaFStrenger() {
   return (
     <div className="itgk-tema">

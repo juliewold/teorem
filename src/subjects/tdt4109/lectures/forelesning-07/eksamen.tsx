@@ -7,7 +7,7 @@ import { Testtabell } from "../shared/valg";
 import { EKSAMEN, PROGRAM, TESTER } from "./eksempler";
 import { KOMPRIMER } from "./oppgaver";
 
-// Tema 7.11: oppgaver med tekst.
+// Tema 7.14: oppgaver med tekst.
 export function TemaEksamen() {
   return (
     <div className="itgk-tema">

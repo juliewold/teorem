@@ -1,7 +1,7 @@
 import { Alert } from "../../../components/ui/Alert/Alert";
 import { Button } from "../../../components/ui/Button/Button";
 import { SubjectPageHeader } from "../../../components/subjects/SubjectPageHeader/SubjectPageHeader";
-import { BookOpen, Check, ChevronRight, Clock3, Layers3, ListChecks, Play, RotateCcw, SlidersHorizontal, Sparkles, Target, Brain, ChevronDown, History, Trash2 } from "lucide-react";
+import { Braces, Terminal, BookOpen, Check, ChevronRight, Clock3, Layers3, ListChecks, Play, RotateCcw, SlidersHorizontal, Sparkles, Target, Brain, ChevronDown, History, Trash2 } from "lucide-react";
 import type { StoredActivePracticeSession } from "../../../services/practice/practiceActiveSession";
 import type { PracticeSelectionMode } from "../../../services/practice/practiceQuestionSelection";
 import type { ReactNode, SetStateAction } from "react";
@@ -344,7 +344,7 @@ export function PracticeSetupView({
 
                 <div>
                   <strong>Blandet</strong>
-                  <span>Flervalg og tallsvar</span>
+                  <span>Alle oppgavetyper</span>
                 </div>
               </label>
 
@@ -391,6 +391,69 @@ export function PracticeSetupView({
                 <div>
                   <strong>Tallsvar</strong>
                   <span>Skriv inn svaret selv</span>
+                </div>
+              </label>
+              <label
+                className={`option-card ${
+                  questionType === "true-false-error" ? "option-card-selected" : ""
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="question-type"
+                  checked={questionType === "true-false-error"}
+                  onChange={() => setQuestionType("true-false-error")}
+                />
+
+                <div className="option-card-icon">
+                  <Brain size={21} />
+                </div>
+
+                <div>
+                  <strong>True, False eller Error</strong>
+                  <span>Hva gir uttrykket i koden?</span>
+                </div>
+              </label>
+              <label
+                className={`option-card ${
+                  questionType === "fill-in" ? "option-card-selected" : ""
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="question-type"
+                  checked={questionType === "fill-in"}
+                  onChange={() => setQuestionType("fill-in")}
+                />
+
+                <div className="option-card-icon">
+                  <Braces size={21} />
+                </div>
+
+                <div>
+                  <strong>Utfylling</strong>
+                  <span>Fyll inn det som mangler i koden</span>
+                </div>
+              </label>
+              <label
+                className={`option-card ${
+                  questionType === "code" ? "option-card-selected" : ""
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="question-type"
+                  checked={questionType === "code"}
+                  onChange={() => setQuestionType("code")}
+                />
+
+                <div className="option-card-icon">
+                  <Terminal size={21} />
+                </div>
+
+                <div>
+                  <strong>Programmering</strong>
+                  <span>Skriv kode som tester sjekker</span>
                 </div>
               </label>
             </div>

@@ -38,7 +38,7 @@ function LoadedLecture({ lecture, content, subjectId, subjectCode, subjectHref, 
       subjectId={subjectId}
       subjectCode={subjectCode}
       subjectHref={subjectHref}
-      lecture={{ key: lecture.key, heading: lecture.heading, title: lecture.title }}
+      lecture={{ key: lecture.key, heading: lecture.heading, title: lecture.title, progressLectureKey: lecture.progressLectureKey }}
       base={base}
       themes={themes}
       lectures={lectures}

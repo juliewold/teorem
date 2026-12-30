@@ -4,7 +4,7 @@ import { Husk, Tabell, VanligFeil } from "../shared/innhold";
 import { KodeMedUtskrift } from "../shared/kode";
 import { PROGRAM } from "./eksempler";
 
-// Tema 2.1: hva print gjør med verdiene den får.
+// Tema 2.7: hva print gjør med verdiene den får.
 export function TemaSkriveUt() {
   return (
     <div className="itgk-tema">

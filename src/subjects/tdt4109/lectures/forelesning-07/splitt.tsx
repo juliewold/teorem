@@ -8,7 +8,7 @@ import { SUM_KOMMA } from "./oppgaver";
 
 const rad = (uttrykk: string, regel: string) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} utenType />, regel];
 
-// Tema 7.8: split.
+// Tema 7.10: split.
 export function TemaSplitt() {
   return (
     <div className="itgk-tema">
@@ -58,7 +58,7 @@ export function TemaSplitt() {
       <p>Del linjen, gjør hvert element om til et tall, og legg sammen.</p>
       <KodeOppgave oppgave={SUM_KOMMA} />
       <h3>Først linjer, så deler</h3>
-      <p>Har du flere linjer, deler du to ganger. Først på linjeskift, og så hver linje på skilletegnet. Slik leses de fleste datafiler, og du møter det igjen i forelesning 10.</p>
+      <p>Har du flere linjer, deler du to ganger. Først på linjeskift, og så hver linje på skilletegnet. Slik leses de fleste datafiler, og du møter det igjen i forelesning 11.</p>
       <KodeMedUtskrift kode={PROGRAM.linjer} />
       <VanligFeil><code>int(linje.split(","))</code> gir TypeError. <code>int</code> tar én tekst, ikke en hel liste.</VanligFeil>
       <Husk><code>split</code> gir alltid en liste med tekster, også når delene ser ut som tall.</Husk>

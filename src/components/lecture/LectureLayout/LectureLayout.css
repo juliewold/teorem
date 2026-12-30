@@ -10,6 +10,11 @@
   padding-bottom: 0;
   padding-inline: 0;
 }
+/* On phones the subject navigation gives the page frame a 16px left margin. The lecture view is full width there, so the margin
+   pushed it 16px past the screen and the page scrolled sideways. The margin is removed on phones only (600px, a standard breakpoint). */
+@media (max-width: 600px) {
+  .subject-navigation + .app-page > .page-container:first-child:has(.lec-layout) { margin-inline: 0; }
+}
 /* The lecture root has its own bottom padding (48px). On lecture pages the lecture footer is the bottom. */
 .fl-root:has(.lec-layout) { padding-bottom: 0; }
 /* The lecture view is a work surface: the large site footer is left out here and kept on every other page. */

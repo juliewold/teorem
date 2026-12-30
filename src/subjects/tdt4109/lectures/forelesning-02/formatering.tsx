@@ -8,7 +8,7 @@ import { KVITTERINGSLINJE } from "./oppgaver";
 
 const rad = (uttrykk: string, forklaring: string) => [<code>{uttrykk}</code>, <Svar uttrykk={uttrykk} utenType />, forklaring];
 
-// Tema 2.4: antall desimaler, prosent og bredde.
+// Tema 2.9: antall desimaler, prosent og bredde.
 export function TemaFormatering() {
   return (
     <div className="itgk-tema">

@@ -34,8 +34,8 @@ Leseren skal kunne lære alt ved å lese. Ingen forklaring skal være skjult bak
 5. **Vis vanlige feil** der de oppstår, med feilmeldingen Python gir.
 6. **Prøv selv** til slutt i temaet. Leseren svarer før svaret åpnes.
 
-Siste nummererte tema i hver forelesning samler stoffet i oppgaver på eksamensnivå. I forelesning 12 kommer pensum
-utenom programmeringsoppgavene (Git, klasser og KI) etter oppgavesettet.
+Siste nummererte tema i hver forelesning samler stoffet i oppgaver på eksamensnivå. Forelesning 14 samler pensum
+utenom programmeringsoppgavene (testing, Git, objekter og KI). Forelesning 15 er oppgavetrening, og avslutter med et helt oppgavesett.
 Oppsummeringen introduserer ikke noe nytt.
 
 ## Statisk først

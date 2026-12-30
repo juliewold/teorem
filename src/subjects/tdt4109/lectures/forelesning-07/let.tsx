@@ -5,7 +5,7 @@ import { Metoder, Plasser, Utdrag } from "../shared/samlinger";
 import { METODER, PROGRAM } from "./eksempler";
 import { DOMENE } from "./oppgaver";
 
-// Tema 7.4: find, rfind, index og count, og klipping ut fra et treff.
+// Tema 7.6: find, rfind, index og count, og klipping ut fra et treff.
 export function TemaLet() {
   return (
     <div className="itgk-tema">

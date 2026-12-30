@@ -1,16 +1,18 @@
-// Innholdet i forelesning 6: komponentene til temaene, oversikten og læringsmålene. Lastes når forelesningen åpnes.
+// Innholdet i forelesning 6: komponentene til temaene og læringsmålene. Lastes når forelesningen åpnes.
 import type { LectureContent } from "../../../../components/lecture/LectureDefinition/defineLecture.ts";
-import { TemaLagLister } from "./laglister";
-import { TemaEndre } from "./endre";
-import { TemaMetoder } from "./metoder";
-import { TemaGjennomga } from "./gjennomga";
-import { TemaSlicing } from "./slicing";
-import { TemaSammeListe } from "./sammeliste";
-import { TemaArgumenter } from "./argumenter";
-import { TemaFjern } from "./fjern";
-import { TemaTupler } from "./tupler";
-import { TemaListerILister } from "./listerilister";
-import { TemaTilfeldig } from "./tilfeldig";
+import { TemaFerdige } from "./ferdige";
+import { TemaEgne } from "./egne";
+import { TemaReturnPrint } from "./returprint";
+import { TemaKallrekkefolge } from "./kallrekkefolge";
+import { TemaLokale } from "./lokale";
+import { TemaGlobale } from "./globale";
+import { TemaFlereVerdier } from "./flereverdier";
+import { TemaStandardverdier } from "./standardverdier";
+import { TemaNarSlutter } from "./narslutter";
+import { TemaSamarbeid } from "./samarbeid";
+import { TemaValgIFunksjon } from "./valgifunksjon";
+import { TemaKrav } from "./krav";
+import { TemaHeaviside } from "./heaviside";
 import { TemaEksamen } from "./eksamen";
 import { OppsummeringF6 } from "./oppsummering";
 import { OversiktF6 } from "./oversikt";
@@ -18,19 +20,21 @@ import { LAERINGSMAL_F6 } from "./laeringsmal";
 
 export const content: LectureContent = {
   topics: {
-    1: TemaLagLister,
-    2: TemaEndre,
-    3: TemaMetoder,
-    4: TemaGjennomga,
-    5: TemaSlicing,
-    6: TemaSammeListe,
-    7: TemaArgumenter,
-    8: TemaFjern,
-    9: TemaTupler,
-    10: TemaListerILister,
-    13: TemaTilfeldig,
-    11: TemaEksamen,
-    12: OppsummeringF6,
+    1: TemaFerdige,
+    2: TemaEgne,
+    3: TemaReturnPrint,
+    4: TemaKallrekkefolge,
+    5: TemaLokale,
+    6: TemaGlobale,
+    7: TemaFlereVerdier,
+    8: TemaStandardverdier,
+    9: TemaNarSlutter,
+    10: TemaSamarbeid,
+    11: TemaValgIFunksjon,
+    12: TemaKrav,
+    13: TemaHeaviside,
+    14: TemaEksamen,
+    15: OppsummeringF6,
   },
   Overview: OversiktF6,
   goals: LAERINGSMAL_F6.map(mal => ({ code: mal.kode, text: mal.tekst, topics: mal.temaer, note: mal.merknad })),

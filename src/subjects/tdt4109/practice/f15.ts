@@ -1,0 +1,307 @@
+import type { PracticeQuestion, PracticeSection } from "../../../services/practice/practiceQuestionTypes";
+
+// Forelesning 15: fra oppgavetekst til program. Stegene er: les oppgaven, løs et eksempel for hånd, del opp, skriv i små steg, test.
+
+const LAAN_KODE = "laan = [{\"tittel\": \"Python\", \"dager\": 14}, {\"tittel\": \"Data\", \"dager\": 30}, {\"tittel\": \"Nett\", \"dager\": 7}]";
+
+const PARK_KODE = "transaksjoner = [\n    [\"AB12\", \"nord\", \"08:00\", \"10:30\"],\n    [\"CD34\", \"sor\", \"09:15\", \"09:45\"],\n    [\"EF56\", \"nord\", \"12:00\", None],\n    [\"GH78\", \"sor\", \"13:00\", \"17:00\"],\n]\n\npriser = {\"nord\": 20, \"sor\": 15}";
+
+const MINUTTER_KODE = "def minutter(inn, ut):\n    timer_inn, min_inn = inn.split(\":\")\n    timer_ut, min_ut = ut.split(\":\")\n    start = int(timer_inn) * 60 + int(min_inn)\n    slutt = int(timer_ut) * 60 + int(min_ut)\n    return slutt - start";
+
+const PRIS_KODE = "def pris(minutter_brukt, timepris):\n    timer = (minutter_brukt + 59) // 60\n    return timer * timepris";
+
+const INNTEKT_KODE = "def inntekt(transaksjoner, priser):\n    total = 0\n    for rad in transaksjoner:\n        if rad[3] is not None:\n            total = total + pris(minutter(rad[2], rad[3]), priser[rad[1]])\n    return total";
+
+export const f15Sections: PracticeSection[] = [
+  {
+    id: "f15-bibliotek",
+    subjectId: "tdt4109",
+    title: "Lånene på biblioteket",
+    text: "Et bibliotek har en liste med lån. Hvert lån er en ordbok med tittelen og antall dager boken er lånt ut. Oppgavene bruker listen under, og du skal løse dem steg for steg.",
+    code: LAAN_KODE,
+  },
+  {
+    id: "f15-parkering",
+    subjectId: "tdt4109",
+    title: "Parkeringshuset",
+    text: "Et parkeringshus har flere plasser. Hver transaksjon er en liste med bilnummer, plass, inntid og uttid. Uttid er None mens bilen fortsatt står parkert. Hver påbegynt time koster en hel timepris, og prisen er gitt per plass. Oppgavene bygger på hverandre: hver ny funksjon bruker funksjonene over.",
+    code: PARK_KODE,
+  },
+];
+
+export const f15Questions: PracticeQuestion[] = [
+  {
+    id: "f15-les-oppgaven",
+    subjectId: "tdt4109",
+    topic: "15.1 Les oppgaveteksten",
+    type: "multiple-choice",
+    difficulty: "easy",
+    question: "Hva er det første du bør finne ut når du leser en programmeringsoppgave?",
+    options: [
+      "Hva programmet skal få inn, og hva det skal gi ut",
+      "Hvilket navn variablene skal ha",
+      "Hvilken farge koden skal ha i editoren",
+      "Om oppgaven kan løses med en ferdig funksjon",
+    ],
+    correctAnswer: "Hva programmet skal få inn, og hva det skal gi ut",
+    explanation: "Inndata og utdata gir deg rammen. Når du vet dem, vet du hva funksjonen skal ta imot og hva den skal returnere.",
+  },
+  {
+    id: "f15-eksempel-for-hand",
+    subjectId: "tdt4109",
+    topic: "15.2 Løs et eksempel for hånd",
+    type: "multiple-choice",
+    difficulty: "easy",
+    question: "Hvorfor er det nyttig å løse et lite eksempel for hånd før du koder?",
+    options: [
+      "Du ser hva som må skje i hvert steg, og får en fasit du kan teste mot",
+      "Du slipper å tenke på grensetilfeller",
+      "Da trenger du ikke å kjøre koden",
+      "Da trenger du ikke en funksjon",
+    ],
+    correctAnswer: "Du ser hva som må skje i hvert steg, og får en fasit du kan teste mot",
+    explanation: "Et lite eksempel gjør oppgaven konkret. Svaret du finner for hånd, kan du sammenligne med det programmet gir.",
+  },
+  {
+    id: "f15-skriv-i-sma-steg",
+    subjectId: "tdt4109",
+    topic: "15.3 Skriv funksjonen i små steg",
+    type: "code",
+    difficulty: "medium",
+    question: "Skriv funksjonen par_og_odde(liste). Den skal returnere to tall i en tuppel: antall partall, og antall oddetall i listen.",
+    explanation: "Gjør dette i små steg: start med to tellere på 0, gå gjennom listen, og øk den riktige telleren for hvert tall. Til slutt returnerer du begge.",
+    kodeoppgave: {
+      id: "f15-skriv-i-sma-steg",
+      tittel: "Partall og oddetall",
+      oppgave: "Skriv funksjonen `par_og_odde(liste)`. Den skal returnere en tuppel `(antall_partall, antall_oddetall)` for tallene i `liste`.",
+      startkode: "def par_og_odde(liste):\n    # Skriv koden din her.\n    return (0, 0)",
+      tester: [
+        { kall: "par_og_odde([1, 2, 3, 4])", forventet: "(2, 2)" },
+        { kall: "par_og_odde([])", forventet: "(0, 0)", beskrivelse: "Tom liste" },
+        { kall: "par_og_odde([6])", forventet: "(1, 0)" },
+      ],
+      hint: [
+        "Bruk to tellere, og sjekk tallet med % 2.",
+        "Returner begge tellerne i én tuppel.",
+      ],
+      losning: "def par_og_odde(liste):\n    partall = 0\n    oddetall = 0\n    for tall in liste:\n        if tall % 2 == 0:\n            partall = partall + 1\n        else:\n            oddetall = oddetall + 1\n    return (partall, oddetall)",
+    },
+  },
+  {
+    id: "f15-kjenn-monsteret",
+    subjectId: "tdt4109",
+    topic: "15.4 Kjenn igjen mønsteret",
+    type: "multiple-choice",
+    difficulty: "medium",
+    question: "Du skal finne den største verdien i en liste, og du har løst lignende oppgaver før. Hva er mønsteret?",
+    options: [
+      "Start med det første elementet, og gå gjennom resten og oppdater svaret",
+      "Sorter listen og returner alltid det siste tallet uten å sjekke noe",
+      "Skriv hvert tall som en egen variabel",
+      "Bruk en ordbok der nøklene er tallene",
+    ],
+    correctAnswer: "Start med det første elementet, og gå gjennom resten og oppdater svaret",
+    explanation: "Det er det samme mønsteret som du bruker til å finne største og minste verdi. Å kjenne igjen mønstre gjør nye oppgaver enklere.",
+  },
+  {
+    id: "f15-del-opp",
+    subjectId: "tdt4109",
+    topic: "15.5 Del opp et større problem",
+    type: "multiple-choice",
+    difficulty: "medium",
+    question: "En oppgave ber deg lage et program som leser lån, finner de lengste, og skriver ut en oppsummering. Hva er den beste måten å dele den opp på?",
+    options: [
+      "En funksjon per deloppgave, som finner lengste lån, og som lager oppsummeringen",
+      "Én lang kodelinje som gjør alt",
+      "Ingen funksjoner, bare variabler",
+      "Lag ett program for hvert lån",
+    ],
+    correctAnswer: "En funksjon per deloppgave, som finner lengste lån, og som lager oppsummeringen",
+    explanation: "Når hver del er en funksjon, kan du teste dem hver for seg. Det er lettere å finne feil enn i en lang, sammenhengende kode.",
+  },
+  {
+    id: "f15-totalt-dager",
+    subjectId: "tdt4109",
+    topic: "15.7 Slå opp, regn og tell",
+    type: "code",
+    difficulty: "easy",
+    question: "Skriv funksjonen totalt_antall_dager(). Den skal returnere summen av dagene for alle lånene i laan.",
+    sectionId: "f15-bibliotek",
+    explanation: "Gå gjennom hvert lån, slå opp verdien under nøkkelen \"dager\", og legg den til en teller.",
+    kodeoppgave: {
+      id: "f15-totalt-dager",
+      tittel: "Totalt antall dager",
+      oppgave: "Skriv funksjonen `totalt_antall_dager()`. Den skal returnere summen av dagene for alle lånene i `laan`.",
+      startkode: LAAN_KODE + "\n\ndef totalt_antall_dager():\n    # Skriv koden din her.\n    return 0",
+      tester: [
+        { kall: "totalt_antall_dager()", forventet: "51" },
+      ],
+      hint: ["Gå gjennom laan, og hent verdien med nøkkelen \"dager\" for hvert lån."],
+      losning: LAAN_KODE + "\n\ndef totalt_antall_dager():\n    total = 0\n    for lan in laan:\n        total = total + lan[\"dager\"]\n    return total",
+    },
+  },
+  {
+    id: "f15-for-lange",
+    subjectId: "tdt4109",
+    topic: "15.8 Endre dataene riktig",
+    type: "code",
+    difficulty: "medium",
+    question: "Skriv funksjonen for_lange(grense). Den skal returnere en liste med titlene på lånene som har flere dager enn grense, i den rekkefølgen de står i laan.",
+    sectionId: "f15-bibliotek",
+    explanation: "Når du bare vil ha en del av dataene, legger du til bare de som oppfyller kravet. Rekkefølgen beholdes, siden du går gjennom listen én gang.",
+    kodeoppgave: {
+      id: "f15-for-lange",
+      tittel: "Lån over en grense",
+      oppgave: "Skriv funksjonen `for_lange(grense)`. Den skal returnere en liste med titlene på lånene i `laan` som har flere dager enn `grense`, i den rekkefølgen de står.",
+      startkode: LAAN_KODE + "\n\ndef for_lange(grense):\n    # Skriv koden din her.\n    return []",
+      tester: [
+        { kall: "for_lange(10)", forventet: "['Python', 'Data']" },
+        { kall: "for_lange(30)", forventet: "[]" },
+        { kall: "for_lange(5)", forventet: "['Python', 'Data', 'Nett']" },
+      ],
+      hint: ["Start med en tom liste, og legg til tittelen når dager er større enn grense."],
+      losning: LAAN_KODE + "\n\ndef for_lange(grense):\n    svar = []\n    for lan in laan:\n        if lan[\"dager\"] > grense:\n            svar.append(lan[\"tittel\"])\n    return svar",
+    },
+  },
+  {
+    id: "f15-lengste-lan",
+    subjectId: "tdt4109",
+    topic: "15.9 Samle og finn den beste",
+    type: "code",
+    difficulty: "hard",
+    question: "Skriv funksjonen lengste_laan(). Den skal returnere tittelen på lånet med flest dager. Du kan anta at det ikke er uavgjort.",
+    sectionId: "f15-bibliotek",
+    explanation: "Hold på det lånet med flest dager så langt, og sammenlign hvert nytt lån med det. Det er samme mønster som for største verdi, bare med en ordbok.",
+    kodeoppgave: {
+      id: "f15-lengste-lan",
+      tittel: "Lengste lån",
+      oppgave: "Skriv funksjonen `lengste_laan()`. Den skal returnere tittelen på lånet i `laan` med flest dager. Du kan anta at det ikke er uavgjort.",
+      startkode: LAAN_KODE + "\n\ndef lengste_laan():\n    # Skriv koden din her.\n    return \"\"",
+      tester: [
+        { kall: "lengste_laan()", forventet: "'Data'" },
+      ],
+      hint: ["Hold på det lånet med størst dager så langt, og oppdater når du finner et lengre."],
+      losning: LAAN_KODE + "\n\ndef lengste_laan():\n    beste = laan[0]\n    for lan in laan:\n        if lan[\"dager\"] > beste[\"dager\"]:\n            beste = lan\n    return beste[\"tittel\"]",
+    },
+  },
+  {
+    id: "f15-nar-du-star-fast",
+    subjectId: "tdt4109",
+    topic: "15.11 Når du står fast",
+    type: "multiple-choice",
+    difficulty: "easy",
+    question: "Du står fast på en oppgave. Hva er det beste neste steget?",
+    options: [
+      "Gå tilbake til et lite eksempel, og følg koden steg for steg",
+      "Skriv om hele programmet fra starten uten å lese feilmeldingen",
+      "Gi opp, siden oppgaven må være feil",
+      "Kopier en løsning uten å forstå den",
+    ],
+    correctAnswer: "Gå tilbake til et lite eksempel, og følg koden steg for steg",
+    explanation: "Et lite eksempel gjør det lettere å se hvor svaret og koden avviker. Det er ofte raskere enn å prøve tilfeldige endringer.",
+  },
+  {
+    id: "f15-parkering-minutter",
+    subjectId: "tdt4109",
+    topic: "15.6 Forstå et felles datasett",
+    type: "code",
+    difficulty: "easy",
+    question: "Skriv funksjonen minutter(inn, ut). Den skal returnere antall minutter mellom to klokkeslett på formen \"TT:MM\".",
+    sectionId: "f15-parkering",
+    explanation: "Del hvert klokkeslett i time og minutt, gjør dem om til heltall, og regn ut minutter fra midnatt. Differansen er antall minutter.",
+    kodeoppgave: {
+      id: "f15-parkering-minutter",
+      tittel: "Minutter mellom to klokkeslett",
+      oppgave: "Skriv funksjonen `minutter(inn, ut)`. Den skal returnere antall minutter mellom to klokkeslett på formen `\"TT:MM\"`.",
+      startkode: PARK_KODE + "\n\ndef minutter(inn, ut):\n    # Skriv koden din her.\n    return 0",
+      tester: [
+        { kall: "minutter('08:00', '10:30')", forventet: "150" },
+        { kall: "minutter('09:15', '09:45')", forventet: "30" },
+        { kall: "minutter('12:00', '12:00')", forventet: "0", beskrivelse: "Samme klokkeslett" },
+      ],
+      hint: [
+        "split(\":\") deler klokkeslettet i time og minutt.",
+        "Regn ut timer · 60 + minutter for begge, og trekk inn-tiden fra ut-tiden.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE,
+    },
+  },
+  {
+    id: "f15-parkering-pris",
+    subjectId: "tdt4109",
+    topic: "15.6 Forstå et felles datasett",
+    type: "code",
+    difficulty: "medium",
+    question: "Skriv funksjonen pris(minutter_brukt, timepris). Hver påbegynt time skal koste en hel timepris. Bruk funksjonen minutter fra forrige oppgave, som er gitt under.",
+    sectionId: "f15-parkering",
+    explanation: "En påbegynt time regnes som en hel time. Legg derfor til 59 minutter før du deler på 60, og bruk heltallsdeling. Da blir 30 minutter til én time.",
+    kodeoppgave: {
+      id: "f15-parkering-pris",
+      tittel: "Pris for parkering",
+      oppgave: "Skriv funksjonen `pris(minutter_brukt, timepris)`. Hver påbegynt time skal koste `timepris`. Null minutter gir null kroner. Funksjonen `minutter` er gitt.",
+      startkode: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\ndef pris(minutter_brukt, timepris):\n    # Skriv koden din her.\n    return 0",
+      tester: [
+        { kall: "pris(150, 20)", forventet: "60", beskrivelse: "Tre påbegynte timer" },
+        { kall: "pris(30, 15)", forventet: "15", beskrivelse: "Halv time regnes som en time" },
+        { kall: "pris(60, 20)", forventet: "20" },
+        { kall: "pris(0, 20)", forventet: "0" },
+      ],
+      hint: [
+        "Gjør om minutter til hele timer med (minutter_brukt + 59) // 60.",
+        "Gang antall timer med timepris.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE,
+    },
+  },
+  {
+    id: "f15-parkering-inntekt",
+    subjectId: "tdt4109",
+    topic: "15.6 Forstå et felles datasett",
+    type: "code",
+    difficulty: "medium",
+    question: "Skriv funksjonen inntekt(transaksjoner, priser). Den skal returnere summen av prisen for alle fullførte parkeringer. Parkeringer der uttid er None, skal ikke telles. Funksjonene minutter og pris er gitt.",
+    sectionId: "f15-parkering",
+    explanation: "Gå gjennom transaksjonene, hopp over de som ikke er ferdige, og legg til prisen for hver fullført parkering. Prisen hentes med plassnavnet som nøkkel i priser.",
+    kodeoppgave: {
+      id: "f15-parkering-inntekt",
+      tittel: "Samlet inntekt",
+      oppgave: "Skriv funksjonen `inntekt(transaksjoner, priser)`. Den skal returnere summen av prisen for alle fullførte parkeringer. Parkeringer der uttid er `None`, skal ikke telles med. Funksjonene `minutter` og `pris` er gitt.",
+      startkode: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\ndef inntekt(transaksjoner, priser):\n    # Skriv koden din her.\n    return 0",
+      tester: [
+        { kall: "inntekt(transaksjoner, priser)", forventet: "135", beskrivelse: "Den ufullførte parkeringen telles ikke" },
+        { kall: "inntekt([], priser)", forventet: "0" },
+        { kall: "inntekt([['EF56', 'nord', '12:00', None]], priser)", forventet: "0", beskrivelse: "Bare en ufullført parkering" },
+      ],
+      hint: [
+        "Gå gjennom transaksjonene, og hopp over dem der rad[3] er None.",
+        "Bruk pris(minutter(rad[2], rad[3]), priser[rad[1]]) for hver fullført parkering.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\n" + INNTEKT_KODE,
+    },
+  },
+  {
+    id: "f15-parkering-mest",
+    subjectId: "tdt4109",
+    topic: "15.9 Samle og finn den beste",
+    type: "code",
+    difficulty: "hard",
+    question: "Skriv funksjonen mest_inntekt(transaksjoner, priser). Den skal returnere navnet på plassen med størst samlet inntekt fra fullførte parkeringer. Du kan anta at det ikke er uavgjort. Funksjonene minutter, pris og inntekt er gitt.",
+    sectionId: "f15-parkering",
+    explanation: "Samle inntekten per plass i en ordbok, og finn plassen med størst verdi. Bruk samme beregning som i inntekt, men del opp summen per plass.",
+    kodeoppgave: {
+      id: "f15-parkering-mest",
+      tittel: "Plassen med mest inntekt",
+      oppgave: "Skriv funksjonen `mest_inntekt(transaksjoner, priser)`. Den skal returnere navnet på plassen med størst samlet inntekt fra fullførte parkeringer. Du kan anta at det ikke er uavgjort.",
+      startkode: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\n" + INNTEKT_KODE + "\n\ndef mest_inntekt(transaksjoner, priser):\n    # Skriv koden din her.\n    return \"\"",
+      tester: [
+        { kall: "mest_inntekt(transaksjoner, priser)", forventet: "'sor'", beskrivelse: "Sor gir 75, nord gir 60" },
+        { kall: "mest_inntekt([['AB12', 'nord', '08:00', '09:00']], priser)", forventet: "'nord'", beskrivelse: "Bare én plass" },
+      ],
+      hint: [
+        "Lag en ordbok der nøkkelen er plassnavnet, og legg inntekten til per plass.",
+        "Til slutt går du gjennom ordboken og tar nøkkelen med størst verdi.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\n" + INNTEKT_KODE + "\n\ndef mest_inntekt(transaksjoner, priser):\n    per_plass = {}\n    for rad in transaksjoner:\n        if rad[3] is not None:\n            verdi = pris(minutter(rad[2], rad[3]), priser[rad[1]])\n            per_plass[rad[1]] = per_plass.get(rad[1], 0) + verdi\n    beste = None\n    for plass in per_plass:\n        if beste is None or per_plass[plass] > per_plass[beste]:\n            beste = plass\n    return beste",
+    },
+  },
+];

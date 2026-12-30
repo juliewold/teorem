@@ -7,7 +7,7 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LANGE_ORD } from "../src/subjects/tdt4109/lectures/forelesning-06/oppgaver.ts";
+import { LANGE_ORD } from "../src/subjects/tdt4109/lectures/forelesning-08/oppgaver.ts";
 
 const SETUP = fileURLToPath(new URL("../src/components/code-exercise/kjoremiljo.py", import.meta.url));
 // KODEOPPGAVE_PYTHON kan peke på en annen Python-tolk, for eksempel en med NumPy.

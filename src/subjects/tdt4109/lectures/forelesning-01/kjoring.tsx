@@ -6,7 +6,7 @@ import { endretLinjer } from "../shared/python";
 import { Stegvis } from "../shared/kodesporing";
 import { PROGRAM } from "./eksempler";
 
-// Tema 1.1: hva som skjer når et program kjører. Variabler kommer først i tema 1.5.
+// Tema 1.1: hva som skjer når et program kjører. Variabler kommer først i tema 1.2.
 export function TemaKjoring() {
   return (
     <div className="itgk-tema">
@@ -59,7 +59,7 @@ export function TemaKjoring() {
         { tittel: "Med feil", innhold: <KodeMedUtskrift kode={PROGRAM.feilKjore} endret={endretLinjer(PROGRAM.feilKjore, PROGRAM.rettKjore)} /> },
         { tittel: "Rettet", innhold: <KodeMedUtskrift kode={PROGRAM.rettKjore} endret={endretLinjer(PROGRAM.feilKjore, PROGRAM.rettKjore)} /> },
       ]} kompakt />
-      <p><code>Hei</code> uten anførselstegn leser Python som et navn, og det finnes ikke noe navn som heter sånn. Teksten må stå i anførselstegn. Navn forklares i tema 1.5. Linje 1 kjørte, og programmet stoppet på linje 2.</p>
+      <p><code>Hei</code> uten anførselstegn leser Python som et navn, og det finnes ikke noe navn som heter sånn. Teksten må stå i anførselstegn. Navn forklares i tema 1.2. Linje 1 kjørte, og programmet stoppet på linje 2.</p>
 
       <h4>Logisk feil</h4>
       <Par deler={[

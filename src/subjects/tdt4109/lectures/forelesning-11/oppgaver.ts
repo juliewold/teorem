@@ -1,109 +1,159 @@
 import type { Kodeoppgave } from "../../../../components/code-exercise/types";
 
-/** Tema 11.2: binærsøk med en løkke. Eksempelet viser løsningen for en annen liste, så du må skrive den selv. */
-export const BINAER_SOK: Kodeoppgave = {
-  id: "f11-binaer-sok",
-  tittel: "Binærsøk i en sortert liste",
-  oppgave: "Skriv funksjonen `finn(tall, maal)`. Listen er sortert. Funksjonen skal returnere plassen til `maal`, eller `-1` hvis tallet ikke finnes. Bruk `lav` og `hoy`, og halver området i hver runde.",
-  startkode: `def finn(tall, maal):
+/** Tema 11.9: en fil der noen linjer er feil. try står inni løkken, så bare den dårlige linjen hoppes over. */
+export const LES_POENG: Kodeoppgave = {
+  id: "f10-les-poeng",
+  tittel: "Les poeng, hopp over feil",
+  oppgave: "Skriv funksjonen `les_poeng(filnavn)`. Filen har en linje per person, med navn og poeng adskilt med `;`. Funksjonen skal returnere en liste med par `(navn, poeng)`, der poeng er et heltall. Linjer som ikke kan leses, hoppes over. Det gjelder også overskriften.",
+  startkode: `def les_poeng(filnavn):
     # Skriv koden din her.
-    return -1`,
+    return []`,
+  filer: {
+    "poeng.csv": "navn;poeng\nAda;12\nBo;syv\nCam\nDag;9\n",
+    "tom.csv": "",
+  },
   tester: [
-    { kall: "finn([3, 8, 12, 17, 23, 31, 40], 31)", forventet: "5" },
-    { kall: "finn([3, 8, 12, 17, 23, 31, 40], 10)", forventet: "-1" },
-    { kall: "finn([], 4)", forventet: "-1" },
+    { kall: "les_poeng('poeng.csv')", forventet: "[('Ada', 12), ('Dag', 9)]" },
+    { kall: "les_poeng('tom.csv')", forventet: "[]" },
   ],
   hint: [
-    "Start med lav = 0 og hoy = len(tall) - 1. Gjenta så lenge lav <= hoy.",
-    "midt = (lav + hoy) // 2. Er tall[midt] mindre enn maal, flyttes lav til midt + 1. Ellers flyttes hoy til midt - 1.",
+    "Åpne med with open(filnavn) as fil:, og gå gjennom linjene med en for-løkke.",
+    "Sett linje.strip().split(';') og int(poeng) inni try. Ved ValueError: continue.",
   ],
-  losning: `def finn(tall, maal):
-    lav = 0
-    hoy = len(tall) - 1
-    while lav <= hoy:
-        midt = (lav + hoy) // 2
-        if tall[midt] == maal:
-            return midt
-        if tall[midt] < maal:
-            lav = midt + 1
-        else:
-            hoy = midt - 1
-    return -1`,
+  losning: `def les_poeng(filnavn):
+    ut = []
+    with open(filnavn) as fil:
+        for linje in fil:
+            try:
+                navn, poeng = linje.strip().split(";")
+                ut.append((navn, int(poeng)))
+            except ValueError:
+                continue
+    return ut`,
 };
 
-/** Tema 11.6: summen av en liste, med rekursjon. Svaret på resten er det funksjonen skal regne ut for den. */
-export const SUMMER: Kodeoppgave = {
-  id: "f11-summer",
-  tittel: "Summen av en liste, med rekursjon",
-  oppgave: "Skriv funksjonen `summer(tall)`, som legger sammen tallene i en liste. Løs den med rekursjon: grunntilfellet er en tom liste, og det rekursive kallet får resten av listen.",
-  startkode: `def summer(tall):
+/** Tema 11.7: try inni løkken, slik at en ugyldig verdi bare hopper over seg selv. */
+export const SUM_GYLDIGE: Kodeoppgave = {
+  id: "f10-sum-gyldige",
+  tittel: "Summer det som er heltall",
+  oppgave: "Skriv funksjonen `summer_gyldige(tekster)`. `tekster` er en liste med tekster. Funksjonen skal returnere summen av de tekstene som er heltall, og hoppe over resten. Teksten 4.0 og den tomme teksten er ikke heltall.",
+  startkode: `def summer_gyldige(tekster):
     # Skriv koden din her.
     return 0`,
   tester: [
-    { kall: "summer([4, 7, 2])", forventet: "13" },
-    { kall: "summer([5])", forventet: "5" },
-    { kall: "summer([])", forventet: "0" },
+    { kall: "summer_gyldige(['3', 'x', '6'])", forventet: "9" },
+    { kall: "summer_gyldige(['-2', '', '4.0', '10'])", forventet: "8" },
+    { kall: "summer_gyldige([])", forventet: "0" },
   ],
   hint: [
-    "Summen av en tom liste er 0. Det er grunntilfellet, og det skal stå først.",
-    "Ellers: tall[0] + summer(tall[1:]). Husk return foran.",
+    "Start med total = 0, og gå gjennom tekstene med en for-løkke.",
+    "Sett try rundt int(t) inni løkken. Ved ValueError: continue, så hoppes bare denne teksten over.",
   ],
-  losning: `def summer(tall):
-    if len(tall) == 0:
-        return 0
-    return tall[0] + summer(tall[1:])`,
+  losning: `def summer_gyldige(tekster):
+    total = 0
+    for t in tekster:
+        try:
+            total += int(t)
+        except ValueError:
+            continue
+    return total`,
 };
 
-/** Tema 11.8: det største tallet i lister inni lister. Hver liste får sitt eget kall, og svaret fra den indre listen brukes i den ytre. */
-export const STORST_NOSTET: Kodeoppgave = {
-  id: "f11-storst-nostet",
-  tittel: "Største tall i nøstede lister",
-  oppgave: "Skriv funksjonen `storst_nostet(ting)`. Listen kan ha tall og andre lister inni seg, på alle nivåer. Funksjonen skal returnere det største tallet, eller `None` hvis det ikke finnes noe tall. Bruk `isinstance(x, list)` for å sjekke om et element er en liste, og la funksjonen kalle seg selv for den indre listen.",
-  startkode: `def storst_nostet(ting):
+/** Tema 11.4: legg til i en fil med "a", og tell linjene etterpå. */
+export const SKRIV_LOGG: Kodeoppgave = {
+  id: "f10-skriv-logg",
+  tittel: "Legg til i loggen",
+  oppgave: "Skriv funksjonen `skriv_logg(filnavn, hendelse)`. Den skal legge `hendelse` til som en ny linje sist i filen, og beholde det som allerede står der. Filen lages hvis den ikke finnes. Til slutt skal funksjonen returnere hvor mange linjer filen har.",
+  startkode: `def skriv_logg(filnavn, hendelse):
+    # Skriv koden din her.
+    return 0`,
+  filer: { "logg.txt": "mandag\n" },
+  tester: [
+    { kall: "skriv_logg('logg.txt', 'tirsdag')", forventet: "2" },
+    { kall: "skriv_logg('ny.txt', 'første')", forventet: "1" },
+    { kall: "skriv_logg('logg.txt', 'onsdag')", forventet: "2" },
+  ],
+  hint: [
+    "Åpne filen med \"a\" for å legge til. Med \"w\" ville den gamle linjen forsvunnet.",
+    "write skriver nøyaktig det du gir den, så linjeskiftet må du skrive selv.",
+  ],
+  losning: `def skriv_logg(filnavn, hendelse):
+    with open(filnavn, "a") as fil:
+        fil.write(hendelse + "\\n")
+    with open(filnavn) as fil:
+        return len(fil.readlines())`,
+};
+
+/** Tema 11.14: en trygg henting fra nettet. Feil statuskode og manglende svar gir None, ikke et stopp. */
+export const HENT_NAVN: Kodeoppgave = {
+  id: "f10-hent-navn",
+  tittel: "Hent navnet fra nettet",
+  oppgave: "Skriv funksjonen `hent_navn(nummer)`. Den henter `https://hytter.example/api/hytter/<nummer>` med `requests.get`, og bruker `timeout=5`. Gir tjeneren en feil statuskode, eller kommer det ikke noe svar, skal funksjonen returnere `None`. Ellers returneres navnet fra JSON-svaret, med nøkkelen `navn`.",
+  startkode: `import requests
+
+def hent_navn(nummer):
     # Skriv koden din her.
     return None`,
+  nettsvar: {
+    "https://hytter.example/api/hytter/2": { status: 200, json: { id: 2, navn: "Toppen" } },
+    "https://hytter.example/api/hytter/3": { status: 200, json: { id: 3, navn: "Lyngstua" } },
+    "https://hytter.example/api/hytter/99": { status: 404, json: { feil: "Finnes ikke" } },
+  },
   tester: [
-    { kall: "storst_nostet([2, [3, [4]], 5])", forventet: "5" },
-    { kall: "storst_nostet([[1], [7, [3]]])", forventet: "7" },
-    { kall: "storst_nostet([[-2], [-9, [-4]]])", forventet: "-2" },
-    { kall: "storst_nostet([])", forventet: "None" },
+    { kall: "hent_navn(2)", forventet: "'Toppen'" },
+    { kall: "hent_navn(3)", forventet: "'Lyngstua'" },
+    { kall: "hent_navn(99)", forventet: "None" },
   ],
   hint: [
-    "Gå gjennom elementene med en for-løkke. Er x en liste, bruk storst_nostet(x) til å finne det største der. Ellers er verdien x selv.",
-    "Behold det største til nå i st. Begynn med None, og hopp over None-verdier fra tomme lister.",
+    "Sjekk status_code før du bruker svaret. Et 404 gir ingen unntak, bare en kode.",
+    "Pakk requests.get inn i try. Ved requests.exceptions.RequestException: return None. Hent så navnet med json().",
   ],
-  losning: `def storst_nostet(ting):
-    st = None
-    for x in ting:
-        if isinstance(x, list):
-            verdi = storst_nostet(x)
-        else:
-            verdi = x
-        if verdi is not None and (st is None or verdi > st):
-            st = verdi
-    return st`,
+  losning: `import requests
+
+def hent_navn(nummer):
+    try:
+        svar = requests.get(f"https://hytter.example/api/hytter/{nummer}", timeout=5)
+    except requests.exceptions.RequestException:
+        return None
+    if svar.status_code != 200:
+        return None
+    return svar.json()["navn"]`,
 };
 
-/** Tema 11.12: sjekk om en funksjon vokser mellom to nabopunkter. Speiler eksempelet med synkende funksjon. */
-export const VOKSER: Kodeoppgave = {
-  id: "f11-vokser",
-  tittel: "Vokser funksjonen?",
-  oppgave: "Skriv funksjonen `vokser(f, x_verdier)`. `f` er en funksjon som tar inn ett tall. Den skal returnere `True` hvis `f(x)` er større i hvert punkt enn i det forrige, og `False` ellers. Sammenlign naboer, og la løkken stoppe ett hakk før slutten.",
-  startkode: `def vokser(f, x_verdier):
+
+/** Tema 11.11: lese en JSON-fil med open og json.load, og summere med en ordbok. */
+export const POENG_PER_NAVN: Kodeoppgave = {
+  id: "f11-poeng-per-navn",
+  tittel: "Summer poeng fra en JSON-fil",
+  oppgave: "Skriv funksjonen `poeng_per_navn(filnavn)`. Filen inneholder en liste med ordbøker, der hver har nøklene `navn` og `poeng`. Funksjonen skal lese filen med `json.load`, og returnere en ordbok der nøkkelen er navnet og verdien er summen av alle poengene til personen.",
+  startkode: `import json
+
+def poeng_per_navn(filnavn):
     # Skriv koden din her.
-    return True`,
+    return {}`,
+  filer: {
+    "poeng.json": `[
+    {"navn": "Ada", "poeng": 5},
+    {"navn": "Bo", "poeng": 8},
+    {"navn": "Ada", "poeng": 9}
+]`,
+    "tom.json": "[]",
+  },
   tester: [
-    { kall: "vokser(lambda x: 2 * x, [0, 1, 2, 3])", forventet: "True" },
-    { kall: "vokser(lambda x: x ** 2 - 4 * x, [0, 1, 2, 3])", forventet: "False" },
-    { kall: "vokser(lambda x: -x, [1, 2, 3])", forventet: "False" },
+    { kall: "poeng_per_navn('poeng.json')", forventet: "{'Ada': 14, 'Bo': 8}" },
+    { kall: "poeng_per_navn('tom.json')", forventet: "{}" },
   ],
   hint: [
-    "Gå gjennom x-verdiene med range(len(x_verdier) - 1). Sammenlign f(x_verdier[i + 1]) med f(x_verdier[i]).",
-    "Er neste verdi ikke større, returner False med en gang. Kommer løkken til slutten, returner True.",
+    "Åpne filen med with open(filnavn) as fil:, og les den med json.load(fil).",
+    "Summering med en ordbok: d[navn] = d.get(navn, 0) + poeng.",
   ],
-  losning: `def vokser(f, x_verdier):
-    for i in range(len(x_verdier) - 1):
-        if f(x_verdier[i + 1]) <= f(x_verdier[i]):
-            return False
-    return True`,
+  losning: `import json
+
+def poeng_per_navn(filnavn):
+    with open(filnavn) as fil:
+        data = json.load(fil)
+    d = {}
+    for rad in data:
+        d[rad["navn"]] = d.get(rad["navn"], 0) + rad["poeng"]
+    return d`,
 };

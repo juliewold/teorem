@@ -20,6 +20,9 @@ export type LectureMeta = {
   // "ready" is shown and open. "planned" is listed as not yet available. "hidden" is neither listed nor open for students.
   status: "ready" | "planned" | "hidden";
   intro?: string;
+  // The key that saved progress is stored under. Defaults to key. When a lecture's content is rebuilt, a new progressLectureKey keeps the
+  // progress of the old topics in the database without showing it on the new topics. The old rows are not changed or deleted.
+  progressLectureKey?: string;
   // The topics of a lecture that defines itself. Lectures that have not been migrated take them from the generated outline.
   topics?: LectureTopic[];
 };

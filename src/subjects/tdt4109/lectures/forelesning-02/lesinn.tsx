@@ -6,7 +6,7 @@ import { Utregning } from "../shared/utregning";
 import { Deler } from "../shared/verdier";
 import { PROGRAM, SVAR } from "./eksempler";
 
-// Tema 2.2: input gir alltid tekst.
+// Tema 2.6: input gir alltid tekst.
 export function TemaLeseInn() {
   return (
     <div className="itgk-tema">
@@ -35,7 +35,7 @@ export function TemaLeseInn() {
       <Husk><code>input()</code> gir alltid <b>str</b>, også når brukeren skriver et tall.</Husk>
 
       <h3>Gjør teksten om til tall</h3>
-      <p>Du kjenner <code>int()</code> og <code>float()</code> fra forelesning 1. Sett <code>input</code> inni dem:</p>
+      <p>Du kjenner <code>int()</code> og <code>float()</code> fra tema 2.5. Sett <code>input</code> inni dem:</p>
       <Sporing kode={PROGRAM.inputInt} svar={SVAR.inputInt} />
       <p>Python regner ut den innerste parentesen først. <code>input</code> må være ferdig før <code>int</code> har noe å gjøre om. Deretter har <code>tall</code> verdien 7, som nå er et heltall.</p>
       <p>Velg typen etter hva tallet betyr. Et antall er et heltall, så bruk <code>int</code>. En avstand eller en pris kan ha desimaler, så bruk <code>float</code>:</p>

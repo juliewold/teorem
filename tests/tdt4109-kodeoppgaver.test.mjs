@@ -2,31 +2,21 @@
 // A solution that fails its tests would teach the wrong thing, so this runs as part of npm test.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import * as f1 from "../src/subjects/tdt4109/lectures/forelesning-01/oppgaver.ts";
-import * as f2 from "../src/subjects/tdt4109/lectures/forelesning-02/oppgaver.ts";
-import * as f3 from "../src/subjects/tdt4109/lectures/forelesning-03/oppgaver.ts";
-import * as f4 from "../src/subjects/tdt4109/lectures/forelesning-04/oppgaver.ts";
-import * as f5 from "../src/subjects/tdt4109/lectures/forelesning-05/oppgaver.ts";
-import * as f6 from "../src/subjects/tdt4109/lectures/forelesning-06/oppgaver.ts";
-import * as f7 from "../src/subjects/tdt4109/lectures/forelesning-07/oppgaver.ts";
-import * as f8 from "../src/subjects/tdt4109/lectures/forelesning-08/oppgaver.ts";
-import * as f9 from "../src/subjects/tdt4109/lectures/forelesning-09/oppgaver.ts";
-import * as f10 from "../src/subjects/tdt4109/lectures/forelesning-10/oppgaver.ts";
-import * as f11 from "../src/subjects/tdt4109/lectures/forelesning-11/oppgaver.ts";
-import * as f12 from "../src/subjects/tdt4109/lectures/forelesning-12/oppgaver.ts";
-
 const PYTHON = process.env.TDT4109_PYTHON ?? "python3";
 
-const oppgaver = [
-  ...Object.values(f1), ...Object.values(f2), ...Object.values(f3),
-  ...Object.values(f4), ...Object.values(f5), ...Object.values(f6), ...Object.values(f7),
-  ...Object.values(f8), ...Object.values(f9), ...Object.values(f10), ...Object.values(f11), ...Object.values(f12),
-];
+// Every forelesning folder that has exercises, so a new lecture is tested without changing this file.
+const LEKTURER = new URL("../src/subjects/tdt4109/lectures/", import.meta.url);
+const oppgaveFiler = readdirSync(LEKTURER)
+  .filter(navn => /^forelesning-\d+$/.test(navn))
+  .sort()
+  .map(navn => new URL(`${navn}/oppgaver.ts`, LEKTURER))
+  .filter(url => existsSync(url));
+const oppgaver = (await Promise.all(oppgaveFiler.map(url => import(url.href)))).flatMap(modul => Object.values(modul));
 
 /** Et lite stand-in for requests, som bare svarer med de forhåndsdefinerte svarene. Samme idé som kjøremiljøet i nettleseren. */
 function requestsStub(nettsvar) {
@@ -66,8 +56,8 @@ def get(url, params=None, timeout=None):
 `;
 }
 
-test("interactive exercises in forelesning 1 to 12 pass their own tests in Python", () => {
-  assert.ok(oppgaver.length >= 30, "forelesning 1 to 12 should have their exercises");
+test("interactive exercises in every TDT4109 lecture pass their own tests in Python", () => {
+  assert.ok(oppgaver.length >= 30, "the lectures should have their exercises");
   // Lecture 8 uses NumPy. Those exercises are checked when the Python in use has it, as in tdt4109-python.test.mjs.
   const harNumpy = spawnSync(PYTHON, ["-I", "-c", "import numpy"], { encoding: "utf8" }).status === 0;
   for (const oppgave of oppgaver) {

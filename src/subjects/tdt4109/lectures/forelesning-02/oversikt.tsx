@@ -2,8 +2,7 @@ import { LectureGoalList, LectureOverviewFigure, LectureOverviewIntro, LectureOv
 import { LAERINGSMAL_F2 } from "./laeringsmal";
 import { FL_BASE } from "../routes";
 import { KunnskapsTag } from "../shared/innhold";
-import { KodeMedUtskrift } from "../shared/kode";
-import { PROGRAM, SVAR } from "./eksempler";
+import { Utregning } from "../shared/utregning";
 import { LECTURE_F2 } from "./index";
 
 const BASE = `${FL_BASE}/f2`;
@@ -13,10 +12,11 @@ export function OversiktF2() {
   return (
     <div className="itgk-tema">
       <LectureOverviewIntro>
-        <p>Etter denne forelesningen kan du lage programmer som <b>spør brukeren, regner og svarer</b>. Du lærer også å skrive dine egne funksjoner, og hvordan de kaller hverandre.</p>
+        <p>Samme tegn kan gjøre helt ulike ting, avhengig av hva slags verdi det er. Her lærer du å se typen før du regner, og å gjøre om mellom typene når det trengs.</p>
       </LectureOverviewIntro>
-      <LectureOverviewFigure caption="Et program som spør, regner og svarer. Det brukeren skriver, er blått.">
-        <div><KodeMedUtskrift kode={PROGRAM.innRegnUt} svar={SVAR.innRegnUt} /></div>
+      <LectureOverviewFigure caption="Tegnet er det samme, men typene er ulike. Det første gir tall, det andre gir tekst.">
+        <Utregning uttrykk="7 * 3" />
+        <Utregning uttrykk={'"7" * 3'} />
       </LectureOverviewFigure>
       <LectureOverviewSections>
         <LectureOverviewSection title="Læringsmål" meta={`${mal.length} mål`}>
@@ -28,19 +28,9 @@ export function OversiktF2() {
           }))} />
         </LectureOverviewSection>
         <LectureOverviewSection title="Hva er pensum, og hva er ikke?">
-          <p><KunnskapsTag type="maa" /> Innlesing med riktig type, f-strenger med desimaler, egne funksjoner, og forskjellen på <code>return</code> og <code>print</code>.</p>
-          <p><KunnskapsTag type="slaa" /> Formatkoder for bredde og justering, og hvilke funksjoner som finnes i en modul.</p>
-          <p>Standardverdier, globale variabler og flere måter å sende argumenter på kommer i forelesning 5.</p>
-        </LectureOverviewSection>
-        <LectureOverviewSection title="Eksamen">
-          <p>Del 2 av eksamen er egen kode som ikke kan kjøres, og der skriver du egne funksjoner. Du må vite når de skal returnere. Du øver på alt dette i tema 2.9.</p>
-        </LectureOverviewSection>
-        <LectureOverviewSection title="Kilder">
-          <p>Læringsmålene er formulert av Teorem ut fra emnematerialet i TDT4109 høsten 2026. Forklaringer, figurer, kode og oppgaver er laget for Teorem.</p>
-          <ul>
-            {mal.map((m, i) => <li key={i}>{m.kode} {m.tekst} <span className="itgk-merk">{m.kilder.join(", ")}</span></li>)}
-          </ul>
-          <p className="lec-ov-small">Kodene som H-4 og I-9 er pensumnotatbøkene for uke 35. ØF er øvingsforelesning.</p>
+          <p><KunnskapsTag type="maa" /> Stoffet testes direkte på eksamen, og du må kunne bruke det uten hjelp.</p>
+          <p><KunnskapsTag type="slaa" /> Du må vite at det finnes. Detaljene står i funksjonsarket eller Python-dokumentasjonen.</p>
+          <p><KunnskapsTag type="grunn" /> Avrundingsfeil, overflyt og underflyt er pensum, men ikke eksamen. Forklaringen står nederst i tema 2.5.</p>
         </LectureOverviewSection>
       </LectureOverviewSections>
     </div>

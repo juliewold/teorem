@@ -2,6 +2,7 @@ import { Button } from "../../../components/ui/Button/Button";
 import { ChevronRight, RotateCcw, CheckCircle2, XCircle, ChevronDown } from "lucide-react";
 import { MathText } from "../../../components/common/MathText/MathText";
 import type { PracticeQuestion } from "../../../subjects/practiceQuestions";
+import { describeCorrectAnswer } from "../../../services/practice/practiceAnswerRules";
 import type { StoredPracticeAnswer } from "../../../services/practice/practiceStorage";
 import type { ReactNode, SetStateAction } from "react";
 
@@ -264,7 +265,7 @@ export function PracticeResultView({
 
                           <strong>
                             <MathText>
-                              {String(question.correctAnswer)}
+                              {describeCorrectAnswer(question)}
                             </MathText>
                           </strong>
                         </div>
