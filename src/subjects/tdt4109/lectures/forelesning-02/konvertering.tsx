@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { KodeMedUtskrift } from "../shared/kode";
-import { Husk, KunnskapsTag, Tabell, VanligFeil, TabellRamme } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, KunnskapsTag, Tabell, VanligFeil, TabellRamme } from "../shared/innhold";
 import { Flervalg, Forutsi, Klassifisering } from "../shared/aktiv";
 import { Sporing } from "../shared/kodesporing";
 import { PythonFeil, regnUt } from "../shared/python";
@@ -66,6 +66,7 @@ export function TemaKonvertering() {
   return (
     <div className="itgk-tema">
       <p>Tall kommer ofte som tekst. Det gjelder blant annet alt brukeren skriver inn. Da kan du ikke regne med dem før de er gjort om til tall.</p>
+      <SlaOpp>Funksjonene <code>int</code>, <code>float</code> og <code>str</code> står under <PyDok sti="library/functions.html">innebygde funksjoner</PyDok>. Der står også hva <code>int</code> gjør med desimaltall.</SlaOpp>
       <KodeMedUtskrift kode={PROGRAM.prisFeil} />
       <p>Feilmeldingen sier hvilke typer som ikke passer sammen: <code>float</code> og <code>str</code>. Løsningen er å gjøre den ene verdien om til den andre typen før du regner:</p>
       <KodeMedUtskrift kode={PROGRAM.prisRiktig} />

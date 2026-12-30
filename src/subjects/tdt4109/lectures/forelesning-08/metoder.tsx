@@ -1,5 +1,5 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { SporingSvar } from "../shared/kodesporing";
 import { Metoder } from "../shared/samlinger";
@@ -11,6 +11,7 @@ export function TemaMetoder() {
   return (
     <div className="itgk-tema">
       <p>For hver metode må du vite to ting: <b>Endrer den listen?</b> Og <b>hva gir kallet tilbake?</b> Navnene kan du slå opp på eksamen, men disse to svarene må sitte.</p>
+      <SlaOpp>Listemetodene står i avsnittet om foranderlige sekvenser, <PyDok sti="library/stdtypes.html#typesseq-list">Mutable Sequence Types</PyDok>. Der står om metoden endrer listen, og hva den gir tilbake.</SlaOpp>
       <p>I tabellene starter hver rad med <code>tall = [5, 2, 8, 2]</code>.</p>
 
       <h3>Metoder som endrer listen og gir <code>None</code></h3>

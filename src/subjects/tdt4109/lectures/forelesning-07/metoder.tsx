@@ -1,5 +1,5 @@
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Sporing } from "../shared/kodesporing";
 import { Metoder } from "../shared/samlinger";
@@ -16,6 +16,7 @@ export function TemaMetoder() {
       <p><code>s.upper()</code> lager en ny tekst med store bokstaver. Men ingen tar vare på den, og <code>s</code> er den samme som før. Du må gi svaret et navn:</p>
       <KodeMedUtskrift kode={PROGRAM.husket} />
       <p>Dette er det motsatte av listemetodene i forelesning 8. <code>liste.sort()</code> endrer listen og gir <code>None</code>. En tekstmetode endrer aldri teksten, og gir alltid et svar.</p>
+      <SlaOpp>Metodene på tekst står under <PyDok sti="library/stdtypes.html#string-methods">strengmetoder</PyDok>. Sjekk der hva metoden gir tilbake, før du bruker den.</SlaOpp>
       <VanligFeil>Å skrive <code>s.replace("a", "b")</code> alene på en linje. Skriv <code>s = s.replace("a", "b")</code>.</VanligFeil>
 
       <h3>Store og små bokstaver</h3>

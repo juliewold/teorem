@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Ordbokfigur } from "../shared/ordboker";
 import { Deler } from "../shared/verdier";
@@ -16,6 +16,7 @@ export function TemaOppslag() {
       <p>Det du slår opp på, heter <b>nøkkel</b>. Det du får tilbake, heter <b>verdi</b>. En ordbok er altså en samling par.</p>
       <Deler deler={[{ kode: "{", navn: "" }, { kode: '"Ada"', navn: "nøkkel" }, { kode: ": ", navn: "gir" }, { kode: "214", navn: "verdi" }, { kode: ", ", navn: "neste par" }, { kode: '"Bo"', navn: "nøkkel" }, { kode: ": ", navn: "gir" }, { kode: "108", navn: "verdi" }, { kode: "}", navn: "" }]} />
       <p>Typen heter <code>dict</code>. Klammene i <code>rom["Bo"]</code> er de samme som for lister, men inni står en nøkkel, ikke et plassnummer.</p>
+      <SlaOpp>Ordboken er en <PyDok sti="library/stdtypes.html#dict">dict</PyDok>. Metodene for å hente, sjekke og endre står under <PyDok sti="library/stdtypes.html#typesmapping">Mapping Types</PyDok>.</SlaOpp>
 
       <h3>Nøkkelen må finnes</h3>
       <KodeMedUtskrift kode={PROGRAM.keyError} />

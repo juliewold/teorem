@@ -10,6 +10,8 @@ import { QUESTION_TYPE_LABEL } from "./practiceTypes";
 export type PracticeSessionViewProps = {
   /** Tells the reader if something could not be saved. */
   saveStatus: ReactNode;
+  /** The subject's reference material, when it has one. */
+  aids?: ReactNode;
   currentQuestion: PracticeQuestion;
   /** The shared text of a composite task, when the question belongs to one. */
   section?: PracticeSection;
@@ -36,6 +38,7 @@ export type PracticeSessionViewProps = {
 
 export function PracticeSessionView({
   saveStatus,
+  aids,
   currentQuestion,
   section,
   isCurrentAnswerCorrect,
@@ -62,6 +65,7 @@ export function PracticeSessionView({
   return (
     <main className="practice-page page-container">
       {saveStatus}
+      {aids}
 
       <section className="ui-panel question-section">
         <div className="question-header">

@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Deler } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
@@ -18,6 +18,7 @@ export function TemaLambda() {
       <p><code>sorted</code>, <code>sort</code>, <code>min</code> og <code>max</code> kan ta imot en funksjon i <code>key</code>. Den regner ut <b>hva hvert element skal sammenlignes med</b>:</p>
       <KodeMedUtskrift kode={PROGRAM.keyLen} />
       <p>Uten <code>key</code> er rekkefølgen alfabetisk. Med <code>key=len</code> er det lengden som sammenlignes. Listen inneholder fortsatt ordene, ikke lengdene.</p>
+      <SlaOpp><code>sorted</code> står under <PyDok sti="library/functions.html#sorted">innebygde funksjoner</PyDok>. Der står <code>key</code> og <code>reverse</code>, og at <code>sorted</code> gir en ny liste.</SlaOpp>
       <Tabell
         kolonner={["Element", "Nøkkelen key=len gir", "Plass i svaret"]}
         rader={[["'banan'", "5", "2"], ["'is'", "2", "0"], ["'eple'", "4", "1"]]}

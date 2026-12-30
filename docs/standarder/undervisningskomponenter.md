@@ -237,6 +237,16 @@ formel kan være «Må kunne selv» i ett fag og «Kan slå opp» i et annet.
 - Har flere punkter samme merke, står navnet én gang med punktene samlet under.
 - Merket sier noe om kravet til studenten. Det er ikke en vurdering av hvor vanskelig stoffet er.
 
+## Henvisninger til dokumentasjonen
+
+Brukes der studenten får slå opp i en dokumentasjon, for eksempel Python-dokumentasjonen i TDT4109.
+
+- `SlaOpp` skriver «Slå opp:» i fet skrift, med samme form som `Husk`. Den står der funksjonen eller begrepet introduseres, og før eventuell kode.
+- Lenker til dokumentasjonen bruker `PyDok` eller en tilsvarende komponent, og åpnes i ny fane.
+- Lenker går bare til sider som er kontrollert mot versjonen i faget. For TDT4109 er det Python 3.10.7, med stiene samlet i `lectures/shared/pythonDocs.ts`.
+- Henvisningen forklarer ikke innholdet på nytt. Den sier hvor studenten finner det.
+- Oppslagsverket under øvingsøktene settes i `practiceAids` i fagets innstillinger.
+
 ## Forklaringer, metode, tips og kort oppsummert
 
 Godkjent 24. desember 2026.

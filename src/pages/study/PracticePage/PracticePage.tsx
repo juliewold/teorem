@@ -24,6 +24,7 @@ import { PracticeSessionView } from "./PracticeSessionView";
 import { PracticeResultView } from "./PracticeResultView";
 import { PracticeSetupView } from "./PracticeSetupView";
 import { PracticeSaveStatus } from "./PracticeSaveStatus";
+import { PracticeAids } from "./PracticeAids";
 import { useLoadedData } from "../../../hooks/useLoadedData";
 import { ProgressLoadError } from "../../../components/progress/ProgressLoadError/ProgressLoadError";
 import { LoadingPlaceholder } from "../../../components/common/LoadingPlaceholder/LoadingPlaceholder";
@@ -57,6 +58,7 @@ export const PracticePage = () => {
 const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
 
   const topicGroups = subjectConfig(subjectId).practiceTopicGroups ?? [];
+  const practiceAids = subjectConfig(subjectId).practiceAids;
   const topics = topicGroups.flatMap(group => group.topics);
 
   const [statisticsVersion, setStatisticsVersion] = useState(0);
@@ -654,6 +656,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     return (
       <PracticeSessionView
         saveStatus={<PracticeSaveStatus />}
+        aids={practiceAids && <PracticeAids aids={practiceAids} compact />}
         currentQuestion={currentQuestion}
         section={currentSection}
         isCurrentAnswerCorrect={isCurrentAnswerCorrect}
@@ -695,6 +698,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
   return (
     <PracticeSetupView
       saveStatus={<PracticeSaveStatus />}
+      aids={practiceAids && <PracticeAids aids={practiceAids} />}
       subjectId={subjectId}
       activeSession={activeSession}
       handleContinueActiveSession={handleContinueActiveSession}

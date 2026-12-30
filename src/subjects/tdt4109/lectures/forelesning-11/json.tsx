@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Jsonvei } from "../shared/ordboker";
 import { PROGRAM } from "./eksempler";
@@ -8,6 +8,7 @@ export function TemaJson() {
   return (
     <div className="itgk-tema">
       <p>En ordbok finnes bare så lenge programmet kjører. Skal du lagre den eller sende den til et annet program, må den gjøres om til tekst. <b>JSON</b> er en vanlig måte å skrive slike data som tekst på.</p>
+      <SlaOpp><code>json.dumps</code> og <code>json.loads</code> står i <PyDok sti="library/json.html">json-modulen</PyDok>. Der står tabellen over hvilke Python-typer som blir til hva i JSON.</SlaOpp>
       <KodeMedUtskrift kode={PROGRAM.dumps} />
       <p>Utskriften ligner på en ordbok, men typen er <code>str</code>. <b>JSON er alltid tekst.</b> Derfor kan du ikke slå opp i den:</p>
       <KodeMedUtskrift kode={PROGRAM.tekstIndeks} />

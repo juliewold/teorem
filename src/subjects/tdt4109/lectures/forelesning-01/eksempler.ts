@@ -1,6 +1,16 @@
 // Programmene i forelesning 1. Lagt sammen av temaene som bruker dem. Testene i tests/tdt4109-python.test.mjs kjører dem i ekte Python.
 
 export const PROGRAM = {
+  finnMetode: `navn = "  Kari  "
+print(f"[{navn.strip()}]")`,
+  tolkSignatur: `linje = "Kari;Hansen;Oslo"
+print(linje.split(";"))
+print(linje.split(";", 1))`,
+  anvendMetode: `def by(linje):
+    return linje.split(";")[2]
+
+for linje in ["Kari;Hansen;Oslo", "Ola;Berg;Bergen"]:
+    print(by(linje))`,
   hei: `print("Hei!")`,
   rekkefolge: `print("Kok vann")
 print("Hell i kaffen")

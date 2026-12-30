@@ -13,6 +13,8 @@ import type { TopicMasteryStatistics } from "../../../services/practice/practice
 export type PracticeSetupViewProps = {
   /** Tells the reader if something could not be saved. */
   saveStatus: ReactNode;
+  /** The subject's reference material, when it has one. */
+  aids?: ReactNode;
   subjectId: string | undefined;
   activeSession: StoredActivePracticeSession | null;
   handleContinueActiveSession: () => void;
@@ -53,6 +55,7 @@ export type PracticeSetupViewProps = {
 
 export function PracticeSetupView({
   saveStatus,
+  aids,
   subjectId,
   activeSession,
   handleContinueActiveSession,
@@ -96,6 +99,8 @@ export function PracticeSetupView({
 
       <SubjectPageHeader subjectId={subjectId} title="Oppgaver"
         description="Sett sammen en øvingsøkt. Velg tema, oppgavetype og nivå, så lager vi en variert økt tilpasset valgene dine." />
+
+      {aids}
 
       {activeSession && (
         <section className="ui-card active-session-card">

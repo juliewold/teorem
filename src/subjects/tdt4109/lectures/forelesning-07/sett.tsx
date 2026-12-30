@@ -1,5 +1,5 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Deler, Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
@@ -12,6 +12,7 @@ export function TemaSett() {
   return (
     <div className="itgk-tema">
       <p><code>join</code> er det motsatte av <code>split</code>. Den setter sammen en liste med tekster til én tekst:</p>
+      <SlaOpp><code>join</code> er en <PyDok sti="library/stdtypes.html#str.join">strengmetode</PyDok>. Teksten foran punktumet er skilletegnet, og listen er det du gir i parentesen.</SlaOpp>
       <KodeMedUtskrift kode={PROGRAM.sett} />
       <Deler deler={[{ kode: '", "', navn: "det som skal stå mellom", type: "str" }, { kode: ".join(", navn: "sett sammen" }, { kode: "navn", navn: "listen med tekster" }, { kode: ")", navn: "" }]} />
       <p>Rekkefølgen virker bakvendt i starten. Teksten foran punktumet er <i>limet</i>, og listen står i parentesen. Limet kommer bare <b>mellom</b> delene, aldri først eller sist.</p>
