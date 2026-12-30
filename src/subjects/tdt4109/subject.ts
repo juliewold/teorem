@@ -2,6 +2,7 @@ import type { SubjectModule } from "../types";
 import { lectureCourse } from "../../services/subjects/lectureCourse.ts";
 import { LECTURES, PAGES } from "./lectures/lectureList.ts";
 import { SUBJECT_ID } from "./lectures/routes.ts";
+import { PYTHON_DOK } from "./lectures/shared/pythonDocs.ts";
 
 // TDT4109 Informasjonsteknologi, grunnkurs. Read by src/subjects/modules.ts. Only dynamic imports of the course code
 // here, so the course code and its stylesheet are downloaded only when a lecture page needs them. The lectures are
@@ -28,6 +29,16 @@ export const tdt4109: SubjectModule = {
       { title: "Forelesning 14: Testing, Git og KI", topics: ["14.1 Test og finn feilen", "14.2 Grensetilfeller", "14.3 Kontroller uten å kjøre koden", "14.4 Objekter og metoder", "14.5 Ta vare på koden med Git", "14.6 KI som hjelpemiddel"] },
       { title: "Forelesning 15: Fra oppgave til program", topics: ["15.1 Les oppgaveteksten", "15.2 Løs et eksempel for hånd", "15.3 Skriv funksjonen i små steg", "15.4 Kjenn igjen mønsteret", "15.5 Del opp et større problem", "15.6 Forstå et felles datasett", "15.7 Slå opp, regn og tell", "15.8 Endre dataene riktig", "15.9 Samle og finn den beste", "15.11 Når du står fast"] },
     ],
+    practiceAids: {
+      heading: "Python-dokumentasjonen",
+      intro: "Det som står i dokumentasjonen for Python 3.10.7, kan du slå opp på eksamen. Øv deg på å finne det her. Lenkene åpnes i en ny fane.",
+      links: [
+        { title: "Library Reference", description: "Hver funksjon og metode med argumenter og det den gir tilbake", href: PYTHON_DOK.libraryReference },
+        { title: "Tutorial", description: "Forklarer ideen bak med korte eksempler", href: PYTHON_DOK.tutorial },
+        { title: "General Index", description: "Alle navnene i alfabetisk rekkefølge", href: PYTHON_DOK.generalIndex },
+        { title: "Search", description: "Søk etter et navn i hele dokumentasjonen", href: PYTHON_DOK.search },
+      ],
+    },
   },
   lectures: lectureCourse({
     subjectId: SUBJECT_ID,

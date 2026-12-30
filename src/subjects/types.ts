@@ -51,6 +51,14 @@ export type SubjectSettings = {
   practiceQuestions?: boolean;
   /** Topic groups on the practice page. */
   practiceTopicGroups?: readonly { title: string; topics: readonly string[] }[];
+  /** Reference material the reader may look things up in during practice. Links open in a new tab. */
+  practiceAids?: PracticeAids;
+};
+
+export type PracticeAids = {
+  heading: string;
+  intro: string;
+  links: readonly { title: string; description: string; href: string }[];
 };
 
 /**

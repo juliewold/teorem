@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Runder } from "../shared/lokker";
 import { PROGRAM } from "./eksempler";
@@ -12,6 +12,7 @@ export function TemaGjennom() {
       <p>Trenger du begge deler hver gang, gir <code>items()</code> nøkkel og verdi samtidig:</p>
       <KodeMedUtskrift kode={PROGRAM.forItems} />
       <p>Hvert par er en tuppel, og de to navnene i <code>for</code> pakker den ut. Rekkefølgen er den parene ble satt inn i.</p>
+      <SlaOpp><code>items()</code>, <code>keys()</code> og <code>values()</code> står under <PyDok sti="library/stdtypes.html#typesmapping">Mapping Types</PyDok>. De gir en visning, ikke en liste.</SlaOpp>
 
       <h3>Bare nøklene, bare verdiene eller parene</h3>
       <KodeMedUtskrift kode={PROGRAM.tre} />

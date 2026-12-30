@@ -1,5 +1,5 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { KodeMedUtskrift } from "../shared/kode";
 import { Rangelinje, Runder } from "../shared/lokker";
 import { Svar } from "../shared/verdier";
@@ -13,6 +13,7 @@ export function TemaRange() {
       <p><code>range(4)</code> gir fire heltall. De starter på 0:</p>
       <KodeMedUtskrift kode={PROGRAM.range4} />
       <p>4 er <b>ikke</b> med. Tallet i parentesen er grensen der Python stopper, og samtidig antallet verdier. Det passer med plassnumrene du kjenner fra tekst: En tekst med fire tegn har plassene 0, 1, 2 og 3.</p>
+      <SlaOpp><code>range</code> står under <PyDok sti="library/stdtypes.html#range">sekvenstypene</PyDok>. Der står argumentene start, stopp og steg, og at en <code>range</code> ikke lager alle tallene før du ber om dem.</SlaOpp>
       <p>Skal noe bare gjentas, trenger du ikke bruke <code>i</code> i blokken:</p>
       <KodeMedUtskrift kode={PROGRAM.gjenta} />
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { LectureFold } from "../../../../components/lecture/LectureContent/LectureContent";
 import { SvarKontekstCtx, useSvarTilstand } from "./svar";
+import { pythonDokUrl } from "./pythonDocs";
 
 // Byggeklossene for teksten i forelesningene. De har ingen rammer eller bakgrunner: kodevinduet er den eneste flaten.
 
@@ -11,6 +12,16 @@ export function Husk({ children }: { children: ReactNode }) {
 
 export function VanligFeil({ children }: { children: ReactNode }) {
   return <p className="itgk-merknad is-feil"><strong>Vanlig feil:</strong> {children}</p>;
+}
+
+/** Henvisning til Python-dokumentasjonen, der studenten kan slå opp det som står der. Bruk den etter der funksjonen introduseres. */
+export function SlaOpp({ children }: { children: ReactNode }) {
+  return <p className="itgk-merknad"><strong>Slå opp:</strong> {children}</p>;
+}
+
+/** Lenke til en side i Python-dokumentasjonen. Den åpnes i en ny fane, så øvingen eller forelesningen står der den er. */
+export function PyDok({ sti, children }: { sti: string; children: ReactNode }) {
+  return <a href={pythonDokUrl(sti)} target="_blank" rel="noopener noreferrer">{children}</a>;
 }
 
 /**

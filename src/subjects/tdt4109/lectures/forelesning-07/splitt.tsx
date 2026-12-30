@@ -1,6 +1,6 @@
 import { KodeOppgave } from "../../../../components/code-exercise/KodeOppgave";
 import { Splitt } from "../shared/arrays";
-import { Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, Tabell, VanligFeil } from "../shared/innhold";
 import { Kode, KodeMedUtskrift } from "../shared/kode";
 import { Svar } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
@@ -13,6 +13,7 @@ export function TemaSplitt() {
   return (
     <div className="itgk-tema">
       <p>Data kommer ofte som én linje med tekst, der et bestemt tegn skiller delene. <code>split</code> deler teksten på skilletegnet og gir en <b>liste</b> med tekster:</p>
+      <SlaOpp><code>split</code> er en <PyDok sti="library/stdtypes.html#str.split">strengmetode</PyDok>. Der står hva <code>sep</code> og <code>maxsplit</code> gjør, og hva som skjer når du ikke gir noe.</SlaOpp>
       <KodeMedUtskrift kode={PROGRAM.del} />
       <Splitt uttrykk="'Ada;21;Oslo'" skille=";" />
       <p>Skilletegnet blir borte. Merk at <code>'21'</code> fortsatt er tekst. Skal du regne med den, må du gjøre den om:</p>

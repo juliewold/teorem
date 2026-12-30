@@ -1,4 +1,4 @@
-import { Husk, ProvSelv, VanligFeil } from "../shared/innhold";
+import { SlaOpp, PyDok, Husk, ProvSelv, VanligFeil } from "../shared/innhold";
 import { Kode } from "../shared/kode";
 import { Deler } from "../shared/verdier";
 import { PROGRAM } from "./eksempler";
@@ -13,6 +13,7 @@ export function TemaLesFil() {
       <p>Slik henter du innholdet inn i programmet:</p>
       <Kjor navn="les" />
       <p>Den første linjen <b>åpner</b> filen og gir den navnet <code>fil</code>. Den neste <b>leser</b> alt som står i den. <code>read()</code> gir én lang tekst, med linjeskiftene inni. De teller med i lengden, så 34 er 32 synlige tegn og mellomrom og to linjeskift.</p>
+      <SlaOpp><code>open</code> står under <PyDok sti="library/functions.html#open">innebygde funksjoner</PyDok>. Lesing og skriving av filer er forklart i <PyDok sti="tutorial/inputoutput.html#reading-and-writing-files">Tutorial</PyDok>.</SlaOpp>
       <Deler deler={[{ kode: "with", navn: "lukk etterpå" }, { kode: "open(", navn: "åpne" }, { kode: '"dikt.txt"', navn: "filnavnet", type: "str" }, { kode: ")", navn: "" }, { kode: "as fil:", navn: "kall den fil" }]} />
       <p><code>encoding="utf-8"</code> sier hvordan bokstavene er lagret. På Mac og Linux er det valgt fra før. På Windows kan æ, ø og å bli feil uten. Du kan slå det opp.</p>
 
