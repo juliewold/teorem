@@ -4,6 +4,14 @@ import type { PracticeQuestion, PracticeSection } from "../../../services/practi
 
 const LAAN_KODE = "laan = [{\"tittel\": \"Python\", \"dager\": 14}, {\"tittel\": \"Data\", \"dager\": 30}, {\"tittel\": \"Nett\", \"dager\": 7}]";
 
+const PARK_KODE = "transaksjoner = [\n    [\"AB12\", \"nord\", \"08:00\", \"10:30\"],\n    [\"CD34\", \"sor\", \"09:15\", \"09:45\"],\n    [\"EF56\", \"nord\", \"12:00\", None],\n    [\"GH78\", \"sor\", \"13:00\", \"17:00\"],\n]\n\npriser = {\"nord\": 20, \"sor\": 15}";
+
+const MINUTTER_KODE = "def minutter(inn, ut):\n    timer_inn, min_inn = inn.split(\":\")\n    timer_ut, min_ut = ut.split(\":\")\n    start = int(timer_inn) * 60 + int(min_inn)\n    slutt = int(timer_ut) * 60 + int(min_ut)\n    return slutt - start";
+
+const PRIS_KODE = "def pris(minutter_brukt, timepris):\n    timer = (minutter_brukt + 59) // 60\n    return timer * timepris";
+
+const INNTEKT_KODE = "def inntekt(transaksjoner, priser):\n    total = 0\n    for rad in transaksjoner:\n        if rad[3] is not None:\n            total = total + pris(minutter(rad[2], rad[3]), priser[rad[1]])\n    return total";
+
 export const f15Sections: PracticeSection[] = [
   {
     id: "f15-bibliotek",
@@ -11,6 +19,13 @@ export const f15Sections: PracticeSection[] = [
     title: "Lånene på biblioteket",
     text: "Et bibliotek har en liste med lån. Hvert lån er en ordbok med tittelen og antall dager boken er lånt ut. Oppgavene bruker listen under, og du skal løse dem steg for steg.",
     code: LAAN_KODE,
+  },
+  {
+    id: "f15-parkering",
+    subjectId: "tdt4109",
+    title: "Parkeringshuset",
+    text: "Et parkeringshus har flere plasser. Hver transaksjon er en liste med bilnummer, plass, inntid og uttid. Uttid er None mens bilen fortsatt står parkert. Hver påbegynt time koster en hel timepris, og prisen er gitt per plass. Oppgavene bygger på hverandre: hver ny funksjon bruker funksjonene over.",
+    code: PARK_KODE,
   },
 ];
 
@@ -184,5 +199,109 @@ export const f15Questions: PracticeQuestion[] = [
     ],
     correctAnswer: "Gå tilbake til et lite eksempel, og følg koden steg for steg",
     explanation: "Et lite eksempel gjør det lettere å se hvor svaret og koden avviker. Det er ofte raskere enn å prøve tilfeldige endringer.",
+  },
+  {
+    id: "f15-parkering-minutter",
+    subjectId: "tdt4109",
+    topic: "15.6 Forstå et felles datasett",
+    type: "code",
+    difficulty: "easy",
+    question: "Skriv funksjonen minutter(inn, ut). Den skal returnere antall minutter mellom to klokkeslett på formen \"TT:MM\".",
+    sectionId: "f15-parkering",
+    explanation: "Del hvert klokkeslett i time og minutt, gjør dem om til heltall, og regn ut minutter fra midnatt. Differansen er antall minutter.",
+    kodeoppgave: {
+      id: "f15-parkering-minutter",
+      tittel: "Minutter mellom to klokkeslett",
+      oppgave: "Skriv funksjonen `minutter(inn, ut)`. Den skal returnere antall minutter mellom to klokkeslett på formen `\"TT:MM\"`.",
+      startkode: PARK_KODE + "\n\ndef minutter(inn, ut):\n    # Skriv koden din her.\n    return 0",
+      tester: [
+        { kall: "minutter('08:00', '10:30')", forventet: "150" },
+        { kall: "minutter('09:15', '09:45')", forventet: "30" },
+        { kall: "minutter('12:00', '12:00')", forventet: "0", beskrivelse: "Samme klokkeslett" },
+      ],
+      hint: [
+        "split(\":\") deler klokkeslettet i time og minutt.",
+        "Regn ut timer · 60 + minutter for begge, og trekk inn-tiden fra ut-tiden.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE,
+    },
+  },
+  {
+    id: "f15-parkering-pris",
+    subjectId: "tdt4109",
+    topic: "15.6 Forstå et felles datasett",
+    type: "code",
+    difficulty: "medium",
+    question: "Skriv funksjonen pris(minutter_brukt, timepris). Hver påbegynt time skal koste en hel timepris. Bruk funksjonen minutter fra forrige oppgave, som er gitt under.",
+    sectionId: "f15-parkering",
+    explanation: "En påbegynt time regnes som en hel time. Legg derfor til 59 minutter før du deler på 60, og bruk heltallsdeling. Da blir 30 minutter til én time.",
+    kodeoppgave: {
+      id: "f15-parkering-pris",
+      tittel: "Pris for parkering",
+      oppgave: "Skriv funksjonen `pris(minutter_brukt, timepris)`. Hver påbegynt time skal koste `timepris`. Null minutter gir null kroner. Funksjonen `minutter` er gitt.",
+      startkode: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\ndef pris(minutter_brukt, timepris):\n    # Skriv koden din her.\n    return 0",
+      tester: [
+        { kall: "pris(150, 20)", forventet: "60", beskrivelse: "Tre påbegynte timer" },
+        { kall: "pris(30, 15)", forventet: "15", beskrivelse: "Halv time regnes som en time" },
+        { kall: "pris(60, 20)", forventet: "20" },
+        { kall: "pris(0, 20)", forventet: "0" },
+      ],
+      hint: [
+        "Gjør om minutter til hele timer med (minutter_brukt + 59) // 60.",
+        "Gang antall timer med timepris.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE,
+    },
+  },
+  {
+    id: "f15-parkering-inntekt",
+    subjectId: "tdt4109",
+    topic: "15.6 Forstå et felles datasett",
+    type: "code",
+    difficulty: "medium",
+    question: "Skriv funksjonen inntekt(transaksjoner, priser). Den skal returnere summen av prisen for alle fullførte parkeringer. Parkeringer der uttid er None, skal ikke telles. Funksjonene minutter og pris er gitt.",
+    sectionId: "f15-parkering",
+    explanation: "Gå gjennom transaksjonene, hopp over de som ikke er ferdige, og legg til prisen for hver fullført parkering. Prisen hentes med plassnavnet som nøkkel i priser.",
+    kodeoppgave: {
+      id: "f15-parkering-inntekt",
+      tittel: "Samlet inntekt",
+      oppgave: "Skriv funksjonen `inntekt(transaksjoner, priser)`. Den skal returnere summen av prisen for alle fullførte parkeringer. Parkeringer der uttid er `None`, skal ikke telles med. Funksjonene `minutter` og `pris` er gitt.",
+      startkode: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\ndef inntekt(transaksjoner, priser):\n    # Skriv koden din her.\n    return 0",
+      tester: [
+        { kall: "inntekt(transaksjoner, priser)", forventet: "135", beskrivelse: "Den ufullførte parkeringen telles ikke" },
+        { kall: "inntekt([], priser)", forventet: "0" },
+        { kall: "inntekt([['EF56', 'nord', '12:00', None]], priser)", forventet: "0", beskrivelse: "Bare en ufullført parkering" },
+      ],
+      hint: [
+        "Gå gjennom transaksjonene, og hopp over dem der rad[3] er None.",
+        "Bruk pris(minutter(rad[2], rad[3]), priser[rad[1]]) for hver fullført parkering.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\n" + INNTEKT_KODE,
+    },
+  },
+  {
+    id: "f15-parkering-mest",
+    subjectId: "tdt4109",
+    topic: "15.9 Samle og finn den beste",
+    type: "code",
+    difficulty: "hard",
+    question: "Skriv funksjonen mest_inntekt(transaksjoner, priser). Den skal returnere navnet på plassen med størst samlet inntekt fra fullførte parkeringer. Du kan anta at det ikke er uavgjort. Funksjonene minutter, pris og inntekt er gitt.",
+    sectionId: "f15-parkering",
+    explanation: "Samle inntekten per plass i en ordbok, og finn plassen med størst verdi. Bruk samme beregning som i inntekt, men del opp summen per plass.",
+    kodeoppgave: {
+      id: "f15-parkering-mest",
+      tittel: "Plassen med mest inntekt",
+      oppgave: "Skriv funksjonen `mest_inntekt(transaksjoner, priser)`. Den skal returnere navnet på plassen med størst samlet inntekt fra fullførte parkeringer. Du kan anta at det ikke er uavgjort.",
+      startkode: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\n" + INNTEKT_KODE + "\n\ndef mest_inntekt(transaksjoner, priser):\n    # Skriv koden din her.\n    return \"\"",
+      tester: [
+        { kall: "mest_inntekt(transaksjoner, priser)", forventet: "'sor'", beskrivelse: "Sor gir 75, nord gir 60" },
+        { kall: "mest_inntekt([['AB12', 'nord', '08:00', '09:00']], priser)", forventet: "'nord'", beskrivelse: "Bare én plass" },
+      ],
+      hint: [
+        "Lag en ordbok der nøkkelen er plassnavnet, og legg inntekten til per plass.",
+        "Til slutt går du gjennom ordboken og tar nøkkelen med størst verdi.",
+      ],
+      losning: PARK_KODE + "\n\n" + MINUTTER_KODE + "\n\n" + PRIS_KODE + "\n\n" + INNTEKT_KODE + "\n\ndef mest_inntekt(transaksjoner, priser):\n    per_plass = {}\n    for rad in transaksjoner:\n        if rad[3] is not None:\n            verdi = pris(minutter(rad[2], rad[3]), priser[rad[1]])\n            per_plass[rad[1]] = per_plass.get(rad[1], 0) + verdi\n    beste = None\n    for plass in per_plass:\n        if beste is None or per_plass[plass] > per_plass[beste]:\n            beste = plass\n    return beste",
+    },
   },
 ];

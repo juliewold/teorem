@@ -10,6 +10,9 @@ import { subjectConfig } from "../src/services/subjects/subjectConfig.ts";
 
 const PYTHON = process.env.TDT4109_PYTHON ?? "python3";
 const har = spawnSync(PYTHON, ["-I", "-c", "import sys"], { encoding: "utf8" }).status === 0;
+const harNumpy = har && spawnSync(PYTHON, ["-I", "-c", "import numpy"], { encoding: "utf8" }).status === 0;
+// NumPy tasks are checked only where numpy is installed. Set TDT4109_PYTHON to a Python with numpy to run them.
+const kreverNumpy = (q) => !q.code?.includes("numpy") || harNumpy;
 
 /** Kjører et Python-skript med JSON inn på stdin, og returnerer JSON ut. */
 function pythonJson(script, data) {
@@ -106,7 +109,7 @@ test("the types with fixed answers have a correct answer that is one of the opti
 });
 
 test("multiple-choice and number answers that ask for printed output match what the code prints", { skip: !har && "python3 is not available" }, () => {
-  const items = tdt4109Questions.filter(q => (q.type === "multiple-choice" || q.type === "number-answer") && q.code?.includes("print(") && /Hva skrives ut\?|Hvilket tall skrives ut\?|Hva er verdien til/.test(q.question));
+  const items = tdt4109Questions.filter(q => (q.type === "multiple-choice" || q.type === "number-answer") && q.code?.includes("print(") && /Hva skrives ut\?|Hvilket tall skrives ut\?|Hva er verdien til/.test(q.question) && kreverNumpy(q));
   assert.ok(items.length >= 5, "the bank has several tasks that ask for the output of code");
   const utskrift = pythonJson(OUTPUT_SCRIPT, items.map(q => q.code));
   items.forEach((question, i) => {
@@ -172,4 +175,16 @@ test("each composite task's solution contains the shared code of its section", (
     assert.ok(question.kodeoppgave.losning.startsWith(section.code), `${question.id}: the solution does not start with the shared code`);
     assert.ok(question.kodeoppgave.startkode.startsWith(section.code), `${question.id}: the starting code does not start with the shared code`);
   }
+});
+
+test("NumPy tasks match what numpy prints", { skip: !harNumpy && "numpy is not installed for TDT4109_PYTHON" }, () => {
+  const items = tdt4109Questions.filter(q => q.code?.includes("numpy") && q.code?.includes("print("));
+  assert.ok(items.length >= 8, "the bank has several NumPy tasks that ask for output");
+  const utskrift = pythonJson(OUTPUT_SCRIPT, items.map(q => q.code));
+  items.forEach((question, i) => {
+    assert.equal(utskrift[i], String(question.correctAnswer), `${question.id}: the code prints ${utskrift[i]}`);
+    if (question.type === "multiple-choice") {
+      assert.ok(question.options.includes(utskrift[i]), `${question.id}: the printed output is not one of the options`);
+    }
+  });
 });
