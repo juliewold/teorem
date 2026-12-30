@@ -19,6 +19,8 @@ export type StoredActivePracticeSession = {
   numberAnswer: string;
   /** The chosen values of a fill-in question, as JSON. Missing in sessions saved before it existed. */
   fillAnswer?: string;
+  /** The code the student wrote for each code task, by question id. Missing in sessions saved before it existed. */
+  codeDrafts?: Record<string, string>;
   isAnswerChecked: boolean;
   correctAnswers: number;
   answers: StoredPracticeAnswer[];

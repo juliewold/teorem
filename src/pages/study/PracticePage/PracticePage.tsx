@@ -18,7 +18,7 @@ import { getTopicMasteryStatistics } from "../../../services/practice/practiceQu
 import { clearPracticeSessions, loadPracticeSessions, clearPracticeSessionsForSubject, clearPracticeSessionsForTopic, savePracticeSession, type StoredPracticeAnswer } from "../../../services/practice/practiceStorage";
 import { clearActivePracticeSession, flushActivePracticeSessions, clearAllActivePracticeSessions, getActivePracticeSession, loadActivePracticeSessions, saveActivePracticeSession, type ActivePracticeMode, type StoredActivePracticeSession } from "../../../services/practice/practiceActiveSession";
 import { getIncorrectQuestionIds } from "../../../services/practice/practiceMistakes";
-import { selectPracticeQuestions, type PracticeSelectionMode } from "../../../services/practice/practiceQuestionSelection";
+import { groupQuestionsBySection, selectPracticeQuestions, type PracticeSelectionMode } from "../../../services/practice/practiceQuestionSelection";
 import { QUESTION_TYPE_LABEL, type QuestionType, type Difficulty, type QuestionAmount, type PracticeStage } from "./practiceTypes";
 import { PracticeSessionView } from "./PracticeSessionView";
 import { PracticeResultView } from "./PracticeResultView";
@@ -147,15 +147,21 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     [subjectId, statisticsVersion],
   );
 
-  const incorrectQuestions = useMemo(
-    () =>
-      practiceQuestions.filter(
-        (question) =>
-          question.subjectId === subjectId &&
-          incorrectQuestionIds.includes(question.id),
-      ),
-    [incorrectQuestionIds, subjectId],
-  );
+  const incorrectQuestions = useMemo(() => {
+    // A composite task is repeated whole when one of its parts was answered wrong.
+    const incorrectSections = new Set(
+      practiceQuestions
+        .filter((question) => question.sectionId && incorrectQuestionIds.includes(question.id))
+        .map((question) => `${question.subjectId}:${question.sectionId}`),
+    );
+
+    return practiceQuestions.filter(
+      (question) =>
+        question.subjectId === subjectId &&
+        (incorrectQuestionIds.includes(question.id) ||
+          (!!question.sectionId && incorrectSections.has(`${question.subjectId}:${question.sectionId}`))),
+    );
+  }, [incorrectQuestionIds, subjectId]);
 
   const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
 
@@ -184,6 +190,9 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
 
   // The last run of the current code task. Null until the student has run it.
   const [codeRun, setCodeRun] = useState<CodeRun | null>(null);
+
+  // The code the student has written for each code task in this session, by question id.
+  const [codeDrafts, setCodeDrafts] = useState<Record<string, string>>({});
 
   const [isAnswerChecked, setIsAnswerChecked] = useState(false);
 
@@ -237,6 +246,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
       selectedOption,
       numberAnswer,
       fillAnswer,
+      codeDrafts,
       isAnswerChecked,
       correctAnswers,
       answers: sessionAnswers,
@@ -258,6 +268,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     selectedOption,
     numberAnswer,
     fillAnswer,
+    codeDrafts,
     isAnswerChecked,
     correctAnswers,
     sessionAnswers,
@@ -266,24 +277,25 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
   ]);
 
   const availableQuestions = useMemo(() => {
-    return practiceQuestions.filter((question) => {
-      const belongsToSubject = question.subjectId === subjectId;
+    const matchesFilters = (question: PracticeQuestion) =>
+      question.subjectId === subjectId &&
+      selectedTopics.includes(question.topic) &&
+      (questionType === "mixed" || question.type === questionType) &&
+      (difficulty === "mixed" || question.difficulty === difficulty);
 
-      const hasSelectedTopic = selectedTopics.includes(question.topic);
+    // A composite task is kept whole: when one of its parts matches the filters, all of its parts are included.
+    const matchingSections = new Set(
+      practiceQuestions
+        .filter((question) => question.sectionId && matchesFilters(question))
+        .map((question) => `${question.subjectId}:${question.sectionId}`),
+    );
 
-      const hasSelectedType =
-        questionType === "mixed" || question.type === questionType;
-
-      const hasSelectedDifficulty =
-        difficulty === "mixed" || question.difficulty === difficulty;
-
-      return (
-        belongsToSubject &&
-        hasSelectedTopic &&
-        hasSelectedType &&
-        hasSelectedDifficulty
-      );
-    });
+    return practiceQuestions.filter((question) =>
+      matchesFilters(question) ||
+      (question.subjectId === subjectId &&
+        !!question.sectionId &&
+        matchingSections.has(`${question.subjectId}:${question.sectionId}`)),
+    );
   }, [difficulty, questionType, selectedTopics, subjectId]);
 
   const modeAvailableQuestions = useMemo(() => {
@@ -373,6 +385,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setNumberAnswer("");
     setFillAnswer("");
     setCodeRun(null);
+    setCodeDrafts({});
     setIsAnswerChecked(false);
     setPracticeMode("standard");
     setStage("session");
@@ -384,9 +397,9 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
       return;
     }
 
-    const selectedQuestions = [...incorrectQuestions].sort(
-      () => Math.random() - 0.5,
-    );
+    // Shuffle the composite tasks as whole units, so their parts stay together and in order.
+    const units = groupQuestionsBySection(incorrectQuestions);
+    const selectedQuestions = units.sort(() => Math.random() - 0.5).flat();
 
     setSessionQuestions(selectedQuestions);
     setCurrentQuestionIndex(0);
@@ -398,6 +411,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setNumberAnswer("");
     setFillAnswer("");
     setCodeRun(null);
+    setCodeDrafts({});
     setIsAnswerChecked(false);
     setPracticeMode("mistakes");
     setStage("session");
@@ -498,6 +512,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setNumberAnswer("");
     setFillAnswer("");
     setCodeRun(null);
+    setCodeDrafts({});
     setIsAnswerChecked(false);
     setCorrectAnswers(0);
     setExpandedResultQuestions(new Set());
@@ -550,6 +565,7 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
     setSelectedOption(activeSession.selectedOption);
     setNumberAnswer(activeSession.numberAnswer);
     setFillAnswer(activeSession.fillAnswer ?? "");
+    setCodeDrafts(activeSession.codeDrafts ?? {});
     setCodeRun(null);
     setIsAnswerChecked(activeSession.isAnswerChecked);
     setCorrectAnswers(activeSession.correctAnswers);
@@ -652,6 +668,8 @@ const SubjectPractice = ({ subjectId }: { subjectId?: string }) => {
         setSelectedOption={setSelectedOption}
         setNumberAnswer={setNumberAnswer}
         setFillAnswer={setFillAnswer}
+        codeDrafts={codeDrafts}
+        onCodeDraftChange={(questionId, kode) => setCodeDrafts(drafts => ({ ...drafts, [questionId]: kode }))}
         onCodeRun={setCodeRun}
         handleCheckAnswer={handleCheckAnswer}
         handleNextQuestion={handleNextQuestion}

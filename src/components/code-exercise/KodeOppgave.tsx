@@ -16,14 +16,24 @@ const HINT_OPPGAVE = "Tab gir innrykk. Trykk Esc og så Tab for å gå videre. K
  * En kodeoppgave der studenten skriver, kjører og får tilbakemelding fra testene.
  * Hver kjøring skjer i en ny worker, med tidsgrense. Oppgaven er et objekt, så nye oppgaver trenger ingen ny kode.
  */
-export function KodeOppgave({ oppgave, onKjort, visLosning = true }: {
+export function KodeOppgave({ oppgave, onKjort, onKodeEndret, startKode, visLosning = true }: {
   oppgave: Kodeoppgave;
   /** Kalles med resultatet av hver kjøring, for eksempel av øvingssiden. */
   onKjort?: (resultat: Kjoring) => void;
+  /** Kalles når koden endres, så øvingssiden kan lagre utkastet. */
+  onKodeEndret?: (kode: string) => void;
+  /** Koden studenten skrev sist. Brukes i stedet for startkoden når en økt gjenopptas. */
+  startKode?: string;
   /** Løsningsforslaget vises når dette er sant. Øvingssiden skjuler det til studenten har svart. */
   visLosning?: boolean;
 }) {
-  const [kode, setKode] = useState(oppgave.startkode);
+  const [kode, setKodeState] = useState(startKode ?? oppgave.startkode);
+
+  function setKode(ny: string) {
+    setKodeState(ny);
+    onKodeEndret?.(ny);
+  }
+
   const [fase, setFase] = useState<Fase | null>(null);
   const [resultat, setResultat] = useState<Kjoring | null>(null);
   const [synligeHint, setSynligeHint] = useState(0);

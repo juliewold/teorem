@@ -26,7 +26,10 @@ export type PracticeSessionViewProps = {
   setSelectedOption: (value: SetStateAction<string>) => void;
   setNumberAnswer: (value: SetStateAction<string>) => void;
   setFillAnswer: (value: string) => void;
-  onCodeRun: (run: CodeRun) => void;
+  /** Code the student wrote for each code task, by question id. */
+  codeDrafts: Record<string, string>;
+  onCodeDraftChange: (questionId: string, kode: string) => void;
+  onCodeRun: (run: CodeRun | null) => void;
   handleCheckAnswer: () => void;
   handleNextQuestion: () => void;
 };
@@ -47,6 +50,8 @@ export function PracticeSessionView({
   setSelectedOption,
   setNumberAnswer,
   setFillAnswer,
+  codeDrafts,
+  onCodeDraftChange,
   onCodeRun,
   handleCheckAnswer,
   handleNextQuestion,
@@ -163,6 +168,12 @@ export function PracticeSessionView({
             <KodeOppgave
               key={currentQuestion.id}
               oppgave={currentQuestion.kodeoppgave}
+              startKode={codeDrafts[currentQuestion.id]}
+              onKodeEndret={(kode: string) => {
+                // A changed program has not been run, so the earlier run no longer counts.
+                onCodeDraftChange(currentQuestion.id, kode);
+                onCodeRun(null);
+              }}
               onKjort={(run: Kjoring) => {
                 if (run.status === "ferdig") onCodeRun({ bestatt: run.tester.filter(t => t.ok).length, antall: run.tester.length });
               }}
