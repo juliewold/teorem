@@ -100,7 +100,8 @@ export function TemaEksamensformat() {
   return (
     <div className="itgk-tema">
       <p>På eksamen står hvert uttrykk alene. Du krysser av for <code>True</code>, <code>False</code> eller <code>Error</code>.
-        {" "}<code>Error</code> betyr at Python ikke kan lese uttrykket, altså en syntaksfeil. Les uttrykket for skrivefeil før du regner.
+        {" "}<code>Error</code> betyr at Python gir en feil når uttrykket skal regnes ut. Det kan være en syntaksfeil, som <code>=&lt;</code>,
+        eller en feil under utregningen, som <code>int("4.24")</code> eller <code>"5" + 3</code>. Les uttrykket for skrivefeil før du regner.
         Variablene står over oppgaven:</p>
       <Kode kode={`a = 3\nb = 0\nnavn = "Ola"`} />
       <Kryssoppgave svar="verdi" uttrykk={OVING.uttrykk} med={'a = 3; b = 0; navn = "Ola"'} valg={["True", "False", "Error"]} />
@@ -124,7 +125,7 @@ export function TemaOppsummering() {
         <li><code>and</code> krever begge, <code>or</code> krever minst én. Python stopper når svaret er klart.</li>
         <li>Rekkefølgen er sammenligning, <code>not</code>, <code>and</code>, <code>or</code>. Bruk parenteser når du er i tvil.</li>
         <li>Tomme verdier, <code>0</code> og <code>None</code> er usanne i en betingelse.</li>
-        <li>Et uttrykk med skrivefeil gir <code>Error</code>, og det kjører aldri.</li>
+        <li>Et uttrykk med en skrivefeil gir <code>Error</code>. Det samme gjelder et uttrykk som gir en feil når det regnes ut, for eksempel <code>int("4.24")</code>.</li>
       </ul>
     </div>
   );

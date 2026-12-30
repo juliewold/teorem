@@ -44,7 +44,7 @@ if dag == "lørdag" or dag == "søndag":
 print("Ferdig")`,
 };
 
-// Oppgavene i eksamensformat: hvert uttrykk får ett kryss, True, False eller Error. Error betyr syntaksfeil. Variablene
+// Oppgavene i eksamensformat: hvert uttrykk får ett kryss, True, False eller Error. Error betyr at uttrykket gir en feil, enten en syntaksfeil eller en feil under utregningen. Variablene
 // står i `med`, slik at fasiten regnes ut med samme verdier som oppgaven viser.
 export const OVING = {
   med: 'a = 3; b = 0; navn = "Ola"',
