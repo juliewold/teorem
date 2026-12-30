@@ -1,0 +1,16 @@
+/* Stiler for TDT4140-forelesningene. Tabeller, Husk og Vanlig feil og Prøv selv bruker de felles komponentene.
+   Figurene bruker lf-klassene fra components/lesson/figureKit.css. */
+
+.tdt4140 .tdt4140-figur {
+  margin: 1rem auto;
+  max-width: 40rem;
+}
+
+.tdt4140 .tdt4140-figur svg text {
+  font-family: inherit;
+}
+
+.tdt4140 .tdt4140-pensum {
+  color: var(--app-muted);
+  font-size: 0.9em;
+}
