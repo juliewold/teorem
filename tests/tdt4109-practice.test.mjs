@@ -105,6 +105,18 @@ test("the types with fixed answers have a correct answer that is one of the opti
   }
 });
 
+test("multiple-choice and number answers that ask for printed output match what the code prints", { skip: !har && "python3 is not available" }, () => {
+  const items = tdt4109Questions.filter(q => (q.type === "multiple-choice" || q.type === "number-answer") && q.code?.includes("print(") && /Hva skrives ut\?|Hvilket tall skrives ut\?|Hva er verdien til/.test(q.question));
+  assert.ok(items.length >= 5, "the bank has several tasks that ask for the output of code");
+  const utskrift = pythonJson(OUTPUT_SCRIPT, items.map(q => q.code));
+  items.forEach((question, i) => {
+    assert.equal(utskrift[i], String(question.correctAnswer), `${question.id}: the code prints ${utskrift[i]}`);
+    if (question.type === "multiple-choice") {
+      assert.ok(question.options.includes(utskrift[i]), `${question.id}: the printed output is not one of the options`);
+    }
+  });
+});
+
 test("True, False or Error answers match what Python gives", { skip: !har && "python3 is not available" }, () => {
   const items = tdt4109Questions.filter(q => q.type === "true-false-error");
   assert.ok(items.length >= 10, "the pilot has several True, False or Error tasks");
